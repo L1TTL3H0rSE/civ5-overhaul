@@ -10,6 +10,8 @@
 #include <lua.hpp>
 #include <intrin.h>
 #include <cstdio>
+#include <io.h>
+#include <climits>
 #include <map>
 #include <vector>
 #include <algorithm>
@@ -596,8 +598,9 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     std::string file = std::string("snap_") + name + ".json";
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
-    fwrite(j.data(), 1, j.size(), f);
-    fclose(f);
+    size_t wrote = fwrite(j.data(), 1, j.size(), f);
+    int closed = fclose(f);
+    if (wrote != j.size() || closed) return false;
     g.snapshots.push_back(file);
     return true;
 }
@@ -728,18 +731,19 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 }
 
 #include "actions.h"
+#include "session.h"
 
 typedef ICvGameContext1* (*GetContext)();
 
 static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
-int main(int argc, char** argv) {
+static int runHost(int argc, char** argv) {
     setvbuf(stdout, NULL, _IONBF, 0);                   // progress survives a crash in the DLL
     if ((argc - 1) % 2) return usage("every option needs a value");
     for (int i = 1; i + 1 < argc; i += 2) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
-        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics" };
+        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session" };
         bool known = false;
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -769,6 +773,8 @@ int main(int argc, char** argv) {
     std::string post = g.arg("post-load", "water"), diag = g.arg("diagnostics", "full");
     if (post != "baseline" && post != "water") return usage("invalid post-load setting (water or baseline)");
     if (diag != "full" && diag != "final") return usage("invalid diagnostics setting");
+    if (g.args.count("session") && (strcmp(g.arg("session"), "stdio") || mode == "init" || command != "none" ||
+        turns || *g.arg("actions") || diag != "full")) return usage("session requires stdio, new/load, command none, full diagnostics and no actions/turns");
     writeResult();
 
     // ---- init
@@ -835,10 +841,15 @@ int main(int argc, char** argv) {
     }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
+    if (go && *g.arg("session")) {
+        go = runSession(ctx, engine, err);
+        if (!go) fail(err.empty() ? "session failed" : err);
+    }
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
     for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, err) && playTurn(ctx, engine, err), err); }
     if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
+    if (sessionOutput != INVALID_HANDLE_VALUE && sessionTurn >= 0) sessionState(ctx);
 
     // ---- teardown
     stageBegin("teardown");
@@ -855,4 +866,23 @@ int main(int argc, char** argv) {
         printf("  %6d %s\n", it->second, it->first.c_str());
     printf("%s\n", g.status.c_str());
     return g.status == "pass" ? 0 : 2;
+}
+
+int main(int argc, char** argv) {
+    // Reserve the inherited stdout pipe before any host/DLL progress output.
+    bool session = false;
+    for (int i = 1; i < argc; ++i) if (!strcmp(argv[i], "--session")) session = true;
+    if (session) {
+        if (!DuplicateHandle(GetCurrentProcess(), GetStdHandle(STD_OUTPUT_HANDLE), GetCurrentProcess(),
+                             &sessionOutput, 0, FALSE, DUPLICATE_SAME_ACCESS) ||
+            _dup2(_fileno(stderr), _fileno(stdout)) || !SetStdHandle(STD_OUTPUT_HANDLE, GetStdHandle(STD_ERROR_HANDLE))) return 3;
+    }
+    int code = runHost(argc, argv);
+    if (session) {
+        bool ok = code == 0 && sessionClosing;
+        if (!sessionReply(ok ? "closed" : "error", ok ? "snap_final.json" : NULL,
+                          ok ? "" : g.errMsg.empty() ? "host failed with exit code " + num(code) : g.errMsg)) code = 2;
+        CloseHandle(sessionOutput);
+    }
+    return code;
 }

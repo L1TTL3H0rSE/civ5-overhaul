@@ -57,6 +57,49 @@ code first, then reads `result.json`; it never greps stdout.
 - Engine methods: overridden in host.cpp = implemented; `noop` in `engine_policy.txt` = counted, justified;
   anything else reached = unsupported -> recorded in `unsupported_calls`, stage fails, run stops at the stage end.
 
+## P2 session protocol v1
+
+`--session stdio` adds incremental operation to `--mode new|load`, with `--command none`,
+no `--actions`/`--turns`, and full diagnostics. Batch mode stays available. The host's stdout is
+reserved for newline-delimited JSON responses; ordinary output goes to stderr. No simulation
+frames run while waiting for input. Commands are executed only on the simulation thread.
+
+One request line (ASCII, maximum 1024 bytes) is the existing action format prefixed by version;
+the sequence slot is a strictly increasing request ID, starting at 1:
+
+    1 <id> <turn> <phase> <player> <unit> <type> <x> <y> <checkpoint>
+    1 1 0 human_active 0 1002 move 4 4 -
+    1 2 0 human_active 0 -1 checkpoint -1 -1 after_move
+    1 3 close
+
+`close` is the only three-token request. Each well-framed next ID is consumed even if its action
+is rejected; accepted actions alone appear in the contiguous game-command journal. Unknown
+versions/types, bad IDs/fields/phases or inapplicable actions never dispatch a command. EOF before
+close, truncated/oversized input, engine error or output failure ends the session unsuccessfully.
+Invalid/reused IDs are terminal `error` with no snapshot, so a request can never overwrite a prior
+checkpoint. Other well-framed next requests can be rejected without closing the session. Session
+`move` currently accepts one adjacent legal plot; longer routes are rejected before dispatch. It
+does not silently execute a partial route. Initial is a protocol phase before the first accepted
+`human_active` action, even when the engine's human player is already turn-active.
+
+Every response has exactly `version`, `id`, `status`, `pid`, `turn`, `active_player`, `phase`,
+`snapshot`, `error`. Status is `ready` (ID 0), `ok`, `rejected`, `error`, or `closed`.
+`error` is null or a string. `snapshot` names an already-written v2 JSON file in the private run
+directory: initial for ready, a unique `snap_step_<id>.json` for an action response (including
+rejection), final for closed. Startup errors can use null snapshot and phase `unavailable` with
+turn/player -1. The response phase is `initial` until the first accepted human_active action,
+then `human_active`; invalid requests do not advance it. `initial` requests are checkpoints only.
+
+The client reads and validates the referenced state before sending its next request. Metadata must
+agree with the snapshot. A successful write to stdin is not an acknowledgment. Closed is emitted
+only after final snapshot and teardown succeed; host exit code/result.json must also agree.
+Request IDs never reuse checkpoint filenames. Named checkpoints and after_command/final artifacts
+retain the batch protocol. Snapshots are diagnostic projections, not restore points.
+
+The Rust CLI reuses stand's preparation, repetitions and assessment through its `run` entry point;
+its `session` entry point owns one host process and performs the incremental request/state loop.
+This avoids reimplementing SQLite backup, fixture hashes or conformance comparison in Rust.
+
 ## Fixed actions and post-load lifecycle (P1.5)
 
 `--actions <file>` uses the strict nine-column protocol in `stand/README.md`, with `--command none`
