@@ -19,13 +19,16 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     if (a.seq != next || a.turn < 0 || a.player < 0 || a.player >= MAX_PLAYERS ||
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
-         a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch")) {
+         a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
+         a.type != "train" && a.type != "build")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
     if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
     else if (a.type == "policy_branch") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_BRANCH_");
     else if (a.type == "production") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "BUILDING_");
+    else if (a.type == "train") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "UNIT_");
+    else if (a.type == "build") parameters = a.unit >= 0 && a.x >= 0 && a.y >= 0 && a.checkpoint == "BUILD_FARM";
     else parameters = (a.type == "move" || (a.x == -1 && a.y == -1)) &&
         ((a.type == "checkpoint" || a.type == "end_turn") ? a.unit == -1 : a.unit >= 0) &&
         (a.type == "checkpoint" ? (!a.checkpoint.empty() && a.checkpoint.size() <= 48 && a.checkpoint.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_") == std::string::npos) : a.checkpoint == "-");
@@ -59,6 +62,14 @@ static int actionInfo(ICvGameContext1* ctx, const Action& a, Database::Connectio
         if (id >= ctx->GetNumTechInfos()) return -1;
         ICvTechInfo1* info = ctx->GetTechInfo((TechTypes)id);
         if (info) { type = info->GetType(); info->Destroy(); }
+    } else if (a.type == "train") {
+        if (id >= ctx->GetNumUnitInfos()) return -1;
+        ICvUnitInfo1* info = ctx->GetUnitInfo((UnitTypes)id);
+        if (info) { type = info->GetType(); info->Destroy(); }
+    } else if (a.type == "build") {
+        if (id >= ctx->GetNumBuildInfos()) return -1;
+        ICvBuildInfo1* info = ctx->GetBuildInfo((BuildTypes)id);
+        if (info) { type = info->GetType(); info->Destroy(); }
     } else {
         if (id >= ctx->GetNumBuildingInfos()) return -1;
         ICvBuildingInfo1* info = ctx->GetBuildingInfo((BuildingTypes)id);
@@ -69,7 +80,7 @@ static int actionInfo(ICvGameContext1* ctx, const Action& a, Database::Connectio
 
 // The batch action file can name the new city by its exact coordinates. Live requests must carry its ID.
 static bool resolveActionCity(ICvGameContext1* ctx, Action& a, std::string& err) {
-    if (a.type != "production" || a.unit != -1) return true;
+    if ((a.type != "production" && a.type != "train") || a.unit != -1) return true;
     ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)a.player);
     int it = 0, matches = 0;
     for (ICvCity1* city = player->FirstCity(&it); city; city = player->NextCity(&it)) {
@@ -89,7 +100,7 @@ static bool readActions(const char* path, std::vector<Action>& actions, std::str
     while (std::getline(f, line)) {
         Action a;
         if (!parseAction(line, int(actions.size()) + 1, humanPhase, actions, a, err)) return false;
-        if (a.type == "production" && a.unit != -1) { err = "batch production requires coordinate selector (unit -1)"; return false; }
+        if ((a.type == "production" || a.type == "train") && a.unit != -1) { err = "batch production requires coordinate selector (unit -1)"; return false; }
         humanPhase = humanPhase || a.phase == "human_active";
         actions.push_back(a);
     }
@@ -108,9 +119,9 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         err = "action phase is not human_active"; return false;
     }
     std::string lp = "Players[" + num(a.player) + "]";
-    if (a.type == "research" || a.type == "production" || a.type == "policy_branch") {
+    if (a.type == "research" || a.type == "production" || a.type == "policy_branch" || a.type == "train") {
         int id = actionInfo(ctx, a, engine.db), allowed = 0;
-        if (id < 0) { err = "unknown technology/building/policy branch type"; return false; }
+        if (id < 0) { err = "unknown technology/building/policy branch/unit type"; return false; }
         std::string predicate;
         if (a.type == "research") predicate = lp + ":GetCurrentResearch()==-1 and " + lp + ":GetNumFreeTechs()==0 and " + lp + ":CanResearch(" + num(id) + ",0)";
         else if (a.type == "policy_branch") predicate = "not " + lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":CanUnlockPolicyBranch(" + num(id) + ")";
@@ -118,15 +129,22 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
             ICvCity1* city = a.unit < 0 ? NULL : pl->GetCity(a.unit);
             if (!city || city->GetOwner() != a.player || city->GetX() != a.x || city->GetY() != a.y) { err = "production city missing, foreign, or coordinates mismatch"; return false; }
             std::string lc = lp + ":GetCityByID(" + num(a.unit) + ")";
-            predicate = lc + ":GetOrderQueueLength()==0 and " + lc + ":CanConstruct(" + num(id) + ",0,0,0,0)";
+            predicate = lc + ":GetOrderQueueLength()==0 and " + lc + (a.type == "train" ? ":CanTrain(" : ":CanConstruct(") + num(id) + ",0,0,0,0)";
             city->Destroy();
         }
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
         if (!allowed) { err = "research/production/policy branch command not applicable"; return false; }
     }
-    if (a.type == "move" || a.type == "skip" || a.type == "found") {
+    if (a.type == "move" || a.type == "skip" || a.type == "found" || a.type == "build") {
         ICvUnit1* u = pl->GetUnit(a.unit);
         if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
+        if (a.type == "build") {
+            int id = actionInfo(ctx, a, engine.db), allowed = 0;
+            if (id < 0 || u->GetUnitType() != infoType(ctx, "UNIT_WORKER") || u->GetX() != a.x || u->GetY() != a.y ||
+                !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanBuild(Map.GetPlot(" + num(a.x) + "," + num(a.y) + ")," + num(id) + ",0,1)", allowed) || !allowed) {
+                err = "build requires a ready owned Worker on the applicable target"; return false;
+            }
+        }
         if (a.type == "found") {
             int allowed = 0;
             if (!readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanFound(Map.GetPlot(" + num(u->GetX()) + "," + num(u->GetY()) + "),0)", allowed) || !allowed) {
@@ -176,18 +194,30 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (!readOnlyScalar(engine.script.state(), lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":HasPolicy(" + num(infoType(ctx, opener.c_str())) + ")", applied) || !applied) {
             err = "policy branch/opener was not applied by VP"; return false;
         }
-    } else if (a.type == "research" || a.type == "production") {
+    } else if (a.type == "research" || a.type == "production" || a.type == "train") {
         int id = actionInfo(ctx, a, engine.db);
         std::string params = a.type == "research" ? "{\"tech\":" + jstr(a.checkpoint) + "}" :
-            "{\"city\":" + num(a.unit) + ",\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"building\":" + jstr(a.checkpoint) + "}";
+            "{\"city\":" + num(a.unit) + ",\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"" + (a.type == "train" ? "unit_type" : "building") + "\":" + jstr(a.checkpoint) + "}";
         if (!journal(ctx, a.phase.c_str(), a.player, -1, a.type.c_str(), params)) return false;
         if (a.type == "research") ctx->GetNetMessageHandler()->ResponseResearch((PlayerTypes)a.player, (TechTypes)id, 0, false);
-        else ctx->GetNetMessageHandler()->ResponseCityPushOrder((PlayerTypes)a.player, a.unit, ORDER_CONSTRUCT, id, false, true, true);
+        else ctx->GetNetMessageHandler()->ResponseCityPushOrder((PlayerTypes)a.player, a.unit, a.type == "train" ? ORDER_TRAIN : ORDER_CONSTRUCT, id, false, true, true);
         engine.update(game);
         int selected = -1;
         std::string lp = "Players[" + num(a.player) + "]";
-        std::string getter = a.type == "research" ? lp + ":GetCurrentResearch()" : lp + ":GetCityByID(" + num(a.unit) + "):GetProductionBuilding()";
+        std::string getter = a.type == "research" ? lp + ":GetCurrentResearch()" : lp + ":GetCityByID(" + num(a.unit) + ")" + (a.type == "train" ? ":GetProductionUnit()" : ":GetProductionBuilding()");
         if (!readOnlyScalar(engine.script.state(), getter, selected) || selected != id) { err = "choice was not applied by VP"; return false; }
+    } else if (a.type == "build") {
+        int id = actionInfo(ctx, a, engine.db), before = -1, progress = -1, finished = 0;
+        std::string plot = "Map.GetPlot(" + num(a.x) + "," + num(a.y) + ")";
+        if (!readOnlyScalar(engine.script.state(), plot + ":GetBuildProgress(" + num(id) + ")", before)) { err = "build progress unavailable"; return false; }
+        if (!journal(ctx, a.phase.c_str(), a.player, a.unit, "build", "{\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"build\":" + jstr(a.checkpoint) + "}")) return false;
+        ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player, a.unit, (MissionTypes)infoType(ctx, "MISSION_BUILD"), id, -1, 0, false);
+        engine.update(game);
+        if (!readOnlyScalar(engine.script.state(), plot + ":GetBuildProgress(" + num(id) + ")", progress) ||
+            !readOnlyScalar(engine.script.state(), plot + ":GetImprovementType()==" + num(infoType(ctx, "IMPROVEMENT_FARM")) + " and not " + plot + ":IsImprovementPillaged()", finished) ||
+            (!finished && progress <= before)) { err = "build neither advanced nor completed the improvement"; return false; }
+        // Work may consume restored movement on later turns; its own progress is the continuation proof.
+        if (g.movedUnit == a.unit) { g.movedUnit = -1; g.movesAfterCommand = -1; }
     } else {
         ICvUnit1* u = pl->GetUnit(a.unit);
         int before = u->MovesLeft(), x0 = u->GetX(), y0 = u->GetY(), cityCount = pl->GetNumCities();

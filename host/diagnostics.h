@@ -239,6 +239,53 @@ static std::string diagnosticMap(lua_State* L, const std::string& teamIds, Diagn
     return out + ", \"plots\": " + diagnosticLua(L, expression, "diagnostics.map.plots", coverage) + "}";
 }
 
+// Bounded work observation: owned plots and plots occupied by a living human's units.
+// Cached yields and raw work thresholds; never CanBuild/CalculateYield or lazy unit build selection.
+static std::string diagnosticWork(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+    int build = ctx->GetInfoTypeForString("BUILD_FARM", true);
+    ICvBuildInfo1* info = build < 0 ? NULL : ctx->GetBuildInfo((BuildTypes)build);
+    if (!info || std::string(info->GetType()) != "BUILD_FARM") {
+        if (info) info->Destroy();
+        return coverage.absent("diagnostics.work", "BUILD_FARM metadata unavailable");
+    }
+    int improvement = info->GetImprovement(); info->Destroy();
+    std::string improvementType = diagnosticType(ctx->GetImprovementInfo((ImprovementTypes)improvement));
+    if (improvementType != "\"IMPROVEMENT_FARM\"") return coverage.absent("diagnostics.work", "farm improvement metadata unavailable");
+    std::vector<int> humans; std::map<int, bool> occupied;
+    ICvMap1* map = ctx->GetMap();
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        if (!player) continue;
+        if (player->IsAlive() && player->IsHuman()) {
+            humans.push_back(p); int it = 0;
+            for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) {
+                occupied[map->PlotNum(u->GetX(), u->GetY())] = true; u->Destroy();
+            }
+        }
+        player->Destroy();
+    }
+    std::string out = "{\"version\":1,\"build\":{\"id\":" + num(build) + ",\"type\":\"BUILD_FARM\",\"improvement_id\":" + num(improvement) + ",\"improvement_type\":" + improvementType + "},\"plots\":[";
+    bool first = true;
+    for (int i = 0; i < map->NumPlots(); ++i) {
+        ICvPlot1* plot = map->GetPlotByIndex(i);
+        int owner = plot->GetOwner();
+        if (!occupied.count(i) && std::find(humans.begin(), humans.end(), owner) == humans.end()) { plot->Destroy(); continue; }
+        int x, y; plot->GetPosition(x, y);
+        int imp = plot->GetImprovementType();
+        std::string base = "diagnostics.work.plots[index=" + num(i) + "]", lp = "Map.GetPlotByIndex(" + num(i) + ")";
+        out += std::string(first ? "" : ",") + "{\"index\":" + num(i) + ",\"x\":" + num(x) + ",\"y\":" + num(y) + ",\"owner\":" + num(owner);
+        out += ",\"improvement_id\":" + num(imp) + ",\"improvement_type\":" + (imp < 0 ? "null" : diagnosticType(ctx->GetImprovementInfo((ImprovementTypes)imp)));
+        out += ",\"pillaged\":" + std::string(plot->IsImprovementPillaged() ? "true" : "false");
+        out += ",\"yields\":" + diagnosticLua(L, "{" + lp + ":GetYield(0)," + lp + ":GetYield(1)," + lp + ":GetYield(2)}", base + ".yields", coverage);
+        out += ",\"progress\":" + num(plot->GetBuildProgress((BuildTypes)build)) + ",\"build_time\":[";
+        for (size_t p = 0; p < humans.size(); ++p)
+            out += std::string(p ? "," : "") + "{\"player\":" + num(humans[p]) + ",\"value\":" + num(plot->GetBuildTime((BuildTypes)build, (PlayerTypes)humans[p])) + "}";
+        out += "]}"; coverage.seen(base, ""); first = false; plot->Destroy();
+    }
+    map->Destroy(); coverage.seen("diagnostics.work", "");
+    return out + "]}";
+}
+
 static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Connection* db) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame();
@@ -319,6 +366,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += "]";
     out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
     out += ", \"economy\": " + diagnosticEconomy(ctx, L, db, coverage);
+    out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");

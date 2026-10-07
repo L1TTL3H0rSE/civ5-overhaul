@@ -110,7 +110,7 @@ P2.1 adds `found` (settler unit, empty parameters), `research` (`TECH_*`, no uni
 The nine-token file uses `unit=-1 x y BUILDING_*`; live stdio supplies the acknowledged city ID
 in that unit slot. Journal production uses top-level `unit=-1` and `{city,x,y,building}`.
 Research/production require an empty selection/queue and current VP availability. Free-tech awards,
-queue editing, units/projects/process selection and arbitrary city management are unsupported.
+queue editing, projects/process selection and arbitrary city management are unsupported.
 Dispatch uses `MISSION_FOUND`, `ResponseResearch(...,0,false)` and
 `ResponseCityPushOrder(...,ORDER_CONSTRUCT,...,false,true,true)`; getters verify the result.
 
@@ -135,6 +135,20 @@ Combat resolution stays inside VP: its animation callback returns only a message
 `ResolveCombat` runs synchronously, applies damage and clears combat links. Five additional visual
 callbacks are individually documented in engine_policy.txt; camera combat focus retains its bool state.
 No original-client equivalence is claimed for this new scenario.
+
+P2.3 adds `train UNIT_*` to an idle owned city's queue via `ResponseCityPushOrder(...,ORDER_TRAIN,...)`.
+Like production, batch uses `unit=-1` plus exact coordinates, while the session supplies the real city ID;
+the canonical journal has `unit=-1` and `{city,x,y,unit_type}`. Availability is checked before dispatch
+because VP's queue operation can pop the previous entry before checking a replacement. Training completion
+requires both the completed/replaced queue and a new owned unit ID, not just an empty queue or cost threshold.
+
+`build` accepts only `BUILD_FARM` by a ready owned `UNIT_WORKER` already at the specified coordinates.
+It checks current VP `CanBuild`, then sends `MISSION_BUILD(buildID,-1,0,false)` through the mission handler.
+There is no implicit move. The journal is `{x,y,build}` on the concrete unit ID. Acknowledgment requires
+actual work progress or the completed unpillaged Farm. Work v1 below observes continuation/completion.
+The new `GameplayUnitWork` no-op only starts/stops the worker model animation; all five callers and the
+independent mission/progress handling are recorded in engine_policy.txt. Applicability may invoke VP
+hooks; current mod-Lua listeners remain absent. The host does not bypass those hooks or mutate plots itself.
 
 `--actions <file>` uses the strict nine-column protocol in `stand/README.md`, with `--command none`
 and no `--turns`. Unknown fields, phases, units, wrong turns and inapplicable commands fail; there are

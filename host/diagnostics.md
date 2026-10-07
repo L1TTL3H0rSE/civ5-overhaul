@@ -103,6 +103,24 @@ at the actual AI decision can observe them without causing extra evaluation in t
 
 ## Comparison boundary and checks
 
+P2.3 adds `diagnostics.work` version 1 for `BUILD_FARM`: exact build/improvement metadata and plots
+owned by living human players or occupied by their units, ordered by index. Each plot has index/x/y,
+owner, nullable improvement type and ID, pillage state, cached food/production/gold yields, current
+build progress, and `build_time` entries `{player,value}` for each living human. Values are raw work
+thresholds, not turns. `CvDllPlot` forwards to const getters (`GetBuildTime`115, `GetImprovementType`243,
+`IsImprovementPillaged`248, `GetBuildProgress`295); the time formula reads existing modifiers at
+`CvPlot.cpp:3358`, progress reads its array at12731. Lua `GetYield`1721 reads the cached yield.
+No `CanBuild`, `CalculateYield`, lazy `GetBuildType`, RNG or mutation is called by the snapshot.
+Missing metadata/getters are explicit coverage gaps. This remains a diagnostic projection, not a
+fog-of-war-safe observation: human ownership/occupation bounds the work subset, not the whole snapshot.
+
+In the observed Worker case, the starting action at turn20 adds90 work and spends remaining movement;
+turn21 restores movement while progress remains90, then each following boundary advances90 until
+actual Farm creation at27 (progress resets0, yield food2->3). Validators allow only the first restored
+boundary with the same pending build mission; a later unchanged/regressed value fails. `CvUnit::build`
+adds work then `finishMoves` (`CvUnit.cpp:13439-13475`). Completion is the actual unpillaged improvement,
+never a zero progress value, empty mission, or threshold alone.
+
 P2.2 adds `diagnostics.economy.players[].policies` version 1: `culture100`, whole-point `next_cost`,
 `free`, owned `POLICY_*` types, and branches (`id`, `type`, nullable `opener`, `unlocked`). Branch metadata
 is read from the matched `PolicyBranchTypes` SQL table; all dynamic fields use read-only Lua getters.
