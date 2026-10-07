@@ -26,7 +26,7 @@ LIBS = ['CvGameCoreDLLUtil/lib/CvGameCoreDLLUtilWin32.lib', 'CvLocalization/lib/
         'ole32.lib', 'msvcrt.lib', 'msvcprt.lib', 'delayimp.lib']
 # the game's own DLLs are found through SetDllDirectory at run time, so they must not be bound at load time
 DELAYLOAD = ['CvGameDatabaseWin32Final Release.dll', 'CvLocalizationWin32Final Release.dll', 'lua51_Win32.dll']
-SOURCES = ['host.cpp', 'fireworks.cpp', 'save.cpp', '../toolchain/clang.cpp']         # the same clang runtime shims the DLL build needs
+SOURCES = ['host.cpp', 'fireworks.cpp', 'save.cpp', os.path.join(TC, 'clang.cpp')]   # the same clang runtime shims the DLL build needs
 
 
 def build(llvm='llvm19'):

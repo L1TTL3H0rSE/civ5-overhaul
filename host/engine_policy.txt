@@ -7,3 +7,29 @@
 # Keep reasons concrete; "it is UI" is not a reason.
 
 noop engine.GetAudioTagIndex   returns an audio handle used only when a sound is played; the DLL stores the index and never branches on it
+noop engine.DoMapSetup         the exe builds its terrain/graphics world for the plot count; the DLL keeps its own CvMap and waits on nothing
+noop engine.openSlot           exe network-slot bookkeeping for the city-state players it creates; CvPreGame already holds the slot status the DLL reads
+noop engine.GameplayMetTeam    visual notification (first-contact overlay); the DLL has already recorded the meeting in CvTeam
+noop engine.GameplayYieldMightHaveChanged   visual notification to refresh a plot's yield icons; no read-back
+noop ui.PublishActivePlayerTurnStart        event to the UI's Lua contexts (none is loaded); the DLL never reads it back
+noop ui.PublishEndTurnDirty                 same: end-turn button refresh event
+noop ui.PublishPlayerTurnStatus             same: turn status text for the UI
+noop engine.GameplayWarStateChanged         visual notification (war/peace banners); CvTeam already holds the war state
+noop engine.GameplayTechAcquired            visual/audio notification of a tech; CvTeamTechs already holds it
+noop engine.GameplayUnitShouldDimFlag       visual: dims the unit's flag when it has no moves; the DLL keeps the move count itself
+noop engine.AutoSave                        the host writes no save files; the scenario checks the live state (saving is a later milestone)
+noop engine.BeginSendBundle                 net message batching; single-player sends are delivered to the local handler at once
+noop engine.EndSendBundle                   same
+noop engine.FlushTurnReminders              multiplayer turn-reminder e-mails
+noop engine.SendAICivsProcessed             tells other machines the AI turns are done; every AI runs here (allAICivsProcessedThisTurn is true)
+noop engine.sendPlayerInitialAIProcessed    same, for the first turn
+noop engine.GameplayUnitFortify             visual: fortify animation; CvUnit keeps the fortify state
+noop ui.PublishActivePlayerTurnEnd          event to the UI's Lua contexts (none is loaded)
+noop ui.SetEndTurnBlockingChanged           UI notification; CvPlayer keeps the blocking type and the DLL reads it from there
+noop ui.UpdateEndTurn                       UI refresh of the end-turn button
+noop engine.GameplayCityPopulationChanged   visual: city banner refresh; CvCity holds the population
+noop ui.SetSpecificCityInfoDirty            UI refresh flag for one city's panels
+noop ui.UpdateCountryBorder                 visual: border overlay of a plot; CvPlot holds the owner
+noop engine.GameplayUnitVisibility          visual: unit model shown/hidden; CvPlot visibility counts are the DLL's
+noop ui.AddDeferredWonderCommand            visual: wonder model placed in the city view; CvCity holds the building
+noop ui.doTurn                              the UI's own per-turn reset (selection list, popups); the host keeps none of that

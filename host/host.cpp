@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <map>
 #include <vector>
+#include <algorithm>
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
@@ -27,9 +28,9 @@ static struct Run {
     std::string errStage, errMsg;
     std::vector<std::string> asserts, snapshots;
     std::map<std::string, int> calls, unsupported;
-    int turn, alive;
+    int turn, alive, movedUnit, movesAfterCommand;
     DWORD t0;
-    Run() : status("running"), turn(-1), alive(-1), t0(GetTickCount()) {}
+    Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), t0(GetTickCount()) {}
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -117,15 +118,21 @@ void engineUnsupported(const char* name) {
 // is pointed here: record, fail the stage, and answer Cancel so the DLL traps itself - unless the message is
 // allow-listed in engine_policy.txt. Unattended runs never stop on a dialog and never continue silently.
 static int WINAPI quietMessageBox(HWND, LPCSTR text, LPCSTR caption, UINT) {
-    const char* msg = text && strstr(text, "Message:") ? strstr(text, "Message:") : text ? text : "";
-    std::string m(msg);
-    size_t end = m.find("\n\n==="); if (end != std::string::npos) m.resize(end);
+    // keep the "Detailed information" block (Message / Expression / File / Line), or the crash details of the DLL's
+    // crash handler, which also comes through here before the process dies
+    std::string m(text ? text : "");
+    const char* keys[] = { "Detailed information:\n", "--Crash details--\n" };
+    for (int k = 0; k < 2; ++k) { size_t at = m.find(keys[k]); if (at != std::string::npos) { m = m.substr(at + strlen(keys[k])); break; } }
+    size_t end = m.find("\n==="); if (end != std::string::npos) m.resize(end);
+    while (!m.empty() && m[m.size() - 1] == '\n') m.resize(m.size() - 1);
+    for (size_t i = 0; (i = m.find('\n', i)) != std::string::npos; ++i) m.replace(i, 1, "; ");
+    bool crash = text && strstr(text, "--Crash details--");
     g.asserts.push_back(m);
     FILE* f = fopen((g_logDir + "\\asserts.log").c_str(), "a");
     if (f) { fprintf(f, "[%s] %s\n", caption, text); fclose(f); }
     for (const char* const* a = kAssertAllow; *a; ++a)
-        if (m.find(*a) != std::string::npos) { printf("assert (allowed): %s\n", m.c_str()); writeResult(); return 1; }   // IDOK
-    fail("assert: " + m);
+        if (!crash && m.find(*a) != std::string::npos) { printf("assert (allowed): %s\n", m.c_str()); writeResult(); return 1; }   // IDOK
+    fail((crash ? "crash: " : "assert: ") + m);
     return 2;                                           // IDCANCEL: the DLL fires its own trap (exit 0xC000001D)
 }
 
@@ -151,19 +158,97 @@ static void silenceAsserts(HMODULE h) {
 // ---- the engine as the DLL sees it ------------------------------------------------------------------------------
 static bool same(const GUID& a, const GUID& b) { return memcmp(&a, &b, sizeof(GUID)) == 0; }
 
+// Arguments of a Lua hook call, as the DLL builds them (CvLuaArgsHandle).
+struct Args : ICvEngineScriptSystemArgs1 {
+    struct V { ArgType t; bool b; int i; float f; std::string s; };
+    std::vector<V> v;
+    unsigned push(ArgType t, bool b = false, int i = 0, float f = 0, const std::string& s = "") { V x = { t, b, i, f, s }; v.push_back(x); return v.size(); }
+    unsigned int Push(bool b) override { return push(ARGTYPE_BOOL, b); }
+    unsigned int Push(const char* s, size_t n) override { return push(ARGTYPE_STRING, false, 0, 0, std::string(s, n)); }
+    unsigned int Push(int i) override { return push(ARGTYPE_INT, false, i); }
+    unsigned int Push(float f) override { return push(ARGTYPE_FLOAT, false, 0, f); }
+    unsigned int PushNULL() override { return push(ARGTYPE_NULL); }
+    unsigned int Count() override { return v.size(); }
+    ArgType GetType(unsigned i) override { return i < v.size() ? v[i].t : ARGTYPE_NONE; }
+    bool GetBool(unsigned i, bool& b) override { if (i >= v.size() || v[i].t != ARGTYPE_BOOL) return false; b = v[i].b; return true; }
+    bool GetFloat(unsigned i, float& f) override { if (i >= v.size() || v[i].t != ARGTYPE_FLOAT) return false; f = v[i].f; return true; }
+    bool GetInt(unsigned i, int& x) override { if (i >= v.size() || v[i].t != ARGTYPE_INT) return false; x = v[i].i; return true; }
+    bool GetString(unsigned i, char*& s) override { if (i >= v.size() || v[i].t != ARGTYPE_STRING) return false; s = &v[i].s[0]; return true; }
+    void pushAll(lua_State* L) {
+        for (size_t i = 0; i < v.size(); ++i) switch (v[i].t) {
+            case ARGTYPE_BOOL: lua_pushboolean(L, v[i].b); break;
+            case ARGTYPE_INT: lua_pushinteger(L, v[i].i); break;
+            case ARGTYPE_FLOAT: lua_pushnumber(L, v[i].f); break;
+            case ARGTYPE_STRING: lua_pushlstring(L, v[i].s.data(), v[i].s.size()); break;
+            default: lua_pushnil(L);
+        }
+    }
+};
+
+// GameEvents as the exe's Lua framework defines it: hooks the DLL fires, listeners mods add with .Add. The host loads
+// no mod Lua, so no listener exists - each Call reports "not handled", exactly what the exe reports then.
+static const char* const kGameEvents =
+    "GameEvents = setmetatable({}, { __index = function(t, name)\n"
+    "  local l = {}\n"
+    "  local ev = { Add = function(f) l[#l + 1] = f end,\n"
+    "    Call = function(...) local r for _, f in ipairs(l) do r = f(...) end return #l > 0, r end,\n"
+    "    TestAll = function(...) for _, f in ipairs(l) do if not f(...) then return true, false end end return #l > 0, true end,\n"
+    "    TestAny = function(...) for _, f in ipairs(l) do if f(...) then return true, true end end return #l > 0, false end,\n"
+    "    Accumulate = function(...) local a = 0 for _, f in ipairs(l) do a = a + (f(...) or 0) end return #l > 0, a end }\n"
+    "  rawset(t, name, ev) return ev end })\n";
+
 // Lua as the exe provides it: one state, every "thread" a coroutine with its own global table that falls back
 // to the real one. The DLL's Lua framework (CvLuaSupport.cpp) expects Threads and IncludeFileList tables there.
 struct ScriptSystem : ScriptSystemStubs {
     lua_State* L;
     ScriptSystem() : L(NULL) {}
-    lua_State* CreateLuaThread(const char* name) override {
+    lua_State* state() {
         if (!L) {
             L = luaL_newstate();
             luaL_openlibs(L);
             lua_newtable(L); lua_setglobal(L, "Threads");
             lua_newtable(L); lua_setglobal(L, "IncludeFileList");
+            if (luaL_dostring(L, kGameEvents)) { printf("lua: %s\n", lua_tostring(L, -1)); lua_pop(L, 1); }
         }
-        lua_State* T = lua_newthread(L);
+        return L;
+    }
+    ICvEngineScriptSystemArgs1* CreateArgs() override { return new Args; }
+    ICvEngineScriptSystemArgs1* CreateArgs(uint) override { return new Args; }
+    void DestroyArgs(ICvEngineScriptSystemArgs1* a) override { delete (Args*)a; }
+    // GameEvents[name].<how>(args...) -> handled, value
+    bool hook(const char* name, const char* how, ICvEngineScriptSystemArgs1* args, int& handled) {
+        lua_State* T = state();
+        int top = lua_gettop(T);
+        lua_getglobal(T, "GameEvents"); lua_getfield(T, -1, name); lua_getfield(T, -1, how);
+        int n = args ? ((Args*)args)->Count() : 0;
+        if (args) ((Args*)args)->pushAll(T);
+        if (lua_pcall(T, n, 2, 0)) { printf("lua hook %s: %s\n", name, lua_tostring(T, -1)); lua_settop(T, top); return false; }
+        handled = lua_toboolean(T, -2);
+        return true;                                    // caller reads the value at -1, then restores top
+    }
+    bool CallHook(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "Call", a, value); }
+    bool CallTestAll(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "TestAll", a, value); }
+    bool CallTestAny(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "TestAny", a, value); }
+    bool test(const char* name, const char* how, ICvEngineScriptSystemArgs1* a, bool& value) {
+        int handled = 0, top = lua_gettop(state());
+        if (hook(name, how, a, handled) && handled) value = lua_toboolean(L, -1);
+        lua_settop(L, top);
+        return handled != 0;
+    }
+    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, int& value) override {
+        int handled = 0, top = lua_gettop(state());
+        if (hook(name, "Accumulate", a, handled) && handled) value = (int)lua_tointeger(L, -1);
+        lua_settop(L, top);
+        return handled != 0;
+    }
+    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, float& value) override {
+        int handled = 0, top = lua_gettop(state());
+        if (hook(name, "Accumulate", a, handled) && handled) value = (float)lua_tonumber(L, -1);
+        lua_settop(L, top);
+        return handled != 0;
+    }
+    lua_State* CreateLuaThread(const char* name) override {
+        lua_State* T = lua_newthread(state());
         luaL_ref(L, LUA_REGISTRYINDEX);                 // ponytail: threads are never freed; FreeLuaThread when one leaks
         lua_newtable(T);                                // the thread's own globals...
         lua_newtable(T);
@@ -194,18 +279,62 @@ struct ScriptSystem : ScriptSystemStubs {
     bool CallCFunction(lua_State* T, lua_CFunction func, void* args) override { return lua_cpcall(T, func, args) == 0; }
 };
 
+// The exe's UI state the DLL reads back. Flags are kept exactly as the DLL sets them; nothing is shown.
 struct UserInterface : UserInterfaceStubs {
+    bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
+    int cycle;
+    bool noPopups, movedUnit;
+    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false) { memset(dirty, 0, sizeof dirty); }
+    InterfaceModeTypes mode;
+    bool isFocused() override { return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
+    bool isFocusedWidget() override { return false; }
+    InterfaceModeTypes getInterfaceMode() override { return mode; }
+    void setInterfaceMode(InterfaceModeTypes m) override { mode = m; }
+    bool isHasMovedUnit() override { return movedUnit; }
+    void setHasMovedUnit(bool b) override { movedUnit = b; }
+    bool IsDontShowPopups() const override { return noPopups; }
+    void SetDontShowPopups(bool b) override { noPopups = b; }
+    bool IsUnitSelected(PlayerTypes, int) override { return false; }   // nothing is ever selected
+    ICvPlot1* getSelectionPlot() override { return NULL; }
+    bool isCitySelected(ICvCity1*) override { return false; }
+    bool RemoveFromSelectionList(ICvUnit1*) override { return false; }   // nothing is ever selected
+    bool noCycle;
+    void setNoSelectionListCycle(bool b) override { noCycle = b; }
+    bool IsOptionNoRewardPopups() override { return false; }   // user option at its default
+    int getCycleSelectionCounter() override { return cycle; }
+    void setCycleSelectionCounter(int v) override { cycle = v; }
+    void changeCycleSelectionCounter(int d) override { cycle += d; }
+    int GetLengthSelectionList() override { return 0; }    // nothing is ever selected (see GetHeadSelectedUnit)
     void* DLLCALL QueryInterface(GUID g) override {
         return same(g, guidICvUnknown) || same(g, guidICvUserInterface1) || same(g, guidICvUserInterface2) ? this : NULL;
     }
     void DLLCALL Destroy() override {}
+    bool isDiploActive() override { return false; }     // no diplomacy screen exists; a request would need ActiveDiplomacyRequestComplete, which is unsupported
+    bool isPopupUp() override { return false; }
+    bool isCityScreenUp() override { return false; }
+    ICvUnit1* GetHeadSelectedUnit() override { return NULL; }   // nothing is ever selected
+    bool canEndTurn() const override { return endTurn; }
+    void setCanEndTurn(bool b) override { endTurn = b; }
+    bool isDirty(InterfaceDirtyBits e) override { return dirty[e]; }
+    void setDirty(InterfaceDirtyBits e, bool b) override { dirty[e] = b; }
+    bool IsMPAutoEndTurnEnabled() override { return false; }
+    bool IsSPAutoEndTurnEnabled() override { return false; }   // the turn ends only on the scripted End Turn press
 };
 
 struct Engine : EngineStubs {
     ScriptSystem script;
     UserInterface ui;
     Database::Connection* db;
+    ICvGameContext1* ctx;
     std::string cache;                                  // the DLL keeps its saved-game database here; ends with a backslash
+    bool turnComplete[MAX_PLAYERS];                     // "TurnComplete" net messages received this turn
+    CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
+    DWORD owner; int depth;
+    Engine() : db(NULL), ctx(NULL), unready(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
+    void GetGameCoreLock() override { EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
+    bool TryGameCoreLock() override { if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
+    void ReleaseGameCoreLock() override { if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
+    bool HasGameCoreLock() override { return depth > 0 && owner == GetCurrentThreadId(); }
     void* DLLCALL QueryInterface(GUID g) override {
         return same(g, guidICvUnknown) || same(g, guidICvEngineUtility1) || same(g, guidICvEngineUtility2)
             || same(g, guidICvEngineUtility3) || same(g, guidICvEngineUtility4) ? this : NULL;
@@ -218,7 +347,246 @@ struct Engine : EngineStubs {
     const char* GetCacheFolderPath() override { return cache.c_str(); }
     void InitGlobals() override { ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { ++g.calls["engine.UninitGlobals"]; }
+
+    // Turn flow of a single-player game: the exe hands the DLL one Update per frame; the local human ends the turn
+    // with a TurnComplete message to itself; the exe clears its per-turn flags when the DLL starts a new turn.
+    PlayerTypes active() { return ctx->GetGame()->GetActivePlayer(); }
+    void sendTurnComplete() override { turnComplete[active()] = true; }
+    bool sendTurnUnready() override { turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
+    int unready;
+    bool HasSentTurnComplete() override { return turnComplete[active()]; }
+    bool HasReceivedTurnComplete(PlayerTypes p) override { return p >= 0 && p < MAX_PLAYERS && turnComplete[p]; }
+    void DoTurn() override { memset(turnComplete, 0, sizeof turnComplete); }
+    bool CanAdvanceTurn() override { return true; }
+    bool allAICivsProcessedThisTurn() const override { return true; }   // every AI runs in this process
+    bool allAIProcessedThisTurn() const override { return true; }
+    bool GetAutorun() override { return false; }
+    // the exe's stored user options: defaults, except "Wait at end of turn" so the turn ends only on the scripted End Turn
+    bool getPlayerOption(PlayerOptionTypes e) override { return e == PLAYEROPTION_WAIT_END_TURN_HASH; }   // asked by type hash
+    void netMessageDebugLog(const std::string& m) const override { printf("net: %s\n", m.c_str()); }
+    // player-entered names are sanitised by the exe; text markup brackets and control characters go (keys and plain names pass unchanged)
+    void stripSpecialCharacters(CvString& name) override {
+        std::string o;
+        for (size_t i = 0; i < name.size(); ++i) if ((unsigned char)name[i] >= 32 && name[i] != '[' && name[i] != ']') o += name[i];
+        name = o.c_str();
+    }
+    bool IsGameCoreThread() override { return true; }  // one thread runs the game core and the "engine"
+    bool GetAdvisorBadAttackInterrupt() override { return false; }     // the advisor option "warn before a bad attack" is off
+    bool GetAdvisorCityAttackInterrupt() override { return false; }
+    bool GetDone() override { return g.current == "teardown"; }        // "the application is shutting down" (unit entities are then left to die with the process)
+    bool IsPlayerConnected(PlayerTypes p) override { return ctx->GetGame()->GetPlayer(p)->IsHuman(); }    // the one human is this process
+    // net sends of a single-player game are delivered to the local handler, as the exe does
+    void sendPlayerOption(PlayerOptionTypes e, bool b) override {           // sent by type hash, stored by index (CvPlayer::isOption)
+        int i = ctx->GetInfoTypeForHash((uint)e, true);
+        ctx->GetNetMessageHandler()->ResponsePlayerOption(active(), (PlayerOptionTypes)(i >= 0 ? i : e), b);
+    }
+    void sendPushMission(int unit, MissionTypes m, int d1, int d2, int flags, bool shift) override { ctx->GetNetMessageHandler()->ResponsePushMission(active(), unit, m, d1, d2, flags, shift); }
+    void PublishNewGameTurn(int turn) override { g.turn = turn; }
+    void GameplayTurnChanged(int turn) override { g.turn = turn; }
 };
+
+// ---- scenario: new game, one command, one turn, snapshots -----------------------------------------------------
+static int infoType(ICvGameContext1* ctx, const char* type) {
+    int i = ctx->GetInfoTypeForString(type, true);
+    if (i < 0) fail(std::string("unknown type ") + type);
+    return i;
+}
+
+// The setup screen's work: a single-player duel on the fixture map script, no city states, fixed civs and seeds.
+// Slots beyond the two players are closed; the DLL turns closed major slots into observers itself (CvGame::InitPlayers).
+static bool createGame(ICvGameContext1* ctx, Engine& engine, const char* mapScript, unsigned seed, std::string& err) {
+    ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Map, Players, PlotTypes... for the map script
+    ICvPreGame1* pre = ctx->GetPreGame();
+    pre->setGameType(GAME_SINGLE_PLAYER);
+    pre->setWorldSize((WorldSizeTypes)infoType(ctx, "WORLDSIZE_DUEL"), true);
+    pre->setGameSpeed((GameSpeedTypes)infoType(ctx, "GAMESPEED_STANDARD"));
+    pre->setEra((EraTypes)infoType(ctx, "ERA_ANCIENT"));
+    pre->setNumMinorCivs(0);
+    pre->setGameTurn(0);                                // a new game; CvGame::init derives the era's start turn from 0
+    pre->setCalendar(CALENDAR_DEFAULT);
+    HandicapTypes handicap = (HandicapTypes)infoType(ctx, "HANDICAP_PRINCE");
+    const char* civs[2][2] = { { "CIVILIZATION_ROME", "LEADER_AUGUSTUS" }, { "CIVILIZATION_GREECE", "LEADER_ALEXANDER" } };
+    for (int p = 0; p < 2; ++p) {
+        pre->setSlotStatus((PlayerTypes)p, p == 0 ? SS_TAKEN : SS_COMPUTER);
+        pre->setSlotClaim((PlayerTypes)p, SLOTCLAIM_ASSIGNED);
+        pre->setCivilization((PlayerTypes)p, (CivilizationTypes)infoType(ctx, civs[p][0]));
+        pre->setLeaderHead((PlayerTypes)p, (LeaderHeadTypes)infoType(ctx, civs[p][1]));
+        pre->setHandicap((PlayerTypes)p, handicap);
+        pre->setTeamType((PlayerTypes)p, (TeamTypes)p);
+    }
+    for (int p = 2; p < MAX_MAJOR_CIVS; ++p) pre->setSlotStatus((PlayerTypes)p, SS_CLOSED);
+    pre->setActivePlayer((PlayerTypes)0);
+    pre->setMapScriptName(mapScript);
+    pre->setMapRandomSeed(seed);
+    pre->setSyncRandomSeed(seed);
+    pre->setGameStarted(true);
+    if (!g.errMsg.empty()) { err = g.errMsg; return false; }
+    ICvGame1* game = ctx->GetGame();
+    game->Init(handicap);
+    if (!game->Init2()) { err = "ICvGame1::Init2 failed (map script?)"; return false; }
+    game->DoGameStarted();
+    return true;
+}
+
+static std::string typeName(ICvGameContext1* ctx, CivilizationTypes e) { ICvCivilizationInfo1* i = ctx->GetCivilizationInfo(e); return i ? i->GetType() : "NO_CIVILIZATION"; }
+static std::string typeName(ICvGameContext1* ctx, UnitTypes e) { ICvUnitInfo1* i = ctx->GetUnitInfo(e); return i ? i->GetType() : "NO_UNIT"; }
+
+struct ById { template <class T> bool operator()(T* a, T* b) const { return a->GetID() < b->GetID(); } };
+
+// Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
+static bool snapshot(ICvGameContext1* ctx, const char* name) {
+    ICvGame1* game = ctx->GetGame();
+    ICvMap1* map = ctx->GetMap();
+    std::string j = "{\"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
+    j += ", \"active_player\": " + num(game->GetActivePlayer());
+    char seed[32]; sprintf(seed, "%llu", game->GetRandomNumberGenerator()->GetSeed());
+    j += ",\n \"rng\": {\"jon\": " + std::string(seed) + "},\n \"players\": [";
+    bool first = true;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
+        if (!pl || !pl->IsEverAlive()) continue;
+        j += std::string(first ? "" : ",") + "\n  {\"id\": " + num(p) + ", \"civ\": " + jstr(typeName(ctx, pl->GetCivilizationType()));
+        j += std::string(", \"human\": ") + (pl->IsHuman() ? "true" : "false") + ", \"alive\": " + (pl->IsAlive() ? "true" : "false");
+        j += std::string(", \"turn_active\": ") + (pl->IsTurnActive() ? "true" : "false") + ", \"gold\": " + num(pl->GetGold()) + ", \"num_cities\": " + num(pl->GetNumCities());
+        std::vector<ICvCity1*> cities; int it = 0;
+        for (ICvCity1* c = pl->FirstCity(&it); c; c = pl->NextCity(&it)) cities.push_back(c);
+        std::sort(cities.begin(), cities.end(), ById());
+        j += ",\n   \"cities\": [";
+        for (size_t i = 0; i < cities.size(); ++i)
+            j += std::string(i ? ", " : "") + "{\"id\": " + num(cities[i]->GetID()) + ", \"name\": " + jstr(cities[i]->GetName()) + ", \"x\": " + num(cities[i]->GetX()) + ", \"y\": " + num(cities[i]->GetY()) + ", \"pop\": " + num(cities[i]->GetPopulation()) + "}";
+        std::vector<ICvUnit1*> units; it = 0;
+        for (ICvUnit1* u = pl->FirstUnit(&it); u; u = pl->NextUnit(&it)) units.push_back(u);
+        std::sort(units.begin(), units.end(), ById());
+        j += "],\n   \"units\": [";
+        for (size_t i = 0; i < units.size(); ++i)
+            j += std::string(i ? ", " : "") + "{\"id\": " + num(units[i]->GetID()) + ", \"type\": " + jstr(typeName(ctx, units[i]->GetUnitType())) + ", \"x\": " + num(units[i]->GetX()) + ", \"y\": " + num(units[i]->GetY()) + ", \"moves\": " + num(units[i]->MovesLeft()) + ", \"damage\": " + num(units[i]->GetDamage()) + "}";
+        j += "]}";
+        first = false;
+    }
+    unsigned long long h = 14695981039346656037ULL;    // FNV-1a over the plot fields the scenario can change
+    int w = map->GetGridWidth(), hgt = map->GetGridHeight(), land = 0, owned = 0;
+    for (int i = 0; i < w * hgt; ++i) {
+        ICvPlot1* pt = map->GetPlotByIndex(i);
+        int f[] = { pt->GetPlotType(), pt->GetTerrainType(), pt->GetFeatureType(), pt->GetOwner(), pt->GetImprovementType(), pt->GetRouteType(), pt->GetResourceType(), pt->GetNumUnits() };
+        for (size_t k = 0; k < sizeof f / sizeof *f; ++k) { h ^= (unsigned)f[k]; h *= 1099511628211ULL; }
+        land += !pt->IsWater(); owned += pt->GetOwner() != NO_PLAYER;
+    }
+    char hex[24]; sprintf(hex, "%016llx", h);
+    j += "],\n \"map\": {\"w\": " + num(w) + ", \"h\": " + num(hgt) + ", \"land\": " + num(land) + ", \"owned\": " + num(owned) + ", \"plots_hash\": \"" + hex + "\"}";
+    j += ",\n \"excluded\": [\"diplomacy\", \"religion\", \"policies\", \"techs\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\", \"map RNG\"]}\n";
+    std::string file = std::string("snap_") + name + ".json";
+    FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
+    if (!f) return false;
+    fwrite(j.data(), 1, j.size(), f);
+    fclose(f);
+    g.snapshots.push_back(file);
+    return true;
+}
+
+static bool validate(ICvGameContext1* ctx, std::string& err) {
+    ICvGame1* game = ctx->GetGame();
+    ICvMap1* map = ctx->GetMap();
+    int w = map->GetGridWidth(), h = map->GetGridHeight();
+    if (w <= 0 || h <= 0 || map->NumPlots() != w * h) { err = "map grid " + num(w) + "x" + num(h) + " with " + num(map->NumPlots()) + " plots"; return false; }
+    if (!game->IsFinalInitialized()) { err = "game is not final-initialized"; return false; }
+    int majors = 0, humans = 0;
+    for (int p = 0; p < MAX_MAJOR_CIVS; ++p) {
+        ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
+        if (!pl->IsAlive()) continue;
+        ++majors; humans += pl->IsHuman();
+        int it = 0;
+        if (!pl->FirstUnit(&it) && !pl->GetNumCities()) { err = "player " + num(p) + " is alive with no unit and no city"; return false; }
+    }
+    if (!majors || !humans) { err = num(majors) + " majors alive, " + num(humans) + " human"; return false; }
+    g.turn = game->GetGameTurn();
+    g.alive = majors;
+    return true;
+}
+
+// Neighbours in the same row are adjacent whatever the hex row offset; try them first.
+static ICvPlot1* neighbour(ICvMap1* map, int x, int y, int d) {
+    static const int odd[6][2] = { {1,0}, {-1,0}, {0,1}, {1,1}, {0,-1}, {1,-1} }, even[6][2] = { {1,0}, {-1,0}, {-1,1}, {0,1}, {-1,-1}, {0,-1} };
+    const int* o = (y & 1) ? odd[d] : even[d];
+    return map->GetPlot(x + o[0], y + o[1]);
+}
+
+// One real command: the human's first combat unit moves one plot, through the net message handler like the UI's
+// order would arrive. Moving the settler is avoided so the capital site stays the scenario's.
+static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
+    ICvGame1* game = ctx->GetGame();
+    ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
+    if (!human->IsTurnActive()) { err = "human player is not turn-active"; return false; }
+    ICvUnit1* unit = NULL; ICvPlot1* to = NULL; int it = 0;
+    for (ICvUnit1* u = human->FirstUnit(&it); u && !to; u = human->NextUnit(&it)) {
+        if (!u->IsCombatUnit() || u->MovesLeft() <= 0) continue;
+        for (int d = 0; d < 6 && !to; ++d) {
+            ICvPlot1* p = neighbour(ctx->GetMap(), u->GetX(), u->GetY(), d);
+            if (p && !p->IsWater() && u->CanMoveInto(p)) { to = p; unit = u; }
+        }
+    }
+    if (!to) { err = "no combat unit with a legal land move"; return false; }
+    int id = unit->GetID(), x0 = unit->GetX(), y0 = unit->GetY(), moves0 = unit->MovesLeft(), tx, ty;
+    to->GetPosition(tx, ty);
+    printf("command: unit %d %s at (%d,%d) moves %d -> (%d,%d)\n", id, typeName(ctx, unit->GetUnitType()).c_str(), x0, y0, moves0, tx, ty);
+    ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), id, (MissionTypes)infoType(ctx, "MISSION_MOVE_TO"), tx, ty, 0, false);
+    for (int i = 0; i < 200 && human->GetUnit(id) && human->GetUnit(id)->IsBusy(); ++i) game->Update();   // the mission timer counts down per frame
+    ICvUnit1* u = human->GetUnit(id);
+    if (!u) { err = "unit vanished after the move order"; return false; }
+    printf("command: unit %d now at (%d,%d) moves %d\n", id, u->GetX(), u->GetY(), u->MovesLeft());
+    if (u->GetX() != tx || u->GetY() != ty) { err = "unit did not reach (" + num(tx) + "," + num(ty) + "): at (" + num(u->GetX()) + "," + num(u->GetY()) + ")"; return false; }
+    if (u->MovesLeft() >= moves0) { err = "moves left did not decrease: " + num(moves0) + " -> " + num(u->MovesLeft()); return false; }
+    g.movedUnit = id; g.movesAfterCommand = u->MovesLeft();
+    return true;
+}
+
+// A full turn: the human's TurnComplete, then frames until the next game turn has started and the human is
+// active again (every AI and the barbarians have taken their turn in between).
+static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
+    ICvGame1* game = ctx->GetGame();
+    ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
+    int start = game->GetGameTurn();
+    DWORD t0 = GetTickCount();
+    int frames = 0, presses = 0, skips = 0, unready0 = engine.unready;
+    // The scripted human does what the UI lets a player do: every unit still awaiting orders gets the unit panel's
+    // "Skip Turn" (MISSION_SKIP through the net message handler); once the DLL reports canEndTurn - computed by
+    // UpdateTestEndTurn, which the exe calls every frame - the End Turn button issues CONTROL_ENDTURN (ActionInfoPanel.lua).
+    char press[64];
+    sprintf(press, "Game.DoControl(%d)", infoType(ctx, "CONTROL_ENDTURN"));
+    MissionTypes skip = (MissionTypes)infoType(ctx, "MISSION_SKIP");
+    for (; frames < 100000 && GetTickCount() - t0 < 300000; ++frames) {
+        game->UpdateTestEndTurn();
+        if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()]) {
+            if (engine.ui.endTurn) {
+                if (luaL_dostring(engine.script.state(), press)) { err = std::string("lua: ") + lua_tostring(engine.script.L, -1); return false; }
+                ++presses;
+            } else {
+                int it = 0;
+                for (ICvUnit1* u = human->FirstUnit(&it); u; u = human->NextUnit(&it))
+                    if (u->ReadyToSelect() && !u->IsBusy()) { ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), u->GetID(), skip, -1, -1, 0, false); ++skips; break; }
+            }
+            if (presses + skips > 1000) { err = "the human cannot end the turn: " + num(skips) + " skips, " + num(presses) + " presses"; break; }
+        }
+        game->Update();
+        if (!g.errMsg.empty()) { err = "stopped after a failure"; return false; }
+        if (game->GetGameTurn() > start && human->IsTurnActive()) break;
+    }
+    printf("turn: %d -> %d after %d frames, %lu ms; %d units skipped, end turn pressed %d times, %d cancelled by the game\n",
+           start, game->GetGameTurn(), frames, GetTickCount() - t0, skips, presses, engine.unready - unready0);
+    if (game->GetGameTurn() != start + 1 || !human->IsTurnActive()) {
+        char q[200]; sprintf(q, "print('blocking', Players[%d]:GetEndTurnBlockingType(), 'busy', Players[%d]:HasBusyUnit())", human->GetID(), human->GetID());
+        if (luaL_dostring(engine.script.state(), q)) printf("lua: %s\n", lua_tostring(engine.script.L, -1));
+        printf("turn: units needing AI update %d, busy %d, turn complete flag %d, can end turn %d, active %d\n", human->HasUnitsThatNeedAIUpdate(), human->HasBusyUnitOrCity(), engine.turnComplete[human->GetID()], engine.ui.endTurn, game->GetNumGameTurnActive());
+        if (err.empty()) err = "turn did not complete: turn " + num(game->GetGameTurn()) + ", human active " + num(human->IsTurnActive());
+        return false;
+    }
+    if (g.movedUnit >= 0) {
+        ICvUnit1* u = human->GetUnit(g.movedUnit);
+        if (!u) { err = "moved unit is gone after the turn"; return false; }
+        if (u->MovesLeft() <= g.movesAfterCommand) { err = "moves were not restored: " + num(u->MovesLeft()); return false; }
+    }
+    g.turn = game->GetGameTurn();
+    return true;
+}
 
 typedef ICvGameContext1* (*GetContext)();
 
@@ -266,6 +634,7 @@ int main(int argc, char** argv) {
     if (!Localization::Initialize(icu.c_str(), text, "Languages", "en_US", false)) { stageEnd(false, "Localization::Initialize failed"); return 2; }
     Engine engine;
     engine.db = &db;
+    engine.ctx = ctx;
     engine.cache = out + "\\";
     if (!ctx->SetDLLIFace(&engine)) { stageEnd(false, "SetDLLIFace failed"); return 2; }
     ctx->SetGameDatabase(&db);
@@ -284,24 +653,19 @@ int main(int argc, char** argv) {
     if (inject == "crash") *(volatile int*)0 = 0;
     bool go = stageEnd(ok, ok ? "" : "CacheGameDatabaseData / PerformDatabasePostProcessing failed");
 
-    // ---- create | load
-    if (go && mode != "init") {
-        std::string err;
-        if (mode == "load") {
-            stageBegin("load");
-            go = stageEnd(loadSave(ctx, g.arg("save"), err), err);
-        } else {
-            stageBegin("create");
-            go = stageEnd(false, "new game creation is not implemented yet");     // ponytail: next milestone
-        }
-    }
-    // ---- validate, command, turn, snapshot: next milestone
-    if (go && mode != "init") {
-        stageBegin("validate");
+    // ---- create | load -> validate -> command -> turn -> snapshot
+    std::string err;
+    if (go && mode == "load") { stageBegin("load"); go = stageEnd(loadSave(ctx, g.arg("save"), err), err); }
+    if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
+    if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
+    if (go && turns > 0) {
+        // the first frames start turn 1 and activate the human (CvGame::doTurn); the command needs an active player
+        for (int i = 0; i < 1000 && !ctx->GetGame()->GetPlayer(ctx->GetGame()->GetActivePlayer())->IsTurnActive(); ++i) ctx->GetGame()->Update();
         g.turn = ctx->GetGame()->GetGameTurn();
-        g.alive = ctx->GetGame()->CountHumanPlayersAlive();
-        go = stageEnd(ctx->GetMap()->GetGridWidth() > 0 && ctx->GetMap()->GetGridHeight() > 0, "map grid is empty");
+        if (command == "move") { stageBegin("command"); go = stageEnd(moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
+        for (int t = 0; go && t < turns; ++t) { stageBegin("turn"); go = stageEnd(playTurn(ctx, engine, err), err); }
     }
+    if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
 
     // ---- teardown
     stageBegin("teardown");
