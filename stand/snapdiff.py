@@ -43,31 +43,40 @@ def first_diff(a, b, path=''):
     return None if a == b else (path, a, b)
 
 
-def get_path(value, path):
-    """Exact dotted path with [index] or [id=integer] selectors; never evaluate input."""
+def _resolve_path(value, path):
+    """Return value and structural path; ID selectors resolve to indices in this snapshot."""
+    if not isinstance(path, str):
+        raise ValueError(f'invalid field path: {path!r}')
     tokens = re.findall(r'(?:^|\.)([^.\[\]]+)|\[(\d+|id=-?\d+)\]', path)
     rebuilt = ''
     for key, selector in tokens:
         rebuilt += ('.' if rebuilt else '') + key if key else f'[{selector}]'
     if not tokens or rebuilt != path:
-        raise ValueError(f'invalid required field path: {path!r}')
+        raise ValueError(f'invalid field path: {path!r}')
+    normalized = ''
     for key, selector in tokens:
         if key:
-            if not isinstance(value, dict) or key not in value:
-                return MISSING
-            value = value[key]
-        elif selector.startswith('id='):
-            if not isinstance(value, list):
-                return MISSING
-            matches = [item for item in value if isinstance(item, dict) and type(item.get('id')) is int and item['id'] == int(selector[3:])]
-            if len(matches) != 1:
-                return MISSING
-            value = matches[0]
+            normalized += ('.' if normalized else '') + key
+            value = value.get(key, MISSING) if isinstance(value, dict) else MISSING
         else:
-            if not isinstance(value, list) or int(selector) >= len(value):
-                return MISSING
-            value = value[int(selector)]
-    return value
+            if selector.startswith('id='):
+                matches = [i for i, item in enumerate(value)
+                           if isinstance(item, dict) and type(item.get('id')) is int and item['id'] == int(selector[3:])
+                           ] if isinstance(value, list) else []
+                if len(matches) > 1:
+                    raise ValueError(f'ambiguous ID selector in field path: {path!r}')
+                if matches:
+                    selector = str(matches[0])
+            else:
+                selector = str(int(selector))
+            normalized += f'[{selector}]'
+            value = value[int(selector)] if isinstance(value, list) and selector.isdigit() and int(selector) < len(value) else MISSING
+    return value, normalized
+
+
+def get_path(value, path):
+    """Exact dotted path with [index] or [id=integer] selectors; never evaluate input."""
+    return _resolve_path(value, path)[0]
 
 
 def _overlap(a, b):
@@ -101,7 +110,7 @@ def compare_required(actual, reference, required_fields):
         unavailable = False
         values = []
         for label, snapshot in (('actual', actual), ('reference', reference)):
-            value = get_path(snapshot, path)
+            value, normalized_path = _resolve_path(snapshot, path)
             values.append(value)
             if value is MISSING or value is None:
                 problems.append(f'{path}: {label} required field is missing or null')
@@ -111,8 +120,14 @@ def compare_required(actual, reference, required_fields):
                 unavailable = True
             missing = get_path(snapshot, 'diagnostics.coverage.missing')
             if isinstance(missing, dict):
-                for gap in sorted(missing):
-                    if _overlap(path, gap):
+                for gap in sorted(missing, key=str):
+                    try:
+                        _, normalized_gap = _resolve_path(snapshot, gap)
+                    except ValueError as error:
+                        problems.append(f'{path}: {label} invalid coverage path {gap!r}: {error}')
+                        unavailable = True
+                        continue
+                    if _overlap(normalized_path, normalized_gap):
                         problems.append(f'{path}: {label} coverage missing {gap}: {missing[gap]}')
                         unavailable = True
         if not unavailable:

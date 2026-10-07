@@ -76,6 +76,34 @@ class Diagnostics(unittest.TestCase):
                 snapdiff.get_path(a, bad)
         self.assertTrue(snapdiff.compare_required(a, a, ['volatile.state_hash_game']))
 
+    def test_coverage_indices_and_ids_cannot_bypass_each_other(self):
+        for required, gap in [('[0]', '[id=26]'), ('[id=26]', '[0]')]:
+            a, b = snapshot(), snapshot()
+            path = f'diagnostics.ai.players{required}.grand_strategy'
+            b['diagnostics']['coverage']['missing'][f'diagnostics.ai.players{gap}.grand_strategy'] = 'getter absent'
+            problems = snapdiff.compare_required(a, b, [path])
+            self.assertTrue(any('reference coverage missing' in problem for problem in problems), problems)
+            self.assertEqual(snapdiff.compare_required(a, b, ['diagnostics.options']), [])
+
+    def test_coverage_selectors_resolve_separately_in_each_snapshot(self):
+        a, b = snapshot(), snapshot()
+        extra = copy.deepcopy(b['diagnostics']['ai']['players'][0])
+        extra['id'] = 27
+        b['diagnostics']['ai']['players'].insert(0, extra)
+        path = 'diagnostics.ai.players[id=26].grand_strategy'
+        b['diagnostics']['coverage']['missing']['diagnostics.ai.players[1].grand_strategy'] = 'getter absent'
+        self.assertTrue(snapdiff.compare_required(a, b, [path]))
+        del b['diagnostics']['coverage']['missing']['diagnostics.ai.players[1].grand_strategy']
+        b['diagnostics']['coverage']['missing']['diagnostics.ai.players[0].grand_strategy'] = 'another player'
+        self.assertEqual(snapdiff.compare_required(a, b, [path]), [])
+
+    def test_malformed_coverage_paths_are_rejected_explicitly(self):
+        for gap in ('diagnostics..rng', 'diagnostics.ai.players[id=26', 'diagnostics.ai.players[-1]', 3):
+            a, b = snapshot(), snapshot()
+            b['diagnostics']['coverage']['missing'][gap] = 'getter absent'
+            problems = snapdiff.compare_required(a, b, ['diagnostics.options'])
+            self.assertTrue(any('reference invalid coverage path' in problem for problem in problems), problems)
+
 
 if __name__ == '__main__':
     unittest.main()
