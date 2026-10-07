@@ -1,4 +1,4 @@
-# civ5-runtime (P2.3)
+# civ5-runtime (P2.4)
 
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
@@ -120,6 +120,46 @@ checked through close. Once building starts, its progress replaces the moved wor
 movement-restoration check, since continued construction spends its restored movement.
 Existing scenarios require no work diagnostics unless they use build.
 
+P2.4 adds explicit unit melee attacks and the two supported first-level promotions:
+
+```text
+7 0 human_active 0 1002 attack 3 5 63:1012
+8 0 human_active 0 1002 promote -1 -1 PROMOTION_SHOCK_1
+```
+
+These are wire examples; actual turns, positions, readiness and IDs come from snapshots.
+Attack names the exact target player and unit. The host requires an adjacent, currently
+visible enemy melee unit at war and never declares war. Promotion supports only
+`PROMOTION_SHOCK_1` and `PROMOTION_DRILL_1`. The driver refuses absent actors/targets,
+wrong target coordinates, exhausted attackers, unavailable promotions and already owned
+promotions before dispatch; remaining game legality belongs to the real handlers.
+
+Sessions containing either action require additive `diagnostics.combat` version 1 and
+explicit valid coverage. Its two promotion descriptors have unique numeric IDs, and its
+living unit identities must exactly match root `players[].units`. Root damage, positions
+and movement are combined with maximum HP, experience, level, readiness, owned promotion
+IDs and the combat flag. Missing, malformed, duplicate, unavailable or stuck combat state
+fails. Earlier scenarios do not require combat diagnostics.
+
+Attack requires a new `last_event` sequence naming the exact actor, target, plot and turn,
+with the engine callback phase and unit melee flags. The callback runs before combat is
+resolved: each final damage must equal prior damage plus the opposing inflicted damage,
+then agree with the actual surviving unit's HP or prove a lethal participant is absent.
+At least one HP effect is necessary. A surviving attacker must spend movement; the advance
+flag permits entering the target plot only when its defender dies. A surviving defender
+keeps that plot. The last event cannot silently disappear or change under the same sequence,
+and checkpoints/close cannot undo HP effects. End-turn healing and later battles can change HP.
+
+Promotion requires exactly the selected new owned ID, exactly one additional level,
+unchanged experience/position/movement and no extra damage; VP can heal on promotion.
+The resulting ownership and level remain checked through later acknowledgments and close.
+Verified combat deaths retain earlier training/promotion completion and remove movement
+restoration requirements for that concrete unit. They cannot reappear later. A newly observed
+unit melee event can also prove a human unit's death during End Turn. Only the latest event
+is available here: an unrelated event cannot explain a missing human unit, so ambiguous
+deaths fail. Unrelated AI unit upgrades, disbands and deaths do not erase human completion
+proofs or require a generic combat history interpreter.
+
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
@@ -148,6 +188,9 @@ completion until a later building finishes and reject replacement of incomplete 
 Worker/Farm checks cover a displaced spawn, an existing same-type unit, repeated training,
 missing/ambiguous spawns, unfinished replacement, strict work fields, progress stalls,
 immediate and normal Farm completion, and loss of either completion proof through close.
+Combat checks cover surviving and lethal attacks, both supported promotions, real state
+changes versus no-ops, exact event/participant identity, unavailable/malformed diagnostics,
+stale or replaced event evidence, stuck combat, retained ownership and trained-unit death.
 Existing protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
 

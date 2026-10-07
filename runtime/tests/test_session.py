@@ -61,6 +61,14 @@ WORKER_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
 12 3 human_active 0 -1 end_turn -1 -1 -
 13 4 human_active 0 -1 checkpoint -1 -1 completed
 '''
+COMBAT_ACTIONS = '''1 0 human_active 0 1002 move 3 5 -
+2 0 human_active 0 1002 attack 4 4 63:1012
+3 0 human_active 0 -1 checkpoint -1 -1 after_attack
+4 0 human_active 0 1002 promote -1 -1 PROMOTION_SHOCK_1
+5 0 human_active 0 -1 checkpoint -1 -1 after_promotion
+6 0 human_active 0 -1 end_turn -1 -1 -
+7 1 human_active 0 -1 checkpoint -1 -1 after_combat_turn
+'''
 
 
 def alive(pid):
@@ -114,6 +122,184 @@ class SessionTests(unittest.TestCase):
         completed = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': fault},
                                    capture_output=True, text=True, timeout=8)
         return out, completed, json.loads((out / 'session_result.json').read_text())
+
+    def test_combat_and_promotion_exact_effects(self):
+        for fault in ('combat_pass', 'combat_defender_dies', 'combat_end_death'):
+            for promotion in ('PROMOTION_SHOCK_1', 'PROMOTION_DRILL_1'):
+                with self.subTest(fault=fault, promotion=promotion):
+                    out, result, record = self.invoke_mutation(
+                        f'{fault}_{promotion}', COMBAT_ACTIONS.replace('PROMOTION_SHOCK_1', promotion), 'False', 'pass', fault)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(record['status'], 'pass')
+                    attacked = json.loads((out / 'snap_step_2.json').read_text())
+                    event = attacked['diagnostics']['combat']['last_event']
+                    self.assertEqual((event['attacker']['id'], event['defender']['id'], event['seq']), (1002, 1012, 1))
+                    promoted = json.loads((out / 'snap_step_4.json').read_text())
+                    warrior = next(u for u in promoted['diagnostics']['combat']['units'] if u['id'] == 1002)
+                    self.assertEqual(warrior['level'], 2)
+                    self.assertIn(10 if promotion.endswith('SHOCK_1') else 20, warrior['promotions'])
+                    requests = [json.loads(line) for line in (out / 'received.jsonl').read_text().splitlines()]
+                    self.assertEqual(requests[1], '1 2 0 human_active 0 1002 attack 4 4 63:1012')
+
+    def test_combat_death_retains_training_and_clears_move_requirement(self):
+        actions = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 train 3 4 UNIT_WARRIOR
+3 0 human_active 0 -1 end_turn -1 -1 -
+4 1 human_active 0 -1 end_turn -1 -1 -
+5 2 human_active 0 2001 move 4 5 -
+6 2 human_active 0 2001 attack 4 4 63:1012
+7 2 human_active 0 -1 checkpoint -1 -1 after_death
+8 2 human_active 0 -1 end_turn -1 -1 -
+9 3 human_active 0 -1 checkpoint -1 -1 still_completed
+'''
+        out, result, record = self.invoke('combat_attacker_dies', actions)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        trained = json.loads((out / 'snap_step_4.json').read_text())
+        self.assertIn(2001, [u['id'] for u in trained['players'][0]['units']])
+        final = json.loads((out / 'snap_final.json').read_text())
+        self.assertNotIn(2001, [u['id'] for u in final['players'][0]['units']])
+        for name, seq, mutation in (
+            ('nonlethal', 6, "data['diagnostics']['combat']['last_event'].update(defender_inflicts=20, attacker_final_damage=20)"),
+            ('resurrected', 7, "data['players'][0]['units'].append(dict(id=2001,type='UNIT_WARRIOR',x=4,y=5,moves=0,damage=0)); data['diagnostics']['combat']['units'].append(dict(player=0,id=2001,max_hp=100,experience100=500,level=1,promotion_ready=True,in_combat=False,promotions=[99]))"),
+        ):
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('death_' + name, actions, f'seq == {seq}', mutation, 'combat_attacker_dies')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_combat_schema_requires_available_complete_identity(self):
+        cases = {
+            'absent': "del data['diagnostics']['combat']",
+            'coverage_absent': "del data['diagnostics']['coverage']['missing']",
+            'coverage_ancestor': "data['diagnostics']['coverage']['missing']['diagnostics'] = 'unavailable'",
+            'coverage_field': "data['diagnostics']['coverage']['missing']['diagnostics.combat.units'] = 'unavailable'",
+            'version': "data['diagnostics']['combat']['version'] = 2",
+            'types_absent': "del data['diagnostics']['combat']['promotion_types']",
+            'type_missing': "data['diagnostics']['combat']['promotion_types'].pop()",
+            'type_ambiguous': "data['diagnostics']['combat']['promotion_types'][1]['id'] = 10",
+            'type_unknown': "data['diagnostics']['combat']['promotion_types'][1]['type'] = 'PROMOTION_MEDIC'",
+            'unit_missing': "data['diagnostics']['combat']['units'].pop()",
+            'unit_duplicate': "data['diagnostics']['combat']['units'].append(data['diagnostics']['combat']['units'][0])",
+            'unit_owner': "data['diagnostics']['combat']['units'][1]['player'] = 1",
+            'unit_hp': "data['diagnostics']['combat']['units'][1]['max_hp'] = 0",
+            'unit_xp': "data['diagnostics']['combat']['units'][1]['experience100'] = -1",
+            'unit_level': "data['diagnostics']['combat']['units'][1]['level'] = 0",
+            'unit_ready': "data['diagnostics']['combat']['units'][1]['promotion_ready'] = 1",
+            'unit_combat': "data['diagnostics']['combat']['units'][1]['in_combat'] = True",
+            'unit_promotions': "data['diagnostics']['combat']['units'][1]['promotions'] = [99,99]",
+            'unit_damage_absent': "del data['players'][0]['units'][1]['damage']",
+            'unit_damage_negative': "data['players'][0]['units'][1]['damage'] = -1",
+            'unit_dead_still_living': "data['players'][0]['units'][1]['damage'] = 100",
+            'event_absent': "del data['diagnostics']['combat']['last_event']",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('combat_schema_' + name, COMBAT_ACTIONS, 'seq == 0', mutation, 'combat_pass')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertFalse((out / 'received.jsonl').exists())
+
+    def test_attack_requires_exact_new_event_and_resolved_hp(self):
+        cases = {
+            'event_none': "data['diagnostics']['combat']['last_event'] = None",
+            'event_seq': "data['diagnostics']['combat']['last_event']['seq'] = 0",
+            'event_turn': "data['diagnostics']['combat']['last_event']['turn'] = 1",
+            'event_phase': "data['diagnostics']['combat']['last_event']['phase'] = 'after_combat'",
+            'event_actor': "data['diagnostics']['combat']['last_event']['attacker']['id'] = 1001",
+            'event_target': "data['diagnostics']['combat']['last_event']['defender']['id'] = 1001",
+            'event_owner': "data['diagnostics']['combat']['last_event']['defender']['player'] = 0",
+            'event_city': "data['diagnostics']['combat']['last_event']['attacker']['kind'] = 'city'",
+            'event_xy': "data['diagnostics']['combat']['last_event']['plot']['x'] = 5",
+            'event_ranged': "data['diagnostics']['combat']['last_event']['ranged'] = True",
+            'event_retaliates': "data['diagnostics']['combat']['last_event']['defender_retaliates'] = False",
+            'event_inflicts': "data['diagnostics']['combat']['last_event']['attacker_inflicts'] += 1",
+            'event_final': "data['diagnostics']['combat']['last_event']['attacker_final_damage'] += 1",
+            'noop': "data['diagnostics']['combat']['last_event'].update(attacker_inflicts=0,defender_inflicts=0,attacker_final_damage=0,defender_final_damage=0); data['players'][0]['units'][1]['damage']=0; data['players'][1]['units'][0]['damage']=0",
+            'wrong_hp': "data['players'][0]['units'][1]['damage'] = 1",
+            'no_spend': "data['players'][0]['units'][1]['moves'] = 60",
+            'wrong_position': "data['players'][0]['units'][1]['x'] = 9",
+            'xp_lost': "data['diagnostics']['combat']['units'][1]['experience100'] = -1",
+            'stuck': "data['diagnostics']['combat']['units'][1]['in_combat'] = True",
+            'false_death': "data['players'][0]['units'].pop(); data['diagnostics']['combat']['units'].pop(1)",
+            'other_death': "data['players'][0]['units'].pop(0); data['diagnostics']['combat']['units'].pop(0)",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('combat_effect_' + name, COMBAT_ACTIONS, 'seq == 2', mutation, 'combat_pass')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 2)
+
+    def test_combat_event_and_hp_evidence_survives_checkpoints_and_close(self):
+        cases = (
+            ('lost_event', 3, "data['diagnostics']['combat']['last_event'] = None"),
+            ('changed_event', 3, "data['diagnostics']['combat']['last_event']['attacker_inflicts'] += 1"),
+            ('invented_event', 3, "data['diagnostics']['combat']['last_event']['seq'] += 1"),
+            ('lost_hp', 3, "data['players'][0]['units'][1]['damage'] = 0"),
+            ('lost_defender_hp', 3, "data['players'][1]['units'][0]['damage'] = 0"),
+            ('close_event', 8, "data['diagnostics']['combat']['last_event'] = None"),
+            ('close_identity', 8, "data['players'][0]['units'][1]['type'] = 'UNIT_SCOUT'"),
+        )
+        for name, seq, mutation in cases:
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('combat_retained_' + name, COMBAT_ACTIONS, f'seq == {seq}', mutation, 'combat_pass')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_promotion_requires_exact_effect_and_retains_ownership(self):
+        cases = (
+            ('no_owned', 4, "data['diagnostics']['combat']['units'][1]['promotions'] = [99]"),
+            ('wrong_owned', 4, "data['diagnostics']['combat']['units'][1]['promotions'] = [99,20]"),
+            ('extra_owned', 4, "data['diagnostics']['combat']['units'][1]['promotions'].append(20)"),
+            ('old_lost', 4, "data['diagnostics']['combat']['units'][1]['promotions'] = [10]"),
+            ('no_level', 4, "data['diagnostics']['combat']['units'][1]['level'] = 1"),
+            ('extra_level', 4, "data['diagnostics']['combat']['units'][1]['level'] = 3"),
+            ('xp_changed', 4, "data['diagnostics']['combat']['units'][1]['experience100'] += 1"),
+            ('damage_increased', 4, "data['players'][0]['units'][1]['damage'] = 21"),
+            ('position_changed', 4, "data['players'][0]['units'][1]['x'] = 4"),
+            ('movement_changed', 4, "data['players'][0]['units'][1]['moves'] = 1"),
+            ('descriptor_changed', 4, "data['diagnostics']['combat']['promotion_types'][0]['id'] = 11"),
+            ('lost_later', 5, "data['diagnostics']['combat']['units'][1]['promotions'] = [99]"),
+            ('lost_close', 8, "data['diagnostics']['combat']['units'][1]['promotions'] = [99]"),
+            ('level_close', 8, "data['diagnostics']['combat']['units'][1]['level'] = 1"),
+        )
+        for name, seq, mutation in cases:
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('promotion_' + name, COMBAT_ACTIONS, f'seq == {seq}', mutation, 'combat_pass')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_combat_and_promotion_preflight(self):
+        for name, actions, count in (
+            ('not_ready', '1 0 human_active 0 1002 promote -1 -1 PROMOTION_SHOCK_1\n', 0),
+            ('target_absent', '1 0 human_active 0 1002 attack 4 4 63:777\n', 0),
+            ('target_wrong_xy', '1 0 human_active 0 1002 attack 5 4 63:1012\n', 0),
+            ('actor_absent', '1 0 human_active 0 777 attack 4 4 63:1012\n', 0),
+            ('no_moves', '1 0 human_active 0 1002 skip -1 -1 -\n2 0 human_active 0 1002 attack 4 4 63:1012\n', 1),
+            ('already_owned', COMBAT_ACTIONS[:COMBAT_ACTIONS.index('5 0')] + '5 0 human_active 0 1002 promote -1 -1 PROMOTION_SHOCK_1\n', 4),
+        ):
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('combat_preflight_' + name, actions, 'False', 'pass', 'combat_pass')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                received = out / 'received.jsonl'
+                self.assertEqual(len(received.read_text().splitlines()) if received.exists() else 0, count)
+
+    def test_combat_wire_rejects_ambiguous_or_unsupported_selectors(self):
+        actions = ['1 0 human_active 0 1002 attack 4 4 ' + target + '\n'
+                   for target in ('63', '63:1:2', '64:1012', '-1:1012', '0:1001', '63:-1', '63:2147483648', '63:+1012')]
+        actions += ['1 0 human_active 0 1002 promote -1 -1 ' + symbol + '\n'
+                    for symbol in ('PROMOTION_SHOCK_2', 'PROMOTION_MEDIC', '-', 'promotion_shock_1')]
+        for index, action in enumerate(actions):
+            with self.subTest(action=action):
+                out, result, record = self.invoke('invalid_combat_wire_' + str(index), action)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertFalse((out / 'received.jsonl').exists())
 
     def test_worker_training_and_farm_completion(self):
         for fault in ('worker_pass', 'worker_existing', 'worker_instant', 'worker_zero_time', 'city_second'):

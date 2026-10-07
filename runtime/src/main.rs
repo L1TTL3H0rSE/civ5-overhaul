@@ -151,6 +151,10 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
                 && valid_symbol(fields[8], "UNIT_") => (),
             "build" if action.unit >= 0 && action.x >= 0 && action.y >= 0
                 && fields[8] == "BUILD_FARM" => (),
+            "attack" if action.unit >= 0 && action.x >= 0 && action.y >= 0
+                && attack_target(fields[8]).is_ok_and(|(player, _)| player != action.player) => (),
+            "promote" if action.unit >= 0 && action.x == -1 && action.y == -1
+                && supported_promotion(fields[8]) => (),
             "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
             "checkpoint" if action.unit == -1 && action.x == -1 && action.y == -1
                 && !fields[8].is_empty() && fields[8].len() <= 48
@@ -166,6 +170,21 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
 fn valid_symbol(value: &str, prefix: &str) -> bool {
     value.starts_with(prefix) && value.len() > prefix.len() && value.len() <= 96
         && value.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+}
+
+fn supported_promotion(value: &str) -> bool {
+    matches!(value, "PROMOTION_SHOCK_1" | "PROMOTION_DRILL_1")
+}
+
+fn attack_target(value: &str) -> Result<(i64, i64)> {
+    let (player, unit) = value.split_once(':').ok_or("attack requires player:unit target")?;
+    if player.is_empty() || unit.is_empty() || !player.bytes().chain(unit.bytes()).all(|b| b.is_ascii_digit()) {
+        return Err("invalid attack target".into());
+    }
+    let player = player.parse::<i32>().map(i64::from).map_err(|_| "invalid target player")?;
+    let unit = unit.parse::<i32>().map(i64::from).map_err(|_| "invalid target unit")?;
+    if !(0..64).contains(&player) { return Err("invalid target player".into()); }
+    Ok((player, unit))
 }
 
 #[derive(Deserialize)]
@@ -395,17 +414,203 @@ fn unit_types(state: &State, player_id: i64) -> Result<BTreeMap<i64, String>> {
     Ok(result)
 }
 
+type UnitKey = (i64, i64);
+
+struct CombatUnit {
+    kind: String, xy: (i64, i64), moves: i64, damage: i64, max_hp: i64,
+    experience100: i64, level: i64, ready: bool, promotions: BTreeSet<i64>,
+}
+
+struct Combat {
+    types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value,
+}
+
+fn combat(state: &State) -> Result<Combat> {
+    let coverage = &state.data["diagnostics"]["coverage"];
+    let observed = coverage["observed"].as_array().ok_or("missing combat coverage observations")?;
+    let missing = coverage["missing"].as_object().ok_or("missing combat coverage gaps")?;
+    if observed.iter().any(|v| !v.as_str().is_some_and(|s| !s.is_empty()))
+        || missing.iter().any(|(path, why)| path.is_empty() || !why.as_str().is_some_and(|s| !s.is_empty()))
+        || missing.keys().any(|path| path == "diagnostics" || path == "diagnostics.combat"
+            || path.starts_with("diagnostics.combat.") || path.starts_with("diagnostics.combat[")) {
+        return Err("invalid/unavailable combat coverage".into());
+    }
+    let value = &state.data["diagnostics"]["combat"];
+    if integer(value, "version")? != 1 { return Err("invalid combat version".into()); }
+    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(),
+        event: value.get("last_event").ok_or("missing last combat event")?.clone() };
+    let mut ids = BTreeSet::new();
+    for item in value["promotion_types"].as_array().ok_or("missing promotion types")? {
+        let kind = item["type"].as_str().filter(|s| supported_promotion(s)).ok_or("unsupported promotion descriptor")?;
+        let id = integer(item, "id")?;
+        if id < 0 || !ids.insert(id) || result.types.insert(kind.into(), id).is_some() {
+            return Err("invalid/duplicate promotion descriptor".into());
+        }
+    }
+    if result.types.len() != 2 { return Err("missing supported promotion descriptor".into()); }
+    let mut roots = BTreeSet::new();
+    let mut players = BTreeSet::new();
+    for p in state.data["players"].as_array().ok_or("missing combat root players")? {
+        let player = integer(p, "id")?;
+        if !(0..64).contains(&player) || !players.insert(player) { return Err("invalid/duplicate combat player".into()); }
+        for id in unit_types(state, player)?.keys() { roots.insert((player, *id)); }
+    }
+    for item in value["units"].as_array().ok_or("missing combat units")? {
+        let key = (integer(item, "player")?, integer(item, "id")?);
+        let root = unit(state, key.0, key.1)?;
+        let mut parsed = CombatUnit { kind: root["type"].as_str().ok_or("missing combat unit type")?.into(),
+            xy: (integer(root, "x")?, integer(root, "y")?), moves: integer(root, "moves")?, damage: integer(root, "damage")?,
+            max_hp: integer(item, "max_hp")?, experience100: integer(item, "experience100")?, level: integer(item, "level")?,
+            ready: item["promotion_ready"].as_bool().ok_or("invalid promotion readiness")?, promotions: BTreeSet::new() };
+        for id in item["promotions"].as_array().ok_or("missing owned promotions")? {
+            let id = id.as_i64().filter(|id| *id >= 0).ok_or("invalid owned promotion")?;
+            if !parsed.promotions.insert(id) { return Err("duplicate owned promotion".into()); }
+        }
+        if item["in_combat"].as_bool().ok_or("invalid in_combat flag")? || parsed.max_hp <= 0
+            || parsed.damage < 0 || parsed.damage >= parsed.max_hp || parsed.experience100 < 0 || parsed.level < 1
+            || result.units.insert(key, parsed).is_some() { return Err("invalid/duplicate/stuck combat unit".into()); }
+    }
+    if roots != result.units.keys().copied().collect() { return Err("combat/root living unit identities disagree".into()); }
+    let e = &result.event;
+    if !e.is_null() {
+        if integer(e, "seq")? <= 0 || integer(e, "turn")? < 0 || integer(e, "turn")? > state.turn
+            || e["phase"] != "engine_callback" || e["type"] != "combat" {
+            return Err("invalid combat event identity/phase".into());
+        }
+        for who in ["attacker", "defender"] {
+            let p = &e[who];
+            if !matches!(p["kind"].as_str(), Some("unit" | "city")) || !(0..64).contains(&integer(p, "player")?)
+                || integer(p, "id")? < 0 { return Err("invalid combat participant".into()); }
+        }
+        for key in ["ranged", "attacker_advances", "defender_retaliates"] {
+            e[key].as_bool().ok_or("invalid combat event flag")?;
+        }
+        for key in ["attacker_inflicts", "defender_inflicts", "attacker_final_damage", "defender_final_damage"] {
+            if integer(e, key)? < 0 { return Err("invalid combat event damage".into()); }
+        }
+        if integer(&e["plot"], "x")? < 0 || integer(&e["plot"], "y")? < 0 { return Err("invalid combat plot".into()); }
+    }
+    Ok(result)
+}
+
+fn combat_unit(combat: &Combat, key: UnitKey) -> Result<&CombatUnit> {
+    combat.units.get(&key).ok_or_else(|| format!("missing combat unit {key:?}"))
+}
+
+// GameplayUnitCombat precedes ResolveCombat. Only an exact observable event can prove a death.
+fn combat_effect(before: &Combat, after: &Combat, action: Option<&Action>) -> Result<BTreeSet<UnitKey>> {
+    let e = &after.event;
+    if e["attacker"]["kind"] != "unit" || e["defender"]["kind"] != "unit" || e["ranged"] != false
+        || e["defender_retaliates"] != true { return Err("expected a retaliating unit melee event".into()); }
+    let attacker = (integer(&e["attacker"], "player")?, integer(&e["attacker"], "id")?);
+    let defender = (integer(&e["defender"], "player")?, integer(&e["defender"], "id")?);
+    if attacker.0 == defender.0 { return Err("combat participants have same owner".into()); }
+    let plot = (integer(&e["plot"], "x")?, integer(&e["plot"], "y")?);
+    let a = combat_unit(before, attacker)?;
+    let d = combat_unit(before, defender)?;
+    if d.xy != plot { return Err("combat target plot changed".into()); }
+    if let Some(action) = action {
+        if attacker != (action.player, action.unit) || defender != attack_target(&action.symbol)?
+            || plot != (action.x, action.y) || integer(e, "turn")? != action.turn {
+            return Err("attack event does not match exact actor/target/turn".into());
+        }
+    }
+    let inflicted = [integer(e, "defender_inflicts")?, integer(e, "attacker_inflicts")?];
+    let final_damage = [integer(e, "attacker_final_damage")?, integer(e, "defender_final_damage")?];
+    if inflicted == [0, 0] { return Err("combat has no HP effect".into()); }
+    let mut dead = BTreeSet::new();
+    for (i, (key, prior)) in [(attacker, a), (defender, d)].iter().enumerate() {
+        if prior.damage.checked_add(inflicted[i]) != Some(final_damage[i]) {
+            return Err("combat callback damage disagrees with before state".into());
+        }
+        if final_damage[i] >= prior.max_hp {
+            if after.units.contains_key(key) { return Err("lethal combat participant is still present".into()); }
+            dead.insert(*key);
+        } else {
+            let next = combat_unit(after, *key)?;
+            if next.kind != prior.kind || next.max_hp != prior.max_hp || next.damage != final_damage[i]
+                || next.experience100 < prior.experience100 || next.level != prior.level {
+                return Err("resolved combat participant disagrees with callback".into());
+            }
+        }
+    }
+    if let Some(next) = after.units.get(&attacker) {
+        let xy = if dead.contains(&defender) && e["attacker_advances"] == true { plot } else { a.xy };
+        if next.xy != xy || (action.is_some() && next.moves >= a.moves) { return Err("attack position/movement effect missing".into()); }
+    }
+    if after.units.get(&defender).is_some_and(|u| u.xy != plot) { return Err("defender left combat plot".into()); }
+    Ok(dead)
+}
+
+struct PromotionProof { kind: String, max_hp: i64, level: i64, owned: BTreeSet<i64> }
+
+fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: i64, player_id: i64,
+                dead: &mut BTreeSet<UnitKey>, promoted: &mut BTreeMap<UnitKey, PromotionProof>) -> Result<()> {
+    if before.types != after.types { return Err("promotion descriptor identity changed".into()); }
+    let old_seq = if before.event.is_null() { 0 } else { integer(&before.event, "seq")? };
+    let new_seq = if after.event.is_null() { 0 } else { integer(&after.event, "seq")? };
+    let kind = action.map(|a| a.kind.as_str()).unwrap_or("close");
+    if new_seq < old_seq || (new_seq == old_seq && after.event != before.event) {
+        return Err("combat event regressed or changed under the same sequence".into());
+    }
+    if kind == "attack" && new_seq == old_seq { return Err("attack lacks a new combat event".into()); }
+    if new_seq > old_seq {
+        if !matches!(kind, "attack" | "end_turn") || integer(&after.event, "turn")? < turn {
+            return Err("unexpected/stale combat event".into());
+        }
+        if kind == "attack" || before.units.keys().any(|key| key.0 == player_id && !after.units.contains_key(key)) {
+            dead.extend(combat_effect(before, after, action.filter(|a| a.kind == "attack"))?);
+        }
+    }
+    for (key, prior) in &before.units {
+        // Other players can upgrade, disband or lose units during their own turns.
+        if key.0 != player_id && kind == "end_turn" { continue; }
+        if let Some(next) = after.units.get(key) {
+            if next.kind != prior.kind || next.max_hp != prior.max_hp { return Err("combat unit identity changed".into()); }
+            let promotion_heal = action.is_some_and(|a| a.kind == "promote" && (a.player, a.unit) == *key);
+            if !matches!(kind, "attack" | "end_turn") && !promotion_heal && next.damage != prior.damage {
+                return Err("combat HP evidence changed without combat/healing action".into());
+            }
+        } else if !dead.contains(key) && !action.is_some_and(|a| a.kind == "found" && (a.player, a.unit) == *key) {
+            return Err("unit disappeared without verified combat death".into());
+        }
+    }
+    if dead.iter().any(|key| after.units.contains_key(key)) { return Err("verified combat death reappeared".into()); }
+    if let Some(a) = action.filter(|a| a.kind == "promote") {
+        let key = (a.player, a.unit);
+        let prior = combat_unit(before, key)?;
+        let next = combat_unit(after, key)?;
+        let mut expected = prior.promotions.clone();
+        expected.insert(before.types[&a.symbol]);
+        if next.promotions != expected || next.level != prior.level + 1 || next.experience100 != prior.experience100
+            || next.xy != prior.xy || next.moves != prior.moves || next.damage > prior.damage {
+            return Err("promotion lacks exact ownership/level effect or changed unit state".into());
+        }
+        promoted.insert(key, PromotionProof { kind: next.kind.clone(), max_hp: next.max_hp,
+            level: next.level, owned: next.promotions.clone() });
+    }
+    for (key, proof) in promoted {
+        if dead.contains(key) { continue; }
+        let next = combat_unit(after, *key)?;
+        if next.kind != proof.kind || next.max_hp != proof.max_hp || next.level < proof.level || !proof.owned.is_subset(&next.promotions) {
+            return Err("promotion completion lost identity/level/ownership".into());
+        }
+    }
+    Ok(())
+}
+
 struct Training {
     city: i64, xy: (i64, i64), symbol: String, before_ids: BTreeSet<i64>,
     progress: (i64, i64), completed: Option<i64>,
 }
 
 impl Training {
-    fn check(&mut self, state: &State, player_id: i64, end_turn: bool) -> Result<()> {
+    fn check(&mut self, state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
         let units = unit_types(state, player_id)?;
         let production = &economy_city(state, player_id, self.city, self.xy)?["production"];
         validate_selection(production, true)?;
         if let Some(id) = self.completed {
+            if dead.contains(&(player_id, id)) { return Ok(()); }
             if units.get(&id) != Some(&self.symbol) { return Err("trained unit completion lost identity/ownership".into()); }
             unit(state, player_id, id)?;
             return Ok(());
@@ -425,10 +630,10 @@ impl Training {
     }
 }
 
-fn check_training(training: &mut [Training], state: &State, player_id: i64, end_turn: bool) -> Result<()> {
+fn check_training(training: &mut [Training], state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
     let mut completed = BTreeSet::new();
     for item in training {
-        item.check(state, player_id, end_turn)?;
+        item.check(state, player_id, end_turn, dead)?;
         if item.completed.is_some_and(|id| !completed.insert(id)) { return Err("one unit cannot complete two training orders".into()); }
     }
     Ok(())
@@ -691,6 +896,11 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut training: Vec<Training> = Vec::new();
     let mut building: Vec<Building> = Vec::new();
     let mut policy_tracking = false;
+    let mut combat_state = if actions.iter().any(|a| matches!(a.kind.as_str(), "attack" | "promote")) {
+        Some(combat(&state)?)
+    } else { None };
+    let mut dead = BTreeSet::new();
+    let mut promoted = BTreeMap::new();
     for action in actions {
         check_deadline(deadline)?;
         if action.turn != state.turn || action.player != state.player
@@ -698,6 +908,19 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             return Err(format!("action {} does not match current turn/player/phase", action.id));
         }
         if action.phase == "human_active" { active_human(&state, action.player)?; }
+        if let Some(combat) = &combat_state {
+            if matches!(action.kind.as_str(), "attack" | "promote") {
+                let actor = combat_unit(combat, (action.player, action.unit))?;
+                if action.kind == "attack" {
+                    let target = combat_unit(combat, attack_target(&action.symbol)?)?;
+                    if actor.moves <= 0 || target.xy != (action.x, action.y) || actor.xy == target.xy {
+                        return Err("attack target position/actor movement is invalid".into());
+                    }
+                } else if !actor.ready || actor.promotions.contains(&combat.types[&action.symbol]) {
+                    return Err("promotion is not ready or already owned".into());
+                }
+            }
+        }
         let before = if ["move", "skip", "found", "build"].contains(&action.kind.as_str()) {
             Some(unit(&state, action.player, action.unit)?.clone())
         } else { None };
@@ -780,6 +1003,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
             return Err(format!("action {} produced wrong turn/player", action.id));
         }
+        if let Some(before) = &combat_state {
+            let after = combat(&next)?;
+            check_combat(before, &after, Some(action), state.turn, state.player, &mut dead, &mut promoted)?;
+            moved.retain(|key, _| !dead.contains(key));
+            combat_state = Some(after);
+        }
         if let Some(before_cities) = before_cities {
             let units = player(&next, action.player)?["units"].as_array().ok_or("missing units after found")?;
             for unit in units {
@@ -824,7 +1053,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             production.insert((id, action.symbol.clone()), (action.x, action.y));
         }
-        check_training(&mut training, &next, action.player, action.kind == "end_turn")?;
+        check_training(&mut training, &next, action.player, action.kind == "end_turn", &dead)?;
         if let Some(units) = training_units {
             let id = city_id.unwrap();
             let selected = &economy_city(&next, action.player, id, (action.x, action.y))?["production"];
@@ -832,7 +1061,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             if selected["kind"] != "unit" { return Err("training acknowledgment lacks unit selection".into()); }
             let mut item = Training { city: id, xy: (action.x, action.y), symbol: action.symbol.clone(),
                 before_ids: units.into_keys().collect(), progress: progress(selected, &action.symbol)?, completed: None };
-            item.check(&next, action.player, false)?;
+            item.check(&next, action.player, false, &dead)?;
             training.push(item);
         }
         for item in &mut building { item.check(&next, action.player, action.kind == "end_turn")?; }
@@ -868,6 +1097,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     drop(input);
     let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
     if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
+    if let Some(before) = &combat_state {
+        check_combat(before, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
+    }
     for symbol in research {
         check_progress(research_progress(&state, state.player, &symbol)?, research_progress(&closed, state.player, &symbol)?, false)?;
     }
@@ -878,7 +1110,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     if policy_tracking {
         check_policies(&policies(&state, state.player)?, &policies(&closed, state.player)?, None)?;
     }
-    check_training(&mut training, &closed, state.player, false)?;
+    check_training(&mut training, &closed, state.player, false, &dead)?;
     for item in &mut building { item.check(&closed, state.player, false)?; }
     if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
     loop {
