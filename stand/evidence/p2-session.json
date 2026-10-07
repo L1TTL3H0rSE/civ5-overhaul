@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "milestone": "P2",
+  "date_local": "2026-10-08",
+  "baseline_main": "92f118f56293f6d5d1453a26888fcd6b76d6f6a5",
+  "code_sha": "44da6132cffd7921f7cbae3f87682a1c31a96acf",
+  "files": {
+    "host/out/civ5host.exe": "610879f0832f8d9d4a414b0605c9f9c4f8a13e057425f72eb128cb009fb7c3ea",
+    "host/out/civ5host.pdb": "37cf16af57de2e6bb883c4fe47372a5378869361fad98690d4832bb4d7f89751",
+    "runtime/target/debug/civ5-runtime.exe": "6319c467413e1cf954a1b2c991ead6bbbc3e1d796f1a9c265d5f5ab71a1b9430",
+    "runtime/Cargo.lock": "58fe4e0a7c2400a072e5fc38207a60115c131a6a3a20253ec02e4e4e774a6c12",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63"
+  },
+  "tests": {
+    "before": {
+      "count": 45,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p2-baseline/tests-before.log"
+    },
+    "after": {
+      "count": 57,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p2-baseline/tests-verified.log"
+    },
+    "rust_fake": {
+      "groups": 7,
+      "status": "PASS",
+      "log": "host/work/p2-baseline/tests-rust.log"
+    }
+  },
+  "tiny": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-220211-tiny_map_move_turn-1",
+        "stand/runs/20261007-220211-tiny_map_move_turn-2",
+        "stand/runs/20261007-220211-tiny_map_move_turn-3"
+      ],
+      "pids": [
+        31424,
+        20124,
+        37800
+      ],
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshots_per_run": 5,
+      "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+      "commands_sha256": "0d0ba85b878cc429a33ff67019c7d31318f5e72ec53348351b07b2a2db86071e"
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-220223-tiny_map_move_turn-1",
+        "stand/runs/20261007-220223-tiny_map_move_turn-2",
+        "stand/runs/20261007-220223-tiny_map_move_turn-3"
+      ],
+      "pids": [
+        22040,
+        17604,
+        21404
+      ],
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshots_per_run": 12,
+      "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+      "commands_sha256": "0d0ba85b878cc429a33ff67019c7d31318f5e72ec53348351b07b2a2db86071e"
+    },
+    "transport_equivalence": {
+      "status": "PASS",
+      "checkpoints": [
+        "snap_after_command.json",
+        "snap_after_human.json",
+        "snap_after_move.json",
+        "snap_final.json",
+        "snap_initial.json"
+      ],
+      "command_journal_equal": true,
+      "first_diff": null
+    }
+  },
+  "austria": {
+    "batch": {
+      "runs": [
+        "stand/runs/p2-verified-batch/20261007-220344-austria_skip_turn-1",
+        "stand/runs/p2-verified-batch/20261007-220344-austria_skip_turn-2",
+        "stand/runs/p2-verified-batch/20261007-220344-austria_skip_turn-3"
+      ],
+      "pids": [
+        29796,
+        12884,
+        27332
+      ],
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "PASS",
+      "trace_repeatability": "PASS",
+      "snapshots_per_run": 7,
+      "dll_sha256": "05e6743aff0095e499f60f8c879d1d95b5d099eea49b52da6804245977300df2",
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079"
+    },
+    "session": {
+      "runs": [
+        "stand/runs/p2-verified-session/20261007-220357-austria_skip_turn-1",
+        "stand/runs/p2-verified-session/20261007-220357-austria_skip_turn-2",
+        "stand/runs/p2-verified-session/20261007-220357-austria_skip_turn-3"
+      ],
+      "pids": [
+        36728,
+        39324,
+        34232
+      ],
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "PASS",
+      "trace_repeatability": "PASS",
+      "snapshots_per_run": 13,
+      "dll_sha256": "05e6743aff0095e499f60f8c879d1d95b5d099eea49b52da6804245977300df2",
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079"
+    },
+    "transport_equivalence": {
+      "status": "PASS",
+      "checkpoints": [
+        "snap_after_command.json",
+        "snap_after_human.json",
+        "snap_before_human.json",
+        "snap_final.json",
+        "snap_initial.json",
+        "snap_loaded.json",
+        "snap_post_load.json"
+      ],
+      "command_journal_equal": true,
+      "first_diff": null
+    },
+    "reference": "stand/runs/p15-reference-bundle",
+    "original_rerun_in_p2": false,
+    "final": {
+      "settler": [
+        25,
+        13
+      ],
+      "cities": 0,
+      "map_owned": 28
+    },
+    "reversal": {
+      "runs": [
+        "stand/runs/p2-verified-reversal/20261007-220412-austria_skip_turn-1",
+        "stand/runs/p2-verified-reversal/20261007-220412-austria_skip_turn-2",
+        "stand/runs/p2-verified-reversal/20261007-220412-austria_skip_turn-3"
+      ],
+      "pids": [
+        26084,
+        32344,
+        30856
+      ],
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "FAIL",
+      "trace_repeatability": "PASS",
+      "snapshots_per_run": 13,
+      "dll_sha256": "05e6743aff0095e499f60f8c879d1d95b5d099eea49b52da6804245977300df2",
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079",
+      "exit_code": 1,
+      "expected_failure": true,
+      "map_owned": 35,
+      "city": [
+        26,
+        14
+      ],
+      "first_diff": {
+        "area": "snapshot_conformance",
+        "checkpoint": "snap_final.json",
+        "path": "players[1].cities[0]",
+        "left": {
+          "id": 1023,
+          "name": "TXT_KEY_CITY_NAME_VIENNA",
+          "x": 26,
+          "y": 14,
+          "pop": 1
+        },
+        "right": "<missing>",
+        "reason": "players[1].cities[0]: {\"id\": 1023, \"name\": \"TXT_KEY_CITY_NAME_VIENNA\", \"pop\": 1, \"x\": 26, \"y\": 14} != <missing>"
+      }
+    }
+  },
+  "coverage": {
+    "full_engine_conformance": "PARTIAL",
+    "diagnostic_schema": 2,
+    "protocol_version": 1,
+    "new_noise_exclusions": [],
+    "limits": [
+      "Original reference reused from three P1.5 client runs; no new original-client run in P2",
+      "Reference saves share host/save.cpp decoder; original decision log is independent",
+      "Other RNG streams, mod Lua/hooks and hidden AI state remain unobserved",
+      "Raw original map hash difference remains visible; no equivalence claim outside required fields",
+      "Session movement is one adjacent legal plot; snapshots cannot restore a world",
+      "x64 Rust controller still drives the existing x86 host/VP engine"
+    ]
+  }
+}

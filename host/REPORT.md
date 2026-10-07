@@ -1,4 +1,74 @@
-# P1.5 investigation, 2026-10-07 (current run)
+# P2 live sessions, 2026-10-08 (current run)
+
+P1.5 `92f118f56293f6d5d1453a26888fcd6b76d6f6a5` was fast-forwarded and pushed to `main`
+at the owner's request. P2 continues locally on `codex/p2-session`. Tested implementation:
+`44da6132cffd7921f7cbae3f87682a1c31a96acf`; the evidence/documentation commit follows it.
+Compact checked evidence, hashes, run paths and process IDs: [p2-session.json](../stand/evidence/p2-session.json).
+
+## What changed and what it proves
+
+Previously the host consumed an entire action file before returning control. It now also supports
+`--session stdio`: one versioned request, acknowledgment and written diagnostic state at a time,
+in the same live process/world. The simulation thread blocks for input without advancing VP.
+Shared action parsing/preflight/dispatch preserves the batch handlers. Rejected commands do not
+dispatch missions or advance the compared state; valid commands can follow a rejection. Movement
+in a session is deliberately one adjacent legal plot; long routes are rejected before dispatch.
+
+`runtime/` is one Rust crate. It reads/validates each v2 snapshot before sending the next command,
+checks movement, turn transition and restored moves, then requires closed + EOF + successful
+host exit/result/teardown. The existing stand still prepares private inputs, records hashes and
+assesses repetitions/conformance. This is an x64 controller of the existing **x86 engine**, not
+a port of game rules. No Vox Deorum code, installation, dependencies or integration was touched.
+
+Windows kill-on-close Job containment precedes spawning; only the stdout reader is threaded.
+Bounded writes, deadlines, Ctrl+Break and forced parent termination were tested. Protocol errors,
+including a broken output pipe while sending the final closed response, leave a failed command
+stage and cannot leave a passing result. Logs stay on stderr; stdout contains protocol JSON only.
+
+## Verification on final code
+
+| Check | Result |
+|---|---|
+| Before P2 | 45 existing tests OK, zero SKIP; original host EXE/PDB preserved in `host/work/p2-baseline/` |
+| P0/P1/P1.5 + session suite | **57 tests OK, zero SKIP**, including real engine, unchanged RNG/noise tests and seven real session tests |
+| Rust fake-host suite | **7 groups OK**, including 31 malformed response/state cases, ordering, blocked writes, timeout, cancellation and descendant cleanup |
+| Tiny map | 3 fresh batch + 3 fresh sessions; five common snapshots and command journals equal; all 12 session snapshots repeat |
+| Austria | 3 fresh batch + 3 fresh sessions; seven common snapshots and journals equal; all 13 session snapshots and ordered decision traces repeat |
+| Austria original reference | Required v2 fields + independent original decision trace PASS; settler `(25,13)`, no Austrian city, `owned=28` |
+| Austria reverse control | 3 sessions, execution/repeatability PASS, conformance **FAIL**, CLI exit 1; city `(26,14)`, `owned=35`, old scores return |
+
+The original reference is the existing three P1.5 client runs, **not new GUI runs in P2**.
+Its saves still share `host/save.cpp` as decoder; the direct original AI trace is independent.
+Full engine conformance remains **PARTIAL**: raw original map-hash difference, other RNG streams,
+hidden AI and mod Lua/hooks have not gained coverage. Diagnostic snapshots are not save/restore.
+`snapdiff`, diagnostic schema, VP instrumentation and engine no-op policy are unchanged; no new
+noise exclusion or game-rule modification was introduced.
+
+Independent read-only review found missing failed-stage attribution on transport errors, a
+legacy error-message mismatch, and PASS left after a failed final response. All were fixed;
+the lead rebuilt and reran the complete suite, including the new broken-output test. One earlier
+56-test run failed the message assertion; a subsequent premature run against the old locked binary
+was stopped and excluded. Both logs remain in `host/work/p2-baseline/`; only `tests-verified.log`
+is final evidence. Build warning about unavailable proprietary library PDBs remains unchanged.
+
+Roles: lead owned host/protocol, integration and all real engine runs; `p2_rust` owned `runtime/`;
+`p2_stand` owned runner/tests; `review_p15` independently reviewed without engine runs. Separate
+worktrees/outputs, no concurrent real simulations, no changes to installed DLL/config/saves.
+
+Reproduce (local private inputs and portable Rust build setup: `runtime/README.md`):
+
+```powershell
+runtime/target/debug/civ5-runtime.exe run --stand stand/run.py -- --experiment stand/scenarios/tiny_map_move_turn.json
+$env:CIV5_P15_TRACE = '1'
+runtime/target/debug/civ5-runtime.exe run --stand stand/run.py -- --experiment stand/scenarios/austria_skip_turn.json --dll ../civ5-vp-p15/clang-output/Release/CvGameCore_Expansion2.dll --reference-dir stand/runs/p15-reference-bundle --reference-trace stand/runs/p15-reference-bundle/decision.log
+```
+
+Add `--post-load baseline` to the second command for the failing reverse control. Final suite:
+`CIV5_SESSION_REAL=1`, `CIV5_FIXTURE_SAVE=<pinned fixture>`;
+`python -m unittest stand.test_stand stand.test_diagnostics stand.test_decision_trace stand.test_session -v`.
+Rust checks: `python runtime/tests/test_session.py runtime/target/debug/civ5-runtime.exe`.
+
+# P1.5 investigation, 2026-10-07 (historical run)
 
 Continued `work/p0p1@f8847e4c45e8faa8737f5af3f1190fd2d5a3971b` in `codex/p15-austria`.
 `work/save-loader` and `work/stand` were already ancestors; no reset, remerge, push or PR.

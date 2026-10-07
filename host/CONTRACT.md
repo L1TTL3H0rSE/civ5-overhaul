@@ -6,6 +6,7 @@ One run = one process of `civ5host.exe` on private copies of its inputs, writing
 
     civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>]
                  [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject <fault>]
+                 [--actions <file> | --session stdio] [--post-load water|baseline] [--diagnostics full|final]
 
 - `--db`, `--text`: SQLite copies the run may write to (the DLL writes computed defines). Never the game's live files.
 - `--mode init`: stops after the database is cached. `load`: `--save` is read through the DLL's own Read
@@ -60,7 +61,7 @@ code first, then reads `result.json`; it never greps stdout.
 ## P2 session protocol v1
 
 `--session stdio` adds incremental operation to `--mode new|load`, with `--command none`,
-no `--actions`/`--turns`, and full diagnostics. Batch mode stays available. The host's stdout is
+no action file or automatic turns, and full diagnostics. Batch mode stays available. The host's stdout is
 reserved for newline-delimited JSON responses; ordinary output goes to stderr. No simulation
 frames run while waiting for input. Commands are executed only on the simulation thread.
 
@@ -93,6 +94,8 @@ then `human_active`; invalid requests do not advance it. `initial` requests are 
 The client reads and validates the referenced state before sending its next request. Metadata must
 agree with the snapshot. A successful write to stdin is not an acknowledgment. Closed is emitted
 only after final snapshot and teardown succeed; host exit code/result.json must also agree.
+Transport failures are attributed to `command`, including a failed final response after an
+otherwise completed teardown; `result.json` then says fail and the exit code is nonzero.
 Request IDs never reuse checkpoint filenames. Named checkpoints and after_command/final artifacts
 retain the batch protocol. Snapshots are diagnostic projections, not restore points.
 
