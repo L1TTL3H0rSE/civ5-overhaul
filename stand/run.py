@@ -179,6 +179,11 @@ def read_experiment(path):
             raise Refused(f'conformance.{key} must be a nonempty list of unique strings')
     if set(conformance['checkpoints']) - names:
         raise Refused('conformance requests an unknown checkpoint')
+    for path in conformance['required_fields']:
+        try:
+            snapdiff.get_path({}, path)
+        except ValueError as e:
+            raise Refused(str(e)) from e
     return exp
 
 
@@ -451,7 +456,7 @@ def assess(a, records, repeat_problems):
                 try:
                     data = snapdiff.load(actual)
                     coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, **data.get('diagnostics', {}).get('coverage', {'observed': [], 'missing': {'diagnostics.coverage': 'snapshot did not report coverage'}})})
-                except (OSError, ValueError, AttributeError) as e:
+                except (OSError, ValueError, AttributeError, TypeError) as e:
                     coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, 'observed': [], 'missing': {'snapshot': str(e)}})
                     if checked:
                         conformance_problems.append(f'{actual}: {e}')

@@ -197,7 +197,8 @@ class RunnerOnFakeHost(unittest.TestCase):
                  lambda e: e['actions'][0]['params'].update(extra=1),
                  lambda e: e['actions'][0].update(unit=-1),
                  lambda e: e['fixture'].update(sha256='0' * 64),
-                 lambda e: e['actions'][1].update(turn=1)]
+                 lambda e: e['actions'][1].update(turn=1),
+                 lambda e: e['conformance'].update(required_fields=['players..id'])]
         for edit in edits:
             exp = json.loads(json.dumps(original))
             edit(exp)
