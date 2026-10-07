@@ -120,6 +120,19 @@ static std::string diagnosticOptions(ICvGameContext1* ctx, DiagnosticCoverage& c
     return coverage.seen("diagnostics.options", out + "}");
 }
 
+static std::string diagnosticMap(lua_State* L, const std::string& teamIds, DiagnosticCoverage& coverage) {
+    std::string out = "{\"grid_size\": " + diagnosticLua(L, "{Map.GetGridSize()}", "diagnostics.map.grid_size", coverage);
+    out += ", \"team_ids\": " + coverage.seen("diagnostics.map.team_ids", "[" + teamIds + "]");
+    // Lua's BasicLuaMethod does not preserve C++ default arguments: explicitly request cached values.
+    // IsCoastalLand hardcodes (-1, true, false); IsRevealed(team, false) reads the team's actual bit.
+    std::string expression = "(function() local teams={" + teamIds + "} local plots={} "
+        "for i=0,Map.GetNumPlots()-1 do local p=Map.GetPlotByIndex(i) local revealed={} "
+        "for j,t in ipairs(teams) do revealed[j]=p:IsRevealed(t,false) end "
+        "plots[i+1]={i,p:IsFreshWater(true),p:IsLake(true),p:IsCoastalLand(),revealed} end "
+        "return plots end)()";
+    return out + ", \"plots\": " + diagnosticLua(L, expression, "diagnostics.map.plots", coverage) + "}";
+}
+
 static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame();
@@ -129,6 +142,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
     out += ", \"generic\": " + coverage.absent("diagnostics.rng.generic", "GenericRng pool has no public enumerator; do not create or probe generators");
     out += ", \"lua_math\": " + coverage.absent("diagnostics.rng.lua_math", "Lua runtime PRNG state has no getter; mod Lua is outside this host scenario");
     out += "}, \"options\": " + diagnosticOptions(ctx, coverage);
+    out += ", \"debug_mode\": " + diagnosticLua(L, "Game.IsDebugMode()", "diagnostics.debug_mode", coverage);
     out += ", \"ai\": {\"players\": [";
     bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
@@ -138,9 +152,9 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
         std::string base = "diagnostics.ai.players[id=" + num(p) + "]", luaPlayer = "Players[" + num(p) + "]";
         out += std::string(first ? "" : ", ") + "{\"id\": " + num(p) + ", \"team\": " + num(player->GetTeam());
         out += ", \"leader\": " + num(player->GetLeaderType()) + ", \"handicap\": " + num(player->GetHandicapType());
-        const char* keys[] = { "personality", "grand_strategy", "economic_strategies", "military_strategies", "current_research" };
-        const char* getters[] = { "GetPersonalityType()", "GetGrandStrategy()", "GetEconomicStrategies()", "GetMilitaryStrategies()", "GetCurrentResearch()" };
-        for (int k = 0; k < 5; ++k) {
+        const char* keys[] = { "personality", "grand_strategy", "economic_strategies", "military_strategies", "current_research", "observer" };
+        const char* getters[] = { "GetPersonalityType()", "GetGrandStrategy()", "GetEconomicStrategies()", "GetMilitaryStrategies()", "GetCurrentResearch()", "IsObserver()" };
+        for (int k = 0; k < 6; ++k) {
             std::string expression = luaPlayer + ":" + getters[k];
             if (k >= 1 && k <= 3) expression = "{" + expression + "}"; // preserve both return values
             out += ", " + jstr(keys[k]) + ": " + diagnosticLua(L, expression, base + "." + keys[k], coverage);
@@ -176,10 +190,12 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
     out += "], \"found_values\": " + coverage.absent("diagnostics.ai.found_values", "AI_foundValue invokes updatePlotFoundValues; observing it would change caches");
     out += ", \"tactical_state\": " + coverage.absent("diagnostics.ai.tactical_state", "full tactical/operational caches and flavor state are not exposed by selected getters") + "}";
     out += ", \"teams\": ["; first = true;
+    std::string teamIds;
     for (int t = 0; t < MAX_TEAMS; ++t) {
         ICvTeam1* team = ctx->GetTeam((TeamTypes)t);
         if (!team) continue;
         if (!team->IsAlive()) { team->Destroy(); continue; }
+        teamIds += std::string(first ? "" : ", ") + num(t);
         out += std::string(first ? "" : ", ") + "{\"id\": " + num(t) + ", \"era\": " + num(team->GetCurrentEra()) + ", \"leader\": " + num(team->GetLeaderID());
         out += ", \"met\": [";
         for (int other = 0; other < MAX_TEAMS; ++other) out += std::string(other ? ", " : "") + (team->IsHasMet((TeamTypes)other) ? "true" : "false");
@@ -195,6 +211,8 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
         team->Destroy(); first = false;
     }
     out += "]";
+    out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
+    coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");
     game->Destroy();

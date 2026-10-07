@@ -40,7 +40,7 @@ are not current stream state. Loading with `GAMEOPTION_NEW_RANDOM_SEED` reseeds 
   overload at `920-951` can append a default after turn zero and is intentionally avoided. Stored
   option enumeration is read-only in `CvDllPreGame.cpp:210-250`. Enum IDs and database indices differ
   (`CvEnums.h:1273-1274`), so option lookup uses `FStringHash(name)`.
-* AI: player leader/team/handicap, personality, research, selected strategies, unit AI type/activity and
+* AI: player leader/team/handicap, personality, observer status, research, selected strategies, unit AI type/activity and
   head mission. Strategy Lua wrappers: `Lua/CvLuaPlayer.cpp:19362-19380,19444-19480,19530-19566`.
   Their backing getters just read members/arrays: `CvGrandStrategyAI.cpp:1617-1637`,
   `CvEconomicAI.cpp:409-415,438-441`, `CvMilitaryAI.cpp:448-454,477-480`.
@@ -49,6 +49,29 @@ are not current stream state. Loading with `GAMEOPTION_NEW_RANDOM_SEED` reseeds 
 * Teams: era, leader, met/war flags against every team ID, researched tech IDs. `CvDllTeam.cpp:119-138`
   forwards relationship getters; `159-185` reads techs. `GetTechs`' capacity decreases per database
   tech examined, so allocation uses total database tech count, not known-tech count.
+* Map: `diagnostics.map.grid_size` is `[width, height]`; `team_ids` lists all living teams in ascending
+  ID order. `plots` contains every plot in index order as `[index, freshwater, lake, coastal, revealed]`,
+  where `revealed` is a boolean array in `team_ids` order. Plot index is zero-based (`y * width + x`).
+  These are the cached water flags used by site evaluation, not recalculated geography. A getter
+  failure makes `plots` null with missing coverage rather than substituting false or omitting plots.
+  `diagnostics.debug_mode` and `ai.players[].observer` are direct getters; team observer has no
+  ICv/Lua getter and remains explicitly missing under `diagnostics.team_observers`.
+
+Water getter provenance matters: `Lua/CvLuaPlot.cpp:603-611` uses `BasicLuaMethod` for `IsLake` and
+`IsFreshWater`; the wrapper calls the member with an argument read from Lua, without C++ defaults
+(`CvGameCoreDLLUtil/include/CvLuaMethodWrapper.h:84-88`, `CvLuaArgTemplates.h:22-24`). Therefore the
+projection explicitly calls `IsLake(true)` and `IsFreshWater(true)`. Omitting the argument supplies
+false and would call `updateWaterFlags`. `IsCoastalLand()` hardcodes `(-1, true, false)` at
+`Lua/CvLuaPlot.cpp:587-591`. Backing getters at `CvPlot.cpp:1101-1126` only read their caches with
+these arguments. `IsRevealed(team, false)` reads the actual team bit (`Lua/CvLuaPlot.cpp:1959-1968`,
+`CvPlot.h:647-651`) without debug visibility. Dimensions and count are reads at
+`Lua/CvLuaMap.cpp:180-193`; debug/observer bindings are `Lua/CvLuaGame.cpp:1278-1280` and
+`Lua/CvLuaPlayer.cpp:17628-17630`. No water-cache update or found-value evaluation is requested.
+
+The water flags are deliberately not serialized (`CvPlot.h:977-980`) and start false
+(`CvPlot.cpp:200-203`). This projection can expose differences before actions after load; it does not
+repair them. It does not use `CalculateNatureYield`: the inspected Lua binding reads both yield and
+player from argument 2 (`Lua/CvLuaPlot.cpp:1737-1742`), unlike the evaluator's C++ call.
 
 `AI_foundValue` is deliberately **not** called: `Lua/CvLuaPlayer.cpp:11069-11072` forwards to
 `CvPlayer::getPlotFoundValue`, which invokes lazy `updatePlotFoundValues` at `CvPlayer.cpp:51028-51036`.
@@ -75,7 +98,8 @@ contain the same absence. Raw noisy hashes cannot be required semantic fields. M
 establish observed repeatability only; a matching independently obtained client reference is needed
 for conformance. Never use a second headless output as that reference.
 
-Run `python -m unittest stand.test_diagnostics -v`: six pure checks cover each RNG member, meaningful
-AI/team/option changes, exact noise boundaries, map differences, missing coverage, and path selection.
+Run `python -m unittest stand.test_diagnostics -v`: twelve pure checks cover each RNG member, meaningful
+AI/team/option changes, cached water flags and revelation, map identity, debug/observer state, exact
+noise boundaries, missing coverage, and path selection.
 The header passed clang-cl x86 syntax checking with current VP headers and the host build defines.
 No game or host process was run by this agent; integration/runtime validation belongs to the lead run.

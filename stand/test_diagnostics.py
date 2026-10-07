@@ -11,8 +11,11 @@ def snapshot():
         'turn': 0,
         'diagnostics': {
             'rng': {'sync': {'seed': '23745766', 'call_count': 0, 'reset_count': 1}, 'map': None},
-            'ai': {'players': [{'id': 26, 'grand_strategy': [0, 0], 'units': [{'id': 4, 'mission': []}]}]},
+            'ai': {'players': [{'id': 26, 'observer': False, 'grand_strategy': [0, 0], 'units': [{'id': 4, 'mission': []}]}]},
             'options': {'game': {'GAMEOPTION_NEW_RANDOM_SEED': 0}},
+            'debug_mode': False,
+            'map': {'grid_size': [2, 1], 'team_ids': [26],
+                    'plots': [[0, False, False, True, [True]], [1, True, False, False, [False]]]},
             'teams': [{'id': 26, 'at_war': [False, True]}],
             'coverage': {'observed': ['diagnostics.rng.sync'], 'missing': {'diagnostics.rng.map': 'no getter'}},
         },
@@ -50,6 +53,38 @@ class Diagnostics(unittest.TestCase):
         b = copy.deepcopy(a)
         b['state_hash']['map'] = 'unexplained-map-change'
         self.assertEqual(snapdiff.first_diff(a, b)[0], 'state_hash.map')
+
+    def test_cached_water_flags_and_team_revelation_are_compared(self):
+        for column in (1, 2, 3, 4):
+            with self.subTest(column=column):
+                a, b = snapshot(), snapshot()
+                row = b['diagnostics']['map']['plots'][0]
+                if column == 4:
+                    row[column][0] = not row[column][0]
+                else:
+                    row[column] = not row[column]
+                path = f'diagnostics.map.plots[0][{column}]' + ('[0]' if column == 4 else '')
+                self.assertEqual(snapdiff.first_diff(a, b)[0], path)
+                self.assertTrue(snapdiff.compare_required(a, b, ['diagnostics.map']))
+
+    def test_false_map_flags_are_observed_but_unavailable_map_never_passes(self):
+        a = snapshot()
+        self.assertEqual(snapdiff.compare_required(a, a, ['diagnostics.map']), [])
+        a['diagnostics']['map']['plots'] = None
+        a['diagnostics']['coverage']['missing']['diagnostics.map.plots'] = 'Lua getter unavailable'
+        self.assertTrue(snapdiff.compare_required(a, a, ['diagnostics.map']))
+
+    def test_map_identity_debug_and_observer_changes_are_compared(self):
+        changes = [
+            lambda d: d['map']['grid_size'].__setitem__(0, 3),
+            lambda d: d['map']['team_ids'].__setitem__(0, 1),
+            lambda d: d.__setitem__('debug_mode', True),
+            lambda d: d['ai']['players'][0].__setitem__('observer', True),
+        ]
+        for mutate in changes:
+            a, b = snapshot(), snapshot()
+            mutate(b['diagnostics'])
+            self.assertIsNotNone(snapdiff.first_diff(a, b))
 
     def test_missing_or_null_required_value_never_passes(self):
         a = snapshot()
