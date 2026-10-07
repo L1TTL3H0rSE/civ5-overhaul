@@ -22,6 +22,10 @@ import snapdiff     # noqa: E402
 
 FAKE = os.path.join(HERE, 'fake_host.py')
 ROOT = os.path.dirname(HERE)
+SYNTHETIC_TRACE = '''P15 start turn=0 player=1 unit=7 x=2 y=3 moves=60 value=10 elapsed=0 rng=123 calls=0
+P15 candidate player=1 unit=7 x=2 y=3 value=10 incumbent=10 accept=0
+P15 choice player=1 unit=7 x=2 y=3 value=10
+'''
 
 
 def alive(pid):
@@ -249,6 +253,72 @@ class RunnerOnFakeHost(unittest.TestCase):
             self.assertEqual(code, 0 if mode == 'equal' else 1, mode)
             self.assertEqual(rs[0]['execution']['status'], 'PASS')
             self.assertEqual(rs[0]['conformance']['status'], 'PASS' if mode == 'equal' else 'FAIL')
+            difference = snapdiff.load(os.path.join(rs[0]['run_dir'], 'first_diff.json'))
+            if mode == 'equal':
+                self.assertIsNone(difference)
+            else:
+                self.assertEqual(difference['area'], 'snapshot_conformance')
+                self.assertTrue({'checkpoint', 'path', 'left', 'right'} <= difference.keys())
+                if mode == 'different':
+                    self.assertEqual((difference['path'], difference['left'], difference['right']), ('turn', 1, 2))
+
+    def traced_stand(self, reference, logs, *argv):
+        """Attach synthetic evidence to fake runs; never run or patch the game."""
+        run_once = run.run_once
+
+        def with_trace(a, n, *args):
+            result = run_once(a, n, *args)
+            with open(os.path.join(result['run_dir'], 'host.log'), 'a', encoding='utf-8') as f:
+                f.write(logs[n - 1])
+            return result
+
+        with mock.patch.object(run, 'run_once', side_effect=with_trace):
+            return self.stand('pass', '--scenario', 'load', '--save', self.save, '--repeat', str(len(logs)), '--reference-trace', reference, *argv)
+
+    def test_reference_trace_manifest_and_difference(self):
+        """[FAKE HOST] trace hashes/PDBs are recorded; changed trace fails despite equal snapshots."""
+        reference = os.path.join(self.tmp, 'original.log')
+        with open(reference, 'w') as f:
+            f.write(SYNTHETIC_TRACE)
+        host = os.path.join(self.tmp, 'fake_host.py')
+        shutil.copy2(FAKE, host)
+        pdbs = [os.path.splitext(path)[0] + '.pdb' for path in (host, self.save)]
+        for path in pdbs:
+            with open(path, 'wb') as f:
+                f.write(b'synthetic symbols')
+        code, rs = self.traced_stand(reference, [SYNTHETIC_TRACE] * 2, '--host', host)
+        self.assertEqual(code, 0)
+        self.assertEqual(rs[0]['trace_repeatability']['status'], 'PASS')
+        manifest = snapdiff.load(os.path.join(rs[0]['run_dir'], 'manifest.json'))
+        for side in ('source', 'copy'):
+            self.assertEqual(manifest['references']['trace'][side]['sha256'], run.sha256(reference))
+        for label, path in zip(('host', 'dll'), pdbs):
+            self.assertEqual(manifest['symbols'][label]['sha256'], run.sha256(path))
+        self.assertIsNone(snapdiff.load(os.path.join(rs[0]['run_dir'], 'first_diff.json')))
+        changed = SYNTHETIC_TRACE.replace('value=10 incumbent', 'value=11 incumbent')
+        code, rs = self.traced_stand(reference, [SYNTHETIC_TRACE, changed])
+        self.assertEqual(code, 1)
+        self.assertEqual([rs[0][name]['status'] for name in ('execution', 'repeatability', 'trace_repeatability', 'conformance')], ['PASS', 'PASS', 'FAIL', 'FAIL'])
+        difference = snapdiff.load(os.path.join(rs[1]['run_dir'], 'first_diff.json'))
+        self.assertEqual((difference['area'], difference['path'], difference['left'], difference['right']), ('trace_conformance', 'decisions[0].candidates[0].value', 11, 10))
+
+    def test_reference_trace_missing_or_invalid(self):
+        """[FAKE HOST] absent reference and absent/malformed host trace cannot pass conformance."""
+        reference = os.path.join(self.tmp, 'original.log')
+        for mode in ('missing_reference', 'missing_host', 'invalid_host'):
+            if mode != 'missing_reference':
+                with open(reference, 'w') as f:
+                    f.write(SYNTHETIC_TRACE)
+            log = {'missing_reference': SYNTHETIC_TRACE, 'missing_host': '', 'invalid_host': 'P15 start turn=nope\n'}[mode]
+            code, rs = self.traced_stand(reference, [log] * 2)
+            self.assertEqual(code, 1, mode)
+            self.assertEqual(rs[0]['execution']['status'], 'PASS')
+            self.assertEqual(rs[0]['repeatability']['status'], 'PASS')
+            self.assertEqual(rs[0]['conformance']['status'], 'FAIL')
+            self.assertEqual(rs[0]['trace_repeatability']['status'], 'PASS' if mode == 'missing_reference' else 'FAIL')
+            difference = snapdiff.load(os.path.join(rs[0]['run_dir'], 'first_diff.json'))
+            self.assertEqual(difference['area'], 'trace_conformance')
+            self.assertIn('reason', difference)
 
     def test_snapdiff_first_difference(self):
         """[runner only] snapdiff reports the first differing path with both values"""
@@ -365,6 +435,32 @@ class RealEngine(unittest.TestCase):
         self.assertEqual(r['stages'].get('load'), 'fail', r)
 
     MAP = os.environ.get('CIV5_FIXTURE_MAP') or os.path.join(ROOT, 'host', 'fixtures', 'tiny_map.lua')
+
+    def test_fixed_actions_reject_invalid(self):
+        """[REAL ENGINE] exact actions reject wrong turn, missing unit, illegal move and premature End Turn."""
+        cases = [
+            ('wrong_turn', '1 99 human_active 0 1001 skip -1 -1 -', 'wrong turn or active player'),
+            ('missing_unit', '1 0 human_active 0 99999 skip -1 -1 -', 'unit missing or command not applicable'),
+            ('illegal_move', '1 0 human_active 0 1002 move 99999 99999 -', 'move destination not applicable'),
+            ('early_end_turn', '1 0 human_active 0 -1 end_turn -1 -1 -', 'end_turn is not applicable'),
+        ]
+        for name, action, expected in cases:
+            with self.subTest(name=name):
+                directory = run.make_run_dir(run.DEFAULTS['runs_dir'], 'test-fixed-' + name)
+                db, text, actions = (os.path.join(directory, name) for name in ('gameplay.db', 'localization.db', 'actions.txt'))
+                run.sqlite_copy(REAL['db_source'], db)
+                run.sqlite_copy(REAL['text_source'], text)
+                with open(actions, 'w', encoding='ascii') as f:
+                    f.write(action + '\n')
+                command = [REAL['host'], '--mode', 'new', '--out', directory, '--dll', REAL['dll'], '--db', db,
+                           '--text', text, '--game', GAME, '--map', self.MAP, '--actions', actions, '--command', 'none']
+                with open(os.path.join(directory, 'host.log'), 'wb') as log:
+                    process = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
+                                             stdin=subprocess.DEVNULL, timeout=60)
+                result = snapdiff.load(os.path.join(directory, 'result.json'))
+                self.assertEqual(process.returncode, 2, result)
+                self.assertEqual(run.judge(result, process.returncode, False, 'new')[0], 'FAIL', result)
+                self.assertIn(expected, result['error']['message'])
 
     def test_new_repeat_snapshots_agree(self):
         """[REAL ENGINE] new game, move, 1 turn, twice -> PASS and identical snapshots; the AI founded a city"""

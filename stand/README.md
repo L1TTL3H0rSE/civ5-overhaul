@@ -43,6 +43,10 @@ then explicit skips for 1001/1002/1003 and End Turn. `austria_skip_turn.json` us
 `stand/runs/20261007-162151-load-1/`, with human Rome and AI Austria. Its human commands follow the observed
 `uiscale/work/ingame/report9.md` sequence: Settler 1001, Warrior 1002, Pathfinder 1003, then Next Turn.
 IDs and positions come from that fixture's initial snapshot; the in-game report establishes the selection order.
+Three original-client repetitions in `runs/p15-reference-diag1/`, `diag2/`, and `diag3/` each record the same
+GUI sequence in `observation.json`: Space on Settler 1001 -> Warrior 1002 -> Pathfinder 1003 -> Next Turn.
+Their `net_message_debug.log` files provide direct original decision traces. Reference snapshots decoded
+through the same `host/save.cpp` carry that shared-decoder limitation; the original trace is independent of it.
 
 The runner creates `actions.txt`, one fixed nine-token line per JSON action:
 
@@ -58,12 +62,13 @@ unit -1 and advances exactly one turn, with no implicit skips. The host writes `
 `seq/turn/phase/player/unit/type/params`; `params` is `{x,y}`, `{name}`, or `{}`. The runner compares this
 journal to the declared actions and requires version 2 `snap_<checkpoint>.json`, plus initial/final snapshots.
 
-`verdict.json` keeps four separate assessments:
+`verdict.json` keeps separate assessments:
 
 | Assessment | What PASS establishes |
 |---|---|
 | execution | Required stages completed, exact journal and checkpoint files exist, snapshot schema version is 2 |
 | repeatability | Every expected checkpoint and every extra snapshot exists and is equal across all three processes |
+| trace_repeatability | With `--reference-trace`, complete ordered decision traces agree across repeats independently of snapshots |
 | conformance | Every required field equals an explicitly supplied reference; missing/null fields and declared coverage gaps fail |
 | coverage | `REPORTED` lists the snapshots' observed fields and gaps; this is never called a gameplay PASS |
 
@@ -74,10 +79,23 @@ missing required fields, or a difference return nonzero even if all three execut
 conformance is `NOT_CHECKED` unless `--reference-dir` is supplied. Equal host repeats alone are not an in-game
 reference. Screenshots or version 1 snapshots cannot establish version 2 diagnostic fields.
 
-For controlled load investigation, `--post-load baseline|score|layout|no-start` and
-`--diagnostics full|final` pass through to the host. `CIV5_P15_TRACE` and `CIV5_STATE_DUMP` are recorded in the
-manifest alongside the exact arguments. These switches describe different experiments, not interchangeable
-conformance evidence. The legacy `--scenario` interface remains available.
+`--reference-trace <original-log>` additionally requires exact P15 decision-trace conformance for every
+`host.log`. The original log is copied as `reference_trace.log`; both SHA256s are recorded in the manifest.
+Missing, malformed or differing traces make conformance FAIL and return exit 1 even when execution passes.
+`trace_repeatability` separately compares the ordered traces across repeats; snapshot repeatability retains
+its own verdict. Only log prefixes are ignored; scores, RNG values, counters and candidate order stay exact.
+The option also works with legacy `--scenario`, including final-only controls. Trace output must be enabled
+in the instrumented host/DLL; absent trace is an error, never an implicit skip.
+
+Each run saves `first_diff.json`: `null` when no comparison failed, otherwise the first failure's
+`area`, `checkpoint`, `path`, `left`, `right` and optional `reason`. Conformance uses actual/reference sides;
+repeatability uses run 1/compared run. Missing files or invalid data retain a reason. The manifest's `symbols`
+records adjacent `<host-stem>.pdb` and `<dll-stem>.pdb` hashes, or explicitly marks missing symbol files.
+
+For controlled load investigation, `--post-load water|baseline` selects the water-flag restoration (host
+default) or disables it for regression proof. `--diagnostics full|final` controls snapshots; fixed experiments
+require all declared checkpoints and reject `final`. `CIV5_P15_TRACE` and `CIV5_STATE_DUMP` are recorded in the
+manifest alongside the exact arguments. The legacy `--scenario` interface remains available.
 
 ## Artifacts
 

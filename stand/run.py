@@ -24,6 +24,7 @@ import time
 from contextlib import closing
 
 import snapdiff
+import decision_trace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -362,11 +363,19 @@ def run_once(a, n, stamp, git, defines):
                 if os.path.isfile(src):
                     shutil.copy2(src, dst)
                 references[checkpoint] = {'source': file_info(src), 'copy': file_info(dst)}
+    if a.reference_trace:
+        src = os.path.abspath(a.reference_trace)
+        dst = os.path.join(run_dir, 'reference_trace.log')
+        if os.path.isfile(src):
+            shutil.copy2(src, dst)
+        references['trace'] = {'source': file_info(src), 'copy': file_info(dst)}
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
                 'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': sys.argv, 'git': git,
                 'host': dict(file_info(host), fake=is_fake(host), build_defines=None if is_fake(host) else defines),
                 'inputs': inputs, 'references': references,
+                'symbols': {'host': file_info(os.path.splitext(host)[0] + '.pdb'),
+                            'dll': file_info(os.path.splitext(a.dll)[0] + '.pdb')},
                 'environment': {k: os.environ.get(k) for k in ('CIV5_P15_TRACE', 'CIV5_STATE_DUMP')}}
     with open(os.path.join(run_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1)
@@ -425,7 +434,15 @@ def line(rec):
     return ' | '.join(p for p in parts if p)
 
 
-def compare_snapshots(run_dirs, expected_names=()):
+def keep_first_diff(first_diffs, run_dir, area, checkpoint, difference, reason=None):
+    if first_diffs is not None and run_dir not in first_diffs:
+        path, left, right = difference
+        first_diffs[run_dir] = dict(area=area, checkpoint=checkpoint, path=path, left=left, right=right)
+        if reason:
+            first_diffs[run_dir]['reason'] = reason
+
+
+def compare_snapshots(run_dirs, expected_names=(), first_diffs=None):
     """(names, problems): every snap_*.json of any run must exist in all runs and equal run 1's."""
     names = sorted(set(expected_names) | {os.path.basename(f) for d in run_dirs for f in glob.glob(os.path.join(d, 'snap_*.json'))})
     problems = []
@@ -434,23 +451,32 @@ def compare_snapshots(run_dirs, expected_names=()):
         missing = [f for f in files if not os.path.isfile(f)]
         if missing:
             problems += [f'{name} missing in {os.path.dirname(f)}' for f in missing]
+            for f in missing:
+                keep_first_diff(first_diffs, os.path.dirname(f), 'snapshot_repeatability', name, ('<file>', snapdiff.MISSING, 'required snapshot'))
             continue
         try:
+            current_file = files[0]
             base = snapdiff.load(files[0])
             for f in files[1:]:
+                current_file = f
                 d = snapdiff.first_diff(base, snapdiff.load(f))
                 if d:
                     problems.append(f'{name} run 1 vs {os.path.basename(os.path.dirname(f))}: {snapdiff.describe(d)}')
+                    for directory in (run_dirs[0], os.path.dirname(f)):
+                        keep_first_diff(first_diffs, directory, 'snapshot_repeatability', name, d)
         except (OSError, ValueError) as e:
             problems.append(f'{name}: {e}')
+            keep_first_diff(first_diffs, os.path.dirname(current_file), 'snapshot_repeatability', name, ('<file>', 'invalid snapshot', 'valid snapshot'), str(e))
     return names, problems
 
 
-def assess(a, records, repeat_problems):
+def assess(a, records, repeat_problems, first_diffs=None):
     """Persist the four independent claims; execution PASS never implies conformance."""
     exp = a.experiment_data
-    conformance_problems, coverage = [], []
-    checked = bool(exp and (exp['conformance']['required'] or a.reference_dir))
+    first_diffs = {} if first_diffs is None else first_diffs
+    conformance_problems, coverage, trace_problems = [], [], []
+    snapshot_checked = bool(exp and (exp['conformance']['required'] or a.reference_dir))
+    checked = snapshot_checked or bool(a.reference_trace)
     if exp:
         for rec in records:
             for checkpoint in exp['conformance']['checkpoints']:
@@ -462,28 +488,69 @@ def assess(a, records, repeat_problems):
                     coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, **data.get('diagnostics', {}).get('coverage', {'observed': [], 'missing': {'diagnostics.coverage': 'snapshot did not report coverage'}})})
                 except (OSError, ValueError, AttributeError, TypeError) as e:
                     coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, 'observed': [], 'missing': {'snapshot': str(e)}})
-                    if checked:
+                    if snapshot_checked:
                         conformance_problems.append(f'{actual}: {e}')
+                        keep_first_diff(first_diffs, rec['run_dir'], 'snapshot_conformance', name, ('<file>', 'missing or invalid snapshot', 'required snapshot'), str(e))
                     continue
-                if checked:
+                if snapshot_checked:
                     try:
                         ref = snapdiff.load(reference)
-                        conformance_problems += [f'{actual}: {p}' for p in snapdiff.compare_required(data, ref, exp['conformance']['required_fields'])]
+                        issues = snapdiff.compare_required(data, ref, exp['conformance']['required_fields'])
+                        conformance_problems += [f'{actual}: {p}' for p in issues]
+                        if issues:
+                            path = issues[0].partition(':')[0]
+                            keep_first_diff(first_diffs, rec['run_dir'], 'snapshot_conformance', name,
+                                            (path, snapdiff.get_path(data, path), snapdiff.get_path(ref, path)), issues[0])
                     except (OSError, ValueError) as e:
                         conformance_problems.append(f'{reference}: {e}')
+                        keep_first_diff(first_diffs, rec['run_dir'], 'snapshot_conformance', name, ('<file>', 'snapshot available', 'missing or invalid reference'), str(e))
+    if a.reference_trace:
+        traces = []
+        for rec in records:
+            directory = rec['run_dir']
+            actual, reference = os.path.join(directory, 'host.log'), os.path.join(directory, 'reference_trace.log')
+            try:
+                trace = decision_trace.read_trace(actual)
+                traces.append((directory, trace))
+            except (OSError, ValueError) as e:
+                message = f'{actual}: {e}'
+                conformance_problems.append(message)
+                trace_problems.append(message)
+                keep_first_diff(first_diffs, directory, 'trace_conformance', 'host.log', ('<trace>', 'missing or invalid trace', 'complete ordered trace'), str(e))
+                continue
+            try:
+                difference = decision_trace.first_diff(trace, decision_trace.read_trace(reference))
+                if difference:
+                    conformance_problems.append(f'{actual}: {snapdiff.describe(difference)}')
+                    keep_first_diff(first_diffs, directory, 'trace_conformance', 'host.log', difference)
+            except (OSError, ValueError) as e:
+                conformance_problems.append(f'{reference}: {e}')
+                keep_first_diff(first_diffs, directory, 'trace_conformance', 'host.log', ('<trace>', 'trace available', 'missing or invalid reference'), str(e))
+        if traces and a.repeat > 1:
+            for directory, trace in traces[1:]:
+                difference = decision_trace.first_diff(traces[0][1], trace)
+                if difference:
+                    trace_problems.append(f'{directory}: {snapdiff.describe(difference)}')
+                    for compared in (traces[0][0], directory):
+                        keep_first_diff(first_diffs, compared, 'trace_repeatability', 'host.log', difference)
     summary = {
         'execution': {'status': 'PASS' if records and all(r['verdict'] == 'PASS' for r in records) else 'FAIL', 'runs': len(records)},
         'repeatability': {'status': ('FAIL' if repeat_problems else 'PASS') if a.repeat > 1 and a.scenario != 'init' else 'NOT_CHECKED', 'problems': repeat_problems},
-        'conformance': {'status': ('FAIL' if conformance_problems else 'PASS') if checked else 'NOT_CHECKED', 'required': bool(exp and exp['conformance']['required']), 'problems': conformance_problems},
+        'trace_repeatability': {'status': ('FAIL' if trace_problems else 'PASS') if a.reference_trace and a.repeat > 1 else 'NOT_CHECKED', 'problems': trace_problems},
+        'conformance': {'status': ('FAIL' if conformance_problems else 'PASS') if checked else 'NOT_CHECKED', 'required': bool(a.reference_trace or exp and exp['conformance']['required']), 'problems': conformance_problems},
         'coverage': {'status': 'REPORTED' if coverage else 'NOT_CHECKED', 'snapshots': coverage},
     }
     for rec in records:
         rec.update(summary)
+        with open(os.path.join(rec['run_dir'], 'first_diff.json'), 'w', encoding='utf-8') as f:
+            json.dump(first_diffs.get(rec['run_dir']), f, indent=1)
         with open(os.path.join(rec['run_dir'], 'verdict.json'), 'w', encoding='utf-8') as f:
             json.dump(rec, f, indent=1)
     print(' | '.join(f'{name}={value["status"]}' for name, value in summary.items()))
     for problem in conformance_problems:
         print('CONFORMANCE ' + problem)
+    for problem in trace_problems:
+        print('TRACE DIFF ' + problem)
     return summary
 
 
@@ -493,6 +560,7 @@ def parse(argv):
     source.add_argument('--scenario', choices=['init', 'load', 'new'])
     source.add_argument('--experiment', help='strict fixed experiment JSON; requires three repetitions')
     p.add_argument('--reference-dir', help='directory with reference snap_<checkpoint>.json files')
+    p.add_argument('--reference-trace', help='original game decision log; requires exact ordered trace conformance')
     p.add_argument('--repeat', type=int)
     p.add_argument('--timeout', type=float, default=120, help='seconds per run (default 120)')
     p.add_argument('--save')
@@ -534,9 +602,9 @@ def main(argv=None):
         print(f'stand: refused: {e}')
         return 2, records
     ok = all(r['verdict'] == 'PASS' for r in records)
-    problems = []
+    problems, first_diffs = [], {}
     if a.repeat > 1:
-        names, problems = compare_snapshots([r['run_dir'] for r in records], snapshot_names(a.experiment_data['actions']) if a.experiment_data else ())
+        names, problems = compare_snapshots([r['run_dir'] for r in records], snapshot_names(a.experiment_data['actions']) if a.experiment_data else (), first_diffs)
         for p in problems:
             print(f'SNAPSHOT DIFF {p}')
         if names and not problems:
@@ -544,8 +612,8 @@ def main(argv=None):
         elif not names:
             print('no snapshots to compare')
         ok = ok and not problems
-    summary = assess(a, records, problems)
-    ok = ok and summary['conformance']['status'] != 'FAIL'
+    summary = assess(a, records, problems, first_diffs)
+    ok = ok and summary['conformance']['status'] != 'FAIL' and summary['trace_repeatability']['status'] != 'FAIL'
     print(f'{sum(r["verdict"] == "PASS" for r in records)}/{len(records)} execution PASS; overall {"PASS" if ok else "FAIL"}')
     return (0 if ok else 1), records
 
