@@ -1,0 +1,54 @@
+# .Civ5Save layout (save version 8, game 1.0.3.279, Vox Populi 5.4.6)
+
+What `save.cpp` reads and checks. Verified on four saves, all loaded through the installed DLL with every block
+ending exactly where the next begins and the stream consumed to the last byte:
+
+| fixture | bytes | sha256 | turn | chunks | inflated |
+|---|---|---|---|---|---|
+| `auto\AutoSave_Initial_0000 BC-4000` (2026-10-07 15:23) | 214,960 | 664F4120…67020D | 0 | 4 | 13,148,600 |
+| `auto\prev\0ldAutoSave_Initial_0000 BC-4000` (14:50) | 208,519 | 757AD74A…AD1E91 | 0 | 3 | 13,149,208 |
+| `Augustus Caesar_0030 BC-3250` (2026-10-05) | 684,154 | 1C26C21F…702733 | 30 | 11 | 39,200,349 |
+| `quick\QuickSave` (2026-10-06, before the 10-07 DLL) | 1,813,118 | CC75A803…F937C | 135 | 28 | 48,401,001 |
+
+`str` = u32 length + bytes, no terminator. All integers little-endian.
+
+## File
+
+1. **Exe header** (the exe's; field names are the community's reading):
+   `"CIV5"`, u32 version = 8, str game version, str build, u32 turn, u8 (0), str civ, str handicap, str start era,
+   str current era, str game speed, str world size, str map script;
+   u32 n + n x (16-byte GUID, u32 enabled, str name) DLC;
+   u32 n + n x (str id, u32 version, str name) mods;
+   then, same shape in every save: u32 0, u32 0, str player colour, 16 bytes, str "1.0.0", 16 bytes, u32 0.
+2. **CvPreGame block**: `CvPreGame::write` = `saveSlotHints` (u32 3, ...) + `writeArchive` (u32 6, ...).
+   Its length is only known by reading it: `ICvPreGame1::read(stream, true)` must stop exactly at part 3.
+3. **u32 2** (the exe's; meaning unknown, 2 in every save).
+4. **Game data**: one zlib stream (`78 9c`) cut into chunks, each `[u32 length][length bytes]`; every chunk is 65536
+   bytes except the last, which ends the file. The stream ends with `Z_SYNC_FLUSH` (`00 00 ff ff`), never `Z_FINISH`,
+   so there is no end-of-stream marker and no Adler-32: completeness = last chunk ends the file, the stream ends
+   with the sync marker and inflate stops between deflate blocks.
+
+## Inside the game data (exe's order)
+
+`ICvGame1::Read` -> `ICvMap1::Read` -> `ICvTeam1::Read` for teams 0..63 -> `ICvPlayer1::Read` for players 0..63
+(`ICvGame1::GetPlayer`) -> `ICvGame1::ReadSupportingClassData`, which ends exactly at the end of the stream.
+Team records are 20,534-20,618 bytes; supporting class data 5,316 bytes at turn 0, 98,456 at turns 30 and 135.
+`CvPlayer::Read` of player 63 (`MAX_CIV_PLAYERS`) runs the "after all players are loaded" updates, so teams must
+come before players.
+
+## The earlier probe's misreadings
+
+The first probe inflated the file from the first zlib byte to the end, so every 4-byte chunk length (`00 00 01 00`)
+went into inflate as deflate data. zlib does not reject that; it decodes plausible garbage for a while and then
+resynchronises. Everything unexplained came from it: the "8 missing bytes" after the pregame (u32 2 + the first
+chunk's length), the "15 bytes" after the game block of the QuickSave, the "bitfield size mismatch" in the
+QuickSave's and the turn-30 save's plots, and the corrupt-looking player 1 of the turn-0 autosave. In the turn-0
+autosave and the turn-30 save the first wrong byte of the inflated stream is the one decoded at compressed offset
++65536 (checked byte by byte).
+
+## Tracing a load
+
+`CIV5_SAVE_TRACE=<from>-<to>` (positions in the inflated stream) makes the loader write every DLL read in that range
+to `<out>\save_trace.txt`; `python host\save_trace.py <out>` turns it into source lines of the DLL (needs the PDB of
+the exact DLL: `toolchain\out`). This is how the misread above was found: the reads stay aligned with the DLL's
+`Serialize` code up to the first byte decoded from a chunk length.
