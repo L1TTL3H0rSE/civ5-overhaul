@@ -111,6 +111,38 @@ default) or disables it for regression proof. `--diagnostics full|final` control
 require all declared checkpoints and reject `final`. `CIV5_P15_TRACE` and `CIV5_STATE_DUMP` are recorded in the
 manifest alongside the exact arguments. The legacy `--scenario` interface remains available.
 
+## Incremental sessions (P2)
+
+    python stand/run.py --experiment stand/scenarios/tiny_map_move_turn.json --session-client runtime/target/debug/civ5-runtime.exe
+
+`--session-client <Rust executable>` requires a fixed `--experiment`. The stand keeps the same private
+SQLite/fixture copies, hashes, references, three repetitions and assessment rules. It writes `actions.txt`
+then starts the client's `session` entry point, which owns one host with `--session stdio` and sends one
+request at a time. The protocol is defined in [host/CONTRACT.md](../host/CONTRACT.md). Batch invocation
+without `--session-client` is unchanged. `--timeout` is the client's whole-session deadline; the stand
+allows five additional seconds to reap the process and persist its result before killing its process tree.
+
+Session artifacts add `session_result.json` (client status/error and the actual host PID/exit code) and
+`protocol.jsonl` (ordered `{direction,line}` request/response entries). Host stderr is `host.log`; protocol
+stdout belongs to the Rust client. The manifest records `transport: session-stdio-v1` and the Rust binary
+hash. In `verdict.json`, `pid`/`exit_code` remain the host's; `client_pid`/`client_exit_code` are separate.
+A passing host cannot mask client failure, missing session results, a missing acknowledgment or a
+response whose metadata differs from its saved v2 snapshot. Host crashes and timeouts retain their verdicts.
+
+Every request has a fresh `snap_step_<id>.json`, including rejected actions. Session repeatability compares
+all these files as well as every named checkpoint; it does not exclude extra snapshots. Cross-transport
+comparison uses the batch's existing checkpoint filenames explicitly:
+
+```python
+names = {p.name for p in pathlib.Path(batch_dir).glob('snap_*.json')}
+names.update(run.snapshot_names(experiment['actions']))
+names, problems = run.compare_snapshots([batch_dir, session_dir], names, expected_only=True)
+```
+
+This limits only that explicit batch/session comparison. Omitting `expected_only` continues to require
+every snapshot present in either run, including every session step. Shared diagnostic projections remain
+subject to the existing coverage and reference limitations; a session PASS adds no claim about hidden state.
+
 ## Artifacts
 
 `stand/runs/<UTC yyyymmdd-HHMMSS>-<scenario>-<n>/` (git-ignored), also the host's working directory:
@@ -141,9 +173,25 @@ command (unless `--command none`) and turn when `--turns` > 0. A run with `--inj
 Runner-only check (never starts the real host):
 
     python -m unittest stand.test_stand.RunnerOnFakeHost -v
+    python -m unittest stand.test_session.RunnerSession -v
 
 `[FAKE HOST]` / `[runner only]` tests check the stand itself against `stand/fake_host.py` (no VP code runs).
 `[REAL ENGINE]` tests run the real host and DLL; they are skipped with the reason when the host or an input is
 missing. `CIV5_FIXTURE_SAVE=<file.Civ5Save>` adds the truncated-save test, `CIV5_FIXTURE_MAP` sets the map for `new`.
+
+P2 real session checks additionally require explicit opt-in, and should run serially:
+
+```powershell
+$env:CIV5_SESSION_REAL = '1'
+$env:CIV5_SESSION_CLIENT = 'C:/path/to/civ5-runtime.exe'
+python -m unittest stand.test_session.RealSession -v
+```
+
+`CIV5_SESSION_HOST`, `CIV5_SESSION_DLL`, `CIV5_SESSION_DB_SOURCE`, `CIV5_SESSION_TEXT_SOURCE` and
+`CIV5_SESSION_GAME` override the normal inputs for an isolated build. The tests keep artifacts in
+`stand/runs/test-session-*` and use private input copies. They cover rejected actions without hidden state
+advance, continued use after rejection, protocol version/type/framing/ID errors, EOF/truncation, Rust-owned
+host crash/timeout and parent cancellation with no orphan host, and batch/session checkpoint equality.
+The equality test runs the pinned tiny-map experiment three times per transport and refuses mismatched hashes.
 
 The read-only upstream compatibility boundary and the single proposed no-LLM smoke are in [vox-boundary.md](vox-boundary.md).

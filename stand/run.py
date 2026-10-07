@@ -200,6 +200,8 @@ def action_text(actions):
 
 def prepare_experiment(a):
     a.experiment_data = None
+    if a.session_client and not a.experiment:
+        raise Refused('--session-client requires --experiment')
     if not a.experiment:
         a.repeat = 1 if a.repeat is None else a.repeat
         return
@@ -240,6 +242,72 @@ def check_experiment_run(run_dir, exp):
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
     return problems
+
+
+def read_session_result(run_dir):
+    """Keep the host's outcome separate from its supervising client's exit code."""
+    try:
+        with open(os.path.join(run_dir, 'session_result.json'), encoding='utf-8') as f:
+            result = json.load(f, object_pairs_hook=unique_object)
+        exact_keys(result, 'version status error host_exit_code host_pid', 'session_result.json')
+        if (type(result['version']) is not int or result['version'] != 1
+                or result['status'] not in ('pass', 'fail')
+                or (result['error'] is not None and not isinstance(result['error'], str))
+                or (result['status'] == 'pass') != (result['error'] is None)
+                or any(result[k] is not None and type(result[k]) is not int for k in ('host_exit_code', 'host_pid'))
+                or (result['host_pid'] is not None and result['host_pid'] <= 0)):
+            raise Refused('session_result.json: invalid field value')
+        return result, []
+    except (OSError, ValueError, Refused) as e:
+        return {}, [f'session result: {e}']
+
+
+def check_session_run(run_dir, actions, host_pid):
+    """A passing session must acknowledge every exact request with a saved, matching state."""
+    try:
+        with open(os.path.join(run_dir, 'protocol.jsonl'), encoding='utf-8') as f:
+            lines = f.readlines()
+        if any(not line.endswith('\n') for line in lines):
+            raise Refused('protocol.jsonl: truncated entry')
+        entries = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
+        requests = ['1 ' + line for line in action_text(actions).splitlines()] + [f'1 {len(actions) + 1} close']
+        if len(entries) != 1 + 2 * len(requests):
+            raise Refused('protocol.jsonl: incomplete or extra request/response entries')
+        phase = 'initial'
+        for index, entry in enumerate(entries):
+            exact_keys(entry, 'direction line', f'protocol entry {index}')
+            if not isinstance(entry['line'], str):
+                raise Refused(f'protocol entry {index}: line must be text')
+            if index % 2:
+                if entry != {'direction': 'request', 'line': requests[index // 2]}:
+                    raise Refused(f'protocol entry {index}: request differs from actions')
+                continue
+            if entry['direction'] != 'response':
+                raise Refused(f'protocol entry {index}: expected response')
+            response = json.loads(entry['line'], object_pairs_hook=unique_object)
+            exact_keys(response, 'version id status pid turn active_player phase snapshot error', f'response {index // 2}')
+            seq = index // 2
+            status = 'ready' if seq == 0 else 'closed' if seq == len(requests) else 'ok'
+            name = 'snap_initial.json' if seq == 0 else 'snap_final.json' if status == 'closed' else f'snap_step_{seq}.json'
+            if 0 < seq <= len(actions) and actions[seq - 1]['phase'] == 'human_active':
+                phase = 'human_active'
+            if (any(type(response[k]) is not int for k in ('version', 'id', 'pid', 'turn', 'active_player'))
+                    or response['version'] != 1 or response['id'] != seq or response['status'] != status
+                    or response['pid'] != host_pid or response['snapshot'] != name
+                    or response['phase'] != phase or response['error'] is not None):
+                raise Refused(f'response {seq}: invalid acknowledgment/metadata')
+            if 0 < seq <= len(actions):
+                action = actions[seq - 1]
+                if (response['turn'] != action['turn'] + (action['type'] == 'end_turn')
+                        or action['phase'] == 'human_active' and response['active_player'] != action['player']):
+                    raise Refused(f'response {seq}: state does not match accepted action')
+            snapshot = snapdiff.load(os.path.join(run_dir, name))
+            if (not isinstance(snapshot, dict) or type(snapshot.get('version')) is not int or snapshot['version'] != 2
+                    or any(type(snapshot.get(k)) is not int or snapshot[k] != response[k] for k in ('turn', 'active_player'))):
+                raise Refused(f'response {seq}: metadata differs from snapshot {name}')
+        return []
+    except (OSError, ValueError, Refused) as e:
+        return [f'session protocol: {e}']
 
 
 def sha256(path):
@@ -352,7 +420,7 @@ def run_once(a, n, stamp, git, defines):
             json.dump(exp, f, indent=2)
         actions = os.path.join(run_dir, 'actions.txt')
         pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
-        cmd += ['--actions', actions, '--command', 'none']
+        cmd += (['--actions', actions] if not a.session_client else []) + ['--command', 'none']
         inputs['experiment'] = file_info(os.path.abspath(a.experiment))
         inputs['actions'] = file_info(actions)
         if a.reference_dir:
@@ -369,6 +437,9 @@ def run_once(a, n, stamp, git, defines):
         if os.path.isfile(src):
             shutil.copy2(src, dst)
         references['trace'] = {'source': file_info(src), 'copy': file_info(dst)}
+    if a.session_client:
+        cmd = [a.session_client, 'session', '--host', host, '--actions', actions, '--out', run_dir,
+               '--timeout-ms', str(max(1, int(a.timeout * 1000))), '--'] + cmd[2 if host.endswith('.py') else 1:]
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
                 'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': sys.argv, 'git': git,
@@ -377,15 +448,18 @@ def run_once(a, n, stamp, git, defines):
                 'symbols': {'host': file_info(os.path.splitext(host)[0] + '.pdb'),
                             'dll': file_info(os.path.splitext(a.dll)[0] + '.pdb')},
                 'environment': {k: os.environ.get(k) for k in ('CIV5_P15_TRACE', 'CIV5_STATE_DUMP')}}
+    if a.session_client:
+        manifest.update(transport='session-stdio-v1', session_client=file_info(a.session_client))
     with open(os.path.join(run_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1)
 
     timed_out = False
     with open(os.path.join(run_dir, 'host.log'), 'wb') as log:
         t0 = time.monotonic()
-        proc = subprocess.Popen(cmd, cwd=run_dir, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        proc = subprocess.Popen(cmd, cwd=run_dir, stdout=subprocess.DEVNULL if a.session_client else log,
+                                stderr=log if a.session_client else subprocess.STDOUT, stdin=subprocess.DEVNULL)
         try:
-            code = proc.wait(timeout=a.timeout)
+            code = proc.wait(timeout=a.timeout + (5 if a.session_client else 0))
         except subprocess.TimeoutExpired:
             timed_out = True
             kill_tree(proc)
@@ -395,6 +469,11 @@ def run_once(a, n, stamp, git, defines):
             raise
         wall = time.monotonic() - t0
 
+    client_code, host_pid, session, session_problems = code, proc.pid, {}, []
+    if a.session_client:
+        session, session_problems = read_session_result(run_dir)
+        code, host_pid = session.get('host_exit_code'), session.get('host_pid')
+        timed_out |= (session.get('error') or '').startswith('timeout:')
     result, bad_json = None, None
     try:
         with open(os.path.join(run_dir, 'result.json'), encoding='utf-8') as f:
@@ -407,6 +486,16 @@ def run_once(a, n, stamp, git, defines):
         verdict, why = 'INCONSISTENT', [bad_json]
     else:
         verdict, why = judge(result, code, timed_out, a.scenario, a.turns or 0, a.command, a.inject, run_dir, exp['actions'] if exp else None, a.diagnostics)
+    if a.session_client:
+        if client_code != 0 or session.get('status') != 'pass':
+            session_problems.append(f'session client exit {client_code}: {session.get("error") or "missing successful session result"}')
+        if verdict == 'PASS':
+            session_problems += check_session_run(run_dir, exp['actions'], host_pid)
+            if session_problems:
+                verdict = 'INCONSISTENT' if session.get('status') == 'pass' else 'FAIL'
+        elif code is None and not timed_out:
+            verdict = 'INCONSISTENT'
+        why += session_problems
     if exp and verdict == 'PASS':
         why += check_experiment_run(run_dir, exp)
         if why:
@@ -415,8 +504,10 @@ def run_once(a, n, stamp, git, defines):
     rec = {'verdict': verdict, 'why': why, 'injected': (result or {}).get('injected') or a.inject,
            'stages': {s: v for s, v in ((result or {}).get('stages') or {}).items() if v != 'skipped'},
            'error': f'{err.get("stage")}: {err.get("message")}' if err else None,
-           'exit_code': code, 'timed_out': timed_out, 'wall_s': round(wall, 2), 'pid': proc.pid,
+           'exit_code': code, 'timed_out': timed_out, 'wall_s': round(wall, 2), 'pid': host_pid,
            'fake_host': is_fake(host), 'run_dir': run_dir}
+    if a.session_client:
+        rec.update(client_exit_code=client_code, client_pid=proc.pid, session=session)
     with open(os.path.join(run_dir, 'verdict.json'), 'w', encoding='utf-8') as f:
         json.dump(rec, f, indent=1)
     print(line(rec), flush=True)
@@ -429,7 +520,7 @@ def line(rec):
         head += f' [injected fault: {rec["injected"]}]'
     stages = ' '.join(f'{s}:{v}' for s, v in rec['stages'].items()) or 'no stages'
     error = (rec['error'] or '').splitlines()[0][:140] if rec['error'] else ''
-    code = 'killed' if rec['timed_out'] else (f'0x{rec["exit_code"] & 0xFFFFFFFF:08X}' if rec['exit_code'] not in (0, 2, 3, 4) else rec['exit_code'])
+    code = 'killed' if rec['timed_out'] else 'unknown' if rec['exit_code'] is None else (f'0x{rec["exit_code"] & 0xFFFFFFFF:08X}' if rec['exit_code'] not in (0, 2, 3, 4) else rec['exit_code'])
     parts = [head, stages, error and f'error {error}', '; '.join(rec['why']), f'exit={code} {rec["wall_s"]}s', rec['run_dir']]
     return ' | '.join(p for p in parts if p)
 
@@ -442,9 +533,9 @@ def keep_first_diff(first_diffs, run_dir, area, checkpoint, difference, reason=N
             first_diffs[run_dir]['reason'] = reason
 
 
-def compare_snapshots(run_dirs, expected_names=(), first_diffs=None):
-    """(names, problems): every snap_*.json of any run must exist in all runs and equal run 1's."""
-    names = sorted(set(expected_names) | {os.path.basename(f) for d in run_dirs for f in glob.glob(os.path.join(d, 'snap_*.json'))})
+def compare_snapshots(run_dirs, expected_names=(), first_diffs=None, *, expected_only=False):
+    """Compare every snapshot, or explicit names only for batch/session transport comparison."""
+    names = sorted(set(expected_names) | (set() if expected_only else {os.path.basename(f) for d in run_dirs for f in glob.glob(os.path.join(d, 'snap_*.json'))}))
     problems = []
     for name in names:
         files = [os.path.join(d, name) for d in run_dirs]
@@ -559,6 +650,7 @@ def parse(argv):
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument('--scenario', choices=['init', 'load', 'new'])
     source.add_argument('--experiment', help='strict fixed experiment JSON; requires three repetitions')
+    p.add_argument('--session-client', help='Rust session executable; requires --experiment')
     p.add_argument('--reference-dir', help='directory with reference snap_<checkpoint>.json files')
     p.add_argument('--reference-trace', help='original game decision log; requires exact ordered trace conformance')
     p.add_argument('--repeat', type=int)
@@ -575,6 +667,8 @@ def parse(argv):
         p.add_argument('--' + key.replace('_', '-'), dest=key, default=DEFAULTS[key], help=f'default {DEFAULTS[key]}')
     a = p.parse_args(argv)
     a.dll, a.runs_dir = os.path.abspath(a.dll), os.path.abspath(a.runs_dir)
+    if a.session_client:
+        a.session_client = os.path.abspath(a.session_client)
     return a
 
 
@@ -592,6 +686,8 @@ def main(argv=None):
             raise Refused('--reference-dir requires --experiment')
         if not os.path.isfile(a.host):
             raise Refused(f'host {a.host} does not exist (python host/build.py)')
+        if a.session_client and not os.path.isfile(a.session_client):
+            raise Refused(f'session client {a.session_client} does not exist')
         check_db(a.db_source)
         check_db(a.text_source)
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S')
