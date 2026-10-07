@@ -76,8 +76,10 @@ class CityRunner(unittest.TestCase):
 
     def test_fixed_scenario_pins_and_nine_fields(self):
         old = run.read_experiment(Path(HERE, 'scenarios', 'tiny_map_move_turn.json'))
-        for key in ('fixture', 'environment', 'seed', 'repeat'):
+        for key in ('fixture', 'seed', 'repeat'):
             self.assertEqual(self.exp[key], old[key])
+        for key, digest in old['environment'].items():
+            self.assertEqual(self.exp['environment'][key], digest)
         lines = run.action_text(self.exp['actions']).splitlines()
         self.assertTrue(all(len(line.split()) == 9 for line in lines))
         self.assertEqual(lines[0], '1 0 human_active 0 1001 found -1 -1 -')
@@ -109,6 +111,27 @@ class CityRunner(unittest.TestCase):
                 write(self.directory / 'bad.json', exp)
                 with self.assertRaises(run.Refused):
                     run.read_experiment(self.directory / 'bad.json')
+
+    def test_optional_localization_pin_is_checked_before_engine(self):
+        exp = copy.deepcopy(self.exp)
+        paths = {}
+        for name in ('map', 'dll', 'db', 'text'):
+            paths[name] = self.directory / name
+            paths[name].write_bytes(name.encode())
+        exp['fixture'].update(path=str(paths['map']), sha256=run.sha256(paths['map']))
+        exp['environment'] = {name + '_sha256': run.sha256(paths[name]) for name in ('dll', 'db', 'text')}
+        path = self.directory / 'pinned.json'
+        write(path, exp)
+        args = ['--experiment', str(path), '--dll', str(paths['dll']), '--db-source', str(paths['db']),
+                '--text-source', str(paths['text'])]
+        run.prepare_experiment(run.parse(args))
+        paths['text'].write_bytes(b'wrong localization database')
+        with self.assertRaisesRegex(run.Refused, 'text: input SHA256 does not match experiment'):
+            run.prepare_experiment(run.parse(args))
+        exp['environment']['extra_sha256'] = exp['environment']['text_sha256']
+        write(path, exp)
+        with self.assertRaisesRegex(run.Refused, 'environment: expected exactly fields'):
+            run.read_experiment(path)
 
     def test_journal_resolved_city_is_checked_not_discarded(self):
         path = self.directory / 'commands.jsonl'
@@ -189,6 +212,61 @@ class CityRunner(unittest.TestCase):
         other = copy.deepcopy(first)
         other['diagnostics']['economy']['players'][0]['cities'][0]['built_buildings'] = []
         self.assertIsNotNone(snapdiff.first_diff(first, other))
+
+    def test_founding_requires_exact_city_delta_and_complete_unit_list(self):
+        for case, error in [('extra_city', 'exactly one new own city'),
+                            ('lost_existing_city', 'exactly one new own city'),
+                            ('missing_units', 'missing units list'),
+                            ('invalid_units', 'invalid or duplicate units identity'),
+                            ('duplicate_city_id', 'invalid or duplicate cities identity')]:
+            with self.subTest(case=case):
+                fake_evidence(self.directory, self.exp)
+                name = 'initial' if case == 'lost_existing_city' else 'after_found'
+                path = self.directory / f'snap_{name}.json'
+                snapshot = snapdiff.load(path)
+                human = snapshot['players'][0]
+                if case in ('extra_city', 'lost_existing_city', 'duplicate_city_id'):
+                    target = self.exp['actions'][3]['params']
+                    human['cities'].append(dict(id=42 if case == 'duplicate_city_id' else 99,
+                                                x=target['x'] + 1, y=target['y']))
+                elif case == 'missing_units':
+                    del human['units']
+                else:
+                    human['units'] = [{}]
+                write(path, snapshot)
+                self.assertTrue(any(error in p for p in run.check_experiment_run(self.directory, self.exp)))
+
+    def test_economic_progress_belongs_to_each_turn_and_stable_selection(self):
+        for label in ('research', 'production'):
+            for case, error in [('stalled_turn', f'no {label} progress'),
+                                ('changed_id', f'{label} identity changed'),
+                                ('only_close_progress', 'final changed state')]:
+                with self.subTest(label=label, case=case):
+                    fake_evidence(self.directory, self.exp)
+                    names = ['turn_1'] if case != 'only_close_progress' else [
+                        'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final']
+                    for name in names:
+                        path = self.directory / f'snap_{name}.json'
+                        snapshot = snapdiff.load(path)
+                        player = snapshot['diagnostics']['economy']['players'][0]
+                        selected = player['research'] if label == 'research' else player['cities'][0]['production']
+                        if case == 'changed_id':
+                            selected['id'] += 1
+                        else:
+                            selected['progress100'] = 100 if name == 'final' else 0
+                        write(path, snapshot)
+                    self.assertTrue(any(error in p for p in run.check_experiment_run(self.directory, self.exp)))
+
+    def test_named_checkpoint_matches_acknowledged_state(self):
+        for action in [c for c in self.exp['actions'] if c['type'] == 'checkpoint']:
+            with self.subTest(checkpoint=action['params']['name']):
+                fake_evidence(self.directory, self.exp)
+                path = self.directory / f'snap_step_{action["seq"]}.json'
+                snapshot = snapdiff.load(path)
+                snapshot['diagnostics']['economy']['players'][0]['blocking_type'] += 1
+                write(path, snapshot)
+                problems = run.check_session_run(self.directory, self.exp['actions'], 1234)
+                self.assertTrue(any('differs from acknowledgment' in p for p in problems))
 
 
 @unittest.skipUnless(os.environ.get('CIV5_CITY_REAL') == '1', 'REAL ENGINE city checks require CIV5_CITY_REAL=1')

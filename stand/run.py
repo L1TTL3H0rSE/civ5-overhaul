@@ -139,7 +139,8 @@ def read_experiment(path):
     exact_keys(fixture, 'kind path sha256', 'fixture')
     if fixture['kind'] != ('save' if exp['mode'] == 'load' else 'map') or not isinstance(fixture['path'], str) or not fixture['path']:
         raise Refused('fixture kind must match mode and path must be nonempty')
-    exact_keys(exp['environment'], 'dll_sha256 db_sha256', 'environment')
+    exact_keys(exp['environment'], 'dll_sha256 db_sha256' +
+               (' text_sha256' if isinstance(exp['environment'], dict) and 'text_sha256' in exp['environment'] else ''), 'environment')
     for label, digest in [('fixture.sha256', fixture['sha256']), *exp['environment'].items()]:
         if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
             raise Refused(f'{label}: full lowercase SHA256 required')
@@ -201,14 +202,25 @@ def action_text(actions):
     return '\n'.join(lines) + '\n'
 
 
+def player_entities(snapshot, player_id, key):
+    values = snapdiff.get_path(snapshot, f'players[id={player_id}].{key}')
+    if not isinstance(values, list):
+        raise Refused(f'player {player_id}: missing {key} list')
+    entities = {}
+    for value in values:
+        fields = ('id', 'x', 'y') if key == 'cities' else ('id',)
+        if (not isinstance(value, dict) or any(type(value.get(k)) is not int or value[k] < 0 for k in fields)
+                or value['id'] in entities):
+            raise Refused(f'player {player_id}: invalid or duplicate {key} identity')
+        entities[value['id']] = value
+    return entities
+
+
 def production_city(snapshot, action):
     """Resolve the declared coordinates within exactly one owned player/city, never a default city."""
-    player = snapdiff.get_path(snapshot, f'players[id={action["player"]}]')
-    if not isinstance(player, dict) or not isinstance(player.get('cities'), list):
-        raise Refused('production: player/cities missing from preceding snapshot')
-    cities = [c for c in player['cities'] if isinstance(c, dict)
-              and c.get('x') == action['params']['x'] and c.get('y') == action['params']['y']]
-    if len(cities) != 1 or any(type(cities[0].get(k)) is not int or cities[0][k] < 0 for k in ('id', 'x', 'y')):
+    cities = [c for c in player_entities(snapshot, action['player'], 'cities').values()
+              if c['x'] == action['params']['x'] and c['y'] == action['params']['y']]
+    if len(cities) != 1:
         raise Refused('production: expected exactly one owned city at requested coordinates')
     return cities[0]['id']
 
@@ -267,20 +279,26 @@ def check_city_effects(run_dir, exp):
                  for name in ('initial', 'after_found', 'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final')}
     for snapshot in snapshots.values():
         validate_economy(snapshot)
+    difference = snapdiff.first_diff(snapshots['turn_5'], snapshots['final'])
+    if difference:
+        raise Refused('final changed state after turn_5: ' + snapdiff.describe(difference))
     founding, = [c for c in exp['actions'] if c['type'] == 'found']
     research, = [c for c in exp['actions'] if c['type'] == 'research']
     production, = [c for c in exp['actions'] if c['type'] == 'production']
     if len([c for c in exp['actions'] if c['type'] == 'end_turn']) != 5:
         raise Refused('city smoke requires exactly five explicit end_turn actions')
     player_path = f'players[id={founding["player"]}]'
-    settler = snapdiff.get_path(snapshots['initial'], player_path + f'.units[id={founding["unit"]}]')
+    settler = player_entities(snapshots['initial'], founding['player'], 'units').get(founding['unit'])
     if not isinstance(settler, dict) or (settler.get('x'), settler.get('y')) != (production['params']['x'], production['params']['y']):
         raise Refused('initial settler does not occupy the declared founding coordinates')
     city_id = production_city(snapshots['after_found'], production)
-    initial_cities = snapdiff.get_path(snapshots['initial'], player_path + '.cities')
-    if not isinstance(initial_cities, list) or any(not isinstance(c, dict) or c.get('id') == city_id or
-            (c.get('x'), c.get('y')) == (production['params']['x'], production['params']['y']) for c in initial_cities):
-        raise Refused('after_found: city already existed in initial snapshot')
+    initial_cities = player_entities(snapshots['initial'], founding['player'], 'cities')
+    founded_cities = player_entities(snapshots['after_found'], founding['player'], 'cities')
+    if (city_id in initial_cities or set(founded_cities) != set(initial_cities) | {city_id}
+            or any((c['x'], c['y']) == (production['params']['x'], production['params']['y'])
+                   or (c['x'], c['y']) != (founded_cities[id]['x'], founded_cities[id]['y'])
+                   for id, c in initial_cities.items())):
+        raise Refused('after_found: expected exactly one new own city and unchanged existing city identities')
     economy_path = f'diagnostics.economy.{player_path}'
     previous = {'research': None, 'production': None}
     completed = {'research': False, 'production': False}
@@ -294,7 +312,7 @@ def check_city_effects(run_dir, exp):
             raise Refused(f'{name}: expected active founding player')
         if production_city(snapshot, production) != city_id:
             raise Refused(f'{name}: founded city ID changed')
-        if snapdiff.get_path(snapshot, player_path + f'.units[id={founding["unit"]}]') != snapdiff.MISSING:
+        if founding['unit'] in player_entities(snapshot, founding['player'], 'units'):
             raise Refused(f'{name}: founding settler was not consumed')
         player = snapdiff.get_path(snapshot, economy_path)
         city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={city_id}]')
@@ -318,10 +336,15 @@ def check_city_effects(run_dir, exp):
                     raise Refused(f'{name}: {label} selection changed before completion')
                 progress = state['progress100']
                 if previous[label] is not None:
-                    if progress < previous[label]:
+                    identity, amount = previous[label]
+                    if state['id'] != identity:
+                        raise Refused(f'{name}: {label} identity changed before completion')
+                    if progress < amount:
                         raise Refused(f'{name}: {label} progress regressed')
-                    progressed[label] |= progress > previous[label]
-                previous[label] = progress
+                    if name.startswith('turn_') and progress == amount:
+                        raise Refused(f'{name}: no {label} progress or completion during end_turn')
+                    progressed[label] |= progress > amount
+                previous[label] = (state['id'], progress)
             completed[label] = done
     for label in previous:
         if not (progressed[label] or completed[label]):
@@ -348,7 +371,10 @@ def prepare_experiment(a):
         raise Refused('fixture override does not match experiment mode')
     path = getattr(a, kind) or os.path.join(os.path.dirname(os.path.abspath(a.experiment)), exp['fixture']['path'])
     setattr(a, kind, os.path.abspath(path))
-    for label, path, expected in ((kind, path, exp['fixture']['sha256']), ('dll', a.dll, exp['environment']['dll_sha256']), ('db', a.db_source, exp['environment']['db_sha256'])):
+    inputs = [(kind, path, exp['fixture']['sha256']), ('dll', a.dll, exp['environment']['dll_sha256']), ('db', a.db_source, exp['environment']['db_sha256'])]
+    if 'text_sha256' in exp['environment']:
+        inputs.append(('text', a.text_source, exp['environment']['text_sha256']))
+    for label, path, expected in inputs:
         if not os.path.isfile(path) or sha256(path) != expected:
             raise Refused(f'{label}: input SHA256 does not match experiment ({expected})')
 
@@ -456,6 +482,11 @@ def check_session_run(run_dir, actions, host_pid):
             if (not isinstance(snapshot, dict) or type(snapshot.get('version')) is not int or snapshot['version'] != 2
                     or any(type(snapshot.get(k)) is not int or snapshot[k] != response[k] for k in ('turn', 'active_player'))):
                 raise Refused(f'response {seq}: metadata differs from snapshot {name}')
+            if 0 < seq <= len(actions) and actions[seq - 1]['type'] == 'checkpoint':
+                named = f'snap_{actions[seq - 1]["params"]["name"]}.json'
+                difference = snapdiff.first_diff(snapshot, snapdiff.load(os.path.join(run_dir, named)))
+                if difference:
+                    raise Refused(f'response {seq}: checkpoint {named} differs from acknowledgment: ' + snapdiff.describe(difference))
         return []
     except (OSError, ValueError, Refused) as e:
         return [f'session protocol: {e}']
