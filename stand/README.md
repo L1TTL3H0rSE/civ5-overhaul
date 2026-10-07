@@ -26,12 +26,66 @@ the first differing path is printed), 1 otherwise, 2 when the stand refused to s
 
 Compare snapshots by hand: `python stand/snapdiff.py a.json b.json [...]`.
 
+## Fixed experiments (P1.5)
+
+    python stand/run.py --experiment stand/scenarios/tiny_map_move_turn.json
+    python stand/run.py --experiment stand/scenarios/austria_skip_turn.json --save <fixture.Civ5Save> --reference-dir <reference-dir>
+
+Each JSON fixes the fixture's full SHA256, DLL and gameplay DB hashes, seed, exact commands and checkpoints.
+Paths in the JSON are relative to that JSON. `--save` / `--map` may locate the same fixture elsewhere; its hash
+must still match. Exactly three repetitions run. Unknown or duplicate JSON fields, unknown phases/types,
+invalid IDs/coordinates, inconsistent turn order, overrides of the experiment's command/turn/seed, or changed
+input hashes are refused before launching. The host must reject a missing unit, wrong actual phase, or
+inapplicable action; it must never substitute the first available unit or add automatic skips.
+
+`tiny_map_move_turn.json` preserves the move + one-turn case with Warrior 1002 moving from (3,4) to (4,4),
+then explicit skips for 1001/1002/1003 and End Turn. `austria_skip_turn.json` uses the fixture from
+`stand/runs/20261007-162151-load-1/`, with human Rome and AI Austria. Its human commands follow the observed
+`uiscale/work/ingame/report9.md` sequence: Settler 1001, Warrior 1002, Pathfinder 1003, then Next Turn.
+IDs and positions come from that fixture's initial snapshot; the in-game report establishes the selection order.
+
+The runner creates `actions.txt`, one fixed nine-token line per JSON action:
+
+    seq turn phase player unit type arg1 arg2 checkpoint
+    1 0 human_active 0 1002 move 4 4 -
+    2 0 human_active 0 -1 checkpoint -1 -1 after_move
+    3 0 human_active 0 1001 skip -1 -1 -
+
+Phases are `initial` (checkpoint only, before human activation) and `human_active` (the named player must be
+active on the specified turn). Types are `move`, `skip`, `end_turn`, `checkpoint`. Move takes x/y;
+checkpoint takes a unique name; unused numeric slots are -1 and unused checkpoint is `-`. End Turn uses
+unit -1 and advances exactly one turn, with no implicit skips. The host writes `commands.jsonl` with exactly
+`seq/turn/phase/player/unit/type/params`; `params` is `{x,y}`, `{name}`, or `{}`. The runner compares this
+journal to the declared actions and requires version 2 `snap_<checkpoint>.json`, plus initial/final snapshots.
+
+`verdict.json` keeps four separate assessments:
+
+| Assessment | What PASS establishes |
+|---|---|
+| execution | Required stages completed, exact journal and checkpoint files exist, snapshot schema version is 2 |
+| repeatability | Every expected checkpoint and every extra snapshot exists and is equal across all three processes |
+| conformance | Every required field equals an explicitly supplied reference; missing/null fields and declared coverage gaps fail |
+| coverage | `REPORTED` lists the snapshots' observed fields and gaps; this is never called a gameplay PASS |
+
+The reference directory contains `snap_<checkpoint>.json` for the JSON's `conformance.checkpoints`.
+Those references are copied into each run and their full hashes recorded. Required fields use dotted paths,
+list indices, or `[id=N]` selectors (see `snapdiff.py`). Austria requires conformance; absent references,
+missing required fields, or a difference return nonzero even if all three executions pass. Tiny-map
+conformance is `NOT_CHECKED` unless `--reference-dir` is supplied. Equal host repeats alone are not an in-game
+reference. Screenshots or version 1 snapshots cannot establish version 2 diagnostic fields.
+
+For controlled load investigation, `--post-load baseline|score|layout|no-start` and
+`--diagnostics full|final` pass through to the host. `CIV5_P15_TRACE` and `CIV5_STATE_DUMP` are recorded in the
+manifest alongside the exact arguments. These switches describe different experiments, not interchangeable
+conformance evidence. The legacy `--scenario` interface remains available.
+
 ## Artifacts
 
 `stand/runs/<UTC yyyymmdd-HHMMSS>-<scenario>-<n>/` (git-ignored), also the host's working directory:
 `manifest.json` (git HEAD and dirty flag, build defines, sha256/size/mtime of host, DLL, databases, save, map, the
 exact command line, timeout), `host.log` (stdout+stderr), `result.json`, `verdict.json`, `snap_*.json`, the database
 copies, the DLL's logs, `asserts.log`, `crashlogs/` (minidumps).
+Fixed experiments additionally preserve `experiment.json`, `actions.txt`, `commands.jsonl`, and `reference/`.
 
 ## Verdicts
 
@@ -52,6 +106,12 @@ command (unless `--command none`) and turn when `--turns` > 0. A run with `--inj
 
     python -m unittest stand.test_stand -v
 
+Runner-only check (never starts the real host):
+
+    python -m unittest stand.test_stand.RunnerOnFakeHost -v
+
 `[FAKE HOST]` / `[runner only]` tests check the stand itself against `stand/fake_host.py` (no VP code runs).
 `[REAL ENGINE]` tests run the real host and DLL; they are skipped with the reason when the host or an input is
 missing. `CIV5_FIXTURE_SAVE=<file.Civ5Save>` adds the truncated-save test, `CIV5_FIXTURE_MAP` sets the map for `new`.
+
+The read-only upstream compatibility boundary and the single proposed no-LLM smoke are in [vox-boundary.md](vox-boundary.md).
