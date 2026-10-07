@@ -5,7 +5,7 @@
   "fixture": {
     "kind": "map",
     "path": "../../host/fixtures/tiny_map.lua",
-    "sha256": "b1baeb46dcb8c9b979ff88f609c206fa4ad63afc7124be4b3f9784db399ef4ee"
+    "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63"
   },
   "environment": {
     "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",

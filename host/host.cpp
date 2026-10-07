@@ -13,13 +13,15 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <sstream>
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
 
 // ---- run state and result.json -------------------------------------------------------------------------------
 static const char* const kStages[] = { "init", "create", "load", "validate", "command", "turn", "snapshot", "teardown" };
-static const char* const kInputs[] = { "dll", "db", "text", "save", "map" };
+static const char* const kInputs[] = { "dll", "db", "text", "save", "map", "actions" };
 
 static struct Run {
     std::map<std::string, std::string> args;            // --key value
@@ -62,6 +64,20 @@ static std::string jlist(const std::vector<std::string>& v) {
     std::string o = "[";
     for (size_t i = 0; i < v.size(); ++i) o += (i ? ", " : "") + jstr(v[i]);
     return o + "]";
+}
+
+static void fail(const std::string& msg);
+
+// Ordered protocol records, deliberately without wall-clock alignment.
+static bool journal(ICvGameContext1* ctx, const char* phase, int player, int unit,
+                    const char* type, const std::string& params) {
+    static int seq = 0;
+    FILE* f = fopen((std::string(g.arg("out")) + "\\commands.jsonl").c_str(), "a");
+    if (!f) { fail("cannot write command journal"); return false; }
+    int wrote = fprintf(f, "{\"seq\":%d,\"turn\":%d,\"phase\":%s,\"player\":%d,\"unit\":%d,\"type\":%s,\"params\":%s}\n",
+            ++seq, ctx->GetGame()->GetGameTurn(), jstr(phase).c_str(), player, unit, jstr(type).c_str(), params.c_str());
+    if (fclose(f) || wrote < 0) { fail("command journal write failed"); return false; }
+    return true;
 }
 
 // Rewritten at every stage change; a crash leaves the stage that was running. Written whole, then renamed.
@@ -530,11 +546,15 @@ static std::string typeName(ICvGameContext1* ctx, UnitTypes e) { ICvUnitInfo1* i
 
 struct ById { template <class T> bool operator()(T* a, T* b) const { return a->GetID() < b->GetID(); } };
 
+#include "diagnostics.h"
+static lua_State* g_snapshotLua = NULL;
+
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
+    if (!strcmp(g.arg("diagnostics", "full"), "final") && strcmp(name, "final")) return true;
     ICvGame1* game = ctx->GetGame();
     ICvMap1* map = ctx->GetMap();
-    std::string j = "{\"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
+    std::string j = "{\"version\": 2, \"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
     j += ", \"active_player\": " + num(game->GetActivePlayer());
     StateHashes sh = stateHash(ctx, name);                 // the DLL's own serialization (VP's RNG state is in the game block)
     j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
@@ -571,7 +591,8 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     }
     char hex[24]; sprintf(hex, "%016llx", h);
     j += "],\n \"map\": {\"w\": " + num(w) + ", \"h\": " + num(hgt) + ", \"land\": " + num(land) + ", \"owned\": " + num(owned) + ", \"plots_hash\": \"" + hex + "\"}";
-    j += ",\n \"excluded\": [\"diplomacy\", \"religion\", \"policies\", \"techs\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\"]}\n";
+    j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua);
+    j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
@@ -627,6 +648,7 @@ static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
     int id = unit->GetID(), x0 = unit->GetX(), y0 = unit->GetY(), moves0 = unit->MovesLeft(), tx, ty;
     to->GetPosition(tx, ty);
     printf("command: unit %d %s at (%d,%d) moves %d -> (%d,%d)\n", id, typeName(ctx, unit->GetUnitType()).c_str(), x0, y0, moves0, tx, ty);
+    if (!journal(ctx, "human_active", human->GetID(), id, "move", "{\"x\":" + num(tx) + ",\"y\":" + num(ty) + "}")) return false;
     ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), id, (MissionTypes)infoType(ctx, "MISSION_MOVE_TO"), tx, ty, 0, false);
     for (int i = 0; i < 200 && human->GetUnit(id) && human->GetUnit(id)->IsBusy(); ++i) game->Update();   // the mission timer counts down per frame
     ICvUnit1* u = human->GetUnit(id);
@@ -650,7 +672,7 @@ static bool activateHuman(ICvGameContext1* ctx, std::string& err) {
 
 // A full turn: the human's TurnComplete, then frames until the next game turn has started and the human is
 // active again; every living AI (and the barbarians) must have had its turn in between.
-static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
+static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, bool autoSkip = true) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
     int start = game->GetGameTurn();
@@ -668,12 +690,15 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
         game->UpdateTestEndTurn();
         if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()] && strcmp(g.arg("inject"), "stuckturn")) {   // stuckturn: nobody ends the turn
             if (engine.ui.endTurn) {
+                if (!autoSkip && presses) { err = "explicit end_turn was cancelled by the engine"; return false; }
+                if (!journal(ctx, "human_active", human->GetID(), -1, "end_turn", "{}")) return false;
                 if (luaL_dostring(engine.script.state(), press)) { err = std::string("lua: ") + lua_tostring(engine.script.L, -1); return false; }
                 ++presses;
             } else {
+                if (!autoSkip) { err = "end_turn is not applicable: orders or another choice are still required"; return false; }
                 int it = 0;
                 for (ICvUnit1* u = human->FirstUnit(&it); u; u = human->NextUnit(&it))
-                    if (u->ReadyToSelect() && !u->IsBusy()) { ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), u->GetID(), skip, -1, -1, 0, false); ++skips; break; }
+                    if (u->ReadyToSelect() && !u->IsBusy()) { if (!journal(ctx, "human_active", human->GetID(), u->GetID(), "skip", "{}")) return false; ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), u->GetID(), skip, -1, -1, 0, false); ++skips; break; }
             }
             if (presses + skips > 1000) { err = "the human cannot end the turn: " + num(skips) + " skips, " + num(presses) + " presses"; break; }
         }
@@ -702,14 +727,22 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     return true;
 }
 
+#include "actions.h"
+
 typedef ICvGameContext1* (*GetContext)();
 
 static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
 int main(int argc, char** argv) {
     setvbuf(stdout, NULL, _IONBF, 0);                   // progress survives a crash in the DLL
+    if ((argc - 1) % 2) return usage("every option needs a value");
     for (int i = 1; i + 1 < argc; i += 2) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
+        const std::string key = argv[i] + 2;
+        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics" };
+        bool known = false;
+        for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
+        if (!known || g.args.count(key)) return usage("unknown or duplicate option");
         g.args[argv[i] + 2] = argv[i + 1];
     }
     std::string mode = g.arg("mode"), out = g.arg("out");
@@ -725,9 +758,17 @@ int main(int argc, char** argv) {
         if (*g.arg(kInputs[i]) && GetFileAttributesA(g.arg(kInputs[i])) == INVALID_FILE_ATTRIBUTES) { printf("missing input --%s %s\n", kInputs[i], g.arg(kInputs[i])); return 3; }
     CreateDirectoryA(out.c_str(), NULL);
     g_logDir = out;
-    int turns = atoi(g.arg("turns", "0"));
+    int turns = 0;
+    std::istringstream turnInput(g.arg("turns", "0"));
+    if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
     if (command != "move" && command != "none") return usage("--command must be move or none");
+    std::vector<Action> actions; std::string actionError;
+    if (*g.arg("actions") && (mode == "init" || command != "none" || turns || !readActions(g.arg("actions"), actions, actionError)))
+        return usage(actionError.empty() ? "actions require new/load, --command none and --turns 0" : actionError.c_str());
+    std::string post = g.arg("post-load", "water"), diag = g.arg("diagnostics", "full");
+    if (post != "baseline" && post != "water") return usage("invalid post-load setting (water or baseline)");
+    if (diag != "full" && diag != "final") return usage("invalid diagnostics setting");
     writeResult();
 
     // ---- init
@@ -757,6 +798,7 @@ int main(int argc, char** argv) {
     ICvGameContext2* ctx2 = ctx->QueryInterface<ICvGameContext2>();
     if (ctx2) ctx2->SetEngineUserInterface(&engine.ui);
     ctx->Init();
+    if (getenv("CIV5_P15_TRACE")) { ctx->SetLogging(true); ctx->SetAILogging(true); ctx->SetRandLogging(13); }
     ICvDLLDatabaseUtility1* util = ctx->GetDatabaseLoadUtility();
     bool ok = util && util->CacheGameDatabaseData();
     if (ok) ok = util->PerformDatabasePostProcessing();
@@ -764,6 +806,7 @@ int main(int argc, char** argv) {
                    ctx->GetNumCivilizationInfos(), ctx->GetNumLeaderHeadInfos(), ctx->GetNumUnitInfos(),
                    ctx->GetNumBuildingInfos(), ctx->GetNumTechInfos(), ctx->GetNumPolicyInfos());
     if (ok) ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Game, Map, Players, PlotTypes... as the exe gives every Lua context
+    if (ok) g_snapshotLua = engine.script.state();
     if (inject == "unsupported") engineUnsupported("ui.InjectedFault");
     if (inject == "assert") quietMessageBox(NULL, "Message: injected assert\n\n===", "Assertion Failed", 0);
     if (inject == "dllassert") ctx->GetInfoTypeForHash(1, false);     // the DLL's own ASSERT("Could not find resource hash") through the real dialog redirect
@@ -775,9 +818,24 @@ int main(int argc, char** argv) {
     std::string err;
     // after a load the exe also announces the game as started: DoGameStarted refreshes the per-player caches
     // (CvPlayerManager::Refresh "after loading a savegame": plot found values, area effects, military stats)
-    if (go && mode == "load") { stageBegin("load"); go = stageEnd(loadSave(ctx, g.arg("save"), err), err); if (go) ctx->GetGame()->DoGameStarted(); }
+    if (go && mode == "load") {
+        stageBegin("load"); go = loadSave(ctx, g.arg("save"), err);
+        if (go && diag == "full") go = snapshot(ctx, "loaded");
+        if (go) ctx->GetGame()->DoGameStarted();
+        if (go && post == "water") {
+            // CvPlot::Read leaves four derived water flags reset. Refresh(false) above invalidates
+            // found values; restore the flags before their first lazy evaluation. Water first:
+            // freshwater on land reads adjacent cached isLake(). This changes no landmass IDs/yields.
+            // The public Lua getter with false forwards to CvPlot::updateWaterFlags, not RNG.
+            const char* restore = "for _,water in ipairs({true,false}) do for i=0,Map.GetNumPlots()-1 do local p=Map.GetPlotByIndex(i) if p:IsWater()==water then p:IsFreshWater(false) end end end";
+            if (luaL_dostring(engine.script.state(), restore)) { err = lua_tostring(engine.script.state(), -1); lua_pop(engine.script.state(), 1); go = false; }
+        }
+        if (go && diag == "full") go = snapshot(ctx, "post_load");
+        go = stageEnd(go, err);
+    }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
+    if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
     for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, err) && playTurn(ctx, engine, err), err); }
     if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }

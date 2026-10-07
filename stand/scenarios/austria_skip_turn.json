@@ -23,7 +23,7 @@
   ],
   "conformance": {
     "required": true,
-    "checkpoints": ["initial", "final"],
+    "checkpoints": ["initial", "after_human", "final"],
     "required_fields": ["version", "turn", "game_state", "active_player", "players", "map", "diagnostics.rng.sync", "diagnostics.options", "diagnostics.ai.players", "diagnostics.teams"]
   }
 }

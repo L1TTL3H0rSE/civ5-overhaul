@@ -1,0 +1,40 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp b/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
+index 399b4a7c..f6f972d6 100644
+--- a/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
+@@ -2689,6 +2689,7 @@ void CvHomelandAI::ExecuteFirstTurnSettlerMoves()
+ 		//look for a better place
+ 		CvPlot* pBetterPlot = NULL;
+ 		int iCurrentValue = m_pPlayer->getPlotFoundValue(pUnit->getX(), pUnit->getY());
++		if (getenv("CIV5_P15_TRACE") || GC.getAILogging()) gDLL->netMessageDebugLog(CvString::format("P15 start turn=%d player=%d unit=%d x=%d y=%d moves=%d value=%d elapsed=%d rng=%I64u calls=%lu", GC.getGame().getGameTurn(), m_pPlayer->GetID(), pUnit->GetID(), pUnit->getX(), pUnit->getY(), pUnit->getMoves(), iCurrentValue, GC.getGame().getElapsedGameTurns(), GC.getGame().getJonRand().getSeed(), GC.getGame().getJonRand().getCallCount()));
+ 		if (GC.getGame().getElapsedGameTurns()<3) //move in the first three turns only!
+ 		{
+ 			int iMinMovesLeft = (GC.getGame().getElapsedGameTurns() == 2) ? 1 : 0; //must found in the third turn
+@@ -2699,6 +2700,7 @@ void CvHomelandAI::ExecuteFirstTurnSettlerMoves()
+ 				if (pAltPlot != NULL && pUnit->canFoundCity(pAltPlot) && pUnit->GetDanger(pAltPlot)<INT_MAX)
+ 				{
+ 					int iAltValue = m_pPlayer->getPlotFoundValue(pAltPlot->getX(), pAltPlot->getY());
++					if (getenv("CIV5_P15_TRACE") || GC.getAILogging()) gDLL->netMessageDebugLog(CvString::format("P15 candidate player=%d unit=%d x=%d y=%d value=%d incumbent=%d accept=%d", m_pPlayer->GetID(), pUnit->GetID(), pAltPlot->getX(), pAltPlot->getY(), iAltValue, iCurrentValue, iAltValue > iCurrentValue*1.1f));
+ 					if (iAltValue > iCurrentValue*1.1f) //should be at least ten percent better to justify the hassle
+ 					{
+ 						iCurrentValue = iAltValue;
+@@ -2707,6 +2709,7 @@ void CvHomelandAI::ExecuteFirstTurnSettlerMoves()
+ 				}
+ 			}
+ 		}
++		if (getenv("CIV5_P15_TRACE") || GC.getAILogging()) gDLL->netMessageDebugLog(CvString::format("P15 choice player=%d unit=%d x=%d y=%d value=%d", m_pPlayer->GetID(), pUnit->GetID(), pBetterPlot ? pBetterPlot->getX() : pUnit->getX(), pBetterPlot ? pBetterPlot->getY() : pUnit->getY(), iCurrentValue));
+ 		//should move
+ 		if (pBetterPlot != NULL)
+ 		{
+diff --git a/CvGameCoreDLL_Expansion2/CvRandom.cpp b/CvGameCoreDLL_Expansion2/CvRandom.cpp
+index c4275721..e2f69800 100644
+--- a/CvGameCoreDLL_Expansion2/CvRandom.cpp
++++ b/CvGameCoreDLL_Expansion2/CvRandom.cpp
+@@ -138,6 +138,7 @@ unsigned long CvRandom::get(unsigned long ulNum, const char* pszLog)
+ 		}
+ 	}
+ 
++	if (getenv("CIV5_P15_TRACE") || GC.getAILogging()) gDLL->netMessageDebugLog(CvString::format("P15 rng name=%s max=%lu result=%lu before=%I64u after=%I64u calls=%lu resets=%lu label=%s", m_name.c_str(), ulNum, ul, m_ullRandomSeed, ullNewSeed, m_ulCallCount, m_ulResetCount, pszLog ? pszLog : ""));
+ 	m_ullRandomSeed = ullNewSeed;
+ 	return ul;
+ }

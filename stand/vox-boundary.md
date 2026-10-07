@@ -46,3 +46,8 @@ Use one normal MCP SDK client, the same transport as an agent, with a 30-second 
 
 Pass requires command + safe phase + event + resume through these real services. At this inspection the smoke
 is **BLOCKED / NOT RUN** by the unqualified fork and callback runtime; a mock pass must not replace it.
+
+Future model replay must record responses together with requests, tool versions and the player's visible
+context, and refuse to apply a response to a different state. A full-world debug snapshot must not replace
+that player's observation or bypass fog of war. A fixed seed does not make live model responses deterministic.
+These are next-stage requirements; this inspection does not build or authorize an LLM harness.
