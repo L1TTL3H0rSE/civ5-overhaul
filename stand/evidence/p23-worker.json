@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "milestone": "P2.3",
+  "date_local": "2026-10-08",
+  "baseline": "fc33309",
+  "code_sha": "4e492c84abdb1e1cc1f4e1a08bcfcd9d6373d1de",
+  "files": {
+    "host/out/civ5host.exe": "4c79ea17b90660356312a235fc4d75a9f4d9fefa41260e70cffbf311d4ac0213",
+    "host/out/civ5host.pdb": "3b538add325d110d08b41cd7e40100cf63f0e1793d9738ac272e6825d25c4998",
+    "runtime/target/debug/civ5-runtime.exe": "d39f0cbcaa7a1fde9a7c668e9c6031ae64edfb04aa837a65181739ea06f2c17e",
+    "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+    "stand/scenarios/tiny_map_worker_farm.json": "bd28900e8fcd257a7dac009f529e4fd6f4fb3c32b0d95a31cc6462bd87f7979e"
+  },
+  "worker": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-234154-tiny_map_worker_farm-1",
+        "stand/runs/20261007-234154-tiny_map_worker_farm-2",
+        "stand/runs/20261007-234154-tiny_map_worker_farm-3"
+      ],
+      "pids": [
+        35336,
+        38884,
+        12076
+      ],
+      "code": {
+        "head": "4e492c84abdb1e1cc1f4e1a08bcfcd9d6373d1de",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "36ac049d428833a09acedd687c6bb30bb61eded6ecb3941b13f5b7c138924e2b",
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-234213-tiny_map_worker_farm-1",
+        "stand/runs/20261007-234213-tiny_map_worker_farm-2",
+        "stand/runs/20261007-234213-tiny_map_worker_farm-3"
+      ],
+      "pids": [
+        37456,
+        32128,
+        36976
+      ],
+      "code": {
+        "head": "4e492c84abdb1e1cc1f4e1a08bcfcd9d6373d1de",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "36ac049d428833a09acedd687c6bb30bb61eded6ecb3941b13f5b7c138924e2b",
+      "first_diff": null
+    }
+  },
+  "policy_regression": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-234459-tiny_map_policy_completion_plot_init-1",
+        "stand/runs/20261007-234459-tiny_map_policy_completion_plot_init-2",
+        "stand/runs/20261007-234459-tiny_map_policy_completion_plot_init-3"
+      ],
+      "pids": [
+        36520,
+        36540,
+        39904
+      ],
+      "code": {
+        "head": "4e492c84abdb1e1cc1f4e1a08bcfcd9d6373d1de",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-234519-tiny_map_policy_completion_plot_init-1",
+        "stand/runs/20261007-234519-tiny_map_policy_completion_plot_init-2",
+        "stand/runs/20261007-234519-tiny_map_policy_completion_plot_init-3"
+      ],
+      "pids": [
+        29836,
+        38192,
+        34672
+      ],
+      "code": {
+        "head": "4e492c84abdb1e1cc1f4e1a08bcfcd9d6373d1de",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+      "first_diff": null
+    }
+  },
+  "austria": {
+    "batch": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234342-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234342-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234342-austria_skip_turn-3"
+      ]
+    },
+    "session": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234355-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234355-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234355-austria_skip_turn-3"
+      ]
+    },
+    "reverse": {
+      "exit": 1,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234409-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234409-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-234409-austria_skip_turn-3"
+      ]
+    }
+  },
+  "observed": {
+    "worker_id": 1018,
+    "birth_turn": 20,
+    "birth_xy": [
+      3,
+      3
+    ],
+    "target": [
+      4,
+      3
+    ],
+    "build_id": 2,
+    "improvement_id": 3,
+    "after_build": {
+      "turn": 20,
+      "progress": 90,
+      "moves": 0
+    },
+    "first_restoration": {
+      "turn": 21,
+      "progress": 90,
+      "moves": 120
+    },
+    "next_boundary": {
+      "turn": 22,
+      "progress": 180,
+      "moves": 120
+    },
+    "completion": {
+      "turn": 27,
+      "progress": 0,
+      "pillaged": false,
+      "yields": [
+        3,
+        0,
+        0
+      ]
+    },
+    "initial_yields": [
+      2,
+      0,
+      0
+    ],
+    "build_time": 600
+  },
+  "tests": {
+    "real_worker": {
+      "count": 3,
+      "skipped": 0,
+      "status": "PASS",
+      "logs": [
+        "host/work/p23-baseline/positive.log",
+        "host/work/p23-baseline/negative-observer.log"
+      ]
+    },
+    "pure_worker": {
+      "count": 12,
+      "status": "PASS",
+      "log": "host/work/p23-baseline/pure.log"
+    },
+    "rust_fake": {
+      "count": 31,
+      "status": "PASS",
+      "log": "host/work/p23-baseline/rust-tests.log"
+    },
+    "policy_real": {
+      "count": 1,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p23-baseline/policy-regression.log"
+    }
+  },
+  "source_notes": [
+    "GameplayUnitWork: all five callers inspected; void worker animation does not control work or mission completion.",
+    "CvUnit::build adds work then finishMoves; CvGame queued AutoMission runs in end-turn phase. Only first restoration may keep work unchanged.",
+    "P2.2 successful stock and patched 29-turn snapshots compare equal in retained projection; stock intermittent map defect remains FAIL, not waived."
+  ],
+  "review": [
+    "p22_stand independently reviewed host train/build getters, dispatch and animation callers.",
+    "p22_stand identified missing runtime coverage/ancestor and first-ack wrong-improvement gaps; fixed and rereviewed.",
+    "Lead repeated pure Worker checks, real transport/negative/observer and previous policy/Austria regressions."
+  ],
+  "limits": [
+    "Worker and patched policy original-client conformance NOT_CHECKED.",
+    "Austria unchanged trace DLL and prior reference projection PASS, still PARTIAL overall.",
+    "No new broad hash exclusions. Work projection is not player-safe. Other RNG/mod Lua/hidden AI remain missing.",
+    "Installed files, Vox Deorum, remote branches and dependencies unchanged."
+  ]
+}

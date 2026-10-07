@@ -1,4 +1,47 @@
-# P2.2 policy/completion and plot initialization, 2026-10-08 (current run)
+# P2.3 Worker/Farm, 2026-10-08 (current run)
+
+From P2.2 `fc33309`, branch `codex/p23-worker` now executes the fixed 126-action Worker experiment
+through turn27. Production through `ORDER_TRAIN` creates Worker1018 at turn20; it moves (3,3)->(4,3),
+then `MISSION_BUILD` starts Farm work. The real unpillaged improvement appears at27, resetting work
+progress and increasing food2->3. Code, binaries, fixture pins and process evidence:
+[p23-worker.json](../stand/evidence/p23-worker.json). The private plot-init DLL is explicit; no installed
+DLL, mod, database or game configuration was changed.
+
+One additional callback was reached: `GameplayUnitWork`. All five VP callers use this void callback
+for the worker animation; mission/progress processing proceeds in VP. Its narrowly documented no-op
+allows movement and work to complete. Work diagnostics use const/cached getters, not build or AI queries.
+
+The first post-build transition restores movement0->120 with progress still90; later transitions add90
+until completion. Source confirms queued missions run in the end-turn auto-move phase. Validators permit
+only that first restoration with the same observed pending mission; later stalls/regressions fail.
+They retain the actual produced ID and completed improvement through close. Independent review caught
+and fixed missing coverage/ancestor checks, a wrong-improvement first-ack false PASS and non-Worker
+acceptance. Missing fields, idle queue without a new unit, disappearing IDs, false completion and later
+stalled work are rejected. No normalization hides those differences.
+
+Verification: 3 batch + 3 Rust processes PASS with equal full observed state, RNG, journals and map hashes;
+continued negative session and full/final-only observer control PASS. Refusals cover foreign/missing units,
+wrong phase/turn/coordinates, unavailable Tank, occupied queue, no movement and already completed Farm;
+all preserve the previous snapshot and accept later valid commands. Lead repeated 12 pure Worker checks
+and all31 runtime fake tests successfully. Policy regression: another3+3 PASS. Austria: another3+3 PASS
+against unchanged required original projection/trace, with3 reverse controls correctly failing conformance.
+
+Execution/repeatability PASS; new original-client conformance NOT_CHECKED. Austria remains PARTIAL overall.
+The P2.2 stock map-hash defect is still recorded as FAIL; no broad exclusions were added. Engine coverage:
+34 implemented /29 no-op /192 unsupported; UI32/18/98; script11. Work snapshots remain debug data.
+Lead handled host/integration/serial engine runs; isolated Rust/stand agents cross-reviewed implementations.
+Local commits only. Next approved slice: P2.4 actual combat and its observed consequences.
+
+```powershell
+$dll = 'C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll'
+python stand/run.py --experiment stand/scenarios/tiny_map_worker_farm.json --dll $dll --session-client runtime/target/debug/civ5-runtime.exe
+$env:CIV5_WORK_REAL='1'; $env:CIV5_SESSION_DLL=$dll
+python -m unittest stand.test_work.RealWork -v
+```
+
+---
+
+# P2.2 policy/completion and plot initialization, 2026-10-08 (previous run)
 
 Baseline `6da82bc` was pushed to `origin/codex/p21-city`. The P2.2 implementation is on
 `codex/p22-policy`; hashes, exact code/dirty provenance and local artifacts are in
