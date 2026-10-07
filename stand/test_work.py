@@ -454,6 +454,8 @@ class RealWork(unittest.TestCase):
                      '0 human_active 1 -1 train 3 3 UNIT_WORKER',
                      '0 human_active 0 -1 train 3 3 UNIT_WORKER',
                      '0 human_active 0 1002 build 3 3 BUILD_FARM',
+                     '0 human_active 0 1005 build 12 6 BUILD_FARM',
+                     '0 human_active 0 2147483647 build 3 3 BUILD_FARM',
                      '0 human_active 0 -1 build 3 3 BUILD_FARM'):
             request(body, 'rejected')
         for action in self.exp['actions']:
@@ -462,6 +464,7 @@ class RealWork(unittest.TestCase):
                 prefix = f'{action["turn"]} human_active {action["player"]}'
                 xy = f'{action["params"]["x"]} {action["params"]["y"]}'
                 request(f'{prefix} {city} train {xy} UNIT_DOES_NOT_EXIST', 'rejected')
+                request(f'{prefix} {city} train {xy} UNIT_TANK', 'rejected')
                 request(f'{prefix} 2147483647 train {xy} UNIT_WORKER', 'rejected')
                 request(f'{prefix} {city} train 0 0 UNIT_WORKER', 'rejected')
             if action['type'] == 'build':
@@ -469,12 +472,19 @@ class RealWork(unittest.TestCase):
                 xy = f'{action["params"]["x"]} {action["params"]["y"]}'
                 request(f'{prefix} {xy} BUILD_MINE', 'rejected')
                 request(f'{prefix} 0 0 BUILD_FARM', 'rejected')
+                request(f'{action["turn"] + 1} human_active {action["player"]} {action["unit"]} build {xy} BUILD_FARM', 'rejected')
+                request(f'{action["turn"]} initial {action["player"]} {action["unit"]} build {xy} BUILD_FARM', 'rejected')
             outgoing = dict(action, seq=seq + 1, unit=city if city is not None else action['unit'])
             request(run.action_text([outgoing]).strip().split(' ', 1)[1], 'ok')
             canonical = dict(action, seq=len(journal) + 1)
             if city is not None:
                 canonical['params'] = dict(action['params'], city=city)
             journal.append(canonical)
+            if action['type'] == 'train':
+                request(run.action_text([outgoing]).strip().split(' ', 1)[1], 'rejected')
+            if action['type'] == 'build':
+                self.assertEqual(run.player_entities(previous, action['player'], 'units')[action['unit']]['moves'], 0)
+                request(run.action_text([outgoing]).strip().split(' ', 1)[1], 'rejected')
         build = next(c for c in self.exp['actions'] if c['type'] == 'build')
         request(f'{previous["turn"]} human_active {build["player"]} {build["unit"]} build '
                 f'{build["params"]["x"]} {build["params"]["y"]} BUILD_FARM', 'rejected')
