@@ -1,4 +1,4 @@
-# civ5-runtime (P2.2)
+# civ5-runtime (P2.3)
 
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
@@ -80,6 +80,37 @@ a building finishes cannot discard proof of the original technology. Session suc
 does not require an unfinished selected item to finish: scenario conformance defines which
 completion outcomes are mandatory.
 
+P2.3 adds unit training and the bounded Farm build action:
+
+```text
+5 0 human_active 0 -1 train 3 4 UNIT_WORKER
+6 0 human_active 0 2001 build 4 4 BUILD_FARM
+```
+
+These illustrate the wire shape; the worker ID and action turns must come from observed
+state. Training uses the same exact city selector as production, with a `UNIT_*` symbol
+and an empty production queue. The driver sends the resolved city ID in the request;
+the canonical host journal keeps `unit:-1` and `params:{city,x,y,unit_type}`. The current
+unit selection must advance each End Turn until the queue finishes or changes and exactly
+one new owned unit of the requested type appears relative to the pre-training snapshot.
+That concrete ID is retained and checked on every later acknowledgment, including close.
+The unit can spawn away from its city. Another order in that city requires the previous
+order to have completed; repeated training retains each produced unit's identity.
+
+Build uses an explicit unit ID and target coordinates, with only `BUILD_FARM` supported.
+The unit must already occupy the owned target plot and have movement; the host decides
+remaining legality. Additive `diagnostics.work` version 1 supplies the Farm build/improvement
+identity and plot identity, owner, improvement, pillage state, three yields, build progress,
+and effective build time for the acting player. Missing, malformed or declared unavailable
+feedback fails. The initial acknowledgment must spend movement and increase progress or
+install the exact unpillaged Farm. Later End Turns must advance work or complete it;
+ordinary acknowledgments preserve progress. Completion requires the Farm with zero build
+progress, because the engine removes accumulated progress on completion. A zero by itself
+does not prove completion. The same plot, ownership, improvement and worker identity remain
+checked through close. Once building starts, its progress replaces the moved worker's
+movement-restoration check, since continued construction spends its restored movement.
+Existing scenarios require no work diagnostics unless they use build.
+
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
@@ -104,8 +135,11 @@ progress and completion, exact city selection when another city is first, false 
 missing economy fields, changing identities/selections and action preflight. Policy checks
 cover paid/free branches, null openers, malformed/unavailable data, false or extra effects,
 identity changes and lost ownership through close. Follow-up research checks preserve prior
-completion until a later building finishes and reject replacement of incomplete selections. Existing
-protocol/state faults, stand argument forwarding, stalled reads and writes, console
+completion until a later building finishes and reject replacement of incomplete selections.
+Worker/Farm checks cover a displaced spawn, an existing same-type unit, repeated training,
+missing/ambiguous spawns, unfinished replacement, strict work fields, progress stalls,
+immediate and normal Farm completion, and loss of either completion proof through close.
+Existing protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
 
 ## Local portable toolchain used for validation

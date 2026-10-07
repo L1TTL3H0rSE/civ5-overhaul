@@ -47,6 +47,20 @@ FOLLOWUP_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
 11 4 human_active 0 -1 end_turn -1 -1 -
 12 5 human_active 0 -1 checkpoint -1 -1 completed
 '''
+WORKER_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 train 3 4 UNIT_WORKER
+3 0 human_active 0 -1 checkpoint -1 -1 after_train
+4 0 human_active 0 -1 end_turn -1 -1 -
+5 1 human_active 0 -1 end_turn -1 -1 -
+6 2 human_active 0 -1 checkpoint -1 -1 trained
+7 2 human_active 0 2001 move 4 4 -
+8 2 human_active 0 2001 build 4 4 BUILD_FARM
+9 2 human_active 0 -1 checkpoint -1 -1 after_build
+10 2 human_active 0 -1 end_turn -1 -1 -
+11 3 human_active 0 -1 checkpoint -1 -1 building
+12 3 human_active 0 -1 end_turn -1 -1 -
+13 4 human_active 0 -1 checkpoint -1 -1 completed
+'''
 
 
 def alive(pid):
@@ -100,6 +114,137 @@ class SessionTests(unittest.TestCase):
         completed = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': fault},
                                    capture_output=True, text=True, timeout=8)
         return out, completed, json.loads((out / 'session_result.json').read_text())
+
+    def test_worker_training_and_farm_completion(self):
+        for fault in ('worker_pass', 'worker_existing', 'worker_instant', 'city_second'):
+            with self.subTest(fault=fault):
+                out, result, record = self.invoke(fault, WORKER_ACTIONS)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(record['status'], 'pass')
+                trained = json.loads((out / 'snap_step_5.json').read_text())
+                worker = next(u for u in trained['players'][0]['units'] if u['id'] == 2001)
+                self.assertEqual((worker['type'], worker['x'], worker['y']), ('UNIT_WORKER', 5, 4))
+                final = json.loads((out / 'snap_final.json').read_text())
+                plot = final['diagnostics']['work']['plots'][0]
+                self.assertEqual((plot['progress'], plot['improvement_type'], plot['pillaged']), (0, 'IMPROVEMENT_FARM', False))
+                requests = [json.loads(line) for line in (out / 'received.jsonl').read_text().splitlines()]
+                self.assertEqual(requests[1], '1 2 0 human_active 0 8192 train 3 4 UNIT_WORKER')
+                self.assertEqual(requests[7], '1 8 2 human_active 0 2001 build 4 4 BUILD_FARM')
+
+    def test_training_rejects_noop_ambiguous_or_lost_unit_completion(self):
+        cases = {
+            'noop': (2, "p['cities'][0]['production'] = dict(kind='none', id=-1, type=None, progress100=None, cost=None)"),
+            'kind': (2, "p['cities'][0]['production']['kind'] = 'building'"),
+            'symbol': (2, "p['cities'][0]['production']['type'] = 'UNIT_SCOUT'"),
+            'missing_progress': (2, "del p['cities'][0]['production']['progress100']"),
+            'missing_units': (2, "del data['players'][0]['units']"),
+            'duplicate_unit': (2, "data['players'][0]['units'].append(data['players'][0]['units'][0])"),
+            'early_spawn': (2, "data['players'][0]['units'].append(dict(id=2001,type='UNIT_WORKER',x=5,y=4,moves=120))"),
+            'stalled': (4, "p['cities'][0]['production']['progress100'] = 0"),
+            'selection_id': (4, "p['cities'][0]['production']['id'] = 2"),
+            'city_id': (4, "data['players'][0]['cities'][0]['id'] = 123"),
+            'no_spawn': (5, "data['players'][0]['units'] = [u for u in data['players'][0]['units'] if u['id'] != 2001]"),
+            'wrong_spawn': (5, "data['players'][0]['units'][-1]['type'] = 'UNIT_SCOUT'"),
+            'missing_spawn_position': (5, "del data['players'][0]['units'][-1]['x']"),
+            'two_spawns': (5, "data['players'][0]['units'].append(dict(id=2002,type='UNIT_WORKER',x=6,y=4,moves=120))"),
+            'queue_not_finished': (5, "p['cities'][0]['production'] = dict(kind='unit',id=1,type='UNIT_WORKER',progress100=1600,cost=16)"),
+            'lost_later': (6, "data['players'][0]['units'].pop()"),
+            'identity_later': (6, "data['players'][0]['units'][-1]['id'] = 2002"),
+            'type_later': (6, "data['players'][0]['units'][-1]['type'] = 'UNIT_SCOUT'"),
+            'lost_at_close': (14, "data['players'][0]['units'].pop()"),
+        }
+        for name, (seq, mutation) in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('train_' + name, WORKER_ACTIONS, f'seq == {seq}', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_build_requires_complete_available_plot_feedback_before_dispatch(self):
+        cases = {
+            'missing': "del data['diagnostics']['work']",
+            'version': "data['diagnostics']['work']['version'] = 2",
+            'descriptor': "data['diagnostics']['work']['build']['type'] = 'BUILD_MINE'",
+            'missing_plot': "data['diagnostics']['work']['plots'] = []",
+            'duplicate_plot': "data['diagnostics']['work']['plots'] *= 2",
+            'owner': "data['diagnostics']['work']['plots'][0]['owner'] = 1",
+            'position': "data['diagnostics']['work']['plots'][0]['x'] = 5",
+            'missing_progress': "del data['diagnostics']['work']['plots'][0]['progress']",
+            'null_progress': "data['diagnostics']['work']['plots'][0]['progress'] = None",
+            'negative_progress': "data['diagnostics']['work']['plots'][0]['progress'] = -1",
+            'missing_improvement': "del data['diagnostics']['work']['plots'][0]['improvement_type']",
+            'improvement_mismatch': "data['diagnostics']['work']['plots'][0]['improvement_type'] = 'IMPROVEMENT_FARM'",
+            'pillaged': "data['diagnostics']['work']['plots'][0]['pillaged'] = 0",
+            'yields': "data['diagnostics']['work']['plots'][0]['yields'] = [1, 2]",
+            'missing_time': "data['diagnostics']['work']['plots'][0]['build_time'] = []",
+            'zero_time': "data['diagnostics']['work']['plots'][0]['build_time'][0]['value'] = 0",
+            'duplicate_time': "data['diagnostics']['work']['plots'][0]['build_time'] *= 2",
+            'unavailable': "data['diagnostics']['coverage'] = {'missing': {'diagnostics.work.plots': 'unavailable'}}",
+            'no_moves': "data['players'][0]['units'][-1]['moves'] = 0",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, _ = self.invoke_mutation('build_preflight_' + name, WORKER_ACTIONS, 'seq == 7', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 7)
+
+    def test_build_requires_progress_and_retains_exact_farm(self):
+        cases = {
+            'noop': (8, "data['diagnostics']['work']['plots'][0]['progress'] = 0"),
+            'no_spend': (8, "data['players'][0]['units'][-1]['moves'] = 60"),
+            'unit_type': (8, "data['players'][0]['units'][-1]['type'] = 'UNIT_SCOUT'"),
+            'plot_id': (8, "data['diagnostics']['work']['plots'][0]['index'] += 1"),
+            'build_id': (8, "data['diagnostics']['work']['build']['id'] += 1"),
+            'regression': (9, "data['diagnostics']['work']['plots'][0]['progress'] = 0"),
+            'checkpoint_change': (9, "data['diagnostics']['work']['plots'][0]['progress'] += 1"),
+            'stalled': (10, "data['diagnostics']['work']['plots'][0]['progress'] = 100"),
+            'overrun': (10, "data['diagnostics']['work']['plots'][0]['progress'] = 300"),
+            'lost_builder': (10, "data['players'][0]['units'].pop()"),
+            'builder_moved': (10, "data['players'][0]['units'][-1]['x'] = 5"),
+            'false_complete': (12, "data['diagnostics']['work']['plots'][0].update(improvement_id=-1, improvement_type=None)"),
+            'wrong_improvement': (12, "data['diagnostics']['work']['plots'][0].update(improvement_id=4, improvement_type='IMPROVEMENT_MINE')"),
+            'pillaged_complete': (12, "data['diagnostics']['work']['plots'][0]['pillaged'] = True"),
+            'retained_progress': (12, "data['diagnostics']['work']['plots'][0]['progress'] = 300"),
+            'lost_farm': (13, "data['diagnostics']['work']['plots'][0].update(improvement_id=-1, improvement_type=None)"),
+            'owner_lost': (13, "data['diagnostics']['work']['plots'][0]['owner'] = 1"),
+            'missing_close': (14, "del data['diagnostics']['work']"),
+        }
+        for name, (seq, mutation) in cases.items():
+            with self.subTest(name=name):
+                out, result, _ = self.invoke_mutation('build_' + name, WORKER_ACTIONS, f'seq == {seq}', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_worker_actions_strict_preflight_and_no_unfinished_replacement(self):
+        invalid = [WORKER_ACTIONS.replace('-1 train', '8192 train'),
+                   WORKER_ACTIONS.replace('UNIT_WORKER', 'UNIT_'),
+                   WORKER_ACTIONS.replace('UNIT_WORKER', 'UNIT_' + 'A' * 92),
+                   WORKER_ACTIONS.replace('train 3 4', 'train -1 4'),
+                   WORKER_ACTIONS.replace('2001 build', '-1 build'),
+                   WORKER_ACTIONS.replace('BUILD_FARM', 'BUILD_MINE')]
+        for i, actions in enumerate(invalid):
+            out, result, _ = self.invoke(f'worker_invalid_{i}', actions)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertFalse((out / 'received.jsonl').exists())
+        for replacement in ('train 3 4 UNIT_WORKER', 'production 3 4 BUILDING_MONUMENT'):
+            actions = '\n'.join(WORKER_ACTIONS.splitlines()[:2]) + f'\n3 0 human_active 0 -1 {replacement}\n'
+            out, result, _ = self.invoke('unfinished_' + replacement.split()[0], actions)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 2)
+
+    def test_repeated_training_preserves_every_produced_id(self):
+        actions = '\n'.join(WORKER_ACTIONS.splitlines()[:6]) + '''
+7 2 human_active 0 -1 train 3 4 UNIT_WORKER
+8 2 human_active 0 -1 end_turn -1 -1 -
+9 3 human_active 0 -1 end_turn -1 -1 -
+10 4 human_active 0 -1 checkpoint -1 -1 both_workers
+'''
+        _, result, _ = self.invoke('two_workers', actions)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out, result, _ = self.invoke_mutation('lost_first_worker', actions, 'seq == 10',
+            "data['players'][0]['units'] = [u for u in data['players'][0]['units'] if u['id'] != 2001]")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 10)
 
     def test_policy_effect_and_persistence(self):
         for fault in ('policy_pass', 'policy_free', 'policy_null_opener'):

@@ -14,8 +14,8 @@ fault = os.environ.get('SESSION_FAULT', 'pass')
 assert args['--session'] == 'stdio' and args['--command'] == 'none'
 state = {'version': 2, 'turn': 0, 'active_player': 0, 'players': [
     {'id': 0, 'human': True, 'alive': True, 'turn_active': True, 'units': [
-        {'id': 1001, 'x': 3, 'y': 4, 'moves': 120},
-        {'id': 1002, 'x': 3, 'y': 4, 'moves': 120}], 'cities': []}]}
+        {'id': 1001, 'type': 'UNIT_SETTLER', 'x': 3, 'y': 4, 'moves': 120},
+        {'id': 1002, 'type': 'UNIT_WARRIOR', 'x': 3, 'y': 4, 'moves': 120}], 'cities': []}]}
 economy = {'id': 0, 'blocking_type': -1, 'known_techs': [],
            'research': {'id': -1, 'type': None, 'progress100': None, 'cost': None}, 'cities': []}
 economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free': 0,
@@ -23,7 +23,23 @@ economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free'
         {'id': 0, 'type': 'POLICY_BRANCH_TRADITION', 'opener': 'POLICY_TRADITION', 'unlocked': False},
         {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
+state['diagnostics']['work'] = {'version': 1,
+    'build': {'id': 2, 'type': 'BUILD_FARM', 'improvement_id': 3, 'improvement_type': 'IMPROVEMENT_FARM'},
+    'plots': [{'index': 68, 'x': 4, 'y': 4, 'owner': 0, 'improvement_id': -1, 'improvement_type': None,
+               'pillaged': False, 'yields': [2, 0, 0], 'progress': 200 if fault == 'worker_instant' else 0,
+               'build_time': [{'player': 0, 'value': 300}]}]}
+build_orders = {}
 phase = 'initial'
+
+
+def advance_build(unit_id):
+    xy = build_orders[unit_id]
+    plot = next(p for p in state['diagnostics']['work']['plots'] if (p['x'], p['y']) == xy)
+    plot['progress'] += 100
+    next(u for u in state['players'][0]['units'] if u['id'] == unit_id)['moves'] = 0
+    if plot['progress'] >= plot['build_time'][0]['value']:
+        plot.update(progress=0, improvement_id=3, improvement_type='IMPROVEMENT_FARM', yields=[3, 0, 0])
+        del build_orders[unit_id]
 
 
 def emit(seq, status, name, error=None):
@@ -74,6 +90,8 @@ if fault == 'city_missing_found_unit': state['players'][0]['units'].pop(0)
 if fault == 'city_found_no_moves': state['players'][0]['units'][0]['moves'] = 0
 if fault == 'policy_free': economy['policies'].update(culture100=0, free=1)
 if fault == 'policy_null_opener': economy['policies']['branches'][0]['opener'] = None
+if fault == 'worker_existing': state['players'][0]['units'].append(
+    {'id': 1999, 'type': 'UNIT_WORKER', 'x': 8, 'y': 4, 'moves': 120})
 if fault == 'city_second':
     city = {'id': 8191, 'x': 6, 'y': 4}
     state['players'][0]['cities'].append(city)
@@ -175,6 +193,17 @@ for request in sys.stdin:
         if fault == 'city_building_missing_built': del city['built_buildings']
         if fault == 'city_building_immediate': city['built_buildings'].append(checkpoint)
         if fault == 'city_production_identity': state['players'][0]['cities'][0]['id'] = 8193
+    elif kind == 'train':
+        assert int(unit) == 8192 and (int(x), int(y)) == (3, 4), 'client must resolve exact training city'
+        city = next(c for c in economy['cities'] if c['id'] == int(unit))
+        assert city['production']['kind'] == 'none'
+        city['production'] = {'kind': 'unit', 'id': 1, 'type': checkpoint, 'progress100': 0, 'cost': 16}
+    elif kind == 'build':
+        assert checkpoint == 'BUILD_FARM'
+        target = next(u for u in units if u['id'] == int(unit))
+        assert (target['x'], target['y']) == (int(x), int(y)) and target['moves'] > 0
+        build_orders[int(unit)] = (int(x), int(y))
+        advance_build(int(unit))
     elif kind == 'end_turn':
         if fault != 'no_turn': state['turn'] += 1
         if fault == 'double_turn': state['turn'] += 1
@@ -194,6 +223,12 @@ for request in sys.stdin:
                 if fault == 'city_building_id_changed': city['production']['id'] += 1
                 if fault == 'city_lost_city': state['players'][0]['cities'] = []
                 if fault == 'city_owner_changed': city['owner'] = 1
+                if city['production']['kind'] == 'unit' and city['production']['progress100'] >= 1600:
+                    new_id = max([2000] + [u['id'] for u in units]) + 1
+                    units.append({'id': new_id, 'type': city['production']['type'], 'x': 5, 'y': 4, 'moves': 120})
+                    city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
+        for unit_id in list(build_orders):
+            advance_build(unit_id)
         if fault in ('city_complete', 'city_lost_completion') and state['turn'] == 2:
             economy['known_techs'].append('TECH_POTTERY')
             economy['research'] = {'id': -1, 'type': None, 'progress100': None, 'cost': None}
