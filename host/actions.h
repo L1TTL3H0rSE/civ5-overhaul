@@ -62,7 +62,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
         if (a.type == "move") {
             if (a.x < 0 || a.y < 0 || a.x >= ctx->GetMap()->GetGridWidth() || a.y >= ctx->GetMap()->GetGridHeight()) {
-                err = "move destination outside map"; return false;
+                err = "move destination not applicable: outside map"; return false;
             }
             ICvPlot1* to = ctx->GetMap()->GetPlot(a.x, a.y);
             if (!to || (u->GetX() == a.x && u->GetY() == a.y) || !u->CanMoveInto(to)) {

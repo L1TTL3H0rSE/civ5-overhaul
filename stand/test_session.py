@@ -259,7 +259,8 @@ class RealSession(unittest.TestCase):
         previous = self.start('rejections')
         invalid = ['0 ai 0 1002 skip -1 -1 -', '99 human_active 0 1002 skip -1 -1 -',
                    '0 human_active 1 1002 skip -1 -1 -', '0 human_active 0 99999 skip -1 -1 -',
-                   '0 human_active 0 1002 move 99999 99999 -', '0 human_active 0 -1 end_turn -1 -1 -']
+                   '0 human_active 0 1002 move 99999 99999 -', '0 human_active 0 1002 move 3 4 -',
+                   '0 human_active 0 1002 move 8 4 -', '0 human_active 0 -1 end_turn -1 -1 -']
         for seq, action in enumerate(invalid, 1):
             response = self.send(f'1 {seq} {action}')
             self.assertEqual((response['id'], response['status'], response['phase'], response['snapshot']),
@@ -319,9 +320,32 @@ class RealSession(unittest.TestCase):
                 self.assertNotEqual(self.proc.wait(timeout=15), 0)
                 result = snapdiff.load(os.path.join(self.directory, 'result.json'))
                 self.assertEqual(result['status'], 'fail')
+                self.assertEqual(result['stages']['command'], 'fail')
+                self.assertEqual(result['error']['stage'], 'command')
+                self.assertEqual(run.judge(result, self.proc.returncode, False, 'new')[0], 'FAIL')
                 journal = Path(self.directory, 'commands.jsonl')
                 self.assertFalse(journal.exists() and journal.read_text().strip())
                 self.assertFalse(alive(self.proc.pid))
+
+    def test_broken_output_at_close_cannot_leave_pass(self):
+        directory, args = self.prepare('broken-output')
+        with open(os.path.join(directory, 'host.log'), 'wb') as log:
+            proc = subprocess.Popen([self.inputs['host'], *args, '--session', 'stdio'], cwd=directory,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
+            self.addCleanup(self.cleanup_process, proc)
+            ready = queue.Queue()
+            reader = threading.Thread(target=lambda: ready.put(proc.stdout.readline()), daemon=True)
+            reader.start()
+            self.assertEqual(json.loads(ready.get(timeout=60))['status'], 'ready')
+            reader.join(timeout=5)
+            proc.stdout.close()
+            proc.stdin.write(b'1 1 close\n')
+            proc.stdin.flush()
+            self.assertNotEqual(proc.wait(timeout=15), 0)
+        result = snapdiff.load(os.path.join(directory, 'result.json'))
+        self.assertEqual((result['status'], result['error']['stage']), ('fail', 'command'))
+        self.assertEqual(result['stages']['teardown'], 'pass')
+        self.assertEqual(run.judge(result, proc.returncode, False, 'new')[0], 'FAIL')
 
     def test_fixed_batch_and_session_share_existing_checkpoints(self):
         if not os.path.isfile(self.client):

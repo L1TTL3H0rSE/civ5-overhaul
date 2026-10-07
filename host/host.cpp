@@ -113,6 +113,7 @@ static void writeResult() {
 static void fail(const std::string& msg) {               // first failure wins; later ones are only printed
     printf("FAIL [%s]: %s\n", g.current.c_str(), msg.c_str());
     if (g.errMsg.empty()) { g.errStage = g.current; g.errMsg = msg; }
+    else if (g.errStage.empty()) g.errStage = g.current;
     if (!g.current.empty()) g.stages[g.current] = "fail";
     g.status = "fail";
     writeResult();
@@ -843,7 +844,11 @@ static int runHost(int argc, char** argv) {
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
     if (go && *g.arg("session")) {
         go = runSession(ctx, engine, err);
-        if (!go) fail(err.empty() ? "session failed" : err);
+        if (!go) {
+            // Transport failures between actions still belong to a real failed stage.
+            if (g.errStage.empty()) stageBegin("command");
+            fail(err.empty() ? "session failed" : err);
+        }
     }
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
@@ -881,7 +886,11 @@ int main(int argc, char** argv) {
     if (session) {
         bool ok = code == 0 && sessionClosing;
         if (!sessionReply(ok ? "closed" : "error", ok ? "snap_final.json" : NULL,
-                          ok ? "" : g.errMsg.empty() ? "host failed with exit code " + num(code) : g.errMsg)) code = 2;
+                          ok ? "" : g.errMsg.empty() ? "host failed with exit code " + num(code) : g.errMsg)) {
+            stageBegin("command");
+            stageEnd(false, "final response write failed");
+            code = 2;
+        }
         CloseHandle(sessionOutput);
     }
     return code;
