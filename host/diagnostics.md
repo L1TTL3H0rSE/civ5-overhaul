@@ -120,6 +120,9 @@ actual Farm creation at27 (progress resets0, yield food2->3). Validators allow o
 boundary with the same pending build mission; a later unchanged/regressed value fails. `CvUnit::build`
 adds work then `finishMoves` (`CvUnit.cpp:13439-13475`). Completion is the actual unpillaged improvement,
 never a zero progress value, empty mission, or threshold alone.
+`CvGame.cpp:9101-9110` runs the queued AutoMission in the player's auto-move phase; its comment at9134
+explicitly identifies queued missions as end-of-turn processing. The first restoration exception models
+that observed phase boundary, not an arbitrary allowance to retry stalled work.
 
 P2.2 adds `diagnostics.economy.players[].policies` version 1: `culture100`, whole-point `next_cost`,
 `free`, owned `POLICY_*` types, and branches (`id`, `type`, nullable `opener`, `unlocked`). Branch metadata
