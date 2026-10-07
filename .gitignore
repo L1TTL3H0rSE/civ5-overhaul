@@ -1,0 +1,23 @@
+# unpacked downloads and build products (13 GB): python toolchain/setup.py unpack / build recreates them
+toolchain/llvm*/
+toolchain/sdk7.*/
+toolchain/dl/
+toolchain/dbg/
+toolchain/dumps/
+toolchain/out/
+toolchain/build.log
+toolchain/build_vp_clang_local.py
+# Vox Populi sources: separate git clone (github.com/LoneGazebo/Community-Patch-DLL, tag Release-5.4.6)
+vp-src/
+# saves and originals of game files
+backup/
+# generated art and Codex image batches
+fonts/work/
+fonts/out/
+# Astra's screenshots (reports and logs are kept)
+uiscale/work/ingame/*.jpg
+uiscale/work/ingame/*.png
+# stray folder from an unexpanded %SystemDrive%
+%SystemDrive%/
+__pycache__/
+*.pyc

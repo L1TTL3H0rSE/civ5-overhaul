@@ -1,0 +1,22 @@
+Выполнено brief6. Отчёт: [report6.md](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/report6.md). Проверка 07.10.2026, примерно 14:05–14:27 МСК, в пределах 35 минут. Вылетов и зависаний не было; обнаружены два дефекта интерфейса. Игра закрыта.
+
+1. **PASS — запуск и Mods.** Игра запущена кнопкой PLAY в Steam. Mods → Next открыл меню Single Player. Галочки модов не менялись. [6_00_mods.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_00_mods.jpg).
+
+2. **PASS — первая загрузка QuickSave.** Загружено сохранение Roman Empire — Augustus Caesar, 135 Turns, от 06.10.2026 2:58. Карта появилась; сверху «Turn: 135 625 BC». Повтор после сбоя не потребовался. [6_01_loaded.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_01_loaded.jpg).
+
+3. **PASS — Forge в Rome.** После наведения более двух секунд подсказка читалась нормально, без видимых ключей локализации или испорченных чисел. Первые строки дословно, с объединением переносов: «LEFT CLICK adds an additional item to the end of the production queue.»; «CTRL + LEFT CLICK adds an additional item in front of the production queue.». Далее «FORGE», «Built in 0 Cities, Building in 1 City». Стоимость — 161 производства / 140 золота, содержание 1, Science +1, Engineer Slots 1; в списке — «11 Turns». Экран города закрыт. [6_02_tooltip.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_02_tooltip.jpg).
+
+4. **PASS — ходы не завершались.** В соответствии с brief6 кнопка завершения хода не нажималась; сохранённая партия оставалась на ходу 135. Снимок 6_03 не предусмотрен этим заданием.
+
+5. **PASS — повторная загрузка.** После Esc → Exit to Main Menu выполнен новый вход Mods → Next → Single Player → Load Game. Тот же QuickSave загрузился на ходу 135. Подсказка Forge в Rome исправна и совпадает с первой по тексту и значениям. [6_04_reload_tooltip.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_04_reload_tooltip.jpg).
+
+6. **PASS — новая партия и подсказка здания.** После выхода в главное меню снова пройден Mods → Next. В Set Up Game были выбраны Continents и Duel; остальные параметры оставлены как отображались: Rome — Augustus Caesar, Immortal, Epic. [6_05_setup.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_05_setup.jpg). Партия загрузилась, основан Rome, экран города открылся. Подсказка Monument после наведения более двух секунд исправна: те же первые инструкции LEFT CLICK / CTRL + LEFT CLICK, затем «MONUMENT», «Built in 0 Cities, Building in 0 Cities», «Culture: +2», «Great Work of Art or Artifact slots: 1». Стоимость — 97 производства / 90 золота; в списке — «20 Turns». [6_05_newgame_tooltip.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_05_newgame_tooltip.jpg). Верхняя панель: «Turn: 0 4000 BC»; культура +1, до следующей политики 78, в подсказке прогресс 0.00 / 78.00 и +1.00 культуры за ход; Happiness 100% (8/0). Подсказка счастья начинается «Your approval rating is at least 50%.», показывает 8 счастья и 0 недовольства, включая «7 from Difficulty Level.» и «1 from Local Sources in Cities (Religion, Buildings, etc).». Снимки: [политики](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_05_policies.jpg), [счастье](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_05_happiness.jpg). Отдельный дефект пустой очереди описан ниже.
+
+7. **PASS — выход.** Выполнен Exit to Windows → Yes без сохранения. Окно Civilization V исчезло из списка окон, в Steam появилась кнопка PLAY. [6_06_closed.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_06_closed.jpg).
+
+Обнаруженные проблемы, по убыванию серьёзности:
+
+- **FAIL — подсказка пустой очереди производства.** Сразу после основания Rome при отсутствии выбранного производства показаны строки «will be built in 99+ Turns.», «Progress: 0/2,147,483,647» и «No Production». Название объекта перед «will» отсутствует. Это отдельная подсказка пустого круга производства; подсказка самого Monument нормальна. [6_05_empty_production.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_05_empty_production.jpg).
+- **FAIL — наложение правых списков в QuickSave.** Компактная таблица имён и очков перекрывает вертикальный список портретов, значков и чисел; часть данных трудно читать. Наблюдалось при обеих загрузках. [6_01_loaded.jpg](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6_01_loaded.jpg). Причина по одной проверке интерфейса не установлена.
+
+Диалогов ошибок не было. Ручное сохранение, перезапись и удаление сохранений не выполнялись. Настройки и состав модов не менялись. Созданы report6.md и 10 снимков с префиксом 6_.

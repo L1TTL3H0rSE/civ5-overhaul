@@ -1,0 +1,23 @@
+Повтор brief6 выполнен. Отчёт: [report6b.md](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/report6b.md). Проверка: 07.10.2026, 14:31–14:58 МСК. Загрузка сохранения, повторная загрузка и новая игра прошли; при выходе возник Game Crash. Игра в итоге закрыта.
+
+1. **PASS — запуск и Mods.** Игра запущена через Steam → Play. Mods → Next → Single Player открылись без ошибки. Галочки модов не менялись. Все три входа через Mods → Next прошли успешно. [Снимок модов](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_00_mods.jpg).
+
+2. **PASS — QuickSave.** Загружен QuickSave: Roman Empire — Augustus Caesar, 135 Turns, Classical Era, дата сохранения 06.10.2026 2:58. Карта открылась, верхняя панель показывает «Turn: 135 625 BC». Вылета при загрузке не было, аварийный повтор не потребовался. [Карта](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_01_loaded.jpg).
+
+3. **PASS — Forge в Rome.** После наведения на две секунды подсказка отображается корректно: FORGE, стоимость 161 производства / 140 золота, содержание 1, Science +1, Engineer Slots 1; в списке — 11 Turns. Первые строки дословно: «LEFT CLICK adds an additional item to the end of the production queue.»; «CTRL + LEFT CLICK adds an additional item in front of the production queue.» Далее: «Built in 0 Cities, Building in 1 City». Пустого названия, TXT_KEY или абсурдных чисел в этой подсказке нет. Экран города закрыт. [Подсказка](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_02_tooltip.jpg).
+
+4. **PASS — без смены хода.** End Turn не нажимался. В сохранённой партии остался ход 135, в новой — ход 0. Снимок 6b_03 не создавался: шаг не предусматривает ходов.
+
+5. **PASS — повторная загрузка.** Выполнено Exit to Main Menu → Mods → Next → Single Player → Load Game → тот же QuickSave. Карта загрузилась без ошибки. В Rome подсказка Forge осталась корректной: те же название, эффекты, стоимость 161 / 140 и 11 Turns. [Подсказка после загрузки](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_04_reload_tooltip.jpg).
+
+6. **PASS — новая игра и её целевые подсказки.** После очередного Exit to Main Menu выполнен вход через Mods → Next. На экране настройки уже стояли Continents / Duel; остальные параметры оставлены как были: Rome, Immortal, Epic. [Параметры](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_05_setup.jpg). Партия запущена, основан Rome. Подсказка Monument после двух секунд корректна: «MONUMENT», стоимость 97 производства / 90 золота, «Built in 0 Cities, Building in 0 Cities», Culture +2, «Great Work of Art or Artifact slots: 1»; в списке — 17 Turns. [Monument](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_05_newgame_tooltip.jpg). Верхняя панель: «Turn: 0 4000 BC»; Policies — прогресс 0.00 / 78.00, культура +1.00 за ход; Happiness — 100% (8/0), в подсказке «7 from Difficulty Level.» и «1 from Local Sources in Cities (Religion, Buildings, etc).». [Policies](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_05_policies.jpg), [Happiness](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_05_happiness.jpg). Отдельный дефект пустого производства описан ниже.
+
+7. **FAIL — штатный выход.** После Exit to Windows → Yes появился диалог «Game Crash»: «The game has crashed for an unknown reason.», «Exception: 0xc0000005 (Access Violation)», «Time: 14:55:52 07/10/2026». В строке Location указан модуль lua51_Win32.dll. [Ошибка выхода](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_06_exit_crash.jpg). После OK окно игры исчезло, Steam показывает Play; закрытие подтверждено. [Игра закрыта](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_07_closed_after_crash.jpg). Перезапуск после этой ошибки не выполнялся.
+
+Обнаруженные проблемы, от наиболее серьёзной:
+
+- **Сбой при выходе из игры.** Access Violation возник после всех игровых проверок, при подтверждении Exit to Windows. Причина по одному диалогу не установлена; это не сбой Mods → Next или загрузки QuickSave.
+- **Неверная подсказка пустого производства.** В новом Rome при пустой очереди показаны дословно: «will be built in 99+ Turns.», «Progress: 0/2,147,483,647» и «No Production». Название объекта перед «will» отсутствует. [Снимок](C:/Dev/_Personal/_Mods/civ5/uiscale/work/ingame/6b_05_empty_production.jpg).
+- **Наложение списков справа на карте QuickSave.** Таблица имён и очков перекрывает вертикальный список портретов, ресурсов и чисел, мешая чтению. Видно на снимке 6b_01_loaded.jpg.
+
+Созданы отчёт и 12 снимков с префиксом 6b_. Файл 6b_06_closed.jpg также содержит диалог сбоя: он был снят при первой проверке закрытия; фактическое закрытие подтверждает 6b_07_closed_after_crash.jpg. Ручные сохранения, перезапись и удаление сохранений не выполнялись. Настройки игры и набор модов не менялись.
