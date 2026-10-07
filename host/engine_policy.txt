@@ -47,3 +47,8 @@ noop engine.GameplayFeatureChanged          visual: plot feature model refresh; 
 noop ui.lookAt                             camera request; CvUnit::foundCity continues synchronously and never reads a camera result
 noop engine.GameplayUnitActivate           unit action animation; CvUnit::foundCity has already founded the city and kills the settler without waiting for this void callback
 noop ui.AddCityMessage                     displayed city message handle; CvCity::init has already credited feature production and ignores the returned handle (all VP callers ignore it)
+noop engine.GameplayUnitCombat             animation event handle only; CvUnitCombat::Attack calls ResolveCombat synchronously after this callback, which applies damage and clears combat units; uiParentEventID is only forwarded to displayed messages (VP dcb33a6)
+noop engine.GameplayUnitSetDamage          model damage refresh; CvUnit::setDamage writes m_iDamage before the callback, and setupGraphical reads an existing damage value; neither waits for a response (VP dcb33a6)
+noop ui.AddMessage                        displayed notification and parent animation handle; all VP callers ignore the returned handle, while combat, technology and other state changes execute in the DLL (VP dcb33a6)
+noop ui.AddPopupText                      floating map text (including damage); CvUnit::setDamage has already stored damage before this void callback, and no VP caller waits for text completion (VP dcb33a6)
+noop ui.AddPlotMessage                    plot message handle; all four VP callers (goody, nearby enemy, resource reveal, pillage) ignore its return and apply game effects in the DLL (VP dcb33a6)

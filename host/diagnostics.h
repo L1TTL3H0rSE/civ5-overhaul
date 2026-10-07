@@ -107,7 +107,7 @@ template<class T> static std::string diagnosticType(T* info) {
 }
 
 // Additive, versioned economy projection. Only living human players; not a player-safe observation API.
-static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage) {
     std::string out = "{\"version\":1,\"players\":["; bool first = true;
     ICvGame1* game = ctx->GetGame();
     coverage.seen("diagnostics.economy.version", "");
@@ -117,6 +117,32 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Diagnos
         std::string base = "diagnostics.economy.players[id=" + num(p) + "]", lp = "Players[" + num(p) + "]";
         out += std::string(first ? "" : ",") + "{\"id\":" + num(p);
         out += ",\"blocking_type\":" + diagnosticLua(L, lp + ":GetEndTurnBlockingType()", base + ".blocking_type", coverage);
+        const std::string pp = base + ".policies";
+        out += ",\"policies\":{\"version\":1,\"culture100\":" + diagnosticLua(L, lp + ":GetJONSCultureTimes100()", pp + ".culture100", coverage);
+        out += ",\"next_cost\":" + diagnosticLua(L, lp + ":GetNextPolicyCost()", pp + ".next_cost", coverage);
+        out += ",\"free\":" + diagnosticLua(L, lp + ":GetNumFreePolicies()", pp + ".free", coverage);
+        std::string owned = "["; bool firstPolicy = true, policiesKnown = true;
+        for (int i = 0; i < ctx->GetNumPolicyInfos(); ++i) {
+            int has = 0;
+            if (!readOnlyScalar(L, lp + ":HasPolicy(" + num(i) + ")", has)) { policiesKnown = false; break; }
+            if (has) { owned += std::string(firstPolicy ? "" : ",") + diagnosticType(ctx->GetPolicyInfo((PolicyTypes)i)); firstPolicy = false; }
+        }
+        out += ",\"owned\":" + (policiesKnown ? coverage.seen(pp + ".owned", owned + "]") : coverage.absent(pp + ".owned", "HasPolicy unavailable"));
+        out += ",\"branches\":";
+        Database::Results branches;
+        if (!db || !db->Execute(branches, "SELECT ID,Type,FreePolicy FROM PolicyBranchTypes ORDER BY ID")) out += coverage.absent(pp + ".branches", "policy branch metadata unavailable");
+        else {
+            out += "["; bool firstBranch = true;
+            while (branches.Step()) {
+                int id = branches.GetInt(0); const char* opener = branches.GetText(2);
+                out += std::string(firstBranch ? "" : ",") + "{\"id\":" + num(id) + ",\"type\":" + jstr(branches.GetText(1));
+                out += ",\"opener\":" + (opener ? jstr(opener) : "null");
+                out += ",\"unlocked\":" + diagnosticLua(L, lp + ":IsPolicyBranchUnlocked(" + num(id) + ")", pp + ".branches[id=" + num(id) + "].unlocked", coverage) + "}";
+                firstBranch = false;
+            }
+            out += "]"; coverage.seen(pp + ".branches", "");
+        }
+        out += "}"; coverage.seen(pp + ".version", "");
         int tech = -1;
         out += ",\"research\":";
         if (!readOnlyScalar(L, lp + ":GetCurrentResearch()", tech)) out += coverage.absent(base + ".research", "GetCurrentResearch unavailable");
@@ -213,7 +239,7 @@ static std::string diagnosticMap(lua_State* L, const std::string& teamIds, Diagn
     return out + ", \"plots\": " + diagnosticLua(L, expression, "diagnostics.map.plots", coverage) + "}";
 }
 
-static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
+static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Connection* db) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame();
     std::string out = "{\"rng\": {\"sync\": " + diagnosticRandom(game, coverage);
@@ -292,7 +318,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
     }
     out += "]";
     out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
-    out += ", \"economy\": " + diagnosticEconomy(ctx, L, coverage);
+    out += ", \"economy\": " + diagnosticEconomy(ctx, L, db, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");

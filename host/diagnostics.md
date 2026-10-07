@@ -103,6 +103,16 @@ at the actual AI decision can observe them without causing extra evaluation in t
 
 ## Comparison boundary and checks
 
+P2.2 adds `diagnostics.economy.players[].policies` version 1: `culture100`, whole-point `next_cost`,
+`free`, owned `POLICY_*` types, and branches (`id`, `type`, nullable `opener`, `unlocked`). Branch metadata
+is read from the matched `PolicyBranchTypes` SQL table; all dynamic fields use read-only Lua getters.
+At VP `dcb33a6`, `GetJONSCultureTimes100`, `GetNextPolicyCost`, `GetNumFreePolicies`, `HasPolicy` and
+`IsPolicyBranchUnlocked` read existing members/arrays (`Lua/CvLuaPlayer.cpp` bindings at 3735, 7484,
+12952, 7466, 7390; cached policy cost in `CvPlayer.cpp:24308`). No availability getter, adoption hook,
+RNG draw or culture/cost update is performed by observation. Missing getters produce null plus coverage
+gaps. An ideology branch with no opener has a legitimate null metadata value; the current host action
+does not support unlocking such a branch. This remains full-world debug data, not player-safe context.
+
 `stand/snapdiff.py` compares all semantic fields, including RNG/AI/options. It retains only the three
 previously documented raw-hash exclusions: `volatile.state_hash_game`, `volatile.state_hash_teams`,
 `volatile.state_hash_players`. New keys inside `volatile` are compared. This is a retained limitation,

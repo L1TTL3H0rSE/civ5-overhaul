@@ -19,11 +19,12 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     if (a.seq != next || a.turn < 0 || a.player < 0 || a.player >= MAX_PLAYERS ||
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
-         a.type != "found" && a.type != "research" && a.type != "production")) {
+         a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
     if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
+    else if (a.type == "policy_branch") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_BRANCH_");
     else if (a.type == "production") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "BUILDING_");
     else parameters = (a.type == "move" || (a.x == -1 && a.y == -1)) &&
         ((a.type == "checkpoint" || a.type == "end_turn") ? a.unit == -1 : a.unit >= 0) &&
@@ -40,7 +41,17 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     return true;
 }
 
-static int actionInfo(ICvGameContext1* ctx, const Action& a) {
+// Branch info has no ICv getter. Read only this category from the matched gameplay database.
+static bool actionBranch(Database::Connection* db, const std::string& symbol, int& id, std::string& opener) {
+    Database::Results row;
+    if (!db || !db->Execute(row, "SELECT b.ID,p.Type FROM PolicyBranchTypes b JOIN Policies p ON p.Type=b.FreePolicy WHERE b.Type=?") ||
+        !row.Bind(1, symbol.c_str()) || !row.Step()) return false;
+    id = row.GetInt(0); opener = row.GetText(1);
+    return !row.Step();
+}
+
+static int actionInfo(ICvGameContext1* ctx, const Action& a, Database::Connection* db) {
+    if (a.type == "policy_branch") { int id = -1; std::string opener; return actionBranch(db, a.checkpoint, id, opener) ? id : -1; }
     int id = ctx->GetInfoTypeForString(a.checkpoint.c_str(), true);
     if (id < 0) return -1;
     std::string type;
@@ -97,11 +108,12 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         err = "action phase is not human_active"; return false;
     }
     std::string lp = "Players[" + num(a.player) + "]";
-    if (a.type == "research" || a.type == "production") {
-        int id = actionInfo(ctx, a), allowed = 0;
-        if (id < 0) { err = "unknown technology/building type"; return false; }
+    if (a.type == "research" || a.type == "production" || a.type == "policy_branch") {
+        int id = actionInfo(ctx, a, engine.db), allowed = 0;
+        if (id < 0) { err = "unknown technology/building/policy branch type"; return false; }
         std::string predicate;
         if (a.type == "research") predicate = lp + ":GetCurrentResearch()==-1 and " + lp + ":GetNumFreeTechs()==0 and " + lp + ":CanResearch(" + num(id) + ",0)";
+        else if (a.type == "policy_branch") predicate = "not " + lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":CanUnlockPolicyBranch(" + num(id) + ")";
         else {
             ICvCity1* city = a.unit < 0 ? NULL : pl->GetCity(a.unit);
             if (!city || city->GetOwner() != a.player || city->GetX() != a.x || city->GetY() != a.y) { err = "production city missing, foreign, or coordinates mismatch"; return false; }
@@ -110,7 +122,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
             city->Destroy();
         }
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
-        if (!allowed) { err = "research/production command not applicable"; return false; }
+        if (!allowed) { err = "research/production/policy branch command not applicable"; return false; }
     }
     if (a.type == "move" || a.type == "skip" || a.type == "found") {
         ICvUnit1* u = pl->GetUnit(a.unit);
@@ -154,8 +166,18 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (!snapshot(ctx, a.checkpoint.c_str())) { err = "checkpoint write failed"; return false; }
     } else if (a.type == "end_turn") {
         if (!playTurn(ctx, engine, err, false)) return false;
+    } else if (a.type == "policy_branch") {
+        int id = -1, applied = 0; std::string opener;
+        if (!actionBranch(engine.db, a.checkpoint, id, opener)) { err = "policy branch metadata unavailable"; return false; }
+        if (!journal(ctx, a.phase.c_str(), a.player, -1, "policy_branch", "{\"branch\":" + jstr(a.checkpoint) + "}")) return false;
+        ctx->GetNetMessageHandler()->ResponseUpdatePolicies((PlayerTypes)a.player, false, id, true);
+        engine.update(game);
+        std::string lp = "Players[" + num(a.player) + "]";
+        if (!readOnlyScalar(engine.script.state(), lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":HasPolicy(" + num(infoType(ctx, opener.c_str())) + ")", applied) || !applied) {
+            err = "policy branch/opener was not applied by VP"; return false;
+        }
     } else if (a.type == "research" || a.type == "production") {
-        int id = actionInfo(ctx, a);
+        int id = actionInfo(ctx, a, engine.db);
         std::string params = a.type == "research" ? "{\"tech\":" + jstr(a.checkpoint) + "}" :
             "{\"city\":" + num(a.unit) + ",\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"building\":" + jstr(a.checkpoint) + "}";
         if (!journal(ctx, a.phase.c_str(), a.player, -1, a.type.c_str(), params)) return false;

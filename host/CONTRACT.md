@@ -125,6 +125,17 @@ answer. Other diplomatic states fail. Equivalence to the original EXE's UI bridg
 The city experiment pins localization as well as gameplay/DLL/map, and declares `intro_greeting=close`.
 Economy v1 is additive to snapshot v2; exact coverage/idle-vs-missing rules are in diagnostics.md.
 
+P2.2 adds `policy_branch POLICY_BRANCH_*` through `ResponseUpdatePolicies(player, false, branch, true)`.
+The matched gameplay DB resolves branch metadata; the host rejects absent openers (including ideology
+branches), already unlocked branches and `CanUnlockPolicyBranch` failures. This legality check can call
+the VP event hook; the current environment has no mod Lua listeners. Diagnostics do not call it.
+The fixed 29-turn experiment observes completed Pottery, Mining, Animal Husbandry and Monument, then
+stops at the next research choice. Granary is still in production. No choice is auto-filled.
+Combat resolution stays inside VP: its animation callback returns only a message grouping handle;
+`ResolveCombat` runs synchronously, applies damage and clears combat links. Five additional visual
+callbacks are individually documented in engine_policy.txt; camera combat focus retains its bool state.
+No original-client equivalence is claimed for this new scenario.
+
 `--actions <file>` uses the strict nine-column protocol in `stand/README.md`, with `--command none`
 and no `--turns`. Unknown fields, phases, units, wrong turns and inapplicable commands fail; there are
 no implicit skips. Mutations use `ResponsePushMission` or `Game.DoControl(CONTROL_ENDTURN)` on the

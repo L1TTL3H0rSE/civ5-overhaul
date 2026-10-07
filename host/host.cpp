@@ -332,11 +332,14 @@ struct UserInterface : UserInterfaceStubs {
     int cycle;
     bool noPopups, movedUnit;
     InterfaceModeTypes mode;
-    bool noCycle, policyNotificationSeen, diploActive;
-    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false) { memset(dirty, 0, sizeof dirty); }
+    bool noCycle, policyNotificationSeen, diploActive, combatFocus;
+    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
     // User-invoked CvNotifications::Dismiss sets this; CvPlayerPolicies resets it after adopting a policy.
     bool IsPolicyNotificationSeen() const override { return policyNotificationSeen; }
     void SetPolicyNotificationSeen(bool value) override { policyNotificationSeen = value; }
+    // CvUnit sets and clears camera focus around synchronous combat resolution.
+    bool isCombatFocus() override { return combatFocus; }
+    void setCombatFocus(bool value) override { combatFocus = value; }
     bool isFocused() override { return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
     bool isFocusedWidget() override { return false; }
     InterfaceModeTypes getInterfaceMode() override { return mode; }
@@ -577,6 +580,7 @@ struct ById { template <class T> bool operator()(T* a, T* b) const { return a->G
 
 #include "diagnostics.h"
 static lua_State* g_snapshotLua = NULL;
+static Database::Connection* g_snapshotDb = NULL;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
@@ -620,7 +624,7 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     }
     char hex[24]; sprintf(hex, "%016llx", h);
     j += "],\n \"map\": {\"w\": " + num(w) + ", \"h\": " + num(hgt) + ", \"land\": " + num(land) + ", \"owned\": " + num(owned) + ", \"plots_hash\": \"" + hex + "\"}";
-    j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua);
+    j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua, g_snapshotDb);
     j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields and production beyond current human selection\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
@@ -853,6 +857,7 @@ static int runHost(int argc, char** argv) {
                    ctx->GetNumBuildingInfos(), ctx->GetNumTechInfos(), ctx->GetNumPolicyInfos());
     if (ok) ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Game, Map, Players, PlotTypes... as the exe gives every Lua context
     if (ok) g_snapshotLua = engine.script.state();
+    if (ok) g_snapshotDb = &db;
     if (inject == "unsupported") engineUnsupported("ui.InjectedFault");
     if (inject == "assert") quietMessageBox(NULL, "Message: injected assert\n\n===", "Assertion Failed", 0);
     if (inject == "dllassert") ctx->GetInfoTypeForHash(1, false);     // the DLL's own ASSERT("Could not find resource hash") through the real dialog redirect
