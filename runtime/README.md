@@ -98,13 +98,16 @@ The unit can spawn away from its city. Another order in that city requires the p
 order to have completed; repeated training retains each produced unit's identity.
 
 Build uses an explicit unit ID and target coordinates, with only `BUILD_FARM` supported.
-The unit must already occupy the owned target plot and have movement; the host decides
+The unit must be `UNIT_WORKER`, already occupy the owned target plot and have movement; the host decides
 remaining legality. Additive `diagnostics.work` version 1 supplies the Farm build/improvement
 identity and plot identity, owner, improvement, pillage state, three yields, build progress,
 and effective build time for the acting player. Missing, malformed or declared unavailable
-feedback fails. The initial acknowledgment must spend movement and increase progress or
+feedback fails, including absent/malformed coverage or an unavailable `diagnostics` ancestor.
+Effective time may be zero, allowing instant completion; it is the raw getter value.
+The initial acknowledgment must spend movement and increase progress or
 install the exact unpillaged Farm. Later End Turns must advance work or complete it;
-ordinary acknowledgments preserve progress. Completion requires the Farm with zero build
+ordinary acknowledgments preserve progress. Pending work preserves the improvement identity
+and pillage state even in its first acknowledgment. Completion requires the Farm with zero build
 progress, because the engine removes accumulated progress on completion. A zero by itself
 does not prove completion. The same plot, ownership, improvement and worker identity remain
 checked through close. Once building starts, its progress replaces the moved worker's

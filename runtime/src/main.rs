@@ -443,11 +443,15 @@ struct WorkPlot {
 struct Work { build_id: i64, improvement_id: i64, plots: BTreeMap<(i64, i64), WorkPlot> }
 
 fn work(state: &State) -> Result<Work> {
-    if let Some(missing) = state.data.pointer("/diagnostics/coverage/missing") {
-        if missing.as_object().ok_or("invalid diagnostic coverage gaps")?.keys()
-            .any(|path| path == "diagnostics.work" || path.starts_with("diagnostics.work.")) {
-            return Err("work has a declared coverage gap".into());
-        }
+    let coverage = &state.data["diagnostics"]["coverage"];
+    let observed = coverage["observed"].as_array().ok_or("missing/invalid diagnostic coverage observations")?;
+    let missing = coverage["missing"].as_object().ok_or("missing/invalid diagnostic coverage gaps")?;
+    if observed.iter().any(|v| !v.as_str().is_some_and(|s| !s.is_empty()))
+        || missing.iter().any(|(path, why)| path.is_empty() || !why.as_str().is_some_and(|s| !s.is_empty())) {
+        return Err("invalid diagnostic coverage paths/reasons".into());
+    }
+    if missing.keys().any(|path| path == "diagnostics" || path == "diagnostics.work" || path.starts_with("diagnostics.work.")) {
+        return Err("work has a declared coverage gap".into());
     }
     let value = &state.data["diagnostics"]["work"];
     let build = &value["build"];
@@ -462,7 +466,7 @@ fn work(state: &State) -> Result<Work> {
             pillaged: plot["pillaged"].as_bool().ok_or("invalid work pillaged")?,
             progress: integer(plot, "progress")?, build_time: BTreeMap::new() };
         parsed.improvement_type = match plot.get("improvement_type").ok_or("missing work improvement type")? {
-            Value::Null if parsed.improvement_id == -1 => None,
+            Value::Null if parsed.improvement_id == -1 && !parsed.pillaged => None,
             Value::String(s) if parsed.improvement_id >= 0 && valid_symbol(s, "IMPROVEMENT_") => Some(s.clone()),
             _ => return Err("invalid work improvement identity".into()),
         };
@@ -470,7 +474,7 @@ fn work(state: &State) -> Result<Work> {
         if yields.len() != 3 || yields.iter().any(|n| n.as_i64().is_none()) { return Err("invalid work yields".into()); }
         for time in plot["build_time"].as_array().ok_or("missing work build_time")? {
             let (id, value) = (integer(time, "player")?, integer(time, "value")?);
-            if !(0..64).contains(&id) || value <= 0 || parsed.build_time.insert(id, value).is_some() {
+            if !(0..64).contains(&id) || value < 0 || parsed.build_time.insert(id, value).is_some() {
                 return Err("invalid/duplicate work build_time".into());
             }
         }
@@ -496,17 +500,17 @@ fn farm(work: &Work, plot: &WorkPlot) -> Result<bool> {
 }
 
 struct Building {
-    unit: i64, unit_type: String, xy: (i64, i64), build_id: i64, improvement_id: i64,
+    unit: i64, xy: (i64, i64), build_id: i64, improvement_id: i64,
     plot: WorkPlot, completed: bool,
 }
 
 impl Building {
-    fn check(&mut self, state: &State, player_id: i64, advance: bool, starting: bool) -> Result<()> {
+    fn check(&mut self, state: &State, player_id: i64, advance: bool) -> Result<()> {
         let work = work(state)?;
         let plot = work_plot(&work, self.xy, player_id)?;
         let current_unit = unit(state, player_id, self.unit)?;
         if work.build_id != self.build_id || work.improvement_id != self.improvement_id || plot.index != self.plot.index
-            || current_unit["type"].as_str() != Some(&self.unit_type) {
+            || current_unit["type"] != "UNIT_WORKER" {
             return Err("build identity changed".into());
         }
         let completed = farm(&work, plot)?;
@@ -521,8 +525,8 @@ impl Building {
             } else if advance && plot.progress >= plot.build_time[&player_id] {
                 return Err("build reached its effective time without Farm completion".into());
             } else if (if advance { plot.progress <= self.plot.progress } else { plot.progress != self.plot.progress })
-                || (!starting && (plot.improvement_id != self.plot.improvement_id
-                    || plot.improvement_type != self.plot.improvement_type || plot.pillaged != self.plot.pillaged)) {
+                || plot.improvement_id != self.plot.improvement_id
+                || plot.improvement_type != self.plot.improvement_type || plot.pillaged != self.plot.pillaged {
                 return Err("build progress regressed, stalled or improvement changed".into());
             }
         }
@@ -699,8 +703,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             if farm(&work, plot)? || building.iter().any(|b| b.xy == (action.x, action.y)) {
                 return Err("build target is already completed or tracked".into());
             }
-            let unit_type = current_unit["type"].as_str().filter(|s| valid_symbol(s, "UNIT_")).ok_or("invalid build unit type")?;
-            Some(Building { unit: action.unit, unit_type: unit_type.into(), xy: (action.x, action.y),
+            if current_unit["type"] != "UNIT_WORKER" { return Err("build requires UNIT_WORKER".into()); }
+            Some(Building { unit: action.unit, xy: (action.x, action.y),
                 build_id: work.build_id, improvement_id: work.improvement_id, plot: plot.clone(), completed: false })
         } else { None };
         let mut before_research = BTreeMap::new();
@@ -795,9 +799,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             item.check(&next, action.player, false)?;
             training.push(item);
         }
-        for item in &mut building { item.check(&next, action.player, action.kind == "end_turn", false)?; }
+        for item in &mut building { item.check(&next, action.player, action.kind == "end_turn")?; }
         if let Some(mut item) = new_build {
-            item.check(&next, action.player, true, true)?;
+            item.check(&next, action.player, true)?;
             // A continued build spends the restored movement; its progress is checked instead.
             moved.remove(&(action.player, action.unit));
             building.push(item);
@@ -833,7 +837,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         check_policies(&policies(&state, state.player)?, &policies(&closed, state.player)?, None)?;
     }
     check_training(&mut training, &closed, state.player, false)?;
-    for item in &mut building { item.check(&closed, state.player, false, false)?; }
+    for item in &mut building { item.check(&closed, state.player, false)?; }
     if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
     loop {
         check_deadline(deadline)?;

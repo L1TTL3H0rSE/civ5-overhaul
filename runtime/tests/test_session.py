@@ -116,7 +116,7 @@ class SessionTests(unittest.TestCase):
         return out, completed, json.loads((out / 'session_result.json').read_text())
 
     def test_worker_training_and_farm_completion(self):
-        for fault in ('worker_pass', 'worker_existing', 'worker_instant', 'city_second'):
+        for fault in ('worker_pass', 'worker_existing', 'worker_instant', 'worker_zero_time', 'city_second'):
             with self.subTest(fault=fault):
                 out, result, record = self.invoke(fault, WORKER_ACTIONS)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -177,8 +177,9 @@ class SessionTests(unittest.TestCase):
             'pillaged': "data['diagnostics']['work']['plots'][0]['pillaged'] = 0",
             'yields': "data['diagnostics']['work']['plots'][0]['yields'] = [1, 2]",
             'missing_time': "data['diagnostics']['work']['plots'][0]['build_time'] = []",
-            'zero_time': "data['diagnostics']['work']['plots'][0]['build_time'][0]['value'] = 0",
+            'negative_time': "data['diagnostics']['work']['plots'][0]['build_time'][0]['value'] = -1",
             'duplicate_time': "data['diagnostics']['work']['plots'][0]['build_time'] *= 2",
+            'pillaged_without_improvement': "data['diagnostics']['work']['plots'][0]['pillaged'] = True",
             'unavailable': "data['diagnostics']['coverage'] = {'missing': {'diagnostics.work.plots': 'unavailable'}}",
             'no_moves': "data['players'][0]['units'][-1]['moves'] = 0",
         }
@@ -214,6 +215,54 @@ class SessionTests(unittest.TestCase):
                 out, result, _ = self.invoke_mutation('build_' + name, WORKER_ACTIONS, f'seq == {seq}', mutation)
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_build_requires_explicit_coverage_without_ancestor_gaps(self):
+        cases = {
+            'absent_coverage': "del data['diagnostics']['coverage']",
+            'absent_missing': "del data['diagnostics']['coverage']['missing']",
+            'null_missing': "data['diagnostics']['coverage']['missing'] = None",
+            'absent_observed': "del data['diagnostics']['coverage']['observed']",
+            'invalid_observed': "data['diagnostics']['coverage']['observed'] = [None]",
+            'invalid_reason': "data['diagnostics']['coverage']['missing']['diagnostics.rng.map'] = None",
+            'ancestor_gap': "data['diagnostics']['coverage']['missing']['diagnostics'] = 'unavailable'",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('work_coverage_' + name, WORKER_ACTIONS, 'seq >= 7', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn('coverage', record['error'])
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 7)
+        out, result, _ = self.invoke_mutation('work_coverage_close', WORKER_ACTIONS, 'seq == 14',
+            "data['diagnostics']['coverage']['missing']['diagnostics'] = 'unavailable'")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 14)
+
+    def test_starting_build_cannot_change_pending_improvement_or_pillage(self):
+        for name, (condition, mutation) in {
+            'improvement': ('8 <= seq < 12', "data['diagnostics']['work']['plots'][0].update(improvement_id=4, improvement_type='IMPROVEMENT_MINE')"),
+            'pillage': ('seq < 12', "data['diagnostics']['work']['plots'][0].update(improvement_id=4, improvement_type='IMPROVEMENT_MINE', pillaged=seq >= 8)"),
+        }.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('pending_' + name, WORKER_ACTIONS, condition, mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn('improvement changed', record['error'])
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 8)
+
+    def test_build_requires_worker_before_dispatch(self):
+        actions = '''1 0 human_active 0 1002 move 4 4 -
+2 0 human_active 0 1002 build 4 4 BUILD_FARM
+'''
+        out, result, record = self.invoke('warrior_cannot_build', actions)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn('UNIT_WORKER', record['error'])
+        self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 1)
+
+    def test_unrelated_plot_with_zero_build_time_is_valid(self):
+        _, result, _ = self.invoke_mutation('unrelated_zero_time', WORKER_ACTIONS, 'True',
+            "data['diagnostics']['work']['plots'].append(dict(index=69, x=5, y=4, owner=0, "
+            "improvement_id=-1, improvement_type=None, pillaged=False, yields=[2,0,0], progress=0, "
+            "build_time=[dict(player=0,value=0)]))")
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_worker_actions_strict_preflight_and_no_unfinished_replacement(self):
         invalid = [WORKER_ACTIONS.replace('-1 train', '8192 train'),

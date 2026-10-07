@@ -23,11 +23,12 @@ economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free'
         {'id': 0, 'type': 'POLICY_BRANCH_TRADITION', 'opener': 'POLICY_TRADITION', 'unlocked': False},
         {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
+state['diagnostics']['coverage'] = {'observed': [], 'missing': {}}
 state['diagnostics']['work'] = {'version': 1,
     'build': {'id': 2, 'type': 'BUILD_FARM', 'improvement_id': 3, 'improvement_type': 'IMPROVEMENT_FARM'},
     'plots': [{'index': 68, 'x': 4, 'y': 4, 'owner': 0, 'improvement_id': -1, 'improvement_type': None,
                'pillaged': False, 'yields': [2, 0, 0], 'progress': 200 if fault == 'worker_instant' else 0,
-               'build_time': [{'player': 0, 'value': 300}]}]}
+               'build_time': [{'player': 0, 'value': 0 if fault == 'worker_zero_time' else 300}]}]}
 build_orders = {}
 phase = 'initial'
 
