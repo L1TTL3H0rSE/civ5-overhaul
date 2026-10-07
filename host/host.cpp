@@ -773,7 +773,9 @@ int main(int argc, char** argv) {
 
     // ---- create | load -> validate -> command -> turn -> snapshot
     std::string err;
-    if (go && mode == "load") { stageBegin("load"); go = stageEnd(loadSave(ctx, g.arg("save"), err), err); }
+    // after a load the exe also announces the game as started: DoGameStarted refreshes the per-player caches
+    // (CvPlayerManager::Refresh "after loading a savegame": plot found values, area effects, military stats)
+    if (go && mode == "load") { stageBegin("load"); go = stageEnd(loadSave(ctx, g.arg("save"), err), err); if (go) ctx->GetGame()->DoGameStarted(); }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
