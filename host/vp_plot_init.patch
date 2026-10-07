@@ -1,7 +1,7 @@
 diff --git a/CvGameCoreDLL_Expansion2/CvPlot.cpp b/CvGameCoreDLL_Expansion2/CvPlot.cpp
 --- a/CvGameCoreDLL_Expansion2/CvPlot.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvPlot.cpp
-@@ -235,6 +235,7 @@ void CvPlot::reset()
+@@ -216,6 +216,7 @@
  	m_iUnitPlotGAExperience = 0;
  	m_iPlotChangeMoves = 0;
  	m_iRestoreMoves = 0;

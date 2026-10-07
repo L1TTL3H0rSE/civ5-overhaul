@@ -1,7 +1,70 @@
-# P2.1 city sessions, 2026-10-08 (current run)
+# P2.2 policy/completion and plot initialization, 2026-10-08 (current run)
+
+Baseline `6da82bc` was pushed to `origin/codex/p21-city`. The P2.2 implementation is on
+`codex/p22-policy`; hashes, exact code/dirty provenance and local artifacts are in
+[p22-policy.json](../stand/evidence/p22-policy.json). Nothing from P2.2 was pushed or installed.
+
+The fixed 29-turn experiment now completes Pottery (10), Monument (17), Mining (20) and Animal
+Husbandry (29), and explicitly opens Tradition at mandatory turn 28. The real VP handler deducts
+culture 5200 -> 0, adds its opener, and clears the policy blocker. Granary remains in progress;
+the final research blocker is the declared stopping boundary. Every follow-up is checked, with
+completed identities retained through close. Refused requests leave the observed state unchanged.
+
+Five additional callbacks are source-verified presentation only (combat animation/damage display
+and messages); UI combat focus retains its actual state. Simulation damage is resolved synchronously
+by VP. No AI, policy requirement, RNG call or new hash field is bypassed. Preflight policy applicability
+can invoke a GameEvent, but this host has no mod Lua listeners; this is not a universal hook contract.
+
+## New stock-DLL defect and isolated fix
+
+| Hypothesis -> single change | Observation and limit |
+|---|---|
+| Occasional map mismatch might be harmless serialization noise | Source shows `CvPlot::reset` leaves `char m_iFreeMoveAcross` uninitialized. `CvUnitMovement.cpp:35` uses a positive value to make an owned destination cost zero movement. It is semantic; map hash remains compared. |
+| One bad map byte | Inverting the map FNV64 under the single-byte assumption gives unique candidate absolute byte 63456, 0 -> 16. The write trace maps it to `CvPlot.cpp:13744`, that field. The bad raw byte was not captured: this localization is an inference, not direct raw proof. |
+| Initialize that counter in the normal new-map reset | [vp_plot_init.patch](vp_plot_init.patch) adds one zero assignment. Separate build `eb49c208...` passes 3 batch + 3 Rust processes, all 29 turns and map hashes. No evidence of complete determinism for every world is implied. |
+
+The original stock reviewed suite remains **FAIL: 87 tests, 2 failures, zero skips** (city observer
+and policy repeatability map hashes). Earlier stock passes and later matching retries do not erase
+these failures. Both stock and patched fixtures remain runnable with different explicit DLL pins.
+The new patch changes neither field layout nor its serializer and does not repair garbage already
+stored in a save. The builder also changes the serialized build-version string from Clean to Dirty;
+the new DLL is therefore not silently substituted into old original-client conformance.
+
+Private build: VP `dcb33a654cd9e8efb038a0733b4025e19cbcd8ba`, only the tracked patch applied in
+`../civ5-vp-runtime`, existing `toolchain/build_vp_clang_local.py --config release`, LLVM 19,
+x86/43-civ defines, SDK 7.0/VC9 and the existing compatibility shim. Source/patch/builder/DLL/PDB
+hashes are recorded. Independent review found source differs by exactly that initializer and linker
+arguments agree after path normalization. Installed DLL/configuration, root `vp-src` and input DBs
+are unchanged.
+
+## Current verification
+
+- Preserved P2.1 baseline: 71 tests PASS, zero skips; current Rust fake suite: 20 PASS.
+- Patched DLL: 3 real policy checks PASS, zero skips (six fresh transports, unchanged-state negative
+  session and full/final-only observer control); 13 P0/P1 real tests PASS, zero skips, including
+  expected assert/crash/timeout failures, truncated fixture and tiny-map movement/full turn.
+- Unchanged P1.5 diagnostic DLL: Austria 3 batch + 3 Rust runs PASS against required original
+  projection/direct trace; 3 reverse controls correctly FAIL conformance with exit 1. Old original
+  references are reused; no new GUI runs. Stock explicit tiny-map fixture also passed three processes.
+- Independent review fixed accepted-command journal numbering and a false PASS that previously
+  ignored later technology/building choices; 24 pure rereview checks passed. Symbols over 96 bytes
+  are rejected consistently. Semantic/RNG mutations and missing required observations still fail.
+
+Execution/repeatability on the patched policy fixture: PASS. Independent policy conformance:
+NOT_CHECKED. Stock policy repeatability: FAIL. Austria remains PARTIAL overall despite its required
+projection PASS; the shared save decoder, other RNG streams, mod Lua/hooks and unobserved AI still
+limit coverage. No new volatile exclusions or dependency on Vox Deorum were introduced.
+
+Lead owns host/integration/all engine runs; p22_rust and p22_stand implemented isolated runtime/stand
+pieces and cross-reviewed them. The approved continuation is P2.3 worker/farm, then P2.4–P2.6;
+commands for the explicit patched policy variant are in stand/README.md.
+
+---
+
+# P2.1 city sessions, 2026-10-08 (previous run)
 
 P2.1 extends the existing host/stand/Rust path from `3b2c511cd0d7464251f1c2a35566f72aaab9a447`.
-Implementation: `40993878fcda2ddb9b0a144ed452a75a8e2af941` on `codex/p21-city` (local, not pushed).
+Implementation: `40993878fcda2ddb9b0a144ed452a75a8e2af941` on `codex/p21-city`; final `6da82bc` pushed in P2.2.
 Compact hashes, process IDs and preserved artifacts: [p21-city.json](../stand/evidence/p21-city.json).
 
 The pinned tiny map now founds Rome at (3,3), selects Pottery and Monument, and completes five turns

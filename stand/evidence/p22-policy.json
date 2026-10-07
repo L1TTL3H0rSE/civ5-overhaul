@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "milestone": "P2.2",
+  "date_local": "2026-10-08",
+  "baseline": "6da82bca62de86293a037ff8408d1363ba3232f3",
+  "code_sha": "0bcaa0aa89845f22d2f42693789696a2b6c36e53",
+  "vp_source_sha": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+  "files": {
+    "host/out/civ5host.exe": "f62368e1b3b244f5fb129f1048e722d5fc6f1e7306a327a2de8247674d3a3f30",
+    "host/out/civ5host.pdb": "b6459c3baeff939e728322a83a1c975edb92d3d6ebae2c98160a147747aa767d",
+    "runtime/target/debug/civ5-runtime.exe": "32067816e447c234b6829ad808bbc4f237b80c8442da0bde2a50b9e42fcac8d9",
+    "runtime/Cargo.lock": "58fe4e0a7c2400a072e5fc38207a60115c131a6a3a20253ec02e4e4e774a6c12",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+    "host/vp_plot_init.patch": "7d2155ddb352172ebf5293cab1c63750a1fff6407569f3feaf0659679d7d68dc",
+    "toolchain/build_vp_clang_local.py": "b0bbcd8da0bfb32bacb7221a59d9079a039a7ecc74adbcdc6d1acd2ba73e72bc",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.pdb": "275c292474474965eafabef2200f3a2e3d0343984d77b587f2f52cf2cbf28187"
+  },
+  "tests": {
+    "baseline": {
+      "count": 71,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p22-baseline/tests-before.log"
+    },
+    "stock_reviewed": {
+      "count": 87,
+      "failures": 2,
+      "skipped": 0,
+      "status": "FAIL",
+      "log": "host/work/p22-baseline/tests-reviewed.log"
+    },
+    "fixed_policy": {
+      "count": 3,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p22-baseline/tests-plot-init.log"
+    },
+    "fixed_p0p1": {
+      "count": 13,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p22-baseline/tests-fixed-p0p1.log"
+    },
+    "rust_fake": {
+      "count": 20,
+      "status": "PASS",
+      "log": "host/work/p22-baseline/rust-tests.log"
+    }
+  },
+  "fixed_policy": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-232725-tiny_map_policy_completion_plot_init-1",
+        "stand/runs/20261007-232725-tiny_map_policy_completion_plot_init-2",
+        "stand/runs/20261007-232725-tiny_map_policy_completion_plot_init-3"
+      ],
+      "pids": [
+        33644,
+        7944,
+        19832
+      ],
+      "code": {
+        "head": "0bcaa0aa89845f22d2f42693789696a2b6c36e53",
+        "dirty": true
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-232748-tiny_map_policy_completion_plot_init-1",
+        "stand/runs/20261007-232748-tiny_map_policy_completion_plot_init-2",
+        "stand/runs/20261007-232748-tiny_map_policy_completion_plot_init-3"
+      ],
+      "pids": [
+        7368,
+        37960,
+        16544
+      ],
+      "code": {
+        "head": "0bcaa0aa89845f22d2f42693789696a2b6c36e53",
+        "dirty": true
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+      "first_diff": null
+    }
+  },
+  "austria": {
+    "batch": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230128-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230128-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230128-austria_skip_turn-3"
+      ]
+    },
+    "session": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230143-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230143-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230143-austria_skip_turn-3"
+      ]
+    },
+    "reverse": {
+      "exit": 1,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230200-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230200-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-230200-austria_skip_turn-3"
+      ]
+    }
+  },
+  "stock_defect": {
+    "field": "CvPlot::m_iFreeMoveAcross",
+    "reset_neighbor_line": 219,
+    "serialization_line": 13744,
+    "gameplay_read": "CvUnitMovement.cpp:35: owned destination with flag costs zero movement",
+    "bad_run": "stand/runs/20261007-230511-new-2",
+    "good_run": "stand/runs/20261007-230511-new-1",
+    "after_command_map_hashes": [
+      "3373caa282c89694",
+      "281bf9f2a7dcd2c4"
+    ],
+    "localization": "Unique candidate under single-byte FNV64 difference assumption: absolute 63456, 0 -> 16. Bad raw byte was NOT captured.",
+    "source_trace": "stand/runs/20261007-231228-new-1/save_trace_sym.txt",
+    "patch_scope": "Reset before new-world creation only; save deserialization can overwrite from old saved data; field layout and serialization unchanged. Builder changes serialized commit_id from Clean to Dirty in CvGame::Write."
+  },
+  "limits": [
+    "No independent original-client conformance for policy or patched DLL.",
+    "Austria uses previous original references and unchanged diagnostic DLL; required projection PASS is still PARTIAL overall.",
+    "Map hash remains compared. Stock repeatability FAIL is preserved, not waived.",
+    "Other RNG streams, mod Lua/hooks and complete world/AI state remain unobserved."
+  ]
+}

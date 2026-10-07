@@ -522,9 +522,9 @@ def check_experiment_run(run_dir, exp):
                 problems.append(f'{name}: snapshot version 2 required')
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
-    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion'):
+    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init'):
         try:
-            completion = exp['name'] == 'tiny_map_policy_completion'
+            completion = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
             check_city_effects(run_dir, exp, turns=29 if completion else 5, require_completed=completion)
             if completion:
                 check_policy_effects(run_dir, exp)

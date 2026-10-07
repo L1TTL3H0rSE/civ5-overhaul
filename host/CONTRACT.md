@@ -192,6 +192,11 @@ MOVE_DENOMINATOR units (60 per move). Taking a snapshot reads through `ICv*` get
 
 ## Coverage boundary of the `new` scenario
 
+P2.2 also has an explicitly pinned private DLL variant built with `vp_plot_init.patch` to initialize
+the movement counter omitted by VP's new-plot reset. This is a semantic bug fix, not normalization.
+Stock scenarios/reference pins remain unchanged; patched results are never original-client conformance
+for the stock DLL. Old saves overwrite the initializer from serialized data. See REPORT.md for evidence.
+
 Fixture map `host/fixtures/tiny_map.lua`: 16x10 grassland with a coast border, no features, rivers or resources,
 fixed starting plots; no AssignStartingPlots, no city states, no mod Lua (GameEvents have no listeners), no autosave,
 all user options at their defaults except "Wait at end of turn". One AI turn exercises the DLL's own AI (the AI

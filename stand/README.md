@@ -250,6 +250,24 @@ engine evidence.
 
 ## Artifacts
 
+The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize
+`m_iFreeMoveAcross`, a movement-rule input. Do not ignore that hash or count retries as a fix.
+`host/vp_plot_init.patch` initializes that field in a separate VP build; installed files stay unchanged.
+The explicit variant pins that build independently; it has no original-client reference:
+
+```powershell
+$dll = 'C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll'
+python stand/run.py --experiment stand/scenarios/tiny_map_policy_completion_plot_init.json --dll $dll
+$env:CIV5_POLICY_REAL = '1'
+$env:CIV5_SESSION_DLL = $dll
+$env:CIV5_POLICY_EXPERIMENT = 'stand/scenarios/tiny_map_policy_completion_plot_init.json'
+python -m unittest stand.test_policy.RealPolicy -v
+```
+
+The old fixture and DLL pin are retained as the before-control. The patched build does not repair
+already serialized bad values in old saves. Build provenance and current results: `host/REPORT.md`
+and `stand/evidence/p22-policy.json`.
+
 `stand/runs/<UTC yyyymmdd-HHMMSS>-<scenario>-<n>/` (git-ignored), also the host's working directory:
 `manifest.json` (git HEAD and dirty flag, build defines, sha256/size/mtime of host, DLL, databases, save, map, the
 exact command line, timeout), `host.log` (stdout+stderr), `result.json`, `verdict.json`, `snap_*.json`, the database

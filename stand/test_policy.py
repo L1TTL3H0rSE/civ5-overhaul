@@ -399,8 +399,9 @@ class RealPolicy(unittest.TestCase):
     def setUp(self):
         self.host = test_session.RealSession()
         self.addCleanup(self.host.doCleanups)
-        self.exp = run.read_experiment(EXPERIMENT)
-        self.args = ['--experiment', str(EXPERIMENT), '--map', self.host.map]
+        experiment = Path(os.environ.get('CIV5_POLICY_EXPERIMENT', str(EXPERIMENT)))
+        self.exp = run.read_experiment(experiment)
+        self.args = ['--experiment', str(experiment), '--map', self.host.map]
         for key, value in self.host.inputs.items():
             self.args.extend(['--' + key.replace('_', '-'), value])
         run.prepare_experiment(run.parse(self.args))
