@@ -102,6 +102,7 @@ struct Action {
     kind: String,
     x: i64,
     y: i64,
+    symbol: String,
 }
 
 fn read_actions(path: &Path) -> Result<Vec<Action>> {
@@ -120,7 +121,8 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
         let number = |i: usize| fields[i].parse::<i32>().map(i64::from).map_err(|_| "invalid action integer".to_string());
         let id = number(0)?;
         let action = Action { line: line.into(), id: id as u64, turn: number(1)?, phase: fields[2].into(),
-            player: number(3)?, unit: number(4)?, kind: fields[5].into(), x: number(6)?, y: number(7)? };
+            player: number(3)?, unit: number(4)?, kind: fields[5].into(), x: number(6)?, y: number(7)?,
+            symbol: fields[8].into() };
         if id != actions.len() as i64 + 1 || action.turn < 0 || !(0..64).contains(&action.player)
             || !["initial", "human_active"].contains(&fields[2]) {
             return Err("invalid action sequence/turn/player/phase".into());
@@ -138,6 +140,11 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
         match action.kind.as_str() {
             "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
             "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+            "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+            "research" if action.unit == -1 && action.x == -1 && action.y == -1
+                && valid_symbol(fields[8], "TECH_") => (),
+            "production" if action.unit == -1 && action.x >= 0 && action.y >= 0
+                && valid_symbol(fields[8], "BUILDING_") => (),
             "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
             "checkpoint" if action.unit == -1 && action.x == -1 && action.y == -1
                 && !fields[8].is_empty() && fields[8].len() <= 48
@@ -148,6 +155,11 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
         actions.push(action);
     }
     Ok(actions)
+}
+
+fn valid_symbol(value: &str, prefix: &str) -> bool {
+    value.starts_with(prefix) && value.len() > prefix.len() && value.len() <= 96
+        && value.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
 }
 
 #[derive(Deserialize)]
@@ -191,6 +203,81 @@ fn unit(state: &State, player_id: i64, id: i64) -> Result<&Value> {
         if integer(found, key)? < 0 { return Err(format!("invalid unit {id} {key}")); }
     }
     Ok(found)
+}
+
+fn cities(state: &State, player_id: i64) -> Result<BTreeMap<i64, (i64, i64)>> {
+    let mut result = BTreeMap::new();
+    for city in player(state, player_id)?["cities"].as_array().ok_or("missing cities")? {
+        let (id, x, y) = (integer(city, "id")?, integer(city, "x")?, integer(city, "y")?);
+        if id < 0 || x < 0 || y < 0 || result.insert(id, (x, y)).is_some() {
+            return Err("invalid/duplicate city identity".into());
+        }
+    }
+    Ok(result)
+}
+
+fn economy(state: &State, player_id: i64) -> Result<&Value> {
+    let economy = &state.data["diagnostics"]["economy"];
+    if integer(economy, "version")? != 1 { return Err("invalid economy version".into()); }
+    let players = economy["players"].as_array().ok_or("missing economy players")?;
+    let mut matches = players.iter().filter(|p| p["id"].as_i64() == Some(player_id));
+    let found = matches.next().ok_or("missing player economy")?;
+    if matches.next().is_some() { return Err("duplicate player economy".into()); }
+    integer(found, "blocking_type")?;
+    Ok(found)
+}
+
+fn economy_city(state: &State, player_id: i64, id: i64, xy: (i64, i64)) -> Result<&Value> {
+    if cities(state, player_id)?.get(&id) != Some(&xy) { return Err("city identity changed".into()); }
+    let cities = economy(state, player_id)?["cities"].as_array().ok_or("missing economy cities")?;
+    let mut matches = cities.iter().filter(|c| c["id"].as_i64() == Some(id));
+    let found = matches.next().ok_or("missing city economy")?;
+    if matches.next().is_some() || integer(found, "owner")? != player_id
+        || (integer(found, "x")?, integer(found, "y")?) != xy {
+        return Err("city economy identity mismatch".into());
+    }
+    Ok(found)
+}
+
+fn contains_symbol(value: &Value, key: &str, symbol: &str) -> Result<bool> {
+    let values = value[key].as_array().ok_or_else(|| format!("missing {key}"))?;
+    let mut found = false;
+    for item in values {
+        let item = item.as_str().filter(|s| !s.is_empty()).ok_or_else(|| format!("invalid {key}"))?;
+        found |= item == symbol;
+    }
+    Ok(found)
+}
+
+fn progress(value: &Value, symbol: &str) -> Result<(i64, i64)> {
+    if value["type"].as_str() != Some(symbol) { return Err(format!("selection does not match {symbol}")); }
+    let (id, amount, cost) = (integer(value, "id")?, integer(value, "progress100")?, integer(value, "cost")?);
+    if id < 0 || amount < 0 || cost <= 0 { return Err(format!("invalid progress/cost for {symbol}")); }
+    Ok((id, amount))
+}
+
+fn research_progress(state: &State, player_id: i64, symbol: &str) -> Result<Option<(i64, i64)>> {
+    let economy = economy(state, player_id)?;
+    if contains_symbol(economy, "known_techs", symbol)? { return Ok(None); }
+    progress(&economy["research"], symbol).map(Some)
+}
+
+fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), symbol: &str)
+    -> Result<Option<(i64, i64)>> {
+    let city = economy_city(state, player_id, id, xy)?;
+    if contains_symbol(city, "built_buildings", symbol)? { return Ok(None); }
+    if city["production"]["kind"] != "building" { return Err("selected building production missing".into()); }
+    progress(&city["production"], symbol).map(Some)
+}
+
+fn check_progress(before: Option<(i64, i64)>, after: Option<(i64, i64)>, end_turn: bool) -> Result<()> {
+    match (before, after) {
+        (None, None) => Ok(()),
+        (Some(_), None) if end_turn => Ok(()),
+        (Some((id, amount)), Some((next_id, next_amount)))
+            if id == next_id && (if end_turn { next_amount > amount } else { next_amount == amount }) => Ok(()),
+        _ => Err("research/production lost completion, changed identity or failed to advance".into()),
+    }
 }
 
 fn stdout_reader(stdout: impl Read + Send + 'static) -> Receiver<Result<Option<String>>> {
@@ -308,6 +395,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let pid = child.id();
     let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")?;
     let mut moved = BTreeMap::new();
+    let mut research: Option<String> = None;
+    let mut production: BTreeMap<i64, (i64, i64, String)> = BTreeMap::new();
     for action in actions {
         check_deadline(deadline)?;
         if action.turn != state.turn || action.player != state.player
@@ -315,9 +404,32 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             return Err(format!("action {} does not match current turn/player/phase", action.id));
         }
         if action.phase == "human_active" { active_human(&state, action.player)?; }
-        let before = if ["move", "skip"].contains(&action.kind.as_str()) {
+        let before = if ["move", "skip", "found"].contains(&action.kind.as_str()) {
             Some(unit(&state, action.player, action.unit)?.clone())
         } else { None };
+        let before_cities = if action.kind == "found" {
+            economy(&state, action.player)?;
+            if integer(before.as_ref().unwrap(), "moves")? == 0 { return Err("found unit has no movement".into()); }
+            Some(cities(&state, action.player)?)
+        } else { None };
+        if action.kind == "research"
+            && contains_symbol(economy(&state, action.player)?, "known_techs", &action.symbol)? {
+            return Err("research is already known".into());
+        }
+        let city_id = if action.kind == "production" {
+            let owned = cities(&state, action.player)?;
+            let mut matches = owned.iter().filter(|(_, xy)| **xy == (action.x, action.y));
+            let (&id, _) = matches.next().ok_or("production city selector has no match")?;
+            if matches.next().is_some() { return Err("ambiguous production city selector".into()); }
+            let city = economy_city(&state, action.player, id, (action.x, action.y))?;
+            if contains_symbol(city, "built_buildings", &action.symbol)? { return Err("building is already built".into()); }
+            Some(id)
+        } else { None };
+        let before_research = research.as_ref().map(|s| research_progress(&state, action.player, s)).transpose()?;
+        let mut before_production = BTreeMap::new();
+        for (&id, (x, y, symbol)) in &production {
+            before_production.insert(id, building_progress(&state, action.player, id, (*x, *y), symbol)?);
+        }
         if action.kind == "move" {
             let before = before.as_ref().unwrap();
             if integer(before, "moves")? == 0 || (integer(before, "x")? == action.x && integer(before, "y")? == action.y) {
@@ -325,17 +437,56 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             moved.entry((action.player, action.unit)).or_insert(integer(before, "moves")?);
         }
-        send(&mut input, log_file, &format!("1 {}", action.line), deadline)?;
+        let line = if let Some(id) = city_id {
+            format!("{} {} {} {} {} production {} {} {}", action.id, action.turn, action.phase,
+                action.player, id, action.x, action.y, action.symbol)
+        } else { action.line.clone() };
+        send(&mut input, log_file, &format!("1 {line}"), deadline)?;
         let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)?;
         if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
             return Err(format!("action {} produced wrong turn/player", action.id));
         }
-        if let Some(before) = before {
+        if let Some(before_cities) = before_cities {
+            let units = player(&next, action.player)?["units"].as_array().ok_or("missing units after found")?;
+            for unit in units {
+                if integer(unit, "id")? == action.unit { return Err("found did not consume the specified unit".into()); }
+            }
+            let after_cities = cities(&next, action.player)?;
+            if after_cities.len() != before_cities.len() + 1
+                || before_cities.iter().any(|(id, xy)| after_cities.get(id) != Some(xy)) {
+                return Err("found did not add exactly one own city".into());
+            }
+            let (&id, &xy) = after_cities.iter().find(|(id, _)| !before_cities.contains_key(id)).unwrap();
+            let before = before.as_ref().unwrap();
+            if xy != (integer(before, "x")?, integer(before, "y")?) { return Err("found city is not at unit tile".into()); }
+            economy_city(&next, action.player, id, xy)?;
+            moved.remove(&(action.player, action.unit));
+        } else if let Some(before) = before {
             let after = unit(&next, action.player, action.unit)?;
             if action.kind == "move" && (integer(after, "x")? != action.x || integer(after, "y")? != action.y
                 || integer(after, "moves")? >= integer(&before, "moves")?) {
                 return Err(format!("action {} move lacks target coordinates or movement spend", action.id));
             }
+        }
+        if action.kind == "research" {
+            if research_progress(&next, action.player, &action.symbol)?.is_none() {
+                return Err("research acknowledgment claims immediate completion".into());
+            }
+            research = Some(action.symbol.clone());
+        } else if let (Some(symbol), Some(before)) = (&research, before_research) {
+            check_progress(before, research_progress(&next, action.player, symbol)?, action.kind == "end_turn")?;
+        }
+        for (&id, (x, y, symbol)) in &production {
+            if Some(id) != city_id {
+                check_progress(before_production[&id], building_progress(&next, action.player, id, (*x, *y), symbol)?,
+                    action.kind == "end_turn")?;
+            }
+        }
+        if let Some(id) = city_id {
+            if building_progress(&next, action.player, id, (action.x, action.y), &action.symbol)?.is_none() {
+                return Err("production acknowledgment claims immediate completion".into());
+            }
+            production.insert(id, (action.x, action.y, action.symbol.clone()));
         }
         if action.kind == "end_turn" {
             for (&(player_id, unit_id), &movement) in &moved {
@@ -352,6 +503,13 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     drop(input);
     let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
     if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
+    if let Some(symbol) = research {
+        check_progress(research_progress(&state, state.player, &symbol)?, research_progress(&closed, state.player, &symbol)?, false)?;
+    }
+    for (id, (x, y, symbol)) in production {
+        check_progress(building_progress(&state, state.player, id, (x, y), &symbol)?,
+            building_progress(&closed, state.player, id, (x, y), &symbol)?, false)?;
+    }
     if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
     loop {
         check_deadline(deadline)?;

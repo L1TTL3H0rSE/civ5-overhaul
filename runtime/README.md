@@ -1,4 +1,4 @@
-# civ5-runtime (P2)
+# civ5-runtime (P2.1)
 
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
@@ -23,12 +23,39 @@ arguments are refused. Actions use the existing nine-token ASCII format, includi
 IDs beginning at 1 and a final newline. `step_` checkpoint names are reserved for protocol snapshots.
 The P2 move scope is one adjacent legal plot; multi-plot routes are unsupported.
 
+P2.1 adds three human-active actions using the same nine tokens:
+
+```text
+1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 research -1 -1 TECH_POTTERY
+3 0 human_active 0 -1 production 3 4 BUILDING_MONUMENT
+```
+
+Research/building symbols use their nonempty `TECH_`/`BUILDING_` prefix, uppercase ASCII,
+digits and underscores, at most 96 bytes. Production's file slot stays `-1`; immediately
+before dispatch the driver resolves exactly one owned city at `(x,y)` from the latest
+snapshot and sends its actual ID in that slot. It verifies the same ID, owner and coordinates
+against `diagnostics.economy` and never substitutes the first city. The raw protocol journal
+contains the resolved request; the host command journal retains `unit:-1` and records the
+resolved identity in `params.city` alongside `x`, `y`, and `building`.
+
 The driver checks envelope keys (including duplicates), version, ID, PID, status, phase,
 snapshot filename and containment, v2 snapshot turn/player, active human and concrete unit IDs.
 Move acknowledgment must show the requested coordinates and movement spent; End Turn must
 advance exactly once and restore the moved units' movement. Rejection, error, malformed or
 truncated output, missing state and timeouts stop the sequence. `closed`, stdout EOF,
 host exit 0 and a passing host teardown/result are all required for success.
+
+Found must consume the specified unit and add exactly one owned city at that unit's former
+tile. Research and production acknowledgments must show the requested symbolic selection.
+For these new actions, snapshot v2's additive `diagnostics.economy` version 1 supplies human
+player research and city production. The driver requires concrete IDs, progress and costs
+while an item is active; absent/null necessary fields fail instead of becoming zero.
+Every subsequent acknowledgment preserves the selected identity and progress, except each
+End Turn must increase progress or prove completion through `known_techs`/`built_buildings`.
+After completion it must stay completed. This deliberately requires productive turns in the
+fixed city scenario; legitimate zero-output turns also fail with an explicit progress error.
+Old movement scenarios do not require economy fields and retain their existing checks.
 
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
@@ -49,9 +76,11 @@ limited to 64 KiB and input/snapshot files to 32 MiB. Windows is required for th
 python runtime/tests/test_session.py runtime/target/debug/civ5-runtime.exe
 ```
 
-The suite runs no game code. It covers acknowledgment ordering, state/effect checks,
-31 invalid response/state cases, action preflight, stand argument forwarding, stalled reads
-and writes, console cancellation, forced parent death and an unrelated surviving process.
+The suite runs no game code. It covers acknowledgment ordering, a five-turn city session,
+progress and completion, exact city selection when another city is first, false effects,
+missing economy fields, changing identities/selections and action preflight. Existing
+protocol/state faults, stand argument forwarding, stalled reads and writes, console
+cancellation, forced parent death and an unrelated surviving process remain covered.
 
 ## Local portable toolchain used for validation
 

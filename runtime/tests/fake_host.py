@@ -15,7 +15,10 @@ assert args['--session'] == 'stdio' and args['--command'] == 'none'
 state = {'version': 2, 'turn': 0, 'active_player': 0, 'players': [
     {'id': 0, 'human': True, 'alive': True, 'turn_active': True, 'units': [
         {'id': 1001, 'x': 3, 'y': 4, 'moves': 120},
-        {'id': 1002, 'x': 3, 'y': 4, 'moves': 120}]}]}
+        {'id': 1002, 'x': 3, 'y': 4, 'moves': 120}], 'cities': []}]}
+economy = {'id': 0, 'blocking_type': -1, 'known_techs': [],
+           'research': {'id': -1, 'type': None, 'progress100': None, 'cost': None}, 'cities': []}
+state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
 phase = 'initial'
 
 
@@ -62,6 +65,14 @@ if fault == 'startup_error':
     sys.exit(2)
 if fault == 'missing_unit': state['players'][0]['units'].pop()
 if fault == 'inactive': state['players'][0]['turn_active'] = False
+if fault == 'legacy_no_economy': del state['diagnostics']
+if fault == 'city_missing_found_unit': state['players'][0]['units'].pop(0)
+if fault == 'city_found_no_moves': state['players'][0]['units'][0]['moves'] = 0
+if fault == 'city_second':
+    city = {'id': 8191, 'x': 6, 'y': 4}
+    state['players'][0]['cities'].append(city)
+    economy['cities'].append(dict(city, owner=0, built_buildings=[], production={
+        'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}))
 emit(0, 'ready', 'snap_initial.json')
 if fault == 'write_blocked':
     # Spoof acknowledgments without consuming stdin: the client must bound writes too.
@@ -105,11 +116,80 @@ for request in sys.stdin:
         if fault != 'no_spend': target['moves'] -= 60
     elif kind == 'skip':
         next(u for u in units if u['id'] == int(unit))['moves'] = 0
+    elif kind == 'found':
+        target = next(u for u in units if u['id'] == int(unit))
+        xy = (target['x'], target['y'])
+        if fault != 'city_settler_survives': units.remove(target)
+        if fault != 'city_no_found':
+            city = {'id': 8192, 'x': xy[0], 'y': xy[1]}
+            if fault == 'city_wrong_tile': city['x'] += 1
+            state['players'][0]['cities'].append(city)
+            economy['cities'].append(dict(city, owner=0, built_buildings=[], production={
+                'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}))
+            if fault == 'city_two_founded':
+                state['players'][0]['cities'].append({'id': 8193, 'x': 5, 'y': 4})
+            if fault == 'city_missing_units': del state['players'][0]['units']
+            if fault == 'city_found_identity': economy['cities'][0]['owner'] = 1
+    elif kind == 'research':
+        economy['research'] = {'id': 0, 'type': checkpoint, 'progress100': 0, 'cost': 30}
+        if fault == 'city_wrong_research': economy['research']['type'] = 'TECH_MINING'
+        if fault == 'city_research_missing_progress': del economy['research']['progress100']
+        if fault == 'city_research_null_progress': economy['research']['progress100'] = None
+        if fault == 'city_research_negative_progress': economy['research']['progress100'] = -1
+        if fault == 'city_research_missing_cost': del economy['research']['cost']
+        if fault == 'city_research_missing_known': del economy['known_techs']
+        if fault == 'city_research_immediate': economy['known_techs'].append(checkpoint)
+        if fault == 'city_selector_absent': state['players'][0]['cities'] = []
+        if fault == 'city_selector_ambiguous': state['players'][0]['cities'].append({'id': 8193, 'x': 3, 'y': 4})
+        if fault == 'city_duplicate_id': state['players'][0]['cities'].append({'id': 8192, 'x': 5, 'y': 4})
+        if fault == 'city_selector_owner': economy['cities'][0]['owner'] = 1
+        if fault == 'city_selector_coords': economy['cities'][0]['x'] = 4
+        if fault == 'city_selector_identity': economy['cities'][0]['id'] = 8193
+        if fault == 'city_selector_duplicate': economy['cities'].append(copy.deepcopy(economy['cities'][0]))
+        if fault == 'city_building_already_built': economy['cities'][0]['built_buildings'].append('BUILDING_MONUMENT')
+    elif kind == 'production':
+        assert int(unit) == 8192 and (int(x), int(y)) == (3, 4), 'client must resolve exact city identity'
+        city = next(c for c in economy['cities'] if c['id'] == int(unit))
+        city['production'] = {'kind': 'building', 'id': 1, 'type': checkpoint, 'progress100': 0, 'cost': 40}
+        if fault == 'city_wrong_building': city['production']['type'] = 'BUILDING_SHRINE'
+        if fault == 'city_wrong_kind': city['production']['kind'] = 'unit'
+        if fault == 'city_building_missing_progress': del city['production']['progress100']
+        if fault == 'city_building_null_progress': city['production']['progress100'] = None
+        if fault == 'city_building_missing_cost': del city['production']['cost']
+        if fault == 'city_building_missing_built': del city['built_buildings']
+        if fault == 'city_building_immediate': city['built_buildings'].append(checkpoint)
+        if fault == 'city_production_identity': state['players'][0]['cities'][0]['id'] = 8193
     elif kind == 'end_turn':
         if fault != 'no_turn': state['turn'] += 1
         if fault == 'double_turn': state['turn'] += 1
         if fault != 'no_restore':
             for u in units: u['moves'] = 120
+        if economy['research']['type'] is not None:
+            if fault != 'city_no_research_progress': economy['research']['progress100'] += 600
+            if fault == 'city_research_changed': economy['research']['type'] = 'TECH_MINING'
+            if fault == 'city_research_id_changed': economy['research']['id'] += 1
+            if fault == 'city_progress_missing_on_turn': del economy['research']['progress100']
+            if fault == 'city_regression': economy['research']['progress100'] = -1
+        for city in economy['cities']:
+            if city['production']['type'] is not None:
+                if fault != 'city_no_building_progress': city['production']['progress100'] += 800
+                if fault == 'city_building_changed': city['production']['type'] = 'BUILDING_SHRINE'
+                if fault == 'city_building_id_changed': city['production']['id'] += 1
+                if fault == 'city_lost_city': state['players'][0]['cities'] = []
+                if fault == 'city_owner_changed': city['owner'] = 1
+        if fault in ('city_complete', 'city_lost_completion') and state['turn'] == 2:
+            economy['known_techs'].append('TECH_POTTERY')
+            economy['research'] = {'id': -1, 'type': None, 'progress100': None, 'cost': None}
+            for city in economy['cities']:
+                city['built_buildings'].append('BUILDING_MONUMENT')
+                city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
+        if fault == 'city_lost_completion' and state['turn'] == 3:
+            economy['known_techs'].clear()
+    if kind == 'checkpoint' and checkpoint == 'after_choices':
+        if fault == 'city_checkpoint_research_change': economy['research']['type'] = 'TECH_MINING'
+        if fault == 'city_checkpoint_progress': economy['research']['progress100'] += 1
+        if fault == 'city_checkpoint_building_change': economy['cities'][0]['production']['type'] = 'BUILDING_SHRINE'
+    if fault == 'city_missing_economy' and kind == 'found': del state['diagnostics']['economy']
     if fault == 'unit_disappeared' and kind == 'move': units.pop()
     emit(seq, 'ok', f'snap_step_{seq}.json')
 sys.exit(2)

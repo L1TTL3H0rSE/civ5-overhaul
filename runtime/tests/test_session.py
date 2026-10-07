@@ -18,6 +18,17 @@ ACTIONS = '''1 0 initial 0 -1 checkpoint -1 -1 before_human
 5 0 human_active 0 1002 skip -1 -1 -
 6 0 human_active 0 -1 end_turn -1 -1 -
 '''
+CITY_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 checkpoint -1 -1 after_found
+3 0 human_active 0 -1 research -1 -1 TECH_POTTERY
+4 0 human_active 0 -1 production 3 4 BUILDING_MONUMENT
+5 0 human_active 0 -1 checkpoint -1 -1 after_choices
+'''
+for turn in range(5):
+    seq = 6 + turn * 3
+    CITY_ACTIONS += (f'{seq} {turn} human_active 0 1002 skip -1 -1 -\n'
+                     f'{seq + 1} {turn} human_active 0 -1 end_turn -1 -1 -\n'
+                     f'{seq + 2} {turn + 1} human_active 0 -1 checkpoint -1 -1 turn_{turn + 1}\n')
 
 
 def alive(pid):
@@ -97,6 +108,104 @@ class SessionTests(unittest.TestCase):
                 if fault in ('rejected', 'no_move', 'no_spend', 'unit_disappeared'):
                     requests = [json.loads(line) for line in (out / 'received.jsonl').read_text().splitlines()]
                     self.assertLessEqual(len(requests), 2, 'sent actions after failed acknowledgment')
+
+    def test_city_five_turns_and_completion(self):
+        for name in ('city_pass', 'city_complete', 'city_second'):
+            with self.subTest(name=name):
+                out, result, record = self.invoke(name, CITY_ACTIONS)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(record['status'], 'pass')
+                self.assertFalse(alive(record['host_pid']))
+                protocol = [json.loads(line) for line in (out / 'protocol.jsonl').read_text().splitlines()]
+                requests = [p['line'] for p in protocol if p['direction'] == 'request']
+                expected = ['1 ' + line for line in CITY_ACTIONS.splitlines()] + ['1 21 close']
+                expected[3] = '1 4 0 human_active 0 8192 production 3 4 BUILDING_MONUMENT'
+                self.assertEqual(requests, expected)
+                responses = [json.loads(p['line']) for p in protocol if p['direction'] == 'response']
+                self.assertEqual({r['pid'] for r in responses}, {record['host_pid']})
+                final = json.loads((out / 'snap_final.json').read_text())
+                self.assertEqual(final['turn'], 5)
+                self.assertNotIn(1001, [u['id'] for u in final['players'][0]['units']])
+                economy = final['diagnostics']['economy']['players'][0]
+                if name == 'city_complete':
+                    self.assertIn('TECH_POTTERY', economy['known_techs'])
+                    self.assertIn('BUILDING_MONUMENT', economy['cities'][0]['built_buildings'])
+                else:
+                    self.assertEqual(economy['research']['progress100'], 3000)
+                    city = next(c for c in economy['cities'] if c['id'] == 8192)
+                    self.assertEqual(city['production']['progress100'], 4000)
+
+    def test_legacy_without_economy(self):
+        _, result, record = self.invoke('legacy_no_economy')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+
+    def test_found_after_move_does_not_require_consumed_unit_movement(self):
+        actions = '''1 0 human_active 0 1001 move 4 4 -
+2 0 human_active 0 1001 found -1 -1 -
+3 0 human_active 0 1002 skip -1 -1 -
+4 0 human_active 0 -1 end_turn -1 -1 -
+'''
+        _, result, record = self.invoke('city_move_found', actions)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+
+    def test_city_feedback_stops_at_first_failed_effect(self):
+        faults = {
+            'city_settler_survives': (1, 'consume'), 'city_no_found': (1, 'exactly one'),
+            'city_two_founded': (1, 'exactly one'), 'city_wrong_tile': (1, 'unit tile'),
+            'city_missing_units': (1, 'missing units'), 'city_found_identity': (1, 'identity mismatch'),
+            'city_missing_economy': (1, 'version'),
+            'city_wrong_research': (3, 'selection'), 'city_research_missing_progress': (3, 'progress100'),
+            'city_research_null_progress': (3, 'progress100'), 'city_research_negative_progress': (3, 'progress/cost'),
+            'city_research_missing_cost': (3, 'cost'), 'city_research_missing_known': (3, 'known_techs'),
+            'city_research_immediate': (3, 'immediate completion'),
+            'city_selector_absent': (3, 'no match'), 'city_selector_ambiguous': (3, 'ambiguous'),
+            'city_duplicate_id': (3, 'duplicate city'), 'city_selector_owner': (3, 'identity mismatch'),
+            'city_selector_coords': (3, 'identity mismatch'), 'city_selector_identity': (3, 'missing city economy'),
+            'city_selector_duplicate': (3, 'identity mismatch'), 'city_building_already_built': (3, 'already built'),
+            'city_wrong_building': (4, 'selection'), 'city_wrong_kind': (4, 'building production'),
+            'city_building_missing_progress': (4, 'progress100'), 'city_building_null_progress': (4, 'progress100'),
+            'city_building_missing_cost': (4, 'cost'), 'city_building_missing_built': (4, 'built_buildings'),
+            'city_building_immediate': (4, 'immediate completion'), 'city_production_identity': (4, 'identity changed'),
+            'city_checkpoint_research_change': (5, 'selection'), 'city_checkpoint_progress': (5, 'failed to advance'),
+            'city_checkpoint_building_change': (5, 'selection'),
+            'city_no_research_progress': (7, 'failed to advance'), 'city_no_building_progress': (7, 'failed to advance'),
+            'city_research_changed': (7, 'selection'), 'city_research_id_changed': (7, 'changed identity'),
+            'city_progress_missing_on_turn': (7, 'progress100'), 'city_regression': (7, 'progress/cost'),
+            'city_building_changed': (7, 'selection'), 'city_building_id_changed': (7, 'changed identity'),
+            'city_lost_city': (7, 'identity changed'), 'city_owner_changed': (7, 'identity mismatch'),
+            'city_lost_completion': (13, 'selection'),
+        }
+        for fault, (last_request, error) in faults.items():
+            with self.subTest(fault=fault):
+                out, result, record = self.invoke(fault, CITY_ACTIONS)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertIn(error, record['error'])
+                self.assertFalse(alive(record['host_pid']))
+                requests = (out / 'received.jsonl').read_text().splitlines()
+                self.assertEqual(len(requests), last_request, 'sent actions after failed acknowledgment')
+
+    def test_city_preflight(self):
+        cases = {
+            'city_bad_symbol': CITY_ACTIONS.replace('TECH_POTTERY', 'TECH_pottery'),
+            'city_empty_symbol': CITY_ACTIONS.replace('TECH_POTTERY', 'TECH_'),
+            'city_long_symbol': CITY_ACTIONS.replace('TECH_POTTERY', 'TECH_' + 'A' * 92),
+            'city_bad_found_id': CITY_ACTIONS.replace('1001 found', '-1 found'),
+            'city_file_city_id': CITY_ACTIONS.replace('-1 production', '8192 production'),
+            'city_bad_coords': CITY_ACTIONS.replace('production 3 4', 'production -1 -1'),
+            'city_bad_building': CITY_ACTIONS.replace('BUILDING_MONUMENT', 'UNIT_WARRIOR'),
+            'city_bad_research_id': CITY_ACTIONS.replace('-1 research', '0 research'),
+            'city_missing_found_unit': CITY_ACTIONS,
+            'city_found_no_moves': CITY_ACTIONS,
+        }
+        for name, actions in cases.items():
+            with self.subTest(name=name):
+                out, completed, record = self.invoke(name, actions)
+                self.assertEqual(completed.returncode, 2, completed.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertFalse((out / 'received.jsonl').exists())
 
     def test_preflight_and_current_state_stop_before_dispatch(self):
         cases = {
