@@ -400,7 +400,7 @@ class RealPolicy(unittest.TestCase):
             outgoing = dict(action, seq=seq + 1, unit=city if city is not None else action['unit'])
             body = run.action_text([outgoing]).strip().split(' ', 1)[1]
             request(body, 'ok')
-            canonical = dict(action, seq=seq)
+            canonical = dict(action, seq=len(journal) + 1)
             if city is not None:
                 canonical['params'] = dict(action['params'], city=city)
             journal.append(canonical)
