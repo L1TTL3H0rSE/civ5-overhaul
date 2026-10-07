@@ -26,4 +26,4 @@ host/out/
 host/work/
 host/crashlogs/
 host/stubs.h
-host/CvAssert.log
+CvAssert.log
