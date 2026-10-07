@@ -375,6 +375,9 @@ struct Engine : EngineStubs {
     bool GetAdvisorCityAttackInterrupt() override { return false; }
     bool GetDone() override { return g.current == "teardown"; }        // "the application is shutting down" (unit entities are then left to die with the process)
     bool IsPlayerConnected(PlayerTypes p) override { return ctx->GetGame()->GetPlayer(p)->IsHuman(); }    // the one human is this process
+    // the exe's network id of a player's connection after a load: the local human is this process (0), AIs have none;
+    // the DLL only swaps these in CvGame::setActivePlayer for hot seat / PBEM
+    int getAssignedNetworkID(int p) override { return ctx->GetGame()->GetPlayer((PlayerTypes)p)->IsHuman() ? 0 : -1; }
     // net sends of a single-player game are delivered to the local handler, as the exe does
     void sendPlayerOption(PlayerOptionTypes e, bool b) override {           // sent by type hash, stored by index (CvPlayer::isOption)
         int i = ctx->GetInfoTypeForHash((uint)e, true);
@@ -395,7 +398,6 @@ static int infoType(ICvGameContext1* ctx, const char* type) {
 // The setup screen's work: a single-player duel on the fixture map script, no city states, fixed civs and seeds.
 // Slots beyond the two players are closed; the DLL turns closed major slots into observers itself (CvGame::InitPlayers).
 static bool createGame(ICvGameContext1* ctx, Engine& engine, const char* mapScript, unsigned seed, std::string& err) {
-    ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Map, Players, PlotTypes... for the map script
     ICvPreGame1* pre = ctx->GetPreGame();
     pre->setGameType(GAME_SINGLE_PLAYER);
     pre->setWorldSize((WorldSizeTypes)infoType(ctx, "WORLDSIZE_DUEL"), true);
@@ -647,6 +649,7 @@ int main(int argc, char** argv) {
     if (ok) printf("infos: %d civilizations, %d leaders, %d units, %d buildings, %d techs, %d policies\n",
                    ctx->GetNumCivilizationInfos(), ctx->GetNumLeaderHeadInfos(), ctx->GetNumUnitInfos(),
                    ctx->GetNumBuildingInfos(), ctx->GetNumTechInfos(), ctx->GetNumPolicyInfos());
+    if (ok) ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Game, Map, Players, PlotTypes... as the exe gives every Lua context
     if (inject == "unsupported") engineUnsupported("ui.InjectedFault");
     if (inject == "assert") quietMessageBox(NULL, "Message: injected assert\n\n===", "Assertion Failed", 0);
     if (inject == "hang") for (;;) Sleep(1000);

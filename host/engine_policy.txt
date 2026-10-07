@@ -33,3 +33,14 @@ noop ui.UpdateCountryBorder                 visual: border overlay of a plot; Cv
 noop engine.GameplayUnitVisibility          visual: unit model shown/hidden; CvPlot visibility counts are the DLL's
 noop ui.AddDeferredWonderCommand            visual: wonder model placed in the city view; CvCity holds the building
 noop ui.doTurn                              the UI's own per-turn reset (selection list, popups); the host keeps none of that
+noop engine.TradeVisuals_NewRoute           visual: draws a trade route; CvGameTrade holds the route
+noop engine.TradeVisuals_UpdateRouteDirection   visual, same
+noop engine.TradeVisuals_DestroyRoute       visual, same
+noop engine.GameplayNaturalWonderRevealed   visual: wonder reveal effect; CvPlot/CvTeam hold the revealed state
+noop engine.GameplayDoFX                    visual effect on a plot
+noop engine.GameplayWorldAnchor             visual: world anchor marker; the DLL keeps no reference to it
+noop engine.GameplayMinimapNotification     visual: minimap blip
+noop ui.AddNotification                     mirror of CvNotifications for the UI list; the DLL keeps the notifications itself and reads nothing back (a player's answer would arrive as a net message, which the scripted human never sends - coverage boundary)
+noop ui.RemoveNotification                  same
+noop ui.AddPopup                            UI popup screen (informational or a choice the player makes through later net messages); never answered here - coverage boundary, see CONTRACT.md
+noop engine.GameplayFeatureChanged          visual: plot feature model refresh; CvPlot holds the feature
