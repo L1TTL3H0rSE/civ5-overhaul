@@ -18,6 +18,10 @@ state = {'version': 2, 'turn': 0, 'active_player': 0, 'players': [
         {'id': 1002, 'x': 3, 'y': 4, 'moves': 120}], 'cities': []}]}
 economy = {'id': 0, 'blocking_type': -1, 'known_techs': [],
            'research': {'id': -1, 'type': None, 'progress100': None, 'cost': None}, 'cities': []}
+economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free': 0,
+    'owned': [], 'branches': [
+        {'id': 0, 'type': 'POLICY_BRANCH_TRADITION', 'opener': 'POLICY_TRADITION', 'unlocked': False},
+        {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
 phase = 'initial'
 
@@ -68,6 +72,8 @@ if fault == 'inactive': state['players'][0]['turn_active'] = False
 if fault == 'legacy_no_economy': del state['diagnostics']
 if fault == 'city_missing_found_unit': state['players'][0]['units'].pop(0)
 if fault == 'city_found_no_moves': state['players'][0]['units'][0]['moves'] = 0
+if fault == 'policy_free': economy['policies'].update(culture100=0, free=1)
+if fault == 'policy_null_opener': economy['policies']['branches'][0]['opener'] = None
 if fault == 'city_second':
     city = {'id': 8191, 'x': 6, 'y': 4}
     state['players'][0]['cities'].append(city)
@@ -131,7 +137,8 @@ for request in sys.stdin:
             if fault == 'city_missing_units': del state['players'][0]['units']
             if fault == 'city_found_identity': economy['cities'][0]['owner'] = 1
     elif kind == 'research':
-        economy['research'] = {'id': 0, 'type': checkpoint, 'progress100': 0, 'cost': 30}
+        economy['research'] = {'id': 0 if checkpoint == 'TECH_POTTERY' else 1,
+                               'type': checkpoint, 'progress100': 0, 'cost': 30}
         if fault == 'city_wrong_research': economy['research']['type'] = 'TECH_MINING'
         if fault == 'city_research_missing_progress': del economy['research']['progress100']
         if fault == 'city_research_null_progress': economy['research']['progress100'] = None
@@ -147,6 +154,15 @@ for request in sys.stdin:
         if fault == 'city_selector_identity': economy['cities'][0]['id'] = 8193
         if fault == 'city_selector_duplicate': economy['cities'].append(copy.deepcopy(economy['cities'][0]))
         if fault == 'city_building_already_built': economy['cities'][0]['built_buildings'].append('BUILDING_MONUMENT')
+    elif kind == 'policy_branch':
+        policies = economy['policies']
+        branch = next(b for b in policies['branches'] if b['type'] == checkpoint)
+        assert not branch['unlocked']
+        assert policies['free'] > 0 or policies['culture100'] >= policies['next_cost'] * 100
+        branch['unlocked'] = True
+        if branch['opener'] is not None: policies['owned'].append(branch['opener'])
+        if policies['free'] > 0: policies['free'] -= 1
+        else: policies['culture100'] -= policies['next_cost'] * 100
     elif kind == 'production':
         assert int(unit) == 8192 and (int(x), int(y)) == (3, 4), 'client must resolve exact city identity'
         city = next(c for c in economy['cities'] if c['id'] == int(unit))
@@ -162,6 +178,7 @@ for request in sys.stdin:
     elif kind == 'end_turn':
         if fault != 'no_turn': state['turn'] += 1
         if fault == 'double_turn': state['turn'] += 1
+        economy['policies']['culture100'] += 100
         if fault != 'no_restore':
             for u in units: u['moves'] = 120
         if economy['research']['type'] is not None:
@@ -185,6 +202,14 @@ for request in sys.stdin:
                 city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
         if fault == 'city_lost_completion' and state['turn'] == 3:
             economy['known_techs'].clear()
+        if fault == 'followup_complete':
+            if state['turn'] in (2, 4):
+                economy['known_techs'].append(economy['research']['type'])
+                economy['research'] = {'id': -1, 'type': None, 'progress100': None, 'cost': None}
+            if state['turn'] == 5:
+                for city in economy['cities']:
+                    city['built_buildings'].append('BUILDING_MONUMENT')
+                    city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
     if kind == 'checkpoint' and checkpoint == 'after_choices':
         if fault == 'city_checkpoint_research_change': economy['research']['type'] = 'TECH_MINING'
         if fault == 'city_checkpoint_progress': economy['research']['progress100'] += 1

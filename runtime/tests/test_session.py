@@ -29,6 +29,24 @@ for turn in range(5):
     CITY_ACTIONS += (f'{seq} {turn} human_active 0 1002 skip -1 -1 -\n'
                      f'{seq + 1} {turn} human_active 0 -1 end_turn -1 -1 -\n'
                      f'{seq + 2} {turn + 1} human_active 0 -1 checkpoint -1 -1 turn_{turn + 1}\n')
+POLICY_ACTIONS = '''1 0 human_active 0 -1 policy_branch -1 -1 POLICY_BRANCH_TRADITION
+2 0 human_active 0 -1 checkpoint -1 -1 after_policy
+3 0 human_active 0 -1 end_turn -1 -1 -
+4 1 human_active 0 -1 checkpoint -1 -1 after_turn
+'''
+FOLLOWUP_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 research -1 -1 TECH_POTTERY
+3 0 human_active 0 -1 production 3 4 BUILDING_MONUMENT
+4 0 human_active 0 -1 policy_branch -1 -1 POLICY_BRANCH_TRADITION
+5 0 human_active 0 -1 end_turn -1 -1 -
+6 1 human_active 0 -1 end_turn -1 -1 -
+7 2 human_active 0 -1 research -1 -1 TECH_MINING
+8 2 human_active 0 -1 end_turn -1 -1 -
+9 3 human_active 0 -1 end_turn -1 -1 -
+10 4 human_active 0 -1 research -1 -1 TECH_ANIMAL_HUSBANDRY
+11 4 human_active 0 -1 end_turn -1 -1 -
+12 5 human_active 0 -1 checkpoint -1 -1 completed
+'''
 
 
 def alive(pid):
@@ -68,6 +86,159 @@ class SessionTests(unittest.TestCase):
                                    capture_output=True, text=True, timeout=timeout / 1000 + 5)
         record = json.loads((out / 'session_result.json').read_text())
         return out, completed, record
+
+    def invoke_mutation(self, name, actions, condition, mutation, fault='pass'):
+        out, cmd = self.command(name, actions)
+        source = (HERE / 'fake_host.py').read_text()
+        wrapper = out / 'mutated_host.py'
+        wrapper.write_text(source.replace('    data = copy.deepcopy(state)\n',
+            '    data = copy.deepcopy(state)\n'
+            f'    if {condition}:\n'
+            "        p = data['diagnostics']['economy']['players'][0]\n"
+            f'        {mutation}\n'), encoding='utf-8')
+        cmd[cmd.index(str(HERE / 'fake_host.py'))] = str(wrapper)
+        completed = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': fault},
+                                   capture_output=True, text=True, timeout=8)
+        return out, completed, json.loads((out / 'session_result.json').read_text())
+
+    def test_policy_effect_and_persistence(self):
+        for fault in ('policy_pass', 'policy_free', 'policy_null_opener'):
+            with self.subTest(fault=fault):
+                out, result, record = self.invoke(fault, POLICY_ACTIONS)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(record['status'], 'pass')
+                final = json.loads((out / 'snap_final.json').read_text())
+                policies = final['diagnostics']['economy']['players'][0]['policies']
+                self.assertTrue(policies['branches'][0]['unlocked'])
+                self.assertEqual(policies['owned'], [] if fault == 'policy_null_opener' else ['POLICY_TRADITION'])
+                self.assertEqual(policies['free'], 0)
+                requests = [json.loads(line) for line in (out / 'received.jsonl').read_text().splitlines()]
+                self.assertEqual(requests, ['1 ' + line for line in POLICY_ACTIONS.splitlines()] + ['1 5 close'])
+        _, result, _ = self.invoke('policy_other_branch', POLICY_ACTIONS.replace('TRADITION', 'LIBERTY'))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_policy_malformed_or_unavailable_before_dispatch(self):
+        cases = {
+            'missing': "del p['policies']",
+            'null': "p['policies'] = None",
+            'version': "p['policies']['version'] = 2",
+            'culture_missing': "del p['policies']['culture100']",
+            'culture_null': "p['policies']['culture100'] = None",
+            'culture_negative': "p['policies']['culture100'] = -1",
+            'culture_fractional': "p['policies']['culture100'] = 25.5",
+            'cost_missing': "del p['policies']['next_cost']",
+            'cost_boolean': "p['policies']['next_cost'] = False",
+            'free_missing': "del p['policies']['free']",
+            'free_negative': "p['policies']['free'] = -1",
+            'owned_missing': "del p['policies']['owned']",
+            'owned_invalid': "p['policies']['owned'] = ['TECH_POTTERY']",
+            'owned_duplicate': "p['policies']['owned'] = ['POLICY_TRADITION'] * 2",
+            'branches_missing': "del p['policies']['branches']",
+            'branches_duplicate': "p['policies']['branches'].append(p['policies']['branches'][0])",
+            'branch_type_duplicate': "p['policies']['branches'][1]['type'] = 'POLICY_BRANCH_TRADITION'",
+            'branch_type_invalid': "p['policies']['branches'][0]['type'] = 'POLICY_TRADITION'",
+            'branch_id_negative': "p['policies']['branches'][0]['id'] = -1",
+            'opener_missing': "del p['policies']['branches'][0]['opener']",
+            'opener_invalid': "p['policies']['branches'][0]['opener'] = 'TECH_POTTERY'",
+            'unlocked_missing': "del p['policies']['branches'][0]['unlocked']",
+            'unlocked_invalid': "p['policies']['branches'][0]['unlocked'] = 0",
+            'budget': "p['policies']['culture100'] = 2499",
+            'already_unlocked': "p['policies']['branches'][0]['unlocked'] = True",
+            'absent_identity': "p['policies']['branches'].pop(0)",
+            'unavailable': "data['diagnostics']['coverage'] = {'missing': {'diagnostics.economy.players[id=0].policies': 'getter unavailable'}}",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('policy_' + name, POLICY_ACTIONS, 'seq == 0', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertFalse((out / 'received.jsonl').exists(), 'dispatched with missing policy prerequisites')
+
+    def test_policy_ack_requires_exact_effect_and_retains_it(self):
+        cases = {
+            'noop': (1, "p['policies']['branches'][0]['unlocked'] = False; p['policies']['owned'] = []"),
+            'no_opener': (1, "p['policies']['owned'] = []"),
+            'wrong_branch': (1, "p['policies']['branches'][0]['unlocked'] = False; p['policies']['branches'][1]['unlocked'] = True"),
+            'extra_branch': (1, "p['policies']['branches'][1]['unlocked'] = True"),
+            'extra_policy': (1, "p['policies']['owned'].append('POLICY_LIBERTY')"),
+            'identity': (1, "p['policies']['branches'][0]['id'] = 9"),
+            'opener_identity': (1, "p['policies']['branches'][0]['opener'] = 'POLICY_LIBERTY'"),
+            'missing_at_ack': (1, "del p['policies']"),
+            'lost_on_checkpoint': (2, "p['policies']['branches'][0]['unlocked'] = False"),
+            'lost_on_turn': (3, "p['policies']['owned'] = []"),
+            'lost_on_close': (5, "p['policies']['owned'] = []"),
+            'unavailable_after': (2, "data['diagnostics']['coverage'] = {'missing': {'diagnostics.economy.players[id=0].policies.branches': 'getter unavailable'}}"),
+        }
+        for name, (seq, mutation) in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('policy_' + name, POLICY_ACTIONS, f'seq == {seq}', mutation)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq,
+                                 'sent actions after invalid policy acknowledgment')
+
+    def test_policy_action_preflight(self):
+        cases = {
+            'unit': POLICY_ACTIONS.replace('-1 policy_branch', '0 policy_branch'),
+            'coords': POLICY_ACTIONS.replace('policy_branch -1 -1', 'policy_branch 0 -1'),
+            'phase': POLICY_ACTIONS.replace('1 0 human_active', '1 0 initial'),
+            'prefix': POLICY_ACTIONS.replace('POLICY_BRANCH_TRADITION', 'POLICY_TRADITION'),
+            'empty': POLICY_ACTIONS.replace('POLICY_BRANCH_TRADITION', 'POLICY_BRANCH_'),
+            'case': POLICY_ACTIONS.replace('TRADITION', 'Tradition'),
+            'long': POLICY_ACTIONS.replace('POLICY_BRANCH_TRADITION', 'POLICY_BRANCH_' + 'A' * 84),
+        }
+        for name, actions in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke('policy_preflight_' + name, actions)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIsNone(record['host_pid'])
+                self.assertFalse((out / 'received.jsonl').exists())
+
+    def test_followup_research_keeps_completion_until_building_finishes(self):
+        out, result, record = self.invoke('followup_complete', FOLLOWUP_ACTIONS)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        final = json.loads((out / 'snap_final.json').read_text())['diagnostics']['economy']['players'][0]
+        self.assertEqual(final['known_techs'], ['TECH_POTTERY', 'TECH_MINING'])
+        self.assertEqual(final['research']['type'], 'TECH_ANIMAL_HUSBANDRY')
+        self.assertEqual(final['cities'][0]['built_buildings'], ['BUILDING_MONUMENT'])
+        for seq in (7, 8, 13):
+            with self.subTest(seq=seq):
+                out, result, record = self.invoke_mutation('lost_prior_' + str(seq), FOLLOWUP_ACTIONS,
+                    f'seq == {seq}', "p['known_techs'].remove('TECH_POTTERY')", 'followup_complete')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+
+    def test_reselection_requires_completed_previous_item(self):
+        research = '1 0 human_active 0 -1 research -1 -1 TECH_POTTERY\n2 0 human_active 0 -1 research -1 -1 TECH_MINING\n'
+        production = ('1 0 human_active 0 1001 found -1 -1 -\n'
+                      '2 0 human_active 0 -1 production 3 4 BUILDING_MONUMENT\n'
+                      '3 0 human_active 0 -1 production 3 4 BUILDING_SHRINE\n')
+        for name, actions, sent in [('research', research, 1), ('building', production, 2)]:
+            with self.subTest(name=name):
+                out, result, record = self.invoke('reselection_' + name, actions)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn('has not completed', record['error'])
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), sent)
+
+    def test_followup_building_retains_prior_completion(self):
+        actions = (CITY_ACTIONS + '21 5 human_active 0 -1 production 3 4 BUILDING_SHRINE\n'
+                   '22 5 human_active 0 -1 end_turn -1 -1 -\n')
+        out, result, record = self.invoke_mutation('building_followup', actions, 'False', 'pass', 'city_complete')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        city = json.loads((out / 'snap_final.json').read_text())['diagnostics']['economy']['players'][0]['cities'][0]
+        self.assertEqual(city['built_buildings'], ['BUILDING_MONUMENT'])
+        self.assertEqual(city['production']['type'], 'BUILDING_SHRINE')
+        self.assertGreater(city['production']['progress100'], 0)
+        for seq in (21, 23):
+            with self.subTest(seq=seq):
+                out, result, record = self.invoke_mutation('lost_building_' + str(seq), actions,
+                    f'seq == {seq}', "p['cities'][0]['built_buildings'] = []", 'city_complete')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
 
     def test_incremental_success_and_run_wrapper(self):
         out, result, record = self.invoke('pass')

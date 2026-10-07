@@ -1,4 +1,4 @@
-# civ5-runtime (P2.1)
+# civ5-runtime (P2.2)
 
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
@@ -57,6 +57,29 @@ After completion it must stay completed. This deliberately requires productive t
 fixed city scenario; legitimate zero-output turns also fail with an explicit progress error.
 Old movement scenarios do not require economy fields and retain their existing checks.
 
+P2.2 adds a policy branch action after the player has sufficient culture or a free policy:
+
+```text
+4 0 human_active 0 -1 policy_branch -1 -1 POLICY_BRANCH_TRADITION
+```
+
+The symbol follows the same 96-byte rule with the nonempty `POLICY_BRANCH_` prefix. The
+driver requires `diagnostics.economy.players[].policies` version 1, with integer `culture100`,
+`next_cost`, `free`, an `owned` array of `POLICY_*` symbols and `branches` entries containing
+`id`, `type`, nullable `opener`, and boolean `unlocked`. Missing, malformed or explicitly
+unavailable data fails. It refuses an absent/ambiguous branch, an already unlocked branch,
+or insufficient budget; the host decides all remaining game legality. No availability getter
+is needed. The acknowledgment must unlock exactly the selected branch and own its opener
+when present, preserving all existing ownership and branch identities. Later acknowledgments
+and the final snapshot must retain those effects; budget changes on later turns are allowed.
+
+Research can be selected again only after the previously selected technology is proven in
+`known_techs`. The same rule applies to another building in a city. Every earlier completion
+remains checked after subsequent selections and through close, so following up research while
+a building finishes cannot discard proof of the original technology. Session success alone
+does not require an unfinished selected item to finish: scenario conformance defines which
+completion outcomes are mandatory.
+
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
@@ -78,7 +101,10 @@ python runtime/tests/test_session.py runtime/target/debug/civ5-runtime.exe
 
 The suite runs no game code. It covers acknowledgment ordering, a five-turn city session,
 progress and completion, exact city selection when another city is first, false effects,
-missing economy fields, changing identities/selections and action preflight. Existing
+missing economy fields, changing identities/selections and action preflight. Policy checks
+cover paid/free branches, null openers, malformed/unavailable data, false or extra effects,
+identity changes and lost ownership through close. Follow-up research checks preserve prior
+completion until a later building finishes and reject replacement of incomplete selections. Existing
 protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
 

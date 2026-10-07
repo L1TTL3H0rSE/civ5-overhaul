@@ -143,6 +143,8 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
             "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
             "research" if action.unit == -1 && action.x == -1 && action.y == -1
                 && valid_symbol(fields[8], "TECH_") => (),
+            "policy_branch" if action.unit == -1 && action.x == -1 && action.y == -1
+                && valid_symbol(fields[8], "POLICY_BRANCH_") => (),
             "production" if action.unit == -1 && action.x >= 0 && action.y >= 0
                 && valid_symbol(fields[8], "BUILDING_") => (),
             "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
@@ -253,6 +255,68 @@ fn contains_symbol(value: &Value, key: &str, symbol: &str) -> Result<bool> {
         found |= item == symbol;
     }
     Ok(found)
+}
+
+#[derive(Clone, PartialEq, Eq)]
+struct PolicyBranch { kind: String, opener: Option<String>, unlocked: bool }
+
+struct Policies {
+    culture100: i64,
+    next_cost: i64,
+    free: i64,
+    owned: BTreeSet<String>,
+    branches: BTreeMap<i64, PolicyBranch>,
+}
+
+fn policies(state: &State, player_id: i64) -> Result<Policies> {
+    let value = &economy(state, player_id)?["policies"];
+    if integer(value, "version")? != 1 { return Err("invalid policies version".into()); }
+    let mut result = Policies { culture100: integer(value, "culture100")?, next_cost: integer(value, "next_cost")?,
+        free: integer(value, "free")?, owned: BTreeSet::new(), branches: BTreeMap::new() };
+    if result.culture100 < 0 || result.next_cost < 0 || result.free < 0 { return Err("invalid policy budget".into()); }
+    for symbol in value["owned"].as_array().ok_or("missing owned policies")? {
+        let symbol = symbol.as_str().filter(|s| valid_symbol(s, "POLICY_")).ok_or("invalid owned policy")?;
+        if !result.owned.insert(symbol.into()) { return Err("duplicate owned policy".into()); }
+    }
+    let mut types = BTreeSet::new();
+    for branch in value["branches"].as_array().ok_or("missing policy branches")? {
+        let id = integer(branch, "id")?;
+        let kind = branch["type"].as_str().filter(|s| valid_symbol(s, "POLICY_BRANCH_")).ok_or("invalid policy branch type")?;
+        let opener = match branch.get("opener").ok_or("missing policy branch opener")? {
+            Value::Null => None,
+            Value::String(symbol) if valid_symbol(symbol, "POLICY_") => Some(symbol.clone()),
+            _ => return Err("invalid policy branch opener".into()),
+        };
+        let unlocked = branch["unlocked"].as_bool().ok_or("missing/invalid policy branch unlocked")?;
+        if id < 0 || !types.insert(kind) || result.branches.insert(id,
+            PolicyBranch { kind: kind.into(), opener, unlocked }).is_some() {
+            return Err("invalid/duplicate policy branch identity".into());
+        }
+    }
+    Ok(result)
+}
+
+fn policy_branch<'a>(policies: &'a Policies, symbol: &str) -> Result<&'a PolicyBranch> {
+    let branch = policies.branches.values().find(|branch| branch.kind == symbol).ok_or("policy branch identity missing")?;
+    if branch.unlocked { return Err("policy branch already unlocked".into()); }
+    if policies.free == 0 && policies.culture100 / 100 < policies.next_cost {
+        return Err("policy branch budget is insufficient".into());
+    }
+    Ok(branch)
+}
+
+fn check_policies(before: &Policies, after: &Policies, selected: Option<&str>) -> Result<()> {
+    let mut expected_branches = before.branches.clone();
+    let mut expected_owned = before.owned.clone();
+    if let Some(symbol) = selected {
+        let branch = policy_branch(before, symbol)?;
+        if let Some(opener) = &branch.opener { expected_owned.insert(opener.clone()); }
+        expected_branches.values_mut().find(|branch| branch.kind == symbol).unwrap().unlocked = true;
+    }
+    if expected_branches != after.branches || expected_owned != after.owned {
+        return Err("policy acknowledgment changed identity, lost ownership or lacks exact branch/opener effect".into());
+    }
+    Ok(())
 }
 
 fn progress(value: &Value, symbol: &str) -> Result<(i64, i64)> {
@@ -432,8 +496,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let pid = child.id();
     let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")?;
     let mut moved = BTreeMap::new();
-    let mut research: Option<String> = None;
-    let mut production: BTreeMap<i64, (i64, i64, String)> = BTreeMap::new();
+    let mut research: BTreeSet<String> = BTreeSet::new();
+    let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
+    let mut policy_tracking = false;
     for action in actions {
         check_deadline(deadline)?;
         if action.turn != state.turn || action.player != state.player
@@ -462,11 +527,27 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             if contains_symbol(city, "built_buildings", &action.symbol)? { return Err("building is already built".into()); }
             Some(id)
         } else { None };
-        let before_research = research.as_ref().map(|s| research_progress(&state, action.player, s)).transpose()?;
-        let mut before_production = BTreeMap::new();
-        for (&id, (x, y, symbol)) in &production {
-            before_production.insert(id, building_progress(&state, action.player, id, (*x, *y), symbol)?);
+        let mut before_research = BTreeMap::new();
+        for symbol in &research {
+            let progress = research_progress(&state, action.player, symbol)?;
+            if action.kind == "research" && progress.is_some() {
+                return Err("previous research has not completed".into());
+            }
+            before_research.insert(symbol.clone(), progress);
         }
+        let mut before_production = BTreeMap::new();
+        for ((id, symbol), xy) in &production {
+            let progress = building_progress(&state, action.player, *id, *xy, symbol)?;
+            if Some(*id) == city_id && progress.is_some() {
+                return Err("previous building has not completed".into());
+            }
+            before_production.insert((*id, symbol.clone()), progress);
+        }
+        let before_policies = if policy_tracking || action.kind == "policy_branch" {
+            let value = policies(&state, action.player)?;
+            if action.kind == "policy_branch" { policy_branch(&value, &action.symbol)?; }
+            Some(value)
+        } else { None };
         if action.kind == "move" {
             let before = before.as_ref().unwrap();
             if integer(before, "moves")? == 0 || (integer(before, "x")? == action.x && integer(before, "y")? == action.y) {
@@ -505,25 +586,29 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 return Err(format!("action {} move lacks target coordinates or movement spend", action.id));
             }
         }
+        for (symbol, before) in before_research {
+            check_progress(before, research_progress(&next, action.player, &symbol)?, action.kind == "end_turn")?;
+        }
         if action.kind == "research" {
             if research_progress(&next, action.player, &action.symbol)?.is_none() {
                 return Err("research acknowledgment claims immediate completion".into());
             }
-            research = Some(action.symbol.clone());
-        } else if let (Some(symbol), Some(before)) = (&research, before_research) {
-            check_progress(before, research_progress(&next, action.player, symbol)?, action.kind == "end_turn")?;
+            research.insert(action.symbol.clone());
         }
-        for (&id, (x, y, symbol)) in &production {
-            if Some(id) != city_id {
-                check_progress(before_production[&id], building_progress(&next, action.player, id, (*x, *y), symbol)?,
-                    action.kind == "end_turn")?;
-            }
+        for (key, xy) in &production {
+            check_progress(before_production[key], building_progress(&next, action.player, key.0, *xy, &key.1)?,
+                action.kind == "end_turn")?;
         }
         if let Some(id) = city_id {
             if building_progress(&next, action.player, id, (action.x, action.y), &action.symbol)?.is_none() {
                 return Err("production acknowledgment claims immediate completion".into());
             }
-            production.insert(id, (action.x, action.y, action.symbol.clone()));
+            production.insert((id, action.symbol.clone()), (action.x, action.y));
+        }
+        if let Some(before) = before_policies {
+            check_policies(&before, &policies(&next, action.player)?,
+                (action.kind == "policy_branch").then_some(action.symbol.as_str()))?;
+            policy_tracking = true;
         }
         if action.kind == "end_turn" {
             for (&(player_id, unit_id), &movement) in &moved {
@@ -540,12 +625,15 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     drop(input);
     let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
     if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
-    if let Some(symbol) = research {
+    for symbol in research {
         check_progress(research_progress(&state, state.player, &symbol)?, research_progress(&closed, state.player, &symbol)?, false)?;
     }
-    for (id, (x, y, symbol)) in production {
-        check_progress(building_progress(&state, state.player, id, (x, y), &symbol)?,
-            building_progress(&closed, state.player, id, (x, y), &symbol)?, false)?;
+    for ((id, symbol), xy) in production {
+        check_progress(building_progress(&state, state.player, id, xy, &symbol)?,
+            building_progress(&closed, state.player, id, xy, &symbol)?, false)?;
+    }
+    if policy_tracking {
+        check_policies(&policies(&state, state.player)?, &policies(&closed, state.player)?, None)?;
     }
     if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
     loop {
