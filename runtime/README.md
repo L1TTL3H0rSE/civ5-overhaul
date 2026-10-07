@@ -106,6 +106,12 @@ feedback fails, including absent/malformed coverage or an unavailable `diagnosti
 Effective time may be zero, allowing instant completion; it is the raw getter value.
 The initial acknowledgment must spend movement and increase progress or
 install the exact unpillaged Farm. Later End Turns must advance work or complete it;
+the first boundary may instead restore movement from zero while keeping exactly the same
+pending build mission and progress. This allowance is consumed at that first boundary.
+Mission identity is captured from the successful build acknowledgment, including the
+observed mission type, build ID and push turn; unavailable or changed mission data fails.
+This follows `CvUnit::build` adding work then consuming movement and `CvGame` processing
+queued AutoMission work at end of turns, separately from beginning-turn movement restoration.
 ordinary acknowledgments preserve progress. Pending work preserves the improvement identity
 and pillage state even in its first acknowledgment. Completion requires the Farm with zero build
 progress, because the engine removes accumulated progress on completion. A zero by itself

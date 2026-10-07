@@ -499,9 +499,31 @@ fn farm(work: &Work, plot: &WorkPlot) -> Result<bool> {
     Ok(id_matches && !plot.pillaged)
 }
 
+fn build_mission(state: &State, player_id: i64, unit_id: i64, build_id: i64) -> Result<Value> {
+    let path = format!("diagnostics.ai.players[id={player_id}].units[id={unit_id}].mission");
+    let missing = state.data["diagnostics"]["coverage"]["missing"].as_object().ok_or("missing mission coverage")?;
+    if missing.keys().any(|gap| gap == &path || path.starts_with(&format!("{gap}."))
+        || path.starts_with(&format!("{gap}[")) || gap.starts_with(&format!("{path}."))) {
+        return Err("build mission has a declared coverage gap".into());
+    }
+    let players = state.data["diagnostics"]["ai"]["players"].as_array().ok_or("missing mission players")?;
+    let mut players = players.iter().filter(|p| p["id"].as_i64() == Some(player_id));
+    let player = players.next().ok_or("missing mission player")?;
+    if players.next().is_some() { return Err("duplicate mission player".into()); }
+    let units = player["units"].as_array().ok_or("missing mission units")?;
+    let mut units = units.iter().filter(|u| u["id"].as_i64() == Some(unit_id));
+    let mission = &units.next().ok_or("missing build mission unit")?["mission"];
+    if units.next().is_some() { return Err("duplicate build mission unit".into()); }
+    if integer(mission, "type")? < 0 || integer(mission, "data1")? != build_id || integer(mission, "data2")? != -1
+        || integer(mission, "flags")? != 0 || integer(mission, "push_turn")? < 0 {
+        return Err("invalid pending build mission".into());
+    }
+    Ok(mission.clone())
+}
+
 struct Building {
     unit: i64, xy: (i64, i64), build_id: i64, improvement_id: i64,
-    plot: WorkPlot, completed: bool,
+    plot: WorkPlot, completed: bool, moves: i64, mission: Option<Value>, first_boundary: bool,
 }
 
 impl Building {
@@ -514,17 +536,28 @@ impl Building {
             return Err("build identity changed".into());
         }
         let completed = farm(&work, plot)?;
+        let moves = integer(current_unit, "moves")?;
         if self.completed {
             if !completed || plot.progress != 0 { return Err("farm completion disappeared".into()); }
         } else {
             if (integer(current_unit, "x")?, integer(current_unit, "y")?) != self.xy {
                 return Err("building unit left target plot before completion".into());
             }
+            if !completed {
+                if let Some(expected) = &self.mission {
+                    if build_mission(state, player_id, self.unit, self.build_id)? != *expected {
+                        return Err("pending build mission changed".into());
+                    }
+                }
+            }
+            // VP queues later AutoMission work at end of turns; the first boundary can only restore moves.
+            let restoring = advance && self.first_boundary && self.moves == 0 && moves > 0 && self.mission.is_some();
             if completed {
                 if !advance || plot.progress != 0 { return Err("farm completion has invalid timing/progress".into()); }
             } else if advance && plot.progress >= plot.build_time[&player_id] {
                 return Err("build reached its effective time without Farm completion".into());
-            } else if (if advance { plot.progress <= self.plot.progress } else { plot.progress != self.plot.progress })
+            } else if (if advance { plot.progress < self.plot.progress || (plot.progress == self.plot.progress && !restoring) }
+                       else { plot.progress != self.plot.progress })
                 || plot.improvement_id != self.plot.improvement_id
                 || plot.improvement_type != self.plot.improvement_type || plot.pillaged != self.plot.pillaged {
                 return Err("build progress regressed, stalled or improvement changed".into());
@@ -532,6 +565,8 @@ impl Building {
         }
         self.plot = plot.clone();
         self.completed = completed;
+        self.moves = moves;
+        if advance { self.first_boundary = false; }
         Ok(())
     }
 }
@@ -705,7 +740,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             if current_unit["type"] != "UNIT_WORKER" { return Err("build requires UNIT_WORKER".into()); }
             Some(Building { unit: action.unit, xy: (action.x, action.y),
-                build_id: work.build_id, improvement_id: work.improvement_id, plot: plot.clone(), completed: false })
+                build_id: work.build_id, improvement_id: work.improvement_id, plot: plot.clone(), completed: false,
+                moves: integer(current_unit, "moves")?, mission: None, first_boundary: false })
         } else { None };
         let mut before_research = BTreeMap::new();
         for symbol in &research {
@@ -802,6 +838,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         for item in &mut building { item.check(&next, action.player, action.kind == "end_turn")?; }
         if let Some(mut item) = new_build {
             item.check(&next, action.player, true)?;
+            if !item.completed {
+                let mission = build_mission(&next, action.player, item.unit, item.build_id)?;
+                if integer(&mission, "push_turn")? != next.turn { return Err("build mission has wrong push turn".into()); }
+                item.mission = Some(mission);
+                item.first_boundary = true;
+            }
             // A continued build spends the restored movement; its progress is checked instead.
             moved.remove(&(action.player, action.unit));
             building.push(item);

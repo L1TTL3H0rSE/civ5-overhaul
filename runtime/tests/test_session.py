@@ -264,6 +264,35 @@ class SessionTests(unittest.TestCase):
             "build_time=[dict(player=0,value=0)]))")
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_first_build_boundary_can_restore_moves_once_with_same_mission(self):
+        actions = WORKER_ACTIONS + '''14 4 human_active 0 -1 end_turn -1 -1 -
+15 5 human_active 0 -1 checkpoint -1 -1 farm_after_restoration
+'''
+        out, result, _ = self.invoke('worker_restore', actions)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for seq, progress, moves in ((8, 100, 0), (10, 100, 120), (12, 200, 0), (14, 0, 0)):
+            state = json.loads((out / f'snap_step_{seq}.json').read_text())
+            self.assertEqual(state['diagnostics']['work']['plots'][0]['progress'], progress)
+            self.assertEqual(state['players'][0]['units'][-1]['moves'], moves)
+        cases = {
+            'without_moves': (10, "data['players'][0]['units'][-1]['moves'] = 0"),
+            'without_mission': (10, "data['diagnostics']['ai']['players'][0]['units'][0]['mission'] = []"),
+            'changed_type': (10, "data['diagnostics']['ai']['players'][0]['units'][0]['mission']['type'] = 34"),
+            'changed_build': (10, "data['diagnostics']['ai']['players'][0]['units'][0]['mission']['data1'] = 3"),
+            'changed_push': (10, "data['diagnostics']['ai']['players'][0]['units'][0]['mission']['push_turn'] = 3"),
+            'missing_mission_coverage': (10, "data['diagnostics']['coverage']['missing']['diagnostics.ai'] = 'unavailable'"),
+            'second_stall': (12, "data['diagnostics']['work']['plots'][0]['progress'] = 100; data['players'][0]['units'][-1]['moves'] = 120"),
+        }
+        for name, (seq, mutation) in cases.items():
+            with self.subTest(name=name):
+                out, result, _ = self.invoke_mutation('restore_' + name, actions, f'seq == {seq}', mutation, fault='worker_restore')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+        out, result, _ = self.invoke_mutation('no_mission_at_build', actions, 'seq == 8',
+            "del data['diagnostics']['ai']", fault='worker_restore')
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 8)
+
     def test_worker_actions_strict_preflight_and_no_unfinished_replacement(self):
         invalid = [WORKER_ACTIONS.replace('-1 train', '8192 train'),
                    WORKER_ACTIONS.replace('UNIT_WORKER', 'UNIT_'),

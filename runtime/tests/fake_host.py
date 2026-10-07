@@ -24,6 +24,7 @@ economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free'
         {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
 state['diagnostics']['coverage'] = {'observed': [], 'missing': {}}
+state['diagnostics']['ai'] = {'players': [{'id': 0, 'units': []}]}
 state['diagnostics']['work'] = {'version': 1,
     'build': {'id': 2, 'type': 'BUILD_FARM', 'improvement_id': 3, 'improvement_type': 'IMPROVEMENT_FARM'},
     'plots': [{'index': 68, 'x': 4, 'y': 4, 'owner': 0, 'improvement_id': -1, 'improvement_type': None,
@@ -41,6 +42,7 @@ def advance_build(unit_id):
     if plot['progress'] >= plot['build_time'][0]['value']:
         plot.update(progress=0, improvement_id=3, improvement_type='IMPROVEMENT_FARM', yields=[3, 0, 0])
         del build_orders[unit_id]
+        next(u for u in state['diagnostics']['ai']['players'][0]['units'] if u['id'] == unit_id)['mission'] = []
 
 
 def emit(seq, status, name, error=None):
@@ -203,6 +205,8 @@ for request in sys.stdin:
         assert checkpoint == 'BUILD_FARM'
         target = next(u for u in units if u['id'] == int(unit))
         assert (target['x'], target['y']) == (int(x), int(y)) and target['moves'] > 0
+        state['diagnostics']['ai']['players'][0]['units'].append(dict(id=int(unit),
+            mission=dict(type=33, data1=2, data2=-1, flags=0, push_turn=state['turn'])))
         build_orders[int(unit)] = (int(x), int(y))
         advance_build(int(unit))
     elif kind == 'end_turn':
@@ -229,6 +233,9 @@ for request in sys.stdin:
                     units.append({'id': new_id, 'type': city['production']['type'], 'x': 5, 'y': 4, 'moves': 120})
                     city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
         for unit_id in list(build_orders):
+            mission = next(u for u in state['diagnostics']['ai']['players'][0]['units'] if u['id'] == unit_id)['mission']
+            if fault == 'worker_restore' and state['turn'] == mission['push_turn'] + 1:
+                continue
             advance_build(unit_id)
         if fault in ('city_complete', 'city_lost_completion') and state['turn'] == 2:
             economy['known_techs'].append('TECH_POTTERY')
