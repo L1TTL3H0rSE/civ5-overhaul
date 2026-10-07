@@ -2,11 +2,13 @@
 
     python stand/snapdiff.py A.json B.json [C.json ...]     -> exit 0 when all equal A, else 1
 
-Dict keys are walked in sorted order, lists by index, so the first difference is stable."""
+Dict keys are walked in sorted order, lists by index, so the first difference is stable. The top-level key
+"volatile" is not compared: the host puts there what it knows cannot be equal across processes (CONTRACT.md)."""
 import json
 import sys
 
 MISSING = '<missing>'
+VOLATILE = 'volatile'
 
 
 def first_diff(a, b, path=''):
@@ -15,6 +17,8 @@ def first_diff(a, b, path=''):
         return path, a, b
     if isinstance(a, dict):
         for k in sorted(set(a) | set(b)):
+            if not path and k == VOLATILE:
+                continue
             p = f'{path}.{k}' if path else k
             if k not in a or k not in b:
                 return p, a.get(k, MISSING), b.get(k, MISSING)

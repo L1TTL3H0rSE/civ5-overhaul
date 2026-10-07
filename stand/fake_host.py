@@ -2,7 +2,7 @@
 
 Takes civ5host.exe's command line and imitates its result.json / exit code patterns (host/CONTRACT.md) so that
 stand/test_stand.py can check the runner's verdicts. Behaviour from env FAKE_HOST:
-  pass          every stage of the mode passes, exit 0 (load/new write snap_end.json)
+  pass          every stage of the mode passes, exit 0 (load/new write snap_initial.json and snap_final.json)
   fail          the second stage (init in init mode) fails, teardown runs, exit 2
   crash         result.json left with init 'running', exit 0xC0000005
   hang          spawns a child process, writes fake_pids.json, sleeps forever
@@ -56,11 +56,12 @@ def main():
             res['stages'][stage], res['status'] = 'fail', 'fail'
             res['error'] = {'stage': stage, 'message': 'fake failure'}
             break
-        if stage == 'snapshot':
+        if stage in ('validate', 'command', 'snapshot'):      # the contract's snapshot names, as the real host writes them
+            name = {'validate': 'snap_initial.json', 'command': 'snap_after_command.json', 'snapshot': 'snap_final.json'}[stage]
             x = random.SystemRandom().getrandbits(32) if behaviour == 'random' else 5
-            with open(os.path.join(out, 'snap_end.json'), 'w') as f:
+            with open(os.path.join(out, name), 'w') as f:
                 json.dump({'turn': turns, 'players': [{'id': 0, 'units': [{'id': 1, 'x': x, 'y': 4}]}]}, f, sort_keys=True)
-            res['snapshots'].append('snap_end.json')
+            res['snapshots'].append(name)
         res['stages'][stage] = 'pass'
     res['stages']['teardown'] = 'pass'
     if res['status'] == 'running':

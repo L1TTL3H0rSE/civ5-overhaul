@@ -8,7 +8,7 @@
 
 noop engine.GetAudioTagIndex   returns an audio handle used only when a sound is played; the DLL stores the index and never branches on it
 noop engine.DoMapSetup         the exe builds its terrain/graphics world for the plot count; the DLL keeps its own CvMap and waits on nothing
-noop engine.openSlot           exe network-slot bookkeeping for the city-state players it creates; CvPreGame already holds the slot status the DLL reads
+noop engine.openSlot           exe network-slot bookkeeping, called from CvPlayer::setAlive(true) for every player that comes alive; CvPreGame already holds the slot status the DLL reads
 noop engine.GameplayMetTeam    visual notification (first-contact overlay); the DLL has already recorded the meeting in CvTeam
 noop engine.GameplayYieldMightHaveChanged   visual notification to refresh a plot's yield icons; no read-back
 noop ui.PublishActivePlayerTurnStart        event to the UI's Lua contexts (none is loaded); the DLL never reads it back
@@ -21,7 +21,7 @@ noop engine.AutoSave                        the host writes no save files; the s
 noop engine.BeginSendBundle                 net message batching; single-player sends are delivered to the local handler at once
 noop engine.EndSendBundle                   same
 noop engine.FlushTurnReminders              multiplayer turn-reminder e-mails
-noop engine.SendAICivsProcessed             tells other machines the AI turns are done; every AI runs here (allAICivsProcessedThisTurn is true)
+noop engine.SendAICivsProcessed             the local report "AI turns done" that other machines wait for in multiplayer; nobody listens in one process (allAICivsProcessedThisTurn is implemented as the single-player constant true: the exe has no remote AI processing to wait for; the turn stage separately checks that every AI was turn-active)
 noop engine.sendPlayerInitialAIProcessed    same, for the first turn
 noop engine.GameplayUnitFortify             visual: fortify animation; CvUnit keeps the fortify state
 noop ui.PublishActivePlayerTurnEnd          event to the UI's Lua contexts (none is loaded)

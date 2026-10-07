@@ -4,7 +4,7 @@ One run = one process of `civ5host.exe` on private copies of its inputs, writing
 
 ## Command line
 
-    civ5host.exe --mode init|new|load --out <dir> [--game <dir>] [--dll <file>] [--db <file>] [--text <file>]
+    civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>]
                  [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject <fault>]
 
 - `--db`, `--text`: SQLite copies the run may write to (the DLL writes computed defines). Never the game's live files.
@@ -12,22 +12,25 @@ One run = one process of `civ5host.exe` on private copies of its inputs, writing
   interfaces. `new`: a single-player duel (human Rome, AI Greece, no city states, Prince, standard speed, ancient era)
   created through `ICvPreGame1` + `ICvGame1::Init/Init2/DoGameStarted` with `--map` as the map script and `--seed`
   (default 12345) as both the map and the sync random seed.
-- `--turns N` (default 0): after the state is valid, play N full turns; `--command move` (default with turns > 0)
-  first moves the human's first combat unit one plot through the DLL's net message handler (`ResponsePushMission`).
+- `--turns N` (default 0): after the state is valid, play N full turns; `--command move` (default with turns > 0,
+  also honoured with turns 0) first moves the human's first combat unit one plot through the DLL's net message
+  handler (`ResponsePushMission`).
   A turn = the scripted human skips every unit still awaiting orders (`MISSION_SKIP`), presses End Turn
   (`Game.DoControl(CONTROL_ENDTURN)` once the DLL's `UpdateTestEndTurn` allows it), then frames (`ICvGame1::Update`)
   until the next game turn has started with the human active again. Every AI and the barbarians play in between.
 - `--inject <fault>`: test injection for the runner (`assert`, `unsupported`, `hang`, `crash` in the init stage;
-  `stuckturn`: the scripted human never ends the turn, so the turn stage must fail at its frame/time bound); the
-  result says `"injected"` so a fault test is never mistaken for an engine check.
+  `dllassert`: a real `ASSERT` inside the DLL, reached through `GetInfoTypeForHash`, exercises the dialog redirect
+  end to end; `stuckturn`: the scripted human never ends the turn, so the turn stage must fail at its frame/time
+  bound, 100000 frames or 90 s); the result says `"injected"` so a fault test is never mistaken for an engine check.
 
 ## Stages, in order
 
 `init` -> `create` | `load` -> `validate` -> `command` -> `turn` -> `snapshot` -> `teardown`
 
 Each stage is `pass`, `fail`, `skipped` (not part of the requested mode) or `running` (process died in it).
-A stage fails on: its own error, any DLL assert not allow-listed, any unsupported engine stub reached.
-`init` mode legitimately skips everything after `init`.
+A stage fails on: its own error, any DLL assert not allow-listed, any unsupported engine stub reached, any Lua
+error (the DLL ignores most of them itself). `init` mode legitimately skips everything after `init`. The turn stage
+also fails when a living AI player was never turn-active during the turn, or the moved unit's moves were not restored.
 
 ## Exit code and result.json
 
@@ -59,7 +62,9 @@ code first, then reads `result.json`; it never greps stdout.
 `snap_initial` (after validate), `snap_after_command`, `snap_final` (the snapshot stage, after the last turn).
 Diagnostic projection, not a save state. Stable key order, entities sorted by id, no pointers, no wall clock:
 
-    {"turn": 1, "game_state": 0, "active_player": 0, "rng": {"jon": <ICvRandom1::GetSeed of the game RNG>},
+    {"turn": 1, "game_state": 0, "active_player": 0,
+     "state_hash": {"map": "<fnv64>", "support": "<fnv64>", "bytes": 11744709},
+     "volatile": {"state_hash_game": "...", "state_hash_teams": "...", "state_hash_players": "..."},
      "players": [{"id": 0, "civ": "CIVILIZATION_ROME", "human": true, "alive": true, "turn_active": true,
                   "gold": 0, "num_cities": 0,
                   "cities": [{"id": 8192, "name": "TXT_KEY_...", "x": 3, "y": 4, "pop": 1}],
@@ -69,9 +74,17 @@ Diagnostic projection, not a save state. Stable key order, entities sorted by id
      "excluded": ["diplomacy", "religion", "policies", "techs", "deals", "notifications", "espionage", "replay",
                   "tactical AI state", "city yields/production", "map RNG"]}
 
+`state_hash` hashes the bytes the DLL itself writes for a save (`ICvGame1/ICvMap1/ICvTeam1/ICvPlayer1::Write`,
+`WriteSupportingClassData`), per block. The game, teams and players blocks are under `volatile`, which `snapdiff`
+skips: VP writes bytes there that differ between processes with identical inputs (`CvGameTrade::m_routesPerPlayer`
+serialized raw with heap pointers; `Notification::m_iExtraGameData`/`m_ePlayerID` never initialised; two
+uninitialised bytes in `CvTeam`'s `m_abForcePeace`/`m_abWonLatestWar` region). The game id (`CoCreateGuid` in
+`CvGame::init`) is made sequential by an import redirect so it does not add to that. `CIV5_STATE_DUMP=1` writes the
+bytes to `state_<name>.bin`, `CIV5_STATE_TRACE=from-to` logs the DLL source line of every write in that range
+(`host/save_trace.py` symbolizes). VP's RNG state lives in the game block, so it is not compared yet.
 Players listed: every slot that was ever alive (the two majors and the barbarians; observers are not). `moves` is in
-MOVE_DENOMINATOR units (60 per move). Taking a snapshot reads through `ICv*` getters only and consumes no RNG.
-Equal snapshots prove the projection equal, not the whole world.
+MOVE_DENOMINATOR units (60 per move). Taking a snapshot reads through `ICv*` getters and the DLL's `Write`
+(which consumes no RNG). Equal snapshots prove the projection equal, not the whole world.
 
 ## Coverage boundary of the `new` scenario
 
@@ -83,5 +96,10 @@ founded its capital in the first turn); diplomacy screens, popups and notificati
 ## Artifacts in `--out`
 
 `result.json`, `snap_*.json`, `host.log` (stdout, written by the runner), `asserts.log`, the DLL's logs
-(`Lua.log`, ...), the run's database copies. The runner adds `manifest.json`: git HEAD, host build flags,
-hashes of DLL / databases / fixture, mods list, command line, timeout.
+(`Lua.log`, ...), the run's database copies, `CvAssert.log` and `crashlogs\` (the DLL writes them into the CWD,
+which the runner sets to the run dir). The runner adds `manifest.json` and `verdict.json`: git HEAD and dirty flag,
+host build defines (as configured in `build.py`), sha256 of the host, DLL, databases, fixture and the game's own
+libraries the host loads, command line, timeout. The mods that built the gameplay DB are not recorded (nothing
+reliable identifies them); the save header's mods list is printed by the host for `load`.
+User options the host answers for the exe (`getPlayerOption`, advisor interrupts, auto end turn, reward popups)
+are the host's choices, documented in host.cpp, not a user's configuration.

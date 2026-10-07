@@ -8,6 +8,7 @@
 #include "ICvDLLDatabaseUtility.h"
 #include "stubs.h"
 #include <lua.hpp>
+#include <intrin.h>
 #include <cstdio>
 #include <map>
 #include <vector>
@@ -84,7 +85,11 @@ static void writeResult() {
     if (!f) return;
     fwrite(j.data(), 1, j.size(), f);
     fclose(f);
-    MoveFileExA(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    for (int i = 0; i < 50 && !MoveFileExA(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING); ++i) Sleep(20);   // a reader may hold the old file briefly
+    if (GetFileAttributesA(tmp.c_str()) != INVALID_FILE_ATTRIBUTES) {       // still held: last resort, write in place
+        f = fopen(path.c_str(), "wb");
+        if (f) { fwrite(j.data(), 1, j.size(), f); fclose(f); DeleteFileA(tmp.c_str()); }
+    }
 }
 
 static void fail(const std::string& msg) {               // first failure wins; later ones are only printed
@@ -108,6 +113,11 @@ static bool stageEnd(bool ok, const std::string& err = "") {
 }
 
 void engineNoop(const char* name) { ++g.calls[name]; }
+
+static void luaError(const char* where, const char* msg) {     // a Lua error anywhere is a failed stage: the DLL itself ignores most of them
+    ++g.calls["lua.error"];
+    fail(std::string("lua error in ") + where + ": " + (msg ? msg : "?"));
+}
 
 void engineUnsupported(const char* name) {
     ++g.calls[name];
@@ -136,23 +146,36 @@ static int WINAPI quietMessageBox(HWND, LPCSTR text, LPCSTR caption, UINT) {
     return 2;                                           // IDCANCEL: the DLL fires its own trap (exit 0xC000001D)
 }
 
-static void silenceAsserts(HMODULE h) {
+// Points one named import of the DLL at a host function; returns how many slots were redirected.
+static int redirectImport(HMODULE h, const char* module, const char* name, void* to) {
+    int patched = 0;
     BYTE* base = (BYTE*)h;
     IMAGE_NT_HEADERS* nt = (IMAGE_NT_HEADERS*)(base + ((IMAGE_DOS_HEADER*)base)->e_lfanew);
     IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
     for (IMAGE_IMPORT_DESCRIPTOR* imp = (IMAGE_IMPORT_DESCRIPTOR*)(base + dir.VirtualAddress); imp->Name; ++imp) {
-        if (_stricmp((char*)(base + imp->Name), "USER32.dll")) continue;
+        if (_stricmp((char*)(base + imp->Name), module)) continue;
         IMAGE_THUNK_DATA* names = (IMAGE_THUNK_DATA*)(base + imp->OriginalFirstThunk);
         IMAGE_THUNK_DATA* addrs = (IMAGE_THUNK_DATA*)(base + imp->FirstThunk);
         for (; names->u1.AddressOfData; ++names, ++addrs) {
             if (names->u1.Ordinal & IMAGE_ORDINAL_FLAG) continue;
-            if (strcmp((char*)((IMAGE_IMPORT_BY_NAME*)(base + names->u1.AddressOfData))->Name, "MessageBoxA")) continue;
+            if (strcmp((char*)((IMAGE_IMPORT_BY_NAME*)(base + names->u1.AddressOfData))->Name, name)) continue;
             DWORD old;
             VirtualProtect(&addrs->u1.Function, sizeof(void*), PAGE_READWRITE, &old);
-            addrs->u1.Function = (DWORD)quietMessageBox;
+            addrs->u1.Function = (DWORD)to;
             VirtualProtect(&addrs->u1.Function, sizeof(void*), old, &old);
+            ++patched;
         }
     }
+    return patched;
+}
+
+// The game id (CvGame::init) is a fresh GUID per game, kept only to correlate statistics; a repeatable one lets the
+// serialized CvGame block (which also holds the game's RNGs) be compared across runs.
+static HRESULT WINAPI sequentialGuid(GUID* g) {
+    static unsigned n = 0;
+    memset(g, 0, sizeof *g);
+    g->Data1 = ++n;
+    return S_OK;
 }
 
 // ---- the engine as the DLL sees it ------------------------------------------------------------------------------
@@ -208,7 +231,7 @@ struct ScriptSystem : ScriptSystemStubs {
             luaL_openlibs(L);
             lua_newtable(L); lua_setglobal(L, "Threads");
             lua_newtable(L); lua_setglobal(L, "IncludeFileList");
-            if (luaL_dostring(L, kGameEvents)) { printf("lua: %s\n", lua_tostring(L, -1)); lua_pop(L, 1); }
+            if (luaL_dostring(L, kGameEvents)) { luaError("GameEvents", lua_tostring(L, -1)); lua_pop(L, 1); }
         }
         return L;
     }
@@ -222,7 +245,7 @@ struct ScriptSystem : ScriptSystemStubs {
         lua_getglobal(T, "GameEvents"); lua_getfield(T, -1, name); lua_getfield(T, -1, how);
         int n = args ? ((Args*)args)->Count() : 0;
         if (args) ((Args*)args)->pushAll(T);
-        if (lua_pcall(T, n, 2, 0)) { printf("lua hook %s: %s\n", name, lua_tostring(T, -1)); lua_settop(T, top); return false; }
+        if (lua_pcall(T, n, 2, 0)) { luaError(name, lua_tostring(T, -1)); lua_settop(T, top); return false; }
         handled = lua_toboolean(T, -2);
         return true;                                    // caller reads the value at -1, then restores top
     }
@@ -262,7 +285,7 @@ struct ScriptSystem : ScriptSystemStubs {
     void FreeLuaThread(lua_State*) override { ++g.calls["script.FreeLuaThread"]; }     // see CreateLuaThread
     bool LoadFile(lua_State* T, const char* file) override {
         if (luaL_loadfile(T, file) || lua_pcall(T, 0, 0, 0)) {
-            printf("lua: %s: %s\n", file, lua_tostring(T, -1));
+            luaError(file, lua_tostring(T, -1));
             lua_pop(T, 1);
             return false;
         }
@@ -270,13 +293,18 @@ struct ScriptSystem : ScriptSystemStubs {
     }
     bool CallFunction(lua_State* T, unsigned int nArgs, unsigned int nRet) override {
         if (lua_pcall(T, nArgs, nRet, 0)) {
-            printf("lua: %s\n", lua_tostring(T, -1));
+            luaError("CallFunction", lua_tostring(T, -1));
             lua_pop(T, 1);
             return false;
         }
         return true;
     }
-    bool CallCFunction(lua_State* T, lua_CFunction func, void* args) override { return lua_cpcall(T, func, args) == 0; }
+    bool CallCFunction(lua_State* T, lua_CFunction func, void* args) override {
+        if (lua_cpcall(T, func, args) == 0) return true;
+        luaError("CallCFunction", lua_tostring(T, -1));
+        lua_pop(T, 1);
+        return false;
+    }
 };
 
 // The exe's UI state the DLL reads back. Flags are kept exactly as the DLL sets them; nothing is shown.
@@ -381,7 +409,8 @@ struct Engine : EngineStubs {
     // net sends of a single-player game are delivered to the local handler, as the exe does
     void sendPlayerOption(PlayerOptionTypes e, bool b) override {           // sent by type hash, stored by index (CvPlayer::isOption)
         int i = ctx->GetInfoTypeForHash((uint)e, true);
-        ctx->GetNetMessageHandler()->ResponsePlayerOption(active(), (PlayerOptionTypes)(i >= 0 ? i : e), b);
+        if (i < 0) { fail("player option hash " + num((int)e) + " has no PlayerOptions row"); return; }
+        ctx->GetNetMessageHandler()->ResponsePlayerOption(active(), (PlayerOptionTypes)i, b);
     }
     void sendPushMission(int unit, MissionTypes m, int d1, int d2, int flags, bool shift) override { ctx->GetNetMessageHandler()->ResponsePushMission(active(), unit, m, d1, d2, flags, shift); }
     void PublishNewGameTurn(int turn) override { g.turn = turn; }
@@ -430,6 +459,72 @@ static bool createGame(ICvGameContext1* ctx, Engine& engine, const char* mapScri
     return true;
 }
 
+// Hashes everything the DLL would write into a save (game, map, teams, players, supporting data) without storing it:
+// the strongest cheap equality test of the whole DLL state. FNV-1a 64 over the serialized bytes.
+struct HashStream : FDataStream {
+    unsigned long long h; unsigned pos; FILE* dump;
+    std::string take() { char hex[24]; sprintf(hex, "%016llx", h); h = 14695981039346656037ULL; return hex; }   // hash so far, then restart      // CIV5_STATE_DUMP=1: the bytes go to <out>\state_<name>.bin too (diagnostic)
+    FILE* trace; unsigned traceFrom, traceTo; size_t dllBase, dllSize;   // CIV5_STATE_TRACE=from-to: callers of each write in that range (save_trace.py symbolizes)
+    HashStream() : h(14695981039346656037ULL), pos(0), dump(NULL), trace(NULL), traceFrom(0), traceTo(0), dllBase(0), dllSize(0) {}
+    unsigned int WriteIt(unsigned int n, const void* buf) override {
+        for (unsigned i = 0; i < n; ++i) { h ^= ((const unsigned char*)buf)[i]; h *= 1099511628211ULL; }
+        if (dump) fwrite(buf, 1, n, dump);
+        if (trace && pos >= traceFrom && pos < traceTo) {      // same raw stack walk as save.cpp's read trace
+            fprintf(trace, "%u %u ", pos, n);
+            unsigned* sp = (unsigned*)_AddressOfReturnAddress();
+            for (int i = 0, found = 0; i < 512 && found < 4; ++i) {
+                unsigned a = sp[i];
+                if (a < dllBase + 0x1000 || a >= dllBase + dllSize) continue;
+                const unsigned char* c = (const unsigned char*)a;
+                if (c[-5] != 0xe8 && !(c[-6] == 0xff && (c[-5] & 0x38) == 0x10) && !(c[-2] == 0xff && (c[-1] & 0x38) == 0x10) && !(c[-3] == 0xff && (c[-2] & 0x38) == 0x10)) continue;
+                fprintf(trace, found++ ? ",%x" : "%x", a - (unsigned)dllBase);
+            }
+            for (unsigned i = 0; i < n && i < 8; ++i) fprintf(trace, i ? "%02x" : " %02x", ((const unsigned char*)buf)[i]);
+            fprintf(trace, "\n");
+        }
+        pos += n; return n;
+    }
+    unsigned int ReadIt(unsigned int, void*) override { return 0; }
+    void Skip(unsigned int n) override { pos += n; }
+    void Rewind() override {}
+    bool AtEnd() const override { return true; }
+    void FastFwd() override {}
+    unsigned int GetPosition() const override { return pos; }
+    unsigned int GetEOF() const override { return pos; }
+    void RaiseException(std::exception&) const override { fail("state hash: the DLL raised a stream exception"); }   // FireWorks' own is not linkable (see save.cpp)
+};
+
+// Per block, because three of them cannot be equal across processes by VP's own doing (found with CIV5_STATE_DUMP +
+// CIV5_STATE_TRACE): CvGameTrade serializes m_routesPerPlayer (vector<vector<int>>) as raw bytes with heap pointers,
+// CvNotifications::Notification leaves m_iExtraGameData / m_ePlayerID uninitialised in Clear(), and CvTeam's
+// m_abForcePeace / m_abWonLatestWar region carries two uninitialised bytes. Those go under "volatile"; the map and the
+// supporting data compare.
+struct StateHashes { std::string game, map, teams, players, support; unsigned bytes; };
+static StateHashes stateHash(ICvGameContext1* ctx, const char* name) {
+    StateHashes r;
+    HashStream s;
+    if (getenv("CIV5_STATE_DUMP")) s.dump = fopen((std::string(g.arg("out")) + "\\state_" + name + ".bin").c_str(), "wb");
+    if (getenv("CIV5_STATE_TRACE") && sscanf(getenv("CIV5_STATE_TRACE"), "%u-%u", &s.traceFrom, &s.traceTo) == 2) {
+        s.dllBase = (size_t)GetModuleHandleA("CvGameCore_Expansion2.dll");
+        s.dllSize = ((IMAGE_NT_HEADERS*)(s.dllBase + ((IMAGE_DOS_HEADER*)s.dllBase)->e_lfanew))->OptionalHeader.SizeOfImage;
+        s.trace = fopen((std::string(g.arg("out")) + "\\save_trace.txt").c_str(), "w");
+    }
+    ctx->GetGame()->Write(s);
+    r.game = s.take(); unsigned game = s.pos;
+    ctx->GetMap()->Write(s);
+    r.map = s.take(); unsigned map = s.pos;
+    for (int t = 0; t < MAX_TEAMS; ++t) ctx->GetTeam((TeamTypes)t)->Write(s);
+    r.teams = s.take(); unsigned teams = s.pos;
+    for (int p = 0; p < MAX_PLAYERS; ++p) ctx->GetGame()->GetPlayer((PlayerTypes)p)->Write(s);
+    r.players = s.take(); unsigned players = s.pos;
+    ctx->GetGame()->WriteSupportingClassData(s);
+    r.support = s.take();
+    if (s.trace) { fclose(s.trace); s.trace = NULL; }
+    if (s.dump) { fclose(s.dump); printf("state dump %s: game ..%u map ..%u teams ..%u players ..%u support ..%u\n", name, game, map, teams, players, s.pos); }
+    r.bytes = s.pos;
+    return r;
+}
+
 static std::string typeName(ICvGameContext1* ctx, CivilizationTypes e) { ICvCivilizationInfo1* i = ctx->GetCivilizationInfo(e); return i ? i->GetType() : "NO_CIVILIZATION"; }
 static std::string typeName(ICvGameContext1* ctx, UnitTypes e) { ICvUnitInfo1* i = ctx->GetUnitInfo(e); return i ? i->GetType() : "NO_UNIT"; }
 
@@ -441,8 +536,9 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     ICvMap1* map = ctx->GetMap();
     std::string j = "{\"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
     j += ", \"active_player\": " + num(game->GetActivePlayer());
-    char seed[32]; sprintf(seed, "%llu", game->GetRandomNumberGenerator()->GetSeed());
-    j += ",\n \"rng\": {\"jon\": " + std::string(seed) + "},\n \"players\": [";
+    StateHashes sh = stateHash(ctx, name);                 // the DLL's own serialization (VP's RNG state is in the game block)
+    j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
+    j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"},\n \"players\": [";
     bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
@@ -475,7 +571,7 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     }
     char hex[24]; sprintf(hex, "%016llx", h);
     j += "],\n \"map\": {\"w\": " + num(w) + ", \"h\": " + num(hgt) + ", \"land\": " + num(land) + ", \"owned\": " + num(owned) + ", \"plots_hash\": \"" + hex + "\"}";
-    j += ",\n \"excluded\": [\"diplomacy\", \"religion\", \"policies\", \"techs\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\", \"map RNG\"]}\n";
+    j += ",\n \"excluded\": [\"diplomacy\", \"religion\", \"policies\", \"techs\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
@@ -500,6 +596,7 @@ static bool validate(ICvGameContext1* ctx, std::string& err) {
         if (!pl->FirstUnit(&it) && !pl->GetNumCities()) { err = "player " + num(p) + " is alive with no unit and no city"; return false; }
     }
     if (!majors || !humans) { err = num(majors) + " majors alive, " + num(humans) + " human"; return false; }
+    if (!strcmp(g.arg("mode"), "new") && (majors != 2 || humans != 1)) { err = "the duel should have 2 majors alive and 1 human: " + num(majors) + " / " + num(humans); return false; }
     g.turn = game->GetGameTurn();
     g.alive = majors;
     return true;
@@ -541,12 +638,24 @@ static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
     return true;
 }
 
+// A fresh game starts with nobody active: the first frames run CvGame::doTurn, which activates the human (a loaded
+// game is already there). Commands need an active human.
+static bool activateHuman(ICvGameContext1* ctx, std::string& err) {
+    ICvGame1* game = ctx->GetGame();
+    for (int i = 0; i < 1000 && !game->GetPlayer(game->GetActivePlayer())->IsTurnActive(); ++i) game->Update();
+    g.turn = game->GetGameTurn();
+    if (!game->GetPlayer(game->GetActivePlayer())->IsTurnActive()) { err = "the human player did not become turn-active"; return false; }
+    return true;
+}
+
 // A full turn: the human's TurnComplete, then frames until the next game turn has started and the human is
-// active again (every AI and the barbarians have taken their turn in between).
+// active again; every living AI (and the barbarians) must have had its turn in between.
 static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
     int start = game->GetGameTurn();
+    bool aiSeen[MAX_PLAYERS] = {}, aiAlive[MAX_PLAYERS] = {};
+    for (int p = 0; p < MAX_PLAYERS; ++p) { ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p); aiAlive[p] = pl->IsAlive() && !pl->IsHuman(); }
     DWORD t0 = GetTickCount();
     int frames = 0, presses = 0, skips = 0, unready0 = engine.unready;
     // The scripted human does what the UI lets a player do: every unit still awaiting orders gets the unit panel's
@@ -555,7 +664,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     char press[64];
     sprintf(press, "Game.DoControl(%d)", infoType(ctx, "CONTROL_ENDTURN"));
     MissionTypes skip = (MissionTypes)infoType(ctx, "MISSION_SKIP");
-    for (; frames < 100000 && GetTickCount() - t0 < 300000; ++frames) {
+    for (; frames < 100000 && GetTickCount() - t0 < 90000; ++frames) {       // bounded below the stand's 120 s timeout
         game->UpdateTestEndTurn();
         if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()] && strcmp(g.arg("inject"), "stuckturn")) {   // stuckturn: nobody ends the turn
             if (engine.ui.endTurn) {
@@ -569,6 +678,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
             if (presses + skips > 1000) { err = "the human cannot end the turn: " + num(skips) + " skips, " + num(presses) + " presses"; break; }
         }
         game->Update();
+        for (int p = 0; p < MAX_PLAYERS; ++p) if (aiAlive[p] && !aiSeen[p] && game->GetPlayer((PlayerTypes)p)->IsTurnActive()) aiSeen[p] = true;
         if (!g.errMsg.empty()) { err = "stopped after a failure"; return false; }
         if (game->GetGameTurn() > start && human->IsTurnActive()) break;
     }
@@ -581,6 +691,8 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
         if (err.empty()) err = "turn did not complete: turn " + num(game->GetGameTurn()) + ", human active " + num(human->IsTurnActive());
         return false;
     }
+    for (int p = 0; p < MAX_PLAYERS; ++p)
+        if (aiAlive[p] && !aiSeen[p]) { err = "player " + num(p) + " (AI) was never turn-active during the turn"; return false; }
     if (g.movedUnit >= 0) {
         ICvUnit1* u = human->GetUnit(g.movedUnit);
         if (!u) { err = "moved unit is gone after the turn"; return false; }
@@ -592,7 +704,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
 
 typedef ICvGameContext1* (*GetContext)();
 
-static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--turns N] [--command move|none] [--inject assert|unsupported|hang|crash]\n", why); return 3; }
+static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
 int main(int argc, char** argv) {
     setvbuf(stdout, NULL, _IONBF, 0);                   // progress survives a crash in the DLL
@@ -606,7 +718,7 @@ int main(int argc, char** argv) {
     if (mode == "load" && !*g.arg("save")) return usage("--save is required with --mode load");
     if (mode == "new" && !*g.arg("map")) return usage("--map is required with --mode new");
     std::string game = g.arg("game", "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V");
-    std::string docs = std::string(getenv("USERPROFILE")) + "\\Documents\\My Games\\Sid Meier's Civilization 5";
+    std::string docs = std::string(getenv("USERPROFILE") ? getenv("USERPROFILE") : ".") + "\\Documents\\My Games\\Sid Meier's Civilization 5";
     std::string dll = g.arg("dll", (docs + "\\MODS\\(1) Community Patch\\CvGameCore_Expansion2.dll").c_str());
     g.args["dll"] = dll;
     for (size_t i = 0; i < sizeof kInputs / sizeof *kInputs; ++i)      // an input that is not there is a usage error, not a failed stage
@@ -615,6 +727,7 @@ int main(int argc, char** argv) {
     g_logDir = out;
     int turns = atoi(g.arg("turns", "0"));
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
+    if (command != "move" && command != "none") return usage("--command must be move or none");
     writeResult();
 
     // ---- init
@@ -622,7 +735,8 @@ int main(int argc, char** argv) {
     SetDllDirectoryA(game.c_str());                     // CvGameDatabase, CvLocalization, lua51 live next to the exe
     HMODULE h = LoadLibraryA(dll.c_str());
     if (!h) { fail("cannot load " + dll + ": error " + num(GetLastError())); return 4; }
-    silenceAsserts(h);
+    if (!redirectImport(h, "USER32.dll", "MessageBoxA", (void*)quietMessageBox)) { fail("the DLL's MessageBoxA import was not found: an assert would block on a dialog"); return 4; }
+    if (!redirectImport(h, "ole32.dll", "CoCreateGuid", (void*)sequentialGuid)) printf("note: CoCreateGuid not imported by the DLL; the game id stays random\n");
     GetContext get = (GetContext)GetProcAddress(h, "DllGetGameContext");
     ICvGameContext1* ctx = get ? get() : NULL;
     if (!ctx) { fail("no DllGetGameContext"); return 4; }
@@ -652,6 +766,7 @@ int main(int argc, char** argv) {
     if (ok) ctx->GetScriptSystemUtility()->RegisterScriptLibraries(engine.script.state());   // Game, Map, Players, PlotTypes... as the exe gives every Lua context
     if (inject == "unsupported") engineUnsupported("ui.InjectedFault");
     if (inject == "assert") quietMessageBox(NULL, "Message: injected assert\n\n===", "Assertion Failed", 0);
+    if (inject == "dllassert") ctx->GetInfoTypeForHash(1, false);     // the DLL's own ASSERT("Could not find resource hash") through the real dialog redirect
     if (inject == "hang") for (;;) Sleep(1000);
     if (inject == "crash") *(volatile int*)0 = 0;
     bool go = stageEnd(ok, ok ? "" : "CacheGameDatabaseData / PerformDatabasePostProcessing failed");
@@ -661,13 +776,8 @@ int main(int argc, char** argv) {
     if (go && mode == "load") { stageBegin("load"); go = stageEnd(loadSave(ctx, g.arg("save"), err), err); }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
-    if (go && turns > 0) {
-        // the first frames start turn 1 and activate the human (CvGame::doTurn); the command needs an active player
-        for (int i = 0; i < 1000 && !ctx->GetGame()->GetPlayer(ctx->GetGame()->GetActivePlayer())->IsTurnActive(); ++i) ctx->GetGame()->Update();
-        g.turn = ctx->GetGame()->GetGameTurn();
-        if (command == "move") { stageBegin("command"); go = stageEnd(moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
-        for (int t = 0; go && t < turns; ++t) { stageBegin("turn"); go = stageEnd(playTurn(ctx, engine, err), err); }
-    }
+    if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
+    for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, err) && playTurn(ctx, engine, err), err); }
     if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
 
     // ---- teardown

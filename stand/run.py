@@ -32,6 +32,7 @@ DEFAULTS = {
     'db_source': os.path.join(ROOT, 'host', 'work', 'modded.db'),
     'text_source': os.path.join(ROOT, 'host', 'work', 'localization.db'),
     'dll': os.path.join(DOCS, 'MODS', '(1) Community Patch', 'CvGameCore_Expansion2.dll'),
+    'game': r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V",       # the host's own default
     'runs_dir': os.path.join(HERE, 'runs'),
 }
 STAGES = ('init', 'create', 'load', 'validate', 'command', 'turn', 'snapshot', 'teardown')
@@ -83,8 +84,8 @@ def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=
             bad.append(f'injected fault {inject!r} but the run passed')
         if 'snapshot' in need:
             snaps = result.get('snapshots') or []
-            if not snaps:
-                bad.append('snapshot stage passed but result.json lists no snapshots')
+            want = ['snap_initial.json'] + (['snap_after_command.json'] if 'command' in need else []) + ['snap_final.json']
+            bad += [f'required snapshot {s} not listed' for s in want if s not in snaps]
             bad += [f'{s} listed but not written' for s in snaps if run_dir and not os.path.isfile(os.path.join(run_dir, s))]
     elif verdict == 'FAIL':
         if status != 'fail':
@@ -182,6 +183,9 @@ def run_once(a, n, stamp, git, defines):
           ['--mode', a.scenario, '--out', run_dir, '--dll', a.dll, '--db', db, '--text', text]
     inputs = {'dll': file_info(a.dll), 'db': {'source': file_info(a.db_source), 'copy': file_info(db)},
               'text': {'source': file_info(a.text_source), 'copy': file_info(text)}}
+    inputs['game'] = {n: file_info(os.path.join(a.game, n)) for n in         # the game's own libraries the host loads (read-only, for the record)
+                      ('CvGameDatabaseWin32Final Release.dll', 'CvLocalizationWin32Final Release.dll', 'lua51_Win32.dll', 'zlib1.dll', os.path.join('Locale', 'icudt44l.dat'))}
+    cmd += ['--game', a.game]
     for key in ('save', 'map'):
         src = getattr(a, key)
         if src is None:
@@ -281,8 +285,8 @@ def parse(argv):
     p.add_argument('--map')
     p.add_argument('--turns', type=int)
     p.add_argument('--command', choices=['move', 'none'])
-    p.add_argument('--inject', help='host fault injection: assert, unsupported, hang, crash')
-    for key in ('db_source', 'text_source', 'dll', 'host', 'runs_dir'):
+    p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')
+    for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):
         p.add_argument('--' + key.replace('_', '-'), dest=key, default=DEFAULTS[key], help=f'default {DEFAULTS[key]}')
     a = p.parse_args(argv)
     a.dll, a.runs_dir = os.path.abspath(a.dll), os.path.abspath(a.runs_dir)

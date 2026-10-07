@@ -108,7 +108,7 @@ class RunnerOnFakeHost(unittest.TestCase):
         """[FAKE HOST] --repeat: identical snapshots pass, a differing one fails with its first path"""
         code, rs = self.stand('pass', '--scenario', 'load', '--save', self.save, '--repeat', '2')
         self.assertEqual((code, [r['verdict'] for r in rs]), (0, ['PASS', 'PASS']))
-        self.assertEqual(run.compare_snapshots([r['run_dir'] for r in rs]), (['snap_end.json'], []))
+        self.assertEqual(run.compare_snapshots([r['run_dir'] for r in rs]), (['snap_final.json', 'snap_initial.json'], []))
         code, rs = self.stand('random', '--scenario', 'load', '--save', self.save, '--repeat', '2')
         names, problems = run.compare_snapshots([r['run_dir'] for r in rs])
         self.assertEqual(code, 1)
@@ -124,7 +124,7 @@ class RunnerOnFakeHost(unittest.TestCase):
 
     def test_judge_rules(self):
         """[runner only] verdict rules on hand-made result.json"""
-        def res(status, mode='load', injected=None, snapshots=('snap_end.json',), **stages):
+        def res(status, mode='load', injected=None, snapshots=('snap_initial.json', 'snap_final.json'), **stages):
             return {'mode': mode, 'status': status, 'stages': dict(dict.fromkeys(run.STAGES, 'skipped'), **stages),
                     'error': None if status != 'fail' else {'stage': 'x', 'message': 'y'}, 'injected': injected,
                     'snapshots': list(snapshots)}
@@ -143,7 +143,8 @@ class RunnerOnFakeHost(unittest.TestCase):
             ('INCONSISTENT', res('pass', **ok), 0, False, {'inject': 'assert'}),                    # fault injected, passed
             ('INCONSISTENT', res('pass', injected='hang', **ok), 0, False, {}),                     # injected not asked for
             ('INCONSISTENT', res('pass', **dict(ok, turn='pass')), 0, False, {}),                   # unexpected extra stage
-            ('PASS', res('pass', **dict(ok, command='pass', turn='pass')), 0, False, {'turns': 1}),
+            ('PASS', res('pass', snapshots=('snap_initial.json', 'snap_after_command.json', 'snap_final.json'), **dict(ok, command='pass', turn='pass')), 0, False, {'turns': 1}),
+            ('INCONSISTENT', res('pass', **dict(ok, command='pass', turn='pass')), 0, False, {'turns': 1}),   # command passed, its snapshot not listed
             ('INCONSISTENT', res('pass', **ok), 0, False, {'turns': 1}),                            # turns asked, not played
             ('FAIL', res('fail', **dict(ok, load='fail')), 2, False, {}),
             ('FAIL', res('fail', **dict(ok, init='fail')), 4, False, {}),                           # DLL not loadable
@@ -219,6 +220,13 @@ class RealEngine(unittest.TestCase):
         code, [r] = self.stand('--scenario', 'init', '--inject', 'assert')
         self.assertVerdict(r, 'FAIL', 'assert')
         self.assertIn('injected assert', r['error'])
+
+    def test_inject_dllassert(self):
+        """[REAL ENGINE] --inject dllassert: a real ASSERT inside the DLL goes through the redirected dialog -> recorded, DLL traps"""
+        code, [r] = self.stand('--scenario', 'init', '--inject', 'dllassert')
+        self.assertVerdict(r, 'CRASH', 'dllassert')
+        self.assertEqual(r['exit_code'], 0xC000001D, r)
+        self.assertTrue((r['error'] or '').startswith('init: assert:'), r)
 
     def test_inject_unsupported(self):
         """[REAL ENGINE] --inject unsupported -> FAIL, reported as an injected fault"""
