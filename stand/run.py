@@ -172,7 +172,8 @@ def read_experiment(path):
         if c['type'] in ('move', 'production') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
         for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_')):
-            if key in c['params'] and (not isinstance(c['params'][key], str) or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
+            if key in c['params'] and (not isinstance(c['params'][key], str) or len(c['params'][key]) > 96
+                                       or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
                 raise Refused(f'action {seq}: {key} must be a {prefix} type string')
         if c['type'] == 'checkpoint':
             name = c['params']['name']
@@ -339,8 +340,24 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
                    for id, c in initial_cities.items())):
         raise Refused('after_found: expected exactly one new own city and unchanged existing city identities')
     economy_path = f'diagnostics.economy.{player_path}'
+    choices, declared = {}, {}
+    for action in exp['actions']:
+        if action['type'] in ('research', 'production'):
+            declared[action['type']] = action
+        elif action['type'] == 'checkpoint':
+            choices[action['params']['name']] = dict(declared)
+    choices['final'] = dict(declared)
+    for choice in researches[1:] + productions[1:]:
+        index = choice['seq'] - 1
+        if index < 1 or index + 1 >= len(exp['actions']):
+            raise Refused('follow-up choice requires adjacent effect checkpoints')
+        before, after = exp['actions'][index - 1], exp['actions'][index + 1]
+        if (before['type'] != 'checkpoint' or after['type'] != 'checkpoint'
+                or any(c['turn'] != choice['turn'] or c['player'] != choice['player'] for c in (before, after))):
+            raise Refused('follow-up choice requires adjacent effect checkpoints')
     previous = {'research': None, 'production': None}
-    completed = {'research': False, 'production': False}
+    selected = {'research': None, 'production': None}
+    completed = {'research': set(), 'production': set()}
     progressed = {'research': False, 'production': False}
     for name in (*checkpoints, 'final'):
         snapshot = snapshots[name]
@@ -362,14 +379,22 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
             if research['params']['tech'] in player['known_techs'] or production['params']['building'] in city['built_buildings']:
                 raise Refused('after_found: selected technology/building already completed')
             continue
-        for label, state, target, finished in (
-                ('research', player['research'], research['params']['tech'], player['known_techs']),
-                ('production', city['production'], production['params']['building'], city['built_buildings'])):
+        for label, state, key, finished in (
+                ('research', player['research'], 'tech', player['known_techs']),
+                ('production', city['production'], 'building', city['built_buildings'])):
+            choice = choices[name][label]
+            target = choice['params'][key]
             done = target in finished
-            if name == 'after_choices' and (done or state['type'] != target):
-                raise Refused(f'{name}: {label} choice was not applied')
-            if completed[label] and not done:
+            if not completed[label] <= set(finished):
                 raise Refused(f'{name}: completed {label} disappeared')
+            if choice != selected[label]:
+                if selected[label] and selected[label]['params'][key] not in completed[label]:
+                    raise Refused(f'{name}: previous {label} has not completed before replacement')
+                if done or state['type'] != target:
+                    raise Refused(f'{name}: explicit {label} choice was not applied')
+                if label == 'production' and production_city(snapshot, choice) != city_id:
+                    raise Refused(f'{name}: follow-up production changed city identity')
+                selected[label], previous[label] = choice, None
             if not done:
                 if state['type'] != target or (label == 'production' and state['kind'] != 'building'):
                     raise Refused(f'{name}: {label} selection changed before completion')
@@ -384,32 +409,14 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
                         raise Refused(f'{name}: no {label} progress or completion during end_turn')
                     progressed[label] |= progress > amount
                 previous[label] = (state['id'], progress)
-            completed[label] = done
+            if done:
+                completed[label].add(target)
     for label in previous:
         if not (progressed[label] or completed[label]):
             raise Refused(f'{turns} turns produced no {label} progress or completion')
-        if require_completed and not completed[label]:
+        original = research['params']['tech'] if label == 'research' else production['params']['building']
+        if require_completed and original not in completed[label]:
             raise Refused(f'{turns} turns did not complete selected {label}')
-    for choice in researches[1:] + productions[1:]:
-        index = choice['seq'] - 1
-        if index < 1 or index + 1 >= len(exp['actions']):
-            raise Refused('follow-up choice requires adjacent effect checkpoints')
-        before, after = exp['actions'][index - 1], exp['actions'][index + 1]
-        if (before['type'] != 'checkpoint' or after['type'] != 'checkpoint'
-                or any(c['turn'] != choice['turn'] or c['player'] != choice['player'] for c in (before, after))):
-            raise Refused('follow-up choice requires adjacent effect checkpoints')
-        before_player, after_player = (snapdiff.get_path(snapshots[c['params']['name']], economy_path)
-                                       for c in (before, after))
-        if choice['type'] == 'research':
-            if research['params']['tech'] not in before_player['known_techs'] or after_player['research']['type'] != choice['params']['tech']:
-                raise Refused('follow-up choice: completed Pottery and explicit follow-up research required')
-        else:
-            before_city, after_city = (snapdiff.get_path(p, f'cities[id={city_id}]') for p in (before_player, after_player))
-            if (production_city(snapshots[after['params']['name']], choice) != city_id
-                    or production['params']['building'] not in before_city['built_buildings']
-                    or after_city['production']['kind'] != 'building'
-                    or after_city['production']['type'] != choice['params']['building']):
-                raise Refused('follow-up choice: completed Monument and explicit follow-up production required')
 
 
 def check_policy_effects(run_dir, exp):

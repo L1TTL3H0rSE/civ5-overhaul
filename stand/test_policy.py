@@ -29,8 +29,10 @@ def fake_evidence(directory, exp):
     researches = [c for c in exp['actions'] if c['type'] == 'research']
     productions = [c for c in exp['actions'] if c['type'] == 'production']
     final_turn = max(c['turn'] + (c['type'] == 'end_turn') for c in exp['actions'])
-    research_turn = researches[1]['turn'] if len(researches) > 1 else final_turn
-    production_turn = productions[1]['turn'] if len(productions) > 1 else final_turn
+    research_completions = [(c['params']['tech'], researches[i + 1]['turn'] if i + 1 < len(researches)
+                            else final_turn if c['turn'] < final_turn else None) for i, c in enumerate(researches)]
+    production_completions = [(c['params']['building'], productions[i + 1]['turn'] if i + 1 < len(productions)
+                              else final_turn if i == 0 else None) for i, c in enumerate(productions)]
     checkpoints = {f'snap_{c["params"]["name"]}.json': c['seq']
                    for c in exp['actions'] if c['type'] == 'checkpoint'}
     for path in Path(directory).glob('snap_*.json'):
@@ -46,14 +48,13 @@ def fake_evidence(directory, exp):
         if adopted:
             budget.update(next_cost=45, owned=['POLICY_TRADITION'])
             budget['branches'][0]['unlocked'] = True
-        if state['turn'] >= research_turn:
-            player['known_techs'] = ['TECH_POTTERY']
-            if player['research']['type'] == 'TECH_POTTERY':
-                player['research'] = dict(id=-1, type=None, progress100=None, cost=None)
-        if state['turn'] >= production_turn:
-            player['cities'][0]['built_buildings'] = ['BUILDING_MONUMENT']
-            if player['cities'][0]['production']['type'] == 'BUILDING_MONUMENT':
-                player['cities'][0]['production'] = dict(kind='none', id=-1, type=None, progress100=None, cost=None)
+        player['known_techs'] = [symbol for symbol, turn in research_completions if turn is not None and state['turn'] >= turn]
+        if player['research']['type'] in player['known_techs']:
+            player['research'] = dict(id=-1, type=None, progress100=None, cost=None)
+        for city in player['cities']:
+            city['built_buildings'] = [symbol for symbol, turn in production_completions if turn is not None and state['turn'] >= turn]
+            if city['production']['type'] in city['built_buildings']:
+                city['production'] = dict(kind='none', id=-1, type=None, progress100=None, cost=None)
         write(path, state)
 
 
@@ -90,6 +91,51 @@ class PolicySchema(unittest.TestCase):
         (self.directory / 'snap_after_policy.json').unlink()
         self.assertTrue(run.check_experiment_run(self.directory, exp))
 
+    def test_every_followup_progresses_and_all_completion_proofs_persist(self):
+        exp = run.read_experiment(EXPERIMENT)
+        cases = ['replace_unfinished_mining', 'idle_research_after_21', 'idle_production_after_21',
+                 'mining_disappears_after_21', 'ah_disappears_at_29', 'granary_stalls_at_18',
+                 'granary_id_changes_at_18', 'mining_progress_regresses_at_12', 'completed_granary_disappears']
+        for case in cases:
+            with self.subTest(case=case):
+                fake_evidence(self.directory, exp)
+                for path in self.directory.glob('snap_*.json'):
+                    state = snapdiff.load(path)
+                    turn = state['turn']
+                    player = state['diagnostics']['economy']['players'][0]
+                    if case == 'replace_unfinished_mining' and turn >= 20:
+                        player['known_techs'] = [t for t in player['known_techs'] if t != 'TECH_MINING']
+                        if turn == 20 and player['research']['type'] is None:
+                            player['research'] = dict(id=7, type='TECH_MINING', progress100=1000, cost=35)
+                    elif case == 'idle_research_after_21' and turn >= 21:
+                        player['research'] = dict(id=-1, type=None, progress100=None, cost=None)
+                        player['known_techs'] = [t for t in player['known_techs'] if t != 'TECH_ANIMAL_HUSBANDRY']
+                    elif case == 'idle_production_after_21' and turn >= 21:
+                        player['cities'][0]['production'] = dict(kind='none', id=-1, type=None, progress100=None, cost=None)
+                    elif case == 'mining_disappears_after_21' and turn >= 21:
+                        player['known_techs'] = [t for t in player['known_techs'] if t != 'TECH_MINING']
+                    elif case == 'ah_disappears_at_29' and turn == 29:
+                        player['known_techs'] = [t for t in player['known_techs'] if t != 'TECH_ANIMAL_HUSBANDRY']
+                    elif case == 'granary_stalls_at_18' and turn == 18:
+                        player['cities'][0]['production']['progress100'] = 0
+                    elif case == 'granary_id_changes_at_18' and turn == 18:
+                        player['cities'][0]['production']['id'] += 1
+                    elif case == 'mining_progress_regresses_at_12' and turn == 12:
+                        player['research']['progress100'] = 1
+                    elif case == 'completed_granary_disappears' and turn == 20:
+                        player['cities'][0]['built_buildings'].append('BUILDING_GRANARY')
+                        player['cities'][0]['production'] = dict(kind='none', id=-1, type=None, progress100=None, cost=None)
+                    write(path, state)
+                problems = run.check_experiment_run(self.directory, exp)
+                self.assertTrue(problems, case)
+                self.assertTrue(any('city effects:' in problem for problem in problems), problems)
+        fake_evidence(self.directory, exp)
+        for name, techs in [('turn_20', ['TECH_POTTERY', 'TECH_MINING']),
+                            ('turn_29', ['TECH_POTTERY', 'TECH_MINING', 'TECH_ANIMAL_HUSBANDRY'])]:
+            player = snapdiff.load(self.directory / f'snap_{name}.json')['diagnostics']['economy']['players'][0]
+            self.assertEqual(player['known_techs'], techs)
+        self.assertEqual(run.check_experiment_run(self.directory, exp), [])
+
     def test_action_uses_exact_json_and_nine_wire_tokens(self):
         action = dict(seq=26, turn=5, phase='human_active', player=0, unit=-1,
                       type='policy_branch', params=dict(branch='POLICY_BRANCH_TRADITION'))
@@ -115,6 +161,23 @@ class PolicySchema(unittest.TestCase):
                         '"branch": "POLICY_BRANCH_TRADITION", "branch": "POLICY_BRANCH_LIBERTY"'))
         with self.assertRaises(run.Refused):
             run.read_experiment(path)
+
+    def test_all_symbol_types_obey_the_shared_96_byte_limit(self):
+        for kind, key, prefix, params in [('research', 'tech', 'TECH_', {}),
+                                        ('production', 'building', 'BUILDING_', {'x': 3, 'y': 3}),
+                                        ('policy_branch', 'branch', 'POLICY_BRANCH_', {})]:
+            for size in (96, 97, 98):
+                with self.subTest(kind=kind, size=size):
+                    exp = copy.deepcopy(self.exp)
+                    exp['actions'].append(dict(seq=26, turn=5, phase='human_active', player=0,
+                        unit=-1, type=kind, params=dict(params, **{key: prefix + 'A' * (size - len(prefix))})))
+                    path = self.directory / 'symbol.json'
+                    write(path, exp)
+                    if size == 96:
+                        run.read_experiment(path)
+                    else:
+                        with self.assertRaises(run.Refused):
+                            run.read_experiment(path)
 
     def test_policy_schema_is_additive_and_nullable_opener_is_valid(self):
         snapshot = snapdiff.load(self.directory / 'snap_initial.json')
@@ -245,7 +308,7 @@ class PolicyEffects(unittest.TestCase):
                     elif label == 'followup' and path.name == 'snap_after_research.json':
                         player['research'] = dict(id=-1, type=None, progress100=None, cost=None)
                     write(path, state)
-                with self.assertRaisesRegex(run.Refused, 'did not complete|explicit follow-up'):
+                with self.assertRaisesRegex(run.Refused, 'did not complete|explicit research|has not completed'):
                     self.effects()
 
     def test_explicit_followups_use_their_adjacent_unique_checkpoints(self):
@@ -271,7 +334,7 @@ class PolicyEffects(unittest.TestCase):
         state = snapdiff.load(path)
         state['diagnostics']['economy']['players'][0]['cities'][0]['production']['type'] = 'BUILDING_MONUMENT'
         write(path, state)
-        with self.assertRaisesRegex(run.Refused, 'explicit follow-up production'):
+        with self.assertRaisesRegex(run.Refused, 'explicit production'):
             self.effects()
 
     def test_journal_policy_type_params_and_truncation_are_not_ignored(self):

@@ -227,7 +227,11 @@ The final full turn reaches 29; a newly required research choice is a valid stop
 The effect validator requires all 29 actual advances, completed original Pottery and Monument,
 explicit applied follow-ups, an affordable mandatory policy choice, exactly one branch/opener ownership
 delta, exact culture deduction, a cleared policy blocker and persisted ownership. Missing policy/economy
-data or coverage fails. Named checkpoints must match session acknowledgments; all journals and the entire
+data or coverage fails. Every declared research/building selection retains its identity and progresses
+until completed; replacement requires the immediately previous selection to be completed already.
+All observed completions remain present through close, while the last follow-up may remain unfinished.
+Research, building and branch symbols share the host/runtime limit of 96 ASCII bytes.
+Named checkpoints must match session acknowledgments; all journals and the entire
 observed projection, including policy budgets and RNG, stay in repeat and transport comparisons.
 Original-client conformance remains `NOT_CHECKED` without an independent reference.
 
