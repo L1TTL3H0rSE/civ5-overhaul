@@ -155,7 +155,7 @@ def read_experiment(path):
         exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
         if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
             raise Refused(f'action {seq}: invalid seq/turn/player/unit')
-        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production'):
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch'):
             raise Refused(f'action {seq}: unknown phase/type')
         if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
             raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
@@ -163,7 +163,7 @@ def read_experiment(path):
         if turn is not None and c['turn'] != turn:
             raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
         turn = c['turn'] + (c['type'] == 'end_turn')
-        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building'}.get(c['type'], ''), f'action {seq} params')
+        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch'}.get(c['type'], ''), f'action {seq} params')
         if c['type'] in ('move', 'skip', 'found'):
             if c['unit'] < 0:
                 raise Refused(f'action {seq}: a concrete unit ID is required')
@@ -171,7 +171,7 @@ def read_experiment(path):
             raise Refused(f'action {seq}: unit must be -1')
         if c['type'] in ('move', 'production') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
-        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_')):
+        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_')):
             if key in c['params'] and (not isinstance(c['params'][key], str) or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
                 raise Refused(f'action {seq}: {key} must be a {prefix} type string')
         if c['type'] == 'checkpoint':
@@ -201,7 +201,7 @@ def action_text(actions):
     lines = []
     for c in actions:
         p = c['params']
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', p.get('tech', p.get('building', '-'))))))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', p.get('tech', p.get('building', p.get('branch', '-')))))))
     return '\n'.join(lines) + '\n'
 
 
@@ -228,20 +228,40 @@ def production_city(snapshot, action):
     return cities[0]['id']
 
 
-def validate_economy(snapshot):
-    """P2.1 diagnostic schema; idle selections are explicit, never fabricated zero progress."""
+def validate_economy(snapshot, *, require_policies=False):
+    """Economic diagnostics; policies are additive to the historical P2.1 schema."""
     economy = snapdiff.get_path(snapshot, 'diagnostics.economy')
     exact_keys(economy, 'version players', 'diagnostics.economy')
     if type(economy['version']) is not int or economy['version'] != 1 or not isinstance(economy['players'], list):
         raise Refused('economy requires version 1 and players list')
     ids = set()
     for player in economy['players']:
-        exact_keys(player, 'id blocking_type known_techs research cities', 'economy player')
+        exact_keys(player, 'id blocking_type known_techs research cities' +
+                   (' policies' if require_policies or isinstance(player, dict) and 'policies' in player else ''), 'economy player')
         if (type(player['id']) is not int or player['id'] in ids or not 0 <= player['id'] < 64
                 or type(player['blocking_type']) is not int or not isinstance(player['cities'], list)):
             raise Refused('economy player: invalid or duplicate ID, blocking_type or cities')
         ids.add(player['id'])
         collections = [('known_techs', player['known_techs'], 'TECH_')]
+        if 'policies' in player:
+            policies = player['policies']
+            exact_keys(policies, 'version culture100 next_cost free owned branches', 'economy policies')
+            if (type(policies['version']) is not int or policies['version'] != 1
+                    or any(type(policies[k]) is not int or policies[k] < 0 for k in ('culture100', 'next_cost', 'free'))
+                    or not isinstance(policies['branches'], list)):
+                raise Refused('economy policies: version 1, nonnegative integer budget and branches list required')
+            collections.append(('policies.owned', policies['owned'], 'POLICY_'))
+            branch_ids, branch_types = set(), set()
+            for branch in policies['branches']:
+                exact_keys(branch, 'id type opener unlocked', 'economy policy branch')
+                if (type(branch['id']) is not int or branch['id'] < 0 or branch['id'] in branch_ids
+                        or not isinstance(branch['type'], str) or not re.fullmatch(r'POLICY_BRANCH_[A-Z0-9_]+', branch['type'])
+                        or branch['type'] in branch_types or type(branch['unlocked']) is not bool
+                        or branch['opener'] is not None and (not isinstance(branch['opener'], str)
+                            or not re.fullmatch(r'POLICY_[A-Z0-9_]+', branch['opener']))):
+                    raise Refused('economy policy branch: invalid or duplicate identity, opener or unlocked flag')
+                branch_ids.add(branch['id'])
+                branch_types.add(branch['type'])
         selections = [('research', player['research'], 'TECH_')]
         city_ids = set()
         for city in player['cities']:
@@ -272,24 +292,40 @@ def validate_economy(snapshot):
                     or selection.get('kind') == 'none'):
                 raise Refused(f'economy {label}: selected type and nonnegative integer progress100/cost required')
     missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
-    if isinstance(missing, dict) and any(k == 'diagnostics.economy' or k.startswith('diagnostics.economy.') for k in missing):
+    if not isinstance(missing, dict) or any(not isinstance(k, str) for k in missing):
+        raise Refused('economy requires explicit coverage.missing')
+    if any(k in ('diagnostics', 'diagnostics.economy') or k.startswith('diagnostics.economy.') for k in missing):
         raise Refused('economy has a declared coverage gap')
 
 
-def check_city_effects(run_dir, exp):
+def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     """Bounded city smoke: real state changes, not merely accepted commands or equal repeats."""
+    checkpoints = {c['params']['name']: c['turn'] for c in exp['actions'] if c['type'] == 'checkpoint'}
+    required = {'after_found', 'after_choices'} | {f'turn_{n}' for n in range(1, turns + 1)}
+    if not required <= checkpoints.keys():
+        raise Refused('city smoke is missing required effect checkpoints')
     snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name in ('initial', 'after_found', 'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final')}
+                 for name in ('initial', *checkpoints, 'final')}
     for snapshot in snapshots.values():
-        validate_economy(snapshot)
-    difference = snapdiff.first_diff(snapshots['turn_5'], snapshots['final'])
+        validate_economy(snapshot, require_policies=require_completed)
+    last = next(reversed(checkpoints))
+    difference = snapdiff.first_diff(snapshots[last], snapshots['final'])
     if difference:
-        raise Refused('final changed state after turn_5: ' + snapdiff.describe(difference))
+        raise Refused(f'final changed state after {last}: ' + snapdiff.describe(difference))
     founding, = [c for c in exp['actions'] if c['type'] == 'found']
-    research, = [c for c in exp['actions'] if c['type'] == 'research']
-    production, = [c for c in exp['actions'] if c['type'] == 'production']
-    if len([c for c in exp['actions'] if c['type'] == 'end_turn']) != 5:
-        raise Refused('city smoke requires exactly five explicit end_turn actions')
+    if (any(checkpoints[name] != founding['turn'] for name in ('after_found', 'after_choices'))
+            or any(checkpoints[f'turn_{n}'] != founding['turn'] + n for n in range(1, turns + 1))):
+        raise Refused('city smoke checkpoint turns do not match the declared advances')
+    researches = [c for c in exp['actions'] if c['type'] == 'research']
+    if not researches or not require_completed and len(researches) != 1:
+        raise Refused('city smoke requires an explicit research choice')
+    research = researches[0]
+    productions = [c for c in exp['actions'] if c['type'] == 'production']
+    if not productions or not require_completed and len(productions) != 1:
+        raise Refused('city smoke requires an explicit production choice')
+    production = productions[0]
+    if len([c for c in exp['actions'] if c['type'] == 'end_turn']) != turns:
+        raise Refused(f'city smoke requires exactly {turns} explicit end_turn actions')
     player_path = f'players[id={founding["player"]}]'
     settler = player_entities(snapshots['initial'], founding['player'], 'units').get(founding['unit'])
     if not isinstance(settler, dict) or (settler.get('x'), settler.get('y')) != (production['params']['x'], production['params']['y']):
@@ -306,11 +342,11 @@ def check_city_effects(run_dir, exp):
     previous = {'research': None, 'production': None}
     completed = {'research': False, 'production': False}
     progressed = {'research': False, 'production': False}
-    for name in ('after_found', 'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final'):
+    for name in (*checkpoints, 'final'):
         snapshot = snapshots[name]
-        turn = 5 if name == 'final' else int(name[5:]) if name.startswith('turn_') else 0
-        if type(snapshot.get('turn')) is not int or snapshot['turn'] != founding['turn'] + turn:
-            raise Refused(f'{name}: expected turn {founding["turn"] + turn}')
+        turn = founding['turn'] + turns if name == 'final' else checkpoints[name]
+        if type(snapshot.get('turn')) is not int or snapshot['turn'] != turn:
+            raise Refused(f'{name}: expected turn {turn}')
         if type(snapshot.get('active_player')) is not int or snapshot['active_player'] != founding['player']:
             raise Refused(f'{name}: expected active founding player')
         if production_city(snapshot, production) != city_id:
@@ -351,7 +387,72 @@ def check_city_effects(run_dir, exp):
             completed[label] = done
     for label in previous:
         if not (progressed[label] or completed[label]):
-            raise Refused(f'five turns produced no {label} progress or completion')
+            raise Refused(f'{turns} turns produced no {label} progress or completion')
+        if require_completed and not completed[label]:
+            raise Refused(f'{turns} turns did not complete selected {label}')
+    for choice in researches[1:] + productions[1:]:
+        index = choice['seq'] - 1
+        if index < 1 or index + 1 >= len(exp['actions']):
+            raise Refused('follow-up choice requires adjacent effect checkpoints')
+        before, after = exp['actions'][index - 1], exp['actions'][index + 1]
+        if (before['type'] != 'checkpoint' or after['type'] != 'checkpoint'
+                or any(c['turn'] != choice['turn'] or c['player'] != choice['player'] for c in (before, after))):
+            raise Refused('follow-up choice requires adjacent effect checkpoints')
+        before_player, after_player = (snapdiff.get_path(snapshots[c['params']['name']], economy_path)
+                                       for c in (before, after))
+        if choice['type'] == 'research':
+            if research['params']['tech'] not in before_player['known_techs'] or after_player['research']['type'] != choice['params']['tech']:
+                raise Refused('follow-up choice: completed Pottery and explicit follow-up research required')
+        else:
+            before_city, after_city = (snapdiff.get_path(p, f'cities[id={city_id}]') for p in (before_player, after_player))
+            if (production_city(snapshots[after['params']['name']], choice) != city_id
+                    or production['params']['building'] not in before_city['built_buildings']
+                    or after_city['production']['kind'] != 'building'
+                    or after_city['production']['type'] != choice['params']['building']):
+                raise Refused('follow-up choice: completed Monument and explicit follow-up production required')
+
+
+def check_policy_effects(run_dir, exp):
+    """One mandatory, paid branch opening with persisted ownership and exact budget effects."""
+    choice, = [c for c in exp['actions'] if c['type'] == 'policy_branch']
+    index = exp['actions'].index(choice)
+    for neighbor, name in ((index - 1, 'before_policy'), (index + 1, 'after_policy')):
+        if not 0 <= neighbor < len(exp['actions']):
+            raise Refused('policy choice requires adjacent before_policy/after_policy checkpoints')
+        checkpoint = exp['actions'][neighbor]
+        if (checkpoint['type'] != 'checkpoint' or checkpoint['params']['name'] != name
+                or checkpoint['turn'] != choice['turn'] or checkpoint['player'] != choice['player']):
+            raise Refused('policy choice requires adjacent before_policy/after_policy checkpoints')
+    path = f'diagnostics.economy.players[id={choice["player"]}]'
+    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
+                 for name in ('before_policy', 'after_policy')}
+    before, after = (snapdiff.get_path(snapshots[name], path) for name in snapshots)
+    old, new = before['policies'], after['policies']
+    branch, = [b for b in old['branches'] if b['type'] == choice['params']['branch']]
+    if choice['params']['branch'] != 'POLICY_BRANCH_TRADITION' or branch['opener'] != 'POLICY_TRADITION':
+        raise Refused('policy smoke requires the Tradition branch and its observed opener')
+    if before['blocking_type'] != 0 or after['blocking_type'] in (0, 11):
+        raise Refused('policy choice must clear the mandatory policy blocker')
+    if branch['unlocked'] or branch['opener'] in old['owned']:
+        raise Refused('before_policy: branch/opener already owned')
+    if old['free'] != 0 or old['next_cost'] <= 0 or old['culture100'] < old['next_cost'] * 100:
+        raise Refused('before_policy: mandatory paid choice lacks its culture budget')
+    if new['free'] != 0 or new['culture100'] != old['culture100'] - old['next_cost'] * 100:
+        raise Refused('after_policy: culture/free budget does not match exactly one paid choice')
+    if new['next_cost'] <= old['next_cost']:
+        raise Refused('after_policy: next policy cost did not increase')
+    expected_branches = [dict(b, unlocked=True) if b['id'] == branch['id'] else b for b in old['branches']]
+    expected_owned = set(old['owned']) | {branch['opener']}
+    if new['branches'] != expected_branches or set(new['owned']) != expected_owned:
+        raise Refused('after_policy: expected exactly the chosen branch and opener ownership effect')
+    checkpoints = [('initial', False)] + [(c['params']['name'], c['seq'] > choice['seq'])
+                   for c in exp['actions'] if c['type'] == 'checkpoint'] + [('final', True)]
+    for name, selected in checkpoints:
+        state = snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
+        policies = snapdiff.get_path(state, path + '.policies')
+        if (policies['branches'] != (expected_branches if selected else old['branches'])
+                or set(policies['owned']) != (expected_owned if selected else set(old['owned']))):
+            raise Refused(f'{name}: branch/opener ownership changed outside the declared choice')
 
 
 def prepare_experiment(a):
@@ -387,7 +488,10 @@ def check_experiment_run(run_dir, exp):
     problems = []
     try:
         with open(os.path.join(run_dir, 'commands.jsonl'), encoding='utf-8') as f:
-            journal = [json.loads(line, object_pairs_hook=unique_object) for line in f]
+            lines = list(f)
+        if any(not line.endswith('\n') for line in lines):
+            raise Refused('truncated command journal entry')
+        journal = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
         expected = []
         for action in exp['actions']:
             if action['type'] == 'production':
@@ -411,9 +515,12 @@ def check_experiment_run(run_dir, exp):
                 problems.append(f'{name}: snapshot version 2 required')
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
-    if exp['name'] == 'tiny_map_city_five_turns':
+    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion'):
         try:
-            check_city_effects(run_dir, exp)
+            completion = exp['name'] == 'tiny_map_policy_completion'
+            check_city_effects(run_dir, exp, turns=29 if completion else 5, require_completed=completion)
+            if completion:
+                check_policy_effects(run_dir, exp)
             if exp.get('intro_greeting', 'reject') != 'close':
                 raise Refused('city smoke requires an explicitly declared intro_greeting close policy')
             with open(os.path.join(run_dir, 'events.jsonl'), encoding='utf-8') as f:

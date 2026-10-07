@@ -74,8 +74,8 @@ The runner creates `actions.txt`, one fixed nine-token line per JSON action:
     3 0 human_active 0 1001 skip -1 -1 -
 
 Phases are `initial` (checkpoint only, before human activation) and `human_active` (the named player must be
-active on the specified turn). Base types are `move`, `skip`, `end_turn`, `checkpoint`; P2.1 adds the city
-actions documented below. Move takes x/y;
+active on the specified turn). Base types are `move`, `skip`, `end_turn`, `checkpoint`; P2.1 adds city
+actions and P2.2 adds `policy_branch`, documented below. Move takes x/y;
 checkpoint takes a unique name; unused numeric slots are -1 and unused checkpoint is `-`. End Turn uses
 unit -1 and advances exactly one turn, with no implicit skips. The host writes `commands.jsonl` with exactly
 `seq/turn/phase/player/unit/type/params`; `params` is `{x,y}`, `{name}`, or `{}`. The runner compares this
@@ -165,6 +165,7 @@ The added canonical JSON actions retain exactly `seq/turn/phase/player/unit/type
 | found | concrete settler ID | `{}` | `1001 found -1 -1 -` |
 | research | -1 | `{"tech":"TECH_POTTERY"}` | `-1 research -1 -1 TECH_POTTERY` |
 | production | -1 | `{"x":3,"y":3,"building":"BUILDING_MONUMENT"}` | `-1 production 3 3 BUILDING_MONUMENT` |
+| policy_branch (P2.2) | -1 | `{"branch":"POLICY_BRANCH_TRADITION"}` | `-1 policy_branch -1 -1 POLICY_BRANCH_TRADITION` |
 
 Production selects exactly one owned city at the requested coordinates. Batch resolves that selector in
 the host; the Rust session client resolves it from its last acknowledged snapshot and sends the actual
@@ -188,10 +189,18 @@ it does not claim complete economic conformance. The existing required-field com
 so nullable selected type/progress/cost are checked by the effect validator and exact snapshot comparisons,
 not added as always-required original-reference fields. No original reference is fabricated from host runs.
 
+P2.2 adds `policies` to each economy player: `{version:1,culture100,next_cost,free,owned,branches}`.
+`owned` contains unique `POLICY_*` strings; each branch is `{id,type,opener,unlocked}`, with a
+`POLICY_BRANCH_*` type, nullable `POLICY_*` opener and boolean unlocked flag. Budget values are integers.
+Historical P2.1 snapshots remain valid without this additive projection; P2.2 requires it and explicit
+coverage at every effect checkpoint. Policy commands use `human_active`, player ID and unit -1 in both
+transports; their journal retains exactly `type:"policy_branch",params:{branch:"POLICY_BRANCH_TRADITION"}`.
+
 Pure checks (no game code), and the separately opted-in real checks:
 
 ```powershell
 python -m unittest stand.test_city.CityRunner -v
+python -m unittest stand.test_policy -v
 $env:CIV5_CITY_REAL = '1'
 python -m unittest stand.test_city.RealCity -v
 ```
@@ -200,6 +209,40 @@ Real city checks reuse the `CIV5_SESSION_*` and `CIV5_FIXTURE_MAP` input overrid
 They run three batch and three session repetitions, verify effects and equal common snapshots, and
 exercise rejected founding/research/production commands without state advancement, followed by valid
 choices in the same session. Missing inputs are explicit skips, never engine proof. Run these serially.
+
+## Policy and completed choices experiment (P2.2)
+
+    python stand/run.py --experiment stand/scenarios/tiny_map_policy_completion.json
+    python stand/run.py --experiment stand/scenarios/tiny_map_policy_completion.json --session-client runtime/target/debug/civ5-runtime.exe
+
+This fixed 130-action experiment preserves P2.1's input hashes, seed, founding location and explicit
+intro-greeting policy. Each of 29 turns skips Warrior 1002 then Pathfinder 1003 and ends the turn.
+The observed choices are Pottery at turn 0, Mining after Pottery completes at turn 10, and Animal Husbandry
+after Mining completes at turn 20; Monument at turn 0 and Granary after Monument completes at turn 17.
+Each follow-up has its own adjacent checkpoint. At turn 28, after both skips, `before_policy` observes
+mandatory blocker 0, culture100 5200, next_cost 52 and free 0. The sole policy action opens Tradition;
+`after_policy` observes culture100 0, next_cost 74, branch 0 unlocked and owned `POLICY_TRADITION`.
+The final full turn reaches 29; a newly required research choice is a valid stopping boundary.
+
+The effect validator requires all 29 actual advances, completed original Pottery and Monument,
+explicit applied follow-ups, an affordable mandatory policy choice, exactly one branch/opener ownership
+delta, exact culture deduction, a cleared policy blocker and persisted ownership. Missing policy/economy
+data or coverage fails. Named checkpoints must match session acknowledgments; all journals and the entire
+observed projection, including policy budgets and RNG, stay in repeat and transport comparisons.
+Original-client conformance remains `NOT_CHECKED` without an independent reference.
+
+```powershell
+python -m unittest stand.test_policy.PolicySchema stand.test_policy.PolicyEffects -v
+$env:CIV5_POLICY_REAL = '1'
+python -m unittest stand.test_policy.RealPolicy -v
+```
+
+The opted-in real tests reuse the same input overrides and run serially: three fresh batch processes,
+three fresh sessions, full-versus-final-only observation, and one continued negative session. Rejected
+early, malformed-context, unknown, era-locked and duplicate branch actions plus blocked End Turn must
+leave state unchanged; explicit valid actions then finish the same session. `rejections.json` records
+the requests and actual responses. Missing inputs skip explicitly. Pure synthetic checks never count as
+engine evidence.
 
 ## Artifacts
 

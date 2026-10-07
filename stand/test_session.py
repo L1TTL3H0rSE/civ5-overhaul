@@ -206,11 +206,11 @@ class RealSession(unittest.TestCase):
                 '--game', self.inputs['game'], '--map', os.path.join(directory, 'map.lua'), '--command', 'none']
         return directory, args
 
-    def start(self, name):
+    def start(self, name, extra_args=()):
         self.directory, args = self.prepare(name)
         log = open(os.path.join(self.directory, 'host.log'), 'wb')
         self.addCleanup(log.close)
-        self.proc = subprocess.Popen([self.inputs['host'], *args, '--session', 'stdio'], cwd=self.directory,
+        self.proc = subprocess.Popen([self.inputs['host'], *args, *extra_args, '--session', 'stdio'], cwd=self.directory,
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
         self.addCleanup(self.cleanup_process, self.proc)
         self.responses = queue.Queue()
