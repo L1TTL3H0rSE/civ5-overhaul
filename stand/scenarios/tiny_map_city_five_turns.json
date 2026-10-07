@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "name": "tiny_map_city_five_turns",
+  "mode": "new",
+  "fixture": {
+    "kind": "map",
+    "path": "../../host/fixtures/tiny_map.lua",
+    "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63"
+  },
+  "environment": {
+    "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+    "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+  },
+  "repeat": 3,
+  "seed": 12345,
+  "actions": [
+    {"seq": 1, "turn": 0, "phase": "human_active", "player": 0, "unit": 1001, "type": "found", "params": {}},
+    {"seq": 2, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "after_found"}},
+    {"seq": 3, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "research", "params": {"tech": "TECH_POTTERY"}},
+    {"seq": 4, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "production", "params": {"x": 3, "y": 4, "building": "BUILDING_MONUMENT"}},
+    {"seq": 5, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "after_choices"}},
+    {"seq": 6, "turn": 0, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 7, "turn": 0, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 8, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}},
+    {"seq": 9, "turn": 1, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "turn_1"}},
+    {"seq": 10, "turn": 1, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 11, "turn": 1, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 12, "turn": 1, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}},
+    {"seq": 13, "turn": 2, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "turn_2"}},
+    {"seq": 14, "turn": 2, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 15, "turn": 2, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 16, "turn": 2, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}},
+    {"seq": 17, "turn": 3, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "turn_3"}},
+    {"seq": 18, "turn": 3, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 19, "turn": 3, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 20, "turn": 3, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}},
+    {"seq": 21, "turn": 4, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "turn_4"}},
+    {"seq": 22, "turn": 4, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 23, "turn": 4, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 24, "turn": 4, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}},
+    {"seq": 25, "turn": 5, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "turn_5"}}
+  ],
+  "conformance": {
+    "required": false,
+    "checkpoints": [
+      "after_choices",
+      "turn_1",
+      "turn_2",
+      "turn_3",
+      "turn_4",
+      "turn_5"
+    ],
+    "required_fields": [
+      "version",
+      "turn",
+      "game_state",
+      "active_player",
+      "players",
+      "map",
+      "diagnostics.rng.sync",
+      "diagnostics.options",
+      "diagnostics.ai.players",
+      "diagnostics.teams",
+      "diagnostics.economy.version",
+      "diagnostics.economy.players[id=0].blocking_type",
+      "diagnostics.economy.players[id=0].known_techs",
+      "diagnostics.economy.players[id=0].research.id",
+      "diagnostics.economy.players[id=0].cities[0].id",
+      "diagnostics.economy.players[id=0].cities[0].owner",
+      "diagnostics.economy.players[id=0].cities[0].x",
+      "diagnostics.economy.players[id=0].cities[0].y",
+      "diagnostics.economy.players[id=0].cities[0].production.kind",
+      "diagnostics.economy.players[id=0].cities[0].production.id",
+      "diagnostics.economy.players[id=0].cities[0].built_buildings"
+    ]
+  }
+}

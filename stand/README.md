@@ -70,7 +70,8 @@ The runner creates `actions.txt`, one fixed nine-token line per JSON action:
     3 0 human_active 0 1001 skip -1 -1 -
 
 Phases are `initial` (checkpoint only, before human activation) and `human_active` (the named player must be
-active on the specified turn). Types are `move`, `skip`, `end_turn`, `checkpoint`. Move takes x/y;
+active on the specified turn). Base types are `move`, `skip`, `end_turn`, `checkpoint`; P2.1 adds the city
+actions documented below. Move takes x/y;
 checkpoint takes a unique name; unused numeric slots are -1 and unused checkpoint is `-`. End Turn uses
 unit -1 and advances exactly one turn, with no implicit skips. The host writes `commands.jsonl` with exactly
 `seq/turn/phase/player/unit/type/params`; `params` is `{x,y}`, `{name}`, or `{}`. The runner compares this
@@ -142,6 +143,59 @@ names, problems = run.compare_snapshots([batch_dir, session_dir], names, expecte
 This limits only that explicit batch/session comparison. Omitting `expected_only` continues to require
 every snapshot present in either run, including every session step. Shared diagnostic projections remain
 subject to the existing coverage and reference limitations; a session PASS adds no claim about hidden state.
+
+## Five-turn city experiment (P2.1)
+
+    python stand/run.py --experiment stand/scenarios/tiny_map_city_five_turns.json
+    python stand/run.py --experiment stand/scenarios/tiny_map_city_five_turns.json --session-client runtime/target/debug/civ5-runtime.exe
+
+This experiment retains the tiny map's map/DLL/database hashes and seed 12345. It explicitly founds with
+Settler 1001 at (3,4), selects `TECH_POTTERY` and `BUILDING_MONUMENT`, then skips Warrior 1002 and
+Pathfinder 1003 before each of five End Turns. Checkpoints are `after_found`, `after_choices`, and
+`turn_1` through `turn_5`, with the usual initial/final snapshots. Existing experiments are unchanged.
+
+The added canonical JSON actions retain exactly `seq/turn/phase/player/unit/type/params`:
+
+| Type | JSON unit | JSON params | Nine-token action suffix |
+|---|---|---|---|
+| found | concrete settler ID | `{}` | `1001 found -1 -1 -` |
+| research | -1 | `{"tech":"TECH_POTTERY"}` | `-1 research -1 -1 TECH_POTTERY` |
+| production | -1 | `{"x":3,"y":4,"building":"BUILDING_MONUMENT"}` | `-1 production 3 4 BUILDING_MONUMENT` |
+
+Production selects exactly one owned city at the requested coordinates. Batch resolves that selector in
+the host; the Rust session client resolves it from its last acknowledged snapshot and sends the actual
+numeric city ID in the existing unit slot. `commands.jsonl` retains `unit:-1` and records
+`params:{city:<resolved ID>,x:3,y:4,building:"BUILDING_MONUMENT"}`. The stand checks that ID against both
+the legacy city list and ownership/coordinates in `snap_after_found.json`; it never drops the ID to
+make the journals equal. Session request validation uses the immediately preceding acknowledged snapshot.
+
+Snapshot v2 adds `diagnostics.economy` version 1: player ID, numeric `blocking_type`, `known_techs`,
+research `{id,type,progress100,cost}`, and cities with `{id,owner,x,y,production,built_buildings}`.
+Production adds `kind` (`none`, `building`, or `unit`) to the research-shaped fields. Idle selections use
+ID -1 and null type/progress/cost; these are valid states. Missing getters must declare coverage gaps,
+which fail the effect check. The runner also requires the founding settler to disappear, a new city to
+retain its ID/owner/coordinates, all five actual turn advances, and positive research and production
+progress (or completed technology/building). A selected queue cannot silently change before completion.
+
+Repeatability and explicit batch/session comparison include the whole economy projection with no new
+excluded fields. Original-client conformance remains `NOT_CHECKED` without an independent reference.
+Its required-field extension names always-populated economy fields at `after_choices` and each turn;
+it does not claim complete economic conformance. The existing required-field comparator rejects nulls,
+so nullable selected type/progress/cost are checked by the effect validator and exact snapshot comparisons,
+not added as always-required original-reference fields. No original reference is fabricated from host runs.
+
+Pure checks (no game code), and the separately opted-in real checks:
+
+```powershell
+python -m unittest stand.test_city.CityRunner -v
+$env:CIV5_CITY_REAL = '1'
+python -m unittest stand.test_city.RealCity -v
+```
+
+Real city checks reuse the `CIV5_SESSION_*` and `CIV5_FIXTURE_MAP` input overrides documented below.
+They run three batch and three session repetitions, verify effects and equal common snapshots, and
+exercise rejected founding/research/production commands without state advancement, followed by valid
+choices in the same session. Missing inputs are explicit skips, never engine proof. Run these serially.
 
 ## Artifacts
 

@@ -151,7 +151,7 @@ def read_experiment(path):
         exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
         if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
             raise Refused(f'action {seq}: invalid seq/turn/player/unit')
-        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn'):
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production'):
             raise Refused(f'action {seq}: unknown phase/type')
         if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
             raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
@@ -159,14 +159,17 @@ def read_experiment(path):
         if turn is not None and c['turn'] != turn:
             raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
         turn = c['turn'] + (c['type'] == 'end_turn')
-        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name'}.get(c['type'], ''), f'action {seq} params')
-        if c['type'] in ('move', 'skip'):
+        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building'}.get(c['type'], ''), f'action {seq} params')
+        if c['type'] in ('move', 'skip', 'found'):
             if c['unit'] < 0:
                 raise Refused(f'action {seq}: a concrete unit ID is required')
         elif c['unit'] != -1:
             raise Refused(f'action {seq}: unit must be -1')
-        if c['type'] == 'move' and any(type(v) is not int or v < 0 for v in c['params'].values()):
+        if c['type'] in ('move', 'production') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
+        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_')):
+            if key in c['params'] and (not isinstance(c['params'][key], str) or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
+                raise Refused(f'action {seq}: {key} must be a {prefix} type string')
         if c['type'] == 'checkpoint':
             name = c['params']['name']
             if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]{1,48}', name) or name in names or name in ('loaded', 'post_load', 'after_command'):
@@ -194,8 +197,135 @@ def action_text(actions):
     lines = []
     for c in actions:
         p = c['params']
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', '-'))))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', p.get('tech', p.get('building', '-'))))))
     return '\n'.join(lines) + '\n'
+
+
+def production_city(snapshot, action):
+    """Resolve the declared coordinates within exactly one owned player/city, never a default city."""
+    player = snapdiff.get_path(snapshot, f'players[id={action["player"]}]')
+    if not isinstance(player, dict) or not isinstance(player.get('cities'), list):
+        raise Refused('production: player/cities missing from preceding snapshot')
+    cities = [c for c in player['cities'] if isinstance(c, dict)
+              and c.get('x') == action['params']['x'] and c.get('y') == action['params']['y']]
+    if len(cities) != 1 or any(type(cities[0].get(k)) is not int or cities[0][k] < 0 for k in ('id', 'x', 'y')):
+        raise Refused('production: expected exactly one owned city at requested coordinates')
+    return cities[0]['id']
+
+
+def validate_economy(snapshot):
+    """P2.1 diagnostic schema; idle selections are explicit, never fabricated zero progress."""
+    economy = snapdiff.get_path(snapshot, 'diagnostics.economy')
+    exact_keys(economy, 'version players', 'diagnostics.economy')
+    if type(economy['version']) is not int or economy['version'] != 1 or not isinstance(economy['players'], list):
+        raise Refused('economy requires version 1 and players list')
+    ids = set()
+    for player in economy['players']:
+        exact_keys(player, 'id blocking_type known_techs research cities', 'economy player')
+        if (type(player['id']) is not int or player['id'] in ids or not 0 <= player['id'] < 64
+                or type(player['blocking_type']) is not int or not isinstance(player['cities'], list)):
+            raise Refused('economy player: invalid or duplicate ID, blocking_type or cities')
+        ids.add(player['id'])
+        collections = [('known_techs', player['known_techs'], 'TECH_')]
+        selections = [('research', player['research'], 'TECH_')]
+        city_ids = set()
+        for city in player['cities']:
+            exact_keys(city, 'id owner x y production built_buildings', 'economy city')
+            if (any(type(city[k]) is not int or city[k] < 0 for k in ('id', 'owner', 'x', 'y'))
+                    or city['id'] in city_ids or city['owner'] != player['id']):
+                raise Refused('economy city: invalid or duplicate ID, ownership or coordinates')
+            city_ids.add(city['id'])
+            collections.append(('built_buildings', city['built_buildings'], 'BUILDING_'))
+            production = city['production']
+            exact_keys(production, 'kind id type progress100 cost', 'economy production')
+            if production['kind'] not in ('none', 'building', 'unit'):
+                raise Refused('economy production: invalid kind')
+            selections.append(('production', production, 'UNIT_' if production['kind'] == 'unit' else 'BUILDING_'))
+        for label, values, prefix in collections:
+            if (not isinstance(values, list) or any(not isinstance(v, str) or not re.fullmatch(prefix + r'[A-Z0-9_]+', v) for v in values)
+                    or len(set(values)) != len(values)):
+                raise Refused(f'economy {label}: unique type strings required')
+        for label, selection, prefix in selections:
+            exact_keys(selection, 'id type progress100 cost' + (' kind' if label == 'production' else ''), f'economy {label}')
+            if type(selection['id']) is not int or selection['id'] < -1:
+                raise Refused(f'economy {label}: invalid ID')
+            if selection['id'] == -1:
+                if any(selection[k] is not None for k in ('type', 'progress100', 'cost')) or selection.get('kind', 'none') != 'none':
+                    raise Refused(f'economy {label}: idle selection must have null type/progress100/cost')
+            elif (not isinstance(selection['type'], str) or not re.fullmatch(prefix + r'[A-Z0-9_]+', selection['type'])
+                    or any(type(selection[k]) is not int or selection[k] < 0 for k in ('progress100', 'cost'))
+                    or selection.get('kind') == 'none'):
+                raise Refused(f'economy {label}: selected type and nonnegative integer progress100/cost required')
+    missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
+    if isinstance(missing, dict) and any(k == 'diagnostics.economy' or k.startswith('diagnostics.economy.') for k in missing):
+        raise Refused('economy has a declared coverage gap')
+
+
+def check_city_effects(run_dir, exp):
+    """Bounded city smoke: real state changes, not merely accepted commands or equal repeats."""
+    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
+                 for name in ('initial', 'after_found', 'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final')}
+    for snapshot in snapshots.values():
+        validate_economy(snapshot)
+    founding, = [c for c in exp['actions'] if c['type'] == 'found']
+    research, = [c for c in exp['actions'] if c['type'] == 'research']
+    production, = [c for c in exp['actions'] if c['type'] == 'production']
+    if len([c for c in exp['actions'] if c['type'] == 'end_turn']) != 5:
+        raise Refused('city smoke requires exactly five explicit end_turn actions')
+    player_path = f'players[id={founding["player"]}]'
+    settler = snapdiff.get_path(snapshots['initial'], player_path + f'.units[id={founding["unit"]}]')
+    if not isinstance(settler, dict) or (settler.get('x'), settler.get('y')) != (production['params']['x'], production['params']['y']):
+        raise Refused('initial settler does not occupy the declared founding coordinates')
+    city_id = production_city(snapshots['after_found'], production)
+    initial_cities = snapdiff.get_path(snapshots['initial'], player_path + '.cities')
+    if not isinstance(initial_cities, list) or any(not isinstance(c, dict) or c.get('id') == city_id or
+            (c.get('x'), c.get('y')) == (production['params']['x'], production['params']['y']) for c in initial_cities):
+        raise Refused('after_found: city already existed in initial snapshot')
+    economy_path = f'diagnostics.economy.{player_path}'
+    previous = {'research': None, 'production': None}
+    completed = {'research': False, 'production': False}
+    progressed = {'research': False, 'production': False}
+    for name in ('after_found', 'after_choices', 'turn_1', 'turn_2', 'turn_3', 'turn_4', 'turn_5', 'final'):
+        snapshot = snapshots[name]
+        turn = 5 if name == 'final' else int(name[5:]) if name.startswith('turn_') else 0
+        if type(snapshot.get('turn')) is not int or snapshot['turn'] != founding['turn'] + turn:
+            raise Refused(f'{name}: expected turn {founding["turn"] + turn}')
+        if type(snapshot.get('active_player')) is not int or snapshot['active_player'] != founding['player']:
+            raise Refused(f'{name}: expected active founding player')
+        if production_city(snapshot, production) != city_id:
+            raise Refused(f'{name}: founded city ID changed')
+        if snapdiff.get_path(snapshot, player_path + f'.units[id={founding["unit"]}]') != snapdiff.MISSING:
+            raise Refused(f'{name}: founding settler was not consumed')
+        player = snapdiff.get_path(snapshot, economy_path)
+        city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={city_id}]')
+        if not isinstance(player, dict) or not isinstance(city, dict) or any(city[k] != value
+                for k, value in dict(owner=founding['player'], x=production['params']['x'], y=production['params']['y']).items()):
+            raise Refused(f'{name}: founded city ownership/coordinates missing or changed')
+        if name == 'after_found':
+            if research['params']['tech'] in player['known_techs'] or production['params']['building'] in city['built_buildings']:
+                raise Refused('after_found: selected technology/building already completed')
+            continue
+        for label, state, target, finished in (
+                ('research', player['research'], research['params']['tech'], player['known_techs']),
+                ('production', city['production'], production['params']['building'], city['built_buildings'])):
+            done = target in finished
+            if name == 'after_choices' and (done or state['type'] != target):
+                raise Refused(f'{name}: {label} choice was not applied')
+            if completed[label] and not done:
+                raise Refused(f'{name}: completed {label} disappeared')
+            if not done:
+                if state['type'] != target or (label == 'production' and state['kind'] != 'building'):
+                    raise Refused(f'{name}: {label} selection changed before completion')
+                progress = state['progress100']
+                if previous[label] is not None:
+                    if progress < previous[label]:
+                        raise Refused(f'{name}: {label} progress regressed')
+                    progressed[label] |= progress > previous[label]
+                previous[label] = progress
+            completed[label] = done
+    for label in previous:
+        if not (progressed[label] or completed[label]):
+            raise Refused(f'five turns produced no {label} progress or completion')
 
 
 def prepare_experiment(a):
@@ -228,11 +358,22 @@ def check_experiment_run(run_dir, exp):
     problems = []
     try:
         with open(os.path.join(run_dir, 'commands.jsonl'), encoding='utf-8') as f:
-            journal = [json.loads(line) for line in f]
-        diff = snapdiff.first_diff(exp['actions'], journal)
+            journal = [json.loads(line, object_pairs_hook=unique_object) for line in f]
+        expected = []
+        for action in exp['actions']:
+            if action['type'] == 'production':
+                founded = snapdiff.load(os.path.join(run_dir, 'snap_after_found.json'))
+                city = production_city(founded, action)
+                economic_city = snapdiff.get_path(founded, f'diagnostics.economy.players[id={action["player"]}].cities[id={city}]')
+                if not isinstance(economic_city, dict) or any(type(economic_city.get(k)) is not int or economic_city[k] != v
+                        for k, v in dict(owner=action['player'], x=action['params']['x'], y=action['params']['y']).items()):
+                    raise Refused('production: after_found economy city ownership/coordinates do not match')
+                action = dict(action, params=dict(action['params'], city=city))
+            expected.append(action)
+        diff = snapdiff.first_diff(expected, journal)
         if diff:
             problems.append('command journal: ' + snapdiff.describe(diff))
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, Refused) as e:
         problems.append(f'command journal: {e}')
     for name in snapshot_names(exp['actions']):
         try:
@@ -241,6 +382,11 @@ def check_experiment_run(run_dir, exp):
                 problems.append(f'{name}: snapshot version 2 required')
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
+    if exp['name'] == 'tiny_map_city_five_turns':
+        try:
+            check_city_effects(run_dir, exp)
+        except (OSError, ValueError, Refused, KeyError, TypeError) as e:
+            problems.append(f'city effects: {e}')
     return problems
 
 
@@ -273,13 +419,18 @@ def check_session_run(run_dir, actions, host_pid):
         requests = ['1 ' + line for line in action_text(actions).splitlines()] + [f'1 {len(actions) + 1} close']
         if len(entries) != 1 + 2 * len(requests):
             raise Refused('protocol.jsonl: incomplete or extra request/response entries')
-        phase = 'initial'
+        phase, snapshot = 'initial', None
         for index, entry in enumerate(entries):
             exact_keys(entry, 'direction line', f'protocol entry {index}')
             if not isinstance(entry['line'], str):
                 raise Refused(f'protocol entry {index}: line must be text')
             if index % 2:
-                if entry != {'direction': 'request', 'line': requests[index // 2]}:
+                action_index = index // 2
+                request = requests[action_index]
+                if action_index < len(actions) and actions[action_index]['type'] == 'production':
+                    action = dict(actions[action_index], unit=production_city(snapshot, actions[action_index]))
+                    request = '1 ' + action_text([action]).strip()
+                if entry != {'direction': 'request', 'line': request}:
                     raise Refused(f'protocol entry {index}: request differs from actions')
                 continue
             if entry['direction'] != 'response':
