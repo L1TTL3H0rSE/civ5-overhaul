@@ -57,7 +57,33 @@ code first, then reads `result.json`; it never greps stdout.
 - Engine methods: overridden in host.cpp = implemented; `noop` in `engine_policy.txt` = counted, justified;
   anything else reached = unsupported -> recorded in `unsupported_calls`, stage fails, run stops at the stage end.
 
-## Snapshot (`snap_<name>.json`)
+## Fixed actions and post-load lifecycle (P1.5)
+
+`--actions <file>` uses the strict nine-column protocol in `stand/README.md`, with `--command none`
+and no `--turns`. Unknown fields, phases, units, wrong turns and inapplicable commands fail; there are
+no implicit skips. Mutations use `ResponsePushMission` or `Game.DoControl(CONTROL_ENDTURN)` on the
+simulation thread. `commands.jsonl` records ordered commands before dispatch; a journal write failure
+stops dispatch. Checkpoints are diagnostic reads, not saved games.
+
+After `loadSave`, the host records `loaded`, calls `DoGameStarted`, restores derived plot water flags,
+then records `post_load` and validates. `CvPlot::Read` does not serialize these four flags. Restore uses
+the public `Plot:IsFreshWater(false)` binding to `updateWaterFlags`, water plots before land because land
+freshwater reads adjacent lake caches. It changes no landmass IDs, yields, rules or RNG. `--post-load water`
+is the default; `--post-load baseline` disables just this fix for regression proof. `new` is unaffected.
+
+`--diagnostics full|final` defaults to full. Final mode skips all earlier observation calls, including
+serialization, to test observer effects; fixed experiments require their full checkpoints in the runner.
+`CIV5_P15_TRACE=1` enables logs; `vp_trace.patch`, applied to a separate pinned VP tree, observes the
+actual first-turn settler branch and RNG draws without adding draws. It is not installed automatically.
+
+## Snapshot v2 (`snap_<name>.json`)
+
+Root `version: 2` and `diagnostics` extend the legacy projection below. The exact read-only fields,
+RNG inventory, source provenance, missing values and retained raw-hash limitations are in
+[diagnostics.md](diagnostics.md). Sync RNG is now compared as its current 64-bit state plus calls/resets;
+map/async/generic/Lua RNG and unobserved AI state remain explicit missing coverage. Required missing
+fields fail conformance even when absent on both sides. Only the three named legacy raw hashes are
+ignored; semantic players, teams, options, units, water flags and RNG are compared independently.
 
 `snap_initial` (after validate), `snap_after_command`, `snap_final` (the snapshot stage, after the last turn).
 Diagnostic projection, not a save state. Stable key order, entities sorted by id, no pointers, no wall clock:
@@ -81,7 +107,8 @@ serialized raw with heap pointers; `Notification::m_iExtraGameData`/`m_ePlayerID
 uninitialised bytes in `CvTeam`'s `m_abForcePeace`/`m_abWonLatestWar` region). The game id (`CoCreateGuid` in
 `CvGame::init`) is made sequential by an import redirect so it does not add to that. `CIV5_STATE_DUMP=1` writes the
 bytes to `state_<name>.bin`, `CIV5_STATE_TRACE=from-to` logs the DLL source line of every write in that range
-(`host/save_trace.py` symbolizes). VP's RNG state lives in the game block, so it is not compared yet.
+(`host/save_trace.py` symbolizes). These aggregate hashes are not semantic equality evidence. The v2
+projection compares the exposed sync RNG separately; it does not claim all RNG streams are covered.
 Players listed: every slot that was ever alive (the two majors and the barbarians; observers are not). `moves` is in
 MOVE_DENOMINATOR units (60 per move). Taking a snapshot reads through `ICv*` getters and the DLL's `Write`
 (which consumes no RNG). Equal snapshots prove the projection equal, not the whole world.

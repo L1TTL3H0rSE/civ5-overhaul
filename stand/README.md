@@ -29,7 +29,21 @@ Compare snapshots by hand: `python stand/snapdiff.py a.json b.json [...]`.
 ## Fixed experiments (P1.5)
 
     python stand/run.py --experiment stand/scenarios/tiny_map_move_turn.json
-    python stand/run.py --experiment stand/scenarios/austria_skip_turn.json --save <fixture.Civ5Save> --reference-dir <reference-dir>
+    python stand/run.py --experiment stand/scenarios/austria_skip_turn.json --dll <matched-diagnostic-DLL> --save <fixture.Civ5Save> --reference-dir <reference-dir> --reference-trace <original-log>
+
+Austria pins the approved diagnostic build (source pin + `host/vp_trace.patch` in `host/REPORT.md`),
+not the installed uninstrumented DLL. Keep both originals and use a separate build tree. With the local
+artifacts from this investigation, the full three-process regression is:
+
+```powershell
+$env:CIV5_P15_TRACE = '1'
+python stand/run.py --experiment stand/scenarios/austria_skip_turn.json --dll ../civ5-vp-p15/clang-output/Release/CvGameCore_Expansion2.dll --reference-dir stand/runs/p15-reference-bundle --reference-trace stand/runs/p15-reference-bundle/decision.log
+```
+
+Append `--post-load baseline` for the negative control: executions complete, but conformance must fail.
+The reference bundle is local/private; its `provenance.json` identifies the original-client saves and
+shared decoder. Missing reference data is a failure, never a generated host substitute. Rebuilding the
+diagnostic DLL can change its binary hash; qualify and record the new matching pair before changing a pin.
 
 Each JSON fixes the fixture's full SHA256, DLL and gameplay DB hashes, seed, exact commands and checkpoints.
 Paths in the JSON are relative to that JSON. `--save` / `--map` may locate the same fixture elsewhere; its hash

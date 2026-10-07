@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "case": "austria_first_turn_water_cache",
+  "fixture_sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+  "vp_revision": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+  "matched_dll_sha256": "05e6743aff0095e499f60f8c879d1d95b5d099eea49b52da6804245977300df2",
+  "host_sha256": "270ca57a1a086eb04ea633f440213ebbf09de1b0262eaa92b546c3b37b9e28fe",
+  "human_unit_order": [
+    1001,
+    1002,
+    1003
+  ],
+  "command": "MISSION_SKIP(-1,-1,0,false), then CONTROL_ENDTURN",
+  "trace_start": {
+    "turn": 0,
+    "player": 1,
+    "unit": 1004,
+    "x": 26,
+    "y": 13,
+    "moves": 120,
+    "value": 102201,
+    "elapsed": 0,
+    "rng": 23745766,
+    "calls": 0
+  },
+  "scores_columns": [
+    "x",
+    "y",
+    "baseline",
+    "reference",
+    "fixed"
+  ],
+  "ordered_scores": [
+    [
+      26,
+      13,
+      71786,
+      102201,
+      102201
+    ],
+    [
+      26,
+      14,
+      91092,
+      78932,
+      78932
+    ],
+    [
+      27,
+      12,
+      65306,
+      93153,
+      93153
+    ],
+    [
+      27,
+      13,
+      0,
+      0,
+      0
+    ],
+    [
+      27,
+      14,
+      51782,
+      42463,
+      42463
+    ],
+    [
+      25,
+      13,
+      99473,
+      131215,
+      131215
+    ],
+    [
+      25,
+      14,
+      96033,
+      83483,
+      83483
+    ],
+    [
+      25,
+      15,
+      74827,
+      64984,
+      64984
+    ],
+    [
+      26,
+      15,
+      67154,
+      68685,
+      68685
+    ]
+  ],
+  "baseline_choice": {
+    "player": 1,
+    "unit": 1004,
+    "x": 26,
+    "y": 14,
+    "value": 91092
+  },
+  "reference_and_fixed_choice": {
+    "player": 1,
+    "unit": 1004,
+    "x": 25,
+    "y": 13,
+    "value": 131215
+  },
+  "map_owned": {
+    "baseline": 35,
+    "reference": 28,
+    "fixed": 28
+  },
+  "sync_state": {
+    "seed": "23745766",
+    "call_count": 0,
+    "reset_count": 1
+  },
+  "reference_repeats": 3,
+  "candidate_repeats": 3,
+  "required_checkpoints": [
+    "initial",
+    "after_human",
+    "final"
+  ],
+  "execution": "PASS",
+  "repeatability": "PASS",
+  "required_projection_and_decision_trace_conformance": "PASS",
+  "whole_state_conformance": "PARTIAL",
+  "raw_map_diff": {
+    "block_bytes": 1573016,
+    "offsets": [
+      1572564,
+      1572618,
+      1572660,
+      1572686
+    ],
+    "reference": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      3,
+      4,
+      4,
+      4
+    ],
+    "source": "CvMap.cpp:269 CvLandmass::m_cContinentType",
+    "normalizer_exclusion_added": false
+  },
+  "limits": [
+    "common host/save.cpp reference decoder",
+    "original live water flags and exact EXE caller not observed",
+    "map/async/generic/Lua RNG state not observed",
+    "mod Lua/listener and full AI coverage incomplete"
+  ],
+  "local_artifacts": [
+    "stand/runs/p15-final-conformance",
+    "stand/runs/p15-final-reversal",
+    "stand/runs/p15-reference-diag1",
+    "stand/runs/p15-reference-diag2",
+    "stand/runs/p15-reference-diag3",
+    "stand/runs/p15-reference-bundle/provenance.json",
+    "stand/runs/p15-map-trace"
+  ]
+}

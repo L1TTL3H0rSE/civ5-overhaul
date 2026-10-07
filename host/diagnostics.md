@@ -39,7 +39,8 @@ are not current stream state. Loading with `GAMEOPTION_NEW_RANDOM_SEED` reseeds 
   world size, game type, initial seeds. `CvPreGame.cpp:955-998` hash/enum getter only reads; the string
   overload at `920-951` can append a default after turn zero and is intentionally avoided. Stored
   option enumeration is read-only in `CvDllPreGame.cpp:210-250`. Enum IDs and database indices differ
-  (`CvEnums.h:1273-1274`), so option lookup uses `FStringHash(name)`.
+  (`CvEnums.h:1273-1274`), so option lookup uses the same CRC32 as `FStringHash(name)` through
+  `g_CRC32.Calc` (the host does not link the FStringHash constructor).
 * AI: player leader/team/handicap, personality, observer status, research, selected strategies, unit AI type/activity and
   head mission. Strategy Lua wrappers: `Lua/CvLuaPlayer.cpp:19362-19380,19444-19480,19530-19566`.
   Their backing getters just read members/arrays: `CvGrandStrategyAI.cpp:1617-1637`,
