@@ -1,0 +1,278 @@
+"""Stand tests:  python -m unittest stand.test_stand -v   or   python stand/test_stand.py
+
+RunnerOnFakeHost  - the runner's own logic against stand/fake_host.py; no VP code runs. Labelled [FAKE HOST].
+RealEngine        - civ5host.exe + the VP DLL on the real inputs. Labelled [REAL ENGINE]; skipped with the reason
+                    when the host or an input is missing. Env CIV5_FIXTURE_SAVE=<.Civ5Save> adds the truncated-save
+                    test (the file is copied, never modified); CIV5_FIXTURE_MAP overrides the map script for 'new'."""
+import json
+import os
+import random
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import run          # noqa: E402
+import snapdiff     # noqa: E402
+
+FAKE = os.path.join(HERE, 'fake_host.py')
+
+
+def alive(pid):
+    out = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH', '/FO', 'CSV'], capture_output=True, text=True).stdout
+    return f'"{pid}"' in out
+
+
+def make_db(path):
+    with sqlite3.connect(path) as c:
+        c.execute('create table t (v text)')
+        c.execute("insert into t values ('row')")
+    c.close()
+
+
+class RunnerOnFakeHost(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        print('\n=== RUNNER SELF-TESTS on the FAKE HOST: these check the stand, no VP code runs ===')
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix='stand-')
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.db, self.text, self.save = (os.path.join(self.tmp, n) for n in ('src.db', 'text.db', 'x.Civ5Save'))
+        make_db(self.db)
+        make_db(self.text)
+        with open(self.save, 'wb') as f:
+            f.write(b'fixture')
+
+    def stand(self, behaviour, *argv):
+        base = ['--host', FAKE, '--runs-dir', os.path.join(self.tmp, 'runs'), '--db-source', self.db,
+                '--text-source', self.text, '--dll', self.save, '--timeout', '30']
+        with mock.patch.dict(os.environ, FAKE_HOST=behaviour):
+            return run.main(base + list(argv))
+
+    def test_pass(self):
+        """[FAKE HOST] pass -> PASS, manifest with hashes, consistent SQLite copies"""
+        code, [r] = self.stand('pass', '--scenario', 'init')
+        self.assertEqual((code, r['verdict']), (0, 'PASS'), r)
+        self.assertTrue(r['fake_host'])
+        m = snapdiff.load(os.path.join(r['run_dir'], 'manifest.json'))
+        self.assertTrue(m['host']['fake'])
+        self.assertEqual(m['inputs']['db']['source']['sha256'], run.sha256(self.db))
+        with sqlite3.connect(os.path.join(r['run_dir'], 'gameplay.db')) as c:
+            self.assertEqual(c.execute('select v from t').fetchall(), [('row',)])
+        c.close()
+
+    def test_fail(self):
+        """[FAKE HOST] stage fail + exit 2 -> FAIL with the stage and error"""
+        code, [r] = self.stand('fail', '--scenario', 'load', '--save', self.save)
+        self.assertEqual((code, r['verdict']), (1, 'FAIL'), r)
+        self.assertEqual(r['stages']['load'], 'fail')
+        self.assertIn('fake failure', r['error'])
+
+    def test_crash(self):
+        """[FAKE HOST] result left running + exit 0xC0000005 -> CRASH, names the stage"""
+        code, [r] = self.stand('crash', '--scenario', 'init')
+        self.assertEqual((code, r['verdict'], r['exit_code']), (1, 'CRASH', 0xC0000005), r)
+        self.assertIn('died in stage init', r['why'])
+
+    def test_timeout_kills_only_its_tree(self):
+        """[FAKE HOST] hang -> TIMEOUT; the host and its child are dead, an unrelated process survives"""
+        bystander = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])
+        self.addCleanup(bystander.wait)
+        self.addCleanup(bystander.kill)
+        code, [r] = self.stand('hang', '--scenario', 'init', '--timeout', '3')
+        self.assertEqual((code, r['verdict']), (1, 'TIMEOUT'), r)
+        self.assertIn('killed after timeout in stage init', r['why'])
+        pids = snapdiff.load(os.path.join(r['run_dir'], 'fake_pids.json'))
+        self.assertFalse(alive(pids['host']), 'fake host still running')
+        self.assertFalse(alive(pids['child']), "fake host's child still running")
+        self.assertTrue(alive(bystander.pid), 'the runner killed a process it did not start')
+
+    def test_inconsistent(self):
+        """[FAKE HOST] status pass with exit 2 -> INCONSISTENT"""
+        code, [r] = self.stand('inconsistent', '--scenario', 'init')
+        self.assertEqual((code, r['verdict']), (1, 'INCONSISTENT'), r)
+
+    def test_missing_save_is_usage(self):
+        """[FAKE HOST] a missing --save reaches the host unchanged; exit 3 -> USAGE"""
+        code, [r] = self.stand('pass', '--scenario', 'load', '--save', os.path.join(self.tmp, 'nope.Civ5Save'))
+        self.assertEqual((code, r['verdict']), (1, 'USAGE'), r)
+
+    def test_repeat_compares_snapshots(self):
+        """[FAKE HOST] --repeat: identical snapshots pass, a differing one fails with its first path"""
+        code, rs = self.stand('pass', '--scenario', 'load', '--save', self.save, '--repeat', '2')
+        self.assertEqual((code, [r['verdict'] for r in rs]), (0, ['PASS', 'PASS']))
+        self.assertEqual(run.compare_snapshots([r['run_dir'] for r in rs]), (['snap_end.json'], []))
+        code, rs = self.stand('random', '--scenario', 'load', '--save', self.save, '--repeat', '2')
+        names, problems = run.compare_snapshots([r['run_dir'] for r in rs])
+        self.assertEqual(code, 1)
+        self.assertIn('players[0].units[0].x: ', problems[0])
+
+    def test_refuses_db_with_sidecar(self):
+        """[FAKE HOST] a database with a -journal/-wal next to it is refused before anything runs"""
+        open(self.db + '-journal', 'w').close()
+        with self.assertRaises(run.Refused):
+            run.sqlite_copy(self.db, os.path.join(self.tmp, 'copy.db'))
+        code, rs = self.stand('pass', '--scenario', 'init')
+        self.assertEqual((code, rs), (2, []))
+
+    def test_judge_rules(self):
+        """[runner only] verdict rules on hand-made result.json"""
+        def res(status, mode='load', injected=None, snapshots=('snap_end.json',), **stages):
+            return {'mode': mode, 'status': status, 'stages': dict(dict.fromkeys(run.STAGES, 'skipped'), **stages),
+                    'error': None if status != 'fail' else {'stage': 'x', 'message': 'y'}, 'injected': injected,
+                    'snapshots': list(snapshots)}
+        ok = dict(init='pass', load='pass', validate='pass', snapshot='pass', teardown='pass')
+        cases = [
+            ('PASS', res('pass', **ok), 0, False, {}),
+            ('INCONSISTENT', res('pass', **dict(ok, snapshot='skipped')), 0, False, {}),            # missing required stage
+            ('INCONSISTENT', res('pass', **dict(ok, load='fail')), 0, False, {}),                   # stage fail, status pass
+            ('INCONSISTENT', res('pass', snapshots=(), **ok), 0, False, {}),                        # snapshot stage wrote nothing
+            ('INCONSISTENT', res('pass', **ok), 2, False, {}),                                      # status pass, exit 2
+            ('INCONSISTENT', res('fail', **ok), 2, False, {}),                                      # status fail, no stage failed
+            ('INCONSISTENT', res('fail', **ok), 0, False, {}),                                      # exit 0, status fail
+            ('INCONSISTENT', None, 0, False, {}),                                                   # exit 0, no result.json
+            ('INCONSISTENT', res('running', init='running'), 2, False, {}),                         # exited normally mid-stage
+            ('INCONSISTENT', res('pass', mode='new', **ok), 0, False, {}),                          # wrong mode
+            ('INCONSISTENT', res('pass', **ok), 0, False, {'inject': 'assert'}),                    # fault injected, passed
+            ('INCONSISTENT', res('pass', injected='hang', **ok), 0, False, {}),                     # injected not asked for
+            ('INCONSISTENT', res('pass', **dict(ok, turn='pass')), 0, False, {}),                   # unexpected extra stage
+            ('PASS', res('pass', **dict(ok, command='pass', turn='pass')), 0, False, {'turns': 1}),
+            ('INCONSISTENT', res('pass', **ok), 0, False, {'turns': 1}),                            # turns asked, not played
+            ('FAIL', res('fail', **dict(ok, load='fail')), 2, False, {}),
+            ('FAIL', res('fail', **dict(ok, init='fail')), 4, False, {}),                           # DLL not loadable
+            ('CRASH', res('fail', init='fail'), 0xC000001D, False, {}),                             # DLL assert trap
+            ('CRASH', None, 0xC0000005, False, {}),
+            ('TIMEOUT', res('running', init='running'), 1, True, {}),
+            ('USAGE', None, 3, False, {}),
+            ('INCONSISTENT', res('running'), 3, False, {}),
+        ]
+        for i, (want, result, code, timed_out, kw) in enumerate(cases):
+            got = run.judge(result, code, timed_out, 'load', **kw)
+            self.assertEqual(got[0], want, f'case {i}: {got}')
+
+    def test_snapdiff_first_difference(self):
+        """[runner only] snapdiff reports the first differing path with both values"""
+        a = {'turn': 1, 'players': [{'id': 0, 'units': [{'x': 5, 'y': 4}]}, {'id': 1, 'units': [{'x': 5}]}]}
+        b = json.loads(json.dumps(a))
+        self.assertIsNone(snapdiff.first_diff(a, b))
+        b['players'][1]['units'][0]['x'] = 6
+        b['turn'] = 1.0                                 # sorted keys: 'players' is reported before 'turn'
+        self.assertEqual(snapdiff.describe(snapdiff.first_diff(a, b)), 'players[1].units[0].x: 5 != 6')
+        self.assertEqual(snapdiff.first_diff({'a': [1]}, {'a': [1, 2]}), ('a[1]', snapdiff.MISSING, 2))
+        self.assertEqual(snapdiff.first_diff({'a': 1}, {'b': 1})[0], 'a')
+        self.assertEqual(snapdiff.first_diff({'t': 1}, {'t': True})[0], 't')
+        files = []
+        for i, d in enumerate((a, a, b)):
+            files.append(os.path.join(self.tmp, f'snap{i}.json'))
+            with open(files[-1], 'w') as f:
+                json.dump(d, f)
+        self.assertEqual(snapdiff.main(files[:2]), 0)
+        self.assertEqual(snapdiff.main(files), 1)
+
+
+GAME = r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V"
+REAL = {k: run.DEFAULTS[k] for k in ('host', 'db_source', 'text_source', 'dll')}
+MISSING = [f'{k} {p}' for k, p in REAL.items() if not os.path.isfile(p)]
+
+
+@unittest.skipIf(MISSING, 'real host or inputs missing: ' + '; '.join(MISSING))
+class RealEngine(unittest.TestCase):
+    """Runs land in stand/runs/ like any other run, so their artifacts can be inspected."""
+
+    @classmethod
+    def setUpClass(cls):
+        print('\n=== REAL ENGINE: civ5host.exe + the VP DLL on the real inputs ===')
+        cls.tmp = tempfile.mkdtemp(prefix='stand-fixtures-')
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, True)
+
+    def stand(self, *argv):
+        return run.main(['--timeout', '60'] + list(argv))
+
+    def fixture(self, name, data):
+        path = os.path.join(self.tmp, name)
+        with open(path, 'wb') as f:
+            f.write(data)
+        return path
+
+    def assertVerdict(self, r, verdict, injected=None):
+        self.assertEqual((r['verdict'], r['injected']), (verdict, injected), r)
+        self.assertFalse(r['fake_host'])
+
+    def test_init_passes(self):
+        """[REAL ENGINE] init: the DLL loads and caches the modded database"""
+        code, [r] = self.stand('--scenario', 'init')
+        self.assertEqual(code, 0)
+        self.assertVerdict(r, 'PASS')
+
+    def test_inject_assert(self):
+        """[REAL ENGINE] --inject assert -> FAIL, reported as an injected fault"""
+        code, [r] = self.stand('--scenario', 'init', '--inject', 'assert')
+        self.assertVerdict(r, 'FAIL', 'assert')
+        self.assertIn('injected assert', r['error'])
+
+    def test_inject_unsupported(self):
+        """[REAL ENGINE] --inject unsupported -> FAIL, reported as an injected fault"""
+        code, [r] = self.stand('--scenario', 'init', '--inject', 'unsupported')
+        self.assertVerdict(r, 'FAIL', 'unsupported')
+        self.assertIn('unsupported engine call', r['error'])
+
+    def test_inject_hang(self):
+        """[REAL ENGINE] --inject hang -> TIMEOUT, host killed"""
+        code, [r] = run.main(['--scenario', 'init', '--inject', 'hang', '--timeout', '20'])
+        self.assertVerdict(r, 'TIMEOUT', 'hang')
+        self.assertEqual(r['stages'].get('init'), 'running')
+        self.assertFalse(alive(r['pid']), 'host still running after the timeout')
+
+    def test_inject_crash(self):
+        """[REAL ENGINE] --inject crash -> CRASH, reported as an injected fault"""
+        code, [r] = self.stand('--scenario', 'init', '--inject', 'crash')
+        self.assertVerdict(r, 'CRASH', 'crash')
+
+    def test_load_missing_save(self):
+        """[REAL ENGINE] load with a save that does not exist -> USAGE (exit 3, no stage ran)"""
+        code, [r] = self.stand('--scenario', 'load', '--save', os.path.join(self.tmp, 'nope.Civ5Save'))
+        self.assertVerdict(r, 'USAGE')
+
+    def test_load_empty_save(self):
+        """[REAL ENGINE] load of an empty file -> FAIL in stage load"""
+        code, [r] = self.stand('--scenario', 'load', '--save', self.fixture('empty.Civ5Save', b''))
+        self.assertVerdict(r, 'FAIL')
+        self.assertEqual(r['stages'].get('load'), 'fail', r)
+
+    def test_load_random_1k(self):
+        """[REAL ENGINE] load of 1 KB of random bytes -> FAIL in stage load"""
+        code, [r] = self.stand('--scenario', 'load', '--save', self.fixture('random.Civ5Save', random.Random(1).randbytes(1024)))
+        self.assertVerdict(r, 'FAIL')
+        self.assertEqual(r['stages'].get('load'), 'fail', r)
+
+    @unittest.skipUnless(os.environ.get('CIV5_FIXTURE_SAVE'), 'set CIV5_FIXTURE_SAVE=<a .Civ5Save> to run')
+    def test_load_truncated_fixture(self):
+        """[REAL ENGINE] load of the first half of a real save -> FAIL in stage load"""
+        with open(os.environ['CIV5_FIXTURE_SAVE'], 'rb') as f:
+            data = f.read()
+        code, [r] = self.stand('--scenario', 'load', '--save', self.fixture('truncated.Civ5Save', data[:len(data) // 2]))
+        self.assertVerdict(r, 'FAIL')
+        self.assertEqual(r['stages'].get('load'), 'fail', r)
+
+    def test_new_repeat_snapshots_agree(self):
+        """[REAL ENGINE] new game, 1 turn, twice -> PASS and identical snapshots (skipped while the host lacks 'new')"""
+        map_script = os.environ.get('CIV5_FIXTURE_MAP') or os.path.join(GAME, 'Assets', 'Maps', 'Continents.lua')
+        if not os.path.isfile(map_script):
+            self.skipTest(f'no map script {map_script}')
+        code, rs = self.stand('--scenario', 'new', '--map', map_script, '--turns', '1', '--repeat', '2')
+        if rs and 'not implemented' in (rs[0]['error'] or ''):
+            self.skipTest(f'host says: {rs[0]["error"]}')
+        self.assertEqual(([r['verdict'] for r in rs], code), (['PASS', 'PASS'], 0))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
