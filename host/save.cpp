@@ -1,12 +1,19 @@
-/*  Loading a .Civ5Save the way the exe does: header written by the exe, then CvPreGame's block, then the game
-    state as one zlib stream the DLL interfaces read piece by piece. The order of the pieces after the game
-    itself is the exe's; it is probed here (every Read reports how far it got). */
+/*  Loading a .Civ5Save the way the exe does. Layout (save_format.md, verified on four saves):
+    exe header -> CvPreGame block (ICvPreGame1::read) -> u32 2 -> one zlib stream cut into chunks of [u32 length]
+    [<= 65536 bytes], ending with a sync flush (no Z_FINISH). Inside the stream: game, map, 64 teams, 64 players,
+    supporting class data. The exe's parts are checked here, so a bad file fails before the DLL reads a byte of it. */
 #include "CvGameCoreDLLPCH.h"
 #include "CvDllInterfaces2.h"
 #include <FireWorks/FMemoryStream.h>
+#include <intrin.h>
 #include <cstdio>
 #include <string>
 #include <vector>
+
+extern std::string g_logDir;                            // host.cpp: the run's --out
+
+static const size_t kMaxSave = 64u << 20;               // the 135-turn quick save is 1.8 MB
+static const size_t kMaxGameData = 256u << 20;          // its inflated stream is 48 MB
 
 // ---- zlib through the game's own zlib1.dll (no headers in the toolchain; the struct and ABI are zlib's)
 struct z_stream {
@@ -16,58 +23,131 @@ struct z_stream {
     int data_type; unsigned long adler; unsigned long reserved;
 };
 
-static std::vector<unsigned char> inflateAll(const unsigned char* data, size_t size) {
+// The game ends its stream with Z_SYNC_FLUSH (an empty stored block, 00 00 ff ff) and never with Z_FINISH, so
+// "complete" = all input consumed, the last 4 bytes are that marker, and inflate did not stop inside a block.
+static bool inflateGame(const unsigned char* data, size_t size, std::vector<unsigned char>& out, std::string& error) {
     HMODULE z = LoadLibraryA("zlib1.dll");
     int (*init)(z_stream*, const char*, int) = z ? (int (*)(z_stream*, const char*, int))GetProcAddress(z, "inflateInit_") : NULL;
     int (*run)(z_stream*, int) = z ? (int (*)(z_stream*, int))GetProcAddress(z, "inflate") : NULL;
     int (*done)(z_stream*) = z ? (int (*)(z_stream*))GetProcAddress(z, "inflateEnd") : NULL;
-    std::vector<unsigned char> out;
-    if (!init || !run || !done) { printf("zlib1.dll not usable\n"); return out; }
+    if (!init || !run || !done) { error = "zlib1.dll from the game folder is not usable"; return false; }
+    if (size < 6 || memcmp(data + size - 4, "\0\0\xff\xff", 4)) { error = "game data stream is truncated (does not end with the game's sync-flush marker)"; return false; }
     z_stream s = {};
     s.next_in = data; s.avail_in = size;
-    if (init(&s, "1.2.3", sizeof s) != 0) return out;
-    out.resize(size * 8);
+    if (init(&s, "1.2.3", sizeof s) != 0) { error = "inflateInit failed"; return false; }
+    out.resize(size * 8 < kMaxGameData ? size * 8 : kMaxGameData);
+    int r;
     for (;;) {
         s.next_out = &out[s.total_out]; s.avail_out = out.size() - s.total_out;
-        int r = run(&s, 0);
-        if (r == 1 || (r == 0 && s.avail_in == 0)) break;         // Z_STREAM_END, or all input consumed (the game writes no end marker)
-        if (r != 0 && r != -5) { printf("inflate error %d\n", r); out.clear(); break; }
-        out.resize(out.size() * 2);
+        r = run(&s, 2);                                 // Z_SYNC_FLUSH: hand out everything decodable
+        if (r == 1 || (r != 0 && r != -5)) break;       // Z_STREAM_END, or not Z_OK / Z_BUF_ERROR
+        if (s.avail_out) break;                         // space left: inflate has nothing more to give
+        if (out.size() >= kMaxGameData) { r = -100; break; }
+        out.resize(out.size() * 2 < kMaxGameData ? out.size() * 2 : kMaxGameData);
     }
+    bool atBlockEnd = (s.data_type & 128) != 0;         // zlib: waiting for the next block header, not inside one
+    std::string zmsg = s.msg ? s.msg : "error";
     out.resize(s.total_out);
     done(&s);
-    return out;
+    if (r == -100) { error = "game data inflates beyond 256 MB"; return false; }
+    if (r != 0 && r != 1 && r != -5) { error = "game data stream is corrupt (zlib: " + zmsg + ")"; return false; }
+    if (s.avail_in) { error = "data after the end of the game data stream"; return false; }
+    if (r != 1 && !atBlockEnd) { error = "game data stream is truncated (ends inside a deflate block)"; return false; }
+    if (out.empty()) { error = "game data stream is empty"; return false; }
+    return true;
 }
 
-static unsigned u32(const unsigned char* p) { return p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24; }
+// ---- the exe's header: length-prefixed strings and little-endian u32, bounds-checked
+struct Reader {
+    const std::vector<unsigned char>& d; size_t o; bool ok;
+    Reader(const std::vector<unsigned char>& data, size_t at) : d(data), o(at), ok(true) {}
+    bool need(size_t n) { if (!ok || n > d.size() - o) ok = false; return ok; }
+    unsigned u32() { if (!need(4)) return 0; unsigned v = d[o] | d[o + 1] << 8 | d[o + 2] << 16 | d[o + 3] << 24; o += 4; return v; }
+    void skip(size_t n) { if (need(n)) o += n; }
+    std::string str() { unsigned n = u32(); if (n > 4096 || !need(n)) { ok = false; return ""; } std::string s((const char*)&d[o], n); o += n; return s; }
+};
 
-static void dump(const std::vector<unsigned char>& d, size_t at, const char* what) {
-    printf("%s @%u:", what, at);
-    for (size_t i = at; i < at + 48 && i < d.size(); ++i) printf(" %02x", d[i]);
-    printf("\n   ints:");
-    for (size_t i = at; i + 4 <= d.size() && i < at + 48; i += 4) printf(" %d", (int)u32(&d[i]));
-    printf("\n");
+// Returns the offset of CvPreGame's block. Field names are the community's reading of the format; the ones after
+// the mods list are only known by their shape (same in every save seen).
+static size_t parseHeader(const std::vector<unsigned char>& d, std::string& info, std::string& error) {
+    Reader r(d, 0);
+    if (d.size() < 8 || memcmp(&d[0], "CIV5", 4)) { error = "not a Civ5 save (no CIV5 header)"; return 0; }
+    r.skip(4);
+    unsigned version = r.u32();
+    if (version != 8) { char b[64]; sprintf(b, "unsupported save version %u (supported: 8)", version); error = b; return 0; }
+    std::string game = r.str();
+    r.str();                                            // build number
+    unsigned turn = r.u32();
+    r.skip(1);
+    std::string civ = r.str();
+    for (int i = 0; i < 6; ++i) r.str();                // handicap, start era, era, speed, world size, map script
+    unsigned dlcs = r.u32();
+    for (unsigned i = 0; i < dlcs && i < 256 && r.ok; ++i) { r.skip(16); r.u32(); r.str(); }      // guid, enabled, name
+    unsigned mods = r.u32();
+    for (unsigned i = 0; i < mods && i < 256 && r.ok; ++i) { r.str(); r.u32(); r.str(); }         // id, version, name
+    r.u32(); r.u32(); r.str(); r.skip(16); r.str(); r.skip(16); r.u32();      // 0, 0, player colour, 16 bytes, "1.0.0", 16 bytes, 0
+    if (!r.ok || dlcs >= 256 || mods >= 256) { error = "save header is truncated or malformed"; return 0; }
+    char b[64]; sprintf(b, ", turn %u, ", turn);
+    info = "game " + game + b + civ;
+    return r.o;
 }
 
-// The exe's header is skipped by pattern: CvPreGame's block starts with version 3, speed, size and the map name.
-// ponytail: parse the header properly when a second save layout turns up
-static size_t findPreGame(const std::vector<unsigned char>& d) {
-    for (size_t o = 16; o + 20 < d.size() && o < 65536; ++o) {
-        if (u32(&d[o]) != 3 || u32(&d[o + 4]) > 16 || u32(&d[o + 8]) > 16) continue;
-        unsigned len = u32(&d[o + 12]);
-        if (len < 4 || len > 300 || o + 16 + len > d.size()) continue;
-        bool text = true;
-        for (unsigned i = 0; i < len && text; ++i) text = d[o + 16 + i] >= 32;
-        if (text) return o;
+// ---- the stream the DLL reads from: never past the end (zero-fills and remembers instead), optional read trace
+class SaveStream : public FMemoryStream {
+public:
+    unsigned overrunAt;                                 // first position a read went past the end; ~0u = none
+    FILE* trace; unsigned traceFrom, traceTo; size_t dllBase, dllSize;
+    SaveStream(std::vector<unsigned char>& d) : FMemoryStream(d.size(), d.empty() ? NULL : &d[0]), overrunAt(~0u), trace(NULL), traceFrom(0), traceTo(0), dllBase(0), dllSize(0) {}
+    virtual unsigned int ReadIt(unsigned int n, void* buf) {
+        unsigned pos = GetPosition(), size = GetEOF();
+        if (trace && pos >= traceFrom && pos < traceTo) {               // position, size, DLL rvas of the callers, bytes
+            // FireWorks' Read(int&) has no frame pointer, so walk the raw stack: the first values that point into the
+            // DLL right after a call instruction are the return addresses (diagnostic heuristic, not used for loading)
+            fprintf(trace, "%u %u ", pos, n);
+            unsigned* sp = (unsigned*)_AddressOfReturnAddress();
+            for (int i = 0, found = 0; i < 512 && found < 4; ++i) {
+                unsigned a = sp[i];
+                if (a < dllBase + 0x1000 || a >= dllBase + dllSize) continue;
+                const unsigned char* c = (const unsigned char*)a;
+                if (c[-5] != 0xe8 && !(c[-6] == 0xff && (c[-5] & 0x38) == 0x10) && !(c[-2] == 0xff && (c[-1] & 0x38) == 0x10) && !(c[-3] == 0xff && (c[-2] & 0x38) == 0x10)) continue;
+                fprintf(trace, found++ ? ",%x" : "%x", a - (unsigned)dllBase);
+            }
+            for (unsigned i = 0; i < n && i < 8 && pos + i < size; ++i) fprintf(trace, i ? "%02x" : " %02x", (unsigned char)m_pStart[pos + i]);
+            fprintf(trace, "\n");
+        }
+        if (n > size - pos) {
+            if (overrunAt == ~0u) overrunAt = pos;
+            memset(buf, 0, n);
+            m_pData = m_pStop;
+            return 0;
+        }
+        return FMemoryStream::ReadIt(n, buf);
     }
-    return 0;
+    // FireWorks is built without exceptions (its version takes stdext::exception and is not linkable from here);
+    // nothing reaches it while ReadIt stops reads at the end, and if something does it counts as an overrun
+    virtual void RaiseException(std::exception&) const { if (overrunAt == ~0u) const_cast<SaveStream*>(this)->overrunAt = GetPosition(); }
+};
+
+// CIV5_SAVE_TRACE=from-to: log every read the DLL makes inside that range of the game stream to <out>\save_trace.txt
+// (host/save_format.md: tools to symbolize it). Flushed by an exception handler, since a failed assert traps.
+static FILE* g_trace;
+static LONG CALLBACK flushTrace(EXCEPTION_POINTERS*) { if (g_trace) fflush(g_trace); return EXCEPTION_CONTINUE_SEARCH; }
+static void startTrace(SaveStream& s) {
+    const char* t = getenv("CIV5_SAVE_TRACE");
+    if (!t || sscanf(t, "%u-%u", &s.traceFrom, &s.traceTo) != 2) return;
+    s.dllBase = (size_t)GetModuleHandleA("CvGameCore_Expansion2.dll");
+    if (!s.dllBase) return;
+    s.dllSize = ((IMAGE_NT_HEADERS*)(s.dllBase + ((IMAGE_DOS_HEADER*)s.dllBase)->e_lfanew))->OptionalHeader.SizeOfImage;
+    g_trace = s.trace = fopen((g_logDir + "\\save_trace.txt").c_str(), "w");
+    if (s.trace) AddVectoredExceptionHandler(1, flushTrace);
 }
 
-static size_t findZlib(const std::vector<unsigned char>& d, size_t from) {
-    for (size_t o = from; o + 2 < d.size(); ++o)
-        if (d[o] == 0x78 && (d[o + 1] == 0x9c || d[o + 1] == 0xda || d[o + 1] == 0x01 || d[o + 1] == 0x5e) && ((d[o] << 8 | d[o + 1]) % 31) == 0)
-            return o;
-    return 0;
+static bool block(SaveStream& s, unsigned from, const char* what, std::string& error) {
+    printf("  %-24s %10u .. %10u (%u bytes)\n", what, from, s.GetPosition(), s.GetPosition() - from);
+    if (s.overrunAt == ~0u) return true;
+    char b[160]; sprintf(b, "game data ends inside %s (read past the end at %u of %u)", what, s.overrunAt, s.GetEOF());
+    error = b;
+    return false;
 }
 
 // CONTRACT.md: false + error = the load stage fails with that message; the DLL's own asserts fail it on their own
@@ -75,45 +155,78 @@ bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error) {
     FILE* f = fopen(path, "rb");
     if (!f) { error = std::string("cannot open ") + path; return false; }
     std::vector<unsigned char> d;
-    fseek(f, 0, SEEK_END); d.resize(ftell(f)); fseek(f, 0, SEEK_SET);
-    if (d.size()) fread(&d[0], 1, d.size(), f);
+    long size = fseek(f, 0, SEEK_END) == 0 ? ftell(f) : -1;
+    if (size < 0 || (size_t)size > kMaxSave) { fclose(f); error = "save is larger than 64 MB or unreadable"; return false; }
+    d.resize(size);
+    bool readOk = fseek(f, 0, SEEK_SET) == 0 && (size == 0 || fread(&d[0], 1, d.size(), f) == d.size());
     fclose(f);
-    if (d.size() < 16 || memcmp(&d[0], "CIV5", 4)) { error = "not a Civ5 save (no CIV5 header)"; return false; }
-    size_t pre = findPreGame(d);
-    if (!pre) { error = "pregame block not found"; return false; }
-    size_t zoff = findZlib(d, pre);
-    printf("save: %u bytes, header %u, pregame at %u, game data at %u\n", d.size(), pre, pre, zoff);
+    if (!readOk) { error = std::string("cannot read ") + path; return false; }
+    if (d.empty()) { error = "save file is empty"; return false; }
 
-    FMemoryStream preStream(zoff - pre, &d[pre]);
-    ctx->GetPreGame()->read(preStream, true);
-    printf("pregame read: %u of %u bytes\n", preStream.GetPosition(), zoff - pre);
+    std::string info;
+    size_t pre = parseHeader(d, info, error);
+    if (!pre) return false;
+    // After CvPreGame's block: u32 2, then the zlib stream cut into chunks, each [u32 length][length bytes], every
+    // chunk 65536 bytes but the last, the last one ending at the end of the file. The pregame block's own length is
+    // only known to the DLL, so candidates are found by shape here and the DLL's read must end exactly there.
+    size_t pre_end = 0;
+    std::vector<unsigned char> z;
+    bool truncated = false;
+    for (size_t o = pre; o + 10 <= d.size() && !pre_end; ++o) {
+        if (memcmp(&d[o], "\x02\0\0\0", 4) || d[o + 8] != 0x78 || ((0x78 << 8 | d[o + 9]) % 31)) continue;
+        Reader r(d, o + 4);
+        z.clear();
+        for (;;) {
+            unsigned len = r.u32();
+            if (len == 0 || len > 65536) { truncated |= !r.ok; break; }    // no chunk here (or the file ends in its header)
+            if (!r.need(len)) { truncated = true; break; }
+            z.insert(z.end(), d.begin() + r.o, d.begin() + r.o + len);
+            r.o += len;
+            if (r.o == d.size()) { pre_end = o; break; }  // the last chunk ends the file
+            if (len != 65536) break;                    // only the last chunk may be short
+        }
+    }
+    if (!pre_end) { error = truncated ? "save is truncated: the game data stream ends inside a chunk" : "save is truncated or malformed: no game data stream after the pregame block"; return false; }
+    printf("save: %u bytes, %s; pregame at %u, game data at %u (%u compressed bytes in %u chunks)\n",
+           d.size(), info.c_str(), pre, pre_end + 4, z.size(), (z.size() + 65535) / 65536);
 
-    std::vector<unsigned char> game = inflateAll(&d[zoff], d.size() - zoff);
+    std::vector<unsigned char> game;                    // inflate (and so validate) before the DLL sees anything
+    if (!inflateGame(&z[0], z.size(), game, error)) return false;
     printf("game data: %u bytes\n", game.size());
-    if (game.empty()) { error = "game data stream did not inflate"; return false; }
-    FMemoryStream s(game.size(), &game[0]);
+
+    std::vector<unsigned char> preData(d.begin() + pre, d.begin() + pre_end);
+    SaveStream preStream(preData);
+    ctx->GetPreGame()->read(preStream, true);
+    if (preStream.overrunAt != ~0u || preStream.GetPosition() != preData.size()) {
+        char b[128]; sprintf(b, "pregame block: the DLL read %u of %u bytes", preStream.GetPosition(), preData.size());
+        error = b;
+        return false;
+    }
+
+    SaveStream s(game);
+    startTrace(s);
+    unsigned at = 0;
     ctx->GetGame()->Read(s);
-    printf("game read: at %u\n", s.GetPosition());
-    dump(game, s.GetPosition(), "after game");
-    // between the game and the map the exe keeps a few bytes of its own; the map starts with its grid size
-    for (unsigned k = s.GetPosition(); k + 20 < game.size() && k < s.GetPosition() + 64; ++k) {
-        int w = (int)u32(&game[k]), h = (int)u32(&game[k + 4]), land = (int)u32(&game[k + 8]);
-        if (w >= 10 && w <= 256 && h >= 10 && h <= 256 && land > 0 && land <= w * h) { s.Skip(k - s.GetPosition()); printf("map header at %u (%dx%d)\n", k, w, h); break; }
-    }
-    ctx->GetMap()->Read(s);
-    printf("map read: at %u\n", s.GetPosition());
-    dump(game, s.GetPosition(), "after map");
+    if (!block(s, at, "game", error)) return false;
+    at = s.GetPosition(); ctx->GetMap()->Read(s);
+    if (!block(s, at, "map", error)) return false;
     for (int t = 0; t < MAX_TEAMS; ++t) {
-        ctx->GetTeam((TeamTypes)t)->Read(s);
-        if (t < 2) { printf("team %d read: at %u\n", t, s.GetPosition()); dump(game, s.GetPosition(), "after team"); }
+        char what[32]; sprintf(what, "team %d", t);
+        at = s.GetPosition(); ctx->GetTeam((TeamTypes)t)->Read(s);
+        if (!block(s, at, what, error)) return false;
     }
-    printf("teams read: at %u\n", s.GetPosition());
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ctx->GetGame()->GetPlayer((PlayerTypes)p)->Read(s);
-        if (p < 2) { printf("player %d read: at %u\n", p, s.GetPosition()); dump(game, s.GetPosition(), "after player"); }
+        char what[32]; sprintf(what, "player %d", p);
+        at = s.GetPosition(); ctx->GetGame()->GetPlayer((PlayerTypes)p)->Read(s);
+        if (!block(s, at, what, error)) return false;
     }
-    printf("players read: at %u\n", s.GetPosition());
-    ctx->GetGame()->ReadSupportingClassData(s);
-    printf("supporting data read: at %u of %u\n", s.GetPosition(), game.size());
+    at = s.GetPosition(); ctx->GetGame()->ReadSupportingClassData(s);
+    if (!block(s, at, "supporting class data", error)) return false;
+    if (s.trace) fclose(s.trace);
+    if (s.GetPosition() != game.size()) {
+        char b[128]; sprintf(b, "game data: %u bytes left unread after the last block", game.size() - s.GetPosition());
+        error = b;
+        return false;
+    }
     return true;
 }
