@@ -21,6 +21,7 @@ import run          # noqa: E402
 import snapdiff     # noqa: E402
 
 FAKE = os.path.join(HERE, 'fake_host.py')
+ROOT = os.path.dirname(HERE)
 
 
 def alive(pid):
@@ -263,15 +264,23 @@ class RealEngine(unittest.TestCase):
         self.assertVerdict(r, 'FAIL')
         self.assertEqual(r['stages'].get('load'), 'fail', r)
 
+    MAP = os.environ.get('CIV5_FIXTURE_MAP') or os.path.join(ROOT, 'host', 'fixtures', 'tiny_map.lua')
+
     def test_new_repeat_snapshots_agree(self):
-        """[REAL ENGINE] new game, 1 turn, twice -> PASS and identical snapshots (skipped while the host lacks 'new')"""
-        map_script = os.environ.get('CIV5_FIXTURE_MAP') or os.path.join(GAME, 'Assets', 'Maps', 'Continents.lua')
-        if not os.path.isfile(map_script):
-            self.skipTest(f'no map script {map_script}')
-        code, rs = self.stand('--scenario', 'new', '--map', map_script, '--turns', '1', '--repeat', '2')
-        if rs and 'not implemented' in (rs[0]['error'] or ''):
-            self.skipTest(f'host says: {rs[0]["error"]}')
-        self.assertEqual(([r['verdict'] for r in rs], code), (['PASS', 'PASS'], 0))
+        """[REAL ENGINE] new game, move, 1 turn, twice -> PASS and identical snapshots; the AI founded a city"""
+        code, rs = self.stand('--scenario', 'new', '--map', self.MAP, '--turns', '1', '--repeat', '2')
+        self.assertEqual(([r['verdict'] for r in rs], code), (['PASS', 'PASS'], 0), rs)
+        with open(os.path.join(rs[0]['run_dir'], 'snap_final.json')) as f:
+            final = json.load(f)
+        self.assertEqual(final['turn'], 1)
+        self.assertTrue(any(p['cities'] for p in final['players']), 'no city after the first AI turn')
+
+    def test_new_turn_stuck(self):
+        """[REAL ENGINE] --inject stuckturn: nobody ends the turn -> the turn stage FAILs at its bound, not a hang"""
+        code, [r] = self.stand('--scenario', 'new', '--map', self.MAP, '--turns', '1', '--inject', 'stuckturn')
+        self.assertVerdict(r, 'FAIL', 'stuckturn')
+        self.assertEqual(r['stages'].get('turn'), 'fail', r)
+        self.assertIn('turn did not complete', r['error'])
 
 
 if __name__ == '__main__':

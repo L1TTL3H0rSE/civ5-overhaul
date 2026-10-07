@@ -17,8 +17,9 @@ One run = one process of `civ5host.exe` on private copies of its inputs, writing
   A turn = the scripted human skips every unit still awaiting orders (`MISSION_SKIP`), presses End Turn
   (`Game.DoControl(CONTROL_ENDTURN)` once the DLL's `UpdateTestEndTurn` allows it), then frames (`ICvGame1::Update`)
   until the next game turn has started with the human active again. Every AI and the barbarians play in between.
-- `--inject <fault>`: test injection for the runner (`assert`, `unsupported`, `hang`, `crash`); the result says
-  `"injected"` so a fault test is never mistaken for an engine check.
+- `--inject <fault>`: test injection for the runner (`assert`, `unsupported`, `hang`, `crash` in the init stage;
+  `stuckturn`: the scripted human never ends the turn, so the turn stage must fail at its frame/time bound); the
+  result says `"injected"` so a fault test is never mistaken for an engine check.
 
 ## Stages, in order
 

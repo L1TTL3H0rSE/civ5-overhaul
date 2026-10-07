@@ -555,7 +555,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     MissionTypes skip = (MissionTypes)infoType(ctx, "MISSION_SKIP");
     for (; frames < 100000 && GetTickCount() - t0 < 300000; ++frames) {
         game->UpdateTestEndTurn();
-        if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()]) {
+        if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()] && strcmp(g.arg("inject"), "stuckturn")) {   // stuckturn: nobody ends the turn
             if (engine.ui.endTurn) {
                 if (luaL_dostring(engine.script.state(), press)) { err = std::string("lua: ") + lua_tostring(engine.script.L, -1); return false; }
                 ++presses;
