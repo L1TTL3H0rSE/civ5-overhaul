@@ -21,3 +21,8 @@ uiscale/work/ingame/*.png
 %SystemDrive%/
 __pycache__/
 *.pyc
+# host build products, database copies and run logs
+host/out/
+host/work/
+host/crashlogs/
+host/stubs.h

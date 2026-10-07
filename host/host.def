@@ -1,0 +1,16 @@
+EXPORTS
+    GetTempHeap=HostGetTempHeap
+    GetSmallObjectAllocator=HostGetSmallObjectAllocator
+    FSBAAllocate=HostFSBAAllocate
+    FSBADeallocate=HostFSBADeallocate
+    FSBADisable=HostFSBADisable
+    FSBAIsDisabled=HostFSBAIsDisabled
+    FSBAIsSmallBlock=HostFSBAIsSmallBlock
+    FSBAHasAllocatorForSize=HostFSBAHasAllocatorForSize
+    FSBAGetMaxAllocatorSize=HostFSBAGetMaxAllocatorSize
+    FSBAPreventCreation=HostFSBAPreventCreation
+    FStringA_GetStringInitData=HostFStringA_GetStringInitData
+    FStringW_GetStringInitData=HostFStringW_GetStringInitData
+    GetLogFileMgr
+    PeekLogFileMgr
+    GetFileSystemMgr
