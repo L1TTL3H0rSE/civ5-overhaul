@@ -217,6 +217,12 @@ fn cities(state: &State, player_id: i64) -> Result<BTreeMap<i64, (i64, i64)>> {
 }
 
 fn economy(state: &State, player_id: i64) -> Result<&Value> {
+    if let Some(missing) = state.data.pointer("/diagnostics/coverage/missing") {
+        let gaps = missing.as_object().ok_or("invalid diagnostic coverage gaps")?;
+        if gaps.keys().any(|path| path == "diagnostics.economy" || path.starts_with("diagnostics.economy.")) {
+            return Err("economy has a declared coverage gap".into());
+        }
+    }
     let economy = &state.data["diagnostics"]["economy"];
     if integer(economy, "version")? != 1 { return Err("invalid economy version".into()); }
     let players = economy["players"].as_array().ok_or("missing economy players")?;
@@ -256,16 +262,47 @@ fn progress(value: &Value, symbol: &str) -> Result<(i64, i64)> {
     Ok((id, amount))
 }
 
+fn validate_selection(value: &Value, production: bool) -> Result<()> {
+    let keys = ["id", "type", "progress100", "cost"];
+    if !value.as_object().is_some_and(|o| o.len() == keys.len() + usize::from(production)
+        && keys.iter().all(|k| o.contains_key(*k)) && (!production || o.contains_key("kind"))) {
+        return Err("selection requires complete research/production fields".into());
+    }
+    let id = integer(value, "id")?;
+    if id == -1 {
+        if ["type", "progress100", "cost"].iter().any(|k| value[*k] != Value::Null)
+            || (production && value["kind"] != "none") {
+            return Err("idle selection requires null type/progress100/cost and no production kind".into());
+        }
+    } else {
+        let prefix = if !production { "TECH_" } else {
+            match value["kind"].as_str() {
+                Some("building") => "BUILDING_", Some("unit") => "UNIT_",
+                _ => return Err("invalid active production kind".into()),
+            }
+        };
+        let symbol = value["type"].as_str().filter(|s| valid_symbol(s, prefix)).ok_or("invalid selection type")?;
+        progress(value, symbol)?;
+    }
+    Ok(())
+}
+
 fn research_progress(state: &State, player_id: i64, symbol: &str) -> Result<Option<(i64, i64)>> {
     let economy = economy(state, player_id)?;
-    if contains_symbol(economy, "known_techs", symbol)? { return Ok(None); }
+    if contains_symbol(economy, "known_techs", symbol)? {
+        validate_selection(&economy["research"], false)?;
+        return Ok(None);
+    }
     progress(&economy["research"], symbol).map(Some)
 }
 
 fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), symbol: &str)
     -> Result<Option<(i64, i64)>> {
     let city = economy_city(state, player_id, id, xy)?;
-    if contains_symbol(city, "built_buildings", symbol)? { return Ok(None); }
+    if contains_symbol(city, "built_buildings", symbol)? {
+        validate_selection(&city["production"], true)?;
+        return Ok(None);
+    }
     if city["production"]["kind"] != "building" { return Err("selected building production missing".into()); }
     progress(&city["production"], symbol).map(Some)
 }

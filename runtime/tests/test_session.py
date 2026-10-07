@@ -140,6 +140,44 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(record['status'], 'pass')
 
+    def test_completed_selection_requires_observed_nullable_state(self):
+        source = (HERE / 'fake_host.py').read_text()
+        cases = {
+            'valid_idle': 'pass',
+            'missing_research': "del p['research']",
+            'null_research': "p['research'] = None",
+            'incomplete_research': "del p['research']['id']",
+            'invalid_idle_research': "p['research']['progress100'] = 0",
+            'missing_production': "del p['cities'][0]['production']",
+            'null_production': "p['cities'][0]['production'] = None",
+            'incomplete_production': "del p['cities'][0]['production']['cost']",
+            'invalid_idle_production': "p['cities'][0]['production']['kind'] = 'building'",
+            'unavailable_research': "data['diagnostics']['coverage'] = {'missing': {'diagnostics.economy.players[id=0].research': 'getter unavailable'}}",
+            'unavailable_production': "data['diagnostics']['coverage'] = {'missing': {'diagnostics.economy.players[id=0].cities[id=8192].production': 'getter unavailable'}}",
+            'missing_at_close': "del p['research']",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, cmd = self.command('completed_' + name, CITY_ACTIONS)
+                condition = "name == 'snap_final.json'" if name == 'missing_at_close' else "state['turn'] >= 2"
+                wrapper = out / 'completed_host.py'
+                wrapper.write_text(source.replace('    data = copy.deepcopy(state)\n',
+                    '    data = copy.deepcopy(state)\n'
+                    f'    if {condition}:\n'
+                    "        p = data['diagnostics']['economy']['players'][0]\n"
+                    f'        {mutation}\n'), encoding='utf-8')
+                cmd[cmd.index(str(HERE / 'fake_host.py'))] = str(wrapper)
+                result = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': 'city_complete'},
+                                        capture_output=True, text=True, timeout=8)
+                record = json.loads((out / 'session_result.json').read_text())
+                valid = name == 'valid_idle'
+                self.assertEqual(result.returncode, 0 if valid else 2, result.stderr)
+                self.assertEqual(record['status'], 'pass' if valid else 'fail')
+                self.assertFalse(alive(record['host_pid']))
+                requests = (out / 'received.jsonl').read_text().splitlines()
+                self.assertEqual(len(requests), 21 if valid or name == 'missing_at_close' else 10,
+                                 'sent actions after unavailable completion feedback')
+
     def test_found_after_move_does_not_require_consumed_unit_movement(self):
         actions = '''1 0 human_active 0 1001 move 4 4 -
 2 0 human_active 0 1001 found -1 -1 -
