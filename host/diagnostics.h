@@ -1,5 +1,6 @@
 // Included after host.cpp's JSON helpers. Only getters and const RNG serialization; see diagnostics.md.
 #pragma once
+#include "FCrc32.h"
 
 struct DiagnosticCoverage {
     std::vector<std::string> observed;
@@ -97,7 +98,8 @@ static std::string diagnosticOptions(ICvGameContext1* ctx, DiagnosticCoverage& c
         std::string key = info->GetType();
         int value;
         // The string overload caches absent defaults after turn zero. The hash overload only reads them.
-        if (pre->GetGameOption((GameOptionTypes)FStringHash(key.c_str()), value)) gameOptions[key] = value;
+        // FStringHash is a DLL-local wrapper of this already-linked FireWorks CRC (CvGlobals.cpp:73-77).
+        if (pre->GetGameOption((GameOptionTypes)g_CRC32.Calc(key.data(), (int)key.size()), value)) gameOptions[key] = value;
         else coverage.absent("diagnostics.options.game." + key, "game option unavailable");
         info->Destroy();
     }
