@@ -155,7 +155,7 @@ def read_experiment(path):
         exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
         if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
             raise Refused(f'action {seq}: invalid seq/turn/player/unit')
-        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch'):
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch', 'train', 'build'):
             raise Refused(f'action {seq}: unknown phase/type')
         if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
             raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
@@ -163,18 +163,20 @@ def read_experiment(path):
         if turn is not None and c['turn'] != turn:
             raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
         turn = c['turn'] + (c['type'] == 'end_turn')
-        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch'}.get(c['type'], ''), f'action {seq} params')
-        if c['type'] in ('move', 'skip', 'found'):
+        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch', 'train': 'x y unit_type', 'build': 'x y build'}.get(c['type'], ''), f'action {seq} params')
+        if c['type'] in ('move', 'skip', 'found', 'build'):
             if c['unit'] < 0:
                 raise Refused(f'action {seq}: a concrete unit ID is required')
         elif c['unit'] != -1:
             raise Refused(f'action {seq}: unit must be -1')
-        if c['type'] in ('move', 'production') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
+        if c['type'] in ('move', 'production', 'train', 'build') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
-        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_')):
+        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_'), ('unit_type', 'UNIT_'), ('build', 'BUILD_')):
             if key in c['params'] and (not isinstance(c['params'][key], str) or len(c['params'][key]) > 96
                                        or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
                 raise Refused(f'action {seq}: {key} must be a {prefix} type string')
+        if c['type'] == 'build' and c['params']['build'] != 'BUILD_FARM':
+            raise Refused(f'action {seq}: build currently supports only BUILD_FARM')
         if c['type'] == 'checkpoint':
             name = c['params']['name']
             if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]{1,48}', name) or name in names or name in ('loaded', 'post_load', 'after_command'):
@@ -202,7 +204,8 @@ def action_text(actions):
     lines = []
     for c in actions:
         p = c['params']
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', p.get('tech', p.get('building', p.get('branch', '-')))))))
+        symbol = next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build') if k in p), '-')
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), symbol)))
     return '\n'.join(lines) + '\n'
 
 
@@ -225,8 +228,18 @@ def production_city(snapshot, action):
     cities = [c for c in player_entities(snapshot, action['player'], 'cities').values()
               if c['x'] == action['params']['x'] and c['y'] == action['params']['y']]
     if len(cities) != 1:
-        raise Refused('production: expected exactly one owned city at requested coordinates')
+        raise Refused(f'{action["type"]}: expected exactly one owned city at requested coordinates')
     return cities[0]['id']
+
+
+def trained_unit(before, after, action):
+    """A queue becoming idle is not proof: observe one new owned unit of the requested type."""
+    old = player_entities(before, action['player'], 'units')
+    matches = [unit for identity, unit in player_entities(after, action['player'], 'units').items()
+               if identity not in old and unit.get('type') == action['params']['unit_type']]
+    if len(matches) > 1:
+        raise Refused('train: expected exactly one new owned unit of the requested type')
+    return matches[0] if matches else None
 
 
 def validate_economy(snapshot, *, require_policies=False):
@@ -299,6 +312,55 @@ def validate_economy(snapshot, *, require_policies=False):
         raise Refused('economy has a declared coverage gap')
 
 
+def validate_work(snapshot):
+    """P2.3 farm diagnostics: absent progress/improvement data must never look idle."""
+    work = snapdiff.get_path(snapshot, 'diagnostics.work')
+    exact_keys(work, 'version build plots', 'diagnostics.work')
+    if type(work['version']) is not int or work['version'] != 1 or not isinstance(work['plots'], list):
+        raise Refused('work requires version 1 and plots list')
+    build = work['build']
+    exact_keys(build, 'id type improvement_id improvement_type', 'work build')
+    if (any(type(build[k]) is not int or build[k] < 0 for k in ('id', 'improvement_id'))
+            or build['type'] != 'BUILD_FARM' or build['improvement_type'] != 'IMPROVEMENT_FARM'):
+        raise Refused('work requires concrete BUILD_FARM and IMPROVEMENT_FARM identities')
+    indices, coordinates = set(), set()
+    for plot in work['plots']:
+        exact_keys(plot, 'index x y owner improvement_id improvement_type pillaged yields progress build_time', 'work plot')
+        if (any(type(plot[k]) is not int or plot[k] < 0 for k in ('index', 'x', 'y', 'progress'))
+                or plot['index'] in indices or (plot['x'], plot['y']) in coordinates
+                or type(plot['owner']) is not int or not -1 <= plot['owner'] < 64
+                or type(plot['pillaged']) is not bool):
+            raise Refused('work plot: invalid/duplicate identity, ownership, pillaged flag or progress')
+        indices.add(plot['index'])
+        coordinates.add((plot['x'], plot['y']))
+        if type(plot['improvement_id']) is not int or plot['improvement_id'] < -1:
+            raise Refused('work plot: invalid improvement ID')
+        if plot['improvement_id'] == -1:
+            if plot['improvement_type'] is not None or plot['pillaged']:
+                raise Refused('work plot: absent improvement must have null type and cannot be pillaged')
+        elif not isinstance(plot['improvement_type'], str) or not re.fullmatch(r'IMPROVEMENT_[A-Z0-9_]+', plot['improvement_type']):
+            raise Refused('work plot: concrete improvement type required')
+        if (plot['improvement_id'] == build['improvement_id']) != (plot['improvement_type'] == build['improvement_type']):
+            raise Refused('work plot: farm improvement identity mismatch')
+        if not isinstance(plot['yields'], list) or len(plot['yields']) != 3 or any(type(v) is not int for v in plot['yields']):
+            raise Refused('work plot: three integer food/production/gold yields required')
+        if not isinstance(plot['build_time'], list):
+            raise Refused('work plot: build_time list required')
+        players = set()
+        for timing in plot['build_time']:
+            exact_keys(timing, 'player value', 'work build_time')
+            if (type(timing['player']) is not int or not 0 <= timing['player'] < 64 or timing['player'] in players
+                    or type(timing['value']) is not int or timing['value'] < 0):
+                raise Refused('work build_time: unique player and nonnegative integer time required')
+            players.add(timing['player'])
+    missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
+    if not isinstance(missing, dict) or any(not isinstance(k, str) for k in missing):
+        raise Refused('work requires explicit coverage.missing')
+    if any(k in ('diagnostics', 'diagnostics.work') or k.startswith('diagnostics.work.') for k in missing):
+        raise Refused('work has a declared coverage gap')
+    return work
+
+
 def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     """Bounded city smoke: real state changes, not merely accepted commands or equal repeats."""
     checkpoints = {c['params']['name']: c['turn'] for c in exp['actions'] if c['type'] == 'checkpoint'}
@@ -321,7 +383,7 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     if not researches or not require_completed and len(researches) != 1:
         raise Refused('city smoke requires an explicit research choice')
     research = researches[0]
-    productions = [c for c in exp['actions'] if c['type'] == 'production']
+    productions = [c for c in exp['actions'] if c['type'] in ('production', 'train')]
     if not productions or not require_completed and len(productions) != 1:
         raise Refused('city smoke requires an explicit production choice')
     production = productions[0]
@@ -342,11 +404,17 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     economy_path = f'diagnostics.economy.{player_path}'
     choices, declared = {}, {}
     for action in exp['actions']:
-        if action['type'] in ('research', 'production'):
-            declared[action['type']] = action
+        if action['type'] in ('research', 'production', 'train'):
+            declared['production' if action['type'] == 'train' else action['type']] = action
         elif action['type'] == 'checkpoint':
             choices[action['params']['name']] = dict(declared)
     choices['final'] = dict(declared)
+    train_before, born = {}, {}
+    for choice in [c for c in productions if c['type'] == 'train']:
+        before = exp['actions'][choice['seq'] - 2] if choice['seq'] > 1 else {}
+        if before.get('type') != 'checkpoint' or before['turn'] != choice['turn'] or before['player'] != choice['player']:
+            raise Refused('train requires an immediately preceding same-turn checkpoint')
+        train_before[choice['seq']] = snapshots[before['params']['name']]
     for choice in researches[1:] + productions[1:]:
         index = choice['seq'] - 1
         if index < 1 or index + 1 >= len(exp['actions']):
@@ -376,19 +444,39 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
                 for k, value in dict(owner=founding['player'], x=production['params']['x'], y=production['params']['y']).items()):
             raise Refused(f'{name}: founded city ownership/coordinates missing or changed')
         if name == 'after_found':
-            if research['params']['tech'] in player['known_techs'] or production['params']['building'] in city['built_buildings']:
+            if research['params']['tech'] in player['known_techs'] or production['params'].get('building') in city['built_buildings']:
                 raise Refused('after_found: selected technology/building already completed')
             continue
+        trained = []
+        for training in [c for c in productions if c['type'] == 'train' and c['turn'] <= turn]:
+            unit = trained_unit(train_before[training['seq']], snapshot, training)
+            identity = born.get(training['seq'])
+            if identity is not None and (unit is None or unit['id'] != identity):
+                raise Refused(f'{name}: trained unit identity disappeared or changed')
+            if unit is not None:
+                if (city['production']['kind'] == 'unit'
+                        and city['production']['type'] == training['params']['unit_type']
+                        and choices[name].get('production') == training):
+                    raise Refused(f'{name}: trained unit appeared before its production completed')
+                born[training['seq']] = unit['id']
+                trained.append(training['params']['unit_type'])
         for label, state, key, finished in (
                 ('research', player['research'], 'tech', player['known_techs']),
-                ('production', city['production'], 'building', city['built_buildings'])):
+                ('production', city['production'], 'building', city['built_buildings'] + trained)):
+            if label not in choices[name]:
+                continue
             choice = choices[name][label]
+            is_training = choice['type'] == 'train'
+            if is_training:
+                key = 'unit_type'
             target = choice['params'][key]
             done = target in finished
             if not completed[label] <= set(finished):
                 raise Refused(f'{name}: completed {label} disappeared')
             if choice != selected[label]:
-                if selected[label] and selected[label]['params'][key] not in completed[label]:
+                prior = selected[label]
+                prior_key = 'unit_type' if prior and prior['type'] == 'train' else 'tech' if label == 'research' else 'building'
+                if prior and prior['params'][prior_key] not in completed[label]:
                     raise Refused(f'{name}: previous {label} has not completed before replacement')
                 if done or state['type'] != target:
                     raise Refused(f'{name}: explicit {label} choice was not applied')
@@ -396,7 +484,7 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
                     raise Refused(f'{name}: follow-up production changed city identity')
                 selected[label], previous[label] = choice, None
             if not done:
-                if state['type'] != target or (label == 'production' and state['kind'] != 'building'):
+                if state['type'] != target or (label == 'production' and state['kind'] != ('unit' if is_training else 'building')):
                     raise Refused(f'{name}: {label} selection changed before completion')
                 progress = state['progress100']
                 if previous[label] is not None:
@@ -414,7 +502,7 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     for label in previous:
         if not (progressed[label] or completed[label]):
             raise Refused(f'{turns} turns produced no {label} progress or completion')
-        original = research['params']['tech'] if label == 'research' else production['params']['building']
+        original = research['params']['tech'] if label == 'research' else production['params'].get('building', production['params'].get('unit_type'))
         if require_completed and original not in completed[label]:
             raise Refused(f'{turns} turns did not complete selected {label}')
 
@@ -462,6 +550,97 @@ def check_policy_effects(run_dir, exp):
             raise Refused(f'{name}: branch/opener ownership changed outside the declared choice')
 
 
+def check_worker_effects(run_dir, exp, *, yield_delta):
+    """One observed Worker birth followed by real, unpillaged Farm completion and yields."""
+    training, = [c for c in exp['actions'] if c['type'] == 'train']
+    building, = [c for c in exp['actions'] if c['type'] == 'build']
+    if training['params']['unit_type'] != 'UNIT_WORKER' or building['params']['build'] != 'BUILD_FARM':
+        raise Refused('worker smoke requires UNIT_WORKER and BUILD_FARM')
+    if building['player'] != training['player']:
+        raise Refused('worker smoke requires the training player to own the builder')
+    checkpoints = {c['params']['name']: c for c in exp['actions'] if c['type'] == 'checkpoint'}
+    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
+                 for name in ('initial', *checkpoints, 'final')}
+    work = {name: validate_work(snapshot) for name, snapshot in snapshots.items()}
+    if any(value['build'] != work['initial']['build'] for value in work.values()):
+        raise Refused('farm build/improvement identity changed')
+    before_training = exp['actions'][training['seq'] - 2] if training['seq'] > 1 else {}
+    if (before_training.get('type') != 'checkpoint' or before_training['turn'] != training['turn']
+            or before_training['player'] != training['player']):
+        raise Refused('train requires an immediately preceding same-turn checkpoint')
+    worker = trained_unit(snapshots[before_training['params']['name']], snapshots['final'], training)
+    if worker is None or worker['id'] != building['unit']:
+        raise Refused('build must use the exact newly trained Worker identity')
+    index = building['seq'] - 1
+    for neighbor, name in ((index - 1, 'before_build'), (index + 1, 'after_build')):
+        if not 0 <= neighbor < len(exp['actions']):
+            raise Refused('build requires adjacent before_build/after_build checkpoints')
+        checkpoint = exp['actions'][neighbor]
+        if (checkpoint['type'] != 'checkpoint' or checkpoint['params']['name'] != name
+                or checkpoint['turn'] != building['turn'] or checkpoint['player'] != building['player']):
+            raise Refused('build requires adjacent before_build/after_build checkpoints')
+
+    def target(name):
+        matches = [plot for plot in work[name]['plots']
+                   if (plot['x'], plot['y']) == (building['params']['x'], building['params']['y'])]
+        if len(matches) != 1:
+            raise Refused(f'{name}: missing or ambiguous farm target')
+        return matches[0]
+
+    before = target('before_build')
+    unit = player_entities(snapshots['before_build'], building['player'], 'units').get(building['unit'])
+    if (not unit or unit.get('type') != 'UNIT_WORKER' or type(unit.get('moves')) is not int or unit['moves'] <= 0
+            or (unit.get('x'), unit.get('y')) != (before['x'], before['y'])):
+        raise Refused('before_build: movable trained Worker must occupy the target')
+    starting_moves = unit['moves']
+    if before['owner'] != building['player'] or before['improvement_id'] != -1 or before['progress'] != 0:
+        raise Refused('before_build: an owned unimproved target with no existing build progress is required')
+    timings = [t['value'] for t in before['build_time'] if t['player'] == building['player']]
+    if len(timings) != 1:
+        raise Refused('before_build: missing build time for the builder player')
+    expected_yields = [value + change for value, change in zip(before['yields'], yield_delta)]
+    mission_path = f'diagnostics.ai.players[id={building["player"]}].units[id={building["unit"]}].mission'
+    mission = snapdiff.get_path(snapshots['after_build'], mission_path)
+    started_unit = player_entities(snapshots['after_build'], building['player'], 'units').get(building['unit'], {})
+    completed, progress = False, before['progress']
+    after = [name for name, c in checkpoints.items() if c['seq'] > building['seq']] + ['final']
+    for name in after:
+        plot = target(name)
+        unit = player_entities(snapshots[name], building['player'], 'units').get(building['unit'])
+        if (not unit or unit.get('type') != 'UNIT_WORKER' or (unit.get('x'), unit.get('y')) != (before['x'], before['y'])
+                or plot['index'] != before['index'] or plot['owner'] != building['player']):
+            raise Refused(f'{name}: worker/target identity, coordinates or ownership changed')
+        if name == 'after_build' and (type(unit.get('moves')) is not int or not 0 <= unit['moves'] < starting_moves):
+            raise Refused('after_build: build did not spend worker movement')
+        timings = [t['value'] for t in plot['build_time'] if t['player'] == building['player']]
+        if len(timings) != 1:
+            raise Refused(f'{name}: missing build time for the builder player')
+        done = plot['improvement_id'] == work[name]['build']['improvement_id'] and not plot['pillaged']
+        if done:
+            if plot['progress'] != 0 or plot['yields'] != expected_yields:
+                raise Refused(f'{name}: completed farm requires reset progress and the observed yield change')
+            completed = True
+        elif completed:
+            raise Refused(f'{name}: completed unpillaged farm disappeared')
+        else:
+            if any(plot[key] != before[key] for key in ('improvement_id', 'improvement_type', 'pillaged')):
+                raise Refused(f'{name}: pending farm changed improvement identity or pillage state')
+            advancing = name == 'after_build' or name.startswith('turn_')
+            # The initial build spends this turn's work; the first turn boundary may only restore movement.
+            restored = (name == f'turn_{building["turn"] + 1}' and plot['progress'] == progress
+                        and started_unit.get('moves') == 0 and type(unit.get('moves')) is int and unit['moves'] > 0
+                        and isinstance(mission, dict) and type(mission.get('type')) is int and mission['type'] >= 0
+                        and mission.get('data1') == work[name]['build']['id']
+                        and mission.get('data2') == -1 and mission.get('flags') == 0 and mission.get('push_turn') == building['turn']
+                        and not snapdiff.compare_required(snapshots[name], snapshots['after_build'], [mission_path]))
+            if (plot['progress'] <= 0 or (plot['progress'] <= progress and not restored if advancing else plot['progress'] != progress)
+                    or plot['progress'] >= timings[0]):
+                raise Refused(f'{name}: no farm progress or actual unpillaged completion')
+            progress = plot['progress']
+    if not completed:
+        raise Refused('worker smoke did not complete an unpillaged farm')
+
+
 def prepare_experiment(a):
     a.experiment_data = None
     if a.session_client and not a.experiment:
@@ -501,13 +680,13 @@ def check_experiment_run(run_dir, exp):
         journal = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
         expected = []
         for action in exp['actions']:
-            if action['type'] == 'production':
+            if action['type'] in ('production', 'train'):
                 founded = snapdiff.load(os.path.join(run_dir, 'snap_after_found.json'))
                 city = production_city(founded, action)
                 economic_city = snapdiff.get_path(founded, f'diagnostics.economy.players[id={action["player"]}].cities[id={city}]')
                 if not isinstance(economic_city, dict) or any(type(economic_city.get(k)) is not int or economic_city[k] != v
                         for k, v in dict(owner=action['player'], x=action['params']['x'], y=action['params']['y']).items()):
-                    raise Refused('production: after_found economy city ownership/coordinates do not match')
+                    raise Refused(f'{action["type"]}: after_found economy city ownership/coordinates do not match')
                 action = dict(action, params=dict(action['params'], city=city))
             expected.append(action)
         diff = snapdiff.first_diff(expected, journal)
@@ -522,12 +701,17 @@ def check_experiment_run(run_dir, exp):
                 problems.append(f'{name}: snapshot version 2 required')
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
-    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init'):
+    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion',
+                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm'):
         try:
-            completion = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
-            check_city_effects(run_dir, exp, turns=29 if completion else 5, require_completed=completion)
-            if completion:
+            policy = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
+            worker = exp['name'] == 'tiny_map_worker_farm'
+            check_city_effects(run_dir, exp, turns=29 if policy else 27 if worker else 5,
+                               require_completed=policy or worker)
+            if policy:
                 check_policy_effects(run_dir, exp)
+            if worker:
+                check_worker_effects(run_dir, exp, yield_delta=(1, 0, 0))
             if exp.get('intro_greeting', 'reject') != 'close':
                 raise Refused('city smoke requires an explicitly declared intro_greeting close policy')
             with open(os.path.join(run_dir, 'events.jsonl'), encoding='utf-8') as f:
@@ -582,7 +766,7 @@ def check_session_run(run_dir, actions, host_pid):
             if index % 2:
                 action_index = index // 2
                 request = requests[action_index]
-                if action_index < len(actions) and actions[action_index]['type'] == 'production':
+                if action_index < len(actions) and actions[action_index]['type'] in ('production', 'train'):
                     action = dict(actions[action_index], unit=production_city(snapshot, actions[action_index]))
                     request = '1 ' + action_text([action]).strip()
                 if entry != {'direction': 'request', 'line': request}:

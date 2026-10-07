@@ -248,6 +248,54 @@ leave state unchanged; explicit valid actions then finish the same session. `rej
 the requests and actual responses. Missing inputs skip explicitly. Pure synthetic checks never count as
 engine evidence.
 
+## Worker training and Farm completion experiment (P2.3)
+
+`stand/scenarios/tiny_map_worker_farm.json` records the successful 126-action probe: the same tiny map,
+seed 12345 and explicit intro-greeting close policy, with a separately pinned private DLL
+`eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8` containing the tracked plot-init fix.
+Old fixtures retain their original DLL hashes. Pass the matching private DLL with `--dll`; a stock DLL
+is refused before launch. Original-client conformance remains `NOT_CHECKED` without an independent reference.
+
+The city trains a Worker first. Pottery completes at turn 10, followed explicitly by Mining; Mining and
+the Worker complete at turn 20. Worker 1018 moves from (3,3) to owned plot (4,3), then starts BUILD_FARM.
+Animal Husbandry and Monument are selected explicitly at turn 20. Warrior 1002 and Pathfinder 1003 are
+skipped, in that order, before each of 27 End Turns. The final `after_farm` checkpoint observes the Worker
+retained at (4,3), unpillaged IMPROVEMENT_FARM, build progress reset to zero, and food/production/gold yields
+changed from [2,0,0] to [3,0,0]. Animal Husbandry and Monument may remain unfinished at this boundary.
+
+`train` uses `unit:-1,params:{x,y,unit_type:"UNIT_WORKER"}`. The session driver resolves the selected city's
+ID into the wire unit slot; the canonical journal retains `unit:-1` and adds the resolved `params.city`.
+`build` uses the concrete observed Worker ID and `params:{x,y,build:"BUILD_FARM"}`. Both commands have the
+same nine wire fields as existing actions. Only BUILD_FARM is accepted for this bounded build action.
+
+Snapshot v2 adds `diagnostics.work` version 1, with `build:{id,type,improvement_id,improvement_type}` and
+`plots:[{index,x,y,owner,improvement_id,improvement_type,pillaged,yields,progress,build_time}]`.
+`yields` is [food,production,gold]; `build_time` contains `{player,value}` records. IDs/progress/times are
+integers; absent improvement is ID -1 with null type and false pillaged. The host covers human-owned plots
+and plots occupied by human units. Missing fields, target feedback or declared work coverage gaps fail.
+
+Completion requires exactly one new owned unit of the requested type versus the checkpoint immediately
+before training. It may spawn next to its city. Its ID persists through close; an idle production queue
+alone is insufficient. Build acknowledgment must spend movement and advance work or complete an actual
+unpillaged Farm. The observed immediate work is 90 of effective time 600. The first End Turn restores
+movement while retaining that progress and the exact BUILD mission; only this first boundary may do so,
+with explicit mission coverage. Each later End Turn advances work or completes the Farm. Reset progress
+without the improvement, a changed pending improvement, lost ownership, or wrong completed yields fails.
+All work, unit, economy, RNG and additional observed fields remain in snapshot comparisons.
+
+```powershell
+python -m unittest stand.test_work.WorkRunner -v
+$env:CIV5_WORK_REAL = '1'
+$env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_work.RealWork -v
+```
+
+Real checks use the existing `CIV5_SESSION_*` input overrides and run serially: three fresh batch runs,
+three fresh sessions, full-versus-final-only observation, and a continued rejection session. Rejected
+train/build commands must preserve the entire accepted snapshot; subsequent valid actions complete the
+same fixed fixture. Accepted journal numbering remains contiguous even when requests are rejected.
+Pure checks use explicitly synthetic timings/IDs and never count as engine evidence.
+
 ## Artifacts
 
 The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize
