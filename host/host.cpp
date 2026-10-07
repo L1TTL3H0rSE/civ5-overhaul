@@ -284,8 +284,9 @@ struct UserInterface : UserInterfaceStubs {
     bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
     int cycle;
     bool noPopups, movedUnit;
-    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false) { memset(dirty, 0, sizeof dirty); }
     InterfaceModeTypes mode;
+    bool noCycle;
+    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false) { memset(dirty, 0, sizeof dirty); }
     bool isFocused() override { return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
     bool isFocusedWidget() override { return false; }
     InterfaceModeTypes getInterfaceMode() override { return mode; }
@@ -298,7 +299,6 @@ struct UserInterface : UserInterfaceStubs {
     ICvPlot1* getSelectionPlot() override { return NULL; }
     bool isCitySelected(ICvCity1*) override { return false; }
     bool RemoveFromSelectionList(ICvUnit1*) override { return false; }   // nothing is ever selected
-    bool noCycle;
     void setNoSelectionListCycle(bool b) override { noCycle = b; }
     bool IsOptionNoRewardPopups() override { return false; }   // user option at its default
     int getCycleSelectionCounter() override { return cycle; }
@@ -328,6 +328,7 @@ struct Engine : EngineStubs {
     ICvGameContext1* ctx;
     std::string cache;                                  // the DLL keeps its saved-game database here; ends with a backslash
     bool turnComplete[MAX_PLAYERS];                     // "TurnComplete" net messages received this turn
+    int unready;                                        // how often the DLL cancelled the local end turn
     CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
     DWORD owner; int depth;
     Engine() : db(NULL), ctx(NULL), unready(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
@@ -353,7 +354,6 @@ struct Engine : EngineStubs {
     PlayerTypes active() { return ctx->GetGame()->GetActivePlayer(); }
     void sendTurnComplete() override { turnComplete[active()] = true; }
     bool sendTurnUnready() override { turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
-    int unready;
     bool HasSentTurnComplete() override { return turnComplete[active()]; }
     bool HasReceivedTurnComplete(PlayerTypes p) override { return p >= 0 && p < MAX_PLAYERS && turnComplete[p]; }
     void DoTurn() override { memset(turnComplete, 0, sizeof turnComplete); }
