@@ -55,7 +55,7 @@ def required_stages(scenario, turns=0, command=None, actions=None):
             + (['turn'] if turns > 0 else []) + ['snapshot', 'teardown'])
 
 
-def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=None, run_dir=None, actions=None):
+def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=None, run_dir=None, actions=None, diagnostics=None):
     """(verdict, reasons). result is the parsed result.json or None. Verdicts: PASS FAIL CRASH TIMEOUT USAGE INCONSISTENT."""
     if exit_code == 3 and not timed_out:
         return ('USAGE', []) if result is None else ('INCONSISTENT', ['exit 3 (usage) after result.json was written'])
@@ -89,6 +89,8 @@ def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=
         if 'snapshot' in need:
             snaps = result.get('snapshots') or []
             want = snapshot_names(actions) if actions is not None else ['snap_initial.json'] + (['snap_after_command.json'] if 'command' in need else []) + ['snap_final.json']
+            if diagnostics == 'final':
+                want = ['snap_final.json']
             bad += [f'required snapshot {s} not listed' for s in want if s not in snaps]
             bad += [f'{s} listed but not written' for s in snaps if run_dir and not os.path.isfile(os.path.join(run_dir, s))]
     elif verdict == 'FAIL':
@@ -166,7 +168,7 @@ def read_experiment(path):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
         if c['type'] == 'checkpoint':
             name = c['params']['name']
-            if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]+', name) or name in names:
+            if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]{1,48}', name) or name in names or name in ('loaded', 'post_load', 'after_command'):
                 raise Refused(f'action {seq}: invalid or duplicate checkpoint name')
             names.add(name)
     conformance = exp['conformance']
@@ -201,6 +203,8 @@ def prepare_experiment(a):
         a.repeat = 1 if a.repeat is None else a.repeat
         return
     exp = read_experiment(a.experiment)
+    if a.diagnostics == 'final':
+        raise Refused('--experiment requires its checkpoints; use --scenario for final-only observation controls')
     if a.turns is not None or a.command is not None or a.seed is not None or a.inject is not None:
         raise Refused('--experiment owns turns, command, seed and injection; do not override them')
     if a.repeat is not None and a.repeat != exp['repeat']:
@@ -393,7 +397,7 @@ def run_once(a, n, stamp, git, defines):
     if bad_json:
         verdict, why = 'INCONSISTENT', [bad_json]
     else:
-        verdict, why = judge(result, code, timed_out, a.scenario, a.turns or 0, a.command, a.inject, run_dir, exp['actions'] if exp else None)
+        verdict, why = judge(result, code, timed_out, a.scenario, a.turns or 0, a.command, a.inject, run_dir, exp['actions'] if exp else None, a.diagnostics)
     if exp and verdict == 'PASS':
         why += check_experiment_run(run_dir, exp)
         if why:
@@ -495,7 +499,7 @@ def parse(argv):
     p.add_argument('--map')
     p.add_argument('--turns', type=int)
     p.add_argument('--seed', type=int)
-    p.add_argument('--post-load', choices=['baseline', 'score', 'layout', 'no-start'])
+    p.add_argument('--post-load', choices=['water', 'baseline'], help='water restores derived water flags after load (host default); baseline disables the fix for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
     p.add_argument('--command', choices=['move', 'none'])
     p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')

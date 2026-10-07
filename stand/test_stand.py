@@ -131,6 +131,8 @@ class RunnerOnFakeHost(unittest.TestCase):
         ok = dict(init='pass', load='pass', validate='pass', snapshot='pass', teardown='pass')
         cases = [
             ('PASS', res('pass', **ok), 0, False, {}),
+            ('PASS', res('pass', snapshots=('snap_final.json',), **ok), 0, False, {'diagnostics': 'final'}),
+            ('INCONSISTENT', res('pass', snapshots=('snap_final.json',), **ok), 0, False, {}),
             ('INCONSISTENT', res('pass', **dict(ok, snapshot='skipped')), 0, False, {}),            # missing required stage
             ('INCONSISTENT', res('pass', **dict(ok, load='fail')), 0, False, {}),                   # stage fail, status pass
             ('INCONSISTENT', res('pass', snapshots=(), **ok), 0, False, {}),                        # snapshot stage wrote nothing
@@ -191,6 +193,7 @@ class RunnerOnFakeHost(unittest.TestCase):
     def test_experiment_validation_before_execution(self):
         """[FAKE HOST] unknown fields/phase/type and input mismatches cannot become another command."""
         path, original = self.experiment()
+        self.assertEqual(self.stand('pass', '--experiment', path, '--diagnostics', 'final'), (2, []))
         edits = [lambda e: e.update(unknown=1),
                  lambda e: e['actions'][0].update(phase='ai'),
                  lambda e: e['actions'][0].update(type='auto_move'),
@@ -198,7 +201,11 @@ class RunnerOnFakeHost(unittest.TestCase):
                  lambda e: e['actions'][0].update(unit=-1),
                  lambda e: e['fixture'].update(sha256='0' * 64),
                  lambda e: e['actions'][1].update(turn=1),
-                 lambda e: e['conformance'].update(required_fields=['players..id'])]
+                 lambda e: e['conformance'].update(required_fields=['players..id']),
+                 lambda e: e['actions'][1]['params'].update(name='loaded'),
+                 lambda e: e['actions'][1]['params'].update(name='post_load'),
+                 lambda e: e['actions'][1]['params'].update(name='after_command'),
+                 lambda e: e['actions'][1]['params'].update(name='x' * 49)]
         for edit in edits:
             exp = json.loads(json.dumps(original))
             edit(exp)
