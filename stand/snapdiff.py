@@ -74,6 +74,17 @@ def _overlap(a, b):
     return a == b or a.startswith(b + '.') or b.startswith(a + '.') or a.startswith(b + '[') or b.startswith(a + '[')
 
 
+def _null_paths(value, path):
+    if value is None:
+        yield path
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from _null_paths(item, f'{path}.{key}')
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from _null_paths(item, f'{path}[{i}]')
+
+
 def compare_required(actual, reference, required_fields):
     """List conformance problems, including unavailable required values on either side.
 
@@ -94,6 +105,9 @@ def compare_required(actual, reference, required_fields):
             values.append(value)
             if value is MISSING or value is None:
                 problems.append(f'{path}: {label} required field is missing or null')
+                unavailable = True
+            elif list(_null_paths(value, path)):
+                problems.append(f'{path}: {label} required field contains null at {next(_null_paths(value, path))}')
                 unavailable = True
             missing = get_path(snapshot, 'diagnostics.coverage.missing')
             if isinstance(missing, dict):
