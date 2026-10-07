@@ -1,0 +1,470 @@
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    env, fs,
+    io::{self, BufRead, BufReader, Read, Write},
+    path::{Path, PathBuf},
+    process::{Child, Command, Stdio},
+    sync::{atomic::{AtomicBool, Ordering}, mpsc::{self, Receiver}},
+    thread,
+    time::{Duration, Instant},
+};
+
+type Result<T> = std::result::Result<T, String>;
+static CANCELLED: AtomicBool = AtomicBool::new(false);
+const MAX_RESPONSE: usize = 64 * 1024;
+const MAX_FILE: u64 = 32 * 1024 * 1024;
+
+#[cfg(windows)]
+fn contain_process() -> Result<()> {
+    use windows_sys::Win32::{
+        Foundation::CloseHandle,
+        System::{
+            Console::{CTRL_BREAK_EVENT, CTRL_C_EVENT, SetConsoleCtrlHandler},
+            JobObjects::{AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+                JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject},
+            Threading::GetCurrentProcess,
+        },
+    };
+    unsafe extern "system" fn cancel(event: u32) -> i32 {
+        if event == CTRL_C_EVENT || event == CTRL_BREAK_EVENT {
+            CANCELLED.store(true, Ordering::SeqCst);
+            1
+        } else { 0 }
+    }
+    // Join before spawning: every child inherits the job, with no spawn/assignment race.
+    // The kernel closes this intentionally retained handle at process exit or parent termination.
+    unsafe {
+        let job = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+        if job.is_null() { return Err(format!("create job: {}", io::Error::last_os_error())); }
+        let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        if SetInformationJobObject(job, JobObjectExtendedLimitInformation,
+            &limits as *const _ as _, std::mem::size_of_val(&limits) as u32) == 0
+            || AssignProcessToJobObject(job, GetCurrentProcess()) == 0 {
+            let error = io::Error::last_os_error();
+            CloseHandle(job);
+            return Err(format!("contain runtime: {error}"));
+        }
+        if SetConsoleCtrlHandler(Some(cancel), 1) == 0 {
+            return Err(format!("install cancellation handler: {}", io::Error::last_os_error()));
+        }
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn contain_process() -> Result<()> {
+    Err("this runtime requires Windows job containment".into())
+}
+
+struct OwnedChild(Child);
+impl Drop for OwnedChild {
+    fn drop(&mut self) {
+        if !matches!(self.0.try_wait(), Ok(Some(_))) {
+            let _ = self.0.kill();
+        }
+        let _ = self.0.wait();
+    }
+}
+
+fn check_deadline(deadline: Instant) -> Result<()> {
+    if CANCELLED.load(Ordering::SeqCst) { return Err("cancelled".into()); }
+    if Instant::now() >= deadline { return Err("timeout: session deadline exceeded".into()); }
+    Ok(())
+}
+
+fn read_file(path: &Path) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    fs::File::open(path).and_then(|f| f.take(MAX_FILE + 1).read_to_end(&mut bytes))
+        .map_err(|e| format!("{}: {e}", path.display()))?;
+    if bytes.len() as u64 > MAX_FILE { return Err(format!("{}: oversized file", path.display())); }
+    Ok(bytes)
+}
+
+fn read_json(path: &Path) -> Result<Value> {
+    serde_json::from_slice(&read_file(path)?).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn integer(value: &Value, key: &str) -> Result<i64> {
+    value.get(key).and_then(Value::as_i64).ok_or_else(|| format!("missing/invalid integer {key}"))
+}
+
+#[derive(Debug)]
+struct Action {
+    line: String,
+    id: u64,
+    turn: i64,
+    phase: String,
+    player: i64,
+    unit: i64,
+    kind: String,
+    x: i64,
+    y: i64,
+}
+
+fn read_actions(path: &Path) -> Result<Vec<Action>> {
+    let bytes = read_file(path)?;
+    if bytes.is_empty() || !bytes.is_ascii() || !bytes.ends_with(b"\n") {
+        return Err("actions must be nonempty ASCII with complete newline-terminated records".into());
+    }
+    let input = std::str::from_utf8(&bytes).map_err(|e| e.to_string())?;
+    let mut actions = Vec::new();
+    let mut names: BTreeSet<String> = ["initial", "final", "loaded", "post_load", "after_command"]
+        .into_iter().map(String::from).collect();
+    let mut human_phase = false;
+    for line in input.lines() {
+        let fields: Vec<_> = line.split_ascii_whitespace().collect();
+        if fields.len() != 9 || line.len() + 2 > 1024 { return Err("invalid nine-token action line".into()); }
+        let number = |i: usize| fields[i].parse::<i32>().map(i64::from).map_err(|_| "invalid action integer".to_string());
+        let id = number(0)?;
+        let action = Action { line: line.into(), id: id as u64, turn: number(1)?, phase: fields[2].into(),
+            player: number(3)?, unit: number(4)?, kind: fields[5].into(), x: number(6)?, y: number(7)? };
+        if id != actions.len() as i64 + 1 || action.turn < 0 || !(0..64).contains(&action.player)
+            || !["initial", "human_active"].contains(&fields[2]) {
+            return Err("invalid action sequence/turn/player/phase".into());
+        }
+        if action.phase == "initial" && (human_phase || action.kind != "checkpoint") {
+            return Err("initial phase is only allowed for leading checkpoints".into());
+        }
+        human_phase |= action.phase == "human_active";
+        if let Some(previous) = actions.last() {
+            let previous: &Action = previous;
+            if action.turn != previous.turn + i64::from(previous.kind == "end_turn") {
+                return Err("action turn order is inconsistent".into());
+            }
+        }
+        match action.kind.as_str() {
+            "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
+            "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+            "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+            "checkpoint" if action.unit == -1 && action.x == -1 && action.y == -1
+                && !fields[8].is_empty() && fields[8].len() <= 48
+                && fields[8].bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+                && !fields[8].starts_with("step_") && names.insert(fields[8].into()) => (),
+            _ => return Err(format!("invalid fields for action {}", action.id)),
+        }
+        actions.push(action);
+    }
+    Ok(actions)
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Response {
+    version: u32,
+    id: u64,
+    status: String,
+    pid: u32,
+    turn: i64,
+    active_player: i64,
+    phase: String,
+    snapshot: Option<String>,
+    error: Option<String>,
+}
+
+struct State { data: Value, turn: i64, player: i64, phase: String }
+
+fn player(state: &State, id: i64) -> Result<&Value> {
+    let players = state.data["players"].as_array().ok_or("missing players")?;
+    let mut matches = players.iter().filter(|p| p["id"].as_i64() == Some(id));
+    let found = matches.next().ok_or_else(|| format!("player {id} missing"))?;
+    if matches.next().is_some() { return Err(format!("duplicate player {id}")); }
+    Ok(found)
+}
+
+fn active_human(state: &State, id: i64) -> Result<()> {
+    let p = player(state, id)?;
+    if state.player != id || ["human", "alive", "turn_active"].iter().any(|key| p[key] != true) {
+        return Err(format!("player {id} is not the active living human"));
+    }
+    Ok(())
+}
+
+fn unit(state: &State, player_id: i64, id: i64) -> Result<&Value> {
+    let units = player(state, player_id)?["units"].as_array().ok_or("missing units")?;
+    let mut matches = units.iter().filter(|u| u["id"].as_i64() == Some(id));
+    let found = matches.next().ok_or_else(|| format!("unit {id} missing for player {player_id}"))?;
+    if matches.next().is_some() { return Err(format!("duplicate unit {id}")); }
+    for key in ["x", "y", "moves"] {
+        if integer(found, key)? < 0 { return Err(format!("invalid unit {id} {key}")); }
+    }
+    Ok(found)
+}
+
+fn stdout_reader(stdout: impl Read + Send + 'static) -> Receiver<Result<Option<String>>> {
+    let (tx, rx) = mpsc::sync_channel(1);
+    thread::spawn(move || {
+        let mut input = BufReader::new(stdout);
+        loop {
+            let mut bytes = Vec::new();
+            let line = match input.by_ref().take((MAX_RESPONSE + 1) as u64).read_until(b'\n', &mut bytes) {
+                Ok(0) => Ok(None),
+                Ok(_) if bytes.len() > MAX_RESPONSE => Err("oversized protocol response".into()),
+                Ok(_) if !bytes.ends_with(b"\n") => Err("truncated protocol response".into()),
+                Ok(_) => {
+                    bytes.pop();
+                    if bytes.last() == Some(&b'\r') { bytes.pop(); }
+                    String::from_utf8(bytes).map(Some).map_err(|e| format!("invalid protocol UTF-8: {e}"))
+                },
+                Err(e) => Err(format!("protocol read: {e}")),
+            };
+            let finished = !matches!(line, Ok(Some(_)));
+            if tx.send(line).is_err() || finished { break; }
+        }
+    });
+    rx
+}
+
+fn receive(rx: &Receiver<Result<Option<String>>>, deadline: Instant) -> Result<Option<String>> {
+    loop {
+        check_deadline(deadline)?;
+        match rx.recv_timeout(Duration::from_millis(20).min(deadline.saturating_duration_since(Instant::now()))) {
+            Ok(line) => return line,
+            Err(mpsc::RecvTimeoutError::Timeout) => (),
+            Err(e) => return Err(format!("protocol reader stopped: {e}")),
+        }
+    }
+}
+
+fn log(log: &mut fs::File, direction: &str, line: &str) -> Result<()> {
+    writeln!(log, "{}", json!({"direction":direction,"line":line})).and_then(|_| log.flush())
+        .map_err(|e| format!("protocol journal: {e}"))
+}
+
+fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out: &Path,
+            deadline: Instant, pid: u32, id: u64, status: &str, phase: &str) -> Result<State> {
+    let line = receive(rx, deadline)?.ok_or("EOF before expected response")?;
+    log(log_file, "response", &line)?;
+    let value: Value = serde_json::from_str(&line).map_err(|e| format!("invalid response JSON: {e}"))?;
+    let keys = ["version", "id", "status", "pid", "turn", "active_player", "phase", "snapshot", "error"];
+    if !value.as_object().is_some_and(|o| o.len() == keys.len() && keys.iter().all(|k| o.contains_key(*k))) {
+        return Err("response must have exactly the nine protocol fields".into());
+    }
+    // Struct deserialization also rejects duplicate fields (Value alone silently keeps the last).
+    let r: Response = serde_json::from_str(&line).map_err(|e| format!("invalid response envelope: {e}"))?;
+    if r.version != 1 || r.id != id || r.pid != pid {
+        return Err(format!("response version/id/pid mismatch for request {id}"));
+    }
+    if !["ready", "ok", "rejected", "error", "closed"].contains(&r.status.as_str()) {
+        return Err("unknown response status".into());
+    }
+    if r.status == "error" && r.snapshot.is_none() {
+        return Err(format!("host error: {}", r.error.as_deref().unwrap_or("missing error detail")));
+    }
+    let expected = match status {
+        "ready" => "snap_initial.json".into(),
+        "closed" => "snap_final.json".into(),
+        _ => format!("snap_step_{id}.json"),
+    };
+    if r.snapshot.as_deref() != Some(&expected) { return Err(format!("unexpected snapshot path for request {id}")); }
+    let path = out.join(&expected).canonicalize().map_err(|e| format!("snapshot {expected}: {e}"))?;
+    if path.parent() != Some(out) { return Err("snapshot escapes the private run directory".into()); }
+    let data = read_json(&path)?;
+    if integer(&data, "version")? != 2 || integer(&data, "turn")? != r.turn
+        || integer(&data, "active_player")? != r.active_player || r.turn < 0 || !(0..64).contains(&r.active_player) {
+        return Err("snapshot version/turn/active_player disagrees with response".into());
+    }
+    if !["initial", "human_active"].contains(&r.phase.as_str()) { return Err("invalid response phase".into()); }
+    let state = State { data, turn: r.turn, player: r.active_player, phase: r.phase };
+    if state.phase == "human_active" { active_human(&state, state.player)?; }
+    if r.status != status || r.error.is_some() {
+        return Err(format!("host {}: {}", r.status, r.error.as_deref().unwrap_or("unexpected status")));
+    }
+    if state.phase != phase { return Err(format!("response phase {} != {phase}", state.phase)); }
+    Ok(state)
+}
+
+fn send(input: &mut impl Write, log_file: &mut fs::File, line: &str, deadline: Instant) -> Result<()> {
+    check_deadline(deadline)?;
+    log(log_file, "request", line)?;
+    let bytes = format!("{line}\n");
+    let mut pending = bytes.as_bytes();
+    while !pending.is_empty() {
+        check_deadline(deadline)?;
+        match input.write(pending) {
+            Ok(0) => thread::sleep(Duration::from_millis(10)),
+            Ok(written) => pending = &pending[written..],
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => (),
+            Err(e) => return Err(format!("protocol write: {e}")),
+        }
+    }
+    Ok(())
+}
+
+fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
+         log_file: &mut fs::File) -> Result<()> {
+    let rx = stdout_reader(child.stdout.take().ok_or("host stdout missing")?);
+    let mut input = child.stdin.take().ok_or("host stdin missing")?;
+    #[cfg(windows)] {
+        use std::os::windows::io::AsRawHandle;
+        use windows_sys::Win32::System::Pipes::{PIPE_NOWAIT, SetNamedPipeHandleState};
+        // Keep writes on this thread, but never let a host that stops reading defeat the deadline.
+        if unsafe { SetNamedPipeHandleState(input.as_raw_handle(), &PIPE_NOWAIT, std::ptr::null(), std::ptr::null()) } == 0 {
+            return Err(format!("set nonblocking host input: {}", io::Error::last_os_error()));
+        }
+    }
+    let pid = child.id();
+    let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")?;
+    let mut moved = BTreeMap::new();
+    for action in actions {
+        check_deadline(deadline)?;
+        if action.turn != state.turn || action.player != state.player
+            || (action.phase == "initial" && state.phase != "initial") {
+            return Err(format!("action {} does not match current turn/player/phase", action.id));
+        }
+        if action.phase == "human_active" { active_human(&state, action.player)?; }
+        let before = if ["move", "skip"].contains(&action.kind.as_str()) {
+            Some(unit(&state, action.player, action.unit)?.clone())
+        } else { None };
+        if action.kind == "move" {
+            let before = before.as_ref().unwrap();
+            if integer(before, "moves")? == 0 || (integer(before, "x")? == action.x && integer(before, "y")? == action.y) {
+                return Err(format!("action {} move cannot spend movement", action.id));
+            }
+            moved.entry((action.player, action.unit)).or_insert(integer(before, "moves")?);
+        }
+        send(&mut input, log_file, &format!("1 {}", action.line), deadline)?;
+        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)?;
+        if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
+            return Err(format!("action {} produced wrong turn/player", action.id));
+        }
+        if let Some(before) = before {
+            let after = unit(&next, action.player, action.unit)?;
+            if action.kind == "move" && (integer(after, "x")? != action.x || integer(after, "y")? != action.y
+                || integer(after, "moves")? >= integer(&before, "moves")?) {
+                return Err(format!("action {} move lacks target coordinates or movement spend", action.id));
+            }
+        }
+        if action.kind == "end_turn" {
+            for (&(player_id, unit_id), &movement) in &moved {
+                if integer(unit(&next, player_id, unit_id)?, "moves")? < movement {
+                    return Err(format!("unit {unit_id} movement was not restored after end_turn"));
+                }
+            }
+            moved.clear();
+        }
+        state = next;
+    }
+    let close_id = actions.len() as u64 + 1;
+    send(&mut input, log_file, &format!("1 {close_id} close"), deadline)?;
+    drop(input);
+    let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
+    if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
+    if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
+    loop {
+        check_deadline(deadline)?;
+        if let Some(exit) = child.try_wait().map_err(|e| e.to_string())? {
+            if !exit.success() { return Err(format!("host exit {exit}")); }
+            break;
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+    let result = read_json(&out.join("result.json"))?;
+    if result["status"] != "pass" || result["stages"]["teardown"] != "pass" || result.get("error") != Some(&Value::Null) {
+        return Err("host result.json does not confirm successful teardown".into());
+    }
+    Ok(())
+}
+
+fn options(args: &[String], allowed: &[&str]) -> Result<(BTreeMap<String, String>, Vec<String>)> {
+    let split = args.iter().position(|s| s == "--").ok_or("missing -- separator")?;
+    let mut opts = BTreeMap::new();
+    if split % 2 != 0 { return Err("options need values".into()); }
+    for pair in args[..split].chunks_exact(2) {
+        if !allowed.contains(&pair[0].as_str()) || opts.insert(pair[0].clone(), pair[1].clone()).is_some() {
+            return Err(format!("unknown/duplicate option {}", pair[0]));
+        }
+    }
+    for key in allowed {
+        if !opts.contains_key(*key) { return Err(format!("missing {key}")); }
+    }
+    Ok((opts, args[split + 1..].to_vec()))
+}
+
+fn session(args: &[String]) -> Result<i32> {
+    let (opts, host_args) = options(args, &["--host", "--actions", "--out", "--timeout-ms"])?;
+    let out = PathBuf::from(&opts["--out"]);
+    fs::create_dir_all(&out).map_err(|e| format!("run directory: {e}"))?;
+    let out = out.canonicalize().map_err(|e| e.to_string())?;
+    let result_path = out.join("session_result.json");
+    let mut record = json!({"version":1,"status":"running","error":null,"host_exit_code":null,"host_pid":null});
+    let mut result_file = fs::File::options().write(true).create_new(true).open(&result_path)
+        .map_err(|e| format!("{}: {e}", result_path.display()))?;
+    writeln!(result_file, "{record}").map_err(|e| e.to_string())?;
+    let mut child: Option<OwnedChild> = None;
+    let outcome = (|| {
+        let timeout: u64 = opts["--timeout-ms"].parse().map_err(|_| "invalid --timeout-ms")?;
+        if timeout == 0 { return Err("--timeout-ms must be positive".into()); }
+        let deadline = Instant::now().checked_add(Duration::from_millis(timeout)).ok_or("timeout is too large")?;
+        let actions = read_actions(Path::new(&opts["--actions"]))?;
+        if host_args.iter().any(|a| ["--actions", "--turns", "--session"].contains(&a.as_str()))
+            || host_args.windows(2).filter(|w| w[0] == "--command" && w[1] == "none").count() != 1
+            || host_args.iter().filter(|a| a.as_str() == "--command").count() != 1 {
+            return Err("session host requires --command none and forbids --actions/--turns/--session".into());
+        }
+        let mut names = vec!["result.json".to_string(), "snap_initial.json".into(), "snap_final.json".into()];
+        names.extend(actions.iter().map(|a| format!("snap_step_{}.json", a.id)));
+        if names.iter().any(|n| out.join(n).exists()) { return Err("run directory contains stale host artifacts".into()); }
+        let mut log_file = fs::File::options().write(true).create_new(true).open(out.join("protocol.jsonl"))
+            .map_err(|e| format!("protocol log: {e}"))?;
+        contain_process()?;
+        let mut command = Command::new(&opts["--host"]);
+        command.args(&host_args).args(["--session", "stdio"]).current_dir(&out)
+            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::inherit());
+        #[cfg(windows)] {
+            use std::os::windows::process::CommandExt;
+            use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
+            command.creation_flags(CREATE_NO_WINDOW);
+        }
+        child = Some(OwnedChild(command.spawn().map_err(|e| format!("launch host: {e}"))?));
+        let owned = child.as_mut().unwrap();
+        record["host_pid"] = json!(owned.0.id());
+        fs::write(&result_path, format!("{record}\n")).map_err(|e| e.to_string())?;
+        drive(&mut owned.0, &actions, &out, deadline, &mut log_file)
+    })();
+    if let Some(owned) = child.as_mut() {
+        if outcome.is_err() { let _ = owned.0.kill(); }
+        match owned.0.wait() {
+            Ok(exit) => record["host_exit_code"] = json!(exit.code()),
+            Err(e) => record["reap_error"] = json!(e.to_string()),
+        }
+    }
+    record["status"] = json!(if outcome.is_ok() { "pass" } else { "fail" });
+    if let Err(error) = &outcome {
+        eprintln!("civ5-runtime: {error}");
+        record["error"] = json!(error);
+    }
+    fs::write(result_path, format!("{}\n", serde_json::to_string_pretty(&record).map_err(|e| e.to_string())?))
+        .map_err(|e| format!("write session result: {e}"))?;
+    Ok(if outcome.is_ok() { 0 } else { 2 })
+}
+
+fn run(args: &[String]) -> Result<i32> {
+    let (opts, stand_args) = options(args, &["--stand"])?;
+    if stand_args.iter().any(|s| s == "--session-client" || s.starts_with("--session-client=")) {
+        return Err("run supplies --session-client itself".into());
+    }
+    contain_process()?;
+    let exe = env::current_exe().map_err(|e| e.to_string())?;
+    let python = env::var_os("CIV5_PYTHON").unwrap_or_else(|| "python".into());
+    let mut child = OwnedChild(Command::new(python).arg(&opts["--stand"]).arg("--session-client")
+        .arg(exe).args(stand_args).spawn().map_err(|e| format!("launch stand: {e}"))?);
+    loop {
+        if CANCELLED.load(Ordering::SeqCst) { return Err("cancelled".into()); }
+        if let Some(exit) = child.0.try_wait().map_err(|e| e.to_string())? { return Ok(exit.code().unwrap_or(2)); }
+        thread::sleep(Duration::from_millis(20));
+    }
+}
+
+fn main() {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let result = match args.first().map(String::as_str) {
+        Some("session") => session(&args[1..]),
+        Some("run") => run(&args[1..]),
+        _ => Err("usage: civ5-runtime run --stand <run.py> -- <stand args>\n       civ5-runtime session --host <exe> --actions <file> --out <dir> --timeout-ms <N> -- <host args>".into()),
+    };
+    let code = result.unwrap_or_else(|e| { eprintln!("civ5-runtime: {e}"); 2 });
+    std::process::exit(code);
+}
