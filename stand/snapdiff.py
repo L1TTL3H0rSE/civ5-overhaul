@@ -2,13 +2,19 @@
 
     python stand/snapdiff.py A.json B.json [C.json ...]     -> exit 0 when all equal A, else 1
 
-Dict keys are walked in sorted order, lists by index, so the first difference is stable. The top-level key
-"volatile" is not compared: the host puts there what it knows cannot be equal across processes (CONTRACT.md)."""
+Dict keys are walked in sorted order, lists by index, so the first difference is stable. Only the three
+documented raw serialized block hashes are excluded; new fields under volatile remain compared.
+Equality means equality of the observed projection, never full gameplay conformance."""
 import json
+import re
 import sys
 
 MISSING = '<missing>'
-VOLATILE = 'volatile'
+# These aggregate hashes contain source-confirmed pointer/uninitialized bytes (host/diagnostics.md).
+# They do not make game/teams/players semantic fields optional. In particular, map remains compared.
+NOISE_PATHS = frozenset({
+    'volatile.state_hash_game', 'volatile.state_hash_teams', 'volatile.state_hash_players',
+})
 
 
 def first_diff(a, b, path=''):
@@ -17,9 +23,9 @@ def first_diff(a, b, path=''):
         return path, a, b
     if isinstance(a, dict):
         for k in sorted(set(a) | set(b)):
-            if not path and k == VOLATILE:
-                continue
             p = f'{path}.{k}' if path else k
+            if p in NOISE_PATHS:
+                continue
             if k not in a or k not in b:
                 return p, a.get(k, MISSING), b.get(k, MISSING)
             d = first_diff(a[k], b[k], p)
@@ -35,6 +41,71 @@ def first_diff(a, b, path=''):
                 return d
         return None
     return None if a == b else (path, a, b)
+
+
+def get_path(value, path):
+    """Exact dotted path with [index] or [id=integer] selectors; never evaluate input."""
+    tokens = re.findall(r'(?:^|\.)([^.\[\]]+)|\[(\d+|id=-?\d+)\]', path)
+    rebuilt = ''
+    for key, selector in tokens:
+        rebuilt += ('.' if rebuilt else '') + key if key else f'[{selector}]'
+    if not tokens or rebuilt != path:
+        raise ValueError(f'invalid required field path: {path!r}')
+    for key, selector in tokens:
+        if key:
+            if not isinstance(value, dict) or key not in value:
+                return MISSING
+            value = value[key]
+        elif selector.startswith('id='):
+            if not isinstance(value, list):
+                return MISSING
+            matches = [item for item in value if isinstance(item, dict) and type(item.get('id')) is int and item['id'] == int(selector[3:])]
+            if len(matches) != 1:
+                return MISSING
+            value = matches[0]
+        else:
+            if not isinstance(value, list) or int(selector) >= len(value):
+                return MISSING
+            value = value[int(selector)]
+    return value
+
+
+def _overlap(a, b):
+    return a == b or a.startswith(b + '.') or b.startswith(a + '.') or a.startswith(b + '[') or b.startswith(a + '[')
+
+
+def compare_required(actual, reference, required_fields):
+    """List conformance problems, including unavailable required values on either side.
+
+    Required objects compare recursively. Coverage.missing also invalidates their descendants.
+    Equal nulls cannot prove conformance. Known empty collections and false/zero remain valid values.
+    """
+    problems = []
+    if not required_fields:
+        return ['required_fields is empty; no conformance claim can be made']
+    for path in required_fields:
+        if any(_overlap(path, noise) for noise in NOISE_PATHS):
+            problems.append(f'{path}: raw noisy evidence cannot be a required semantic field')
+            continue
+        unavailable = False
+        values = []
+        for label, snapshot in (('actual', actual), ('reference', reference)):
+            value = get_path(snapshot, path)
+            values.append(value)
+            if value is MISSING or value is None:
+                problems.append(f'{path}: {label} required field is missing or null')
+                unavailable = True
+            missing = get_path(snapshot, 'diagnostics.coverage.missing')
+            if isinstance(missing, dict):
+                for gap in sorted(missing):
+                    if _overlap(path, gap):
+                        problems.append(f'{path}: {label} coverage missing {gap}: {missing[gap]}')
+                        unavailable = True
+        if not unavailable:
+            difference = first_diff(values[0], values[1], path)
+            if difference:
+                problems.append(describe(difference))
+    return problems
 
 
 def show(v):
