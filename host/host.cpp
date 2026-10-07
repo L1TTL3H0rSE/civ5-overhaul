@@ -1,7 +1,7 @@
 /*  Headless host for the Vox Populi DLL: loads CvGameCore_Expansion2.dll the way the game does and plays the engine
     for it. Stage 2.2 of civ5-plan.md. First milestone: the DLL initialises and caches the game database.
 
-        civ5host.exe [game dir] [dll] [database] [log dir] [localization database]
+        civ5host.exe [game dir] [dll] [database] [log dir] [localization database] [save]
 
     Every engine method the DLL calls lands in a counting stub (stubs.h, generated); the counts are printed at the
     end, so each run shows what the DLL needed and what is still a stub. */
@@ -86,6 +86,7 @@ struct Engine : EngineStubs {
 };
 
 typedef ICvGameContext1* (*GetContext)();
+bool loadSave(ICvGameContext1* ctx, const char* path);         // save.cpp
 
 // The DLL's assert handler shows a MessageBox; unattended runs must not stop there (and the dialog lands on the
 // game's screen when Astra is testing). Its import of MessageBoxA is pointed at this: log and "OK".
@@ -158,6 +159,8 @@ int main(int argc, char** argv) {
         printf("infos: %d civilizations, %d leaders, %d units, %d buildings, %d techs, %d policies\n",
                ctx->GetNumCivilizationInfos(), ctx->GetNumLeaderHeadInfos(), ctx->GetNumUnitInfos(),
                ctx->GetNumBuildingInfos(), ctx->GetNumTechInfos(), ctx->GetNumPolicyInfos());
+        if (argc > 6 && loadSave(ctx, argv[6]))
+            printf("turn %d, %d humans alive\n", ctx->GetGame()->GetGameTurn(), ctx->GetGame()->CountHumanPlayersAlive());
     }
     ctx->Uninit();
     Localization::Shutdown();

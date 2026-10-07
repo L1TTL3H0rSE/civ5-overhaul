@@ -107,20 +107,76 @@ static LogMgr& g_logs = *new LogMgr;                // never destroyed: the DLL 
 EXPORT FILogFileMgr* GetLogFileMgr() { return &g_logs; }
 EXPORT FILogFileMgr* PeekLogFileMgr() { return &g_logs; }
 
-// ---- file system: nothing yet; every call says "not found" so that the first real use shows up
+// ---- file system: plain stdio files (no mapping, no catalog); who deletes what FIFile::Create returns is the caller
+struct File : FIFile {
+    FILE* f;
+    std::wstring name;
+    File() : f(NULL) {}
+    ~File() { Close(); }
+    FileErr Open(const char* n, OpenMode mode, dword, uint) override { return Open(std::wstring(n, n + strlen(n)).c_str(), mode, 0, 0); }
+    FileErr Open(const wchar* n, OpenMode mode, dword, uint) override {
+        Close();
+        name = n;
+        f = _wfopen(n, mode == modeRead ? L"rb" : mode == modeWrite ? L"wb" : L"r+b");
+        return f ? FILE_OK : FILE_NOTFOUND;
+    }
+    FileErr Close() override { if (f) fclose(f); f = NULL; return FILE_OK; }
+    const wchar_t* GetFileName() override { return name.c_str(); }
+    byte* GetViewCaret() const override { return NULL; }
+    byte* GetViewEnd() const override { return NULL; }
+    byte* GetViewPtr() const override { return NULL; }
+    uint GetLength() const override { if (!f) return 0; long at = ftell(f); fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, at, SEEK_SET); return n; }
+    void SetLength(uint) override {}
+    bool IsOpen() const override { return f != NULL; }
+    bool IsMapped() const override { return false; }
+    uint Seek(long off, SeekMode origin) override { if (f) fseek(f, off, origin == begin ? SEEK_SET : origin == current ? SEEK_CUR : SEEK_END); return GetPosition(); }
+    uint SeekToBegin() override { return Seek(0, begin); }
+    uint SeekToEnd() override { return Seek(0, end); }
+    uint GetPosition() override { return f ? ftell(f) : 0; }
+    void Rewind() override { SeekToBegin(); }
+    bool IsEOF() override { return !f || feof(f); }
+    uint Read(void* p, uint n) override { return f ? fread(p, 1, n, f) : 0; }
+    uint Write(const void* p, uint n) override { return f ? fwrite(p, 1, n, f) : 0; }
+    uint Flush() override { if (f) fflush(f); return 0; }
+};
+
 struct FileSystem : FIFileSystem {
-    FIFile* Create(const char*, FIFile::OpenMode, dword, uint) override { return NULL; }
-    FIFile* Create(const wchar*, FIFile::OpenMode, dword, uint) override { return NULL; }
-    FileErr Delete(const char*) override { return FILE_NOTFOUND; }
-    FileErr Delete(const wchar*) override { return FILE_NOTFOUND; }
-    FileErr ReadAll(const char*, byte**, size_t*, dword) override { return FILE_NOTFOUND; }
-    FileErr ReadAll(const wchar*, byte**, size_t*, dword) override { return FILE_NOTFOUND; }
-    FileErr ReadAll(const char*, byte**, size_t*, dword, FIFile::Allocator&) override { return FILE_NOTFOUND; }
-    FileErr ReadAll(const wchar*, byte**, size_t*, dword, FIFile::Allocator&) override { return FILE_NOTFOUND; }
-    bool Exist(const char*) override { return false; }
-    bool Exist(const wchar*) override { return false; }
-    uint GetLength(const char*) override { return 0; }
-    uint GetLength(const wchar*) override { return 0; }
+    FIFile* Create(const char* n, FIFile::OpenMode mode, dword, uint) override {
+        File* file = new File;
+        if (n && file->Open(n, mode, 0, 0) != FILE_OK) { delete file; return NULL; }
+        return file;
+    }
+    FIFile* Create(const wchar* n, FIFile::OpenMode mode, dword, uint) override {
+        File* file = new File;
+        if (n && file->Open(n, mode, 0, 0) != FILE_OK) { delete file; return NULL; }
+        return file;
+    }
+    FileErr Delete(const char* n) override { return remove(n) == 0 ? FILE_OK : FILE_NOTFOUND; }
+    FileErr Delete(const wchar* n) override { return _wremove(n) == 0 ? FILE_OK : FILE_NOTFOUND; }
+    FileErr ReadAll(const char* n, byte** out, size_t* size, dword) override { return ReadAll(std::wstring(n, n + strlen(n)).c_str(), out, size, 0); }
+    FileErr ReadAll(const wchar* n, byte** out, size_t* size, dword) override {
+        File file;
+        if (file.Open(n, FIFile::modeRead, 0, 0) != FILE_OK) return FILE_NOTFOUND;
+        *size = file.GetLength();
+        *out = new byte[*size + 1];
+        file.Read(*out, *size);
+        (*out)[*size] = 0;
+        return FILE_OK;
+    }
+    FileErr ReadAll(const char* n, byte** out, size_t* size, dword, FIFile::Allocator& alloc) override { return ReadAll(std::wstring(n, n + strlen(n)).c_str(), out, size, 0, alloc); }
+    FileErr ReadAll(const wchar* n, byte** out, size_t* size, dword, FIFile::Allocator& alloc) override {
+        File file;
+        if (file.Open(n, FIFile::modeRead, 0, 0) != FILE_OK) return FILE_NOTFOUND;
+        *size = file.GetLength();
+        *out = alloc.Allocate(*size + 1);
+        file.Read(*out, *size);
+        (*out)[*size] = 0;
+        return FILE_OK;
+    }
+    bool Exist(const char* n) override { return GetFileAttributesA(n) != INVALID_FILE_ATTRIBUTES; }
+    bool Exist(const wchar* n) override { return GetFileAttributesW(n) != INVALID_FILE_ATTRIBUTES; }
+    uint GetLength(const char* n) override { File file; return file.Open(n, FIFile::modeRead, 0, 0) == FILE_OK ? file.GetLength() : 0; }
+    uint GetLength(const wchar* n) override { File file; return file.Open(n, FIFile::modeRead, 0, 0) == FILE_OK ? file.GetLength() : 0; }
     FFileTimestamp GetLastWriteTime(const char*) override { return FFileTimestamp(); }
     bool IsFileCatalogEnabled() override { return false; }
     FFileErrorHandler* GetErrorHandler() override { return NULL; }
