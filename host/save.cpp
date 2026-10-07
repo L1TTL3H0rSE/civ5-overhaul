@@ -70,15 +70,17 @@ static size_t findZlib(const std::vector<unsigned char>& d, size_t from) {
     return 0;
 }
 
-bool loadSave(ICvGameContext1* ctx, const char* path) {
+// CONTRACT.md: false + error = the load stage fails with that message; the DLL's own asserts fail it on their own
+bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error) {
     FILE* f = fopen(path, "rb");
-    if (!f) { printf("cannot open %s\n", path); return false; }
+    if (!f) { error = std::string("cannot open ") + path; return false; }
     std::vector<unsigned char> d;
     fseek(f, 0, SEEK_END); d.resize(ftell(f)); fseek(f, 0, SEEK_SET);
-    fread(&d[0], 1, d.size(), f); fclose(f);
-    if (d.size() < 16 || memcmp(&d[0], "CIV5", 4)) { printf("not a Civ5 save\n"); return false; }
+    if (d.size()) fread(&d[0], 1, d.size(), f);
+    fclose(f);
+    if (d.size() < 16 || memcmp(&d[0], "CIV5", 4)) { error = "not a Civ5 save (no CIV5 header)"; return false; }
     size_t pre = findPreGame(d);
-    if (!pre) { printf("pregame block not found\n"); return false; }
+    if (!pre) { error = "pregame block not found"; return false; }
     size_t zoff = findZlib(d, pre);
     printf("save: %u bytes, header %u, pregame at %u, game data at %u\n", d.size(), pre, pre, zoff);
 
@@ -88,7 +90,7 @@ bool loadSave(ICvGameContext1* ctx, const char* path) {
 
     std::vector<unsigned char> game = inflateAll(&d[zoff], d.size() - zoff);
     printf("game data: %u bytes\n", game.size());
-    if (game.empty()) return false;
+    if (game.empty()) { error = "game data stream did not inflate"; return false; }
     FMemoryStream s(game.size(), &game[0]);
     ctx->GetGame()->Read(s);
     printf("game read: at %u\n", s.GetPosition());

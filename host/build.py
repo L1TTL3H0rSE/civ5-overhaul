@@ -10,8 +10,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VP = os.path.join(ROOT, 'vp-src')
-TC = os.path.join(ROOT, 'toolchain')
+# vp-src and toolchain are not in git; a worktree points at the main checkout's copies (read-only) through the env
+VP = os.environ.get('CIV5_VP_SRC') or os.path.join(ROOT, 'vp-src')
+TC = os.environ.get('CIV5_TOOLCHAIN') or os.path.join(ROOT, 'toolchain')
 SDK = os.path.join(TC, 'sdk7.0', 'Program Files', 'Microsoft SDKs', 'Windows', 'v7.0')
 VC = os.path.join(TC, 'sdk7.0', 'Program Files', 'Microsoft Visual Studio 9.0', 'Vc7')
 OUT = os.path.join(HERE, 'out')

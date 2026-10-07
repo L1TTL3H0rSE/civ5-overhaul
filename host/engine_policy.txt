@@ -1,0 +1,9 @@
+# Engine methods the host leaves as stubs on purpose. Everything the DLL calls that is neither overridden in
+# host.cpp nor listed here is UNSUPPORTED and fails the run (CONTRACT.md). One line per method:
+#
+#   noop <engine|ui|script>.<Method> <why it cannot affect the simulation or its completion in the headless runs>
+#   assert-allow <substring of the assert message> <why the run may continue after it>
+#
+# Keep reasons concrete; "it is UI" is not a reason.
+
+noop engine.GetAudioTagIndex   returns an audio handle used only when a sound is played; the DLL stores the index and never branches on it
