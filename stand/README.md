@@ -45,6 +45,10 @@ The reference bundle is local/private; its `provenance.json` identifies the orig
 shared decoder. Missing reference data is a failure, never a generated host substitute. Rebuilding the
 diagnostic DLL can change its binary hash; qualify and record the new matching pair before changing a pin.
 
+The city experiment additionally pins `environment.text_sha256` and declares `intro_greeting: close`.
+Only DEFAULT_ROOT + INTRO + data -1 may close; its exact turn-2/player-1 event must be recorded in
+`events.jsonl`. Other diplomatic dialogs stop the host. The default policy is reject.
+
 Each JSON fixes the fixture's full SHA256, DLL and gameplay DB hashes, seed, exact commands and checkpoints.
 Paths in the JSON are relative to that JSON. `--save` / `--map` may locate the same fixture elsewhere; its hash
 must still match. Exactly three repetitions run. Unknown or duplicate JSON fields, unknown phases/types,
@@ -150,7 +154,7 @@ subject to the existing coverage and reference limitations; a session PASS adds 
     python stand/run.py --experiment stand/scenarios/tiny_map_city_five_turns.json --session-client runtime/target/debug/civ5-runtime.exe
 
 This experiment retains the tiny map's map/DLL/database hashes and seed 12345. It explicitly founds with
-Settler 1001 at (3,4), selects `TECH_POTTERY` and `BUILDING_MONUMENT`, then skips Warrior 1002 and
+Settler 1001 at (3,3), selects `TECH_POTTERY` and `BUILDING_MONUMENT`, then skips Warrior 1002 and
 Pathfinder 1003 before each of five End Turns. Checkpoints are `after_found`, `after_choices`, and
 `turn_1` through `turn_5`, with the usual initial/final snapshots. Existing experiments are unchanged.
 
@@ -160,12 +164,12 @@ The added canonical JSON actions retain exactly `seq/turn/phase/player/unit/type
 |---|---|---|---|
 | found | concrete settler ID | `{}` | `1001 found -1 -1 -` |
 | research | -1 | `{"tech":"TECH_POTTERY"}` | `-1 research -1 -1 TECH_POTTERY` |
-| production | -1 | `{"x":3,"y":4,"building":"BUILDING_MONUMENT"}` | `-1 production 3 4 BUILDING_MONUMENT` |
+| production | -1 | `{"x":3,"y":3,"building":"BUILDING_MONUMENT"}` | `-1 production 3 3 BUILDING_MONUMENT` |
 
 Production selects exactly one owned city at the requested coordinates. Batch resolves that selector in
 the host; the Rust session client resolves it from its last acknowledged snapshot and sends the actual
 numeric city ID in the existing unit slot. `commands.jsonl` retains `unit:-1` and records
-`params:{city:<resolved ID>,x:3,y:4,building:"BUILDING_MONUMENT"}`. The stand checks that ID against both
+`params:{city:<resolved ID>,x:3,y:3,building:"BUILDING_MONUMENT"}`. The stand checks that ID against both
 the legacy city list and ownership/coordinates in `snap_after_found.json`; it never drops the ID to
 make the journals equal. Session request validation uses the immediately preceding acknowledged snapshot.
 

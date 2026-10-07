@@ -332,8 +332,11 @@ struct UserInterface : UserInterfaceStubs {
     int cycle;
     bool noPopups, movedUnit;
     InterfaceModeTypes mode;
-    bool noCycle;
-    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false) { memset(dirty, 0, sizeof dirty); }
+    bool noCycle, policyNotificationSeen, diploActive;
+    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false) { memset(dirty, 0, sizeof dirty); }
+    // User-invoked CvNotifications::Dismiss sets this; CvPlayerPolicies resets it after adopting a policy.
+    bool IsPolicyNotificationSeen() const override { return policyNotificationSeen; }
+    void SetPolicyNotificationSeen(bool value) override { policyNotificationSeen = value; }
     bool isFocused() override { return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
     bool isFocusedWidget() override { return false; }
     InterfaceModeTypes getInterfaceMode() override { return mode; }
@@ -356,7 +359,7 @@ struct UserInterface : UserInterfaceStubs {
         return same(g, guidICvUnknown) || same(g, guidICvUserInterface1) || same(g, guidICvUserInterface2) ? this : NULL;
     }
     void DLLCALL Destroy() override {}
-    bool isDiploActive() override { return false; }     // no diplomacy screen exists; a request would need ActiveDiplomacyRequestComplete, which is unsupported
+    bool isDiploActive() override { return diploActive; }
     bool isPopupUp() override { return false; }
     bool isCityScreenUp() override { return false; }
     ICvUnit1* GetHeadSelectedUnit() override { return NULL; }   // nothing is ever selected
@@ -376,9 +379,10 @@ struct Engine : EngineStubs {
     std::string cache;                                  // the DLL keeps its saved-game database here; ends with a backslash
     bool turnComplete[MAX_PLAYERS];                     // "TurnComplete" net messages received this turn
     int unready;                                        // how often the DLL cancelled the local end turn
+    int greetingPlayer, greetingSequence;
     CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
     DWORD owner; int depth;
-    Engine() : db(NULL), ctx(NULL), unready(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
+    Engine() : db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
     void GetGameCoreLock() override { EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
     bool TryGameCoreLock() override { if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
     void ReleaseGameCoreLock() override { if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
@@ -401,6 +405,28 @@ struct Engine : EngineStubs {
     PlayerTypes active() { return ctx->GetGame()->GetActivePlayer(); }
     void sendTurnComplete() override { turnComplete[active()] = true; }
     bool sendTurnUnready() override { turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override {
+        printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
+        if (strcmp(g.arg("intro-greeting", "reject"), "close") || state != DIPLO_UI_STATE_DEFAULT_ROOT ||
+            animation != LEADERHEAD_ANIM_INTRO || data != -1 || greetingPlayer != -1) {
+            engineUnsupported("engine.GameplayDiplomacyAILeaderMessage"); return;
+        }
+        ++g.calls["engine.GameplayDiplomacyAILeaderMessage"];
+        greetingPlayer = player; ui.diploActive = true;
+    }
+    void update(ICvGame1* game) {
+        game->Update();
+        if (greetingPlayer < 0 || !g.errMsg.empty()) return;
+        // Send() sets m_bRequestActive AFTER its callback: complete only when the frame has returned.
+        // LeaderHeadRoot.OnReturn -> RequestLeaveLeader; no deal, policy or response is selected.
+        FILE* f = fopen((std::string(g.arg("out")) + "\\events.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write greeting event"); return; }
+        int wrote = fprintf(f, "{\"seq\":%d,\"turn\":%d,\"phase\":\"engine_callback\",\"type\":\"intro_greeting\",\"from\":%d,\"state\":0,\"animation\":1,\"data\":-1,\"action\":\"close\"}\n", ++greetingSequence, game->GetGameTurn(), greetingPlayer);
+        if (fclose(f) || wrote < 0) { fail("greeting event write failed"); return; }
+        ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
+        human->ActiveDiplomacyRequestComplete(); human->Destroy();
+        greetingPlayer = -1; ui.diploActive = false;
+    }
     bool HasSentTurnComplete() override { return turnComplete[active()]; }
     bool HasReceivedTurnComplete(PlayerTypes p) override { return p >= 0 && p < MAX_PLAYERS && turnComplete[p]; }
     void DoTurn() override { memset(turnComplete, 0, sizeof turnComplete); }
@@ -595,7 +621,7 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     char hex[24]; sprintf(hex, "%016llx", h);
     j += "],\n \"map\": {\"w\": " + num(w) + ", \"h\": " + num(hgt) + ", \"land\": " + num(land) + ", \"owned\": " + num(owned) + ", \"plots_hash\": \"" + hex + "\"}";
     j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua);
-    j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields/production\"]}\n";
+    j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields and production beyond current human selection\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
@@ -636,7 +662,7 @@ static ICvPlot1* neighbour(ICvMap1* map, int x, int y, int d) {
 
 // One real command: the human's first combat unit moves one plot, through the net message handler like the UI's
 // order would arrive. Moving the settler is avoided so the capital site stays the scenario's.
-static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
+static bool moveCommand(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
     if (!human->IsTurnActive()) { err = "human player is not turn-active"; return false; }
@@ -654,7 +680,7 @@ static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
     printf("command: unit %d %s at (%d,%d) moves %d -> (%d,%d)\n", id, typeName(ctx, unit->GetUnitType()).c_str(), x0, y0, moves0, tx, ty);
     if (!journal(ctx, "human_active", human->GetID(), id, "move", "{\"x\":" + num(tx) + ",\"y\":" + num(ty) + "}")) return false;
     ctx->GetNetMessageHandler()->ResponsePushMission(human->GetID(), id, (MissionTypes)infoType(ctx, "MISSION_MOVE_TO"), tx, ty, 0, false);
-    for (int i = 0; i < 200 && human->GetUnit(id) && human->GetUnit(id)->IsBusy(); ++i) game->Update();   // the mission timer counts down per frame
+    for (int i = 0; i < 200 && human->GetUnit(id) && human->GetUnit(id)->IsBusy(); ++i) engine.update(game);   // the mission timer counts down per frame
     ICvUnit1* u = human->GetUnit(id);
     if (!u) { err = "unit vanished after the move order"; return false; }
     printf("command: unit %d now at (%d,%d) moves %d\n", id, u->GetX(), u->GetY(), u->MovesLeft());
@@ -666,9 +692,9 @@ static bool moveCommand(ICvGameContext1* ctx, std::string& err) {
 
 // A fresh game starts with nobody active: the first frames run CvGame::doTurn, which activates the human (a loaded
 // game is already there). Commands need an active human.
-static bool activateHuman(ICvGameContext1* ctx, std::string& err) {
+static bool activateHuman(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     ICvGame1* game = ctx->GetGame();
-    for (int i = 0; i < 1000 && !game->GetPlayer(game->GetActivePlayer())->IsTurnActive(); ++i) game->Update();
+    for (int i = 0; i < 1000 && !game->GetPlayer(game->GetActivePlayer())->IsTurnActive(); ++i) engine.update(game);
     g.turn = game->GetGameTurn();
     if (!game->GetPlayer(game->GetActivePlayer())->IsTurnActive()) { err = "the human player did not become turn-active"; return false; }
     return true;
@@ -706,7 +732,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
             }
             if (presses + skips > 1000) { err = "the human cannot end the turn: " + num(skips) + " skips, " + num(presses) + " presses"; break; }
         }
-        game->Update();
+        engine.update(game);
         for (int p = 0; p < MAX_PLAYERS; ++p) if (aiAlive[p] && !aiSeen[p] && game->GetPlayer((PlayerTypes)p)->IsTurnActive()) aiSeen[p] = true;
         if (!g.errMsg.empty()) { err = "stopped after a failure"; return false; }
         if (game->GetGameTurn() > start && human->IsTurnActive()) break;
@@ -744,7 +770,7 @@ static int runHost(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; i += 2) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
-        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session" };
+        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting" };
         bool known = false;
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -774,6 +800,7 @@ static int runHost(int argc, char** argv) {
     std::string post = g.arg("post-load", "water"), diag = g.arg("diagnostics", "full");
     if (post != "baseline" && post != "water") return usage("invalid post-load setting (water or baseline)");
     if (diag != "full" && diag != "final") return usage("invalid diagnostics setting");
+    if (strcmp(g.arg("intro-greeting", "reject"), "reject") && strcmp(g.arg("intro-greeting"), "close")) return usage("invalid intro-greeting policy");
     if (g.args.count("session") && (strcmp(g.arg("session"), "stdio") || mode == "init" || command != "none" ||
         turns || *g.arg("actions") || diag != "full")) return usage("session requires stdio, new/load, command none, full diagnostics and no actions/turns");
     writeResult();
@@ -796,6 +823,18 @@ static int runHost(int argc, char** argv) {
     if (!text.Open(g.arg("text"), Database::OPEN_READWRITE)) { stageEnd(false, std::string("cannot open ") + g.arg("text")); return 2; }
     std::wstring icu = std::wstring(game.begin(), game.end()) + L"\\Locale\\icudt44l.dat";
     if (!Localization::Initialize(icu.c_str(), text, "Languages", "en_US", false)) { stageEnd(false, "Localization::Initialize failed"); return 2; }
+    // CvGame::GetDiploResponse joins gameplay Diplomacy_Responses with Language_en_US tags.
+    // Both inputs are private run copies. ATTACH exposes the real localization view without copying/editing rows.
+    {
+        Database::Results attach;
+        if (!db.Execute(attach, "ATTACH DATABASE ? AS localization") || !attach.Bind(1, g.arg("text")) || !attach.Execute()) {
+            stageEnd(false, "cannot attach localization for gameplay text queries"); return 2;
+        }
+        Database::Results tags;
+        if (!db.Execute(tags, "SELECT Tag FROM Language_en_US LIMIT 1") || !tags.Step()) {
+            stageEnd(false, "gameplay connection has no localization tags"); return 2;
+        }
+    }
     Engine engine;
     engine.db = &db;
     engine.ctx = ctx;
@@ -841,6 +880,9 @@ static int runHost(int argc, char** argv) {
         go = stageEnd(go, err);
     }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
+    // Publish current readiness before the first action/snapshot. The exe refreshes this per frame;
+    // snapshots and rejected requests must only read it. Auto-end-turn is disabled by this host.
+    if (go && mode != "init") ctx->GetGame()->UpdateTestEndTurn();
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
     if (go && *g.arg("session")) {
         go = runSession(ctx, engine, err);
@@ -851,8 +893,8 @@ static int runHost(int argc, char** argv) {
         }
     }
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
-    if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, err) && moveCommand(ctx, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
-    for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, err) && playTurn(ctx, engine, err), err); }
+    if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, engine, err) && moveCommand(ctx, engine, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
+    for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, engine, err) && playTurn(ctx, engine, err), err); }
     if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
     if (sessionOutput != INVALID_HANDLE_VALUE && sessionTurn >= 0) sessionState(ctx);
 

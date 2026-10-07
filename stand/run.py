@@ -128,7 +128,10 @@ def read_experiment(path):
             exp = json.load(f, object_pairs_hook=unique_object)
     except (OSError, ValueError) as e:
         raise Refused(f'experiment {path}: {e}') from e
-    exact_keys(exp, 'version name mode fixture environment repeat seed actions conformance', 'experiment')
+    exact_keys(exp, 'version name mode fixture environment repeat seed actions conformance' +
+               (' intro_greeting' if 'intro_greeting' in exp else ''), 'experiment')
+    if exp.get('intro_greeting', 'reject') not in ('reject', 'close'):
+        raise Refused('intro_greeting must be reject or close')
     if type(exp['version']) is not int or exp['version'] != 1 or exp['mode'] not in ('load', 'new'):
         raise Refused('experiment requires version 1 and mode load|new')
     if not isinstance(exp['name'], str) or not re.fullmatch(r'[a-z0-9_-]+', exp['name']):
@@ -411,6 +414,18 @@ def check_experiment_run(run_dir, exp):
     if exp['name'] == 'tiny_map_city_five_turns':
         try:
             check_city_effects(run_dir, exp)
+            if exp.get('intro_greeting', 'reject') != 'close':
+                raise Refused('city smoke requires an explicitly declared intro_greeting close policy')
+            with open(os.path.join(run_dir, 'events.jsonl'), encoding='utf-8') as f:
+                lines = list(f)
+            if any(not line.endswith('\n') for line in lines):
+                raise Refused('truncated greeting event')
+            events = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
+            expected = [dict(seq=1, turn=2, phase='engine_callback', type='intro_greeting',
+                             **{'from': 1}, state=0, animation=1, data=-1, action='close')]
+            difference = snapdiff.first_diff(events, expected)
+            if difference:
+                raise Refused('intro greeting events: ' + snapdiff.describe(difference))
         except (OSError, ValueError, Refused, KeyError, TypeError) as e:
             problems.append(f'city effects: {e}')
     return problems
@@ -598,6 +613,7 @@ def run_once(a, n, stamp, git, defines):
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
     references = {}
     if exp:
+        cmd += ['--intro-greeting', exp.get('intro_greeting', 'reject')]
         with open(os.path.join(run_dir, 'experiment.json'), 'w', encoding='utf-8') as f:
             json.dump(exp, f, indent=2)
         actions = os.path.join(run_dir, 'actions.txt')

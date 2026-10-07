@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -62,6 +63,8 @@ def fake_evidence(directory, exp):
     response(len(exp['actions']) + 1, 'closed', 'snap_final.json')
     write_lines(Path(directory, 'commands.jsonl'), journal)
     write_lines(Path(directory, 'protocol.jsonl'), entries)
+    write_lines(Path(directory, 'events.jsonl'), [dict(seq=1, turn=2, phase='engine_callback',
+        type='intro_greeting', **{'from': 1}, state=0, animation=1, data=-1, action='close')])
 
 
 class CityRunner(unittest.TestCase):
@@ -73,6 +76,28 @@ class CityRunner(unittest.TestCase):
         self.directory = Path(self.tmp.name)
         self.exp = run.read_experiment(EXPERIMENT)
         fake_evidence(self.directory, self.exp)
+
+    def test_greeting_policy_and_event_are_explicit(self):
+        for policy in ('reject', None):
+            exp = dict(self.exp, intro_greeting=policy)
+            if policy is None:
+                del exp['intro_greeting']
+            self.assertTrue(run.check_experiment_run(self.directory, exp))
+        path = self.directory / 'events.jsonl'
+        event = path.read_text()
+        for bad in (event.rstrip('\n'), event.replace('"turn": 2', '"turn": 999, "turn": 2')):
+            path.write_text(bad)
+            self.assertTrue(run.check_experiment_run(self.directory, self.exp))
+        path.write_text(event)
+        for policy in ('accept_trade', False, 1):
+            exp = dict(self.exp, intro_greeting=policy)
+            write(self.directory / 'bad.json', exp)
+            with self.assertRaises(run.Refused):
+                run.read_experiment(self.directory / 'bad.json')
+        for events in ([], [dict(turn=2)], [dict(seq=1, turn=3, phase='engine_callback',
+                type='intro_greeting', **{'from': 1}, state=0, animation=1, data=-1, action='close')]):
+            write_lines(self.directory / 'events.jsonl', events)
+            self.assertTrue(run.check_experiment_run(self.directory, self.exp))
 
     def test_fixed_scenario_pins_and_nine_fields(self):
         old = run.read_experiment(Path(HERE, 'scenarios', 'tiny_map_move_turn.json'))
@@ -334,8 +359,53 @@ class RealCity(unittest.TestCase):
             request(action, 'rejected')
         request('0 human_active 0 -1 research -1 -1 TECH_POTTERY', 'ok')
         request(f'0 human_active 0 {city} production 3 3 BUILDING_MONUMENT', 'ok')
+        request('0 human_active 0 -1 research -1 -1 TECH_POTTERY', 'rejected')
+        request(f'0 human_active 0 {city} production 3 3 BUILDING_MONUMENT', 'rejected')
+        for unit in (1002, 1003):
+            request(f'0 human_active 0 {unit} skip -1 -1 -', 'ok')
+        state = request('0 human_active 0 -1 end_turn -1 -1 -', 'ok')
+        foreign = next(c for p in state['players'] if p['id'] == 1 for c in p['cities'])
+        request(f'1 human_active 0 {foreign["id"]} production {foreign["x"]} {foreign["y"]} BUILDING_MONUMENT', 'rejected')
         self.assertEqual(host.send(f'1 {seq + 1} close')['status'], 'closed')
         self.assertEqual(host.proc.wait(timeout=10), 0)
+
+    def test_observer_control_greeting_guard_and_moved_settler(self):
+        exp = run.read_experiment(EXPERIMENT)
+        snapshots = []
+        for mode in ('full', 'final', 'reject', 'moved_settler'):
+            directory, args = self.host.prepare('city-' + mode)
+            actions = copy.deepcopy(exp['actions'])
+            if mode == 'moved_settler':
+                actions = [c for c in actions if c['turn'] <= 1]
+                actions = actions[:next(i for i, c in enumerate(actions) if c['turn'] == 1)]
+                actions.insert(0, dict(seq=0, turn=0, phase='human_active', player=0, unit=1001,
+                                       type='move', params=dict(x=4, y=3)))
+                for seq, action in enumerate(actions, 1):
+                    action['seq'] = seq
+                    if action['type'] == 'production':
+                        action['params']['x'] = 4
+            path = Path(directory, 'actions.txt')
+            path.write_text(run.action_text(actions), encoding='ascii')
+            args += ['--actions', str(path), '--diagnostics', 'final' if mode == 'final' else 'full']
+            if mode != 'reject':
+                args += ['--intro-greeting', 'close']
+            with open(Path(directory, 'host.log'), 'wb') as log:
+                result = subprocess.run([self.host.inputs['host'], *args], cwd=directory,
+                                        stdout=log, stderr=log, timeout=60)
+            evidence = snapdiff.load(Path(directory, 'result.json'))
+            if mode == 'reject':
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('engine.GameplayDiplomacyAILeaderMessage', evidence['unsupported_calls'])
+                self.assertEqual(evidence['game']['turn'], 2)
+            else:
+                self.assertEqual((result.returncode, evidence['status']), (0, 'pass'))
+                state = snapdiff.load(Path(directory, 'snap_final.json'))
+                if mode == 'moved_settler':
+                    self.assertEqual(state['turn'], 1)
+                    self.assertEqual(run.production_city(state, next(c for c in actions if c['type'] == 'production')), 1007)
+                else:
+                    snapshots.append(state)
+        self.assertIsNone(snapdiff.first_diff(*snapshots))
 
 
 if __name__ == '__main__':

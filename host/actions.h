@@ -4,6 +4,11 @@ struct Action {
     std::string phase, type, checkpoint;
 };
 
+static bool actionTypeKey(const std::string& key, const char* prefix) {
+    return key.size() > strlen(prefix) && key.compare(0, strlen(prefix), prefix) == 0 &&
+        key.size() <= 96 && key.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") == std::string::npos;
+}
+
 static bool parseAction(const std::string& line, int next, bool humanPhase,
                         const std::vector<Action>& history, Action& a, std::string& err) {
     std::string extra;
@@ -13,21 +18,55 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     }
     if (a.seq != next || a.turn < 0 || a.player < 0 || a.player >= MAX_PLAYERS ||
         (a.phase != "initial" && a.phase != "human_active") ||
-        (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn")) {
+        (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
+         a.type != "found" && a.type != "research" && a.type != "production")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
-    if ((a.phase == "initial" && a.type != "checkpoint") ||
-        (a.type != "move" && (a.x != -1 || a.y != -1)) ||
-        ((a.type == "checkpoint" || a.type == "end_turn") ? a.unit != -1 : a.unit < 0) ||
-        (a.type == "checkpoint" ? (a.checkpoint.empty() || a.checkpoint.size() > 48 || a.checkpoint.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos) : a.checkpoint != "-")) {
+    bool parameters = false;
+    if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
+    else if (a.type == "production") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "BUILDING_");
+    else parameters = (a.type == "move" || (a.x == -1 && a.y == -1)) &&
+        ((a.type == "checkpoint" || a.type == "end_turn") ? a.unit == -1 : a.unit >= 0) &&
+        (a.type == "checkpoint" ? (!a.checkpoint.empty() && a.checkpoint.size() <= 48 && a.checkpoint.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_") == std::string::npos) : a.checkpoint == "-");
+    if (!parameters || (a.phase == "initial" && a.type != "checkpoint")) {
         err = "invalid action parameters"; return false;
     }
     if (a.phase == "initial" && humanPhase) { err = "initial phase after human activation"; return false; }
     if (a.type == "checkpoint") {
         if (a.checkpoint == "initial" || a.checkpoint == "final" || a.checkpoint == "after_command" || a.checkpoint == "loaded" || a.checkpoint == "post_load" || a.checkpoint.compare(0, 5, "step_") == 0) { err = "reserved checkpoint name"; return false; }
         for (size_t i = 0; i < history.size(); ++i)
-            if (history[i].checkpoint == a.checkpoint) { err = "duplicate checkpoint"; return false; }
+                if (history[i].type == "checkpoint" && history[i].checkpoint == a.checkpoint) { err = "duplicate checkpoint"; return false; }
     }
+    return true;
+}
+
+static int actionInfo(ICvGameContext1* ctx, const Action& a) {
+    int id = ctx->GetInfoTypeForString(a.checkpoint.c_str(), true);
+    if (id < 0) return -1;
+    std::string type;
+    if (a.type == "research") {
+        if (id >= ctx->GetNumTechInfos()) return -1;
+        ICvTechInfo1* info = ctx->GetTechInfo((TechTypes)id);
+        if (info) { type = info->GetType(); info->Destroy(); }
+    } else {
+        if (id >= ctx->GetNumBuildingInfos()) return -1;
+        ICvBuildingInfo1* info = ctx->GetBuildingInfo((BuildingTypes)id);
+        if (info) { type = info->GetType(); info->Destroy(); }
+    }
+    return type == a.checkpoint ? id : -1;
+}
+
+// The batch action file can name the new city by its exact coordinates. Live requests must carry its ID.
+static bool resolveActionCity(ICvGameContext1* ctx, Action& a, std::string& err) {
+    if (a.type != "production" || a.unit != -1) return true;
+    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)a.player);
+    int it = 0, matches = 0;
+    for (ICvCity1* city = player->FirstCity(&it); city; city = player->NextCity(&it)) {
+        if (city->GetOwner() == a.player && city->GetX() == a.x && city->GetY() == a.y) { a.unit = city->GetID(); ++matches; }
+        city->Destroy();
+    }
+    player->Destroy();
+    if (matches != 1) { err = "production requires exactly one owned city at the requested coordinates"; return false; }
     return true;
 }
 
@@ -39,6 +78,7 @@ static bool readActions(const char* path, std::vector<Action>& actions, std::str
     while (std::getline(f, line)) {
         Action a;
         if (!parseAction(line, int(actions.size()) + 1, humanPhase, actions, a, err)) return false;
+        if (a.type == "production" && a.unit != -1) { err = "batch production requires coordinate selector (unit -1)"; return false; }
         humanPhase = humanPhase || a.phase == "human_active";
         actions.push_back(a);
     }
@@ -46,8 +86,7 @@ static bool readActions(const char* path, std::vector<Action>& actions, std::str
     return true;
 }
 
-// Preflight does not call Game::Update or dispatch a mission. UpdateTestEndTurn refreshes
-// the engine's UI readiness, but cannot advance the game turn.
+// Preflight reads readiness at the last accepted action boundary; a rejection must not refresh caches.
 static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& err, bool singleStep = false) {
     ICvGame1* game = ctx->GetGame();
     if (game->GetGameTurn() != a.turn || game->GetActivePlayer() != a.player) {
@@ -57,9 +96,31 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
     if (a.phase == "human_active" && (!pl->IsHuman() || !pl->IsTurnActive())) {
         err = "action phase is not human_active"; return false;
     }
-    if (a.type == "move" || a.type == "skip") {
+    std::string lp = "Players[" + num(a.player) + "]";
+    if (a.type == "research" || a.type == "production") {
+        int id = actionInfo(ctx, a), allowed = 0;
+        if (id < 0) { err = "unknown technology/building type"; return false; }
+        std::string predicate;
+        if (a.type == "research") predicate = lp + ":GetCurrentResearch()==-1 and " + lp + ":GetNumFreeTechs()==0 and " + lp + ":CanResearch(" + num(id) + ",0)";
+        else {
+            ICvCity1* city = a.unit < 0 ? NULL : pl->GetCity(a.unit);
+            if (!city || city->GetOwner() != a.player || city->GetX() != a.x || city->GetY() != a.y) { err = "production city missing, foreign, or coordinates mismatch"; return false; }
+            std::string lc = lp + ":GetCityByID(" + num(a.unit) + ")";
+            predicate = lc + ":GetOrderQueueLength()==0 and " + lc + ":CanConstruct(" + num(id) + ",0,0,0,0)";
+            city->Destroy();
+        }
+        if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
+        if (!allowed) { err = "research/production command not applicable"; return false; }
+    }
+    if (a.type == "move" || a.type == "skip" || a.type == "found") {
         ICvUnit1* u = pl->GetUnit(a.unit);
         if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
+        if (a.type == "found") {
+            int allowed = 0;
+            if (!readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanFound(Map.GetPlot(" + num(u->GetX()) + "," + num(u->GetY()) + "),0)", allowed) || !allowed) {
+                err = "found command not applicable"; return false;
+            }
+        }
         if (a.type == "move") {
             if (a.x < 0 || a.y < 0 || a.x >= ctx->GetMap()->GetGridWidth() || a.y >= ctx->GetMap()->GetGridHeight()) {
                 err = "move destination not applicable: outside map"; return false;
@@ -76,8 +137,11 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         }
     }
     if (a.type == "end_turn") {
-        game->UpdateTestEndTurn();
-        if (!engine.ui.endTurn) { err = "end_turn is not applicable: orders or another choice are still required"; return false; }
+        int blocking = -1;
+        if (!readOnlyScalar(engine.script.state(), lp + ":GetEndTurnBlockingType()", blocking)) { err = "cannot observe end-turn readiness"; return false; }
+        if (!engine.ui.endTurn || blocking != -1) {
+            err = "end_turn is not applicable: orders or another choice are still required (blocking=" + num(blocking) + ")"; return false;
+        }
     }
     return g.errMsg.empty();
 }
@@ -90,32 +154,56 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (!snapshot(ctx, a.checkpoint.c_str())) { err = "checkpoint write failed"; return false; }
     } else if (a.type == "end_turn") {
         if (!playTurn(ctx, engine, err, false)) return false;
+    } else if (a.type == "research" || a.type == "production") {
+        int id = actionInfo(ctx, a);
+        std::string params = a.type == "research" ? "{\"tech\":" + jstr(a.checkpoint) + "}" :
+            "{\"city\":" + num(a.unit) + ",\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"building\":" + jstr(a.checkpoint) + "}";
+        if (!journal(ctx, a.phase.c_str(), a.player, -1, a.type.c_str(), params)) return false;
+        if (a.type == "research") ctx->GetNetMessageHandler()->ResponseResearch((PlayerTypes)a.player, (TechTypes)id, 0, false);
+        else ctx->GetNetMessageHandler()->ResponseCityPushOrder((PlayerTypes)a.player, a.unit, ORDER_CONSTRUCT, id, false, true, true);
+        engine.update(game);
+        int selected = -1;
+        std::string lp = "Players[" + num(a.player) + "]";
+        std::string getter = a.type == "research" ? lp + ":GetCurrentResearch()" : lp + ":GetCityByID(" + num(a.unit) + "):GetProductionBuilding()";
+        if (!readOnlyScalar(engine.script.state(), getter, selected) || selected != id) { err = "choice was not applied by VP"; return false; }
     } else {
         ICvUnit1* u = pl->GetUnit(a.unit);
-        int before = u->MovesLeft();
+        int before = u->MovesLeft(), x0 = u->GetX(), y0 = u->GetY(), cityCount = pl->GetNumCities();
         if (!journal(ctx, a.phase.c_str(), a.player, a.unit, a.type.c_str(), a.type == "move" ? "{\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + "}" : "{}")) return false;
         ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player, a.unit,
-            (MissionTypes)infoType(ctx, a.type == "move" ? "MISSION_MOVE_TO" : "MISSION_SKIP"), a.x, a.y, 0, false);
+            (MissionTypes)infoType(ctx, a.type == "move" ? "MISSION_MOVE_TO" : a.type == "found" ? "MISSION_FOUND" : "MISSION_SKIP"), a.x, a.y, 0, false);
         // One frame between GUI actions, then only drain a real busy mission.
-        game->Update();
-        for (int frame = 0; frame < 200 && pl->GetUnit(a.unit) && pl->GetUnit(a.unit)->IsBusy(); ++frame) game->Update();
+        engine.update(game);
+        for (int frame = 0; frame < 200 && pl->GetUnit(a.unit) && pl->GetUnit(a.unit)->IsBusy(); ++frame) engine.update(game);
         u = pl->GetUnit(a.unit);
+        if (a.type == "found") {
+            int it = 0, matches = 0;
+            for (ICvCity1* city = pl->FirstCity(&it); city; city = pl->NextCity(&it)) {
+                matches += city->GetOwner() == a.player && city->GetX() == x0 && city->GetY() == y0;
+                city->Destroy();
+            }
+            if (u || pl->GetNumCities() != cityCount + 1 || matches != 1) { err = "found did not consume the unit and create the requested city"; return false; }
+            if (g.movedUnit == a.unit) { g.movedUnit = -1; g.movesAfterCommand = -1; }
+            game->UpdateTestEndTurn();
+            return true;
+        }
         if (!u || u->IsBusy()) { err = "unit missing or busy after command"; return false; }
         if (a.type == "skip" && u->ReadyToSelect()) { err = "skip did not put unit on hold"; return false; }
         if (a.type == "move" && (u->GetX() != a.x || u->GetY() != a.y || u->MovesLeft() >= before)) { err = "move did not reach requested plot and spend moves"; return false; }
         if (a.type == "move") { g.movedUnit = a.unit; g.movesAfterCommand = u->MovesLeft(); }
     }
+    if (a.type != "checkpoint") game->UpdateTestEndTurn();
     return true;
 }
 
 static bool runActions(ICvGameContext1* ctx, Engine& engine, const std::vector<Action>& actions, std::string& err) {
     for (size_t i = 0; i < actions.size(); ++i) {
-        const Action& a = actions[i];
+        Action a = actions[i];
         stageBegin(a.type == "end_turn" ? "turn" : "command");
         if (ctx->GetGame()->GetGameTurn() != a.turn || ctx->GetGame()->GetActivePlayer() != a.player)
             return stageEnd(false, "action " + num(a.seq) + ": wrong turn or active player");
-        if (a.phase == "human_active" && !activateHuman(ctx, err)) return stageEnd(false, err);
-        bool ok = checkAction(ctx, engine, a, err) && executeAction(ctx, engine, a, err);
+        if (a.phase == "human_active" && !activateHuman(ctx, engine, err)) return stageEnd(false, err);
+        bool ok = resolveActionCity(ctx, a, err) && checkAction(ctx, engine, a, err) && executeAction(ctx, engine, a, err);
         if (!stageEnd(ok, err)) return false;
     }
     stageBegin("command");

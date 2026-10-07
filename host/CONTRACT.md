@@ -105,6 +105,26 @@ This avoids reimplementing SQLite backup, fixture hashes or conformance comparis
 
 ## Fixed actions and post-load lifecycle (P1.5)
 
+P2.1 adds `found` (settler unit, empty parameters), `research` (`TECH_*`, no unit), and
+`production` (`BUILDING_*`, exact city coordinates). All require `human_active`.
+The nine-token file uses `unit=-1 x y BUILDING_*`; live stdio supplies the acknowledged city ID
+in that unit slot. Journal production uses top-level `unit=-1` and `{city,x,y,building}`.
+Research/production require an empty selection/queue and current VP availability. Free-tech awards,
+queue editing, units/projects/process selection and arbitrary city management are unsupported.
+Dispatch uses `MISSION_FOUND`, `ResponseResearch(...,0,false)` and
+`ResponseCityPushOrder(...,ORDER_CONSTRUCT,...,false,true,true)`; getters verify the result.
+
+The gameplay SQL connection attaches the private localization copy: VP's `GetDiploResponse`
+joins `Diplomacy_Responses` and `Language_en_US`. No rows or installed databases are edited.
+`--intro-greeting close|reject` defaults to reject. The opt-in closes only DEFAULT_ROOT + INTRO +
+data -1, records `events.jsonl`, then calls the active player's `ActiveDiplomacyRequestComplete`
+after the frame returns. It implements the fixed greeting Back action without selecting a deal or
+answer. Other diplomatic states fail. Equivalence to the original EXE's UI bridge is not verified.
+`IsPolicyNotificationSeen`/setter retain state; they do not silently dismiss a policy requirement.
+
+The city experiment pins localization as well as gameplay/DLL/map, and declares `intro_greeting=close`.
+Economy v1 is additive to snapshot v2; exact coverage/idle-vs-missing rules are in diagnostics.md.
+
 `--actions <file>` uses the strict nine-column protocol in `stand/README.md`, with `--command none`
 and no `--turns`. Unknown fields, phases, units, wrong turns and inapplicable commands fail; there are
 no implicit skips. Mutations use `ResponsePushMission` or `Game.DoControl(CONTROL_ENDTURN)` on the

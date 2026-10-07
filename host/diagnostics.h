@@ -88,6 +88,86 @@ static std::string diagnosticLua(lua_State* L, const std::string& expression, co
     return ok ? coverage.seen(path, value) : coverage.absent(path, "read-only Lua getter unavailable or returned an unsupported value");
 }
 
+// Read one scalar through a public Lua getter, without leaving stack values behind.
+static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value) {
+    if (!L) return false;
+    int top = lua_gettop(L);
+    std::string script = "return " + expression;
+    bool ok = luaL_loadbuffer(L, script.data(), script.size(), "observation") == 0 && lua_pcall(L, 0, 1, 0) == 0;
+    if (ok && lua_type(L, -1) == LUA_TBOOLEAN) value = lua_toboolean(L, -1);
+    else if (ok && lua_type(L, -1) == LUA_TNUMBER) value = lua_tointeger(L, -1);
+    else ok = false;
+    lua_settop(L, top);
+    return ok;
+}
+
+template<class T> static std::string diagnosticType(T* info) {
+    if (!info) return "null";
+    std::string result = jstr(info->GetType()); info->Destroy(); return result;
+}
+
+// Additive, versioned economy projection. Only living human players; not a player-safe observation API.
+static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+    std::string out = "{\"version\":1,\"players\":["; bool first = true;
+    ICvGame1* game = ctx->GetGame();
+    coverage.seen("diagnostics.economy.version", "");
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
+        if (!player->IsAlive() || !player->IsHuman()) { player->Destroy(); continue; }
+        std::string base = "diagnostics.economy.players[id=" + num(p) + "]", lp = "Players[" + num(p) + "]";
+        out += std::string(first ? "" : ",") + "{\"id\":" + num(p);
+        out += ",\"blocking_type\":" + diagnosticLua(L, lp + ":GetEndTurnBlockingType()", base + ".blocking_type", coverage);
+        int tech = -1;
+        out += ",\"research\":";
+        if (!readOnlyScalar(L, lp + ":GetCurrentResearch()", tech)) out += coverage.absent(base + ".research", "GetCurrentResearch unavailable");
+        else {
+            out += "{\"id\":" + num(tech) + ",\"type\":" + (tech < 0 ? "null" : diagnosticType(ctx->GetTechInfo((TechTypes)tech)));
+            out += ",\"progress100\":" + (tech < 0 ? "null" : diagnosticLua(L, lp + ":GetResearchProgressTimes100(" + num(tech) + ")", base + ".research.progress100", coverage));
+            out += ",\"cost\":" + (tech < 0 ? "null" : diagnosticLua(L, lp + ":GetResearchCost(" + num(tech) + ")", base + ".research.cost", coverage)) + "}";
+            coverage.seen(base + ".research.id", ""); coverage.seen(base + ".research.type", "");
+        }
+        ICvTeam1* team = ctx->GetTeam(player->GetTeam());
+        std::vector<TechTypes> techs(ctx->GetNumTechInfos());
+        int count = techs.empty() ? 0 : team->GetTechs(&techs[0], (unsigned)techs.size());
+        out += ",\"known_techs\":[";
+        for (int t = 0; t < count; ++t) out += std::string(t ? "," : "") + diagnosticType(ctx->GetTechInfo(techs[t]));
+        team->Destroy(); coverage.seen(base + ".known_techs", "");
+        out += "],\"cities\":[";
+        std::map<int, ICvCity1*> cities; int it = 0;
+        for (ICvCity1* city = player->FirstCity(&it); city; city = player->NextCity(&it)) cities[city->GetID()] = city;
+        for (std::map<int, ICvCity1*>::iterator c = cities.begin(); c != cities.end(); ++c) {
+            ICvCity1* city = c->second;
+            std::string path = base + ".cities[id=" + num(c->first) + "]", lc = lp + ":GetCityByID(" + num(c->first) + ")";
+            out += std::string(c == cities.begin() ? "" : ",") + "{\"id\":" + num(c->first) + ",\"owner\":" + num(city->GetOwner());
+            out += ",\"x\":" + num(city->GetX()) + ",\"y\":" + num(city->GetY()) + ",\"production\":";
+            int building = -1, unit = -1, project = -1, process = -1;
+            bool known = readOnlyScalar(L, lc + ":GetProductionBuilding()", building) && readOnlyScalar(L, lc + ":GetProductionUnit()", unit)
+                && readOnlyScalar(L, lc + ":GetProductionProject()", project) && readOnlyScalar(L, lc + ":GetProductionProcess()", process);
+            if (!known || project >= 0 || process >= 0) out += coverage.absent(path + ".production", "production getter unavailable or unobserved project/process");
+            else {
+                int id = building >= 0 ? building : unit;
+                out += "{\"kind\":" + jstr(building >= 0 ? "building" : unit >= 0 ? "unit" : "none") + ",\"id\":" + num(id);
+                out += ",\"type\":" + (building >= 0 ? diagnosticType(ctx->GetBuildingInfo((BuildingTypes)building)) : unit >= 0 ? diagnosticType(ctx->GetUnitInfo((UnitTypes)unit)) : "null");
+                out += ",\"progress100\":" + (id < 0 ? "null" : diagnosticLua(L, lc + ":GetProductionTimes100()", path + ".production.progress100", coverage));
+                out += ",\"cost\":" + (id < 0 ? "null" : diagnosticLua(L, lc + ":GetProductionNeeded()", path + ".production.cost", coverage)) + "}";
+                coverage.seen(path + ".production.kind", ""); coverage.seen(path + ".production.id", ""); coverage.seen(path + ".production.type", "");
+            }
+            std::string buildings = "["; bool firstBuilding = true, allKnown = true;
+            for (int b = 0; b < ctx->GetNumBuildingInfos(); ++b) {
+                int amount = 0;
+                if (!readOnlyScalar(L, lc + ":GetNumBuilding(" + num(b) + ")", amount)) { allKnown = false; break; }
+                if (amount > 0) { buildings += std::string(firstBuilding ? "" : ",") + diagnosticType(ctx->GetBuildingInfo((BuildingTypes)b)); firstBuilding = false; }
+            }
+            out += ",\"built_buildings\":" + (allKnown ? coverage.seen(path + ".built_buildings", buildings + "]") : coverage.absent(path + ".built_buildings", "GetNumBuilding unavailable")) + "}";
+            coverage.seen(path + ".id", ""); coverage.seen(path + ".owner", ""); coverage.seen(path + ".x", ""); coverage.seen(path + ".y", "");
+            city->Destroy();
+        }
+        out += "]}"; coverage.seen(base + ".id", ""); player->Destroy(); first = false;
+    }
+    game->Destroy();
+    return out + "]}";
+}
+
 static std::string diagnosticOptions(ICvGameContext1* ctx, DiagnosticCoverage& coverage) {
     ICvPreGame1* pre = ctx->GetPreGame();
     if (!pre) return coverage.absent("diagnostics.options", "ICvPreGame1 unavailable");
@@ -212,6 +292,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L) {
     }
     out += "]";
     out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
+    out += ", \"economy\": " + diagnosticEconomy(ctx, L, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");

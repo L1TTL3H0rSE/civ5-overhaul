@@ -15,6 +15,28 @@ Source references below are relative to `vp-src/`, inspected at source HEAD
 `dcb33a654cd9e8efb038a0733b4025e19cbcd8ba`. Line numbers identify the inspected source, not an ABI
 guarantee for other DLLs. DLL/build hashes in the run manifest remain the identity evidence.
 
+## Human economy v1 (P2.1)
+
+The additive `diagnostics.economy.version=1` covers living humans, in player/ID order.
+`players` contains `id`, `blocking_type`, `known_techs`, `research`, and `cities`.
+Research is `{id,type,progress100,cost}`; each city has `{id,owner,x,y,production,built_buildings}`,
+with production `{kind,id,type,progress100,cost}`. Progress is hundredths; cost is whole points.
+Idle is an observed `id=-1`, null type/progress/cost (production kind `none`), not a missing getter.
+Unavailable getters and unsupported project/process production have explicit coverage gaps.
+
+Sources: `CvLuaPlayer::{lGetCurrentResearch,lGetResearchProgressTimes100,lGetResearchCost,
+lGetEndTurnBlockingType}`, `CvDllTeam::GetTechs`, and `CvLuaCity` production/GetNumBuilding getters.
+Info type strings come from the matching `ICv*Info::GetType`; city identity is read through ICvCity.
+No diagnostic setter, generator call, yield calculation or AI evaluation is used.
+Blocking is VP's cached enum: the host refreshes `UpdateTestEndTurn` at startup/accepted action
+boundaries, outside snapshots and rejected-command preflight. Automatic end-turn remains disabled.
+
+This is not full city/economy coverage: yields, queue tails, AI city production, project/process
+production, policy choices and UI policy-notification state are not projected. Building lists record
+presence, not all building counters. Completion must be observed in known_techs/built_buildings;
+it never permits a missing/malformed selection record. These fields stay compared, including idle nulls.
+Full-versus-final-only observation and batch-versus-session controls are recorded in the P2.1 evidence.
+
 ## RNG inventory and limits
 
 | Stream or mechanism | Observation and exact source |
