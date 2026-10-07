@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -43,15 +44,18 @@ class Refused(Exception):
     """The stand will not start a run (bad or unsafe input); nothing was executed."""
 
 
-def required_stages(scenario, turns=0, command=None):
+def required_stages(scenario, turns=0, command=None, actions=None):
     if scenario == 'init':
         return ['init', 'teardown']
+    if actions is not None:
+        return (['init', 'load' if scenario == 'load' else 'create', 'validate', 'command']
+                + (['turn'] if any(c['type'] == 'end_turn' for c in actions) else []) + ['snapshot', 'teardown'])
     command = command or ('move' if turns > 0 else 'none')         # the host's default (CONTRACT.md)
     return (['init', 'load' if scenario == 'load' else 'create', 'validate'] + (['command'] if command != 'none' else [])
             + (['turn'] if turns > 0 else []) + ['snapshot', 'teardown'])
 
 
-def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=None, run_dir=None):
+def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=None, run_dir=None, actions=None):
     """(verdict, reasons). result is the parsed result.json or None. Verdicts: PASS FAIL CRASH TIMEOUT USAGE INCONSISTENT."""
     if exit_code == 3 and not timed_out:
         return ('USAGE', []) if result is None else ('INCONSISTENT', ['exit 3 (usage) after result.json was written'])
@@ -75,7 +79,7 @@ def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=
     if result.get('injected') != inject:
         bad.append(f'injected {result.get("injected")!r} but the runner asked for {inject!r}')
     if verdict == 'PASS':
-        need = required_stages(scenario, turns, command)
+        need = required_stages(scenario, turns, command, actions)
         if status != 'pass':
             bad.append(f'exit 0 but status {status!r}')
         bad += [f'required stage {s} is {stages.get(s, "absent")}' for s in need if stages.get(s) != 'pass']
@@ -84,7 +88,7 @@ def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=
             bad.append(f'injected fault {inject!r} but the run passed')
         if 'snapshot' in need:
             snaps = result.get('snapshots') or []
-            want = ['snap_initial.json'] + (['snap_after_command.json'] if 'command' in need else []) + ['snap_final.json']
+            want = snapshot_names(actions) if actions is not None else ['snap_initial.json'] + (['snap_after_command.json'] if 'command' in need else []) + ['snap_final.json']
             bad += [f'required snapshot {s} not listed' for s in want if s not in snaps]
             bad += [f'{s} listed but not written' for s in snaps if run_dir and not os.path.isfile(os.path.join(run_dir, s))]
     elif verdict == 'FAIL':
@@ -95,6 +99,137 @@ def judge(result, exit_code, timed_out, scenario, turns=0, command=None, inject=
         if not result.get('error'):
             bad.append('status fail but error is null')
     return ('INCONSISTENT', bad + why) if bad else (verdict, why)
+
+
+def exact_keys(value, keys, where):
+    if not isinstance(value, dict) or set(value) != set(keys.split()):
+        raise Refused(f'{where}: expected exactly fields {keys}; got {list(value) if isinstance(value, dict) else type(value).__name__}')
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise Refused(f'duplicate JSON field {key}')
+        obj[key] = value
+    return obj
+
+
+def snapshot_names(actions):
+    return ['snap_initial.json'] + [f'snap_{c["params"]["name"]}.json' for c in actions if c['type'] == 'checkpoint'] + ['snap_final.json']
+
+
+def read_experiment(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            exp = json.load(f, object_pairs_hook=unique_object)
+    except (OSError, ValueError) as e:
+        raise Refused(f'experiment {path}: {e}') from e
+    exact_keys(exp, 'version name mode fixture environment repeat seed actions conformance', 'experiment')
+    if type(exp['version']) is not int or exp['version'] != 1 or exp['mode'] not in ('load', 'new'):
+        raise Refused('experiment requires version 1 and mode load|new')
+    if not isinstance(exp['name'], str) or not re.fullmatch(r'[a-z0-9_-]+', exp['name']):
+        raise Refused('experiment name must contain only lowercase letters, numbers, _ or -')
+    if type(exp['repeat']) is not int or exp['repeat'] != 3 or type(exp['seed']) is not int or not 0 <= exp['seed'] <= 2147483647:
+        raise Refused('experiment requires repeat=3 and an integer seed in 0..2147483647')
+    fixture = exp['fixture']
+    exact_keys(fixture, 'kind path sha256', 'fixture')
+    if fixture['kind'] != ('save' if exp['mode'] == 'load' else 'map') or not isinstance(fixture['path'], str) or not fixture['path']:
+        raise Refused('fixture kind must match mode and path must be nonempty')
+    exact_keys(exp['environment'], 'dll_sha256 db_sha256', 'environment')
+    for label, digest in [('fixture.sha256', fixture['sha256']), *exp['environment'].items()]:
+        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise Refused(f'{label}: full lowercase SHA256 required')
+    if not isinstance(exp['actions'], list) or not exp['actions']:
+        raise Refused('actions must be a nonempty list')
+    names = {'initial', 'final'}
+    turn, human_phase = None, False
+    for seq, c in enumerate(exp['actions'], 1):
+        exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
+        if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
+            raise Refused(f'action {seq}: invalid seq/turn/player/unit')
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn'):
+            raise Refused(f'action {seq}: unknown phase/type')
+        if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
+            raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
+        human_phase |= c['phase'] == 'human_active'
+        if turn is not None and c['turn'] != turn:
+            raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
+        turn = c['turn'] + (c['type'] == 'end_turn')
+        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name'}.get(c['type'], ''), f'action {seq} params')
+        if c['type'] in ('move', 'skip'):
+            if c['unit'] < 0:
+                raise Refused(f'action {seq}: a concrete unit ID is required')
+        elif c['unit'] != -1:
+            raise Refused(f'action {seq}: unit must be -1')
+        if c['type'] == 'move' and any(type(v) is not int or v < 0 for v in c['params'].values()):
+            raise Refused(f'action {seq}: coordinates must be nonnegative integers')
+        if c['type'] == 'checkpoint':
+            name = c['params']['name']
+            if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]+', name) or name in names:
+                raise Refused(f'action {seq}: invalid or duplicate checkpoint name')
+            names.add(name)
+    conformance = exp['conformance']
+    exact_keys(conformance, 'required checkpoints required_fields', 'conformance')
+    if type(conformance['required']) is not bool:
+        raise Refused('conformance.required must be boolean')
+    for key in ('checkpoints', 'required_fields'):
+        vals = conformance[key]
+        if not isinstance(vals, list) or not vals or any(not isinstance(v, str) or not v for v in vals) or len(set(vals)) != len(vals):
+            raise Refused(f'conformance.{key} must be a nonempty list of unique strings')
+    if set(conformance['checkpoints']) - names:
+        raise Refused('conformance requests an unknown checkpoint')
+    return exp
+
+
+def action_text(actions):
+    lines = []
+    for c in actions:
+        p = c['params']
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), p.get('name', '-'))))
+    return '\n'.join(lines) + '\n'
+
+
+def prepare_experiment(a):
+    a.experiment_data = None
+    if not a.experiment:
+        a.repeat = 1 if a.repeat is None else a.repeat
+        return
+    exp = read_experiment(a.experiment)
+    if a.turns is not None or a.command is not None or a.seed is not None or a.inject is not None:
+        raise Refused('--experiment owns turns, command, seed and injection; do not override them')
+    if a.repeat is not None and a.repeat != exp['repeat']:
+        raise Refused('--experiment requires exactly three repetitions')
+    a.experiment_data, a.scenario, a.repeat, a.seed = exp, exp['mode'], exp['repeat'], exp['seed']
+    kind = exp['fixture']['kind']
+    if getattr(a, 'map' if kind == 'save' else 'save') is not None:
+        raise Refused('fixture override does not match experiment mode')
+    path = getattr(a, kind) or os.path.join(os.path.dirname(os.path.abspath(a.experiment)), exp['fixture']['path'])
+    setattr(a, kind, os.path.abspath(path))
+    for label, path, expected in ((kind, path, exp['fixture']['sha256']), ('dll', a.dll, exp['environment']['dll_sha256']), ('db', a.db_source, exp['environment']['db_sha256'])):
+        if not os.path.isfile(path) or sha256(path) != expected:
+            raise Refused(f'{label}: input SHA256 does not match experiment ({expected})')
+
+
+def check_experiment_run(run_dir, exp):
+    """Execution evidence is independent from reference conformance and repeatability."""
+    problems = []
+    try:
+        with open(os.path.join(run_dir, 'commands.jsonl'), encoding='utf-8') as f:
+            journal = [json.loads(line) for line in f]
+        diff = snapdiff.first_diff(exp['actions'], journal)
+        if diff:
+            problems.append('command journal: ' + snapdiff.describe(diff))
+    except (OSError, ValueError) as e:
+        problems.append(f'command journal: {e}')
+    for name in snapshot_names(exp['actions']):
+        try:
+            snap = snapdiff.load(os.path.join(run_dir, name))
+            if type(snap.get('version')) is not int or snap['version'] != 2:
+                problems.append(f'{name}: snapshot version 2 required')
+        except (OSError, ValueError, AttributeError) as e:
+            problems.append(f'{name}: {e}')
+    return problems
 
 
 def sha256(path):
@@ -174,7 +309,8 @@ def kill_tree(proc):
 
 
 def run_once(a, n, stamp, git, defines):
-    run_dir = make_run_dir(a.runs_dir, f'{stamp}-{a.scenario}-{n}')
+    exp = a.experiment_data
+    run_dir = make_run_dir(a.runs_dir, f'{stamp}-{exp["name"] if exp else a.scenario}-{n}')
     db, text = os.path.join(run_dir, 'gameplay.db'), os.path.join(run_dir, 'localization.db')
     sqlite_copy(a.db_source, db)
     sqlite_copy(a.text_source, text)
@@ -197,14 +333,32 @@ def run_once(a, n, stamp, git, defines):
             shutil.copy2(src, dst)
         cmd += [f'--{key}', dst]
         inputs[key] = {'source': file_info(src), 'copy': file_info(dst)}
-    for key in ('turns', 'command', 'inject'):
+    for key in ('turns', 'command', 'inject', 'seed', 'post_load', 'diagnostics'):
         if getattr(a, key) is not None:
-            cmd += [f'--{key}', str(getattr(a, key))]
+            cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
+    references = {}
+    if exp:
+        with open(os.path.join(run_dir, 'experiment.json'), 'w', encoding='utf-8') as f:
+            json.dump(exp, f, indent=2)
+        actions = os.path.join(run_dir, 'actions.txt')
+        pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
+        cmd += ['--actions', actions, '--command', 'none']
+        inputs['experiment'] = file_info(os.path.abspath(a.experiment))
+        inputs['actions'] = file_info(actions)
+        if a.reference_dir:
+            os.mkdir(os.path.join(run_dir, 'reference'))
+            for checkpoint in exp['conformance']['checkpoints']:
+                name = f'snap_{checkpoint}.json'
+                src, dst = os.path.join(a.reference_dir, name), os.path.join(run_dir, 'reference', name)
+                if os.path.isfile(src):
+                    shutil.copy2(src, dst)
+                references[checkpoint] = {'source': file_info(src), 'copy': file_info(dst)}
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
                 'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': sys.argv, 'git': git,
                 'host': dict(file_info(host), fake=is_fake(host), build_defines=None if is_fake(host) else defines),
-                'inputs': inputs}
+                'inputs': inputs, 'references': references,
+                'environment': {k: os.environ.get(k) for k in ('CIV5_P15_TRACE', 'CIV5_STATE_DUMP')}}
     with open(os.path.join(run_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1)
 
@@ -234,7 +388,11 @@ def run_once(a, n, stamp, git, defines):
     if bad_json:
         verdict, why = 'INCONSISTENT', [bad_json]
     else:
-        verdict, why = judge(result, code, timed_out, a.scenario, a.turns or 0, a.command, a.inject, run_dir)
+        verdict, why = judge(result, code, timed_out, a.scenario, a.turns or 0, a.command, a.inject, run_dir, exp['actions'] if exp else None)
+    if exp and verdict == 'PASS':
+        why += check_experiment_run(run_dir, exp)
+        if why:
+            verdict = 'INCONSISTENT'
     err = (result or {}).get('error') or None
     rec = {'verdict': verdict, 'why': why, 'injected': (result or {}).get('injected') or a.inject,
            'stages': {s: v for s, v in ((result or {}).get('stages') or {}).items() if v != 'skipped'},
@@ -258,9 +416,9 @@ def line(rec):
     return ' | '.join(p for p in parts if p)
 
 
-def compare_snapshots(run_dirs):
+def compare_snapshots(run_dirs, expected_names=()):
     """(names, problems): every snap_*.json of any run must exist in all runs and equal run 1's."""
-    names = sorted({os.path.basename(f) for d in run_dirs for f in glob.glob(os.path.join(d, 'snap_*.json'))})
+    names = sorted(set(expected_names) | {os.path.basename(f) for d in run_dirs for f in glob.glob(os.path.join(d, 'snap_*.json'))})
     problems = []
     for name in names:
         files = [os.path.join(d, name) for d in run_dirs]
@@ -268,22 +426,72 @@ def compare_snapshots(run_dirs):
         if missing:
             problems += [f'{name} missing in {os.path.dirname(f)}' for f in missing]
             continue
-        base = snapdiff.load(files[0])
-        for f in files[1:]:
-            d = snapdiff.first_diff(base, snapdiff.load(f))
-            if d:
-                problems.append(f'{name} run 1 vs {os.path.basename(os.path.dirname(f))}: {snapdiff.describe(d)}')
+        try:
+            base = snapdiff.load(files[0])
+            for f in files[1:]:
+                d = snapdiff.first_diff(base, snapdiff.load(f))
+                if d:
+                    problems.append(f'{name} run 1 vs {os.path.basename(os.path.dirname(f))}: {snapdiff.describe(d)}')
+        except (OSError, ValueError) as e:
+            problems.append(f'{name}: {e}')
     return names, problems
+
+
+def assess(a, records, repeat_problems):
+    """Persist the four independent claims; execution PASS never implies conformance."""
+    exp = a.experiment_data
+    conformance_problems, coverage = [], []
+    checked = bool(exp and (exp['conformance']['required'] or a.reference_dir))
+    if exp:
+        for rec in records:
+            for checkpoint in exp['conformance']['checkpoints']:
+                name = f'snap_{checkpoint}.json'
+                actual = os.path.join(rec['run_dir'], name)
+                reference = os.path.join(rec['run_dir'], 'reference', name)
+                try:
+                    data = snapdiff.load(actual)
+                    coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, **data.get('diagnostics', {}).get('coverage', {'observed': [], 'missing': {'diagnostics.coverage': 'snapshot did not report coverage'}})})
+                except (OSError, ValueError, AttributeError) as e:
+                    coverage.append({'run_dir': rec['run_dir'], 'checkpoint': checkpoint, 'observed': [], 'missing': {'snapshot': str(e)}})
+                    if checked:
+                        conformance_problems.append(f'{actual}: {e}')
+                    continue
+                if checked:
+                    try:
+                        ref = snapdiff.load(reference)
+                        conformance_problems += [f'{actual}: {p}' for p in snapdiff.compare_required(data, ref, exp['conformance']['required_fields'])]
+                    except (OSError, ValueError) as e:
+                        conformance_problems.append(f'{reference}: {e}')
+    summary = {
+        'execution': {'status': 'PASS' if records and all(r['verdict'] == 'PASS' for r in records) else 'FAIL', 'runs': len(records)},
+        'repeatability': {'status': ('FAIL' if repeat_problems else 'PASS') if a.repeat > 1 and a.scenario != 'init' else 'NOT_CHECKED', 'problems': repeat_problems},
+        'conformance': {'status': ('FAIL' if conformance_problems else 'PASS') if checked else 'NOT_CHECKED', 'required': bool(exp and exp['conformance']['required']), 'problems': conformance_problems},
+        'coverage': {'status': 'REPORTED' if coverage else 'NOT_CHECKED', 'snapshots': coverage},
+    }
+    for rec in records:
+        rec.update(summary)
+        with open(os.path.join(rec['run_dir'], 'verdict.json'), 'w', encoding='utf-8') as f:
+            json.dump(rec, f, indent=1)
+    print(' | '.join(f'{name}={value["status"]}' for name, value in summary.items()))
+    for problem in conformance_problems:
+        print('CONFORMANCE ' + problem)
+    return summary
 
 
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('--scenario', required=True, choices=['init', 'load', 'new'])
-    p.add_argument('--repeat', type=int, default=1)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument('--scenario', choices=['init', 'load', 'new'])
+    source.add_argument('--experiment', help='strict fixed experiment JSON; requires three repetitions')
+    p.add_argument('--reference-dir', help='directory with reference snap_<checkpoint>.json files')
+    p.add_argument('--repeat', type=int)
     p.add_argument('--timeout', type=float, default=120, help='seconds per run (default 120)')
     p.add_argument('--save')
     p.add_argument('--map')
     p.add_argument('--turns', type=int)
+    p.add_argument('--seed', type=int)
+    p.add_argument('--post-load', choices=['baseline', 'score', 'layout', 'no-start'])
+    p.add_argument('--diagnostics', choices=['full', 'final'])
     p.add_argument('--command', choices=['move', 'none'])
     p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')
     for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):
@@ -300,6 +508,11 @@ def main(argv=None):
         ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002)       # SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX
     records = []
     try:
+        prepare_experiment(a)
+        if a.repeat < 1 or a.timeout <= 0:
+            raise Refused('repeat and timeout must be positive')
+        if a.reference_dir and not a.experiment_data:
+            raise Refused('--reference-dir requires --experiment')
         if not os.path.isfile(a.host):
             raise Refused(f'host {a.host} does not exist (python host/build.py)')
         check_db(a.db_source)
@@ -314,7 +527,7 @@ def main(argv=None):
     ok = all(r['verdict'] == 'PASS' for r in records)
     problems = []
     if a.repeat > 1:
-        names, problems = compare_snapshots([r['run_dir'] for r in records])
+        names, problems = compare_snapshots([r['run_dir'] for r in records], snapshot_names(a.experiment_data['actions']) if a.experiment_data else ())
         for p in problems:
             print(f'SNAPSHOT DIFF {p}')
         if names and not problems:
@@ -322,7 +535,9 @@ def main(argv=None):
         elif not names:
             print('no snapshots to compare')
         ok = ok and not problems
-    print(f'{sum(r["verdict"] == "PASS" for r in records)}/{len(records)} PASS' + ('; snapshots differ' if problems else ''))
+    summary = assess(a, records, problems)
+    ok = ok and summary['conformance']['status'] != 'FAIL'
+    print(f'{sum(r["verdict"] == "PASS" for r in records)}/{len(records)} execution PASS; overall {"PASS" if ok else "FAIL"}')
     return (0 if ok else 1), records
 
 

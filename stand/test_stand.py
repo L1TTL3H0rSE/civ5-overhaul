@@ -158,6 +158,90 @@ class RunnerOnFakeHost(unittest.TestCase):
             got = run.judge(result, code, timed_out, 'load', **kw)
             self.assertEqual(got[0], want, f'case {i}: {got}')
 
+    def experiment(self, required=False):
+        exp = {'version': 1, 'name': 'fake_fixed', 'mode': 'load', 'repeat': 3, 'seed': 12345,
+               'fixture': {'kind': 'save', 'path': self.save, 'sha256': run.sha256(self.save)},
+               'environment': {'dll_sha256': run.sha256(self.save), 'db_sha256': run.sha256(self.db)},
+               'actions': [
+                   {'seq': 1, 'turn': 0, 'phase': 'human_active', 'player': 0, 'unit': 1001, 'type': 'move', 'params': {'x': 6, 'y': 4}},
+                   {'seq': 2, 'turn': 0, 'phase': 'human_active', 'player': 0, 'unit': -1, 'type': 'checkpoint', 'params': {'name': 'after_human'}},
+                   {'seq': 3, 'turn': 0, 'phase': 'human_active', 'player': 0, 'unit': -1, 'type': 'end_turn', 'params': {}}],
+               'conformance': {'required': required, 'checkpoints': ['final'], 'required_fields': ['version', 'turn', 'players', 'diagnostics.rng.sync.seed']}}
+        path = os.path.join(self.tmp, 'experiment.json')
+        with open(path, 'w') as f:
+            json.dump(exp, f)
+        return path, exp
+
+    def test_fixed_actions_and_four_assessments(self):
+        """[FAKE HOST] fixed journal/checkpoints, 3 repeats, separate execution/reference claims."""
+        path, exp = self.experiment()
+        code, rs = self.stand('pass', '--experiment', path)
+        self.assertEqual((code, len(rs)), (0, 3))
+        self.assertEqual(run.action_text(exp['actions']).splitlines()[0], '1 0 human_active 0 1001 move 6 4 -')
+        for r in rs:
+            self.assertEqual(r['execution']['status'], 'PASS')
+            self.assertEqual(r['repeatability']['status'], 'PASS')
+            self.assertEqual(r['conformance']['status'], 'NOT_CHECKED')
+            self.assertEqual(r['coverage']['status'], 'REPORTED')
+            self.assertEqual(run.check_experiment_run(r['run_dir'], exp), [])
+            m = snapdiff.load(os.path.join(r['run_dir'], 'manifest.json'))
+            self.assertIn('--actions', m['command_line'])
+            self.assertEqual(m['inputs']['save']['source']['sha256'], exp['fixture']['sha256'])
+
+    def test_experiment_validation_before_execution(self):
+        """[FAKE HOST] unknown fields/phase/type and input mismatches cannot become another command."""
+        path, original = self.experiment()
+        edits = [lambda e: e.update(unknown=1),
+                 lambda e: e['actions'][0].update(phase='ai'),
+                 lambda e: e['actions'][0].update(type='auto_move'),
+                 lambda e: e['actions'][0]['params'].update(extra=1),
+                 lambda e: e['actions'][0].update(unit=-1),
+                 lambda e: e['fixture'].update(sha256='0' * 64),
+                 lambda e: e['actions'][1].update(turn=1)]
+        for edit in edits:
+            exp = json.loads(json.dumps(original))
+            edit(exp)
+            with open(path, 'w') as f:
+                json.dump(exp, f)
+            code, rs = self.stand('pass', '--experiment', path)
+            self.assertEqual((code, rs), (2, []), exp)
+
+    def test_experiment_host_rejection_and_journal(self):
+        """[FAKE HOST] unknown unit/inapplicable action/altered journal are failures, never substitutions."""
+        path, exp = self.experiment()
+        for behaviour, verdict in [('inapplicable', 'FAIL'), ('bad_journal', 'INCONSISTENT')]:
+            code, rs = self.stand(behaviour, '--experiment', path)
+            self.assertEqual((code, [r['verdict'] for r in rs]), (1, [verdict] * 3))
+        exp['actions'][0]['unit'] = 99999
+        with open(path, 'w') as f:
+            json.dump(exp, f)
+        code, rs = self.stand('pass', '--experiment', path)
+        self.assertEqual((code, [r['verdict'] for r in rs]), (1, ['FAIL'] * 3))
+        self.assertIn('unknown unit', rs[0]['error'])
+
+    def test_required_conformance(self):
+        """[FAKE HOST] execution PASS cannot hide absent reference, required field, or difference."""
+        path, exp = self.experiment(required=True)
+        code, rs = self.stand('pass', '--experiment', path)
+        self.assertEqual(code, 1)
+        self.assertEqual((rs[0]['execution']['status'], rs[0]['conformance']['status']), ('PASS', 'FAIL'))
+        reference = os.path.join(self.tmp, 'refs')
+        os.mkdir(reference)
+        ref = {'version': 2, 'turn': 1, 'players': [{'id': 0, 'units': [{'id': 1001, 'x': 6, 'y': 4}]}],
+               'diagnostics': {'rng': {'sync': {'seed': '12345'}}}}
+        for mode in ('equal', 'different', 'missing_reference_field', 'missing_actual_field'):
+            data = json.loads(json.dumps(ref))
+            if mode == 'different':
+                data['turn'] = 2
+            if mode == 'missing_reference_field':
+                del data['diagnostics']['rng']['sync']['seed']
+            with open(os.path.join(reference, 'snap_final.json'), 'w') as f:
+                json.dump(data, f)
+            code, rs = self.stand('missing_field' if mode == 'missing_actual_field' else 'pass', '--experiment', path, '--reference-dir', reference)
+            self.assertEqual(code, 0 if mode == 'equal' else 1, mode)
+            self.assertEqual(rs[0]['execution']['status'], 'PASS')
+            self.assertEqual(rs[0]['conformance']['status'], 'PASS' if mode == 'equal' else 'FAIL')
+
     def test_snapdiff_first_difference(self):
         """[runner only] snapdiff reports the first differing path with both values"""
         a = {'turn': 1, 'players': [{'id': 0, 'units': [{'x': 5, 'y': 4}]}, {'id': 1, 'units': [{'x': 5}]}]}

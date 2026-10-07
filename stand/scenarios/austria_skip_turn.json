@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "austria_skip_turn",
+  "mode": "load",
+  "fixture": {
+    "kind": "save",
+    "path": "../runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+    "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d"
+  },
+  "environment": {
+    "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+    "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+  },
+  "repeat": 3,
+  "seed": 12345,
+  "actions": [
+    {"seq": 1, "turn": 0, "phase": "initial", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "before_human"}},
+    {"seq": 2, "turn": 0, "phase": "human_active", "player": 0, "unit": 1001, "type": "skip", "params": {}},
+    {"seq": 3, "turn": 0, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
+    {"seq": 4, "turn": 0, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},
+    {"seq": 5, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "after_human"}},
+    {"seq": 6, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "end_turn", "params": {}}
+  ],
+  "conformance": {
+    "required": true,
+    "checkpoints": ["initial", "final"],
+    "required_fields": ["version", "turn", "game_state", "active_player", "players", "map", "diagnostics.rng.sync", "diagnostics.options", "diagnostics.ai.players", "diagnostics.teams"]
+  }
+}
