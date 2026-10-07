@@ -206,8 +206,7 @@
       "diagnostics.economy.players[id=0].cities[0].production.id",
       "diagnostics.economy.players[id=0].cities[0].built_buildings",
       "diagnostics.work.version",
-      "diagnostics.work.build",
-      "diagnostics.work.plots"
+      "diagnostics.work.build"
     ]
   }
 }

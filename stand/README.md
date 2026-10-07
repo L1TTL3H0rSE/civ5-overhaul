@@ -282,6 +282,8 @@ movement while retaining that progress and the exact BUILD mission; only this fi
 with explicit mission coverage. Each later End Turn advances work or completes the Farm. Reset progress
 without the improvement, a changed pending improvement, lost ownership, or wrong completed yields fails.
 All work, unit, economy, RNG and additional observed fields remain in snapshot comparisons.
+Nullable plot improvement types stay in exact comparisons and effect checks; only always-populated work
+metadata is listed as required original-reference fields, following the existing economy convention.
 
 ```powershell
 python -m unittest stand.test_work.WorkRunner -v

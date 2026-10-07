@@ -160,6 +160,8 @@ class WorkRunner(unittest.TestCase):
         for key in ('db_sha256', 'text_sha256'):
             self.assertEqual(exp['environment'][key], old['environment'][key])
         self.assertFalse(exp['conformance']['required'])
+        # Required-reference objects reject nested nulls; absent improvements legitimately have null types.
+        self.assertNotIn('diagnostics.work.plots', exp['conformance']['required_fields'])
         self.assertEqual(len(exp['actions']), 126)
         self.assertEqual([(c['turn'], c['params']) for c in exp['actions'] if c['type'] == 'research'],
                          [(0, dict(tech='TECH_POTTERY')), (10, dict(tech='TECH_MINING')), (20, dict(tech='TECH_ANIMAL_HUSBANDRY'))])
