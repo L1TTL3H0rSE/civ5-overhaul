@@ -1,0 +1,81 @@
+# Snapshot v2 diagnostics
+
+`diagnostics.h` adds `diagnostics(ctx, luaState)` after the host's JSON helpers. The caller sets root
+`version: 2` and includes the returned object as `diagnostics`. It observes state; it does not call RNG,
+change rules, patch serialization or change GUIDs. Every wrapper acquired here is released.
+
+The snapshot remains a projection. `diagnostics.coverage.observed` names collected fields;
+`diagnostics.coverage.missing` maps unavailable paths to reasons. Unknown values are `null`, never
+fabricated zeroes. An empty mission queue is `[]`, a known state. Teams are living teams; players are
+ever-alive slots; both and units are sorted by ID. `player_options` uses the existing sequential
+`PlayerOptionTypes` indices. Strategy fields preserve both Lua return values: grand strategy is
+`[id, turns_since_set]`; economic/military strategies are `[active_ids, corresponding_active_turns]`.
+
+Source references below are relative to `vp-src/`, inspected at source HEAD
+`dcb33a654cd9e8efb038a0733b4025e19cbcd8ba`. Line numbers identify the inspected source, not an ABI
+guarantee for other DLLs. DLL/build hashes in the run manifest remain the identity evidence.
+
+## RNG inventory and limits
+
+| Stream or mechanism | Observation and exact source |
+|---|---|
+| Gameplay `GameRng` / `CvGame::m_jonRand` | `CvDllGame.cpp:211-214` exposes it as `ICvRandom1`. `CvDllRandom.cpp:120-135` forwards `GetSeed` and const `Write`. `CvRandom.cpp:169-205` getters/serializer write seed64, calls32, resets32. `rng.sync.seed` is a decimal string to retain all 64 bits in JSON consumers. Counters require exactly 16 bytes and matching seed before/after; otherwise `null` plus missing coverage. |
+| Map `PreGameRng` / `CvGame::m_mapRand` | Named in `CvGame.cpp:136`, initialized separately at `201`, used by `getMapRandNum` at `10066` and Lua `Map.Rand` at `Lua/CvLuaMap.cpp:363-369`; fractals use it at `Lua/CvLuaFractal.cpp:99,147,168`. Serialized before sync RNG at `CvGame.cpp:10947-10948`. No state getter exposed by the host's ICv/Lua interfaces: `rng.map = null`. No guessing byte offsets or searching for coincidental seed bytes. |
+| UI `UiRng` / `CvGlobals::m_asyncRand` | Allocated at `CvGlobals.cpp:2920`; accessor at `3084`. `CvGame.cpp:10118-10123` delegates async draws to it. Not a `CvGame::Serialize` member; no public state getter: `rng.async = null`. Despite its name, consumers include `CvDealAI.cpp:6370` and `CvDiplomacyAI.cpp:41153,41174,41703`, so it is not declared irrelevant to conformance. |
+| Context `GenericRngNN` pool | Created/accessed/destroyed in `CvDllContext.cpp:1021-1055`; `CvDllInterfaces.h:777-779` has lookup by issued ID but no enumeration. Snapshot neither creates generators nor probes unknown IDs: `rng.generic = null`. |
+| Stateless derived RNG | `CvGame.cpp:10126-10174` derives results from pregame map seed, turn, per-call `CvSeeder`. `CvRandom.h:20-92` defines hash/mix operations. There is no advancing counter. Map seed is captured under `options.map_seed`, game turn at the snapshot root; per-call seed inputs require decision traces and are missing coverage. Equal sync seed cannot rule this mechanism out. |
+| Lua runtime PRNG | `lua51` is an external runtime: this source tree supplies headers/import library, not its PRNG implementation. No state getter is available. `rng.lua_math = null`; the host scenario does not execute arbitrary mod Lua. This is not a claim that its implementation or client-side use was exhaustively audited. |
+
+`CvRandom::get` (`CvRandom.cpp:94-142`) increments calls only when the requested range is at least two.
+`reset` (`86-91`) clears calls; `reseed` (`151-166`) increments resets and leaves calls unchanged.
+Thus the counters describe this implementation, not all attempted RNG API calls. Sync initialization
+uses pregame seed modulo 52319761, map uses modulo 73637381 (`CvGame.cpp:201-202`); initial option seeds
+are not current stream state. Loading with `GAMEOPTION_NEW_RANDOM_SEED` reseeds sync from `timeGetTime`
+(`CvGame.cpp:11041-11047`). The snapshot observes the option, without changing its effect.
+
+## Read-only semantic fields
+
+* Options: database game option names and effective values, stored map/custom options, speed, start era,
+  world size, game type, initial seeds. `CvPreGame.cpp:955-998` hash/enum getter only reads; the string
+  overload at `920-951` can append a default after turn zero and is intentionally avoided. Stored
+  option enumeration is read-only in `CvDllPreGame.cpp:210-250`. Enum IDs and database indices differ
+  (`CvEnums.h:1273-1274`), so option lookup uses `FStringHash(name)`.
+* AI: player leader/team/handicap, personality, research, selected strategies, unit AI type/activity and
+  head mission. Strategy Lua wrappers: `Lua/CvLuaPlayer.cpp:19362-19380,19444-19480,19530-19566`.
+  Their backing getters just read members/arrays: `CvGrandStrategyAI.cpp:1617-1637`,
+  `CvEconomicAI.cpp:409-415,438-441`, `CvMilitaryAI.cpp:448-454,477-480`.
+  Personality: `CvPlayer.cpp:34663-34666`; research queue: `CvTechClasses.cpp:1516-1531`;
+  unit getters: `CvUnit.cpp:29902,32011`; mission wrapper: `CvDllUnit.cpp:180-184`.
+* Teams: era, leader, met/war flags against every team ID, researched tech IDs. `CvDllTeam.cpp:119-138`
+  forwards relationship getters; `159-185` reads techs. `GetTechs`' capacity decreases per database
+  tech examined, so allocation uses total database tech count, not known-tech count.
+
+`AI_foundValue` is deliberately **not** called: `Lua/CvLuaPlayer.cpp:11069-11072` forwards to
+`CvPlayer::getPlotFoundValue`, which invokes lazy `updatePlotFoundValues` at `CvPlayer.cpp:51028-51036`.
+Found-value caches, full tactical/operational state and flavor state remain missing coverage. A trace
+at the actual AI decision can observe them without causing extra evaluation in the snapshot.
+
+## Comparison boundary and checks
+
+`stand/snapdiff.py` compares all semantic fields, including RNG/AI/options. It retains only the three
+previously documented raw-hash exclusions: `volatile.state_hash_game`, `volatile.state_hash_teams`,
+`volatile.state_hash_players`. New keys inside `volatile` are compared. This is a retained limitation,
+not normalization of those blocks or evidence that every ignored byte is harmless.
+
+Prior byte traces are recorded in `host/REPORT.md`, "VP serialization findings": game trade includes
+raw nested-vector data (`CvTradeClasses.h:263`, `CvTradeClasses.cpp:2402`); notification serializer reads
+extra/player fields (`CvNotifications.cpp:26-45`) not initialized by `Clear` (`64-78`); team traces
+located two varying bytes around fields serialized at `CvTeam.cpp:9245-9246`. The team observation
+does not independently establish their precise origin. **The map hash remains compared**; the new
+baseline's unexplained variation is not silently classified as noise.
+
+`compare_required(actual, reference, paths)` checks exact dotted paths, `[index]`, or `[id=N]` selectors.
+Missing/null required fields, nested nulls, and intersecting coverage gaps fail even if both inputs
+contain the same absence. Raw noisy hashes cannot be required semantic fields. Matching snapshots
+establish observed repeatability only; a matching independently obtained client reference is needed
+for conformance. Never use a second headless output as that reference.
+
+Run `python -m unittest stand.test_diagnostics -v`: six pure checks cover each RNG member, meaningful
+AI/team/option changes, exact noise boundaries, map differences, missing coverage, and path selection.
+The header passed clang-cl x86 syntax checking with current VP headers and the host build defines.
+No game or host process was run by this agent; integration/runtime validation belongs to the lead run.
