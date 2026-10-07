@@ -17,7 +17,7 @@
     {"seq": 1, "turn": 0, "phase": "human_active", "player": 0, "unit": 1001, "type": "found", "params": {}},
     {"seq": 2, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "after_found"}},
     {"seq": 3, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "research", "params": {"tech": "TECH_POTTERY"}},
-    {"seq": 4, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "production", "params": {"x": 3, "y": 4, "building": "BUILDING_MONUMENT"}},
+    {"seq": 4, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "production", "params": {"x": 3, "y": 3, "building": "BUILDING_MONUMENT"}},
     {"seq": 5, "turn": 0, "phase": "human_active", "player": 0, "unit": -1, "type": "checkpoint", "params": {"name": "after_choices"}},
     {"seq": 6, "turn": 0, "phase": "human_active", "player": 0, "unit": 1002, "type": "skip", "params": {}},
     {"seq": 7, "turn": 0, "phase": "human_active", "player": 0, "unit": 1003, "type": "skip", "params": {}},

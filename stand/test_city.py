@@ -24,7 +24,7 @@ def write_lines(path, values):
 def fake_evidence(directory, exp):
     """Synthetic city state, explicitly not engine evidence."""
     idle = dict(id=-1, type=None, progress100=None, cost=None)
-    human = dict(id=0, cities=[], units=[dict(id=i, x=3, y=4) for i in (1001, 1002, 1003)])
+    human = dict(id=0, cities=[], units=[dict(id=i, x=3, y=3) for i in (1001, 1002, 1003)])
     economy = dict(id=0, blocking_type=0, known_techs=[], research=dict(idle), cities=[])
     state = dict(version=2, turn=0, active_player=0, players=[human],
                  diagnostics=dict(economy=dict(version=1, players=[economy]),
@@ -42,8 +42,8 @@ def fake_evidence(directory, exp):
         entries.append(dict(direction='request', line='1 ' + run.action_text([outgoing]).strip()))
         if c['type'] == 'found':
             human['units'] = [u for u in human['units'] if u['id'] != 1001]
-            human['cities'].append(dict(id=42, x=3, y=4, pop=1))
-            economy['cities'].append(dict(id=42, owner=0, x=3, y=4,
+            human['cities'].append(dict(id=42, x=3, y=3, pop=1))
+            economy['cities'].append(dict(id=42, owner=0, x=3, y=3,
                 production=dict(idle, kind='none'), built_buildings=[]))
         elif c['type'] == 'research':
             economy['research'] = dict(id=7, type=c['params']['tech'], progress100=0, cost=35)
@@ -82,7 +82,7 @@ class CityRunner(unittest.TestCase):
         self.assertTrue(all(len(line.split()) == 9 for line in lines))
         self.assertEqual(lines[0], '1 0 human_active 0 1001 found -1 -1 -')
         self.assertEqual(lines[2], '3 0 human_active 0 -1 research -1 -1 TECH_POTTERY')
-        self.assertEqual(lines[3], '4 0 human_active 0 -1 production 3 4 BUILDING_MONUMENT')
+        self.assertEqual(lines[3], '4 0 human_active 0 -1 production 3 3 BUILDING_MONUMENT')
         self.assertEqual([c['unit'] for c in self.exp['actions'] if c['type'] == 'skip'], [1002, 1003] * 5)
         self.assertEqual(run.check_experiment_run(self.directory, self.exp), [])
         self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
@@ -98,11 +98,11 @@ class CityRunner(unittest.TestCase):
                     run.read_experiment(self.directory / 'bad.json')
         for index, params in [(0, {'city': 42}), (2, {'tech': 7}), (2, {'tech': 'TECH_A B'}),
                               (2, {'tech': ''}), (2, {'tech': 'BUILDING_MONUMENT'}),
-                              (3, {'x': True, 'y': 4, 'building': 'BUILDING_MONUMENT'}),
-                              (3, {'x': -1, 'y': 4, 'building': 'BUILDING_MONUMENT'}),
-                              (3, {'x': 3, 'y': 4, 'building': 15}),
-                              (3, {'x': 3, 'y': 4, 'building': 'TECH_POTTERY'}),
-                              (3, {'x': 3, 'y': 4, 'building': 'BUILDING_MONUMENT', 'city': 42})]:
+                              (3, {'x': True, 'y': 3, 'building': 'BUILDING_MONUMENT'}),
+                              (3, {'x': -1, 'y': 3, 'building': 'BUILDING_MONUMENT'}),
+                              (3, {'x': 3, 'y': 3, 'building': 15}),
+                              (3, {'x': 3, 'y': 3, 'building': 'TECH_POTTERY'}),
+                              (3, {'x': 3, 'y': 3, 'building': 'BUILDING_MONUMENT', 'city': 42})]:
             with self.subTest(params=params):
                 exp = copy.deepcopy(self.exp)
                 exp['actions'][index]['params'] = params
@@ -131,7 +131,7 @@ class CityRunner(unittest.TestCase):
         self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
         path = self.directory / 'snap_step_3.json'
         snapshot = snapdiff.load(path)
-        for cities in ([], [dict(id=43, x=3, y=4)], [dict(id=42, x=3, y=4)] * 2):
+        for cities in ([], [dict(id=43, x=3, y=3)], [dict(id=42, x=3, y=3)] * 2):
             snapshot['players'][0]['cities'] = cities
             write(path, snapshot)
             self.assertTrue(run.check_session_run(self.directory, self.exp['actions'], 1234))
@@ -156,7 +156,7 @@ class CityRunner(unittest.TestCase):
                 elif field == 'selection':
                     player['research']['type'] = value
                 elif field == 'settler':
-                    snapshot['players'][0]['units'].append(dict(id=1001, x=3, y=4))
+                    snapshot['players'][0]['units'].append(dict(id=1001, x=3, y=3))
                 elif field == 'coverage':
                     snapshot['diagnostics']['coverage']['missing']['diagnostics.economy'] = 'getter absent'
                 write(path, snapshot)
@@ -244,18 +244,18 @@ class RealCity(unittest.TestCase):
                        '0 human_active 0 1002 found -1 -1 -',
                        '0 human_active 0 -1 research -1 -1 TECH_DOES_NOT_EXIST',
                        '0 human_active 0 -1 research -1 -1 TECH_FUTURE_TECH',
-                       '0 human_active 0 99999 production 3 4 BUILDING_MONUMENT'):
+                       '0 human_active 0 99999 production 3 3 BUILDING_MONUMENT'):
             request(action, 'rejected')
         state = request('0 human_active 0 1001 found -1 -1 -', 'ok')
         city = run.production_city(state, run.read_experiment(EXPERIMENT)['actions'][3])
         for action in ('0 human_active 0 1001 found -1 -1 -',
                        f'0 human_active 0 {city} production 4 4 BUILDING_MONUMENT',
-                       f'0 human_active 0 {city} production 3 4 BUILDING_DOES_NOT_EXIST',
-                       f'0 human_active 0 {city} production 3 4 BUILDING_BARRACKS',
+                       f'0 human_active 0 {city} production 3 3 BUILDING_DOES_NOT_EXIST',
+                       f'0 human_active 0 {city} production 3 3 BUILDING_BARRACKS',
                        '0 human_active 0 -1 end_turn -1 -1 -'):
             request(action, 'rejected')
         request('0 human_active 0 -1 research -1 -1 TECH_POTTERY', 'ok')
-        request(f'0 human_active 0 {city} production 3 4 BUILDING_MONUMENT', 'ok')
+        request(f'0 human_active 0 {city} production 3 3 BUILDING_MONUMENT', 'ok')
         self.assertEqual(host.send(f'1 {seq + 1} close')['status'], 'closed')
         self.assertEqual(host.proc.wait(timeout=10), 0)
 
