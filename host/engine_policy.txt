@@ -51,4 +51,4 @@ noop engine.GameplayUnitCombat             animation event handle only; CvUnitCo
 noop engine.GameplayUnitSetDamage          model damage refresh; CvUnit::setDamage writes m_iDamage before the callback, and setupGraphical reads an existing damage value; neither waits for a response (VP dcb33a6)
 noop ui.AddMessage                        displayed notification and parent animation handle; all VP callers ignore the returned handle, while combat, technology and other state changes execute in the DLL (VP dcb33a6)
 noop ui.AddPopupText                      floating map text (including damage); CvUnit::setDamage has already stored damage before this void callback, and no VP caller waits for text completion (VP dcb33a6)
-noop ui.AddPlotMessage                    plot message handle; all four VP callers (goody, nearby enemy, resource reveal, pillage) ignore its return and apply game effects in the DLL (VP dcb33a6)
+noop ui.AddPlotMessage                    plot message handle; four direct VP callers and the Lua plot-message wrapper ignore its return and apply game effects in the DLL (VP dcb33a6)
