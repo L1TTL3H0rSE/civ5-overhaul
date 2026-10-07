@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "milestone": "P2.1",
+  "date_local": "2026-10-08",
+  "baseline": "3b2c511cd0d7464251f1c2a35566f72aaab9a447",
+  "code_sha": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+  "vp_source_sha": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+  "files": {
+    "host/out/civ5host.exe": "e0f5362184f356afefd4278a63702c411e6dc07f4b512566279a2176f172c02d",
+    "host/out/civ5host.pdb": "3095fda1ba9b5a6626e10c1e222903c6cdafa593ce736f605038f5f3a1518365",
+    "runtime/target/debug/civ5-runtime.exe": "8ec24e7bd0ff759f79cfe7ff341129e96cbdd26fb6c779eb9d5e8e5f9c95f4ef",
+    "runtime/Cargo.lock": "58fe4e0a7c2400a072e5fc38207a60115c131a6a3a20253ec02e4e4e774a6c12",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63"
+  },
+  "tests": {
+    "baseline": {
+      "count": 57,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p21-baseline/tests-before.log"
+    },
+    "full": {
+      "count": 71,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p21-baseline/tests-verified.log"
+    },
+    "critical_after_review": {
+      "count": 14,
+      "skipped": 0,
+      "status": "PASS",
+      "log": "host/work/p21-baseline/tests-city-reviewed.log"
+    },
+    "rust_fake": {
+      "groups": 13,
+      "status": "PASS",
+      "log": "host/work/p21-baseline/tests-rust-verified.log"
+    }
+  },
+  "city": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-223907-tiny_map_city_five_turns-1",
+        "stand/runs/20261007-223907-tiny_map_city_five_turns-2",
+        "stand/runs/20261007-223907-tiny_map_city_five_turns-3"
+      ],
+      "pids": [
+        13616,
+        26944,
+        19804
+      ],
+      "code": {
+        "head": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+        "dirty": false
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshot_count": 10,
+      "commands_sha256": "ccb9b1aae49c58299b710e2b6ac2bb526c830dc0b4e3d8915c8df89754a3da94",
+      "map_owned": 14,
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-223920-tiny_map_city_five_turns-1",
+        "stand/runs/20261007-223920-tiny_map_city_five_turns-2",
+        "stand/runs/20261007-223920-tiny_map_city_five_turns-3"
+      ],
+      "pids": [
+        33344,
+        26132,
+        39832
+      ],
+      "code": {
+        "head": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+        "dirty": false
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshot_count": 35,
+      "commands_sha256": "ccb9b1aae49c58299b710e2b6ac2bb526c830dc0b4e3d8915c8df89754a3da94",
+      "map_owned": 14,
+      "first_diff": null
+    },
+    "final_human_economy": {
+      "id": 0,
+      "blocking_type": 3,
+      "research": {
+        "id": 1,
+        "type": "TECH_POTTERY",
+        "progress100": 3170,
+        "cost": 63
+      },
+      "known_techs": [
+        "TECH_AGRICULTURE"
+      ],
+      "cities": [
+        {
+          "id": 1007,
+          "owner": 0,
+          "x": 3,
+          "y": 3,
+          "production": {
+            "kind": "building",
+            "id": 25,
+            "type": "BUILDING_MONUMENT",
+            "progress100": 2000,
+            "cost": 65
+          },
+          "built_buildings": [
+            "BUILDING_PALACE"
+          ]
+        }
+      ]
+    },
+    "sync_rng": {
+      "seed": "12345",
+      "call_count": 0,
+      "reset_count": 1
+    },
+    "events": [
+      {
+        "seq": 1,
+        "turn": 2,
+        "phase": "engine_callback",
+        "type": "intro_greeting",
+        "from": 1,
+        "state": 0,
+        "animation": 1,
+        "data": -1,
+        "action": "close"
+      }
+    ],
+    "batch_session_common_checkpoints_and_journals": "PASS",
+    "observer_full_final": "PASS",
+    "controls": {
+      "full": {
+        "run": "stand/runs/test-session-city-full.2",
+        "result": "pass"
+      },
+      "final": {
+        "run": "stand/runs/test-session-city-final.2",
+        "result": "pass"
+      },
+      "reject": {
+        "run": "stand/runs/test-session-city-reject.2",
+        "result": "fail"
+      },
+      "moved_settler": {
+        "run": "stand/runs/test-session-city-moved_settler.2",
+        "result": "pass"
+      },
+      "rejections": {
+        "run": "stand/runs/test-session-city-rejections.3",
+        "result": "pass"
+      }
+    }
+  },
+  "tiny": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-223701-tiny_map_move_turn-1",
+        "stand/runs/20261007-223701-tiny_map_move_turn-2",
+        "stand/runs/20261007-223701-tiny_map_move_turn-3"
+      ],
+      "pids": [
+        37844,
+        10652,
+        34264
+      ],
+      "code": {
+        "head": "a81606185273e25b4e4877299be6578408f7dab3",
+        "dirty": true
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshot_count": 5,
+      "commands_sha256": "0d0ba85b878cc429a33ff67019c7d31318f5e72ec53348351b07b2a2db86071e",
+      "map_owned": 7,
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-223713-tiny_map_move_turn-1",
+        "stand/runs/20261007-223713-tiny_map_move_turn-2",
+        "stand/runs/20261007-223713-tiny_map_move_turn-3"
+      ],
+      "pids": [
+        38528,
+        34832,
+        29140
+      ],
+      "code": {
+        "head": "a81606185273e25b4e4877299be6578408f7dab3",
+        "dirty": true
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "NOT_CHECKED",
+      "trace_repeatability": "NOT_CHECKED",
+      "snapshot_count": 12,
+      "commands_sha256": "0d0ba85b878cc429a33ff67019c7d31318f5e72ec53348351b07b2a2db86071e",
+      "map_owned": 7,
+      "first_diff": null
+    }
+  },
+  "austria": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261007-223959-austria_skip_turn-1",
+        "stand/runs/20261007-223959-austria_skip_turn-2",
+        "stand/runs/20261007-223959-austria_skip_turn-3"
+      ],
+      "pids": [
+        15712,
+        26136,
+        30752
+      ],
+      "code": {
+        "head": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+        "dirty": false
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "PASS",
+      "trace_repeatability": "PASS",
+      "snapshot_count": 7,
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079",
+      "map_owned": 28,
+      "first_diff": null,
+      "exit_code": 0
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261007-224014-austria_skip_turn-1",
+        "stand/runs/20261007-224014-austria_skip_turn-2",
+        "stand/runs/20261007-224014-austria_skip_turn-3"
+      ],
+      "pids": [
+        29576,
+        32400,
+        38180
+      ],
+      "code": {
+        "head": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+        "dirty": false
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "PASS",
+      "trace_repeatability": "PASS",
+      "snapshot_count": 13,
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079",
+      "map_owned": 28,
+      "first_diff": null,
+      "exit_code": 0
+    },
+    "reverse": {
+      "runs": [
+        "stand/runs/20261007-224030-austria_skip_turn-1",
+        "stand/runs/20261007-224030-austria_skip_turn-2",
+        "stand/runs/20261007-224030-austria_skip_turn-3"
+      ],
+      "pids": [
+        23892,
+        34000,
+        39732
+      ],
+      "code": {
+        "head": "40993878fcda2ddb9b0a144ed452a75a8e2af941",
+        "dirty": false
+      },
+      "execution": "PASS",
+      "repeatability": "PASS",
+      "conformance": "FAIL",
+      "trace_repeatability": "PASS",
+      "snapshot_count": 13,
+      "commands_sha256": "3e9614f97f2bf44b93b92fb2775f8063ca0e3a39271721d6a597116c776c0079",
+      "map_owned": 35,
+      "first_diff": {
+        "area": "snapshot_conformance",
+        "checkpoint": "snap_final.json",
+        "path": "players[1].cities[0]",
+        "left": {
+          "id": 1023,
+          "name": "TXT_KEY_CITY_NAME_VIENNA",
+          "x": 26,
+          "y": 14,
+          "pop": 1
+        },
+        "right": "<missing>",
+        "reason": "players[1].cities[0]: {\"id\": 1023, \"name\": \"TXT_KEY_CITY_NAME_VIENNA\", \"pop\": 1, \"x\": 26, \"y\": 14} != <missing>"
+      },
+      "exit_code": 1
+    }
+  },
+  "coverage": {
+    "city_original_conformance": "NOT_CHECKED",
+    "full_engine_conformance": "PARTIAL",
+    "diagnostic_schema": 2,
+    "economy_schema": 1,
+    "protocol": 1,
+    "new_noise_exclusions": [],
+    "new_visual_noops": [
+      "ui.lookAt",
+      "ui.AddCityMessage",
+      "engine.GameplayUnitActivate"
+    ],
+    "limits": [
+      "Original reference reused from P1.5; no original GUI run in P2.1",
+      "Original saves share host/save.cpp decoder; decision trace independent",
+      "Other RNG streams, mod Lua/hooks, hidden AI and full city state missing",
+      "Greeting Back bridge verified against source/headless only",
+      "Diagnostic snapshots cannot restore the world; existing engine still x86",
+      "No dependency on Vox Deorum; no external LLM calls"
+    ]
+  }
+}

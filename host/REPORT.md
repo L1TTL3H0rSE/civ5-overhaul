@@ -1,4 +1,78 @@
-# P2 live sessions, 2026-10-08 (current run)
+# P2.1 city sessions, 2026-10-08 (current run)
+
+P2.1 extends the existing host/stand/Rust path from `3b2c511cd0d7464251f1c2a35566f72aaab9a447`.
+Implementation: `40993878fcda2ddb9b0a144ed452a75a8e2af941` on `codex/p21-city` (local, not pushed).
+Compact hashes, process IDs and preserved artifacts: [p21-city.json](../stand/evidence/p21-city.json).
+
+The pinned tiny map now founds Rome at (3,3), selects Pottery and Monument, and completes five turns
+in one live Rust-controlled VP process. Research grows 0 -> 3170 hundredths (cost 63); production
+0 -> 2000 (cost 65). The selected technology/building is not yet complete. Three batch and three
+session processes agree, including current sync RNG, economy, checkpoints and command/event order.
+This is an x64 controller of the existing x86 engine, not a rewrite or a restorable world snapshot.
+
+## Causes and small fixes
+
+| Evidence / hypothesis | Single change and observed result |
+|---|---|
+| Found reaches camera, animation and city-message callbacks | Three source-verified visual no-ops; founding consumes settler and creates owned city. No game-rule changes. |
+| Research applicability getter errors | Lua CanResearch uses luaL_optint: pass numeric 0, not boolean false. Real ResponseResearch selects Pottery. |
+| Rejected End Turn changed cached blocking -1 -> 2 | Refresh UpdateTestEndTurn at startup/accepted action boundaries; rejected preflight only reads it. Full snapshot unchanged on negative tests. |
+| Second-turn policy notification getter unsupported | Preserve actual Is/SetPolicyNotificationSeen state, initially false; do not dismiss policy requirements. |
+| Third turn asserts in GetDiploResponse SQL | Gameplay DB lacks Language_en_US. Attach the private localization copy to gameplay connection; the real join works with unchanged input rows. |
+| First greeting then requires UI | Default rejects at turn 2. Explicit intro_greeting=close permits only DEFAULT_ROOT + INTRO + data -1, logs the event and completes its active request after the frame returns. Five turns then pass; other dialogs still fail. |
+| Review: a moved, consumed settler remained in movement tracking | Clear that ID after successful founding; move -> found -> one full turn passes. |
+
+Dispatch is through VP mission/research/production handlers on the simulation thread. No state writes,
+seed selection, AI disabling, assert suppression or new broad volatile exclusions were introduced.
+The localization hash and explicit greeting policy are part of the new experiment. The original tiny
+and Austria action sequences, fixture hashes and references remain unchanged.
+
+## Verification and limits
+
+- Baseline preserved: EXE/PDB and 57 passing tests (zero SKIP) in `host/work/p21-baseline/`.
+- Full P0/P1/P1.5/P2/P2.1 suite: 71 tests PASS, zero SKIP. Rust fake suite: 13 groups PASS.
+- After independent review: 14 city tests PASS again, including 3 batch + 3 Rust sessions.
+- Full/final-only observation produces the same final projection. Extra session acknowledgments also
+  agree with batch checkpoints. Default greeting rejection and moved-settler control pass.
+- Negative tests reject wrong phase/turn/unit/player, foreign city, unavailable/unknown/duplicate choices
+  and repeated founding without changing the snapshot; valid requests still work afterwards.
+- RNG members, progress, identity, absent/malformed completion state, command order, ambiguous/truncated
+  event logs and mismatched localization hashes are detected. Existing noise boundaries remain intact.
+- Austria: three batch + three Rust runs match the existing P1.5 required projection and direct original
+  trace; three reverse-control sessions execute/repeat but correctly fail conformance (exit 1).
+
+New city execution/repeatability: PASS. Independent city conformance: NOT_CHECKED; no new original-client
+run was made. The inferred greeting Back bridge has source and headless evidence, not original EXE proof.
+Austria conformance stays PARTIAL overall: prior three original-client runs are reused; decoded reference
+saves share host/save.cpp, while the original decision trace is independent. Other RNG streams, hidden
+AI, mod Lua/hooks, full city yields/queues and raw original map-hash differences remain outside proof.
+Economy v1 is additive to snapshot v2; absent observation is never substituted with zero or success.
+
+Independent review crossed ownership: p21_rust reviewed/fixed stand proof checks; p21_stand reviewed/fixed
+Rust completion handling and reviewed host semantics. The lead owned host, integration and every real
+engine run. Review findings were fixed and critical tests repeated. No agents ran VP concurrently; no
+installed files/config, Vox Deorum source/dependencies, external LLM or remote branches were changed.
+Engine coverage now: engine 34 implemented / 26 no-op / 195 unsupported; UI 30 / 15 / 103;
+script 11 implemented. GameplayDiplomacyAILeaderMessage remains conditional and fail-closed.
+
+Reproduce the city experiment:
+
+```powershell
+runtime/target/debug/civ5-runtime.exe run --stand stand/run.py -- --experiment stand/scenarios/tiny_map_city_five_turns.json
+$env:CIV5_SESSION_REAL = '1'
+$env:CIV5_CITY_REAL = '1'
+$env:CIV5_FIXTURE_SAVE = 'C:/Dev/_Personal/_Mods/civ5/stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save'
+python -m unittest stand.test_stand stand.test_diagnostics stand.test_decision_trace stand.test_session stand.test_city -v
+python runtime/tests/test_session.py runtime/target/debug/civ5-runtime.exe
+```
+
+The existing Austria commands below still reproduce positive and reverse controls. Build commands and
+local inputs remain in runtime/README.md and CONTRACT.md. Next runtime slice: one explicitly handled
+mandatory policy choice, followed by observed research/production completion; do not start it implicitly.
+
+---
+
+# P2 live sessions, 2026-10-08 (previous run)
 
 P1.5 `92f118f56293f6d5d1453a26888fcd6b76d6f6a5` was fast-forwarded and pushed to `main`
 at the owner's request. P2 continues locally on `codex/p2-session`. Tested implementation:
