@@ -1,5 +1,6 @@
 // Explicit viewer projection, separate from diagnostics. See diagnostics.md for sources and limits.
 #pragma once
+#include "observation_choices.h"
 
 static std::string observationOwner(int owner, int viewer, const std::map<int, int>& contacts) {
     return owner == NO_PLAYER || owner == viewer || contacts.count(owner) ? num(owner) : "null";
@@ -71,7 +72,7 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
     if (!valid) { own->Destroy(); game->Destroy(); err = "player observation requires a known non-observer team"; return false; }
     DiagnosticCoverage coverage;
     ICvMap1* map = ctx->GetMap();
-    out = "{\"version\":1,\"turn\":" + num(game->GetGameTurn()) + ",\"viewer\":{\"player\":" + num(viewer)
+    out = "{\"version\":" + std::string(g.arg("observation-version", "1")) + ",\"turn\":" + num(game->GetGameTurn()) + ",\"viewer\":{\"player\":" + num(viewer)
         + ",\"team\":" + num(teamId) + ",\"can_issue_commands\":"
         + (own->IsHuman() && own->IsTurnActive() && game->GetActivePlayer() == viewer ? "true" : "false")
         + "},\"map\":{\"width\":" + num(map->GetGridWidth()) + ",\"height\":" + num(map->GetGridHeight()) + "},\"own\":{\"units\":[";
@@ -147,7 +148,13 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         }
         player->Destroy();
     }
-    out += "],\"visible_units\":" + foreignUnits + "],\"visible_cities\":" + foreignCities + "]}\n";
+    out += "],\"visible_units\":" + foreignUnits + "],\"visible_cities\":" + foreignCities + "]";
+    if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        std::string mandatory;
+        out += ",\"choices\":" + observationChoices(ctx, L, viewer, false, coverage, mandatory);
+        out += ",\"mandatory\":" + mandatory;
+    }
+    out += "}\n";
     map->Destroy(); own->Destroy(); game->Destroy();
     if (!coverage.missing.empty()) { err = "player observation getter missing: " + coverage.missing.begin()->first; return false; }
     return true;
@@ -196,7 +203,13 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, std::string& ou
             }
             player->Destroy();
         }
-        out += "]}";
+        out += "]";
+        if (!strcmp(g.arg("observation-version", "1"), "2")) {
+            std::string mandatory;
+            out += ",\"choices\":" + observationChoices(ctx, L, viewer, true, coverage, mandatory);
+            out += ",\"mandatory\":" + mandatory;
+        }
+        out += "}";
     }
     out += "]}\n"; game->Destroy(); map->Destroy();
     if (!coverage.missing.empty()) { fail("observation audit getter unavailable: " + coverage.missing.begin()->first); return false; }

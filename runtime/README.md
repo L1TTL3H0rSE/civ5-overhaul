@@ -251,6 +251,12 @@ All journals/checkpoints and the debug_control/player_v1 split retain their exis
 
 ## Explicit player observations
 
+Forward `--observation-version 2` to opt into required typed `choices` and `mandatory` fields.
+Without it the client demands v1; a host cannot silently upgrade or downgrade the requested
+version. Candidate arrays have unique symbolic types and production rows cover exactly the own
+city roster. Required city IDs must belong to that same player. The existing action/effect guards
+still decide which listed engine operations this runtime supports. See `host/diagnostics.md`.
+
 Pass `--observe-players 0,1` in the forwarded host arguments, together with `--mode new`.
 The ordered, unique, canonical decimal player IDs (0..63) are forwarded unchanged. Every
 action player must be included. The session result records `observation_mode: "player_v1"`

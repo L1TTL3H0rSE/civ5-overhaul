@@ -1,0 +1,81 @@
+// R3: enumerate the engine's loaded type registry, then ask the actual VP legality getters.
+#pragma once
+
+static std::string observationCandidates(lua_State* L, const std::string& prefix,
+                                        const std::string& predicate, bool audit, DiagnosticCoverage& coverage, int* count = NULL) {
+    int top = lua_gettop(L);
+    lua_getglobal(L, "GameInfoTypes");
+    std::map<int, std::string> types;
+    bool valid = lua_istable(L, -1) != 0;
+    if (valid) {
+        lua_pushnil(L);
+        while (lua_next(L, -2)) {
+            if (lua_type(L, -2) == LUA_TSTRING) {
+                std::string symbol = lua_tostring(L, -2);
+                if (symbol.compare(0, prefix.size(), prefix) == 0
+                    && !(prefix == "POLICY_" && symbol.compare(0, 14, "POLICY_BRANCH_") == 0)) {
+                    int id = (int)lua_tointeger(L, -1);
+                    if (lua_type(L, -1) != LUA_TNUMBER || id < 0 || types.count(id)) valid = false;
+                    types[id] = symbol;
+                }
+            }
+            lua_pop(L, 1);
+        }
+    }
+    lua_settop(L, top);
+    if (!valid || types.empty()) return coverage.absent("choices." + prefix, "engine type registry unavailable");
+    std::string out = "["; bool first = true;
+    for (std::map<int, std::string>::const_iterator i = types.begin(); i != types.end(); ++i) {
+        int allowed = -1;
+        std::string expression = predicate;
+        size_t at = expression.find('$');
+        expression.replace(at, 1, num(i->first));
+        if (!readOnlyScalar(L, expression, allowed) || (allowed != 0 && allowed != 1))
+            return coverage.absent("choices." + prefix, "legality getter unavailable");
+        if (allowed && count) ++*count;
+        if (audit || allowed) {
+            out += std::string(first ? "" : ",") + (audit ? "{\"type\":" : "") + jstr(i->second);
+            if (audit) out += std::string(",\"allowed\":") + (allowed ? "true}" : "false}");
+            first = false;
+        }
+    }
+    return out + "]";
+}
+
+static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, int viewer, bool audit,
+                                      DiagnosticCoverage& coverage, std::string& mandatory) {
+    std::string lp = "Players[" + num(viewer) + "]";
+    int researchCount = 0;
+    std::string research = observationCandidates(L, "TECH_", lp + ":CanResearch($,0)", audit, coverage, &researchCount);
+    std::string out = "{\"research\":" + research + ",\"policy_branches\":"
+        + observationCandidates(L, "POLICY_BRANCH_", lp + ":CanUnlockPolicyBranch($)", audit, coverage)
+        + ",\"policies\":" + observationCandidates(L, "POLICY_", lp + ":CanAdoptPolicy($,false)", audit, coverage)
+        + ",\"production\":[";
+    ICvGame1* game = ctx->GetGame(); ICvPlayer1* player = game->GetPlayer((PlayerTypes)viewer);
+    std::map<int, ICvCity1*> cities; int it = 0;
+    for (ICvCity1* city = player->FirstCity(&it); city; city = player->NextCity(&it)) cities[city->GetID()] = city;
+    std::string requiredCities = "["; bool firstRequired = true;
+    for (std::map<int, ICvCity1*>::iterator c = cities.begin(); c != cities.end(); ++c) {
+        std::string lc = lp + ":GetCityByID(" + num(c->first) + ")";
+        out += std::string(c == cities.begin() ? "" : ",") + "{\"city\":" + num(c->first)
+            + ",\"buildings\":" + observationCandidates(L, "BUILDING_", lc + ":CanConstruct($,0,0,0,0)", audit, coverage)
+            + ",\"units\":" + observationCandidates(L, "UNIT_", lc + ":CanTrain($,0,0,0,0)", audit, coverage)
+            + ",\"projects\":" + observationCandidates(L, "PROJECT_", lc + ":CanCreate($,0,0)", audit, coverage)
+            + ",\"processes\":" + observationCandidates(L, "PROCESS_", lc + ":CanMaintain($,0)", audit, coverage) + "}";
+        int required = -1;
+        if (!readOnlyScalar(L, lc + ":GetOrderQueueLength()==0 and not " + lc + ":IsPuppet()", required))
+            coverage.absent("mandatory.production", "city queue getter unavailable");
+        if (required == 1) { requiredCities += std::string(firstRequired ? "" : ",") + num(c->first); firstRequired = false; }
+        c->second->Destroy();
+    }
+    int blocking = -2, needsResearch = -1;
+    if (!readOnlyScalar(L, lp + ":GetEndTurnBlockingType()", blocking)
+        || !readOnlyScalar(L, lp + ":GetNumCities()>0 and " + lp + ":GetCurrentResearch()==-1", needsResearch))
+        coverage.absent("mandatory", "player readiness getter unavailable");
+    mandatory = std::string("{\"research\":") + (needsResearch == 1 && researchCount > 0 ? "true" : "false")
+        + ",\"production\":" + requiredCities + "],\"policy\":"
+        + (blocking == ENDTURN_BLOCKING_POLICY || blocking == ENDTURN_BLOCKING_FREE_POLICY ? "true" : "false")
+        + ",\"blocking_type\":" + num(blocking) + "}";
+    player->Destroy(); game->Destroy();
+    return out + "]}";
+}

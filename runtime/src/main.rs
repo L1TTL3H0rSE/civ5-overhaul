@@ -1202,7 +1202,7 @@ fn client_reply(out: &Path, suffix: &str, player: i64, id: u64, status: &str, er
 }
 
 fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
-         log_file: &mut fs::File, observers: &[i64], interactive: bool) -> Result<()> {
+         log_file: &mut fs::File, observers: &[i64], interactive: bool, observation_version: i64) -> Result<()> {
     let rx = stdout_reader(child.stdout.take().ok_or("host stdout missing")?);
     let mut input = child.stdin.take().ok_or("host stdin missing")?;
     #[cfg(windows)] {
@@ -1216,7 +1216,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let pid = child.id();
     let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial", false)
         .map_err(|e| format!("ready: {e}"))?;
-    let mut observations = observation::load(out, "initial", observers, state.turn)?;
+    let mut observations = observation::load(out, "initial", observers, state.turn, observation_version)?;
     let mut moved = BTreeMap::new();
     let mut research: BTreeSet<String> = BTreeSet::new();
     let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
@@ -1365,7 +1365,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         send(&mut input, log_file, &format!("1 {line}"), deadline)?;
         let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase, interactive)
             .map_err(|e| format!("{} {}: {e}", action.kind, action.id))?;
-        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn)?;
+        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn, observation_version)?;
         if let Some(reason) = &next.refusal {
             unchanged_snapshot(&state, &next, "rejection")?;
             if next.phase != state.phase || next_observations != observations {
@@ -1489,7 +1489,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase, false)
         .map_err(|e| format!("close: {e}"))?;
     unchanged_snapshot(&state, &closed, "close")?;
-    if observation::load(out, "final", observers, closed.turn)? != observations {
+    if observation::load(out, "final", observers, closed.turn, observation_version)? != observations {
         return Err("close changed player observations".into());
     }
     check_combat(&combat_state, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
@@ -1562,6 +1562,7 @@ fn session(args: &[String]) -> Result<i32> {
         let deadline = Instant::now().checked_add(Duration::from_millis(timeout)).ok_or("timeout is too large")?;
         let actions = if interactive { Vec::new() } else { read_actions(Path::new(&opts["--actions"]))? };
         let observers = observation::players(&host_args)?;
+        let observation_version = observation::version(&host_args)?;
         if interactive && observers.is_empty() { return Err("--interactive requires --observe-players".into()); }
         record["observe_players"] = json!(observers);
         if !observers.is_empty() && actions.iter().any(|a| !observers.contains(&a.player)) {
@@ -1594,7 +1595,7 @@ fn session(args: &[String]) -> Result<i32> {
         let owned = child.as_mut().unwrap();
         record["host_pid"] = json!(owned.0.id());
         fs::write(&result_path, format!("{record}\n")).map_err(|e| e.to_string())?;
-        drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers, interactive)
+        drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers, interactive, observation_version)
     })();
     if let Some(owned) = child.as_mut() {
         if outcome.is_err() { let _ = owned.0.kill(); }

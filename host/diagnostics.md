@@ -192,6 +192,26 @@ contain the same absence. Raw noisy hashes cannot be required semantic fields. M
 establish observed repeatability only; a matching independently obtained client reference is needed
 for conformance. Never use a second headless output as that reference.
 
+## Player observation v2 choices (R-B1-02)
+
+Only `--observation-version 2` enables these additional reads; v1 bytes/getters are unchanged.
+`GameInfoTypes` is registered from `GC.GetInfoTypes()` by `CvLuaGameInfo::pRegisterTypesInfo`;
+its symbol/ID catalog is enumerated without querying a database. Each candidate is checked by
+`CvLuaPlayer::lCanResearch` -> `CvPlayerTechs::CanResearch(id,false)`,
+`CvLuaCity::lCanConstruct/lCanTrain` -> `canConstruct/canTrain(id,false,false,false,false)`,
+`CanCreate(id,false,false)`, `CanMaintain(id,false)`,
+`CvPlayerPolicies::CanUnlockPolicyBranch`, or `CanAdoptPolicy(id,false)`.
+False eligibility is kept only in the debug audit. Null/missing getter results fail the observation.
+
+`mandatory.research` uses own city count/current research and the presence of a legal technology.
+`mandatory.production` uses each own non-puppet city's empty order queue, matching the production
+notification expiry checks in `CvNotifications::IsNotificationExpired`. `mandatory.policy` reflects
+`ENDTURN_BLOCKING_POLICY/FREE_POLICY`; `blocking_type` is the unmodified engine readiness getter,
+including blockers for which no runtime action exists. No notification refresh, choice, grant,
+database fallback or debug-snapshot projection is performed. The audit repeats these own-viewer
+getter reads and records all candidate eligibility flags; it is independent filtering evidence,
+not an independent engine implementation. Fake tests cover malformed, hidden and forged fields.
+
 ## Player observation v1 (P2.6)
 
 `host/observation.h` writes a separate allowlisted projection for each explicitly requested viewer.

@@ -460,6 +460,53 @@ def observation_name(snapshot_name, player):
     return f'obs_{snapshot_name[5:-5]}_p{player}.json'
 
 
+def validate_choices(choices, mandatory, city_ids, *, audit=False):
+    exact_keys(choices, 'research production policy_branches policies', 'choices')
+    exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
+    if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
+            or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
+            or mandatory['policy'] != (mandatory['blocking_type'] in (0, 11))
+            or not isinstance(mandatory['production'], list)
+            or any(type(c) is not int or c not in city_ids for c in mandatory['production'])
+            or len(set(mandatory['production'])) != len(mandatory['production'])):
+        raise Refused('invalid/foreign mandatory choice')
+    def candidates(values, prefix):
+        if not isinstance(values, list):
+            raise Refused('choices must be arrays')
+        names, allowed = [], []
+        for item in values:
+            if audit:
+                exact_keys(item, 'type allowed', 'choice getter evidence')
+                if type(item['allowed']) is not bool:
+                    raise Refused('choice eligibility must be an engine boolean')
+                symbol = item['type']
+            else:
+                symbol = item
+            if (not isinstance(symbol, str) or not re.fullmatch(prefix + '[A-Z0-9_]+', symbol)
+                    or len(symbol) > 96 or symbol in names):
+                raise Refused('invalid/duplicate choice symbol')
+            names.append(symbol)
+            if not audit or item['allowed']:
+                allowed.append(symbol)
+        return allowed
+    expected = {k: candidates(choices[k], prefix) for k, prefix in (
+        ('research', 'TECH_'), ('policy_branches', 'POLICY_BRANCH_'), ('policies', 'POLICY_'))}
+    expected['production'] = []
+    if not isinstance(choices['production'], list):
+        raise Refused('production choices must be an array')
+    seen = set()
+    for city in choices['production']:
+        exact_keys(city, 'city buildings units projects processes', 'city choices')
+        if type(city['city']) is not int or city['city'] not in city_ids or city['city'] in seen:
+            raise Refused('foreign/duplicate city choices')
+        seen.add(city['city'])
+        expected['production'].append(dict(city=city['city'], **{k: candidates(city[k], prefix) for k, prefix in (
+            ('buildings', 'BUILDING_'), ('units', 'UNIT_'), ('projects', 'PROJECT_'), ('processes', 'PROCESS_'))}))
+    if seen != set(city_ids):
+        raise Refused('choices omit an own city')
+    return expected
+
+
 def validate_observation_audit(audit, snapshot, viewers):
     """Debug-only getter evidence. It is never passed to a player observation consumer."""
     exact_keys(audit, 'version turn plots viewers', 'observation audit')
@@ -480,7 +527,8 @@ def validate_observation_audit(audit, snapshot, viewers):
         raise Refused('observation audit omitted/reordered/duplicated a map plot')
     living = sorted((p['id'], u['id']) for p in snapshot['players'] for u in p['units'])
     for viewer in audit['viewers']:
-        exact_keys(viewer, 'player team plots units', 'audit viewer')
+        extended = 'choices' in viewer
+        exact_keys(viewer, 'player team plots units' + (' choices mandatory' if extended else ''), 'audit viewer')
         if any(type(viewer[k]) is not int or not 0 <= viewer[k] < 64 for k in ('player', 'team')):
             raise Refused('invalid audit viewer context')
         if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
@@ -501,6 +549,9 @@ def validate_observation_audit(audit, snapshot, viewers):
                 raise Refused('invalid audit unit visibility')
         if [(u['player'], u['id']) for u in viewer['units']] != living:
             raise Refused('audit unit roster differs from living debug units')
+        if extended:
+            own = next(p for p in snapshot['players'] if p['id'] == viewer['player'])
+            validate_choices(viewer['choices'], viewer['mandatory'], {c['id'] for c in own['cities']}, audit=True)
     if [v['player'] for v in audit['viewers']] != viewers:
         raise Refused('audit viewers differ from requested ordered players')
     return audit
@@ -508,11 +559,13 @@ def validate_observation_audit(audit, snapshot, viewers):
 
 def validate_observation(value, snapshot, audit, viewer, promotion_types):
     """Strict player DTO plus separate debug cross-checks; no foreign private fields are allowed."""
-    exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities', 'player observation')
+    extended = value.get('version') == 2
+    exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities'
+               + (' choices mandatory' if extended else ''), 'player observation')
     exact_keys(value['viewer'], 'player team can_issue_commands', 'observation viewer')
     exact_keys(value['map'], 'width height', 'observation map')
     exact_keys(value['own'], 'units cities economy', 'observation own')
-    if (type(value['version']) is not int or value['version'] != 1
+    if (type(value['version']) is not int or value['version'] not in (1, 2)
             or type(value['turn']) is not int or value['turn'] != snapshot['turn']
             or any(type(value['viewer'][k]) is not int for k in ('player', 'team'))
             or type(value['viewer']['can_issue_commands']) is not bool
@@ -600,6 +653,13 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     debug_economy = next((p for p in diagnostic['economy']['players'] if p['id'] == viewer), None)
     if debug_economy is not None and economic != debug_economy:
         raise Refused('own economy disagrees with the separately recorded debug economy')
+    if extended:
+        city_ids = {c['id'] for c in own['cities']}
+        validate_choices(value['choices'], value['mandatory'], city_ids)
+        expected = validate_choices(facts['choices'], facts['mandatory'], city_ids, audit=True)
+        if (value['choices'] != expected or value['mandatory'] != facts['mandatory']
+                or value['mandatory']['blocking_type'] != economic['blocking_type']):
+            raise Refused('choices/mandatory disagree with viewer engine getters')
     for plot in value['plots']:
         exact_keys(plot, 'x y visible owner improvement route current', 'observation plot')
         if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('improvement', 'route') else 0)
@@ -950,6 +1010,8 @@ def run_once(a, n, stamp, git, defines):
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
     if a.observe_players:
         cmd += ['--observe-players', ','.join(map(str, a.observe_players))]
+    if a.observation_version is not None:
+        cmd += ['--observation-version', str(a.observation_version)]
     references = {}
     if exp:
         cmd += ['--intro-greeting', exp.get('intro_greeting', 'reject')]
@@ -1247,6 +1309,7 @@ def parse(argv):
     p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
     p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games only')
+    p.add_argument('--observation-version', type=int, choices=(1, 2))
     p.add_argument('--command', choices=['move', 'none'])
     p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')
     for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):
