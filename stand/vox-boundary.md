@@ -47,6 +47,8 @@ Use one normal MCP SDK client, the same transport as an agent, with a 30-second 
 Pass requires command + safe phase + event + resume through these real services. At this inspection the smoke
 is **BLOCKED / NOT RUN** by the unqualified fork and callback runtime; a mock pass must not replace it.
 
+Before arranging a run, inspect paths and Vox option rows with `python stand/vd_preflight.py --host-exe <host.exe> --vd-dll <CvGameCore_Expansion2.dll> --modded-db <private-modded.db> --localization-db <private-localization.db> --game-dir <Civ5-install> --vd-options-sql <VoxDeorum_Options.sql> [--fixture <save>]`. It opens the DB read-only and always reports `full_smoke_execution: NOT_RUN`; ABI compatibility, Lua callbacks, the safe game-core pump, and the bridge/MCP protocol remain unverified until the real smoke runs.
+
 Future model replay must record responses together with requests, tool versions and the player's visible
 context, and refuse to apply a response to a different state. A full-world debug snapshot must not replace
 that player's observation or bypass fog of war. A fixed seed does not make live model responses deterministic.
