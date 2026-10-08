@@ -1,3 +1,49 @@
+# Independent review of codex/p30-boundary (5708ba4), 2026-10-08, by the lead
+
+Reproduced on a fresh build of HEAD, engines run strictly one at a time: 160 stand tests (30 real-engine
+classes skipped by their opt-in flags) and 49+10 Rust fake-host tests OK; Austria 3 batch + 3 Rust sessions
+conformance PASS with the 3 `--post-load baseline` controls FAIL (exit 1); stock DLL session/city 10 OK;
+stock policy reproduces the map-hash repeatability FAIL (session run 3 differs from run 1 already at
+`snap_initial`, a different garbage value than Codex's run, consistent with uninitialised `m_iFreeMoveAcross`);
+private plot-init DLL: policy+Worker 6, combat 4, fifty-turn development + observation 6, all OK.
+Installed DLL (`23fb48dd…`, mtime 2026-10-07 13:24), `config.ini` and the ten saves in `ModdedSaves\single` match
+the backup manifest. Nothing was pushed or merged.
+
+Findings, most important first:
+
+1. **Post-load mechanism (fixed in `review/post-load-landmasses@ebe4c2c`).** Codex's own `stand/runs/p15-landmasses/`
+   runs (`ICvMap1::RecalculateLandmasses` after load) have `state_hash.map` equal to the original client's
+   turn-0 and turn-1 saves (`a57a040aa2861e7a`, `9167842727ada85c`), while the shipped water-only restore keeps the
+   raw loaded map (`e0b644f6508e62a9` at turn 0, `bba7fd397a3d11ef` at turn 1) with the documented 4-byte
+   `CvLandmass::m_cContinentType` residual. The rebuild zeroes exactly that field; the client's post-load save has it
+   zeroed, so the "changes IDs/yields" objection describes what the original does. Re-verified on HEAD: map and
+   supporting-data blocks equal to the reference at initial/after_human/final in 3 batch + 3 Rust processes.
+   The default is now `landmasses`; `water` stays as the narrower control, `baseline` as the negative one.
+2. **Rust client (debug_control mode, the stand default).** `main.rs:1207/1320` compare player observations that
+   are empty without `--observe-players`, so checkpoint/close never prove the world unchanged beyond tracked items;
+   `main.rs:758` skips the unit-damage check for every unit on `attack`/`end_turn` and `turn_combat_effect` only
+   checks units named in a combat event, so unexplained unit damage passes (probes against a mutated fake host:
+   moved unit on checkpoint, 40 damage at end_turn, 50 damage to a bystander, all `pass`; the same in player_v1 mode
+   fails). `main.rs:1092` disables all combat/death checks when `diagnostics.combat`/`city_health` are absent (the
+   real host never omits them). The stand's cross-run comparison, not the client, is what catches such changes.
+3. **Stand.** `--reference-dir` is copied without any provenance/hash check (`run.py:1705-1712`), so a previous host
+   run passes as an "original" reference by convention only. `decision_trace.py:40-43` silently drops `P15 rng`
+   lines between decisions, contrary to README.md:105 (no effect on the current logs). Legacy `--scenario load|new`
+   can report repeatability PASS with zero snapshots compared (`run.py:1823/1940`; overall still fails).
+   Gameplay effect checks and milestone turns are keyed on `exp['name']` (`run.py:1463-1471`), so a renamed fixture
+   loses them; failed effect checks are labelled `INCONSISTENT`, which README defines as a host bug. Manifest
+   `argv` is `sys.argv`, not the `run.main` arguments. `p15-reference-diag3/observation.json` was templated from
+   diag2 by `decode_reference.py:3`; the three client sessions, logs and saves are nevertheless real and distinct.
+4. **Scope.** `stand/run.py` grew into a scenario language (12 action types with parameter schemas, `[id=N]`
+   selectors) plus ~1,300 lines re-implementing VP rules (economy, policy, farm progress, combat, healing, fog) and
+   every `Real*` test class drives the host through its own harness instead of `run.main`; this is the "second
+   runner / scenario language" the brief excluded. P3.0 is honest but tautological: an I386 import library cannot
+   satisfy an AMD64 link, which was known before the probe.
+5. Leftovers: `ICv*` wrappers obtained in `checkAction` error paths are not released; `host/REPORT.md` at f8847e4 was
+   UTF-16 (fixed by Codex's rewrite).
+
+---
+
 # P3.0 database ABI probe, 2026-10-08 (current run)
 
 The approved reserve is now executable: `python host/x64_probe.py --out host/work/p30-local-check`.
