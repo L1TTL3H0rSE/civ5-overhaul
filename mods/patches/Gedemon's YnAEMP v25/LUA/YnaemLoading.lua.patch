@@ -1,0 +1,88 @@
+--- a/LUA/YnaemLoading.lua
++++ b/LUA/YnaemLoading.lua
+@@ -327,6 +327,74 @@
+ 	return false
+ end
+ 
++-- PreGame exposes the count, not minor types: replace them before units are placed.
++function PlaceTSLMinors()
++	local slots, original, chosen, used = {}, {}, {}, {}
++	for i = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_CIV_PLAYERS - 1 do
++		local player = Players[i]
++		if player:GetMinorCivType() ~= -1 then
++			table.insert(slots, i)
++			original[i] = player:GetStartingPlot()
++		end
++	end
++	if #slots ~= modUserData.GetValue("NumMinorCivs") then
++		modUserData.SetValue("TSLPlacementFailed", "true")
++		error("Only TSL: the engine did not create the requested number of city states. Start a new game with fewer city states.")
++	end
++	for _, plot in pairs(original) do plot:SetStartingPlot(false) end
++	-- Player:SetStartingPlot does not clear the old plot's starting flag.
++	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
++		local plot = Players[i]:GetStartingPlot()
++		original[i] = plot
++		if plot then plot:SetStartingPlot(true) end
++	end
++	-- Retain existing TSL minors where the distance rule permits their start.
++	for _, i in ipairs(slots) do
++		local civID = Players[i]:GetMinorCivType()
++		if MinorCivHasTSL(civID) and not used[civID] then
++			local plot = GetStartingPositionMinorCiv(civID)
++			if plot then
++				chosen[i], used[civID] = {civID, plot}, true
++				plot:SetStartingPlot(true)
++			end
++		end
++	end
++	-- shortcut: greedy placement may exhaust tight maps; add backtracking for a reproducible failing map.
++	local pool = {}
++	for row in GameInfo.MinorCivilizations() do
++		if not used[row.ID] and MinorCivHasTSL(row.ID) then table.insert(pool, row.ID) end
++	end
++	table.sort(pool)
++	for _, i in ipairs(slots) do
++		if not chosen[i] then
++			local candidates, plots = {}, {}
++			for _, civID in ipairs(pool) do
++				if not used[civID] then
++					local plot = GetStartingPositionMinorCiv(civID)
++					if plot then
++						table.insert(candidates, civID)
++						plots[civID] = plot
++					end
++				end
++			end
++			if #candidates == 0 then
++				for _, choice in pairs(chosen) do choice[2]:SetStartingPlot(false) end
++				for _, plot in pairs(original) do plot:SetStartingPlot(true) end
++				modUserData.SetValue("TSLPlacementFailed", "true")
++				error("Only TSL: no unused city-state start satisfies the minimum distance. Reduce the count or distance and start a new game.")
++			end
++			local civID = candidates[Map.Rand(#candidates, "YnAEMP TSL city states") + 1]
++			chosen[i], used[civID] = {civID, plots[civID]}, true
++			plots[civID]:SetStartingPlot(true)
++		end
++	end
++	for _, i in ipairs(slots) do
++		if Players[i]:GetMinorCivType() ~= chosen[i][1] then Game.ChangeMinorPlayer(i, chosen[i][1]) end
++		Players[i]:SetStartingPlot(chosen[i][2])
++	end
++	modUserData.SetValue("ToRemove", "")
++end
++
+ function PopulateWorld ()
+ 	print("-------------------------------")
+ 	print("Hello World, ready to be populated ?")
+@@ -356,7 +424,9 @@
+ 	-- test
+ 	--ListAllCivs()
+ 
+-	if modUserData.GetValue("MinorPlacement") ~= MINOR_ALL_RANDOM then
++	if modUserData.GetValue("MinorPlacement") == MINOR_TSL_ONLY then
++		PlaceTSLMinors()
++	elseif modUserData.GetValue("MinorPlacement") ~= MINOR_ALL_RANDOM then
+ 		print("-------------------------------")
+ 		print("Set minor civs Starting Plots")
+ 

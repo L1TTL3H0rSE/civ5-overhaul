@@ -1,0 +1,37 @@
+--- a/LUA/YnaemInGame.lua
++++ b/LUA/YnaemInGame.lua
+@@ -55,6 +55,9 @@
+ end
+ 
+ function FinalizeCityState(numMinorCivs)
++	if modUserData.GetValue("TSLPlacementFailed") == "true" then
++		error("Only TSL placement failed. Reduce the city-state count or minimum distance and start a new game.")
++	end
+ 	-- tab for playerID
+ 	local ynaemSelection = {}
+ 	for playerID = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_CIV_PLAYERS - 1 do
+@@ -114,23 +117,7 @@
+ 		print("City States placement finished")
+ 		print("-------------------------------")
+ 
+-		--JFD: Remove non-TSL Majors
+-		print("Majors only", PreGame.GetMapOption(MAJOR_PLACEMENT))
+-		if PreGame.GetMapOption(MAJOR_PLACEMENT) == MAJOR_TSL_ONLY then
+-			for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+-				local player = Players[i]
+-				local civID = player:GetCivilizationType()
+-				if (civID ~= -1 and (not CivHasTSL(civID))) then
+-					if player:IsHuman() then
+-						-- do nothing
+-						print ("human player is civ, don't kill it !")
+-					else
+-						print("remove (Player " .. player:GetName() .. ")")
+-						YnaemRemoveCiv(i)
+-					end
+-				end
+-			end
+-		end
++		-- Random majors were resolved before launch; keep manual choices, including non-TSL civs.
+ 
+ 		local savedData = Modding.OpenSaveData()
+ 		print ("YnAEMP initialization finished, saving MapID")
