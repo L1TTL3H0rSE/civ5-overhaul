@@ -1,0 +1,114 @@
+--- a/GameSetup/YnaemSetup.lua
++++ b/GameSetup/YnaemSetup.lua
+@@ -1168,6 +1168,54 @@
+ ---------------------------------------------------------------- 
+ -- Start Button Handler
+ ---------------------------------------------------------------- 
++-- Resolve only random, active slots; the pulldown is the source of eligible majors.
++function ResolveTSLSlots()
++	local slots, pool, used = {}, {}, {}
++	if PreGame.GetMapOption(MAJOR_PLACEMENT) == MAJOR_TSL_ONLY then
++		for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
++			local status = PreGame.GetSlotStatus(i)
++			if status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER then
++				local civID = PreGame.GetCivilization(i)
++				if civID == -1 then
++					table.insert(slots, i)
++				else
++					used[civID] = true
++				end
++			end
++		end
++		for _, civ in ipairs(GetPlayableCivInfo()) do
++			if not used[civ.CivID] then
++				table.insert(pool, civ.CivID)
++				used[civ.CivID] = true
++			end
++		end
++		table.sort(pool)
++		if #slots > #pool then
++			return false, "Only TSL: " .. #slots .. " random slots but only " .. #pool .. " unused civilizations. Remove slots or change placement."
++		end
++	end
++	local numMinor
++	if PreGame.GetMapOption(MINOR_PLACEMENT) == MINOR_TSL_ONLY then
++		numMinor = modUserData.GetValue("NumMinorCivs")
++		local available = 0
++		for row in GameInfo.MinorCivilizations() do
++			if MinorCivHasTSL(row.ID) then available = available + 1 end
++		end
++		if numMinor > math.min(available, GameDefines.MAX_CIV_PLAYERS - GameDefines.MAX_MAJOR_CIVS) then
++			return false, "Only TSL: not enough city states for the requested count. Reduce the city-state count."
++		end
++	end
++	if #slots > 0 then
++		-- Game/Map RNG is initialized after launch; seed frontend Lua from the engine's map seed.
++		math.randomseed(Network.GetMapRandSeed())
++		for _, playerID in ipairs(slots) do
++			PreGame.SetCivilization(playerID, table.remove(pool, math.random(#pool)))
++		end
++	end
++	if numMinor then PreGame.SetNumMinorCivs(numMinor) end
++	return true
++end
++
+ function OnStartClicked()
+ 	PreGame.SetPersistSettings(true)
+ 	-- Initialise hotseat table
+@@ -1236,6 +1284,7 @@
+ 	modUserData.SetValue ("ResourceRequested", PreGame.GetMapOption(RESOURCE_REQUESTED))
+ 	-- reset this before loading to prevent unwanted removing of minor civ
+ 	modUserData.SetValue("ToRemove", ".")
++	modUserData.SetValue("TSLPlacementFailed", "false")
+ 	-- this will allow the other parts of the mod to check if they should initialize or not
+ 	modUserData.SetValue("LoadingYnaem", "true")
+ 
+@@ -1292,22 +1341,17 @@
+ 
+ 
+ 
+-	-- Don't allow random AI without TSL to be used
+-	for row in GameInfo.Civilizations() do
+-		if not CivHasTSL(row.ID) then
+-			local sql = "UPDATE Civilizations SET AIPlayable = 0 WHERE ID = ".. row.ID	
+-			for row in DB.Query(sql) do
+-			end
+-			local sql = "UPDATE Civilizations SET Playable = 0 WHERE ID = ".. row.ID	
+-			for row in DB.Query(sql) do
+-			end
+-		end
+-	end
+ 
+ 	if ( g_bBadCS ) then
+ 		Controls.StartButton:SetText("[COLOR_WARNING_TEXT]Mod Error ![ENDCOLOR]")
+ 		Controls.StartButton:SetToolTipString("Only one of the following mods should be activated:[NEWLINE]-Ynaemp City States[NEWLINE]-Ynaemp City States Extended[NEWLINE]-Ynaemp City States Madeira[NEWLINE]-Ynaemp Dynamic History[NEWLINE]Please return to the mod selection menu and uncheck all uneeded mod")
+ 	else
++		local ok, message = ResolveTSLSlots()
++		if not ok then
++			Controls.StartButton:SetToolTipString(message)
++			print(message)
++			return
++		end
+ 		Events.SerialEventStartGame()
+ 		UIManager:SetUICursor( 1 )
+ 	end
+@@ -1507,18 +1551,8 @@
+ 
+ 	if minorPlacement == MINOR_TSL_ONLY then
+ 		local numTSL = 0
+-		tableName = "MinorCiv_" .. g_MapList[mapID].TablePrefix .. "StartPosition"
+ 		for rowMinor in GameInfo.MinorCivilizations() do
+-			for rowTSL in GameInfo[tableName]() do
+-				if rowMinor.Type == rowTSL.Type then
+-					numTSL = numTSL + 1
+-				end
+-			end
+-			for row in GameInfo.MinorCivilizations_YnAEMP("MapPrefix = '" .. g_MapList[mapID].TablePrefix .. "'") do
+-				if row.MinorCivType == minorCivilizationType then
+-					numTSL = numTSL + 1
+-				end
+-			end
++			if MinorCivHasTSL(rowMinor.ID) then numTSL = numTSL + 1 end
+ 		end
+ 		maxMinor = math.min(numTSL, GameDefines.MAX_CIV_PLAYERS - GameDefines.MAX_MAJOR_CIVS)
+ 	end
