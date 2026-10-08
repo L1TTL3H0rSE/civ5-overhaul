@@ -37,7 +37,7 @@ static struct Run {
     int combatSequence, combatAttackerPlayer, combatAttackerUnit, combatDefenderPlayer, combatDefenderUnit;
     int combatFinalAttacker, combatFinalDefender;
     std::string lastCombat;
-    std::vector<std::string> combatEvents; // bounded experiments; stream a cursor if long games need less snapshot history
+    std::vector<std::string> combatEvents; // ponytail: bounded experiments; use a stream cursor if long games need less snapshot history
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
@@ -409,11 +409,11 @@ struct Engine : EngineStubs {
     void InitGlobals() override { ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { ++g.calls["engine.UninitGlobals"]; }
 
-    static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID) {
-        player = -1; unitID = -1;
+    static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage) {
+        player = -1; unitID = -1; damage = -1;
         ICvUnit1* unit = info->GetUnit(side);
         if (unit) {
-            player = unit->GetOwner(); unitID = unit->GetID(); unit->Destroy();
+            player = unit->GetOwner(); unitID = unit->GetID(); damage = unit->GetDamage(); unit->Destroy();
             return "{\"kind\":\"unit\",\"player\":" + num(player) + ",\"id\":" + num(unitID) + "}";
         }
         ICvCity1* city = info->GetCity(side);
@@ -425,8 +425,9 @@ struct Engine : EngineStubs {
         // This callback precedes ResolveCombat. Record computed inputs, never resolve damage here.
         ++g.calls["engine.GameplayUnitCombat"];
         if (!info) { fail("combat info unavailable"); return 0; }
-        std::string attacker = combatParticipant(info, BATTLE_UNIT_ATTACKER, g.combatAttackerPlayer, g.combatAttackerUnit);
-        std::string defender = combatParticipant(info, BATTLE_UNIT_DEFENDER, g.combatDefenderPlayer, g.combatDefenderUnit);
+        int beforeA = -1, beforeD = -1;
+        std::string attacker = combatParticipant(info, BATTLE_UNIT_ATTACKER, g.combatAttackerPlayer, g.combatAttackerUnit, beforeA);
+        std::string defender = combatParticipant(info, BATTLE_UNIT_DEFENDER, g.combatDefenderPlayer, g.combatDefenderUnit, beforeD);
         ICvPlot1* plot = info->GetPlot(); int x = -1, y = -1;
         if (plot) { plot->GetPosition(x, y); plot->Destroy(); }
         g.combatFinalAttacker = info->GetFinalDamage(BATTLE_UNIT_ATTACKER);
@@ -435,6 +436,7 @@ struct Engine : EngineStubs {
         event += ",\"plot\":{\"x\":" + num(x) + ",\"y\":" + num(y) + "},\"ranged\":" + (info->GetAttackIsRanged() ? "true" : "false");
         event += ",\"attacker_advances\":" + std::string(info->GetAttackerAdvances() ? "true" : "false") + ",\"defender_retaliates\":" + (info->GetDefenderRetaliates() ? "true" : "false");
         event += ",\"attacker_inflicts\":" + num(info->GetDamageInflicted(BATTLE_UNIT_ATTACKER)) + ",\"defender_inflicts\":" + num(info->GetDamageInflicted(BATTLE_UNIT_DEFENDER));
+        event += ",\"attacker_before_damage\":" + (beforeA < 0 ? std::string("null") : num(beforeA)) + ",\"defender_before_damage\":" + (beforeD < 0 ? std::string("null") : num(beforeD));
         event += ",\"attacker_final_damage\":" + num(g.combatFinalAttacker) + ",\"defender_final_damage\":" + num(g.combatFinalDefender) + "}";
         FILE* f = fopen((std::string(g.arg("out")) + "\\combat.jsonl").c_str(), "a");
         if (!f) { fail("cannot write combat event"); return 0; }

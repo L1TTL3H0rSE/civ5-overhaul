@@ -111,7 +111,12 @@ stored flag (`CvUnit.cpp:25514`), `IsInCombat` checks fighting/attacking (`16108
 never calls `CanPromote`, tests readiness, changes damage or draws RNG.
 
 `last_event` contains sequence, turn, callback phase, attacker/defender kind/player/ID, plot,
-ranged/advancement/retaliation flags, inflicted and computed final damage. `CvDllCombatInfo`
+ranged/advancement/retaliation flags, observed pre-hit damage, inflicted and computed final damage.
+Pre-hit damage comes from each actual unit's `ICvUnit1::GetDamage` at the callback; it is null for
+city participants because the current city interface lacks that getter. It is not reverse-calculated
+from final damage. This distinguishes normal healing before the AI phase from intervening hits.
+For a non-retaliated ranged attacker the callback's final-damage slot is zero even when the attacker
+is already damaged; its observed pre-hit damage remains the state value. `CvDllCombatInfo`
 forwards reads from the actual combat calculation before resolution. `combat.jsonl` preserves
 all events, identical to the snapshot history; last_event alone cannot describe multiple combats in an AI turn. Actual
 post-command unit state proves the result. The supported attack is a melee attack against a
