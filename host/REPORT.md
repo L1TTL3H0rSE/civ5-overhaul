@@ -1,12 +1,15 @@
 # P3.4 VP AMD64 inventory, 2026-10-08
 
 Acceptance **PASS**, inventory **PARTIAL** as permitted by P3.4. Local `codex/P3.4` from
-`main@30970b9`; implementation `9e8542d` + `f5ca700`. Two separate invocations of
+`main@30970b9`; implementation `9e8542d` + `f5ca700`, input-integrity review fix `6a50051`. Two fresh invocations of
 `python host/x64_inventory.py --out <new-directory>` exited 0 with all seven gates PASS:
-`host/work/p34-final` and `host/work/p34-repeat`. They contain four fresh AMD64 compilations;
+`host/work/p34-fix-final` and `host/work/p34-fix-repeat`. They contain four fresh AMD64 compilations;
 ordered symbol rows (including frequencies/coverage), compile diagnostics, semantic interface
-index and input hashes agree. Evidence: [p34-x64-inventory.json](../stand/evidence/p34-x64-inventory.json).
-Earlier development directories, including `p34-acceptance`, are superseded and are not the final evidence.
+index, input hashes and consumed dependency receipts agree. The measurements also match the reviewed
+inventory. Evidence: [p34-x64-inventory.json](../stand/evidence/p34-x64-inventory.json).
+`host/work/p34-final`, `p34-repeat` and earlier development runs are retained as historical evidence;
+their incomplete input manifests are superseded by the two `p34-fix-*` runs. The independent FAIL
+report remains unchanged; this repair awaits independent re-review.
 
 The recipe/project manifests agree on **173 VP TUs**, plus the existing clang compatibility TU.
 The x86 control compiles 174/174 and links a real I386 DLL with zero unresolved symbols, without
@@ -55,10 +58,35 @@ ICvUnknown, destructors, static helpers and DLL-owned interfaces are excluded; t
 23-interface count is not this exe-callback surface. This does not claim those 156 methods are
 reached by existing scenarios. Full declarations, signatures and call locations: `interfaces.json`.
 
-Regression: `python -m unittest host.test_x64_inventory -v` — **13/13 PASS**. It covers exact
+Review finding 1 (P2, incomplete input-integrity manifest) is fixed in `6a50051`. The old
+tracked-file suffix filter and host whitelist omitted generated/includes and LLVM resource
+headers. The initial manifest now covers generated VP `.inc`, all files in recipe include
+directories regardless of suffix/tracking, local host headers and LLVM/VC/SDK headers. Actual
+`/showIncludes` receipts from every compilation (including PCH creation, failed TUs and DB), plus
+libclang inclusions from every semantic parse, are retained in `dependencies.json`. The gate
+rejects any consumed path missing from the initial manifest, or any changed/deleted recorded file.
+No gate, TU or measured path was excluded or weakened.
+
+The fresh corpus contains **3848 recorded inputs**, **687 consumed source/header files**, and
+**697 compile/parse consumers**. All consumed files are covered. Comparing receipts with the old
+manifest found **24 previously omitted consumed inputs**: `vp-src/commit_id.inc`, `host/actions.h`,
+`diagnostics.h`, `observation.h`, `session.h`, and **19 LLVM resource headers**. PCH creation records
+302 distinct source/header paths per architecture; its semantic source is also parsed without PCH.
+The guard remains a before/after hash comparison, not an immutable snapshot: a transient mutation
+restored before the final check is outside its guarantee.
+
+`python host/work/p34-fix-audit.py` passed: both manifests rehashed without mismatches, all raw
+compiler include logs covered by their receipts, all 697 consumers present, all consumed paths in
+the initial manifest, PCH and semantic host inclusions checked, and both runs' ordered measurements
+and dependency receipts equal. Audit/log: `host/work/p34-fix-audit.json`, `p34-fix-audit.log`.
+
+Regression: `python -m unittest host.test_x64_inventory -v` — **14/14 PASS** (`host/work/p34-fix-unit-tests.log`). It covers exact
 failure paths, omitted TUs, output overwrite refusal, diagnostics beyond lld's default limit,
 operator ownership and a compiler-backed fixture distinguishing overloads/static/unrelated calls.
-All **3579 recorded inputs** retain their hashes. Compiler warnings preserve narrowing pointers
+The new fixture runs real clang/lld for x86 and x64: mutating an untracked `.inc` or host header
+changes unresolved requests and is rejected against the initial hashes. It also checks transitive
+extensionless/custom-suffix includes, missing manifest entries, deleted headers, and semantic host
+inclusions. All **3848 recorded inputs** retain their hashes. Compiler warnings preserve narrowing pointers
 in `FBatchAllocate.h:70/99/102`, `CvGlobals.cpp:2566/2577` and `CvDllGame.cpp:641`; no source was fixed.
 Release LTO may stop before final machine-code lowering, so this is not exhaustive inline-asm,
 pointer-width or serialization safety proof. No engine/game/host process was launched. Runtime
