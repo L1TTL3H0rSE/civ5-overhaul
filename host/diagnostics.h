@@ -107,13 +107,13 @@ template<class T> static std::string diagnosticType(T* info) {
 }
 
 // Additive, versioned economy projection. Only living human players; not a player-safe observation API.
-static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage) {
+static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage, int viewer = -1) {
     std::string out = "{\"version\":1,\"players\":["; bool first = true;
     ICvGame1* game = ctx->GetGame();
     coverage.seen("diagnostics.economy.version", "");
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
-        if (!player->IsAlive() || !player->IsHuman()) { player->Destroy(); continue; }
+        if (!player->IsAlive() || (viewer < 0 ? !player->IsHuman() : p != viewer)) { player->Destroy(); continue; }
         std::string base = "diagnostics.economy.players[id=" + num(p) + "]", lp = "Players[" + num(p) + "]";
         out += std::string(first ? "" : ",") + "{\"id\":" + num(p);
         out += ",\"blocking_type\":" + diagnosticLua(L, lp + ":GetEndTurnBlockingType()", base + ".blocking_type", coverage);

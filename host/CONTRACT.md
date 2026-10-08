@@ -244,6 +244,28 @@ or claim equality with any earlier fixture or original-client reference.
 
 ## Artifacts in `--out`
 
+P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs, new games only.
+Every emitted `snap_<name>.json` then has separate `obs_<name>_pN.json` version1 files and a
+full-world `observation_audit_<name>.json` for the verifier. The session response format stays
+version1; a requested missing observation is an error, never a fallback to debug data.
+`--diagnostics final` emits only the final set. The option does not change the active player.
+
+Observation contains the selected player's own units/cities/economy, met non-observer contacts,
+revealed plots, and currently visible foreign entities. Foreign units additionally pass the
+engine's invisibility/cargo test. Plot owner/improvement/route use the selected team's revealed
+caches; current terrain/features/resources/pillage flags are omitted under fog. Resource reads
+are gated by that team's technology. Unknown identity is null; -1 denotes known unowned/no type.
+No foreign economy, movement, XP, promotions, hidden entities, RNG, hashes or callback history is
+included. `can_issue_commands` means active living human eligibility, not blanket applicability
+of every command; VP still checks the actual request.
+
+Debug games, observer teams (including an observer teammate), missing getters, and databases
+with nonzero HiddenNationality/AlwaysHostile promotions are explicitly unsupported by this
+bounded projection. Those metadata flags are all zero in the pinned database. Loading arbitrary
+saves is unsupported in observation mode. No whole-engine/client observation equivalence is
+claimed. Audit and debug snapshots must never be passed as player context. Details and getter
+sources: [diagnostics.md](diagnostics.md).
+
 `result.json`, `snap_*.json`, `host.log` (stdout, written by the runner), `asserts.log`, the DLL's logs
 (`Lua.log`, ...), the run's database copies, `CvAssert.log` and `crashlogs\` (the DLL writes them into the CWD,
 which the runner sets to the run dir). The runner adds `manifest.json` and `verdict.json`: git HEAD and dirty flag,

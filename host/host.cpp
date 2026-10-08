@@ -41,6 +41,7 @@ static struct Run {
     std::vector<std::string> combatEvents; // ponytail: bounded experiments; use a stream cursor if long games need less snapshot history
     std::vector<std::pair<int, int> > lethalCombatUnits;
     std::vector<std::string> cityDamageEvents;
+    std::vector<int> observePlayers;
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
@@ -655,6 +656,7 @@ struct ById { template <class T> bool operator()(T* a, T* b) const { return a->G
 #include "diagnostics.h"
 static lua_State* g_snapshotLua = NULL;
 static Database::Connection* g_snapshotDb = NULL;
+#include "observation.h"
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
@@ -707,7 +709,7 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     int closed = fclose(f);
     if (wrote != j.size() || closed) return false;
     g.snapshots.push_back(file);
-    return true;
+    return writePlayerObservations(ctx, g_snapshotLua, g_snapshotDb, name);
 }
 
 static bool validate(ICvGameContext1* ctx, std::string& err) {
@@ -854,7 +856,7 @@ static int runHost(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; i += 2) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
-        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting" };
+        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players" };
         bool known = false;
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -865,6 +867,19 @@ static int runHost(int argc, char** argv) {
     if (out.empty() || !*g.arg("db") || !*g.arg("text")) return usage("--out, --db and --text are required");
     if (mode == "load" && !*g.arg("save")) return usage("--save is required with --mode load");
     if (mode == "new" && !*g.arg("map")) return usage("--map is required with --mode new");
+    if (g.args.count("observe-players")) {
+        std::string raw = g.arg("observe-players"), part;
+        if (mode != "new" || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game and a nonempty player list");
+        std::istringstream input(raw);
+        while (std::getline(input, part, ',')) {
+            if (part.empty() || part.size() > 2 || strspn(part.c_str(), "0123456789") != part.size()
+                || (part.size() > 1 && part[0] == '0')) return usage("invalid observation player");
+            int player = atoi(part.c_str());
+            if (player >= MAX_PLAYERS || std::find(g.observePlayers.begin(), g.observePlayers.end(), player) != g.observePlayers.end())
+                return usage("invalid or duplicate observation player");
+            g.observePlayers.push_back(player);
+        }
+    }
     std::string game = g.arg("game", "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V");
     std::string docs = std::string(getenv("USERPROFILE") ? getenv("USERPROFILE") : ".") + "\\Documents\\My Games\\Sid Meier's Civilization 5";
     std::string dll = g.arg("dll", (docs + "\\MODS\\(1) Community Patch\\CvGameCore_Expansion2.dll").c_str());

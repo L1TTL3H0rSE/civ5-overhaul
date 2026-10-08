@@ -192,6 +192,61 @@ contain the same absence. Raw noisy hashes cannot be required semantic fields. M
 establish observed repeatability only; a matching independently obtained client reference is needed
 for conformance. Never use a second headless output as that reference.
 
+## Player observation v1 (P2.6)
+
+`host/observation.h` writes a separate allowlisted projection for each explicitly requested viewer.
+All fields are required; getter failure fails the observation. It never serializes a debug snapshot
+and removes secrets afterward. The full debug channel remains the equivalence verifier's input.
+
+Top level: `version`, `turn`, `viewer {player,team,can_issue_commands}`, `map {width,height}`,
+`own {units,cities,economy}`, `contacts`, `plots`, `visible_units`, `visible_cities`.
+Own units retain type, position, movement, damage/max HP, XP, level, promotion readiness and owned
+promotion symbols. Own cities retain identity/position/name/population/HP. Economy reuses v1 with
+exactly the selected viewer's row. Contacts contain only met non-observer player/team/war identities.
+Foreign units retain owner, ID, type, position and HP; foreign cities retain owner, ID, position,
+name, population and HP. Foreign private state is absent. Nullable owner means unidentified;
+owner -1 means known unowned. Map dimensions are public setup data.
+
+Only revealed plots are emitted. Their cached owner/improvement/route are paired with `visible`;
+`current` is null under fog, otherwise contains plot type, terrain, feature, team-visible resource
+and current improvement/route pillage flags. No fogged live terrain/resource, yields, total world
+counts, or remembered foreign city state is inferred. Revealed terrain history and city memory
+are intentionally outside this version.
+
+Read-only sources at VP `dcb33a6`:
+
+- `CvPlot.h:638/647`, `CvPlot.cpp:4673/4681`: revealed bit and current team visibility, debug false.
+- `CvPlot.cpp:11711/11746`, `12501/12517`, `12559/12575`: cached team owner/improvement/route.
+  The mutating `updateRevealedOwner` is never called.
+- `CvPlot.cpp:7709`: resource getter checks team technology, but does not check plot visibility;
+  the projection supplies that separate guard. Debug/observer bypasses are rejected first.
+- `CvUnit.cpp:19415`, `CvUnit.h:1213`, `CvDllUnit.cpp:144`: invisibility and cargo checks, combined
+  with plot visibility. The independent audit uses Lua `IsInvisible(team,false,1)`; its fourth
+  argument is an integer (`CvLuaUnit.cpp:3875`), not a Lua boolean.
+- `CvTeam.cpp:4065`: contact getter has observer-team bypasses. Both viewer and contact teams
+  are checked against all member `IsObserver` getters (`updateTeamStatus:2961`).
+- Own economy reuses the getter sources above with an explicit player selector. Existing native
+  entity getters and pure city `GetDamage` supply visible identity/HP. No availability query,
+  active-player switch, event hook, RNG draw or cache refresh occurs during observation.
+
+Hidden-nationality visual ownership has an active-player-only Lua wrapper (`CvLuaUnit.cpp:5579`).
+Instead of using it for the wrong viewer, this bounded new-game mode rejects databases with any
+nonzero HiddenNationality or AlwaysHostile promotion; the pinned database has none. It does not
+claim support for arbitrary saves, observer/debug worlds or such mods.
+
+`observation_audit_<name>.json` version1 is full-world verification data: raw plot fields/resources,
+and per-viewer revealed/visible/cached-owner/improvement/route/filtered-resource values plus every
+living unit's invisibility. Lua visibility getters cross-check the native projection wrappers;
+they share VP implementations, so this is independent rendering verification, not an independent
+engine/reference. Stand checks exact presence/absence against this audit and actual live identities,
+including disappearance into fog while still alive. AI own economy has source-backed getters and
+identity checks, but no separate full AI economy projection; current research is cross-checked.
+
+`tiny_observation_resources.lua` is a separate fixture derived from the hill map. It adds Iron
+at(4,3), Wheat at(4,4), and initially unexplored Iron at(14,7). IDs0/6 and their reveal technologies
+are checked against the copied pinned database. This tests a visible resource hidden by technology
+without changing any rule or granting technology. It does not replace either prior map.
+
 Run `python -m unittest stand.test_diagnostics -v`: twelve pure checks cover each RNG member, meaningful
 AI/team/option changes, cached water flags and revelation, map identity, debug/observer state, exact
 noise boundaries, missing coverage, and path selection.
