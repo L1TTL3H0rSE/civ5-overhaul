@@ -1,0 +1,358 @@
+{
+  "acceptance": {
+    "closed_loop": "BLOCKED",
+    "identical_step_journal": true,
+    "installed_game_mutations": false,
+    "no_game_launch": true,
+    "protected_files_modified": false,
+    "repeatability_scope": "blocked boundary only; no agent gameplay",
+    "terminal_reason": "stuck at turn 0",
+    "turns_30": "NOT_REACHED"
+  },
+  "boundary": {
+    "agent_input": "Only strict player_v1 content and constant command schemas on stdin; validated before process spawn",
+    "contract_conflict": "Literal no foreign ids conflicts with player_v1 met/visible identities. Initial contact player/team 63 blocks input pending owner clarification.",
+    "hidden_data_passed": false,
+    "real_agent_invocations": 0,
+    "real_guard_blocks": 2,
+    "schema_limit": "Ownership/visibility truth requires existing stand audit, not key comparison alone",
+    "tests": "Unknown keys at every object depth, hidden entities, foreign economy/city, wrong player, nullable/type and duplicate keys, schema tampering, exact process payload, conservative foreign-contact refusal"
+  },
+  "build": {
+    "command": "python host/build.py",
+    "environment": {
+      "CIV5_TOOLCHAIN": "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain",
+      "CIV5_VP_SRC": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src"
+    },
+    "exit_code": 0,
+    "log": "host/work/b1-build.log",
+    "log_sha256": "0a9073c37eec7135fe5caa9c5bb123566bc92c024c9decc0cbbb34b868bdcf95",
+    "warnings": "Linker LNK4099: external legacy PDB files unavailable; executable built"
+  },
+  "downloads": [],
+  "environment": {
+    "downloads": [],
+    "git": {
+      "dirty": false,
+      "head": "1848955b143b098e556d7196314cbce8cb86bbfb"
+    },
+    "inputs": {
+      "agent": {
+        "mtime_utc": "2026-10-08T21:45:44.115320+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\stand\\bench\\agent.py",
+        "sha256": "3fef33c5b52ba67c767224e0b2810843170548fd7d5998ded8a97210aea8ab6a",
+        "size": 9360
+      },
+      "controller": {
+        "mtime_utc": "2026-10-08T21:45:52.226976+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\stand\\bench\\run_episode.py",
+        "sha256": "9c150487a02f3187f2b0d2e252c41b55f187120de105246eb9415bb385fd8170",
+        "size": 12637
+      },
+      "db": {
+        "mtime_utc": "2026-10-08T21:34:16.628024+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\host\\work\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "size": 7582720
+      },
+      "dll": {
+        "mtime_utc": "2026-10-07T23:26:19.266260+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-runtime\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+        "sha256": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+        "size": 16982528
+      },
+      "fixture": {
+        "mtime_utc": "2026-10-08T21:34:16.421271+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\host\\fixtures\\tiny_map.lua",
+        "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "size": 1233
+      },
+      "host": {
+        "mtime_utc": "2026-10-08T21:37:12.176457+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\host\\out\\civ5host.exe",
+        "sha256": "0826da1c5f97fd68cba873d5d52ebf0175832937f0287d47105622ee4525804f",
+        "size": 671744
+      },
+      "localization": {
+        "mtime_utc": "2026-10-08T21:34:16.687490+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\host\\work\\localization.db",
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "size": 53306368
+      },
+      "observation_source": {
+        "mtime_utc": "2026-10-08T21:34:16.438938+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\runtime\\src\\observation.rs",
+        "sha256": "6da32b26f0ba593b348e73c0bc9cf5e96c7b5fb2ce93931133b0616452942a24",
+        "size": 17094
+      },
+      "runtime_source": {
+        "mtime_utc": "2026-10-08T21:34:16.438938+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\runtime\\src\\main.rs",
+        "sha256": "13d75418c6ff1ebeaa99c3aa94032d5219703ba5a49be96c76c75b6d608c4faf",
+        "size": 87601
+      },
+      "rust": {
+        "mtime_utc": "2026-10-08T21:34:17.004977+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b1\\runtime\\target\\debug\\civ5-runtime.exe",
+        "sha256": "67046efcfa317f214487ba22d12930da9281c8b8239d37094a2c6d93de55da70",
+        "size": 22962324
+      }
+    },
+    "limits": {
+      "commands_per_turn": 12,
+      "turns": 30
+    },
+    "observation": "player_v1",
+    "observe_players": [
+      0,
+      1
+    ],
+    "player": 0,
+    "protocol": "session-stdio-v1",
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "seed": 12345,
+    "version": 1
+  },
+  "episodes": [
+    {
+      "bootstrap_runs": [
+        {
+          "host_exit": 0,
+          "host_pid": 37704,
+          "path": "stand/bench/b1-1/sessions/bootstrap-b1_bootstrap-1",
+          "rust_exit": 0,
+          "rust_pid": 33888,
+          "verdict": "PASS"
+        },
+        {
+          "host_exit": 0,
+          "host_pid": 18972,
+          "path": "stand/bench/b1-1/sessions/bootstrap-b1_bootstrap-2",
+          "rust_exit": 0,
+          "rust_pid": 30800,
+          "verdict": "PASS"
+        },
+        {
+          "host_exit": 0,
+          "host_pid": 37324,
+          "path": "stand/bench/b1-1/sessions/bootstrap-b1_bootstrap-3",
+          "rust_exit": 0,
+          "rust_pid": 18092,
+          "verdict": "PASS"
+        }
+      ],
+      "environment_sha256": "f1a9a73ec5072512b50d2a8986cbf2313457cf2e6d520bc5c62140a718fa0802",
+      "journal_sha256": "e83ef2f2c2d901cbabe9f31aab75ca2d96522109a9e584000b7727703f8bfcf8",
+      "path": "stand/bench/b1-1",
+      "process_gate": [
+        {
+          "blockers": [],
+          "engines": [
+            [
+              "civ5host64.exe",
+              "36100"
+            ]
+          ],
+          "utc": 1791496001.147383
+        },
+        {
+          "blockers": [],
+          "engines": [
+            [
+              "civ5host64.exe",
+              "36100"
+            ]
+          ],
+          "utc": 1791496005.7403512
+        },
+        {
+          "blockers": [],
+          "engines": [
+            [
+              "civ5host64.exe",
+              "36100"
+            ]
+          ],
+          "utc": 1791496010.909544
+        }
+      ],
+      "result": {
+        "acceptance_30_turns": false,
+        "agent_commands_dispatched": 0,
+        "agent_decisions": 0,
+        "bootstrap": "bootstrap-results.json",
+        "detail": "foreign identities: full player_v1 visibility allowance needs clarification",
+        "end_reason": "stuck",
+        "environment": "environment.json",
+        "journal_sha256": "e83ef2f2c2d901cbabe9f31aab75ca2d96522109a9e584000b7727703f8bfcf8",
+        "last_observed_turn": 0,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "status": "BLOCKED",
+        "transport_blocker": "R-B1-01: Rust session has no external observe/act input; --actions is read before host spawn",
+        "turns_completed": 0,
+        "version": 1
+      },
+      "result_sha256": "b4d7bacfb04de5d8f37cc5f48b6c91cd0ce0557a9edd0439dba9ab46eed86ded"
+    },
+    {
+      "bootstrap_runs": [
+        {
+          "host_exit": 0,
+          "host_pid": 3840,
+          "path": "stand/bench/b1-2/sessions/bootstrap-b1_bootstrap-1",
+          "rust_exit": 0,
+          "rust_pid": 23844,
+          "verdict": "PASS"
+        },
+        {
+          "host_exit": 0,
+          "host_pid": 1904,
+          "path": "stand/bench/b1-2/sessions/bootstrap-b1_bootstrap-2",
+          "rust_exit": 0,
+          "rust_pid": 22808,
+          "verdict": "PASS"
+        },
+        {
+          "host_exit": 0,
+          "host_pid": 33636,
+          "path": "stand/bench/b1-2/sessions/bootstrap-b1_bootstrap-3",
+          "rust_exit": 0,
+          "rust_pid": 24996,
+          "verdict": "PASS"
+        }
+      ],
+      "environment_sha256": "f1a9a73ec5072512b50d2a8986cbf2313457cf2e6d520bc5c62140a718fa0802",
+      "journal_sha256": "e83ef2f2c2d901cbabe9f31aab75ca2d96522109a9e584000b7727703f8bfcf8",
+      "path": "stand/bench/b1-2",
+      "process_gate": [
+        {
+          "blockers": [],
+          "engines": [],
+          "utc": 1791496036.5478861
+        },
+        {
+          "blockers": [],
+          "engines": [],
+          "utc": 1791496040.6674185
+        },
+        {
+          "blockers": [],
+          "engines": [],
+          "utc": 1791496044.783745
+        }
+      ],
+      "result": {
+        "acceptance_30_turns": false,
+        "agent_commands_dispatched": 0,
+        "agent_decisions": 0,
+        "bootstrap": "bootstrap-results.json",
+        "detail": "foreign identities: full player_v1 visibility allowance needs clarification",
+        "end_reason": "stuck",
+        "environment": "environment.json",
+        "journal_sha256": "e83ef2f2c2d901cbabe9f31aab75ca2d96522109a9e584000b7727703f8bfcf8",
+        "last_observed_turn": 0,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "status": "BLOCKED",
+        "transport_blocker": "R-B1-01: Rust session has no external observe/act input; --actions is read before host spawn",
+        "turns_completed": 0,
+        "version": 1
+      },
+      "result_sha256": "b4d7bacfb04de5d8f37cc5f48b6c91cd0ce0557a9edd0439dba9ab46eed86ded"
+    }
+  ],
+  "implementation_commit": "1848955b143b098e556d7196314cbce8cb86bbfb",
+  "limits": {
+    "K": 12,
+    "N": 30
+  },
+  "not_checked": [
+    "30-turn autonomous gameplay",
+    "Live research/production selection",
+    "Live rejection handling",
+    "Live defeat",
+    "Original-client conformance",
+    "Live LLM"
+  ],
+  "observe_players": [
+    0,
+    1
+  ],
+  "player": 0,
+  "prior_attempt": {
+    "note": "Three successful bootstrap checks; initial logger reported the conservative foreign-contact gate as error. Preserved; final pair records stuck with a step journal.",
+    "path": "stand/bench/b1-a",
+    "result": {
+      "acceptance_30_turns": false,
+      "agent_commands_dispatched": 0,
+      "agent_decisions": 0,
+      "bootstrap": "bootstrap-results.json",
+      "detail": "ValueError: foreign identities: full player_v1 visibility allowance needs clarification",
+      "end_reason": "error",
+      "environment": "environment.json",
+      "limits": {
+        "commands_per_turn": 12,
+        "turns": 30
+      },
+      "refused_by_reason": {},
+      "refused_commands": 0,
+      "status": "BLOCKED",
+      "turns_completed": 0,
+      "version": 1
+    }
+  },
+  "requests_to_R": [
+    {
+      "evidence": [
+        "runtime/src/main.rs:1454",
+        "runtime/src/main.rs:1470",
+        "runtime/src/main.rs:1184",
+        "runtime/src/main.rs:1400",
+        "runtime/src/main.rs:1135"
+      ],
+      "id": "R-B1-01",
+      "observed": "Rust reads all actions before host spawn; host rejection terminates drive; no caller stdin command interface",
+      "summary": "External incremental Rust observe/act/close transport retaining guards and process ownership"
+    },
+    {
+      "evidence": [
+        "runtime/src/observation.rs:45",
+        "runtime/src/observation.rs:69",
+        "host/diagnostics.md:18"
+      ],
+      "id": "R-B1-02",
+      "observed": "Current selection and known/completed symbols are not candidate lists; no DB or fixture fallback used",
+      "summary": "Per-viewer and per-city mandatory-choice status and legal research/production/policy options"
+    },
+    {
+      "evidence": [
+        "runtime/src/observation.rs:21"
+      ],
+      "id": "R-B1-03",
+      "observed": "can_issue_commands does not distinguish defeat from inactivity",
+      "summary": "Explicit player-facing terminal/defeat reason"
+    }
+  ],
+  "self_review": "Combined B1 scope and Ponytail self-review only; no independent review",
+  "status": "PARTIAL",
+  "task": "B1",
+  "tests": {
+    "command": "python -m unittest stand.bench.test_bench stand.test_session.RunnerSession stand.test_observation.ObservationRunner -v",
+    "existing": 13,
+    "failed": 0,
+    "log": "host/work/b1-tests.log",
+    "log_sha256": "a0fd6ac50d5c81753e0878cc152e4f334de84fd96252d74cafa40ec4800abb93",
+    "new_b1": 17,
+    "passed": 30
+  },
+  "version": 1
+}
