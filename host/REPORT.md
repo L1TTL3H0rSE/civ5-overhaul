@@ -1,3 +1,156 @@
+# P3.4 VP AMD64 inventory, 2026-10-08
+
+Acceptance **PASS**, inventory **PARTIAL** as permitted by P3.4. Local `codex/P3.4` from
+`main@30970b9`; implementation `9e8542d` + `f5ca700`. Two separate invocations of
+`python host/x64_inventory.py --out <new-directory>` exited 0 with all seven gates PASS:
+`host/work/p34-final` and `host/work/p34-repeat`. They contain four fresh AMD64 compilations;
+ordered symbol rows (including frequencies/coverage), compile diagnostics, semantic interface
+index and input hashes agree. Evidence: [p34-x64-inventory.json](../stand/evidence/p34-x64-inventory.json).
+Earlier development directories, including `p34-acceptance`, are superseded and are not the final evidence.
+
+The recipe/project manifests agree on **173 VP TUs**, plus the existing clang compatibility TU.
+The x86 control compiles 174/174 and links a real I386 DLL with zero unresolved symbols, without
+`/FORCE`. AMD64 compiles 172/174; its two failed TUs and their outgoing dependencies remain
+**not measured**, rather than empty. Both failures deduce conflicting `unsigned int` and x64
+`size_type` (`unsigned long long`) template arguments:
+
+| Failed TU | Location | Compiler error |
+|---|---|---|
+| `CvEspionageClasses.cpp` | 7833:23 | no matching function for call to `min` |
+| `CvTacticalAI.cpp` | 9395:32 | no matching function for call to `max` |
+
+The successful AMD64 objects produce **485 unique unresolved ABI symbols** with lld's error
+limit disabled. These counts are partial; `other` includes GameCoreDLLUtil/WorldBuilder and
+definitions absent because of the failed TUs, plus the Windows API `GetProcessMemoryInfo`. CRT=0 means no *unresolved* CRT symbols with
+the supplied AMD64 CRT present, not that VP has no CRT dependency.
+
+| Group | Unresolved N |
+|---|---:|
+| Database | 46 |
+| Localization | 16 |
+| FireWorks | 76 |
+| lua51 | 42 |
+| CRT | 0 |
+| other | 305 |
+| **Total** | **485** |
+
+The existing `db_x64.cpp` object defines **18 of these 46 Database requests** by exact AMD64
+decorated symbol match (ignoring only `__imp_`). It was compiled for inspection, never linked
+into VP. Full covered/uncovered signatures are in the evidence and both result.json files.
+FireWorks includes FLua support. Global overloaded operators are attributed by full normalized
+signature, so GameCoreDLLUtil enum serialization and missing VP stream operators stay in `other`.
+
+Negative controls PASS: removing only the Database library produces exactly **46** requests from
+the independently measured object-request/library-definition intersection, all Database. The
+successful optimized x86 DLL imports 45: LTO drops `Results::Bind(int,float)`, so final PE imports
+alone are not a valid pre-LTO oracle. Changing a readable symbol name fails at
+`$.symbols[0].demangled`; the regression also rejects a same-namespace substitution and a wrong
+group. Raw/readable lld diagnostics are paired only if their reference blocks agree.
+
+The semantic LLVM index covers all x86 TUs (including inline header calls) and the actual host
+override chains. Across **eight exe-side interface classes** it finds **432 virtual methods**,
+**93 implemented** in host.cpp, **280 statically called** by VP, and **204 called without a host
+implementation**: **48 policy noops**, **156 unsupported**. Overloads are distinct. Shared
+ICvUnknown, destructors, static helpers and DLL-owned interfaces are excluded; the earlier rough
+23-interface count is not this exe-callback surface. This does not claim those 156 methods are
+reached by existing scenarios. Full declarations, signatures and call locations: `interfaces.json`.
+
+Regression: `python -m unittest host.test_x64_inventory -v` — **13/13 PASS**. It covers exact
+failure paths, omitted TUs, output overwrite refusal, diagnostics beyond lld's default limit,
+operator ownership and a compiler-backed fixture distinguishing overloads/static/unrelated calls.
+All **3579 recorded inputs** retain their hashes. Compiler warnings preserve narrowing pointers
+in `FBatchAllocate.h:70/99/102`, `CvGlobals.cpp:2566/2577` and `CvDllGame.cpp:641`; no source was fixed.
+Release LTO may stop before final machine-code lowering, so this is not exhaustive inline-asm,
+pointer-width or serialization safety proof. No engine/game/host process was launched. Runtime
+host, stand, Rust, installed files, fixtures, pins, reference, saves and engine policy are unchanged.
+No push/merge. P3.5 is the next separate pipeline task after independent review.
+
+First ten ABI symbols per group by **literal leaf-name occurrences** (descending, raw-symbol tie
+break). Grep spans tracked VP C/C++ sources/headers and includes declarations/comments; unrelated
+methods with the same leaf name and overloads share a count. These are prioritization hints, not
+dynamic or overload-resolved call frequencies. `frequencies.json` retains every file/line receipt.
+
+**Database**
+
+| Occurrences | Demangled ABI symbol |
+|---:|---|
+| 2109 | `public: int Database::Results::GetInt(int)` |
+| 2109 | `public: int Database::Results::GetInt(char const *)` |
+| 728 | `public: bool Database::Results::GetBool(int)` |
+| 728 | `public: bool Database::Results::GetBool(char const *)` |
+| 500 | `public: char const * Database::Results::GetText(int)` |
+| 500 | `public: char const * Database::Results::GetText(char const *)` |
+| 331 | `public: bool Database::Results::Reset(void)` |
+| 286 | `public: bool Database::Results::Bind(int, int)` |
+| 286 | `public: bool Database::Results::Bind(int, float)` |
+| 286 | `public: bool Database::Results::Bind(int, double)` |
+
+**Localization**
+
+| Occurrences | Demangled ABI symbol |
+|---:|---|
+| 2154 | `class Localization::String Localization::Lookup(char const *)` |
+| 1412 | `public: char const * Localization::String::toUTF8(unsigned __int64 &, int)` |
+| 1412 | `public: char const * Localization::String::toUTF8(void)` |
+| 143 | `public: bool Localization::String::IsEmpty(void) const` |
+| 120 | `public: class Localization::String & Localization::String::operator=(class Localization::String const &)` |
+| 120 | `public: class Localization::String & Localization::String::operator=(char const *)` |
+| 14 | `public: Localization::String::String(class Localization::String const &)` |
+| 14 | `public: Localization::String::String(char const *)` |
+| 14 | `public: Localization::String::String(void)` |
+| 13 | `public: bool Localization::String::PushArgument(class Localization::String const &)` |
+
+**FireWorks**
+
+| Occurrences | Demangled ABI symbol |
+|---:|---|
+| 2443 | `public: static class FDebugHelper & FDebugHelper::GetInstance(void)` |
+| 2443 | `public: static class FIFileSystem & FIFileSystem::GetInstance(void)` |
+| 2443 | `public: static class FILogFileMgr & FILogFileMgr::GetInstance(void)` |
+| 562 | `public: bool FLua::Table::Push(void) const` |
+| 562 | `public: bool FLua::Value::Push(void) const` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)` |
+| 487 | `class FDataStream & operator>>(class FDataStream &, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &)` |
+| 265 | `protected: void FDataStream::Write(char const &)` |
+| 265 | `protected: void FDataStream::Write(unsigned char const &)` |
+| 265 | `protected: void FDataStream::Write(short const &)` |
+
+**lua51**
+
+| Occurrences | Demangled ABI symbol |
+|---:|---|
+| 1554 | `lua_pushinteger` |
+| 1301 | `lua_tointeger` |
+| 600 | `lua_pushboolean` |
+| 371 | `lua_setfield` |
+| 263 | `lua_pushstring` |
+| 166 | `lua_gettop` |
+| 155 | `lua_toboolean` |
+| 129 | `lua_createtable` |
+| 75 | `lua_rawseti` |
+| 57 | `luaL_error` |
+
+**CRT**
+
+No unresolved symbols.
+
+**other**
+
+| Occurrences | Demangled ABI symbol |
+|---:|---|
+| 637 | `public: unsigned int CvWorldBuilderMapTypeDesc::TypeMap::Add(char const *)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, class CvCityEspionage const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, class CvEspionageAI const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, class CvPlayerEspionage const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, class CvTacticalAI const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, enum ActivityTypes const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, enum ArtStyleTypes const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, enum AutomateTypes const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, enum BandwidthType const &)` |
+| 488 | `class FDataStream & operator<<(class FDataStream &, enum BuildTypes const &)` |
+
+---
+
 # Independent review of codex/p33-bind-reset, 2026-10-08
 
 Reproduced at `8ec9742`: 282 processes, all eight gates PASS, first diff null; `host.test_db_probe` 19/19 OK.

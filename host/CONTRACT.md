@@ -428,3 +428,5 @@ definitions missing from those TUs. Neither status asserts x64 engine readiness 
 Any failed control, lost linker diagnostics, interface parse failure, mutated input or repeatability
 difference gives `status=BLOCKED` and exit 1. Compiler diagnostics are not a complete pointer-width
 or `sizeof` audit. No runtime host/stand/Rust regression is triggered by this compile-only task.
+The retained release recipe uses LTO: unresolved symbols can stop linking before final machine-code
+lowering. This inventory does not claim that all inline assembly or serialization is already x64-safe.

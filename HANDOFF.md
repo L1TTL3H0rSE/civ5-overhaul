@@ -1,7 +1,8 @@
-# Handoff, 2026-10-08 (после P3.3, локальная реализация)
+# Handoff, 2026-10-08 (после P3.4, локальная реализация)
 
 ## Состояние
 
+- P3.4 (`codex/P3.4` от `main@30970b9`, код `9e8542d` + `f5ca700`): приёмка PASS / инвентарь PARTIAL; x86 174/174 TU и 0 unresolved; x64 172/174, не измерены CvEspionageClasses:7833 и CvTacticalAI:9395; 485 символов = Database 46 + Localization 16 + FireWorks 76 + lua51 42 + CRT 0 + прочие 305, срез DB покрывает 18; ICv 432 метода, 93 реализованы, 204 вызываются без реализации (48 noop +156 unsupported); два отдельных запуска и 4 свежие x64-компиляции совпали, 13/13 тестов PASS, игровых процессов 0; `stand/evidence/p34-x64-inventory.json`, `host/work/p34-final/`, `host/work/p34-repeat/`; локальные коммиты, без push/merge; далее P3.5 после независимого ревью.
 - P3.3: локальная `codex/p33-bind-reset` от чистого `main@07937f4`; production `49f1079`,
   корпус/тесты `0fcc2a4`. Push/merge не выполнялись. Реальный prerequisite-кэш VP проходит через UTF-8
   Bind обеих перегрузок, Reset/TryReset и heap Results на x86 Firaxis и статическом x64 SQLite 3.7.17.
