@@ -460,6 +460,71 @@ def observation_name(snapshot_name, player):
     return f'obs_{snapshot_name[5:-5]}_p{player}.json'
 
 
+def validate_terminal(terminal, team):
+    exact_keys(terminal, 'state reason', 'terminal')
+    r = terminal['reason']
+    exact_keys(r, 'alive observer game_state winner_team victory', 'terminal reason')
+    if (type(r['alive']) is not bool or type(r['observer']) is not bool
+            or type(r['game_state']) is not int or r['game_state'] not in (0, 1, 2)
+            or type(r['winner_team']) is not int or not -1 <= r['winner_team'] < 64
+            or (r['winner_team'] == -1) != (r['victory'] is None)
+            or r['victory'] is not None and (not isinstance(r['victory'], str)
+                or not re.fullmatch('VICTORY_[A-Z0-9_]+', r['victory']))):
+        raise Refused('invalid engine terminal reason')
+    expected = ('observer' if r['observer'] else 'defeated' if not r['alive'] else
+                'victory' if r['winner_team'] == team else 'defeated' if r['winner_team'] >= 0 else 'alive')
+    if terminal['state'] != expected:
+        raise Refused('terminal state disagrees with engine reason')
+    return r['observer'] or not r['alive']
+
+
+def validate_choices(choices, mandatory, city_ids, *, audit=False):
+    exact_keys(choices, 'research production policy_branches policies', 'choices')
+    exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
+    if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
+            or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
+            or mandatory['policy'] != (mandatory['blocking_type'] in (0, 11))
+            or not isinstance(mandatory['production'], list)
+            or any(type(c) is not int or c not in city_ids for c in mandatory['production'])
+            or len(set(mandatory['production'])) != len(mandatory['production'])):
+        raise Refused('invalid/foreign mandatory choice')
+    def candidates(values, prefix):
+        if not isinstance(values, list):
+            raise Refused('choices must be arrays')
+        names, allowed = [], []
+        for item in values:
+            if audit:
+                exact_keys(item, 'type allowed', 'choice getter evidence')
+                if type(item['allowed']) is not bool:
+                    raise Refused('choice eligibility must be an engine boolean')
+                symbol = item['type']
+            else:
+                symbol = item
+            if (not isinstance(symbol, str) or not re.fullmatch(prefix + '[A-Z0-9_]+', symbol)
+                    or len(symbol) > 96 or symbol in names):
+                raise Refused('invalid/duplicate choice symbol')
+            names.append(symbol)
+            if not audit or item['allowed']:
+                allowed.append(symbol)
+        return allowed
+    expected = {k: candidates(choices[k], prefix) for k, prefix in (
+        ('research', 'TECH_'), ('policy_branches', 'POLICY_BRANCH_'), ('policies', 'POLICY_'))}
+    expected['production'] = []
+    if not isinstance(choices['production'], list):
+        raise Refused('production choices must be an array')
+    seen = set()
+    for city in choices['production']:
+        exact_keys(city, 'city buildings units projects processes', 'city choices')
+        if type(city['city']) is not int or city['city'] not in city_ids or city['city'] in seen:
+            raise Refused('foreign/duplicate city choices')
+        seen.add(city['city'])
+        expected['production'].append(dict(city=city['city'], **{k: candidates(city[k], prefix) for k, prefix in (
+            ('buildings', 'BUILDING_'), ('units', 'UNIT_'), ('projects', 'PROJECT_'), ('processes', 'PROCESS_'))}))
+    if seen != set(city_ids):
+        raise Refused('choices omit an own city')
+    return expected
+
+
 def validate_observation_audit(audit, snapshot, viewers):
     """Debug-only getter evidence. It is never passed to a player observation consumer."""
     exact_keys(audit, 'version turn plots viewers', 'observation audit')
@@ -480,7 +545,8 @@ def validate_observation_audit(audit, snapshot, viewers):
         raise Refused('observation audit omitted/reordered/duplicated a map plot')
     living = sorted((p['id'], u['id']) for p in snapshot['players'] for u in p['units'])
     for viewer in audit['viewers']:
-        exact_keys(viewer, 'player team plots units', 'audit viewer')
+        extended = 'choices' in viewer
+        exact_keys(viewer, 'player team plots units' + (' choices mandatory terminal' if extended else ''), 'audit viewer')
         if any(type(viewer[k]) is not int or not 0 <= viewer[k] < 64 for k in ('player', 'team')):
             raise Refused('invalid audit viewer context')
         if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
@@ -501,6 +567,12 @@ def validate_observation_audit(audit, snapshot, viewers):
                 raise Refused('invalid audit unit visibility')
         if [(u['player'], u['id']) for u in viewer['units']] != living:
             raise Refused('audit unit roster differs from living debug units')
+        if extended:
+            validate_terminal(viewer['terminal'], viewer['team'])
+            own = [p for p in snapshot['players'] if p['id'] == viewer['player']]
+            if not own and (viewer['terminal']['state'] != 'observer' or viewer['terminal']['reason']['alive']):
+                raise Refused('only a never-alive observer may be absent from private player history')
+            validate_choices(viewer['choices'], viewer['mandatory'], {c['id'] for p in own for c in p['cities']}, audit=True)
     if [v['player'] for v in audit['viewers']] != viewers:
         raise Refused('audit viewers differ from requested ordered players')
     return audit
@@ -508,11 +580,13 @@ def validate_observation_audit(audit, snapshot, viewers):
 
 def validate_observation(value, snapshot, audit, viewer, promotion_types):
     """Strict player DTO plus separate debug cross-checks; no foreign private fields are allowed."""
-    exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities', 'player observation')
+    extended = value.get('version') == 2
+    exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities'
+               + (' choices mandatory terminal' if extended else ''), 'player observation')
     exact_keys(value['viewer'], 'player team can_issue_commands', 'observation viewer')
     exact_keys(value['map'], 'width height', 'observation map')
     exact_keys(value['own'], 'units cities economy', 'observation own')
-    if (type(value['version']) is not int or value['version'] != 1
+    if (type(value['version']) is not int or value['version'] not in (1, 2)
             or type(value['turn']) is not int or value['turn'] != snapshot['turn']
             or any(type(value['viewer'][k]) is not int for k in ('player', 'team'))
             or type(value['viewer']['can_issue_commands']) is not bool
@@ -528,22 +602,42 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
         raise Refused('observation requires a non-debug game')
     players = {p['id']: p for p in snapshot['players']}
     ai = {p['id']: p for p in diagnostic['ai']['players']}
-    team = ai[viewer]['team']
-    if any(p['team'] == team and p['observer'] for p in ai.values()):
+    facts = next(v for v in audit['viewers'] if v['player'] == viewer)
+    own = players.get(viewer)
+    if own is None:
+        # Closed setup slots are observers and never enter the IsEverAlive debug roster.
+        if (not extended or value['terminal']['state'] != 'observer' or value['terminal']['reason']['alive']
+                or viewer in ai or value['own']['units'] or value['own']['cities']):
+            raise Refused('absent private viewer must be an empty never-alive observer')
+        team, observer, can_issue = facts['team'], True, False
+        own_units, own_cities = [], []
+    else:
+        team = ai[viewer]['team']
+        observer = any(p['team'] == team and p['observer'] for p in ai.values())
+        own_units, own_cities = own['units'], own['cities']
+        can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
+    if observer and not extended:
         raise Refused('observation viewer team includes an observer')
-    own = players[viewer]
-    if own['alive'] is not True:
+    if own is not None and own['alive'] is not True and not extended:
         raise Refused('observation viewer is not alive')
-    can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
+    restricted = False
+    if extended:
+        restricted = validate_terminal(value['terminal'], team)
+        can_issue = can_issue and value['terminal']['state'] == 'alive'
+        reason = value['terminal']['reason']
+        if ((own is not None and reason['alive'] != own['alive']) or reason['observer'] != observer
+                or reason['game_state'] != snapshot['game_state']):
+            raise Refused('terminal reason disagrees with private engine evidence')
     if value['viewer'] != dict(player=viewer, team=team, can_issue_commands=can_issue):
         raise Refused('observation viewer or command capability disagrees with actual player')
-    facts = next(v for v in audit['viewers'] if v['player'] == viewer)
     if facts['team'] != team:
         raise Refused('audit viewer team disagrees with debug player')
+    if extended and value['terminal'] != facts['terminal']:
+        raise Refused('terminal reason disagrees with engine getters')
     teams = {t['id']: t for t in diagnostic['teams']}
     observer_teams = {p['team'] for p in ai.values() if p['observer']}
     contacts = [dict(player=p, team=a['team'], at_war=teams[team]['at_war'][a['team']])
-                for p, a in sorted(ai.items()) if p != viewer and a['team'] not in observer_teams
+                for p, a in sorted(ai.items()) if not restricted and p != viewer and a['team'] not in observer_teams
                 and teams[team]['met'][a['team']]]
     for contact in value['contacts']:
         exact_keys(contact, 'player team at_war', 'observation contact')
@@ -579,11 +673,11 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
                         or len(set(entity['promotions'])) != len(entity['promotions'])):
                     raise Refused('invalid own unit promotions/level/readiness')
     expected_units, expected_cities = [], []
-    for unit in sorted(own['units'], key=lambda u: u['id']):
+    for unit in sorted(own_units, key=lambda u: u['id']):
         extra = combat[(viewer, unit['id'])]
         expected_units.append(dict(unit, **{k: extra[k] for k in ('max_hp', 'experience100', 'level', 'promotion_ready')},
                                    promotions=[promotion_types[p] for p in extra['promotions']]))
-    for city in sorted(own['cities'], key=lambda c: c['id']):
+    for city in sorted(own_cities, key=lambda c: c['id']):
         hp = health[(viewer, city['id'])]
         expected_cities.append(dict(city, damage=hp['damage'], max_hp=hp['max_hp']))
     if value['own']['units'] != expected_units or value['own']['cities'] != expected_cities:
@@ -593,13 +687,20 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     if len(economy['players']) != 1 or economy['players'][0]['id'] != viewer:
         raise Refused('observation economy must contain exactly the viewer')
     economic = economy['players'][0]
-    if (economic['research']['id'] != ai[viewer]['current_research']
+    if ((viewer in ai and economic['research']['id'] != ai[viewer]['current_research'])
             or [(c['id'], c['x'], c['y']) for c in economic['cities']]
             != [(c['id'], c['x'], c['y']) for c in expected_cities]):
         raise Refused('own economy research/city identities disagree with debug evidence')
     debug_economy = next((p for p in diagnostic['economy']['players'] if p['id'] == viewer), None)
     if debug_economy is not None and economic != debug_economy:
         raise Refused('own economy disagrees with the separately recorded debug economy')
+    if extended:
+        city_ids = {c['id'] for c in own_cities}
+        validate_choices(value['choices'], value['mandatory'], city_ids)
+        expected = validate_choices(facts['choices'], facts['mandatory'], city_ids, audit=True)
+        if (value['choices'] != expected or value['mandatory'] != facts['mandatory']
+                or value['mandatory']['blocking_type'] != economic['blocking_type']):
+            raise Refused('choices/mandatory disagree with viewer engine getters')
     for plot in value['plots']:
         exact_keys(plot, 'x y visible owner improvement route current', 'observation plot')
         if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('improvement', 'route') else 0)
@@ -613,7 +714,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
                 raise Refused('invalid visible plot current fields')
     expected_plots = []
     for raw, cached in zip(audit['plots'], facts['plots']):
-        if not cached['revealed']:
+        if restricted or not cached['revealed']:
             continue
         current = {k: raw[k] for k in ('plot_type', 'terrain', 'feature', 'resource', 'improvement_pillaged', 'route_pillaged')}
         current['resource'] = cached['resource']
@@ -626,7 +727,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     invisible = {(u['player'], u['id']) for u in facts['units'] if u['invisible']}
     expected_units, expected_cities = [], []
     for player, root in sorted(players.items()):
-        if player == viewer:
+        if player == viewer or restricted:
             continue
         owner = player if player in known else None
         for unit in sorted(root['units'], key=lambda u: u['id']):
@@ -920,7 +1021,8 @@ def kill_tree(proc):
         proc.wait()
 
 
-def run_once(a, n, stamp, git, defines):
+def prepare_run(a, n, stamp, git, defines, *, interactive=False):
+    """Private inputs and provenance shared by fixed scenarios and the B1 interactive caller."""
     exp = a.experiment_data
     run_dir = make_run_dir(a.runs_dir, f'{stamp}-{exp["name"] if exp else a.scenario}-{n}')
     db, text = os.path.join(run_dir, 'gameplay.db'), os.path.join(run_dir, 'localization.db')
@@ -950,16 +1052,20 @@ def run_once(a, n, stamp, git, defines):
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
     if a.observe_players:
         cmd += ['--observe-players', ','.join(map(str, a.observe_players))]
+    if a.observation_version is not None:
+        cmd += ['--observation-version', str(a.observation_version)]
     references = {}
     if exp:
         cmd += ['--intro-greeting', exp.get('intro_greeting', 'reject')]
         with open(os.path.join(run_dir, 'experiment.json'), 'w', encoding='utf-8') as f:
             json.dump(exp, f, indent=2)
-        actions = os.path.join(run_dir, 'actions.txt')
-        pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
-        cmd += (['--actions', actions] if not a.session_client else []) + ['--command', 'none']
+        if not interactive:
+            actions = os.path.join(run_dir, 'actions.txt')
+            pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
+            cmd += ['--actions', actions] if not a.session_client else []
+            inputs['actions'] = file_info(actions)
+        cmd += ['--command', 'none']
         inputs['experiment'] = file_info(os.path.abspath(a.experiment))
-        inputs['actions'] = file_info(actions)
         if a.reference_dir:
             os.mkdir(os.path.join(run_dir, 'reference'))
             for checkpoint in exp['conformance']['checkpoints']:
@@ -975,7 +1081,7 @@ def run_once(a, n, stamp, git, defines):
             shutil.copy2(src, dst)
         references['trace'] = {'source': file_info(src), 'copy': file_info(dst)}
     if a.session_client:
-        cmd = [a.session_client, 'session', '--host', host, '--actions', actions, '--out', run_dir,
+        cmd = [a.session_client, 'session', '--host', host] + (['--interactive'] if interactive else ['--actions', actions]) + ['--out', run_dir,
                '--timeout-ms', str(max(1, int(a.timeout * 1000))), '--'] + cmd[2 if host.endswith('.py') else 1:]
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
@@ -991,6 +1097,12 @@ def run_once(a, n, stamp, git, defines):
         manifest.update(transport='session-stdio-v1', session_client=file_info(a.session_client))
     with open(os.path.join(run_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1)
+    return run_dir, cmd
+
+
+def run_once(a, n, stamp, git, defines):
+    exp, host = a.experiment_data, os.path.abspath(a.host)
+    run_dir, cmd = prepare_run(a, n, stamp, git, defines)
 
     timed_out = False
     with open(os.path.join(run_dir, 'host.log'), 'wb') as log:
@@ -1247,6 +1359,7 @@ def parse(argv):
     p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
     p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games only')
+    p.add_argument('--observation-version', type=int, choices=(1, 2))
     p.add_argument('--command', choices=['move', 'none'])
     p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')
     for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):

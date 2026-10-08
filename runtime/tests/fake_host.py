@@ -195,6 +195,16 @@ def emit(seq, status, name, error=None):
     if '--observe-players' in args:
         for viewer in map(int, args['--observe-players'].split(',')):
             obs = observation(data, viewer)
+            if args.get('--observation-version') == '2':
+                econ = obs['own']['economy']['players'][0]
+                obs.update(version=2, choices=dict(research=['TECH_POTTERY'], policy_branches=['POLICY_BRANCH_TRADITION'],
+                    policies=['POLICY_ARISTOCRACY'], production=[dict(city=c['id'], buildings=['BUILDING_MONUMENT'],
+                    units=['UNIT_WORKER'], projects=[], processes=[]) for c in obs['own']['cities']]),
+                    mandatory=dict(research=bool(obs['own']['cities']) and econ['research']['id'] == -1,
+                    production=[c['id'] for c in econ['cities'] if c['production']['kind'] == 'none'],
+                    policy=econ['blocking_type'] in (0, 11), blocking_type=econ['blocking_type']))
+                obs['terminal'] = dict(state='alive', reason=dict(alive=True, observer=False,
+                    game_state=data['game_state'], winner_team=-1, victory=None))
             # Observation mutation point for tests; private debug state remains unchanged.
             (out / f'obs_{name[5:-5]}_p{viewer}.json').write_text(json.dumps(obs), encoding='utf-8')
     response = dict(version=1, id=seq, status=status, pid=os.getpid(), turn=state['turn'],

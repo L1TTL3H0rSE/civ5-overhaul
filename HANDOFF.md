@@ -21,6 +21,22 @@ raw players расходился. After: все восемь ×3 PASS execution/
 Старые сохранения не очищаются; побайтовая стабильность всего game/teams не заявлена. Игра не
 запускалась; process gate соблюдён, защищённые входы не менялись, push/merge не выполнялись.
 
+**R3, 9 октября — PARTIAL: интерактивная приёмка и pins PASS, финальная регрессия FAIL.** В `codex/R3`:
+`1682c76` stdio `--interactive`, `074e7c8` engine-backed choices/mandatory v2, `809dc27` terminal с
+фактами движка, `de5b664` подключение B1, `d7c49b4` аудит закрытых observer-слотов. Два свежих эпизода
+`stand/bench/r3-1`, `r3-2`: по 30 ходов, 187 команд, 0 отказов, конец `turn_limit`, terminal `alive`,
+побайтно одинаковые step-журналы (`367d574f…`). Отдельный реальный отказ research с причиной позволил
+продолжить ту же сессию: found и close PASS. 12 файлов v1 побайтно совпали с прежним host. Исходные
+49+7+10 Rust fake и новые 9+5 PASS; 40 Python boundary/agent/stand и 35 прежних runner/pins/diagnostics PASS. Все прежние guard'ы сохранены;
+пины/фикстуры не менялись. Перед каждым x86 запуском tasklist; открытая игра и чужие x86-прогоны
+ожидались, игра не запускалась. `stand.test_real`: один serial-запуск, 1 PASS/1 FAIL без пропусков, 48 fixed-action
+прогонов с execution/pins PASS и 14 full/final контролей PASS; все 62 запуска прошли tasklist gate.
+FAIL на строке 76: stock `tiny_map_city_five_turns`, между batch/session отличаются только
+`state_hash.map` в 9 снимках; существующее исключение для stock покрывает повторы внутри режима,
+но не межрежимную проверку. Эталоны и проверки сохранены, повторный real-запуск не делался.
+Доказательства — `stand/evidence/r3-interactive.json`, верх `host/REPORT.md`; реальные победа/поражение
+не проверены, ограничения прежних gameplay guard'ов остаются. Только локальные коммиты, без push/merge.
+
 **B1, 9 октября — PARTIAL, ветка `codex/B1`, реализация `1848955`.** Добавлены детерминированный Python-агент,
 проверка точных ключей/типов до передачи входа процессу и `stand/bench/run_episode.py`, использующий существующий
 stand/Rust для bootstrap. 30 тестов PASS (17 новых + 13 session/observation). Эпизоды `stand/bench/b1-1` и `b1-2`

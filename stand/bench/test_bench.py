@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from contextlib import nullcontext, redirect_stdout
+import io
 from unittest.mock import patch
 
 from stand.bench import agent
@@ -163,13 +165,23 @@ class Boundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"turn":0,"turn":1}', object_pairs_hook=agent.unique_object)
 
-    def test_literal_foreign_id_constraint_blocks_even_visible_contacts_before_spawn(self):
+    def test_full_valid_observation_including_foreign_contacts_reaches_agent(self):
         obs = observation()
         obs['contacts'] = [dict(player=63, team=63, at_war=True)]
-        with patch.object(runner.subprocess, 'run') as launch:
-            with self.assertRaises(agent.BoundaryBlocked):
+        _, payload = runner.call_agent(obs)
+        self.assertEqual(json.loads(payload)['observation'], obs)
+
+    def test_v2_extension_objects_cannot_carry_debug_fields(self):
+        obs = observation()
+        obs.update(version=2, choices=dict(research=[], production=[], policy_branches=[], policies=[]),
+            mandatory=dict(research=False, production=[], policy=False, blocking_type=-1),
+            terminal=dict(state='alive', reason=dict(alive=True, observer=False, game_state=0, winner_team=-1, victory=None)))
+        for obj in (obs['choices'], obs['mandatory'], obs['terminal'], obs['terminal']['reason']):
+            obj['diagnostics'] = {'hidden': 123}
+            with patch.object(runner.subprocess, 'run') as launch, self.assertRaises(ValueError):
                 runner.call_agent(obs)
             launch.assert_not_called()
+            del obj['diagnostics']
 
 
 class Controller(unittest.TestCase):
@@ -187,12 +199,35 @@ class Controller(unittest.TestCase):
         response['command'] = dict(type='end_turn', unit=-1, params={})
         self.assertIn('research choices', runner.stop_before_action(with_city(obs), response, **args)[1])
         self.assertEqual(runner.stop_before_action(observation(), agent.decide(observation()), **args),
-                         ('stuck', runner.TRANSPORT_GAP))
+                         (None, None))
 
     def test_game_runtime_x86_and_unknown_block_x64_is_allowed(self):
-        rows = [['CivilizationV_DX11.exe', '1'], ['civ5host.exe', '2'], ['civ5host.exe', '3'],
-                ['civ5-runtime.exe', '4'], ['other.exe', '5']]
-        self.assertEqual(runner.process_blockers(rows, lambda pid: pid == '3'), [rows[0], rows[1], rows[3]])
+        rows = [['CivilizationV_DX11.exe', '1'], ['civ5host.exe', '2'], ['civ5host64.exe', '3'],
+                ['civ5-runtime.exe', '4'], ['other.exe', '5'], ['CivilizationV_Tablet.exe', '6']]
+        self.assertEqual(runner.process_blockers(rows), [rows[0], rows[1], rows[3], rows[5]])
+
+    def test_wire_command_uses_only_current_observation_and_agent_choice(self):
+        obs = observation()
+        obs['turn'] = 7
+        request = runner.wire_command(dict(type='production', unit=-1,
+            params=dict(x=3, y=3, building='BUILDING_MONUMENT')), 12, obs)
+        self.assertEqual(request, dict(op='action', version=1, id=12, turn=7, phase='human_active', player=0,
+            unit=-1, type='production', x=3, y=3, symbol='BUILDING_MONUMENT'))
+
+    def test_v2_legal_choices_and_terminal_are_used_without_extra_input(self):
+        obs = with_city(observation())
+        obs.update(version=2, choices=dict(research=['TECH_MINING', 'TECH_POTTERY'], policy_branches=[], policies=[],
+            production=[dict(city=8192, buildings=['BUILDING_SHRINE', 'BUILDING_MONUMENT'], units=[], projects=[], processes=[])]),
+            mandatory=dict(research=True, production=[8192], policy=False, blocking_type=2),
+            terminal=dict(state='alive', reason=dict(alive=True, observer=False, game_state=0, winner_team=-1, victory=None)))
+        response, payload = runner.call_agent(obs)
+        self.assertEqual(response['command']['params'], dict(tech='TECH_MINING'))
+        self.assertEqual(json.loads(payload)['observation'], obs)
+        obs['mandatory']['research'] = False
+        self.assertEqual(agent.decide(obs)['command']['params']['building'], 'BUILDING_MONUMENT')
+        obs['terminal']['state'] = 'defeated'
+        obs['terminal']['reason']['alive'] = False
+        self.assertIn('defeated', agent.decide(obs)['reason'])
 
     def test_refusals_count_real_protocol_response_status_only(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -205,6 +240,72 @@ class Controller(unittest.TestCase):
                                            ('rejected', 'illegal move'), ('rejected', 'mandatory choice')]]
             (session / 'protocol.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows))
             self.assertEqual(runner.count_refusals(root), {'illegal move': 2, 'mandatory choice': 1})
+
+    def test_interactive_loop_closes_at_limit_and_journals_refusal_without_retry(self):
+        obs = observation()
+        obs['own']['units'] = []
+        obs.update(version=2, choices=dict(research=[], production=[], policy_branches=[], policies=[]),
+            mandatory=dict(research=False, production=[], policy=False, blocking_type=-1),
+            terminal=dict(state='alive', reason=dict(alive=True, observer=False, game_state=0, winner_team=-1, victory=None)))
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            fake = base / 'fake_runtime.py'
+            fake.write_text('''import json,os,sys
+from pathlib import Path
+out=Path.cwd()
+obs=json.loads(sys.argv[1])
+reject=sys.argv[2]=='reject'
+def reply(seq,status):
+    suffix='initial' if status=='ready' else 'final' if status=='closed' else f'step_{seq}'
+    (out/f'obs_{suffix}_p0.json').write_text(json.dumps(obs))
+    error='synthetic refusal' if status=='rejected' else None
+    with (out/'protocol.jsonl').open('a') as f:
+        f.write(json.dumps(dict(direction='response',line=json.dumps(dict(status=status,error=error))))+'\\n')
+    print(json.dumps(dict(version=1,step=dict(id=seq,status=status,error=error),observation=obs)),flush=True)
+reply(0,'ready')
+for line in sys.stdin:
+    request=json.loads(line)
+    with (out/'requests.jsonl').open('a') as f: f.write(line)
+    if request['op']=='close':
+        (out/'session_result.json').write_text(json.dumps(dict(version=1,status='pass',error=None,host_exit_code=0,
+            host_pid=os.getpid(),observation_mode='player_v1',observe_players=[0,1])))
+        reply(request['id'],'closed')
+        break
+    assert request['turn']==obs['turn']
+    if not reject: obs['turn']+=1
+    reply(request['id'],'rejected' if reject else 'ok')
+''', encoding='utf-8')
+            def prepare_args(args):
+                args.experiment_data = {}
+                args.seed = 12345
+                args.map = str(fake)
+            def prepare_run(args, *pos, **kw):
+                self.assertTrue(kw['interactive'])
+                directory = Path(args.runs_dir) / 'one'
+                directory.mkdir(parents=True)
+                return str(directory), [runner.sys.executable, str(fake), json.dumps(obs), mode]
+            def audit(directory, reply, seq, status=None):
+                self.assertEqual(reply['step']['id'], seq)
+                if status: self.assertEqual(reply['step']['status'], status)
+                suffix = 'initial' if seq == 0 else 'final' if status == 'closed' else f'step_{seq}'
+                return directory / f'obs_{suffix}_p0.json'
+            for mode in ('pass', 'reject'):
+                with patch.object(runner, 'HERE', base), patch.object(runner, 'x86_slot', return_value=nullcontext()), \
+                     patch.object(runner.stand, 'prepare_experiment', side_effect=prepare_args), \
+                     patch.object(runner.stand, 'prepare_run', side_effect=prepare_run), \
+                     patch.object(runner.stand, 'check_observation_run', return_value=[]), \
+                     patch.object(runner, 'audit_reply', side_effect=audit), \
+                     patch.object(runner, 'call_agent', side_effect=lambda o: (agent.decide(o), agent.request_bytes(o))), \
+                     redirect_stdout(io.StringIO()):
+                    code = runner.run_episode(mode, 2, 12)
+                result = json.loads((base / mode / 'result.json').read_text())
+                requests = [json.loads(line) for line in (base / mode / 'sessions/one/requests.jsonl').read_text().splitlines()]
+                rows = (base / mode / 'steps.jsonl').read_text().splitlines()
+                self.assertEqual(requests[-1]['op'], 'close')
+                self.assertEqual(len(rows), 2 if mode == 'pass' else 1)
+                self.assertEqual((code, result['turns_completed']), (0, 2) if mode == 'pass' else (2, 0))
+                self.assertEqual(result['refused_by_reason'], {} if mode == 'pass' else {'synthetic refusal': 1})
+                self.assertFalse(result['acceptance_30_turns'])
 
 
 if __name__ == '__main__':

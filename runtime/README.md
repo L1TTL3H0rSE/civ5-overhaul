@@ -225,7 +225,37 @@ for player action selection. Reproduce the negative protocol cases without playe
     python runtime/tests/test_state_guard.py <fresh-civ5-runtime.exe>
 Existing session logs/results or host snapshots are refused to avoid accepting stale files.
 
+## Interactive caller (R-B1-01)
+
+`session --interactive --host <exe> --out <fresh-dir> --timeout-ms <N> -- <host args>`
+requires `--observe-players`; `--actions` remains a separate, unchanged fixed-action mode.
+The caller uses stdin/stdout pipes and newline-delimited JSON. Ready returns the first requested
+viewer's observation. Send one request after each reply:
+
+```json
+{"op":"action","version":1,"id":1,"player":0,"turn":0,"phase":"human_active","unit":1001,"type":"found","x":-1,"y":-1,"symbol":"-"}
+{"op":"close","version":1,"id":2,"player":0}
+```
+
+Action fields have the same meanings and validation as the nine-token action file. IDs start
+at one and include refusals and close. A reply is `{version:1,step:{id,status,error},observation}`;
+the observation is exactly the requested player's validated sidecar content, with no debug data.
+Statuses are `ready`, `ok`, `rejected`, `closed`. A host rejection requires a nonempty reason and
+unchanged private state, phase and all requested player views before it can be returned. A rejected
+move creates no movement proof. The next request may continue the same session. Malformed input,
+preflight/effect/observation guard failures, EOF before close and deadlines still fail the session.
+Closed is returned only after unchanged-state checks, host EOF, exit zero and verified teardown.
+All journals/checkpoints and the debug_control/player_v1 split retain their existing semantics.
+
+    python runtime/tests/test_interactive.py runtime/target/debug/civ5-runtime.exe
+
 ## Explicit player observations
+
+Forward `--observation-version 2` to opt into required typed `choices` and `mandatory` fields.
+Without it the client demands v1; a host cannot silently upgrade or downgrade the requested
+version. Candidate arrays have unique symbolic types and production rows cover exactly the own
+city roster. Required city IDs must belong to that same player. The existing action/effect guards
+still decide which listed engine operations this runtime supports. See `host/diagnostics.md`.
 
 Pass `--observe-players 0,1` in the forwarded host arguments, together with `--mode new`.
 The ordered, unique, canonical decimal player IDs (0..63) are forwarded unchanged. Every

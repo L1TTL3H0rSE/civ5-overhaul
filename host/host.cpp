@@ -880,7 +880,7 @@ static int runHost(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; i += 2) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
-        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players" };
+        const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
         bool known = false;
 #ifdef CIV5_HOST_X64
         known = key == "fixture";
@@ -934,6 +934,9 @@ static int runHost(int argc, char** argv) {
             g.observePlayers.push_back(player);
         }
     }
+    if (g.args.count("observation-version") && (g.observePlayers.empty()
+        || (strcmp(g.arg("observation-version"), "1") && strcmp(g.arg("observation-version"), "2"))))
+        return usage("observation-version requires observe-players and version 1 or 2");
     std::string game = g.arg("game", "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V");
     std::string docs = std::string(getenv("USERPROFILE") ? getenv("USERPROFILE") : ".") + "\\Documents\\My Games\\Sid Meier's Civilization 5";
     std::string dll = g.arg("dll", (docs + "\\MODS\\(1) Community Patch\\CvGameCore_Expansion2.dll").c_str());

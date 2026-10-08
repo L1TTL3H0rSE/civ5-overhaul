@@ -1,9 +1,4 @@
-"""B1 boundary qualification, currently BLOCKED before the first agent action.
-
-The supplied Rust session consumes a complete action file before creating its host.
-Use the existing stand for a checkpoint-only bootstrap; never replay a guessed prefix,
-edit a live action file, or connect Python to the host to simulate an interactive API.
-"""
+"""B1 observation-only agent driven through the guarded Rust interactive session."""
 import argparse
 from contextlib import contextmanager
 import csv
@@ -14,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import re
+import queue
+import threading
 import subprocess
 import sys
 import tempfile
@@ -29,35 +26,20 @@ else:
     import agent
 
 DLL = Path(r'C:\Dev\_Personal\_Mods\civ5-vp-runtime\clang-output\Release\CvGameCore_Expansion2.dll')
-TRANSPORT_GAP = 'R-B1-01: Rust session has no external observe/act input; --actions is read before host spawn'
 
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
 
-def process_is_x64(pid):
-    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
-    kernel.OpenProcess.restype = ctypes.c_void_p
-    handle = kernel.OpenProcess(0x1000, False, int(pid))
-    if not handle:
-        return False  # Unknown architecture fails closed until the next tasklist.
-    process_machine, native_machine = ctypes.c_ushort(), ctypes.c_ushort()
-    try:
-        ok = kernel.IsWow64Process2(ctypes.c_void_p(handle), ctypes.byref(process_machine), ctypes.byref(native_machine))
-        return bool(ok and process_machine.value == 0 and native_machine.value == 0x8664)
-    finally:
-        kernel.CloseHandle(ctypes.c_void_p(handle))
-
-
-def process_blockers(rows, is_x64=process_is_x64):
+def process_blockers(rows):
     result = []
     for row in rows:
         if len(row) < 2:
             continue
         name = row[0].lower()
-        if name in ('civilizationv_dx11.exe', 'civilizationv.exe', 'civ5-runtime.exe') or (
-                name == 'civ5host.exe' and not is_x64(row[1])):
+        if (name.startswith('civilizationv') and name.endswith('.exe')
+                or name in ('civ5-runtime.exe', 'civ5host.exe')):
             result.append(row[:2])
     return result
 
@@ -132,7 +114,7 @@ def stop_before_action(obs, response, *, turns, commands, n, k, refused=()):
         return 'stuck', 'refusal policy: end episode on first host refusal'
     if command['type'] == 'end_turn' and agent.mandatory(obs):
         return 'stuck', '; '.join(agent.mandatory(obs))
-    return 'stuck', TRANSPORT_GAP
+    return None, None
 
 
 def count_refusals(out):
@@ -148,94 +130,180 @@ def count_refusals(out):
     return reasons
 
 
+def wire_command(command, seq, obs):
+    action = dict(command, seq=seq, turn=obs['turn'], phase='human_active', player=obs['viewer']['player'])
+    fields = stand.action_text([action]).split()
+    return dict(op='action', version=1, id=seq, turn=action['turn'], phase=action['phase'],
+                player=action['player'], unit=command['unit'], type=command['type'],
+                x=int(fields[6]), y=int(fields[7]), symbol=fields[8])
+
+
+def audit_reply(directory, reply, seq, status=None):
+    stand.exact_keys(reply, 'version step observation', 'interactive reply')
+    stand.exact_keys(reply['step'], 'id status error', 'interactive step')
+    step = reply['step']
+    if (reply['version'] != 1 or step['id'] != seq or step['status'] not in ('ready', 'ok', 'rejected', 'closed')
+            or status is not None and step['status'] != status
+            or status is None and step['status'] not in ('ok', 'rejected')
+            or (step['status'] == 'rejected') != (isinstance(step['error'], str) and bool(step['error']))
+            or step['status'] != 'rejected' and step['error'] is not None):
+        raise ValueError('interactive response identity/status/error mismatch')
+    suffix = 'initial' if step['status'] == 'ready' else 'final' if step['status'] == 'closed' else f'step_{seq}'
+    def read(name):
+        return json.loads((directory / name).read_text(encoding='utf-8'), object_pairs_hook=agent.unique_object)
+    snapshot = read(f'snap_{suffix}.json')
+    audit = stand.validate_observation_audit(read(f'observation_audit_{suffix}.json'), snapshot, [0, 1])
+    stand.validate_combat(snapshot)
+    with stand.closing(stand.sqlite3.connect((directory / 'gameplay.db').resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        promotions = dict(db.execute('SELECT ID, Type FROM UnitPromotions'))
+    for player in (0, 1):
+        obs = read(f'obs_{suffix}_p{player}.json')
+        stand.validate_observation(obs, snapshot, audit, player, promotions)
+        if player == 0 and reply['observation'] != obs:
+            raise ValueError('interactive observation differs from the complete validated player file')
+    return directory / f'obs_{suffix}_p0.json'
+
+
 def run_episode(name, n=30, k=12):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
     out = HERE / name
-    out.mkdir()  # Refuse stale episodes, never overwrite their evidence.
-    result = dict(version=1, status='BLOCKED', end_reason='error', detail=None,
+    out.mkdir()
+    result = dict(version=2, status='PARTIAL', end_reason='error', detail='episode not completed',
                   limits=dict(turns=n, commands_per_turn=k), turns_completed=0, agent_commands_dispatched=0,
                   refused_commands=0, refused_by_reason={}, agent_decisions=0, acceptance_30_turns=False)
-    write_json(out / 'result.json', dict(result, detail='episode not completed'))
+    write_json(out / 'result.json', result)
     (out / 'steps.jsonl').touch()
     (out / 'latency.jsonl').touch()
+    (out / 'agent-inputs').mkdir()
+    proc = None
     try:
-        # Inherit the exact data/DLL/map pins; use no gameplay actions from this scenario.
+        # Reuse only this scenario's pinned inputs and setup; no fixture commands reach the agent.
         source = ROOT / 'stand/scenarios/tiny_map_policy_completion_plot_init.json'
-        experiment = stand.read_experiment(source)
-        experiment.update(name='b1_bootstrap', actions=[dict(seq=1, turn=0, phase='initial', player=0,
-            unit=-1, type='checkpoint', params=dict(name='b1_ready'))],
-            conformance=dict(required=False, checkpoints=['b1_ready'], required_fields=['version', 'turn']))
-        experiment['fixture']['path'] = str(ROOT / 'host/fixtures/tiny_map.lua')
-        experiment_path = out / 'bootstrap.json'
-        write_json(experiment_path, experiment)
-        args = stand.parse(['--experiment', str(experiment_path), '--dll', str(DLL),
+        args = stand.parse(['--experiment', str(source), '--dll', str(DLL),
             '--session-client', str(ROOT / 'runtime/target/debug/civ5-runtime.exe'),
-            '--runs-dir', str(out / 'sessions'), '--observe-players', '0,1'])
+            '--runs-dir', str(out / 'sessions'), '--observe-players', '0,1', '--observation-version', '2',
+            '--timeout', '600'])
         stand.prepare_experiment(args)
+        args.experiment_data = dict(args.experiment_data, name='interactive', actions=[])
         versions = {key: stand.file_info(path) for key, path in dict(host=args.host, dll=args.dll,
             db=args.db_source, localization=args.text_source, fixture=args.map, rust=args.session_client,
             agent=HERE / 'agent.py', controller=HERE / 'run_episode.py',
             runtime_source=ROOT / 'runtime/src/main.rs', observation_source=ROOT / 'runtime/src/observation.rs').items()}
-        environment = dict(version=1, git=stand.git_state(), inputs=versions, protocol='session-stdio-v1',
-                           observation='player_v1', player=0, observe_players=[0, 1], seed=args.seed,
+        environment = dict(version=2, git=stand.git_state(), inputs=versions, protocol='runtime-interactive-v1',
+                           observation='player_v1', observation_version=2, player=0, observe_players=[0, 1], seed=args.seed,
                            python=sys.version, downloads=[], limits=result['limits'])
         write_json(out / 'environment.json', environment)
         result['environment'] = 'environment.json'
-        records = []
-        for repetition in range(1, args.repeat + 1):
-            with x86_slot(out / 'process-gate.jsonl'):
-                records.append(stand.run_once(args, repetition, 'bootstrap', environment['git'], stand.build_defines()))
-            if records[-1]['verdict'] != 'PASS':
-                raise RuntimeError(f"bootstrap failed: {records[-1]['why']}")
-        dirs = [r['run_dir'] for r in records]
-        _, differences = stand.compare_snapshots(dirs)
-        differences += stand.compare_observations(dirs, [0, 1])
-        if differences:
-            raise RuntimeError(f'bootstrap repeatability failed: {differences}')
-        write_json(out / 'bootstrap-results.json', dict(records=records, differences=differences,
-                   scope='checkpoint-only initialization, not agent gameplay'))
-        result['bootstrap'] = 'bootstrap-results.json'
-        initial = Path(dirs[0]) / 'obs_initial_p0.json'
-        obs = json.loads(initial.read_text(encoding='utf-8'), object_pairs_hook=agent.unique_object)
-        started = time.perf_counter()
-        response, payload, input_blocker = None, None, None
-        try:
-            response, payload = call_agent(obs)
-        except agent.BoundaryBlocked as error:
-            input_blocker = str(error)
-        latency = time.perf_counter() - started
-        if payload is not None:
-            (out / 'agent-input.json').write_bytes(payload)
-            result['agent_decisions'] = 1
-            result['end_reason'], result['detail'] = stop_before_action(obs, response, turns=0, commands=0, n=n, k=k)
-        else:
-            result.update(end_reason='stuck', detail=input_blocker)
-        result['transport_blocker'] = TRANSPORT_GAP
-        record = dict(step=1, turn=obs['turn'], observation=dict(path=initial.relative_to(out).as_posix(),
-                      sha256=stand.sha256(initial)),
-                      agent_input_sha256=hashlib.sha256(payload).hexdigest() if payload else None,
-                      input_blocker=input_blocker,
-                      agent_response=response, command=None,
-                      host_result=dict(status='not_dispatched', reason=TRANSPORT_GAP), latency='latency.jsonl#1')
-        (out / 'steps.jsonl').write_text(json.dumps(record, sort_keys=True) + '\n', encoding='utf-8')
-        (out / 'latency.jsonl').write_text(json.dumps(dict(step=1, boundary_and_agent_seconds=latency,
-            action_seconds=None, bootstrap_seconds=[r['wall_s'] for r in records])) + '\n', encoding='utf-8')
-        result['journal_sha256'] = stand.sha256(out / 'steps.jsonl')
-        result['last_observed_turn'] = obs['turn']
+        directory, cmd = stand.prepare_run(args, 1, 'episode', environment['git'], stand.build_defines(), interactive=True)
+        directory = Path(directory)
+        replies = queue.Queue()
+        with x86_slot(out / 'process-gate.jsonl'), (directory / 'host.log').open('wb') as log:
+            proc = subprocess.Popen(cmd, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
+            def read_replies():
+                while True:
+                    line = proc.stdout.readline(32 * 1024 * 1024 + 1)
+                    replies.put(line)
+                    if not line or len(line) > 32 * 1024 * 1024:
+                        return
+            reader = threading.Thread(target=read_replies, daemon=True)
+            reader.start()
+            def receive():
+                line = replies.get(timeout=args.timeout + 5)
+                if not line or not line.endswith(b'\n') or len(line) > 32 * 1024 * 1024:
+                    raise RuntimeError('missing/truncated/oversized runtime reply; see session_result.json')
+                return json.loads(line, object_pairs_hook=agent.unique_object)
+            def send(request):
+                proc.stdin.write((json.dumps(request) + '\n').encode())
+                proc.stdin.flush()
+            reply = receive()
+            obs_path = audit_reply(directory, reply, 0, 'ready')
+            obs = reply['observation']
+            initial_turn, commands, seq = obs['turn'], 0, 0
+            refused = []
+            while True:
+                result['turns_completed'] = obs['turn'] - initial_turn
+                result['last_observed_turn'] = obs['turn']
+                result['terminal'] = obs['terminal']
+                if obs['terminal']['state'] != 'alive':
+                    result.update(end_reason=obs['terminal']['state'], detail=obs['terminal']['reason'])
+                    break
+                if result['turns_completed'] >= n:
+                    result.update(end_reason='turn_limit', detail='N reached')
+                    break
+                started = time.perf_counter()
+                response, payload = call_agent(obs)
+                agent_seconds = time.perf_counter() - started
+                result['agent_decisions'] += 1
+                reason, detail = stop_before_action(obs, response, turns=result['turns_completed'], commands=commands, n=n, k=k, refused=refused)
+                if reason:
+                    result.update(end_reason=reason, detail=detail)
+                    break
+                seq += 1
+                (out / 'agent-inputs' / f'{seq}.json').write_bytes(payload)
+                request = wire_command(response['command'], seq, obs)
+                started = time.perf_counter()
+                send(request)
+                result['agent_commands_dispatched'] += 1
+                row = dict(step=seq, turn=obs['turn'], observation=dict(path=obs_path.relative_to(out).as_posix(),
+                    sha256=stand.sha256(obs_path)), agent_input_sha256=hashlib.sha256(payload).hexdigest(),
+                    agent_response=response, command=request, host_result=None, next_observation=None,
+                    latency=f'latency.jsonl#{seq}')
+                try:
+                    ack = receive()
+                    next_path = audit_reply(directory, ack, seq)
+                    row.update(host_result=ack['step'], next_observation=dict(
+                        path=next_path.relative_to(out).as_posix(), sha256=stand.sha256(next_path)))
+                except Exception as error:
+                    row['host_result'] = dict(status='error', error=str(error))
+                    raise
+                finally:
+                    with (out / 'steps.jsonl').open('a', encoding='utf-8') as journal:
+                        journal.write(json.dumps(row, sort_keys=True) + '\n')
+                    with (out / 'latency.jsonl').open('a', encoding='utf-8') as timing:
+                        timing.write(json.dumps(dict(step=seq, boundary_and_agent_seconds=agent_seconds,
+                            action_seconds=time.perf_counter() - started)) + '\n')
+                if ack['step']['status'] == 'rejected':
+                    refused.append((hashlib.sha256(json.dumps(obs, sort_keys=True).encode()).hexdigest(),
+                                    json.dumps(response['command'], sort_keys=True)))
+                    result.update(end_reason='stuck', detail='host refused: ' + ack['step']['error'])
+                    break
+                commands = 0 if ack['observation']['turn'] != obs['turn'] else commands + 1
+                obs, obs_path = ack['observation'], next_path
+            send(dict(op='close', version=1, id=seq + 1, player=0))
+            audit_reply(directory, receive(), seq + 1, 'closed')
+            proc.stdin.close()
+            code = proc.wait(timeout=10)
+            reader.join(timeout=2)
+            if receive_eof := replies.get(timeout=2):
+                raise RuntimeError(f'extra runtime response after close: {receive_eof[:100]}')
+            proc.stdout.close()
+            session, errors = stand.read_session_result(directory, [0, 1])
+            if code != 0 or session.get('status') != 'pass' or errors:
+                raise RuntimeError(f'Rust session failed: {session}, {errors}')
+            result['session'] = session
+        problems = stand.check_observation_run(directory, [0, 1])
+        if problems:
+            raise RuntimeError(f'final observation audit: {problems}')
+        result['observation_audit'] = 'PASS'
+        result['status'] = 'PASS' if result['end_reason'] == 'turn_limit' else 'PARTIAL'
+        result['acceptance_30_turns'] = result['status'] == 'PASS' and result['turns_completed'] >= 30
     except (Exception, KeyboardInterrupt) as error:
         result.update(end_reason='error', detail=f'{type(error).__name__}: {error}')
     finally:
-        # Refusals are counted from actual Rust protocol evidence, not guessed from an exit code.
-        try:
-            result['refused_by_reason'] = count_refusals(out)
-            result['refused_commands'] = sum(result['refused_by_reason'].values())
-        except (ValueError, OSError, KeyError, TypeError) as error:
-            result.update(end_reason='error', detail=f'cannot count protocol refusals: {error}',
-                          refused_commands=None, refused_by_reason=None)
+        if proc is not None and proc.poll() is None:
+            stand.kill_tree(proc)
+        if proc is not None:
+            for stream in (proc.stdin, proc.stdout):
+                if stream and not stream.closed: stream.close()
+            if (directory / 'session_result.json').exists():
+                result['session'], result['session_errors'] = stand.read_session_result(directory, [0, 1])
+        result['refused_by_reason'] = count_refusals(out)
+        result['refused_commands'] = sum(result['refused_by_reason'].values())
+        result['journal_sha256'] = stand.sha256(out / 'steps.jsonl')
         write_json(out / 'result.json', result)
     print(json.dumps(result, indent=2), flush=True)
-    return 2  # No completed observe -> act loop exists on the pinned Rust interface.
+    return 0 if result['status'] == 'PASS' else 2
 
 
 def main():

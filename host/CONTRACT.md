@@ -294,6 +294,23 @@ or claim equality with any earlier fixture or original-client reference.
 ## Artifacts in `--out`
 
 P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs, new games only.
+R3 adds opt-in `--observation-version 2` (default 1). Version 1 preserves its exact output bytes.
+Version 2 adds `choices` and `mandatory` from actual per-viewer engine legality/readiness getters.
+The engine's loaded `GameInfoTypes` registry supplies symbols, not a database-derived availability
+list. Research, policy branches and policies are symbol arrays; production has one row per own
+city with `city`, `buildings`, `units`, `projects`, `processes`. Listing a legal project/process
+does not add an action for it to the bounded runtime. `mandatory` contains `research`, `production`
+(own city IDs), `policy`, and the raw `blocking_type`; other blockers remain explicit unsupported
+decisions rather than an automatic selection. The separate audit retains both true and false
+eligibility getter results; the stand checks complete filtering and ownership of every new field.
+`terminal` is `{state,reason:{alive,observer,game_state,winner_team,victory}}`. State is `observer`
+for an observer team, `defeated` for a nonliving player or another team's announced victory,
+`victory` for the winning team, otherwise `alive`. Reason values come directly from engine
+getters; null victory and winner -1 mean no winner. An inactive living AI is still `alive`.
+Observer/nonliving viewers receive no contacts, plots or foreign entities, avoiding the engine's
+observer visibility bypass. Version 1 retains its previous alive/non-observer restriction.
+This adds terminal reporting, not support for previously unsupported city capture or lost proof
+paths: the existing state/effect guards still report those errors explicitly.
 Every emitted `snap_<name>.json` then has separate `obs_<name>_pN.json` version1 files and a
 full-world `observation_audit_<name>.json` for the verifier. The session response format stays
 version1; a requested missing observation is an error, never a fallback to debug data.

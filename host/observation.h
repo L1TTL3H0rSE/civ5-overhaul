@@ -1,5 +1,37 @@
 // Explicit viewer projection, separate from diagnostics. See diagnostics.md for sources and limits.
 #pragma once
+#include "observation_choices.h"
+
+static std::string observationTerminal(ICvGameContext1* ctx, lua_State* L, int viewer,
+                                        bool& restricted, bool& active, DiagnosticCoverage& coverage) {
+    ICvGame1* game = ctx->GetGame(); ICvPlayer1* player = game->GetPlayer((PlayerTypes)viewer);
+    int team = player->GetTeam(), winner = -2, victory = -2;
+    bool observer = false;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* member = game->GetPlayer((PlayerTypes)p);
+        if (member && member->GetTeam() == team) {
+            int value = -1;
+            if (!readOnlyScalar(L, "Players[" + num(p) + "]:IsObserver()", value))
+                coverage.absent("terminal.observer", "observer getter unavailable");
+            observer = observer || value == 1;
+        }
+        if (member) member->Destroy();
+    }
+    if (!readOnlyScalar(L, "Game.GetWinner()", winner) || !readOnlyScalar(L, "Game.GetVictory()", victory)
+        || winner < -1 || winner >= MAX_TEAMS || victory < -1 || victory >= ctx->GetNumVictoryInfos()) {
+        player->Destroy(); game->Destroy();
+        return coverage.absent("terminal.reason", "winner/victory getter unavailable");
+    }
+    bool alive = player->IsAlive();
+    std::string state = observer ? "observer" : !alive ? "defeated" : winner == team ? "victory" : winner >= 0 ? "defeated" : "alive";
+    restricted = observer || !alive; active = state == "alive";
+    std::string out = "{\"state\":" + jstr(state) + ",\"reason\":{\"alive\":" + (alive ? "true" : "false")
+        + ",\"observer\":" + (observer ? "true" : "false") + ",\"game_state\":" + num(game->GetGameState())
+        + ",\"winner_team\":" + num(winner) + ",\"victory\":"
+        + (victory == -1 ? "null" : diagnosticType(ctx->GetVictoryInfo((VictoryTypes)victory))) + "}}";
+    player->Destroy(); game->Destroy();
+    return out;
+}
 
 static std::string observationOwner(int owner, int viewer, const std::map<int, int>& contacts) {
     return owner == NO_PLAYER || owner == viewer || contacts.count(owner) ? num(owner) : "null";
@@ -42,7 +74,11 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
     }
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* own = game->GetPlayer((PlayerTypes)viewer);
-    if (!own || !own->IsAlive()) { if (own) own->Destroy(); game->Destroy(); err = "observation viewer is not alive"; return false; }
+    bool v2 = !strcmp(g.arg("observation-version", "1"), "2");
+    if (!own || (!v2 && !own->IsAlive())) { if (own) own->Destroy(); game->Destroy(); err = "observation viewer is not alive"; return false; }
+    DiagnosticCoverage coverage;
+    bool restricted = false, active = true;
+    std::string terminal = v2 ? observationTerminal(ctx, L, viewer, restricted, active, coverage) : "";
     TeamTypes teamId = own->GetTeam();
     ICvTeam1* team = ctx->GetTeam(teamId);
     std::map<int, int> contacts, playerTeams;
@@ -60,8 +96,8 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         if (observer) observerTeams[player->GetTeam()] = true;
         player->Destroy();
     }
-    valid = valid && !observerTeams.count(teamId);
-    if (valid) for (std::map<int, int>::const_iterator p = playerTeams.begin(); p != playerTeams.end(); ++p) {
+    valid = valid && (v2 || !observerTeams.count(teamId));
+    if (valid && !restricted) for (std::map<int, int>::const_iterator p = playerTeams.begin(); p != playerTeams.end(); ++p) {
         if (p->first == viewer || !everAlive[p->first] || observerTeams.count(p->second) || !team->IsHasMet((TeamTypes)p->second)) continue;
         contactJson += std::string(contacts.empty() ? "" : ",") + "{\"player\":" + num(p->first) + ",\"team\":" + num(p->second)
             + ",\"at_war\":" + (team->IsAtWar((TeamTypes)p->second) ? "true" : "false") + "}";
@@ -69,11 +105,10 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
     }
     team->Destroy();
     if (!valid) { own->Destroy(); game->Destroy(); err = "player observation requires a known non-observer team"; return false; }
-    DiagnosticCoverage coverage;
     ICvMap1* map = ctx->GetMap();
-    out = "{\"version\":1,\"turn\":" + num(game->GetGameTurn()) + ",\"viewer\":{\"player\":" + num(viewer)
+    out = "{\"version\":" + std::string(g.arg("observation-version", "1")) + ",\"turn\":" + num(game->GetGameTurn()) + ",\"viewer\":{\"player\":" + num(viewer)
         + ",\"team\":" + num(teamId) + ",\"can_issue_commands\":"
-        + (own->IsHuman() && own->IsTurnActive() && game->GetActivePlayer() == viewer ? "true" : "false")
+        + (active && own->IsHuman() && own->IsTurnActive() && game->GetActivePlayer() == viewer ? "true" : "false")
         + "},\"map\":{\"width\":" + num(map->GetGridWidth()) + ",\"height\":" + num(map->GetGridHeight()) + "},\"own\":{\"units\":[";
     std::map<int, ICvUnit1*> units; int it = 0;
     for (ICvUnit1* u = own->FirstUnit(&it); u; u = own->NextUnit(&it)) units[u->GetID()] = u;
@@ -96,11 +131,11 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         out += std::string(i == cities.begin() ? "" : ",") + "{" + observationCity(i->second, L, coverage) + "}";
         i->second->Destroy();
     }
-    out += "],\"economy\":" + diagnosticEconomy(ctx, L, db, coverage, viewer) + "},\"contacts\":" + contactJson + "],\"plots\":[";
+    out += "],\"economy\":" + diagnosticEconomy(ctx, L, db, coverage, viewer, v2) + "},\"contacts\":" + contactJson + "],\"plots\":[";
     bool first = true;
     for (int i = 0; i < map->NumPlots(); ++i) {
         ICvPlot1* plot = map->GetPlotByIndex(i);
-        if (!plot->IsRevealed(teamId, false)) { plot->Destroy(); continue; }
+        if (restricted || !plot->IsRevealed(teamId, false)) { plot->Destroy(); continue; }
         int x, y, owner = -1, route = -1; plot->GetPosition(x, y);
         std::string lp = "Map.GetPlotByIndex(" + num(i) + ")";
         if (!readOnlyScalar(L, lp + ":GetRevealedOwner(" + num(teamId) + ",false)", owner)
@@ -119,7 +154,7 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
     }
     std::string foreignUnits = "[", foreignCities = "["; bool firstUnit = true, firstCity = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        if (p == viewer) continue;
+        if (p == viewer || restricted) continue;
         ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         units.clear(); cities.clear();
@@ -147,7 +182,14 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         }
         player->Destroy();
     }
-    out += "],\"visible_units\":" + foreignUnits + "],\"visible_cities\":" + foreignCities + "]}\n";
+    out += "],\"visible_units\":" + foreignUnits + "],\"visible_cities\":" + foreignCities + "]";
+    if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        std::string mandatory;
+        out += ",\"choices\":" + observationChoices(ctx, L, viewer, false, coverage, mandatory);
+        out += ",\"mandatory\":" + mandatory;
+        out += ",\"terminal\":" + terminal;
+    }
+    out += "}\n";
     map->Destroy(); own->Destroy(); game->Destroy();
     if (!coverage.missing.empty()) { err = "player observation getter missing: " + coverage.missing.begin()->first; return false; }
     return true;
@@ -196,7 +238,15 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, std::string& ou
             }
             player->Destroy();
         }
-        out += "]}";
+        out += "]";
+        if (!strcmp(g.arg("observation-version", "1"), "2")) {
+            std::string mandatory;
+            out += ",\"choices\":" + observationChoices(ctx, L, viewer, true, coverage, mandatory);
+            out += ",\"mandatory\":" + mandatory;
+            bool restricted, active;
+            out += ",\"terminal\":" + observationTerminal(ctx, L, viewer, restricted, active, coverage);
+        }
+        out += "}";
     }
     out += "]}\n"; game->Destroy(); map->Destroy();
     if (!coverage.missing.empty()) { fail("observation audit getter unavailable: " + coverage.missing.begin()->first); return false; }

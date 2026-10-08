@@ -120,6 +120,14 @@ manifest alongside the exact arguments. The legacy `--scenario` interface remain
 
 ## Incremental sessions (P2)
 
+R3 adds a separate caller-facing `civ5-runtime session --interactive` mode, used by
+[`bench/run_episode.py`](bench/run_episode.py). See [`bench/README.md`](bench/README.md) for its
+observation-only agent boundary and episode artifacts. `prepare_run` shares this runner's private
+input copies/provenance with that caller. Fixed `--actions` scenarios and their pins are unchanged.
+`--observation-version 2` explicitly enables engine-backed choices, mandatory state and terminal
+reasons; default v1 retains its original bytes. Both versions use the same independent fog audit,
+with v2 additionally checking complete eligibility filtering and own-city choice ownership.
+
     python stand/run.py --experiment stand/scenarios/tiny_map_move_turn.json --session-client runtime/target/debug/civ5-runtime.exe
 
 `--session-client <Rust executable>` requires a fixed `--experiment`. The stand keeps the same private

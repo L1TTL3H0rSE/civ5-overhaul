@@ -1,72 +1,49 @@
-# B1: partial, blocked by the existing boundary
+# B1 interactive episodes (R3)
 
-This is a boundary qualification and a tested deterministic decision function. It is **not** a
-completed interactive episode driver. No 30-turn agent game has been played.
+The existing deterministic B1 agent now uses `civ5-runtime session --interactive` with
+`--observe-players 0,1 --observation-version 2`. The caller submits one command only after the
+previous acknowledged observation has passed Rust's guards and the stand's separate fog audit.
+The host/DLL run on the same guarded x86 path; no direct Python-to-host transport is used.
 
 ```
-python -m unittest stand.bench.test_bench -v
-python stand/bench/run_episode.py b1-1 --turns 30 --commands-per-turn 12
-python stand/bench/run_episode.py b1-2 --turns 30 --commands-per-turn 12
+python -m unittest stand.bench.test_bench stand.test_choices -v
+python stand/bench/run_episode.py r3-1 --turns 30 --commands-per-turn 12
+python stand/bench/run_episode.py r3-2 --turns 30 --commands-per-turn 12
 ```
 
-The episode command exits **2**, writes an explicit `stuck`/`error`, and refuses an existing output
-directory. It reuses `stand.run` preparation, pin checks, private SQLite/fixture copies, Rust session
-ownership, protocol/observation audits and comparisons. A checkpoint-only bootstrap follows the
-existing fixed-experiment contract's three repetitions. These are transport checks, not agent turns.
-No scenario, scenario pin or host fixture is changed. `process-gate.jsonl` records tasklist checks
-before every x86 run; the process waits for Civilization V and other x86 engines/Rust sessions.
-An independently running x64 host is allowed. A named mutex serializes B1 invocations.
+An existing output directory is refused. `stand.run.prepare_run` supplies the same private
+SQLite/fixture copies and provenance as fixed scenarios. Only the input hashes, seed and greeting
+setup of `tiny_map_policy_completion_plot_init.json` are reused; its action list is not executed.
+Private plot-init DLL: `C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll`.
+Before every engine start the controller waits for `CivilizationV*.exe`, `civ5host.exe` and
+`civ5-runtime.exe` to disappear; `civ5host64.exe` is allowed. It never launches or stops the game.
 
-`agent.py` accepts only observation **content** and a constant list of command schemas on stdin.
-The caller checks every nested object's exact keys/types before starting the agent in an empty
-temporary working directory, with no observation/debug paths or project environment passed to it.
-`-I` excludes Python environment/user-site imports. This is a data-delivery boundary, not an OS
-sandbox against malicious Python. The existing stand independently audits the real observation
-against debug data; only that verifier sees snapshots/audits. A schema alone cannot establish that
-an entity labelled `own` really belongs to the player.
+The agent receives exactly the full valid player observation and constant command schemas on
+stdin. The owner clarification in mandate section 8 permits met contacts and visible foreign
+entities, including their IDs and coordinates. Every nested object has an exact key/type allowlist
+checked before the agent process starts. The process uses an empty temporary directory, isolated
+Python imports and a minimal environment; no debug/DB/audit paths or contents are sent. This is
+a data-delivery boundary, not a sandbox for malicious Python. Only the controller's verifier reads
+debug snapshots/audits and the promotion metadata used by the existing fog audit.
 
-Current rules: found with the lowest observed settler ID before the first city; choose the
-lexicographically first observed, unowned, affordable branch when policy blocks; explore visible
-adjacent land at the edge of revealed territory, then coordinates; explicitly skip a unit with no
-candidate; end turn only with no outstanding mandatory choice. No DB catalog or fixture action
-list supplies decisions. Research and production options are **absent** in player_v1, so an idle
-choice stops the agent instead of guessing a symbol. N/K and the mandatory-choice checks belong
-to the controller. **Any host refusal ends the episode**: no retry, random fallback or auto-action.
-These limits/refusal rules are unit-tested; the current transport cannot exercise them in a live loop.
+The B1 rules remain: found with the first observed Settler, explore currently visible adjacent
+land using the same frontier/coordinate ranking, skip when there is no candidate, end turn only
+with no unresolved mandatory choice. V2 supplies actual legal research/building/unit/branch choices:
+choose the lexicographically first research or building, fall back to a legal unit if no building
+is available, and open the first legal branch when policy is mandatory. A required decision with
+no supported action ends `stuck`; no choice comes from DB rows, fixtures or debug snapshots.
+Individual policy/project/process options can be reported by v2 but their actions remain outside
+the existing bounded runtime. Any host refusal ends the episode; no retry or replacement action.
+The interactive transport itself supports continuing after a verified host refusal.
 
-The task's literal prohibition on foreign IDs is stricter than player_v1, which permits met
-contacts and visible foreign entities. Pending clarification, the input guard blocks even these
-permitted foreign identities rather than silently stripping or forwarding them. The actual initial
-tiny_map observation already contains the barbarian contact (player/team 63). This is an input
-contract conflict, not evidence that the observation leaked hidden units or coordinates.
+`environment.json` records exact inputs, sources, binary hashes and N/K. Each `steps.jsonl` row
+records the complete observation file/hash, actual agent input hash, response, submitted command,
+structured host disposition, and next observation file/hash. Full agent input bytes are retained
+in `agent-inputs/`. Measured timings live separately in `latency.jsonl` so repeated step journals
+can be byte-compared. `result.json` records turns, commands, refusals by actual protocol reason,
+terminal engine state, explicit episode end reason, session teardown and observation audit status.
+The end reason `turn_limit` is a controller limit, not an engine victory. `can_issue_commands=false`
+alone never means defeat. A runtime guard failure is an error, not a completed episode.
 
-Artifacts: `environment.json` records host/DLL/DB/localization/fixture/Rust/source hashes, seed,
-protocol, player and limits; `sessions/` preserves raw host/Rust/stand evidence; `steps.jsonl`
-records observation path/hash, actual agent response (null if not invoked), actual dispatched
-command (null if none), and host disposition. Real timings are in `latency.jsonl`, referenced by
-step; timings and absolute environment paths are not part of the deterministic step journal.
-`result.json` distinguishes decisions from dispatched commands and counts actual host refusals.
-A blocked-step journal matching twice proves only reproducible blockage, not gameplay acceptance.
-
-## Requests to track R
-
-* **R-B1-01 — external incremental Rust input.** `runtime/src/main.rs:1454,1470,1493,1503`
-  requires `--actions`, reads it completely before spawning the host, then calls `drive` with a
-  slice. `drive` iterates that slice (1184) and closes (1400); Python cannot submit a freshly chosen
-  next action. Stdio in the current contract is **Rust ↔ host**. Add an explicitly versioned
-  caller ↔ Rust observe/act/close interface while retaining process ownership, deadlines,
-  observation resolution and state/effect validation. A valid refusal should be reportable without
-  destroying the session. Current `response(..., "ok", ...)` makes a host rejection fatal.
-  No direct-host client, prefix replay, file mutation or Rust patch is implemented in B1.
-* **R-B1-02 — visible legal choices.** `runtime/src/observation.rs:45-75` exposes current research,
-  known technologies, current production and built buildings, not available research/production.
-  Branches expose opener/unlocked state but not all prerequisites or individual policy adoption.
-  Supply explicit required-choice status and legal candidate symbols per viewer/city; never ask the
-  bench to read a DB/snapshot or encode the fixture's known selections as an availability oracle.
-* **R-B1-03 — terminal status.** `viewer.can_issue_commands` alone cannot distinguish defeat from
-  an inactive human. Supply an explicit terminal/defeat reason. B1 does not infer defeat from a
-  missing city, empty roster or false capability. Existing general-play progress/health guard
-  limitations remain documented in HANDOFF; none was bypassed or newly exercised here.
-
-Owner contract clarification, separate from R implementation: whether full valid player_v1
-including visible/met foreign identities is allowed, or a new narrower observation must be supplied.
+The initial B1 blocked evidence remains in `stand/evidence/b1-bench.json`; R3 results belong in
+`stand/evidence/r3-interactive.json`. No scenario pins or host fixtures are rewritten.

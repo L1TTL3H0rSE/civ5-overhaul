@@ -113,24 +113,10 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
     }
     let input = std::str::from_utf8(&bytes).map_err(|e| e.to_string())?;
     let mut actions = Vec::new();
-    let mut names: BTreeSet<String> = ["initial", "final", "loaded", "post_load", "after_command"]
-        .into_iter().map(String::from).collect();
+    let mut names = checkpoint_names();
     let mut human_phase = false;
     for line in input.lines() {
-        let fields: Vec<_> = line.split_ascii_whitespace().collect();
-        if fields.len() != 9 || line.len() + 2 > 1024 { return Err("invalid nine-token action line".into()); }
-        let number = |i: usize| fields[i].parse::<i32>().map(i64::from).map_err(|_| "invalid action integer".to_string());
-        let id = number(0)?;
-        let action = Action { line: line.into(), id: id as u64, turn: number(1)?, phase: fields[2].into(),
-            player: number(3)?, unit: number(4)?, kind: fields[5].into(), x: number(6)?, y: number(7)?,
-            symbol: fields[8].into() };
-        if id != actions.len() as i64 + 1 || action.turn < 0 || !(0..64).contains(&action.player)
-            || !["initial", "human_active"].contains(&fields[2]) {
-            return Err("invalid action sequence/turn/player/phase".into());
-        }
-        if action.phase == "initial" && (human_phase || action.kind != "checkpoint") {
-            return Err("initial phase is only allowed for leading checkpoints".into());
-        }
+        let action = parse_action(line, actions.len() as u64 + 1, human_phase, &mut names)?;
         human_phase |= action.phase == "human_active";
         if let Some(previous) = actions.last() {
             let previous: &Action = previous;
@@ -138,34 +124,56 @@ fn read_actions(path: &Path) -> Result<Vec<Action>> {
                 return Err("action turn order is inconsistent".into());
             }
         }
-        match action.kind.as_str() {
-            "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
-            "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
-            "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
-            "research" if action.unit == -1 && action.x == -1 && action.y == -1
-                && valid_symbol(fields[8], "TECH_") => (),
-            "policy_branch" if action.unit == -1 && action.x == -1 && action.y == -1
-                && valid_symbol(fields[8], "POLICY_BRANCH_") => (),
-            "production" if action.unit == -1 && action.x >= 0 && action.y >= 0
-                && valid_symbol(fields[8], "BUILDING_") => (),
-            "train" if action.unit == -1 && action.x >= 0 && action.y >= 0
-                && valid_symbol(fields[8], "UNIT_") => (),
-            "build" if action.unit >= 0 && action.x >= 0 && action.y >= 0
-                && fields[8] == "BUILD_FARM" => (),
-            "attack" if action.unit >= 0 && action.x >= 0 && action.y >= 0
-                && attack_target(fields[8]).is_ok_and(|(player, _)| player != action.player) => (),
-            "promote" if action.unit >= 0 && action.x == -1 && action.y == -1
-                && supported_promotion(fields[8]) => (),
-            "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
-            "checkpoint" if action.unit == -1 && action.x == -1 && action.y == -1
-                && !fields[8].is_empty() && fields[8].len() <= 48
-                && fields[8].bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
-                && !fields[8].starts_with("step_") && names.insert(fields[8].into()) => (),
-            _ => return Err(format!("invalid fields for action {}", action.id)),
-        }
         actions.push(action);
     }
     Ok(actions)
+}
+
+fn checkpoint_names() -> BTreeSet<String> {
+    ["initial", "final", "loaded", "post_load", "after_command"].into_iter().map(String::from).collect()
+}
+
+fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTreeSet<String>) -> Result<Action> {
+    let fields: Vec<_> = line.split_ascii_whitespace().collect();
+    if fields.len() != 9 || line.len() + 2 > 1024 { return Err("invalid nine-token action line".into()); }
+    let number = |i: usize| fields[i].parse::<i32>().map(i64::from).map_err(|_| "invalid action integer".to_string());
+    let id = number(0)?;
+    let action = Action { line: line.into(), id: id as u64, turn: number(1)?, phase: fields[2].into(),
+        player: number(3)?, unit: number(4)?, kind: fields[5].into(), x: number(6)?, y: number(7)?,
+        symbol: fields[8].into() };
+    if id <= 0 || id as u64 != expected_id || action.turn < 0 || !(0..64).contains(&action.player)
+        || !["initial", "human_active"].contains(&fields[2]) {
+        return Err("invalid action sequence/turn/player/phase".into());
+    }
+    if action.phase == "initial" && (human_phase || action.kind != "checkpoint") {
+        return Err("initial phase is only allowed for leading checkpoints".into());
+    }
+    match action.kind.as_str() {
+        "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
+        "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+        "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+        "research" if action.unit == -1 && action.x == -1 && action.y == -1
+            && valid_symbol(fields[8], "TECH_") => (),
+        "policy_branch" if action.unit == -1 && action.x == -1 && action.y == -1
+            && valid_symbol(fields[8], "POLICY_BRANCH_") => (),
+        "production" if action.unit == -1 && action.x >= 0 && action.y >= 0
+            && valid_symbol(fields[8], "BUILDING_") => (),
+        "train" if action.unit == -1 && action.x >= 0 && action.y >= 0
+            && valid_symbol(fields[8], "UNIT_") => (),
+        "build" if action.unit >= 0 && action.x >= 0 && action.y >= 0
+            && fields[8] == "BUILD_FARM" => (),
+        "attack" if action.unit >= 0 && action.x >= 0 && action.y >= 0
+            && attack_target(fields[8]).is_ok_and(|(player, _)| player != action.player) => (),
+        "promote" if action.unit >= 0 && action.x == -1 && action.y == -1
+            && supported_promotion(fields[8]) => (),
+        "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+        "checkpoint" if action.unit == -1 && action.x == -1 && action.y == -1
+            && !fields[8].is_empty() && fields[8].len() <= 48
+            && fields[8].bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+            && !fields[8].starts_with("step_") && names.insert(fields[8].into()) => (),
+        _ => return Err(format!("invalid fields for action {}", action.id)),
+    }
+    Ok(action)
 }
 
 fn valid_symbol(value: &str, prefix: &str) -> bool {
@@ -202,7 +210,7 @@ struct Response {
     error: Option<String>,
 }
 
-struct State { data: Value, turn: i64, player: i64, phase: String }
+struct State { data: Value, turn: i64, player: i64, phase: String, refusal: Option<String> }
 
 // The live host always supplies this projection, even when its combat journals are empty.
 // Optional, unobserved VP subsystems remain outside this minimum contract.
@@ -1096,7 +1104,7 @@ fn log(log: &mut fs::File, direction: &str, line: &str) -> Result<()> {
 }
 
 fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out: &Path,
-            deadline: Instant, pid: u32, id: u64, status: &str, phase: &str) -> Result<State> {
+            deadline: Instant, pid: u32, id: u64, status: &str, phase: &str, interactive: bool) -> Result<State> {
     let line = receive(rx, deadline)?.ok_or("EOF before expected response")?;
     log(log_file, "response", &line)?;
     let value: Value = serde_json::from_str(&line).map_err(|e| format!("invalid response JSON: {e}"))?;
@@ -1130,23 +1138,30 @@ fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out:
         return Err("snapshot version/turn/active_player disagrees with response".into());
     }
     if !["initial", "human_active"].contains(&r.phase.as_str()) { return Err("invalid response phase".into()); }
-    let state = State { data, turn: r.turn, player: r.active_player, phase: r.phase };
+    let rejected = interactive && status == "ok" && r.status == "rejected";
+    if rejected && !r.error.as_ref().is_some_and(|e| !e.is_empty()) {
+        return Err("host rejection requires a reason".into());
+    }
+    let state = State { data, turn: r.turn, player: r.active_player, phase: r.phase,
+        refusal: if rejected { r.error.clone() } else { None } };
     if state.phase == "human_active" { active_human(&state, state.player)?; }
-    if r.status != status || r.error.is_some() {
+    if !rejected && (r.status != status || r.error.is_some()) {
         return Err(format!("host {}: {}", r.status, r.error.as_deref().unwrap_or("unexpected status")));
     }
-    if state.phase != phase { return Err(format!("response phase {} != {phase}", state.phase)); }
+    if !rejected && state.phase != phase { return Err(format!("response phase {} != {phase}", state.phase)); }
     Ok(state)
 }
 
 fn send(input: &mut impl Write, log_file: &mut fs::File, line: &str, deadline: Instant) -> Result<()> {
     check_deadline(deadline)?;
     log(log_file, "request", line)?;
-    let bytes = format!("{line}\n");
-    let mut pending = bytes.as_bytes();
+    write_bounded(input, format!("{line}\n").as_bytes(), deadline)
+}
+
+fn write_bounded(output: &mut impl Write, mut pending: &[u8], deadline: Instant) -> Result<()> {
     while !pending.is_empty() {
         check_deadline(deadline)?;
-        match input.write(pending) {
+        match output.write(pending) {
             Ok(0) => thread::sleep(Duration::from_millis(10)),
             Ok(written) => pending = &pending[written..],
             Err(e) if e.kind() == io::ErrorKind::Interrupted => (),
@@ -1156,8 +1171,44 @@ fn send(input: &mut impl Write, log_file: &mut fs::File, line: &str, deadline: I
     Ok(())
 }
 
+#[derive(Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+enum ClientRequest {
+    Action { version: u32, id: u64, player: i64, turn: i64, phase: String, unit: i64,
+        #[serde(rename = "type")] kind: String, x: i64, y: i64, symbol: String },
+    Close { version: u32, id: u64, player: i64 },
+}
+impl ClientRequest {
+    fn identity(&self) -> (u32, u64, i64) {
+        match self {
+            Self::Action { version, id, player, .. } | Self::Close { version, id, player } => (*version, *id, *player),
+        }
+    }
+}
+
+fn client_reply(out: &Path, suffix: &str, player: i64, id: u64, status: &str, error: Option<&str>, deadline: Instant) -> Result<()> {
+    let observation = read_json(&out.join(observation::filename(suffix, player)))?;
+    let reply = json!({"version":1,"step":{"id":id,"status":status,"error":error},"observation":observation});
+    #[cfg(not(windows))]
+    let mut stdout = io::stdout().lock();
+    #[cfg(windows)] {
+        use std::os::windows::io::{AsHandle, AsRawHandle};
+        use windows_sys::Win32::System::Pipes::{PIPE_NOWAIT, SetNamedPipeHandleState};
+        // A File avoids Stdout's line buffer calling blocking write_all during flush.
+        let mut stdout = fs::File::from(io::stdout().as_handle().try_clone_to_owned().map_err(|e| e.to_string())?);
+        if unsafe { SetNamedPipeHandleState(stdout.as_raw_handle(), &PIPE_NOWAIT, std::ptr::null(), std::ptr::null()) } == 0 {
+            return Err(format!("interactive stdout requires a pipe: {}", io::Error::last_os_error()));
+        }
+        return write_bounded(&mut stdout, format!("{reply}\n").as_bytes(), deadline);
+    }
+    #[cfg(not(windows))] {
+        write_bounded(&mut stdout, format!("{reply}\n").as_bytes(), deadline)?;
+        stdout.flush().map_err(|e| format!("client output: {e}"))
+    }
+}
+
 fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
-         log_file: &mut fs::File, observers: &[i64]) -> Result<()> {
+         log_file: &mut fs::File, observers: &[i64], interactive: bool, observation_version: i64) -> Result<()> {
     let rx = stdout_reader(child.stdout.take().ok_or("host stdout missing")?);
     let mut input = child.stdin.take().ok_or("host stdin missing")?;
     #[cfg(windows)] {
@@ -1169,9 +1220,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
     }
     let pid = child.id();
-    let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")
+    let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial", false)
         .map_err(|e| format!("ready: {e}"))?;
-    let mut observations = observation::load(out, "initial", observers, state.turn)?;
+    let mut observations = observation::load(out, "initial", observers, state.turn, observation_version)?;
     let mut moved = BTreeMap::new();
     let mut research: BTreeSet<String> = BTreeSet::new();
     let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
@@ -1181,8 +1232,38 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut combat_state = combat(&state).map_err(|e| format!("ready diagnostics: {e}"))?;
     let mut dead = BTreeSet::new();
     let mut promoted = BTreeMap::new();
-    for action in actions {
+    let client = interactive.then(|| stdout_reader(io::stdin()));
+    let mut sequence = 0;
+    let mut viewer = observers.first().copied().unwrap_or(0);
+    let mut checkpoint_names = checkpoint_names();
+    if interactive { client_reply(out, "initial", viewer, 0, "ready", None, deadline)?; }
+    loop {
+        let owned_action;
+        let action = if let Some(client) = &client {
+            let line = receive(client, deadline)?.ok_or("client EOF before close")?;
+            let request: ClientRequest = serde_json::from_str(&line).map_err(|e| format!("invalid client command: {e}"))?;
+            let (version, id, player) = request.identity();
+            if version != 1 || id != sequence + 1 || id > i32::MAX as u64 || !observers.contains(&player) {
+                return Err("client version/id/player mismatch".into());
+            }
+            viewer = player;
+            match request {
+                ClientRequest::Close { .. } => break,
+                ClientRequest::Action { turn, phase, unit, kind, x, y, symbol, .. } => {
+                    let line = format!("{id} {turn} {phase} {player} {unit} {kind} {x} {y} {symbol}");
+                    owned_action = parse_action(&line, id, state.phase == "human_active", &mut checkpoint_names.clone())?;
+                    &owned_action
+                }
+            }
+        } else {
+            match actions.get(sequence as usize) { Some(action) => action, None => break }
+        };
+        sequence += 1;
         check_deadline(deadline)?;
+        if interactive && (out.join(format!("snap_step_{sequence}.json")).exists()
+            || observers.iter().any(|p| out.join(observation::filename(&format!("step_{sequence}"), *p)).exists())) {
+            return Err("run directory contains stale step artifacts".into());
+        }
         // Player decisions have no debug-State input. The remaining State checks verify
         // identity/effects; they cannot supply an omitted observed actor or city selector.
         let observed_city = if observers.is_empty() { None } else {
@@ -1282,17 +1363,28 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             if integer(before, "moves")? == 0 || (integer(before, "x")? == action.x && integer(before, "y")? == action.y) {
                 return Err(format!("action {} move cannot spend movement", action.id));
             }
-            moved.entry((action.player, action.unit)).or_insert(integer(before, "moves")?);
         }
         let line = if let Some(id) = city_id {
             format!("{} {} {} {} {} {} {} {} {}", action.id, action.turn, action.phase,
                 action.player, id, action.kind, action.x, action.y, action.symbol)
         } else { action.line.clone() };
         send(&mut input, log_file, &format!("1 {line}"), deadline)?;
-        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)
+        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase, interactive)
             .map_err(|e| format!("{} {}: {e}", action.kind, action.id))?;
+        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn, observation_version)?;
+        if let Some(reason) = &next.refusal {
+            unchanged_snapshot(&state, &next, "rejection")?;
+            if next.phase != state.phase || next_observations != observations {
+                return Err("rejection changed phase or player observations".into());
+            }
+            client_reply(out, &format!("step_{}", action.id), viewer, action.id, "rejected", Some(reason), deadline)?;
+            continue;
+        }
         if action.kind == "checkpoint" { unchanged_snapshot(&state, &next, "checkpoint")?; }
-        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn)?;
+        if interactive && action.kind == "checkpoint" { checkpoint_names.insert(action.symbol.clone()); }
+        if action.kind == "move" {
+            moved.entry((action.player, action.unit)).or_insert(integer(before.as_ref().unwrap(), "moves")?);
+        }
         if action.kind == "checkpoint" && next_observations != observations {
             return Err("checkpoint changed player observations".into());
         }
@@ -1396,14 +1488,15 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
         state = next;
         observations = next_observations;
+        if interactive { client_reply(out, &format!("step_{}", action.id), viewer, action.id, "ok", None, deadline)?; }
     }
-    let close_id = actions.len() as u64 + 1;
+    let close_id = sequence + 1;
     send(&mut input, log_file, &format!("1 {close_id} close"), deadline)?;
     drop(input);
-    let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)
+    let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase, false)
         .map_err(|e| format!("close: {e}"))?;
     unchanged_snapshot(&state, &closed, "close")?;
-    if observation::load(out, "final", observers, closed.turn)? != observations {
+    if observation::load(out, "final", observers, closed.turn, observation_version)? != observations {
         return Err("close changed player observations".into());
     }
     check_combat(&combat_state, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
@@ -1432,6 +1525,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     if result["status"] != "pass" || result["stages"]["teardown"] != "pass" || result.get("error") != Some(&Value::Null) {
         return Err("host result.json does not confirm successful teardown".into());
     }
+    if interactive { client_reply(out, "final", viewer, close_id, "closed", None, deadline)?; }
     Ok(())
 }
 
@@ -1451,7 +1545,13 @@ fn options(args: &[String], allowed: &[&str]) -> Result<(BTreeMap<String, String
 }
 
 fn session(args: &[String]) -> Result<i32> {
-    let (opts, host_args) = options(args, &["--host", "--actions", "--out", "--timeout-ms"])?;
+    let split = args.iter().position(|s| s == "--").ok_or("missing -- separator")?;
+    let interactive = args[..split].iter().any(|a| a == "--interactive");
+    let mut args = args.to_vec();
+    let (opts, host_args) = if interactive {
+        args.remove(args[..split].iter().position(|a| a == "--interactive").unwrap());
+        options(&args, &["--host", "--out", "--timeout-ms"])?
+    } else { options(&args, &["--host", "--actions", "--out", "--timeout-ms"])? };
     let out = PathBuf::from(&opts["--out"]);
     fs::create_dir_all(&out).map_err(|e| format!("run directory: {e}"))?;
     let out = out.canonicalize().map_err(|e| e.to_string())?;
@@ -1467,8 +1567,10 @@ fn session(args: &[String]) -> Result<i32> {
         let timeout: u64 = opts["--timeout-ms"].parse().map_err(|_| "invalid --timeout-ms")?;
         if timeout == 0 { return Err("--timeout-ms must be positive".into()); }
         let deadline = Instant::now().checked_add(Duration::from_millis(timeout)).ok_or("timeout is too large")?;
-        let actions = read_actions(Path::new(&opts["--actions"]))?;
+        let actions = if interactive { Vec::new() } else { read_actions(Path::new(&opts["--actions"]))? };
         let observers = observation::players(&host_args)?;
+        let observation_version = observation::version(&host_args)?;
+        if interactive && observers.is_empty() { return Err("--interactive requires --observe-players".into()); }
         record["observe_players"] = json!(observers);
         if !observers.is_empty() && actions.iter().any(|a| !observers.contains(&a.player)) {
             return Err("every action player requires a requested observation".into());
@@ -1485,6 +1587,15 @@ fn session(args: &[String]) -> Result<i32> {
             names.extend(actions.iter().map(|a| observation::filename(&format!("step_{}", a.id), player)));
         }
         if names.iter().any(|n| out.join(n).exists()) { return Err("run directory contains stale host artifacts".into()); }
+        if interactive {
+            for entry in fs::read_dir(&out).map_err(|e| e.to_string())? {
+                let name = entry.map_err(|e| e.to_string())?.file_name().to_string_lossy().into_owned();
+                if ["snap_", "obs_", "observation_audit_"].iter().any(|p| name.starts_with(p))
+                    || ["commands.jsonl", "city_damage.jsonl", "combat_events.jsonl"].contains(&name.as_str()) {
+                    return Err("run directory contains stale host artifacts".into());
+                }
+            }
+        }
         let mut log_file = fs::File::options().write(true).create_new(true).open(out.join("protocol.jsonl"))
             .map_err(|e| format!("protocol log: {e}"))?;
         contain_process()?;
@@ -1500,7 +1611,7 @@ fn session(args: &[String]) -> Result<i32> {
         let owned = child.as_mut().unwrap();
         record["host_pid"] = json!(owned.0.id());
         fs::write(&result_path, format!("{record}\n")).map_err(|e| e.to_string())?;
-        drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers)
+        drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers, interactive, observation_version)
     })();
     if let Some(owned) = child.as_mut() {
         if outcome.is_err() { let _ = owned.0.kill(); }

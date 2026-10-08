@@ -1,3 +1,59 @@
+# R3 interactive observation/action boundary — PARTIAL: gameplay/pins PASS, stock raw-map regression FAIL (2026-10-09)
+
+Owner-approved manual R3 in `civ5-r3`, branch `codex/R3`, base `6857374`. Implementation:
+`1682c76` interactive Rust transport; `074e7c8` engine-backed v2 choices/mandatory;
+`809dc27` explicit terminal state/reason; `de5b664` B1 loop and bounded stdout;
+`d7c49b4` audit of never-alive observer slots. No push or merge.
+
+`session --interactive` runs the same state/effect guards as fixed `--actions`. Every ready/step/
+close returns only the selected player's complete observation plus a structured step record.
+A host refusal must preserve all private semantic roots, phase and every requested player view;
+only then can the caller continue. Close still requires host EOF, exit zero and confirmed teardown.
+Client input/output and host I/O share the deadline and Windows Job containment.
+
+Opt-in `--observation-version 2` adds legal research, per-own-city building/unit/project/process,
+and policy branch/policy lists using actual VP legality getters over the engine type registry.
+Mandatory choices use own engine readiness/queue state. Terminal reporting includes the engine's
+alive/observer/game-state/winner/victory facts. Observer/nonliving map/contact/foreign projections
+are empty. Existing v1 output remains byte-identical; version negotiation rejects missing fields
+and silent upgrades/downgrades. No existing state/combat/progress predicate was loosened.
+
+| Acceptance | Observed result |
+|---|---|
+| `stand/bench/r3-1`, `r3-2` | Each 30 turns, 187 agent commands, N=30/K=12, player 0, observed players 0,1 |
+| Episode end | `turn_limit`, engine terminal `alive`; Rust and host exit 0, full fog audit PASS |
+| Repeatability | Exact step journal bytes identical, SHA256 `367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f` |
+| Refusals in episodes | 0 each, empty reason counts; never inferred from missing responses |
+| Separate real refusal | Future research refused with `research/production/policy branch command not applicable`; unchanged observation, then found and close succeeded in the same session |
+| v1 byte control | 12 observation files identical to the previous main-checkout x86 host, including initial, found/checkpoint, after-command and final, players 0,1 |
+| Terminal observer | Real closed slot 2/team 42 reports observer and no foreign/map data; runtime PASS; stand initially rejected absent IsEverAlive history, then source-backed re-audit PASS after `d7c49b4` |
+| Rust fake suites | Original 49 session + 7 state guard + 10 observation PASS; 9 interactive + 5 v2 tests PASS |
+| Python boundary/agent/stand | 40 tests PASS |
+| Existing runner/pins/diagnostics | 35 tests PASS |
+| Final `stand.test_real` | FAIL: 1 passed, 1 failed, no skips, one serial invocation; all 48 fixed-action execution/pins PASS and 14 full/final diagnostics controls PASS; all 62 x86 spawns tasklist-gated |
+
+The existing stock DLL raw-map repeatability defect appeared in 6 run verdicts.
+The final unittest also failed at `stand/test_real.py:76`: the first batch/session runs of
+`tiny_map_city_five_turns` differ only in `state_hash.map` across 9 snapshots. Its existing allowance
+for this stock defect covers within-mode repeats, but the cross-path assertion is unconditional.
+All semantic pins and the other 7 cross-path scenarios agree. Exact paths/differences remain in
+evidence. No test, guard, DLL pin or fixture was changed to turn this result green; the required
+single regression invocation was not repeated. This unresolved test result keeps R3 PARTIAL.
+
+Evidence: [`stand/evidence/r3-interactive.json`](../stand/evidence/r3-interactive.json).
+Episode artifacts retain exact agent input bytes, observation files/hashes, actions, replies,
+separate latency measurements, provenance and tasklist gates. Only the complete validated player
+observation plus fixed command schemas reaches the agent (all 374 persisted payloads
+were compared with the complete source observation and their journal hashes); the section 8 clarification allows
+met/visible foreign identities. Shared stand preparation supplies private DB/map copies.
+The game was never launched or changed. No installed data, saves, host fixtures, scenario pins,
+Austria reference, engine_policy.txt or main code was modified. The only requested main write is
+`host/work/pipeline/R3/impl-status.md`. No downloads or provider calls.
+
+Limits: real victory/player elimination not exercised (fake cases cover all four terminal states);
+existing productive-turn, damage/combat and city-capture restrictions remain. Individual policy,
+project and process choices are exposed, but their actions were not added. No original-client
+conformance is claimed for agent play. Combined R3/Ponytail self-review only, not independent review.
 # V1: serialized-state initialization audit, 2026-10-09 — DONE
 
 Ten missing initializations are fixed in an isolated x86 VP 5.4.6 DLL. All eight scenarios

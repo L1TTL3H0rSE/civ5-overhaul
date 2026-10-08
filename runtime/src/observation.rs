@@ -13,7 +13,28 @@ fn nullable<'de, D: Deserializer<'de>, T: Deserialize<'de>>(d: D) -> std::result
 pub struct Observation {
     version: i64, turn: i64, viewer: Viewer, map: Map, own: Own,
     contacts: Vec<Contact>, plots: Vec<Plot>, visible_units: Vec<VisibleUnit>, visible_cities: Vec<VisibleCity>,
+    #[serde(default)] choices: Option<Choices>,
+    #[serde(default)] mandatory: Option<Mandatory>,
+    #[serde(default)] terminal: Option<Terminal>,
 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Terminal { state: String, reason: TerminalReason }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct TerminalReason {
+    alive: bool, observer: bool, game_state: i64, winner_team: i64,
+    #[serde(deserialize_with = "nullable")] victory: Option<String>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Choices { research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CityChoices { city: i64, buildings: Vec<String>, units: Vec<String>, projects: Vec<String>, processes: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Mandatory { research: bool, production: Vec<i64>, policy: bool, blocking_type: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct Viewer { player: i64, team: i64, can_issue_commands: bool }
@@ -110,7 +131,7 @@ impl Observation {
     fn visible(&self, x: i64, y: i64) -> bool { self.plots.iter().any(|p| p.x == x && p.y == y && p.visible) }
 
     fn validate(&self, player: i64, turn: i64) -> Result<()> {
-        if self.version != 1 || self.turn != turn || self.viewer.player != player || !(0..64).contains(&self.viewer.team)
+        if ![1, 2].contains(&self.version) || self.turn != turn || self.viewer.player != player || !(0..64).contains(&self.viewer.team)
             || self.map.width <= 0 || self.map.height <= 0 {
             return Err("observation version/viewer/turn/map mismatch".into());
         }
@@ -168,6 +189,38 @@ impl Observation {
             }
         }
         if economy_ids != city_ids { return Err("observation economy omits an own city".into()); }
+        if self.version == 2 {
+            let terminal = self.terminal.as_ref().ok_or("v2 observation requires terminal")?;
+            let r = &terminal.reason;
+            let expected = if r.observer { "observer" } else if !r.alive { "defeated" }
+                else if r.winner_team == self.viewer.team { "victory" } else if r.winner_team >= 0 { "defeated" } else { "alive" };
+            if terminal.state != expected || !(-1..64).contains(&r.winner_team) || !(0..=2).contains(&r.game_state)
+                || r.victory.as_ref().is_some_and(|v| !valid_symbol(v, "VICTORY_"))
+                || (r.winner_team == -1) != r.victory.is_none()
+                || (expected != "alive" && self.viewer.can_issue_commands)
+                || ((r.observer || !r.alive) && (!self.contacts.is_empty() || !self.plots.is_empty()
+                    || !self.visible_units.is_empty() || !self.visible_cities.is_empty())) {
+                return Err("invalid terminal state/reason or restricted viewer disclosure".into());
+            }
+            let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
+            let mandatory = self.mandatory.as_ref().ok_or("v2 observation requires mandatory")?;
+            if !symbols(&choices.research, "TECH_") || !symbols(&choices.policy_branches, "POLICY_BRANCH_")
+                || !symbols(&choices.policies, "POLICY_") || mandatory.blocking_type != economy.blocking_type
+                || mandatory.policy != matches!(mandatory.blocking_type, 0 | 11) {
+                return Err("invalid observed choices/mandatory status".into());
+            }
+            let mut choice_cities = BTreeSet::new();
+            for c in &choices.production {
+                if !choice_cities.insert(c.city) || !symbols(&c.buildings, "BUILDING_") || !symbols(&c.units, "UNIT_")
+                    || !symbols(&c.projects, "PROJECT_") || !symbols(&c.processes, "PROCESS_") {
+                    return Err("invalid/duplicate observed city choices".into());
+                }
+            }
+            let required: BTreeSet<_> = mandatory.production.iter().copied().collect();
+            if choice_cities != city_ids || required.len() != mandatory.production.len() || !required.is_subset(&city_ids) {
+                return Err("choices/mandatory contains foreign or missing city".into());
+            }
+        }
         let mut plots = BTreeSet::new();
         for p in &self.plots {
             if !self.xy(p.x, p.y) || !plots.insert((p.x, p.y)) || !self.known_owner(p.owner)
@@ -286,13 +339,29 @@ pub fn players(args: &[String]) -> Result<Vec<i64>> {
 
 pub fn filename(suffix: &str, player: i64) -> String { format!("obs_{suffix}_p{player}.json") }
 
-pub fn load(out: &Path, suffix: &str, players: &[i64], turn: i64) -> Result<Vec<Observation>> {
+pub fn version(args: &[String]) -> Result<i64> {
+    let flags: Vec<_> = args.iter().enumerate().filter(|(_, s)| s.starts_with("--observation-version")).collect();
+    if flags.is_empty() { return Ok(1); }
+    if flags.len() != 1 || flags[0].1 != "--observation-version" || players(args)?.is_empty() {
+        return Err("invalid/duplicate --observation-version or missing observers".into());
+    }
+    match args.get(flags[0].0 + 1).map(String::as_str) {
+        Some("1") => Ok(1), Some("2") => Ok(2), _ => Err("observation version must be 1 or 2".into()),
+    }
+}
+
+pub fn load(out: &Path, suffix: &str, players: &[i64], turn: i64, version: i64) -> Result<Vec<Observation>> {
     let mut observations = Vec::new();
     for &player in players {
         let name = filename(suffix, player);
         let path = out.join(&name).canonicalize().map_err(|e| format!("observation {name}: {e}"))?;
         if path.parent() != Some(out) { return Err("observation escapes private run directory".into()); }
-        let observation: Observation = serde_json::from_slice(&read_file(&path)?)
+        let bytes = read_file(&path)?;
+        let raw: serde_json::Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+        if raw["version"] != version || (version == 1 && ["choices", "mandatory", "terminal"].iter().any(|k| raw.get(k).is_some())) {
+            return Err("unexpected observation version/extension".into());
+        }
+        let observation: Observation = serde_json::from_slice(&bytes)
             .map_err(|e| format!("invalid observation {name}: {e}"))?;
         observation.validate(player, turn)?;
         observations.push(observation);
