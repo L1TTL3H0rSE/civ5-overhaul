@@ -169,6 +169,56 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(record['status'], 'fail')
                 self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
 
+    def test_ordered_hits_prove_damage_death_and_observed_initial_healing(self):
+        for fault in ('combat_multi_death', 'combat_multi_survives'):
+            with self.subTest(fault=fault):
+                out, result, record = self.invoke(fault, COMBAT_ACTIONS)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(record['status'], 'pass')
+                data = json.loads((out / 'snap_step_6.json').read_text())
+                events = data['diagnostics']['combat']['events']
+                self.assertEqual([e['seq'] for e in events], [1,2,3,4])
+                self.assertEqual([(e['defender_before_damage'],e['defender_final_damage']) for e in events[1:]],
+                                 [(5,20),(20,32),(32,132 if fault.endswith('death') else 62)])
+                self.assertEqual(data['diagnostics']['combat']['last_event'], events[-1])
+
+    def test_ordered_combat_history_rejects_omitted_reordered_or_altered_hits(self):
+        cases = {
+            'omitted': "data['diagnostics']['combat']['events'].pop(1)",
+            'reordered': "data['diagnostics']['combat']['events'][1:3] = reversed(data['diagnostics']['combat']['events'][1:3])",
+            'reordered_renumbered': "data['diagnostics']['combat']['events'][1:3] = reversed(data['diagnostics']['combat']['events'][1:3]); data['diagnostics']['combat']['events'][1]['seq']=2; data['diagnostics']['combat']['events'][2]['seq']=3",
+            'old_prefix_altered': "data['diagnostics']['combat']['events'][0]['attacker_inflicts'] += 1",
+            'hit_altered': "data['diagnostics']['combat']['events'][1]['attacker_inflicts'] += 1",
+            'before_absent': "del data['diagnostics']['combat']['events'][1]['defender_before_damage']",
+            'before_null': "data['diagnostics']['combat']['events'][1]['defender_before_damage'] = None",
+            'interhit_heal': "data['diagnostics']['combat']['events'][2]['defender_before_damage'] -= 5; data['diagnostics']['combat']['events'][2]['defender_final_damage'] -= 5",
+            'interhit_extra_damage': "data['diagnostics']['combat']['events'][2]['defender_before_damage'] += 5; data['diagnostics']['combat']['events'][2]['defender_final_damage'] += 5",
+            'invented_initial_damage': "data['diagnostics']['combat']['events'][1]['defender_before_damage'] += 10; data['diagnostics']['combat']['events'][1]['defender_final_damage'] += 10",
+            'ranged_attacker_final': "data['diagnostics']['combat']['events'][1]['attacker_final_damage'] = 1",
+            'melee_no_retaliation': "data['diagnostics']['combat']['events'][3]['defender_retaliates'] = False",
+            'counterpart_wrong_hp': "data['players'][1]['units'][0]['damage'] += 1",
+            'counterpart_missing': "data['players'][1]['units'].pop(0); data['diagnostics']['combat']['units'] = [u for u in data['diagnostics']['combat']['units'] if (u['player'],u['id']) != (63,1012)]",
+            'wrong_death_target': "data['diagnostics']['combat']['events'][3]['defender']['id'] = 1001",
+            'wrong_death_plot': "data['diagnostics']['combat']['events'][3]['plot']['x'] = 9",
+            'last_disagrees': "data['diagnostics']['combat']['last_event'] = data['diagnostics']['combat']['events'][2]",
+            'history_absent': "del data['diagnostics']['combat']['events']",
+        }
+        for name, mutation in cases.items():
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('combat_history_' + name, COMBAT_ACTIONS, 'seq == 6', mutation, 'combat_multi_death')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 6)
+
+    def test_ranged_end_turn_death_retains_promotion_and_clears_movement(self):
+        out, result, record = self.invoke('combat_multi_ranged_death', COMBAT_ACTIONS)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        data = json.loads((out / 'snap_final.json').read_text())
+        self.assertNotIn(1002, [u['id'] for u in data['players'][0]['units']])
+        event = data['diagnostics']['combat']['last_event']
+        self.assertEqual((event['seq'],event['ranged'],event['defender_retaliates'],event['defender_final_damage']), (3,True,False,120))
+
     def test_combat_schema_requires_available_complete_identity(self):
         cases = {
             'absent': "del data['diagnostics']['combat']",
@@ -193,6 +243,7 @@ class SessionTests(unittest.TestCase):
             'unit_damage_negative': "data['players'][0]['units'][1]['damage'] = -1",
             'unit_dead_still_living': "data['players'][0]['units'][1]['damage'] = 100",
             'event_absent': "del data['diagnostics']['combat']['last_event']",
+            'history_absent': "del data['diagnostics']['combat']['events']",
         }
         for name, mutation in cases.items():
             with self.subTest(name=name):
@@ -216,6 +267,9 @@ class SessionTests(unittest.TestCase):
             'event_retaliates': "data['diagnostics']['combat']['last_event']['defender_retaliates'] = False",
             'event_inflicts': "data['diagnostics']['combat']['last_event']['attacker_inflicts'] += 1",
             'event_final': "data['diagnostics']['combat']['last_event']['attacker_final_damage'] += 1",
+            'event_before': "data['diagnostics']['combat']['last_event']['attacker_before_damage'] = 1",
+            'event_before_absent': "del data['diagnostics']['combat']['last_event']['defender_before_damage']",
+            'extra_event': "data['diagnostics']['combat']['events'].append(copy.deepcopy(data['diagnostics']['combat']['last_event'])); data['diagnostics']['combat']['events'][-1]['seq']=2; data['diagnostics']['combat']['last_event']=data['diagnostics']['combat']['events'][-1]",
             'noop': "data['diagnostics']['combat']['last_event'].update(attacker_inflicts=0,defender_inflicts=0,attacker_final_damage=0,defender_final_damage=0); data['players'][0]['units'][1]['damage']=0; data['players'][1]['units'][0]['damage']=0",
             'wrong_hp': "data['players'][0]['units'][1]['damage'] = 1",
             'no_spend': "data['players'][0]['units'][1]['moves'] = 60",

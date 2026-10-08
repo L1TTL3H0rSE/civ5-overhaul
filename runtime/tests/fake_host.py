@@ -38,7 +38,9 @@ if combat_enabled:
         'cities': [], 'units': [{'id': 1012, 'type': 'UNIT_BARBARIAN_WARRIOR', 'x': 4, 'y': 4, 'moves': 120}]})
     state['diagnostics']['combat'] = {'version': 1,
         'promotion_types': [{'id': 10, 'type': 'PROMOTION_SHOCK_1'}, {'id': 20, 'type': 'PROMOTION_DRILL_1'}],
-        'units': [], 'last_event': None}
+        'units': [], 'last_event': None, 'events': []}
+    if fault.startswith('combat_multi_'):
+        state['players'][1]['units'] += [dict(id=i,type='UNIT_BARBARIAN_ARCHER',x=6,y=4,moves=120) for i in (1013,1014)]
 
 
 def combat_units():
@@ -53,7 +55,7 @@ def combat_units():
                 level=1, promotion_ready=False, in_combat=False, promotions=[99])))
 
 
-def fight(attacker_player, attacker_id, defender_player, defender_id, kills_attacker=False, kills_defender=False):
+def fight(attacker_player, attacker_id, defender_player, defender_id, kills_attacker=False, kills_defender=False, ranged=False, attack_damage=None):
     combat = state['diagnostics']['combat']
     a_player = next(p for p in state['players'] if p['id'] == attacker_player)
     d_player = next(p for p in state['players'] if p['id'] == defender_player)
@@ -62,20 +64,25 @@ def fight(attacker_player, attacker_id, defender_player, defender_id, kills_atta
     ai = next(u for u in combat['units'] if (u['player'], u['id']) == (attacker_player, attacker_id))
     di = next(u for u in combat['units'] if (u['player'], u['id']) == (defender_player, defender_id))
     a_inflicts, d_inflicts = (100 if kills_defender else 30), (100 if kills_attacker else 20)
+    if attack_damage is not None: a_inflicts = attack_damage
+    if ranged: d_inflicts = 0
+    a_before, d_before = attacker['damage'], defender['damage']
     attacker['damage'] += d_inflicts
     defender['damage'] += a_inflicts
     combat['last_event'] = dict(seq=(combat['last_event'] or {}).get('seq', 0) + 1,
         turn=state['turn'], phase='engine_callback', type='combat',
         attacker=dict(kind='unit', player=attacker_player, id=attacker_id),
         defender=dict(kind='unit', player=defender_player, id=defender_id),
-        plot=dict(x=defender['x'], y=defender['y']), ranged=False,
-        attacker_advances=True, defender_retaliates=True, attacker_inflicts=a_inflicts,
-        defender_inflicts=d_inflicts, attacker_final_damage=attacker['damage'], defender_final_damage=defender['damage'])
+        plot=dict(x=defender['x'], y=defender['y']), ranged=ranged,
+        attacker_advances=not ranged, defender_retaliates=not ranged, attacker_inflicts=a_inflicts,
+        defender_inflicts=d_inflicts, attacker_before_damage=a_before, defender_before_damage=d_before,
+        attacker_final_damage=0 if ranged else attacker['damage'], defender_final_damage=defender['damage'])
+    combat['events'].append(combat['last_event'])
     ai.update(experience100=ai['experience100'] + 500, promotion_ready=True)
     di.update(experience100=di['experience100'] + 400, promotion_ready=True)
     attacker['moves'] = 0
     if defender['damage'] >= di['max_hp']:
-        attacker.update(x=defender['x'], y=defender['y'])
+        if not ranged: attacker.update(x=defender['x'], y=defender['y'])
         d_player['units'].remove(defender)
     if attacker['damage'] >= ai['max_hp']:
         a_player['units'].remove(attacker)
@@ -278,6 +285,13 @@ for request in sys.stdin:
             for u in units: u['moves'] = 120
         if fault == 'combat_end_death' and state['diagnostics']['combat']['last_event']:
             fight(63, 1012, 0, 1002, kills_defender=True)
+        if fault.startswith('combat_multi_') and state['diagnostics']['combat']['last_event']:
+            warrior = next(u for u in units if u['id'] == 1002)
+            warrior['damage'] = max(0, warrior['damage'] - 5)  # actual engine-side pre-combat healing
+            fight(63, 1013, 0, 1002, ranged=True, attack_damage=15)
+            fight(63, 1014, 0, 1002, ranged=True, attack_damage=100 if fault == 'combat_multi_ranged_death' else 12)
+            if fault != 'combat_multi_ranged_death':
+                fight(63, 1012, 0, 1002, kills_defender=fault == 'combat_multi_death')
         if economy['research']['type'] is not None:
             if fault != 'city_no_research_progress': economy['research']['progress100'] += 600
             if fault == 'city_research_changed': economy['research']['type'] = 'TECH_MINING'

@@ -128,8 +128,8 @@ P2.4 adds explicit unit melee attacks and the two supported first-level promotio
 ```
 
 These are wire examples; actual turns, positions, readiness and IDs come from snapshots.
-Attack names the exact target player and unit. The host requires an adjacent, currently
-visible enemy melee unit at war and never declares war. Promotion supports only
+Attack names the exact target player and unit. The host requires a melee attacker and an
+adjacent, currently visible enemy combat unit at war; it never declares war. Promotion supports only
 `PROMOTION_SHOCK_1` and `PROMOTION_DRILL_1`. The driver refuses absent actors/targets,
 wrong target coordinates, exhausted attackers, unavailable promotions and already owned
 promotions before dispatch; remaining game legality belongs to the real handlers.
@@ -141,9 +141,16 @@ and movement are combined with maximum HP, experience, level, readiness, owned p
 IDs and the combat flag. Missing, malformed, duplicate, unavailable or stuck combat state
 fails. Earlier scenarios do not require combat diagnostics.
 
-Attack requires a new `last_event` sequence naming the exact actor, target, plot and turn,
+Combat feedback includes the complete ordered `events` array observed in this process;
+its contiguous sequence starts at one and its last item must equal `last_event` (or both
+are empty/null). Previously observed event prefixes cannot be omitted, reordered or altered.
+Each callback records `attacker_before_damage` and `defender_before_damage` directly from
+the unit getters before resolution; city participants use null for these fields.
+
+Attack requires exactly one new event naming the exact actor, target, plot and turn,
 with the engine callback phase and unit melee flags. The callback runs before combat is
-resolved: each final damage must equal prior damage plus the opposing inflicted damage,
+resolved: observed pre-hit damage must match the preceding snapshot, and each final damage
+must equal observed pre-hit damage plus the opposing inflicted damage,
 then agree with the actual surviving unit's HP or prove a lethal participant is absent.
 At least one HP effect is necessary. A surviving attacker must spend movement; the advance
 flag permits entering the target plot only when its defender dies. A surviving defender
@@ -155,10 +162,14 @@ unchanged experience/position/movement and no extra damage; VP can heal on promo
 The resulting ownership and level remain checked through later acknowledgments and close.
 Verified combat deaths retain earlier training/promotion completion and remove movement
 restoration requirements for that concrete unit. They cannot reappear later. A newly observed
-unit melee event can also prove a human unit's death during End Turn. Only the latest event
-is available here: an unrelated event cannot explain a missing human unit, so ambiguous
-deaths fail. Unrelated AI unit upgrades, disbands and deaths do not erase human completion
-proofs or require a generic combat history interpreter.
+End Turn event suffix is reconciled in order for human participants and their observed unit
+opponents. Initial healing may decrease damage before the first hit, but the healed value
+must come from the raw callback getter. Subsequent hits must chain exactly, with no inferred
+damage/healing in between; final actual HP or lethal absence must agree. Nonretaliating
+ranged callbacks leave the attacker final-damage field at zero even for wounded archers;
+their effective damage remains the independently observed pre-hit value. An unrelated event
+cannot explain a missing human unit. Unrelated AI unit upgrades, disbands and deaths do not
+erase human completion proofs or require a generic combat history interpreter.
 
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
@@ -191,6 +202,8 @@ immediate and normal Farm completion, and loss of either completion proof throug
 Combat checks cover surviving and lethal attacks, both supported promotions, real state
 changes versus no-ops, exact event/participant identity, unavailable/malformed diagnostics,
 stale or replaced event evidence, stuck combat, retained ownership and trained-unit death.
+Ordered multi-hit checks reject omitted, reordered or altered intermediate callbacks,
+missing raw pre-hit values, unobserved inter-hit healing and incorrect counterpart HP.
 Existing protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
 

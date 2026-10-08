@@ -422,7 +422,7 @@ struct CombatUnit {
 }
 
 struct Combat {
-    types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value,
+    types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value, events: Vec<Value>,
 }
 
 fn combat(state: &State) -> Result<Combat> {
@@ -438,7 +438,8 @@ fn combat(state: &State) -> Result<Combat> {
     let value = &state.data["diagnostics"]["combat"];
     if integer(value, "version")? != 1 { return Err("invalid combat version".into()); }
     let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(),
-        event: value.get("last_event").ok_or("missing last combat event")?.clone() };
+        event: value.get("last_event").ok_or("missing last combat event")?.clone(),
+        events: value["events"].as_array().ok_or("missing ordered combat events")?.clone() };
     let mut ids = BTreeSet::new();
     for item in value["promotion_types"].as_array().ok_or("missing promotion types")? {
         let kind = item["type"].as_str().filter(|s| supported_promotion(s)).ok_or("unsupported promotion descriptor")?;
@@ -471,17 +472,24 @@ fn combat(state: &State) -> Result<Combat> {
             || result.units.insert(key, parsed).is_some() { return Err("invalid/duplicate/stuck combat unit".into()); }
     }
     if roots != result.units.keys().copied().collect() { return Err("combat/root living unit identities disagree".into()); }
-    let e = &result.event;
-    if !e.is_null() {
-        if integer(e, "seq")? <= 0 || integer(e, "turn")? < 0 || integer(e, "turn")? > state.turn
+    if result.events.last().unwrap_or(&Value::Null) != &result.event { return Err("last combat event disagrees with event history".into()); }
+    let mut last_turn = 0;
+    for (index, e) in result.events.iter().enumerate() {
+        if integer(e, "seq")? != index as i64 + 1 || integer(e, "turn")? < last_turn || integer(e, "turn")? > state.turn
             || e["phase"] != "engine_callback" || e["type"] != "combat" {
             return Err("invalid combat event identity/phase".into());
         }
+        last_turn = integer(e, "turn")?;
         for who in ["attacker", "defender"] {
             let p = &e[who];
             if !matches!(p["kind"].as_str(), Some("unit" | "city")) || !(0..64).contains(&integer(p, "player")?)
                 || integer(p, "id")? < 0 { return Err("invalid combat participant".into()); }
+            let before = e.get(format!("{who}_before_damage")).ok_or("missing callback before damage")?;
+            if (p["kind"] == "unit" && !before.as_i64().is_some_and(|n| n >= 0)) || (p["kind"] == "city" && !before.is_null()) {
+                return Err("invalid callback before damage".into());
+            }
         }
+        if e["attacker"]["player"] == e["defender"]["player"] { return Err("combat participants have same owner".into()); }
         for key in ["ranged", "attacker_advances", "defender_retaliates"] {
             e[key].as_bool().ok_or("invalid combat event flag")?;
         }
@@ -495,6 +503,21 @@ fn combat(state: &State) -> Result<Combat> {
 
 fn combat_unit(combat: &Combat, key: UnitKey) -> Result<&CombatUnit> {
     combat.units.get(&key).ok_or_else(|| format!("missing combat unit {key:?}"))
+}
+
+fn event_damage(event: &Value, side: &str) -> Result<i64> {
+    let before = integer(event, &format!("{side}_before_damage"))?;
+    let incoming = integer(event, if side == "attacker" { "defender_inflicts" } else { "attacker_inflicts" })?;
+    let final_damage = integer(event, &format!("{side}_final_damage"))?;
+    if event["ranged"] == true && side == "attacker" {
+        // VP ranged callbacks leave final attacker damage at zero, even for an already wounded archer.
+        if event["defender_retaliates"] != false || incoming != 0 || final_damage != 0 {
+            return Err("ranged callback unexpectedly damages its attacker".into());
+        }
+        return Ok(before);
+    }
+    if before.checked_add(incoming) != Some(final_damage) { return Err("combat callback damage arithmetic disagrees".into()); }
+    Ok(final_damage)
 }
 
 // GameplayUnitCombat precedes ResolveCombat. Only an exact observable event can prove a death.
@@ -520,7 +543,9 @@ fn combat_effect(before: &Combat, after: &Combat, action: Option<&Action>) -> Re
     if inflicted == [0, 0] { return Err("combat has no HP effect".into()); }
     let mut dead = BTreeSet::new();
     for (i, (key, prior)) in [(attacker, a), (defender, d)].iter().enumerate() {
-        if prior.damage.checked_add(inflicted[i]) != Some(final_damage[i]) {
+        let side = if i == 0 { "attacker" } else { "defender" };
+        if integer(e, &format!("{side}_before_damage"))? != prior.damage || event_damage(e, side)? != final_damage[i]
+            || prior.damage.checked_add(inflicted[i]) != Some(final_damage[i]) {
             return Err("combat callback damage disagrees with before state".into());
         }
         if final_damage[i] >= prior.max_hp {
@@ -542,25 +567,74 @@ fn combat_effect(before: &Combat, after: &Combat, action: Option<&Action>) -> Re
     Ok(dead)
 }
 
+fn turn_combat_effect(before: &Combat, after: &Combat, events: &[Value], player_id: i64) -> Result<BTreeSet<UnitKey>> {
+    let mut dead = BTreeSet::new();
+    let mut checked: BTreeSet<UnitKey> = before.units.keys().filter(|key| key.0 == player_id).copied().collect();
+    for event in events {
+        if ["attacker", "defender"].iter().any(|who| event[*who]["player"].as_i64() == Some(player_id)) {
+            for who in ["attacker", "defender"] {
+                if event[who]["kind"] == "unit" { checked.insert((integer(&event[who], "player")?, integer(&event[who], "id")?)); }
+            }
+        }
+    }
+    for key in checked {
+        let prior = combat_unit(before, key)?;
+        let mut damage = prior.damage;
+        let mut observed = false;
+        for event in events {
+            let side = ["attacker", "defender"].into_iter().find(|side| event[*side]["kind"] == "unit"
+                && event[*side]["player"].as_i64() == Some(key.0) && event[*side]["id"].as_i64() == Some(key.1));
+            let Some(side) = side else { continue; };
+            if dead.contains(&key) { return Err("combat event references an already killed unit".into()); }
+            let actual_before = integer(event, &format!("{side}_before_damage"))?;
+            // End-turn healing can precede the first battle. Its value comes from the callback getter, never subtraction.
+            if actual_before >= prior.max_hp || (if observed { actual_before != damage } else { actual_before > damage }) {
+                return Err("combat event chain has unobserved damage/healing between hits".into());
+            }
+            if key.0 == player_id && side == "defender" && (integer(&event["plot"], "x")?, integer(&event["plot"], "y")?) != prior.xy {
+                return Err("end-turn combat target plot changed".into());
+            }
+            if event["attacker"]["kind"] == "unit" && event["defender"]["kind"] == "unit"
+                && (event["defender_retaliates"].as_bool() != Some(event["ranged"] == false)
+                    || (event["ranged"] == true && event["attacker_advances"] != false)) {
+                return Err("end-turn combat flags disagree with unit combat type".into());
+            }
+            for who in ["attacker", "defender"] {
+                if event[who]["kind"] == "unit" { event_damage(event, who)?; }
+            }
+            damage = event_damage(event, side)?;
+            observed = true;
+            if damage >= prior.max_hp { dead.insert(key); }
+        }
+        if observed {
+            if dead.contains(&key) {
+                if after.units.contains_key(&key) { return Err("lethal end-turn combat unit remains present".into()); }
+            } else if combat_unit(after, key)?.damage != damage { return Err("end-turn combat damage does not match final unit state".into()); }
+        }
+    }
+    Ok(dead)
+}
+
 struct PromotionProof { kind: String, max_hp: i64, level: i64, owned: BTreeSet<i64> }
 
 fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: i64, player_id: i64,
                 dead: &mut BTreeSet<UnitKey>, promoted: &mut BTreeMap<UnitKey, PromotionProof>) -> Result<()> {
     if before.types != after.types { return Err("promotion descriptor identity changed".into()); }
+    if !after.events.starts_with(&before.events) { return Err("combat event history was omitted/reordered/altered".into()); }
+    let events = &after.events[before.events.len()..];
     let old_seq = if before.event.is_null() { 0 } else { integer(&before.event, "seq")? };
     let new_seq = if after.event.is_null() { 0 } else { integer(&after.event, "seq")? };
     let kind = action.map(|a| a.kind.as_str()).unwrap_or("close");
     if new_seq < old_seq || (new_seq == old_seq && after.event != before.event) {
         return Err("combat event regressed or changed under the same sequence".into());
     }
-    if kind == "attack" && new_seq == old_seq { return Err("attack lacks a new combat event".into()); }
+    if kind == "attack" && events.len() != 1 { return Err("attack requires exactly one new combat event".into()); }
     if new_seq > old_seq {
-        if !matches!(kind, "attack" | "end_turn") || integer(&after.event, "turn")? < turn {
+        if !matches!(kind, "attack" | "end_turn") || events.iter().any(|e| e["turn"].as_i64().is_none_or(|t| t < turn)) {
             return Err("unexpected/stale combat event".into());
         }
-        if kind == "attack" || before.units.keys().any(|key| key.0 == player_id && !after.units.contains_key(key)) {
-            dead.extend(combat_effect(before, after, action.filter(|a| a.kind == "attack"))?);
-        }
+        if kind == "attack" { dead.extend(combat_effect(before, after, action)?); }
+        else { dead.extend(turn_combat_effect(before, after, events, player_id)?); }
     }
     for (key, prior) in &before.units {
         // Other players can upgrade, disband or lose units during their own turns.
