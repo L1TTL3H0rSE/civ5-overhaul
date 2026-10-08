@@ -91,5 +91,4484 @@
     ],
     "resolution": "x64-only HasColumn guard preserves the explicit constructor false default; reads real data if present. Getter has declaration/definition only, no core callers. Other missing numeric/bool columns still abort.",
     "scope": "Pinned DB and VP 5.4.6; not a generic missing-column fallback."
-  }
+  },
+  "code_commit": "aeab181f7bc7e2196a32cb48b5faf9f343bf9ba8",
+  "run": "host/work/r1/localization-final-1/calls.jsonl",
+  "requested_keys": [
+    {
+      "key": "INTERFACEMODE_SQUAD_BASE_MANAGEMENT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "INTERFACEMODE_SQUAD_BASE_MANAGEMENT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ALT",
+      "requests": 3,
+      "resolution": "database",
+      "text": "Alt-",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_AGRIBUSINESS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Agribusiness",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_AIRPORT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Airport",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ALAMUT_FORTRESS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Alamut Fortress",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ALCATRAZ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Alcatraz",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ALHAMBRA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Alhambra",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_AMPHITHEATER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Theater",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ANDELSBEVAEGELSE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Andelsbevægelse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ANGKOR_WAT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Angkor Wat",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_APOSTOLIC_PALACE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Apostolic Palace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_AQUEDUCT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Aqueduct",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ARMORY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Armory",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ARSENAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Arsenal",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ARSENALE_DI_VENEZIA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Arsenale di Venezia",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ARTISTS_GUILD",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Artists' Guild",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BALLHAUSPLATZ",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ballhausplatz",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BANK",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Bank",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BARBICAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Barbican",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BARRACKS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Barracks",
+      "gender": null,
+      "plurality": "2",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BASTION_FORT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Bastion Fort",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BASTU",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Bastu",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BATH",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Bath",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BAZAAR_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Bazaar",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BIG_BEN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Palace of Westminster",
+      "gender": "neuter:no_article",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BIMARISTAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Bimaristan",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BLETCHLEY_PARK",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Bletchley Park",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BOMB_SHELTER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Strategic Defense System",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BOROBUDUR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Borobudur",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BRANDENBURG_GATE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Brandenburg Gate",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BREWHOUSE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Brewhouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BROADCAST_TOWER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Broadcast Tower",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BROADWAY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Broadway",
+      "gender": "neuter:no_article",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BUFFALO_POUND",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Buffalo Pound",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_BULLRING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Bullring",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CANDI_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Candi",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CARAVANSARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Caravansary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CASINO",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Casino",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CASTLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Castle",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CATHEDRAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Cathedral",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CEILIDH_HALL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ceilidh Hall",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CELESTIAL_THRONE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Celestial Throne",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CENTAURUS_EXTRACTORS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Centaurus Extractors Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CENTAURUS_EXTRACTORS_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Centaurus Extractors Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CENTAURUS_EXTRACTORS_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Centaurus Extractors Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CERN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "CERN",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHAEBOL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Chaebol",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHANCERY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Chancery",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHARTARIUM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Chartarium",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHATEAU_DIF",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Chateau d'If",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHICHEN_ITZA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Chichen Itza",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CHURCH",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Church",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CIRCUS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Circus",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CIRCUS_MAXIMUS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Circus Maximus",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CIVILIZED_JEWELERS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Civilized Jewelers Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CIVILIZED_JEWELERS_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Civilized Jewelers Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CIVILIZED_JEWELERS_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Civilized Jewelers Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CN_TOWER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "CN Tower",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COALING_STATION",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Coaling Station",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COLOSSEUM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Arena",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COLOSSUS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Colossus",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CONSTABLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Constabulary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CONSULATE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Consulate",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COUNCIL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Council",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COURTHOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Courthouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_COURT_CHAPEL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Court Chapel",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CRISTO_REDENTOR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Cristo Redentor",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_CRYSTAL_PALACE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Crystal Palace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_DAOGUAN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Daoguan",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_DIVINE_COURT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Divine Court",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_DOELEN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Doelen",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_DUCAL_STABLE_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ducal Stable",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_EAST_INDIA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Chartered Company",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_EIFFEL_TOWER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Eiffel Tower",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ELEPHANT_CAMP",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Elephant Camp",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_EMBRAPA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Embrapa",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_EMPIRE_STATE_BUILDING",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Empire State Building",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ETEMENANKI",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Etemenanki",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_EXAMINATION_HALL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Examination Hall",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FACTORY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Factory",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FIRAXITE_MATERIALS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Firaxite Materials Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FIRAXITE_MATERIALS_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Firaxite Materials Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FIRAXITE_MATERIALS_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Firaxite Materials Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FORBIDDEN_PALACE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Forbidden Palace",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FOREIGN_BUREAU",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Foreign Bureau",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FORGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Forge",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_FORNIX",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Fornix",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GALLERY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Gallery",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GARDEN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Garden",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GENERAL_POST_OFFICE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "General Post Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ger",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GIORGIO_ARMEIER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Giorgio Armeier Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GIORGIO_ARMEIER_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Giorgio Armeier Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GIORGIO_ARMEIER_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Giorgio Armeier Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GLOBE_THEATER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Globe Theatre",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GRANARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Granary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GRAND_CANAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Grand Canal",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GRAND_OSSUARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Grand Ossuary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GRAND_TEMPLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Grand Temple",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_ALTAR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Great Altar",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_COTHON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Great Cothon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_FIREWALL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Great Firewall",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_LIBRARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Great Library",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_LIGHTHOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Great Lighthouse",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GREAT_WALL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Great Wall",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GROCER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Grocer",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GUMEY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Gumey",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GURDWARA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Gurdwara",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_GYMNASION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Gymnasion",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HAGIA_SOPHIA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hagia Sophia",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HALL_OF_HONOR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hall of Honor",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HANGING_GARDEN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hanging Gardens",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HANSE_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Hanse",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HARAPPAN_RESERVOIR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Harappan Reservoir",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HARBOR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Harbor",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HEAVENLY_GROTTO",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Heavenly Grotto",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HERBALIST",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Herbalist",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HERMITAGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Royal Collection",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HEROIC_EPIC",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Heroic Epic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HEXXON_REFINERY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hexxon Refineries Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HEXXON_REFINERY_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hexxon Refineries Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HEXXON_REFINERY_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hexxon Refineries Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HIMEJI_CASTLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Himeji Castle",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HOLY_COUNCIL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Holy Council",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HOMESTEAD",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Homestead",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HOSPITAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hospital",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HOTEL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hotel",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HUBBLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hubble Space Telescope",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HUEY_TEOCALLI",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Huey Teocalli",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_HYDRO_PLANT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Hydroelectric Power Plant",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_IKANDA_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ikanda",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_INDEPENDENCE_HALL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Independence Hall",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_INTELLIGENCE_AGENCY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "National Intelligence Agency",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_INTERNATIONAL_FINANCE_CENTER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "International Finance Center",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_INTERNATIONAL_SPACE_STATION",
+      "requests": 2,
+      "resolution": "database",
+      "text": "International Space Station",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_INTERPRETIVE_CENTER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Interpretive Center",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_IRONWORKS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Ironworks",
+      "gender": "neuter:an",
+      "plurality": "2",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_IZIKO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Iziko",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_JAIL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Jail",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_KARLSTEJN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Karlstejn",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_KREMLIN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Kremlin",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_KREPOST_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ostrog",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LABORATORY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Research Lab",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LAMASSU_GATE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Lamassu Gate",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LEANING_TOWER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Leaning Tower of Pisa",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LIBRARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Library",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LIGHTHOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Lighthouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LONGHOUSE_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Longhouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_LOUVRE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Louvre",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MACHU_PICHU",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Machu Picchu",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MANDIR",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Mandir",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MARAE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Marae",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MARKET",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Market",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MAUSOLEUM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Mausoleum",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MAUSOLEUM_HALICARNASSUS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Mausoleum of Halicarnassus",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MEDICAL_LAB",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Medical Lab",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MENIN_GATE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Menin Gate",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MILITARY_ACADEMY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Military Academy",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MILITARY_BASE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Military Base",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MINEFIELD",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Mine Field",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MINISTERIAL_DISTRICT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Ministerial District",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MINT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Customs House",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MONASTERY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Monastery",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MONUMENT_DESC",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Monument",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MOSQUE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Mosque",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MOSQUE_OF_DJENNE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "University of Sankore",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MOTHERLAND_CALLS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "The Motherland Calls",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Tabya",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MUGHAL_FORT_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Qila",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MURANO_GLASSWORKS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Murano Glassworks",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MUSEUM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Museum",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_MUSICIANS_GUILD",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Musicians' Guild",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NALANDA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Nalanda",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NATIONAL_COLLEGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "School of Philosophy",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NATIONAL_EPIC",
+      "requests": 2,
+      "resolution": "database",
+      "text": "National Monument",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NATIONAL_TREASURY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "National Treasury",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NEUSCHWANSTEIN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Neuschwanstein",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NILOMETER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Nilometer",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NOBEL_COMMITTEE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Nobel Committee",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NOTRE_DAME",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Notre Dame",
+      "gender": "neuter:no_article",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_NUCLEAR_PLANT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Nuclear Power Plant",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_OBSERVATORY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Observatory",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_OLYMPIC_VILLAGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Olympic Village",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_OPERA_HOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Opera House",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ORACLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Oracle",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ORDER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Order",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_OXFORD_UNIVERSITY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Imperial College",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PAGODA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Pagoda",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PALACE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Palace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PALACE_CULTURE_SCIENCE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Palace of Culture and Science",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PALACE_GARDEN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Palace Gardens",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PARTHENON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Parthenon",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PENITENTIARY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Penitentiary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PENTAGON",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Pentagon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PETRA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Petra",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PIAZZA_SAN_MARCO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Piazza San Marco",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PITZ_COURT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Pitz Court",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_POGOST",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Pogost",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_POLICE_STATION",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Police Station",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_POPULI_MEDICINE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Populi Medicine Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_POPULI_MEDICINE_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Populi Medicine Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_POPULI_MEDICINE_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Populi Medicine Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PORCELAIN_TOWER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Porcelain Tower",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PORT_ROYAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Port Royal",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PRINTING_HOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Printing House",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PRORA_RESORT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Prora",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PUBLIC_SCHOOL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Public School",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_PYRAMID",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Pyramids",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_QULLQA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Qullqa",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_RECYCLING_CENTER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Recycling Center",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_RED_FORT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Red Fort",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_REFINERY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Refinery",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_RIAD",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Riad",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_RIALTO_DISTRICT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Rialto District",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ROMAN_FORUM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Roman Forum",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ROYAL_ASTROLOGER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Royal Astrologer",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ROYAL_GUARDHOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Royal Guardhouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ROYAL_LIBRARY_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Royal Library",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_RUNESTONE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Runestone",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SACRED_GARDEN",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Sacred Garden",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SALON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Salon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SATRAPS_COURT_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Satrap's Court",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SCHUTZENSTAND",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Schützenstand",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SCRIVENERS_OFFICE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Scrivener's Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SEAPORT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Seaport",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SEOWON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Seowon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SHOPPING_MALL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Shopping Mall",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SHRINE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Shrine",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SIEGE_FOUNDRY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Siege Foundry",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SISTINE_CHAPEL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Sistine Chapel",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SLATER_MILL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Slater Mill",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SMITHSONIAN_INSTITUTION",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Smithsonian Institution",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SMOKEHOUSE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Smokehouse",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SOHO_FOUNDRY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Soho Foundry",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SOLAR_PLANT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Solar Power Plant",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SORTING_OFFICE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Sorting Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SPACESHIP_FACTORY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Spaceship Factory",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STABLE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stable",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STADIUM_DESC",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stadium",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STATE_TREASURY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "State Treasury",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STATUE_OF_LIBERTY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Statue of Liberty",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STATUE_ZEUS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Statue of Zeus",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STEAM_MILL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Steam Mill",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STELE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Stele",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STOCK_EXCHANGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stock Exchange",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STONEHENGE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stonehenge",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STONE_WORKS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stone Works",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_STUPA",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Stupa",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SUMMER_PALACE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Summer Palace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SYDNEY_OPERA_HOUSE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_BUILDING_SYDNEY_OPERA_HOUSE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_SYNAGOGUE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Synagogue",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TAJ_MAHAL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Taj Mahal",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TATARA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Tatara",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TELPOCHCALLI",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Telpochcalli",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TEMPLE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Temple",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TEMPLE_ARTEMIS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Temple of Artemis",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TEMPLE_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Temple",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TEOCALLI",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Teocalli",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TERRACOTTA_ARMY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Terracotta Army",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TETRACONCH",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Tetraconch",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_THEATRE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Zoo",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_THRONE_ROOM",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Throne Room",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TIDAL_PLANT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Tidal Power Plant",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TOPHET",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Tophet",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TRADER_SIDS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Trader Sid's Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TRADER_SIDS_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Trader Sid's Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TRADER_SIDS_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Trader Sid's Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TWOKAY_FOODS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "TwoKay Foods Office",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TWOKAY_FOODS_FRANCHISE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "TwoKay Foods Franchise",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_TWOKAY_FOODS_HQ",
+      "requests": 2,
+      "resolution": "database",
+      "text": "TwoKay Foods Headquarters",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_UFFIZI",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Uffizi",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_ULTICUR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ulticur",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_UNITED_NATIONS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "United Nations",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_UNIVERSITY",
+      "requests": 2,
+      "resolution": "database",
+      "text": "University",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_UNIVERSITY_OF_COIMBRA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "University of Coimbra",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WALLS",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Walls",
+      "gender": "neuter:no_article",
+      "plurality": "2",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Walls of Babylon",
+      "gender": null,
+      "plurality": "2",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WATERMILL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Water Mill",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WAT_DESC",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Wat",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WELL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Well",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WEST_POINT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "West Point",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WHITE_TOWER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "White Tower",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WINDMILL",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Windmill",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WIND_PLANT",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Wind Power Plant",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WIRE_SERVICE",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Wire Service",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WORKSHOP",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Workshop",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WORLD_TRADE_CENTER",
+      "requests": 2,
+      "resolution": "database",
+      "text": "World Trade Center",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_BUILDING_WRITERS_GUILD",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Writers' Guild",
+      "gender": "neuter:the",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_CTRL",
+      "requests": 3,
+      "resolution": "database",
+      "text": "Ctrl-",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_EMPHASIZE_AVOID_GROWTH",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_EMPHASIZE_AVOID_GROWTH",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_EMPHASIZE_FOOD",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_EMPHASIZE_FOOD",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_EMPHASIZE_GREAT_PEOPLE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_EMPHASIZE_GREAT_PEOPLE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_EMPHASIZE_PRODUCTION",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_EMPHASIZE_PRODUCTION",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_EMPHASIZE_RESEARCH",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_EMPHASIZE_RESEARCH",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_0",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ancient Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_1",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Classical Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_2",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Medieval Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_3",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Renaissance Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_4",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Industrial Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_5",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Modern Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_6",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Atomic Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_ERA_7",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Information Era",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAMESPEED_EPIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Epic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAMESPEED_MARATHON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Marathon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAMESPEED_QUICK",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Quick",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAMESPEED_STANDARD",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Standard",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_ALWAYS_WAR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Always War",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_BAD_EVENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Events (Bad)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_BARB_GG_GA_POINTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Barbarian GG/GA Points",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_CHILL_BARBARIANS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Chill Barbarians",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_CIV_SPECIFIC_EVENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Events (Civ-Specific)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_COMPLETE_KILLS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Complete Kills",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_DISABLE_AI_ENDGAME_AGGRESSION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable AI Endgame Aggression",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_DISABLE_AI_VICTORY_COMPETITION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable AI Victory Competition",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_DISABLE_RESEARCH_AGREEMENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Research Agreements",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_DISABLE_START_BIAS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Start Bias",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_DYNAMIC_TURNS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Hybrid",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_ENABLE_TECH_TRADING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Tech Trading",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_ENABLE_VASSALAGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Vassalage",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Turn Timer",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_GOOD_EVENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Events (Good)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_ABORIGINAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Aboriginal",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_ALL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: All",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_ANDEAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Andean",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_BANTU",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Bantu",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_BHARATA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Bharata",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_CENTRAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Central",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_CLASSICAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Classical",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_COLONIAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Colonial",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_EASTERN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Eastern",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_EAST_INDIES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: East Indies",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_GREAT_PLAINS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Great Plains",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_HIMALAYAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Himalayan",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_IRANIAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Iranian",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_ISLAMIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Islamic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_KATUJE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Katuje",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_MANDALA",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Mandala",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_MESOAMERICAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Mesoamerican",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_MESOPOTAMIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Mesopotamic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_NORTHERN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Northern",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_OCEANIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Oceanic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_ORIENTAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Oriental",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_PACIFIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Pacific",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_POLAR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Polar",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_SAHARAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Saharan",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_SEMITIC",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Semitic",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_SOUTHERN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Southern",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_STEPPE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Steppe",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_TOTALITARIAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Totalitarian",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_WESTERN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Western",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_WEST_AFRICAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: West African",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_JFD_WOODLANDS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cultures: Woodlands",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_KEEP_UNMET_PLAYERS_UNKNOWN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Hide Unmet Civs In Pregame",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_LOCK_MODS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Lock Mods",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NEUTRAL_EVENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Events (Neutral)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NEW_RANDOM_SEED",
+      "requests": 1,
+      "resolution": "database",
+      "text": "New Random Seed",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_BARBARIANS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Barbarians",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_CHANGING_WAR_PEACE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Permanent War or Peace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_CITY_RAZING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No City Razing",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_CULTURE_OVERVIEW_UI",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Culture Overview UI",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_ESPIONAGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Espionage",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_GOODY_HUTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Ancient Ruins",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_HAPPINESS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Happiness",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_LEAGUES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable World Congress",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_POLICIES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Policies",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_RELIGION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Religion",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_SCIENCE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Research",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_TECH_BROKERING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Tech Brokering",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_TUTORIAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disable Tutorial Popups",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_NO_VOLUNTARY_VASSALAGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Voluntary Vassalage",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_ONE_CITY_CHALLENGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "One-City Challenge",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_PASSIVE_ESPIONAGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Passive Espionage",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_PITBOSS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Pitboss",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_POLICY_SAVING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Allow Policy Saving",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_PROMOTION_SAVING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Allow Promotion Saving",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_QUICK_COMBAT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Quick Combat",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_QUICK_MOVEMENT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Quick Movement",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_RAGING_BARBARIANS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Raging Barbarians",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_RANDOMIZED_VICTORIES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Randomized Victories",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_RANDOMIZE_CITY_NAMES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Randomize City Names",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_RANDOM_PERSONALITIES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Random Personalities",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_SIMULTANEOUS_TURNS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Simultaneous",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_TRADE_EVENTS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Enable Events (Trade)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_GAME_OPTION_TRANSPARENT_DIPLOMACY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Transparent Diplomacy",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_AI_DEFAULT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "AI",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_CHIEFTAIN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Chieftain",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_DEITY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Deity",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_EMPEROR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Emperor",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_IMMORTAL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Immortal",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_KING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "King",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_PRINCE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Prince",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_SETTLER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Settler",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HANDICAP_WARLORD",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Warlord",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HURRY_GOLD",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Can Spend Gold to Finish Production in a City",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_HURRY_POPULATION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Can Sacrifice Population to Finish Production in a City",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_AIRLIFT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Airlift Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_AIRSTRIKE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Air Strike Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_AIR_SWEEP",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Air Sweep",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_ATTACK",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Attack",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_CITY_PLOT_SELECTION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "City Plot Selection Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_DEBUG",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Debug Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_DISEMBARK",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Disembark Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_EMBARK",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Embark Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_GIFT_TILE_IMPROVEMENT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Gift Tile Improvement Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_GIFT_UNIT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Gift Unit Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_MOVE_TO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Move Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_MOVE_TO_ALL",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Move Mode (All Units)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_MOVE_TO_TYPE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Move Mode (Same Unit Type)",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_NUKE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Nuke Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_PARADROP",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Paradrop",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_PING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Ping Teammates",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_PURCHASE_PLOT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_INTERFACEMODE_PURCHASE_PLOT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_RANGE_ATTACK",
+      "requests": 2,
+      "resolution": "database",
+      "text": "Ranged Attack",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_REBASE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Rebase Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_ROUTE_TO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Route To Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_SEALIFT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Transportation",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_SELECTION",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Selection Mode",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_SQUAD_MOVEMENT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_INTERFACEMODE_SQUAD_MOVEMENT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_INTERFACEMODE_SQUAD_UNIT_MANAGEMENT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_INTERFACEMODE_SQUAD_UNIT_MANAGEMENT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_MP_OPTION_ALWAYS_PEACE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Always Peace",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_MP_OPTION_ANONYMOUS",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_MP_OPTION_ANONYMOUS",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_MP_OPTION_SHUFFLE_TEAMS",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_MP_OPTION_SHUFFLE_TEAMS",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_MP_OPTION_TAKEOVER_AI",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Take over AI",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_MP_OPTION_TURN_TIMER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Turn Timer",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYEROPTION_LEAVE_FORESTS",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_PLAYEROPTION_LEAVE_FORESTS",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYEROPTION_QUICK_SELECTION_ADVANCE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_PLAYEROPTION_QUICK_SELECTION_ADVANCE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_MODDER_1",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_PLAYER_OPTION_MODDER_1",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_MODDER_2",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_PLAYER_OPTION_MODDER_2",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_MODDER_3",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "TXT_KEY_PLAYER_OPTION_MODDER_3",
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_NO_UNIT_CYCLING",
+      "requests": 1,
+      "resolution": "database",
+      "text": "No Unit Cycling",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_QUICK_MOVES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Quick Moves",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_SHOW_ENEMY_MOVES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Show Enemy Moves",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_SHOW_FRIENDLY_MOVES",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Show Friendly Moves",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_WAIT_AT_END_OF_TURN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Wait at End of Turn",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_WORKERS_LEAVE_OLD_IMPS",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Automated Workers Leave Old Improvements",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_PLAYER_OPTION_WORKERS_START_AUTO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Workers Start Automated",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_POLICY_BRANCH_LIBERTY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Progress",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_SHIFT",
+      "requests": 3,
+      "resolution": "database",
+      "text": "Shift-",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_SYDNEY_OPERA_HOUSE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Sydney Opera House",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_ARCHAEOLOGIST",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Archaeologist",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_ARCHER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Archery",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_ARMOR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Armored",
+      "gender": "neuter:an",
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_BOMBER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Bomber",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_CARAVAN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Caravan",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_CARGO",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Cargo",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_CARRIER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Carrier",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_DIPLOMACY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Diplomacy",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_FIGHTER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Fighter",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_GUN",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Gunpowder",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_HELICOPTER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Helicopter",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_INQUISITOR",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Inquisitor",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_MELEE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Melee",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_MISSILE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Missile",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_MISSIONARY",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Missionary",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_MOUNTED",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Mounted",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_NAVALMELEE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Naval Melee",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_NAVALRANGED",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Naval Ranged",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_NUKE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Nuclear Weapon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_RECON",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Recon",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_SETTLER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Settler",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_SIEGE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Siege",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_SPACESHIP",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Spaceship Part",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_SPECIAL_PEOPLE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Great Person",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_SUBMARINE",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Submarine",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_WORKBOAT",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Work Boat",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "TXT_KEY_UNITCOMBAT_WORKER",
+      "requests": 1,
+      "resolution": "database",
+      "text": "Worker",
+      "gender": null,
+      "plurality": null,
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ADMIRAL",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ADMIRAL",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ARCHAEOLOGIST",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ARCHAEOLOGIST",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ARTIST",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ARTIST",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ASSAULT_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ASSAULT_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ATTACK",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ATTACK",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ATTACK_AIR",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ATTACK_AIR",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ATTACK_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ATTACK_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_CARRIER_AIR",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_CARRIER_AIR",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_CARRIER_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_CARRIER_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_CITY_BOMBARD",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_CITY_BOMBARD",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_CITY_SPECIAL",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_CITY_SPECIAL",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_COUNTER",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_COUNTER",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_DEFENSE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_DEFENSE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_DEFENSE_AIR",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_DEFENSE_AIR",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_DIPLOMAT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_DIPLOMAT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ENGINEER",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ENGINEER",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ESCORT_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ESCORT_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_EXPLORE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_EXPLORE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_EXPLORE_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_EXPLORE_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_FAST_ATTACK",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_FAST_ATTACK",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_GENERAL",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_GENERAL",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_ICBM",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_ICBM",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_INQUISITOR",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_INQUISITOR",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MERCHANT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MERCHANT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MESSENGER",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MESSENGER",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MISSILE_AIR",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MISSILE_AIR",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MISSILE_CARRIER_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MISSILE_CARRIER_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MISSIONARY",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MISSIONARY",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_MUSICIAN",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_MUSICIAN",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_PARADROP",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_PARADROP",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_PIRATE_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_PIRATE_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_PROPHET",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_PROPHET",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_RANGED",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_RANGED",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_RESERVE_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_RESERVE_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_SCIENTIST",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_SCIENTIST",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_SETTLE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_SETTLE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_SETTLER_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_SETTLER_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_SPACESHIP_PART",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_SPACESHIP_PART",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_TRADE_UNIT",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_TRADE_UNIT",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_TREASURE",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_TREASURE",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_UNKNOWN",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_UNKNOWN",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_WORKER",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_WORKER",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_WORKER_SEA",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_WORKER_SEA",
+      "placeholder_forms": []
+    },
+    {
+      "key": "UNITAI_WRITER",
+      "requests": 1,
+      "resolution": "missing_key_fallback",
+      "text": "UNITAI_WRITER",
+      "placeholder_forms": []
+    }
+  ],
+  "requests": 738,
+  "unique_keys": 510,
+  "resolved_requests": 677,
+  "missing_key_requests": 61,
+  "max_requested_key_bytes": 50,
+  "observed_placeholder_forms": {},
+  "argument_substitution": "No argument placeholder forms or PushArgument calls observed before the blocked boundary; composition remains an explicit refusal, not an unexpanded success."
 }

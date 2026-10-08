@@ -1,3 +1,77 @@
+# R1 iteration 3 — BLOCKED at an unspecified numeric-column read, 2026-10-09
+
+Local code `aeab181` on `codex/R1` (from `cf8dc82`), isolated VP `69d6eb9`.
+Localization now resolves the actual en_US keys into real, owning `Localization::String` objects.
+Initialization passed the previous Lookup refusal and reached **CvPolicyEntry::CacheResults**.
+It stops with exit 78 at **Database::Results::ColumnPosition.missing [RouteBuilderCostMod]**.
+**DoGameStarted has not been reached.** This is an evidence-boundary stop, not a success stub or a timeout.
+
+`Policies` has 296 columns but no `RouteBuilderCostMod`. The field is consumed by policy application,
+route builder-cost calculation and player serialization; the public Database header does not define
+what GetInt(name) returns for an absent column. Its constructor's zero is not a contract for the later
+unconditional read. No zero fallback, database change or gameplay patch was introduced.
+See [the blocker and source locations](../stand/evidence/r1-x64-blocker.json).
+
+| Final current-build check | Result |
+|---|---|
+| Fresh processes | 2, sequential x64; both exit 78 at the same boundary |
+| Journal identity | Byte-identical summary: 8,391 records representing 1,018,826 events |
+| Journal SHA256 | `259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377` |
+| Library method entries / ICv callbacks / host markers | 1,018,076 / 4 / 7 |
+| Localization resolution markers / refusals | 738 / 1 |
+| Localization requests / unique keys / missing-key fallbacks | 738 / 510 / 61 |
+| Observed argument placeholder forms | None; composition and PushArgument remain explicit refusals |
+| Native tests / final --db-read | 4 passed / passed, two equal reads and closed connection |
+| Abort-only assembly symbols | 239 unique (host 22, VP 218); no success stubs |
+
+The private localization schema maps `Languages.en_US` to the `Language_en_US` view over `LocalizedText`.
+Tag values use measured SQLite BINARY comparison. Every requested key and its resolution is journaled.
+Known text is copied with real shared ownership; a stored empty text is logged distinctly from SQL NULL.
+Unknown keys return the visible input key with `missing_key_fallback`, justified by the open
+`CvGameCoreUtils.h::GetLocalizedText` fallback; this is our adapter contract, not claimed Firaxis Lookup
+conformance. SQL NULL and unmeasured formatting still refuse. All requested keys/texts and schema evidence:
+[localization evidence](../stand/evidence/r1-x64-localization.json).
+
+Further refusals resolved: GetBool(name) delegates to the existing typed getter; SubType/Subtype uses a
+shared ASCII-insensitive column-name cache (tag values remain case-sensitive); SingleResult honors its
+public SingleQuery flag and steps selection results after binding (the real handicap count caller reads
+without Step). Missing numeric-column gates remain active.
+
+**VP patch:** the previous seven hunks remain; one new x64-only hunk in `CvBuildingClasses.cpp` checks for
+TradeRouteInvulnerable before reading it. That column is absent from the pinned Buildings table, its
+constructor explicitly sets false, and its getter has no callers anywhere in this VP tree. The guard
+retains that default and reads real data if present. This is why it does not justify defaulting the live
+RouteBuilderCostMod policy field. All eight one-line reasons are in `host/vp_x64.patch`; reverse application
+was checked against the current isolated tree. The x86 source path retains the original read.
+
+**Large journals:** set `CIV5_R1_JOURNAL_SUMMARY=1` to summarize argumentless Database/FCRC calls into exact
+per-symbol counts plus an ordered FNV-1a64 fingerprint. Host and VP share the host's exported journal
+writer, so pending calls flush before every other event/refusal. Keys, resolutions, arguments and ICv/host
+events remain individual records. Full journaling remains the default when the variable is unset.
+The growing full run was intentionally stopped at 348,951 entries to use this mode; it is retained as a
+non-success attempt. The next run measured 1,000,889 events. The summary matches 347,341 full-prefix entries;
+the final partial batch of 1,610 entries was not compared. Native full/summary equivalence also passed.
+FNV is diagnostic, not a cryptographic proof of an unmaterialized full trace. Final summary runs took
+13.785 and 13.204 seconds. [Prefix check](../stand/evidence/r1-x64-summary-check.json),
+[all attempts](../stand/evidence/r1-x64-localization-runs.json).
+
+Final host/adapters/SQLite/Lua were rebuilt; the changed VP translation unit was rebuilt separately,
+with the other VP objects/PCH reused from the verified build. All outputs are AMD64 and import only the
+previous Windows/own-SQLite dependencies. The recorded toolchain hashes, all 102 Lua source files,
+3,063 reference VP files, protected inputs and both private localization copies were checked.
+No downloads, game/x86 engine/Rust session, installed-file/save/fixture/pin/engine_policy changes, push or
+merge. Only the requested ignored impl-status.md was written in the main checkout. Owner game PID 34140
+was present at the read-only tasklist check; x86 validation was not attempted. Summary and adapter checks
+are a combined Ponytail self-review, not an independent review or gameplay/original-client conformance.
+
+Local implementation commits: `3958ed0`, `f13e1de`, `baaad9e`, `aeab181`; VP: `69d6eb9`.
+Canonical [R1 evidence](../stand/evidence/r1-x64-init.json) and
+[final pair](../stand/evidence/r1-x64-final-check.json) describe the final binaries and current blocker.
+
+---
+
+Historical reports below refer to their then-current evidence. For the pre-iteration-3 artifacts, use commit `cf8dc82`; the shared R1 evidence paths now describe iteration 3.
+
 # R1 final check by Fable, 2026-10-09 (reviewer run, before merge)
 
 With the owner's game closed, the final `codex/R1` binaries (after the `Bind(int,int)` implementation) ran twice on

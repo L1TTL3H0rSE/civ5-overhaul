@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "code_commit": "60d3dd4acb0ac95b15ddd7166e97215133052a69",
+  "code_commit": "aeab181f7bc7e2196a32cb48b5faf9f343bf9ba8",
   "exit_code": 78,
   "modules": {
     "civ5host64": [
@@ -151,20 +151,14 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??0SingleResult@Database@@QEAA@PEBD@Z",
-        "signature": "public: __cdecl Database::SingleResult::SingleResult(char const *)",
+        "symbol": "??0ParameterArgument@Localization@@QEAA@AEBV01@@Z",
+        "signature": "public: __cdecl Localization::ParameterArgument::ParameterArgument(class Localization::ParameterArgument const &)",
         "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??0String@Localization@@QEAA@AEBV01@@Z",
-        "signature": "public: __cdecl Localization::String::String(class Localization::String const &)",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0String@Localization@@QEAA@PEBD@Z",
-        "signature": "public: __cdecl Localization::String::String(char const *)",
+        "symbol": "??0StringParameter@Localization@@QEAA@AEBV01@@Z",
+        "signature": "public: __cdecl Localization::StringParameter::StringParameter(class Localization::StringParameter const &)",
         "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
@@ -193,20 +187,20 @@
         "disposition": "abort: exit 78"
       },
       {
+        "symbol": "??1SingleFormString@Localization@@UEAA@XZ",
+        "signature": "public: virtual __cdecl Localization::SingleFormString::~SingleFormString(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
         "symbol": "??1Value@FLua@@QEAA@XZ",
         "signature": "public: __cdecl FLua::Value::~Value(void)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??4String@Localization@@QEAAAEAV01@AEBV01@@Z",
-        "signature": "public: class Localization::String & __cdecl Localization::String::operator=(class Localization::String const &)",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??4String@Localization@@QEAAAEAV01@PEBD@Z",
-        "signature": "public: class Localization::String & __cdecl Localization::String::operator=(char const *)",
+        "symbol": "??4SingleFormString@Localization@@QEAAAEAV01@AEBV01@@Z",
+        "signature": "public: class Localization::SingleFormString & __cdecl Localization::SingleFormString::operator=(class Localization::SingleFormString const &)",
         "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
@@ -1039,12 +1033,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetBool@Results@Database@@QEAA_NPEBD@Z",
-        "signature": "public: bool __cdecl Database::Results::GetBool(char const *)",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?GetCurrentMapInfo@CvWorldBuilderMapLoader@@SAAEBUCvWorldBuilderMapLoaderMapInfo@@XZ",
         "signature": "public: static struct CvWorldBuilderMapLoaderMapInfo const & __cdecl CvWorldBuilderMapLoader::GetCurrentMapInfo(void)",
         "argument_kinds": "",
@@ -1099,21 +1087,9 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?IsEmpty@String@Localization@@QEBA_NXZ",
-        "signature": "public: bool __cdecl Localization::String::IsEmpty(void)const",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?LoadModData@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
         "signature": "public: static int __cdecl CvWorldBuilderMapLoader::LoadModData(struct lua_State *)",
         "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Lookup@Localization@@YA?AVString@1@PEBD@Z",
-        "signature": "class Localization::String __cdecl Localization::Lookup(char const *)",
-        "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
       {
@@ -1469,18 +1445,6 @@
         "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(bool const &)",
         "argument_kinds": "pp",
         "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?toUTF8@String@Localization@@QEAAPEBDAEA_KH@Z",
-        "signature": "public: char const * __cdecl Localization::String::toUTF8(unsigned __int64 &,int)",
-        "argument_kinds": "ppi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?toUTF8@String@Localization@@QEAAPEBDXZ",
-        "signature": "public: char const * __cdecl Localization::String::toUTF8(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
       }
     ]
   },
@@ -1488,197 +1452,237 @@
     {
       "symbol": "host.CvAssertDlg",
       "source": "host/host.cpp:78",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::Open.flags",
       "source": "host/db_x64.cpp:31",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::BeginTransaction.failed",
       "source": "host/db_x64.cpp:57",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::EndTransaction.failed",
       "source": "host/db_x64.cpp:61",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::SelectAll.arguments",
       "source": "host/db_x64.cpp:65",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::SelectAt.arguments",
       "source": "host/db_x64.cpp:74",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Connection::SelectWhere.arguments",
       "source": "host/db_x64.cpp:83",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Results::ColumnPosition.null",
-      "source": "host/db_x64.cpp:154",
-      "disposition": "logged abort: exit 78"
+      "source": "host/db_x64.cpp:166",
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Results::ColumnPosition.missing",
-      "source": "host/db_x64.cpp:157",
-      "disposition": "logged abort: exit 78"
+      "source": "host/db_x64.cpp:169",
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Database::Results::HasColumn.null",
-      "source": "host/db_x64.cpp:162",
-      "disposition": "logged abort: exit 78"
+      "source": "host/db_x64.cpp:174",
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.length",
       "source": "host/fireworks_x64.h:17",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.invalid_utf8",
       "source": "host/fireworks_x64.h:19",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.convert",
       "source": "host/fireworks_x64.h:22",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Msg.closed",
       "source": "host/fireworks_x64.h:35",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Msg.flags",
       "source": "host/fireworks_x64.h:36",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Msg.timestamp",
       "source": "host/fireworks_x64.h:40",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Msg.write",
       "source": "host/fireworks_x64.h:43",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::DebugMsg",
       "source": "host/fireworks_x64.h:46",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::WarningMsg",
       "source": "host/fireworks_x64.h:47",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::ErrorMsg",
       "source": "host/fireworks_x64.h:48",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::SetBufSize",
       "source": "host/fireworks_x64.h:51",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Close.io",
       "source": "host/fireworks_x64.h:55",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Open.path",
       "source": "host/fireworks_x64.h:64",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Open.directory",
       "source": "host/fireworks_x64.h:67",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Open.io",
       "source": "host/fireworks_x64.h:70",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFile::Archive",
       "source": "host/fireworks_x64.h:72",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::EnableLogging",
       "source": "host/fireworks_x64.h:76",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::DisableLogging",
       "source": "host/fireworks_x64.h:77",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::GetLog.arguments",
       "source": "host/fireworks_x64.h:80",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::GetLog.filename",
       "source": "host/fireworks_x64.h:88",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::DeleteLog",
       "source": "host/fireworks_x64.h:91",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::DeleteLog",
       "source": "host/fireworks_x64.h:92",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FILogFileMgr::IsLoggingEnabled",
       "source": "host/fireworks_x64.h:93",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FTimer::Read.QueryPerformanceCounter",
       "source": "host/fireworks_x64.h:126",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "FCRC::Calc.invalid_buffer",
       "source": "host/fireworks_x64.h:158",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "Localization::Initialize.profile",
       "source": "host/r1_closed_data.cpp:12",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::SharedString.null",
+      "source": "host/r1_closed_data.cpp:30",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::String.null",
+      "source": "host/r1_closed_data.cpp:51",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.composition",
+      "source": "host/r1_closed_data.cpp:83",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::Lookup.arguments",
+      "source": "host/r1_closed_data.cpp:92",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::Lookup.query",
+      "source": "host/r1_closed_data.cpp:95",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::Lookup.step",
+      "source": "host/r1_closed_data.cpp:97",
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "Localization::Lookup.null_text",
+      "source": "host/r1_closed_data.cpp:103",
+      "disposition": "logged refusal: exit 78"
     },
     {
       "symbol": "?Error@Details@FLua@@YAXPEBDZZ",
       "source": "host/r1_varargs.cpp:16",
-      "disposition": "logged abort: exit 78"
+      "disposition": "logged refusal: exit 78"
+    },
+    {
+      "symbol": "r1.journal.summary.multiple_threads",
+      "source": "host/r1_journal.cpp:66",
+      "disposition": "logged refusal: exit 78"
     }
   ],
   "dynamic_refusals": [
-    "host unsupported(name): logged ICv method name, exit 78",
-    "FLua::Details::Error(const char*,...): captured printf arguments, exit 78"
+    "host unsupported(name): logged ICv method and exit 78",
+    "FLua::Details::Error: captured printf arguments and exit 78"
   ],
-  "data_globals": "WorldBuilder globals and error sentinels are absent in AMD64; Localization::String::Empty owns real empty header-declared members.",
+  "data_globals": "WorldBuilder x64 globals remain excluded. Localization::String::Empty and returned strings own the real public-header members.",
   "capture": {
-    "pointers": "presence in canonical journal; exact ABI slots in raw diagnostics",
-    "scalars": "declared widths and floating-point bits, Windows x64 registers and stack"
+    "pointers": "presence in canonical journal; exact slots in per-run .raw diagnostics when an assembly thunk fires",
+    "scalars": "declared widths and floating-point bits"
   },
   "success_stubs": 0
 }
