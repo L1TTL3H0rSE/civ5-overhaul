@@ -1,4 +1,45 @@
-# P2.3 Worker/Farm, 2026-10-08 (current run)
+# P2.4 combat/promotion, 2026-10-08 (current run)
+
+The fixed 150-action experiment now performs a real melee attack at27, follows the target,
+survives multiple AI attacks, and earns Shock I at30. Warrior1002 deals41 damage and receives18
+in the first attack. At30 it has1900 experience100 and89 damage; the normal promotion handler
+adds Shock I, advances level1->2 and heals10 damage. No combat values or experience are assigned
+by the host. Pins, run/process identities and compact evidence: [p24-combat.json](../stand/evidence/p24-combat.json).
+
+`diagnostics.combat` and `combat.jsonl` contain ordered callbacks, actual pre-hit damage and
+computed results. Extra observations do not call combat/applicability functions. A last-event-only
+validator failed on real multiple-hit deaths; the final implementation verifies the complete event
+suffix. A skip before the AI phase really heals33->23 before the first hit; direct pre-hit getters
+distinguish this from inferred arithmetic. A non-retaliated ranged attack's attacker-final slot is
+zero even for a damaged attacker, so it is not mistaken for healing.
+
+Continuation exposed an old host error: a moved warrior killed by ranged fire at30 was required
+to restore movement at31. The host now accepts absence only with a matching lethal combat participant
+observed during that same turn; live units still must restore movement. The first attempted check
+via destruction-display callback failed: ordinary ranged defender death does not call that callback.
+Both failed probes are retained locally. No generalized missing-unit or volatile exception was added.
+
+Lead verification: **4 real combat tests PASS**, including3 batch +3 Rust fresh processes, exact
+journals/state/RNG, continued negative commands, full/final-only observation, melee death30 and
+moved/ranged death31 with rejected commands to the deceased. **51 pure checks,42 Rust fake checks,
+and13 real P0/P1 checks PASS, no skips**. Injected faults in P0/P1 remain expected failures, not gameplay
+successes. Independent host review found target invisibility missing from preflight; it was fixed,
+and callback/getter/death handling was reviewed again. Engine35 implemented/29 no-op/191 unsupported;
+UI32/18/98, script11. No new original-client run: conformance NOT_CHECKED for this new scenario;
+Austria's earlier partial boundary and P2.2's stock map defect remain unchanged.
+
+```powershell
+$env:CIV5_COMBAT_REAL='1'
+$env:CIV5_SESSION_DLL='C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_combat.RealCombat -v
+```
+
+Lead owns host/integration and all engine runs; isolated Rust and stand agents own their validators.
+Local commits only. Continuing approved P2.5: a fixed50-turn world with two cities.
+
+---
+
+# P2.3 Worker/Farm, 2026-10-08 (previous run)
 
 From P2.2 `fc33309`, branch `codex/p23-worker` now executes the fixed 126-action Worker experiment
 through turn27. Production through `ORDER_TRAIN` creates Worker1018 at turn20; it moves (3,3)->(4,3),

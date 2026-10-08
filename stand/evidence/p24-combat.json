@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "milestone": "P2.4",
+  "date_local": "2026-10-08",
+  "baseline": "59f6731",
+  "code_sha": "81a8319976c5eb9beb2898cecd52051436a27779",
+  "files": {
+    "host/out/civ5host.exe": "5d1a420086be70580fe91a0ecad9eff3275fab6f0d1fa54b685a6ebaa463b775",
+    "host/out/civ5host.pdb": "e7f7368142c1136fa05564026463d206b268c4cd877b61bbb280ad9880ddef59",
+    "runtime/target/debug/civ5-runtime.exe": "55673943f345175c695d844a00ed6d44a3ac12df68a2a8a925554ca9c263edad",
+    "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+    "stand/scenarios/tiny_map_combat_promotion.json": "fd60c85fbebdc728beda499f3c984688e30f369a4ccc77ab4496ba48b596e67e"
+  },
+  "combat": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261008-001101-tiny_map_combat_promotion-1",
+        "stand/runs/20261008-001101-tiny_map_combat_promotion-2",
+        "stand/runs/20261008-001101-tiny_map_combat_promotion-3"
+      ],
+      "pids": [
+        39324,
+        7544,
+        34784
+      ],
+      "code": {
+        "head": "81a8319976c5eb9beb2898cecd52051436a27779",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "bba2ae77b7238f5c83df698413ff98bc252776de90465a013ad23377c4d8991a",
+      "combat_sha256": "af79917e19242fb3d652f60076cf910775bd38c797d3388a8c844a93e9908363",
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261008-001125-tiny_map_combat_promotion-1",
+        "stand/runs/20261008-001125-tiny_map_combat_promotion-2",
+        "stand/runs/20261008-001125-tiny_map_combat_promotion-3"
+      ],
+      "pids": [
+        34880,
+        37444,
+        9284
+      ],
+      "code": {
+        "head": "81a8319976c5eb9beb2898cecd52051436a27779",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "bba2ae77b7238f5c83df698413ff98bc252776de90465a013ad23377c4d8991a",
+      "combat_sha256": "af79917e19242fb3d652f60076cf910775bd38c797d3388a8c844a93e9908363",
+      "first_diff": null
+    }
+  },
+  "tests": {
+    "pure": {
+      "count": 51,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p24-baseline/pure.log"
+    },
+    "rust_fake": {
+      "count": 42,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p24-baseline/rust-tests.log"
+    },
+    "real_combat": {
+      "count": 4,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p24-baseline/real.log"
+    },
+    "p0p1": {
+      "count": 13,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p24-baseline/p0p1.log"
+    }
+  },
+  "controls": {
+    "combat-rejections": {
+      "run": "stand/runs/test-session-combat-rejections",
+      "result_sha256": "9a37cd2d7a7ed0336007e70b8893bc31d41ac6b679568eb6ca7c75d4c80268c0",
+      "final_sha256": "1d7164b057844984dffdec96a2c02d7b4c8a92e6e3459a4eadfdfe1b4c1e9c0e",
+      "rejected": 17,
+      "rejections_sha256": "c1c1a6989d7e4eae425efcf949c9b7d1d5384d4736325d7ae01fc8ab13d91670"
+    },
+    "combat-death": {
+      "run": "stand/runs/test-session-combat-death",
+      "result_sha256": "bcb8ff625c827f902173a7bf867ea657d23b2661ab42f14d42733ed5470bf281",
+      "final_sha256": "37da2efd29449888db851748b4669bc7501872d63c24f5cef8f20f9ab2dec3aa",
+      "rejected": 2,
+      "rejections_sha256": "29f30d3207c770e150e0fc26704c720b7a0d4b0173ffd8c66b2ea7ebf5e1268b"
+    },
+    "combat-death-moved": {
+      "run": "stand/runs/test-session-combat-death-moved",
+      "result_sha256": "23af7da9dd70ba2a2619ac8068c1b690a7065bdf40795194c3788234d2bc3c63",
+      "final_sha256": "d6fff12c2207ba691082819c2c5dcc1f5576bc35fd624aeed854db9019c04d9f",
+      "rejected": 2,
+      "rejections_sha256": "7596c3e1963466cac684169b1ec006f4f191c5c0001e2cd5bff9ae8c7e7fb275"
+    },
+    "combat-observer-full": {
+      "run": "stand/runs/test-session-combat-observer-full",
+      "result_sha256": "62559773e16325a1e74652f1560d8664d073c6be01bc383091ccf639adca8946",
+      "final_sha256": "1ad69805940f4940aafbd40048bdc44a6aacaf128fef9198362d966144cd18a9"
+    },
+    "combat-observer-final": {
+      "run": "stand/runs/test-session-combat-observer-final",
+      "result_sha256": "f4cf93627e8e595590ccef97cb59ac3617c93d648cf6a27699e3d1014d960707",
+      "final_sha256": "bbf66f8a2c872709f7c3f30bb1ece58f43a5d981e68992e8bd9b0139f49c72ba"
+    }
+  },
+  "observed": {
+    "attack_turn": 27,
+    "attacker": 1002,
+    "defender": {
+      "player": 63,
+      "id": 1012
+    },
+    "damage_after": {
+      "attacker": 18,
+      "defender": 41
+    },
+    "xp100_after_attack": 500,
+    "promotion_turn": 30,
+    "promotion": "PROMOTION_SHOCK_1",
+    "xp100_before_and_after": 1900,
+    "damage_before_and_after": [
+      89,
+      79
+    ],
+    "level_before_and_after": [
+      1,
+      2
+    ],
+    "raw_pre_hit_log": "stand\\runs\\test-session-combat-promotion.2\\combat.jsonl",
+    "death_melee_turn": 30,
+    "death_moved_ranged_turn": 31
+  },
+  "review": [
+    "p22_rust independently reviewed host preflight, source getters, callback ordering and exact moved-unit death guard; invisibility gap fixed.",
+    "Lead repeated 51 pure, 42 fake, all four real combat tests and 13 P0/P1; complete event chain required instead of inferring from last event."
+  ],
+  "limits": [
+    "Original-client combat conformance NOT_CHECKED; diagnostic debug data remains full-world, not player observation.",
+    "Separate plot-init DLL pinned explicitly. Stock map initialization FAIL remains recorded in P2.2, no exclusion added.",
+    "Latest event alone cannot explain healing or multiple hits; ordered raw callbacks now compared. City before-damage remains null outside current action scope.",
+    "No installed game changes, Vox Deorum changes, external services, dependency additions, push or merge."
+  ]
+}
