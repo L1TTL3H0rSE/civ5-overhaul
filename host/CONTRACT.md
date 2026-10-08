@@ -99,6 +99,19 @@ otherwise completed teardown; `result.json` then says fail and the exit code is 
 Request IDs never reuse checkpoint filenames. Named checkpoints and after_command/final artifacts
 retain the batch protocol. Snapshots are diagnostic projections, not restore points.
 
+The Rust client requires typed snapshot v2 roots `version`, `turn`, `game_state`,
+`active_player`, `players`, `map` and `diagnostics` at ready and every later acknowledgment,
+including closed. Minimum live diagnostics include sync RNG state/counters, economy v1,
+coverage, combat v1 and city-health v1. Empty journals are valid; absent, null, malformed
+or explicitly unavailable required combat/health data are errors, never an opt-out.
+Unsupported economy descendants (for example project/process production) may remain
+unobserved until an action needs them; the entire economy section is still required.
+Checkpoint and closed must retain all seven roots recursively from the preceding fully
+validated snapshot, independently of player observations. Failure names the operation and
+first differing path. Raw `state_hash`, `volatile` and transport metadata are excluded;
+the stand's existing raw-hash comparisons remain separate. Player observations are still
+checked independently; private diagnostics cannot supply an otherwise unobserved selector.
+
 The Rust CLI reuses stand's preparation, repetitions and assessment through its `run` entry point;
 its `session` entry point owns one host process and performs the incremental request/state loop.
 This avoids reimplementing SQLite backup, fixture hashes or conformance comparison in Rust.

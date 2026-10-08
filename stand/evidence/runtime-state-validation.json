@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "date_local": "2026-10-08",
+  "scope": "Rust observed-transition guards; no host, VP, gameplay, pins or protocol changes",
+  "baseline": {
+    "source": "0ea0b35a75e252e4f3604d03ca6305a3e5df7b13",
+    "exe_sha256": "893b65f7555c3748b7ae4ed3e4e446ccb9d18a4be696e54a2a59df99fe25d268",
+    "exe": "host/work/runtime-state-validation/baseline/debug/civ5-runtime.exe"
+  },
+  "candidate": {
+    "source": "5124606f1dd1ace27e527596ee10a96532ea14cc",
+    "exe_sha256": "c2c938ea9d7f59b6353ea0b7aed48971d8945096b631c701ed3fa967741d6d88",
+    "exe": "host/work/runtime-state-validation/candidate-r2/debug/civ5-runtime.exe",
+    "main_rs_sha256": "13d75418c6ff1ebeaa99c3aa94032d5219703ba5a49be96c76c75b6d608c4faf",
+    "host_exe_sha256": "2a5bace1b8416924e1af0538894bf17ed61a584c65484feb9f7956b0d4db017d"
+  },
+  "build": {
+    "rustc": "1.99.0 b940084d7eb6a299eb4bfeb8e34901bc051e7ac4",
+    "target": "x86_64-pc-windows-gnu",
+    "profile": "debug",
+    "cargo": "build --locked --offline",
+    "flags": "-C dlltool=C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/llvm-dlltool.exe"
+  },
+  "before_after": {
+    "cases": 116,
+    "identical_fixture_and_action_hashes": true,
+    "old_pass_new_fail": 60,
+    "old_fail_new_fail": 40,
+    "legal_pass_both": 16,
+    "all_children_gone": true,
+    "all_refusals_exit": 2,
+    "all_refusals_status": "fail",
+    "next_command_after_refusal": false,
+    "full_local_comparison": "C:\\Users\\Maks\\.codex\\worktrees\\runtime-guard-tests\\civ5\\runtime\\tests\\work\\comparison-r2.json",
+    "full_comparison_sha256": "17919c4b69be73cc29bc7ffaad8a42512d5cd79a30d7c7b38c69fbfffeee2d9f",
+    "selected_cases": [
+      {
+        "case": "checkpoint_city",
+        "inputs": {
+          "fixture": "095017c553a873e66433e9a830e83c41c73fad3473619d46aad28ffe3b7b8ade",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "checkpoint: snapshot changed at players[0].cities[0].pop",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "checkpoint_economy",
+        "inputs": {
+          "fixture": "d92797260cb197ba2e4b28b86eec3a5b2519034e102b2a655a5f25981f150d5e",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "checkpoint: snapshot changed at diagnostics.economy.players[0].blocking_type",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "checkpoint_sync_rng",
+        "inputs": {
+          "fixture": "58a1339b948a052a8f4ad2077ce93de0e870e148699b2f2a41e6287e86d5973f",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "checkpoint: snapshot changed at diagnostics.rng.sync.call_count",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "checkpoint_untouched_unit",
+        "inputs": {
+          "fixture": "1d049f38a6e440d9a21599e1bf48a0ecf9ff996a5159cc50e2a7f89190b74883",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "checkpoint: snapshot changed at players[0].units[0].x",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "close_city",
+        "inputs": {
+          "fixture": "9533b7b2f2de3c523297c6d962f218cb388e923a8030de51cbccbf6249d9dab6",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "close: snapshot changed at players[0].cities[0].pop",
+          "sent": 3,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "close_economy",
+        "inputs": {
+          "fixture": "cb4a35900aa2d2c747b549f2bcb2b56020a392a6e829ca9ac5e5d7cb5afbb5bb",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "close: snapshot changed at diagnostics.economy.players[0].blocking_type",
+          "sent": 3,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "close_sync_rng",
+        "inputs": {
+          "fixture": "8df11524b713b1832ff8451005d8a73c489610a68164874beb48aac357800ab1",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "close: snapshot changed at diagnostics.rng.sync.call_count",
+          "sent": 3,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "close_untouched_unit",
+        "inputs": {
+          "fixture": "ffd248cd6c066780c076791bf16d141d93fab92830d61acf26332761eee7af38",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "close: snapshot changed at players[0].units[0].x",
+          "sent": 3,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "both_absent_at_ready",
+        "inputs": {
+          "fixture": "0fbb49686c12e001704feaf4cc5adf0fe995882955df679f550d26c77008d466",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "ready: missing/invalid diagnostics.combat object",
+          "sent": 0,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "checkpoint_combat_missing",
+        "inputs": {
+          "fixture": "53d60f1c8c9603c24eab991976074a508083ecba55c762a32535e69d2a6f3c15",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "missing/invalid integer version",
+          "sent": 1,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "checkpoint 1: missing/invalid diagnostics.combat object",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "close_city_health_null",
+        "inputs": {
+          "fixture": "5ebba92e11acc5a5028df790e53ca0538c30710aab56913270d1a6b149d90f69",
+          "actions": "b4bdaaac42d413c6b25c73eec135ab28b1953e2451e263ee719087a6ccd43612"
+        },
+        "before": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "missing/invalid integer version",
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "close: missing/invalid diagnostics.city_health object",
+          "sent": 3,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "other_unit_event_cannot_explain_damage",
+        "inputs": {
+          "fixture": "23ef82add1003a2b5acb39efa3c7b7198fd8270af4b56227426f12b45ca00d7e",
+          "actions": "a7f326be2206f39880f61a85ef0bef35b2519e650f898f216165801eade65567"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "end_turn: own unit (0, 1002) damage increased without combat event",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "own_damage_without_event",
+        "inputs": {
+          "fixture": "0cff0d73381447201a00bd141abc1064a1a196bebe2c500aba4dc56211e8546e",
+          "actions": "a7f326be2206f39880f61a85ef0bef35b2519e650f898f216165801eade65567"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "end_turn: own unit (0, 1002) damage increased without combat event",
+          "sent": 1,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "future_event",
+        "inputs": {
+          "fixture": "e976d724a639482d6dc6b50ab04a1d99fc91259070d345e3e3b1980637af2be9",
+          "actions": "6e0622a3dd0d325d4e45e84fffa85d4d88de2bc2be20ae16e00784957e4df848"
+        },
+        "before": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "invalid combat event identity/phase",
+          "sent": 2,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "end_turn diagnostics: invalid combat event identity/phase",
+          "sent": 2,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "omitted_chain_link",
+        "inputs": {
+          "fixture": "c838a1328f9eb89151def48c590991ba7d052ea45097986604c4371018c7edce",
+          "actions": "fa2655b82af15e2a15604bab2affead75adcf891ac3cdcf2450677e1c9f78cbc"
+        },
+        "before": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "combat event chain has unobserved damage/healing between hits",
+          "sent": 6,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "combat event chain has unobserved damage/healing between hits",
+          "sent": 6,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "stale_event",
+        "inputs": {
+          "fixture": "b2fafe72099afa26a460f8011e6c9d71886e4801797f9cabdc8ac834740b044d",
+          "actions": "6e0622a3dd0d325d4e45e84fffa85d4d88de2bc2be20ae16e00784957e4df848"
+        },
+        "before": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "unexpected/stale combat event",
+          "sent": 2,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "unexpected/stale combat event",
+          "sent": 2,
+          "child_gone": true
+        }
+      },
+      {
+        "case": "attack_bystander_damage",
+        "inputs": {
+          "fixture": "8c1bcb105b7159810f8e99508759c9d196a75a7163ffe5a48837a6f3a267937c",
+          "actions": "b0d71752c625d3d7e828dbebada2a913665d092d3e7b8bdede34b0e69b98b082"
+        },
+        "before": {
+          "status": "pass",
+          "returncode": 0,
+          "error": null,
+          "sent": 3,
+          "child_gone": true
+        },
+        "after": {
+          "status": "fail",
+          "returncode": 2,
+          "error": "attack: combat HP evidence changed without combat/healing action for unit (0, 1001)",
+          "sent": 1,
+          "child_gone": true
+        }
+      }
+    ]
+  },
+  "fake_tests": {
+    "lead": {
+      "session": 49,
+      "observation": 10,
+      "state_guard_methods": 7,
+      "state_guard_processes": 116,
+      "status": "PASS",
+      "logs": [
+        "host/work/runtime-state-validation/session-r2.log",
+        "host/work/runtime-state-validation/observation-r2.log",
+        "host/work/runtime-state-validation/state-guard-r2.log"
+      ]
+    },
+    "agent": {
+      "name": "state_guard_tests",
+      "test_commit": "b4fcb68",
+      "same_totals_and_executable": true
+    }
+  },
+  "independent_review": {
+    "agent": "state_guard_review",
+    "scope": "read-only production/test diff; no engine runs",
+    "result": "no blockers after preserving optional descendant economy gaps"
+  },
+  "fixture_copy": {
+    "reason": "canonical checkout has CRLF; git blob has LF; historical pinned artifact has one CRLF. Reuse the exact historical bytes only in private test checkout; canonical fixture/pin unchanged.",
+    "source": "stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-1/tiny_hill_capitals.lua",
+    "sha256": "a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19",
+    "private_checkout": "host/work/runtime-state-validation/real-checkout"
+  },
+  "limits": [
+    "Only observable supported transitions, not the full engine or arbitrary hostile-host security",
+    "Private diagnostics remain verification input, not player target-selection input",
+    "Original conformance uses existing Austria client reference; no new original client run",
+    "Stock m_iFreeMoveAcross defect remains open, regardless of this run repeatability"
+  ],
+  "real_suite": {
+    "command": "python -m unittest stand.test_real -v",
+    "cwd": "host\\work\\runtime-state-validation\\real-checkout",
+    "status": "PASS",
+    "methods": 2,
+    "elapsed_seconds": 718.866,
+    "skipped": 0,
+    "batch_sessions": 24,
+    "rust_sessions": 24,
+    "full_final_host_processes": 14,
+    "groups": [
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102426-austria_skip_turn-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "PASS",
+        "manifest_sha256": "893b76e47522a0f6307baf66050cd0172ab38dc5c79ec8af6b66fae545b7748d",
+        "verdict_sha256": "7d3d97a9b31a229cc9435fb54d3e3556863d8e002c20fa51884e576c3debb11f"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102439-austria_skip_turn-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "PASS",
+        "manifest_sha256": "99e49e9b3b272b4ca4fbdf25329a0e8806e83510b4ad1a95c0446112c3b1b044",
+        "verdict_sha256": "92240bbf61994ff32434cc018fcfc959978a88702472640a46cd3fb6e55f84d8"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102454-tiny_hill_two_city_fifty_turns-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "147ad819373205cb80114a7c7811ed3dc730538a5eddddf63b44c487331684ff",
+        "verdict_sha256": "d7dea21bfd14641191163e7eb7ed8522d59086a0bffbf168a3cafa4c183a1a7a"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102539-tiny_hill_two_city_fifty_turns-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "85e2a11c5689bda946f4a2dc0f8c92af155c6f1237904e26d7539d02c0b07952",
+        "verdict_sha256": "752085895c8d653df170f88c29b5b9bea7b6ec814e38a31f63aead4aa228d59d"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102752-tiny_map_city_five_turns-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "63dcfb4962be33547dbc84e5d89e57605c25b228739d1dfb35a8a1792bb1f58c",
+        "verdict_sha256": "e43d53eff92ba7216f1a750416c3f59194334db56c3d177fb344e3f4b9a009c8"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102806-tiny_map_city_five_turns-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "eb186de4ef88fbe00e96189623374a084ae699db320cc6b79664a74053e90b05",
+        "verdict_sha256": "b58da1459ddc3939a834bdd0c2bd2eef2d64d51ca7afcf2d47cc3eb37ded6827"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102829-tiny_map_combat_promotion-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "98dfaf44a4298ccbae4bb8f7b8c840ba17ea2ba6ac01b6d475e96221944f76ee",
+        "verdict_sha256": "65fd15830a6468f695165333ea0b4bda435cb5fe3449b1ba1b27a6dabfb7ad7a"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-102857-tiny_map_combat_promotion-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "249ba5f9d764c0fcc28dccf6e65a38868f383423a712a55428ee751c012261ec",
+        "verdict_sha256": "8eaa114a780c9c4a20e54e611914c50f35b20bbd2cf8fc482c837714f95bd813"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103012-tiny_map_move_turn-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "5b4a4b37d8487cb196afa05fd130d8112b7f103c4b36b9f6b74f77400877ddd3",
+        "verdict_sha256": "758ffe4aa05ff89dbb75cf6473951037259416aaf77b1d86c938b608b8d1c6c1"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103024-tiny_map_move_turn-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "b6b5cc1464e2a84949673d272a1732df2efd7cca793ab6cf9160ddcef39729c0",
+        "verdict_sha256": "9b4b4de7460c6374d5ffa0f89f3d554804d48908808f4ac050536bc20b327b74"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103039-tiny_map_policy_completion-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "6a8f54b9b138b1e8b4470d5dd8c51cc7430311421c34f940178a6a3476d5f646",
+        "verdict_sha256": "42ed540465cc29849d787ab100bac3162469ccc4d720cc1eaf85021d1ab0996d"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103104-tiny_map_policy_completion-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "568728226ce4af316208941cbdd8e99eb8a15c457eb4f39ed8b0d8cec119bd98",
+        "verdict_sha256": "ce7dca605a51c51eed7171dad12617d3f339bee82f7db91eb2de97834ca7b356"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103209-tiny_map_policy_completion_plot_init-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "d46e2d5c3728bb8c4c8f22300e1b7993bbdffabe9dc6687f5fdc8b6e14f66e0b",
+        "verdict_sha256": "9f1b2bfe205413396033ca94727248e401eefc66588cb2ea3b541dc378f472ee"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103234-tiny_map_policy_completion_plot_init-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "e17d913c1a37261c94384a8fedbd04387698e5ebb396455847e16a0b1ac983bf",
+        "verdict_sha256": "c2eba8017f7d3c665012b20a16604beced6643e036008294c29072a708bb11fc"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103340-tiny_map_worker_farm-1",
+        "mode": "batch",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "1f93112e02343f839a183472c2c30f1ce0660abef5d93cbf8825f65a8fc901e5",
+        "verdict_sha256": "ecadff025d748395979520af2e6bc87595661f506ab6b954e30ab30bf242efc9"
+      },
+      {
+        "first_run": "host\\work\\runtime-state-validation\\real-checkout\\stand\\runs\\20261008-103405-tiny_map_worker_farm-1",
+        "mode": "Rust",
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": "PASS",
+        "conformance": "NOT_CHECKED",
+        "manifest_sha256": "2410f05fff160fab7ff2d0a551fccf2d1c50ba48b1cffbb5db8f99452b63b0f0",
+        "verdict_sha256": "b06622431f8432c31add29b43d343d08eaf27a4da09d2b61d2b1440aceed81dd"
+      }
+    ],
+    "log": "host/work/runtime-state-validation/real-r2.log",
+    "log_sha256": "50b6629f3623e1287f11f7ef0cb932c93b7219f87b4d62ce35881072bf915996"
+  },
+  "stock_defect": {
+    "current_repeatability": "PASS in all tested stock repetitions",
+    "historical_failure": "PRESERVED; not disproved",
+    "exception_unchanged": "only state_hash.map in three existing stock scenarios",
+    "pins_changed": false
+  },
+  "debug_control": {
+    "runner": "stand.run.main --session-client <r2>, no --observe-players",
+    "scenarios": {
+      "tiny_map_city_five_turns": {
+        "exit": 0,
+        "runs": [
+          "stand\\runs\\20261008-102125-tiny_map_city_five_turns-1",
+          "stand\\runs\\20261008-102125-tiny_map_city_five_turns-2",
+          "stand\\runs\\20261008-102125-tiny_map_city_five_turns-3"
+        ],
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": {
+          "status": "PASS",
+          "problems": []
+        }
+      },
+      "tiny_map_combat_promotion": {
+        "exit": 0,
+        "runs": [
+          "stand\\runs\\20261008-102143-tiny_map_combat_promotion-1",
+          "stand\\runs\\20261008-102143-tiny_map_combat_promotion-2",
+          "stand\\runs\\20261008-102143-tiny_map_combat_promotion-3"
+        ],
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": {
+          "status": "PASS",
+          "problems": []
+        }
+      },
+      "tiny_hill_two_city_fifty_turns": {
+        "exit": 0,
+        "runs": [
+          "stand\\runs\\20261008-103636-tiny_hill_two_city_fifty_turns-1",
+          "stand\\runs\\20261008-103636-tiny_hill_two_city_fifty_turns-2",
+          "stand\\runs\\20261008-103636-tiny_hill_two_city_fifty_turns-3"
+        ],
+        "execution": "PASS",
+        "pins": "PASS",
+        "repeatability": {
+          "status": "PASS",
+          "problems": []
+        }
+      }
+    },
+    "processes": 9,
+    "status": "PASS"
+  },
+  "austria_reverse_control": {
+    "runner": "stand.run.main --post-load baseline --session-client <r2>",
+    "runs": [
+      "stand\\runs\\20261008-103808-austria_skip_turn-1",
+      "stand\\runs\\20261008-103808-austria_skip_turn-2",
+      "stand\\runs\\20261008-103808-austria_skip_turn-3"
+    ],
+    "stand_exit": 1,
+    "execution": "PASS",
+    "pins": "FAIL",
+    "repeatability": "PASS",
+    "conformance": "FAIL",
+    "first_conformance_problem": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-103808-austria_skip_turn-1\\snap_final.json: players[1].cities[0]: {\"id\": 1023, \"name\": \"TXT_KEY_CITY_NAME_VIENNA\", \"pop\": 1, \"x\": 26, \"y\": 14} != <missing>",
+    "expected_failure_test": "PASS",
+    "log": "host/work/runtime-state-validation/austria-negative-r2.log",
+    "log_sha256": "e36497a2185599ff0acdcf9d3aa54c065dfd89cae0abcfcbdbf4aa7888310738"
+  },
+  "skipped_or_blocked": []
+}

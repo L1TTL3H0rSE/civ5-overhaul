@@ -1,3 +1,77 @@
+# Rust state validation, 2026-10-08 (current run)
+
+Baseline: clean `main@0ea0b35a75e252e4f3604d03ca6305a3e5df7b13`. Local commits: `b4fcb68`
+(independent fake-host tests), `5124606` (production guards). No push or merge. Exact source/binary
+hashes, paired inputs and outcomes: [runtime-state-validation.json](../stand/evidence/runtime-state-validation.json).
+
+The old runtime accepted all three review probes without player observations: an untouched unit
+moving on checkpoint, +40 own-unit damage on end_turn without an event, and +50 bystander damage
+during an otherwise valid melee attack. The same inputs now fail at the offending acknowledgment,
+exit 2, retain `session_result.status=fail`, send no next action and leave no owned host alive.
+Checkpoint/close share a recursive comparison of all required semantic roots, including coverage
+and sync RNG. Raw state hashes, volatile data and transport metadata remain outside this check;
+stand comparisons/pins are unchanged. Every live response requires combat and city-health data;
+empty journals remain valid. End-turn HP/death checks run even with an empty new event suffix;
+attack HP exemptions apply only to its two proven participants. Existing event-chain, turn/phase,
+healing, promotion, death and Settler-consumption checks remain in force.
+
+Agent A (`state_guard_tests`, separate worktree) independently reproduced before/after: 116 paired
+executions with identical fixture/action hashes; 60 old false PASS now refused, 40 existing refusals
+retained, 16 legal controls pass both. Agent B (`state_guard_review`, read-only) found an overly broad
+initial economy-coverage guard: a declared project/process production gap must remain legal for a
+movement-only session. That was corrected and given paired positive/action-negative controls before
+the final binary. Final review found no blockers; it was a source/test review, not an engine run.
+The lead independently repeated all fake suites: session 49/49, observation 10/10, state guard 7/7
+methods covering 116 processes. Cleanup/deadline/EOF tests remain present and passing.
+
+Real runs were strictly serial on private data copies. `stand.test_real`: 2/2 methods, no skips,
+24 batch + 24 Rust processes across all eight scenarios; execution, pins and repeatability PASS.
+The seven new-game scenarios use player_v1; Austria remains debug_control. Full/final-only diagnostics
+match in 14 further host processes. Separately, city/combat/fifty-turn scenarios each passed three
+fresh Rust debug_control runs through `stand.run.main` without observers: execution/pins/repeatability
+PASS. Austria's existing original-client reference passes in 3 batch + 3 Rust runs; reverse
+`--post-load baseline` in 3 Rust runs gives execution PASS but pins/conformance FAIL and exit 1,
+as required. The negative-control test itself passes. No new original-client runs were performed.
+
+No required check was SKIP/BLOCKED. This run's stock repetitions agree, but the preserved stock
+`m_iFreeMoveAcross` FAIL remains open; no new exception or repinning was introduced. Original
+conformance is bounded by the existing Austria projection/trace and shared save decoder, not full
+engine equivalence; the seven other scenarios have original conformance NOT_CHECKED.
+
+Reproduction (use the existing toolchain from HANDOFF/runtime README):
+
+```powershell
+$exe = 'C:/Dev/_Personal/_Mods/civ5/host/work/runtime-state-validation/candidate-r2/debug/civ5-runtime.exe'
+python runtime/tests/test_session.py $exe
+python runtime/tests/test_observation.py $exe
+python runtime/tests/test_state_guard.py $exe
+```
+
+Real suite used the separate `host/work/runtime-state-validation/real-checkout` at `5124606`,
+with the exact pinned historical map and save copied into its fixture locations. The canonical
+hill map's checkout line endings differ from the pinned historical artifact (one CRLF, otherwise LF);
+neither that canonical file nor its pin was rewritten. Both inputs were hash-checked before dispatch.
+Run from that private checkout with these existing absolute local inputs:
+
+```powershell
+$env:CIV5_REAL = '1'
+$env:CIV5_SESSION_CLIENT = $exe
+$env:CIV5_SESSION_HOST = 'C:/Dev/_Personal/_Mods/civ5/host/out/civ5host.exe'
+$env:CIV5_SESSION_DB_SOURCE = 'C:/Dev/_Personal/_Mods/civ5/host/work/modded.db'
+$env:CIV5_SESSION_TEXT_SOURCE = 'C:/Dev/_Personal/_Mods/civ5/host/work/localization.db'
+$env:CIV5_DLLS = 'C:/Dev/_Personal/_Mods/civ5/toolchain/out/CvGameCore_Expansion2.dll;C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll;C:/Dev/_Personal/_Mods/civ5-vp-p15/clang-output/Release/CvGameCore_Expansion2.dll'
+$env:CIV5_AUSTRIA_REFERENCE_DIR = 'C:/Dev/_Personal/_Mods/civ5/stand/runs/p15-reference-bundle'
+python -m unittest stand.test_real -v
+```
+
+The fresh tested executable SHA256 is `c2c938ea9d7f59b6353ea0b7aed48971d8945096b631c701ed3fa967741d6d88`;
+the preserved baseline executable is `893b65f7555c3748b7ae4ed3e4e446ccb9d18a4be696e54a2a59df99fe25d268`.
+The limit is verification of supported observed transitions, not proof of the full engine, all
+information-flow properties or security against an arbitrarily dishonest host. No host/VP/protocol,
+installed game, fixture commands, pins, reference or dependency changes; no Vox Deorum work.
+
+---
+
 # Independent review of codex/p30-boundary (5708ba4), 2026-10-08, by the lead
 
 Reproduced on a fresh build of HEAD, engines run strictly one at a time: 160 stand tests (30 real-engine

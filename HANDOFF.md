@@ -1,11 +1,10 @@
-# Handoff, 2026-10-08 (после ревью ночной работы Codex)
+# Handoff, 2026-10-08 (Rust state validation)
 
 ## Состояние
 
-- `main@2720bc2` = `codex/p30-boundary@5708ba4` (P1.5–P2.6 + P3.0, 55 коммитов Codex) + 4 коммита ревью
-  (`review/post-load-landmasses`): fast-forward, запушено. Ветки `codex/*`, `work/*`, `review/*` и worktrees
-  (`C:\Dev\_Personal\_Mods\civ5-p15-*`, `civ5-p2*-*`, `C:\Users\Maks\.codex\worktrees\p23-*`) больше не нужны —
-  удалять по желанию владельца (`git worktree remove`, `git branch -d`).
+- Baseline этого запуска: чистый `main@0ea0b35a75e252e4f3604d03ca6305a3e5df7b13`, уже включает P3.0 и ревью.
+  Локальная ветка `codex/runtime-state-validation`: тесты `b4fcb68`, исправление `5124606`.
+  Push/merge не выполнялись; ветки, worktrees и старые доказательства сохранены.
 - Установленная игра не менялась: DLL `MODS\(1) Community Patch\CvGameCore_Expansion2.dll` = наша сборка VP 5.4.6
   (`23fb48dd…`, 2026-10-07 13:24), `config.ini` без AILogging, 10 сейвов в `ModdedSaves\single` целы.
 - Полный отчёт ревью и находки — верх `host/REPORT.md`; план — `civ5-plan.md` (таблица P0–P4, «Ближайшие шаги»).
@@ -20,11 +19,14 @@
 | эталон оригинального клиента (Австрия) | `stand/runs/p15-reference-bundle/` (`provenance.json` kind `independent-original-client`, `decision.log`) | см. REPORT.md P1.5 |
 | fixture-сейв Австрии | `stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save` | `664f4120…` |
 | Rust 1.99 portable | `C:\Dev\_Personal\_Mods\civ5-p2-rust\runtime\toolchain\rust` (`cargo` не в PATH; сборка — `runtime/README.md`) | — |
-| собранный клиент | `runtime/target/debug/civ5-runtime.exe` | — |
+| проверенный новый клиент | `host/work/runtime-state-validation/candidate-r2/debug/civ5-runtime.exe` | `c2c938ea…` (полный хеш в evidence) |
 | базы | `host/work/modded.db`, `host/work/localization.db` | `91a08161…`, `38fcd7bb…` |
 
-`stand/runs/` содержит ~900 каталогов прогонов (несколько ГБ); каталоги `p15-*` — доказательства P1.5, остальное
-можно чистить.
+`stand/runs/` и `host/work/runtime-state-validation/` содержат локальные доказательства; не удалять без команды владельца.
+У `tiny_hill_capitals.lua` в основном checkout CRLF, а закреплённый артефакт имеет один CRLF при остальных LF.
+Для реальных тестов использована неизменённая архивная копия из
+`stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-1/` с SHA256 `a11b92d5…`, только в частном
+`host/work/runtime-state-validation/real-checkout/`; исходную карту и pin не переписывали. Команды — верх REPORT.
 
 ## Команды
 
@@ -60,13 +62,12 @@
    своей территории). Воспроизводится: разный `state_hash.map` между свежими процессами уже на `snap_initial`
    (`tiny_map_policy_completion`, сегодня и `tiny_map_city_five_turns`). Фикс — `host/vp_plot_init.patch` (1 строка).
    Стоит отправить upstream в VP; до этого новые сценарии пиновать на plot-init DLL.
-2. **Rust-клиент в режиме debug_control (дефолт стенда без `--observe-players`)**: `main.rs:1207/1320` сравнивают пустые
-   списки наблюдений, поэтому checkpoint/close не доказывают неизменность мира сверх отслеживаемых объектов;
-   `main.rs:758` пропускает проверку урона всех юнитов на `attack`/`end_turn`; `main.rs:1092` выключает все боевые
-   проверки, если в снимке нет `diagnostics.combat`/`city_health` (реальный хост их всегда пишет). Подтверждено пробами
-   против мутированного fake host. Сейчас это ловит стенд (сравнение между прогонами и пины), а `test_real` гоняет новые
-   партии в player_v1. Задача: в debug_control сравнивать полный `players`+`diagnostics` снимка на checkpoint/close с
-   предыдущим ack, кроме явно ожидаемых изменений действия.
+2. **Закрыто в `5124606`: пропуски Rust state validation.** Checkpoint/close сравнивают полные обязательные
+   смысловые корни независимо от player observations; отсутствие combat/city_health больше не отключает проверки.
+   HP стороннего юнита при атаке и необъяснённый урон/исчезновение своего юнита на ходе отвергаются по новому
+   суффиксу событий. Before/after: 60 прежних ложных PASS стали отказами, 40 прежних отказов и 16 законных
+   контролей сохранены на одинаковых входах. Подробности текущих fake/real прогонов — верх REPORT и
+   `stand/evidence/runtime-state-validation.json`; сырые хеши и stand-пины не ослаблены.
 3. `stand/decision_trace.py:40-43` молча выбрасывает `P15 rng` строки между решениями (README обещает обратное); на
    текущих логах эффекта нет.
 4. P1.5 conformance Австрии: после `--post-load landmasses` блоки map и support совпадают с клиентом байт в байт на ходах
@@ -79,12 +80,9 @@
 
 ## Следующая задача (одна)
 
-Находка 2: сделать debug_control в `runtime/src/main.rs` таким же строгим, как player_v1 — на `checkpoint`/`close`
-сравнивать `players` и `diagnostics` (без `volatile`/`state_hash`) с предыдущим подтверждённым снимком; на
-`end_turn` принимать изменение урона юнита только при событии в `diagnostics.combat.events` того же хода.
-Проверка: пробы из ревью (сдвинутый юнит на checkpoint, 40 урона на end_turn, 50 урона стороннему юниту при атаке)
-должны давать `fail` на fake host; `runtime/tests/test_session.py` и `stand.test_real` остаются зелёными.
-Без нового формата протокола, без правок хоста.
+Отдельно согласовать P3.1: минимальный read-only x64-срез Database (open, Execute/Step, typed reads, close)
+на одинаковых частных копиях базы с сравнением x86. Эта задача исправляет только проверки наблюдаемых
+переходов; P3.1 и стенд моделей здесь не начинались.
 
 ## Правила, которые остаются в силе
 

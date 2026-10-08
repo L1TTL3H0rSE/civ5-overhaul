@@ -134,13 +134,14 @@ adjacent, currently visible enemy combat unit at war; it never declares war. Pro
 wrong target coordinates, exhausted attackers, unavailable promotions and already owned
 promotions before dispatch; remaining game legality belongs to the real handlers.
 
-Sessions containing either action require additive `diagnostics.combat` version 1 and
+Every supported live-game session requires additive `diagnostics.combat` version 1 and
 explicit valid coverage. Its two promotion descriptors have unique numeric IDs, and its
 living unit identities must exactly match root `players[].units`. Root damage, positions
 and movement are combined with maximum HP, experience, level, readiness, owned promotion
 IDs and the combat flag. Missing, malformed, duplicate, unavailable or stuck combat state
-fails. Present combat diagnostics are always checked; earlier scenarios without either
-combat or city-health diagnostics do not require them.
+fails. `diagnostics.city_health` version 1 is also mandatory, including empty city/event
+lists. Absence at ready or loss of either section later fails before the next request;
+there is no diagnostics-free fallback, including in `debug_control` mode.
 
 Combat feedback includes the complete ordered `events` array observed in this process;
 its contiguous sequence starts at one and its last item must equal `last_event` (or both
@@ -157,7 +158,9 @@ then agree with the actual surviving unit's HP or prove a lethal participant is 
 At least one HP effect is necessary. A surviving attacker must spend movement; the advance
 flag permits entering the target plot only when its defender dies. A surviving defender
 keeps that plot. The last event cannot silently disappear or change under the same sequence,
-and checkpoints/close cannot undo HP effects. End-turn healing and later battles can change HP.
+and checkpoints/close cannot undo HP effects. Only these two verified participants may
+change HP during this supported single melee action; bystander damage fails. End-turn
+healing and later battles can change HP.
 
 Promotion requires exactly the selected new owned ID, exactly one additional level,
 unchanged experience/position/movement and no extra damage; VP can heal on promotion.
@@ -170,7 +173,9 @@ must come from the raw callback getter. Subsequent hits must chain exactly, with
 damage/healing in between; final actual HP or lethal absence must agree. Nonretaliating
 ranged callbacks leave the attacker final-damage field at zero even for wounded archers;
 their effective damage remains the independently observed pre-hit value. An unrelated event
-cannot explain a missing human unit. Unrelated AI unit upgrades, disbands and deaths do not
+cannot explain a missing human unit or increased damage to another human unit, even when
+the new event suffix is empty. New events must fall between the requested and acknowledged
+turns, inclusive, in the engine callback phase. Unrelated AI unit upgrades, disbands and deaths do not
 erase human completion proofs or require a generic combat history interpreter.
 
 P2.5 retains completion when a trained `UNIT_SETTLER` founds another city. The exact accepted
@@ -183,8 +188,8 @@ verified combat death remains a separate outcome. The original training city's i
 also stays checked. Multiple cities use the existing exact coordinate selectors and keep
 independent production/completion records, while research retains every earlier completion.
 
-When present, additive `diagnostics.city_health` version 1 enables combat checks even without
-an explicit player attack. Its `cities:[{player,id,damage,max_hp}]` must cover exactly the root
+Required `diagnostics.city_health` version 1 supports checks even without an explicit
+player attack. Its `cities:[{player,id,damage,max_hp}]` must cover exactly the root
 living cities. Its ordered `changes:[{seq,turn,player,id,old_damage,new_damage,observed_damage}]`
 records every city damage display callback; existing prefixes are immutable. For a retained
 own city, the callback's observed getter must equal its old damage and the preceding proven
@@ -208,6 +213,16 @@ Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `observation_mode`, `observe_players`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
 execution the result says `running`, so an externally killed client cannot leave a PASS.
+
+Checkpoint and close compare the complete required semantic roots (`version`, `turn`,
+`game_state`, `active_player`, `players`, `map`, `diagnostics`) with the preceding confirmed
+snapshot. This includes sync RNG and coverage, independently of `--observe-players`.
+Root raw hashes, volatile data and transport metadata are outside that comparison.
+Missing required roots fail even if absent in both snapshots; errors identify the operation
+and first differing path. This private-state check does not make hidden objects eligible
+for player action selection. Reproduce the negative protocol cases without player observations:
+
+    python runtime/tests/test_state_guard.py <fresh-civ5-runtime.exe>
 Existing session logs/results or host snapshots are refused to avoid accepting stale files.
 
 ## Explicit player observations
