@@ -20,6 +20,7 @@
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
+static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 
 // ---- run state and result.json -------------------------------------------------------------------------------
 static const char* const kStages[] = { "init", "create", "load", "validate", "command", "turn", "snapshot", "teardown" };
@@ -39,6 +40,7 @@ static struct Run {
     std::string lastCombat;
     std::vector<std::string> combatEvents; // ponytail: bounded experiments; use a stream cursor if long games need less snapshot history
     std::vector<std::pair<int, int> > lethalCombatUnits;
+    std::vector<std::string> cityDamageEvents;
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
@@ -410,7 +412,7 @@ struct Engine : EngineStubs {
     void InitGlobals() override { ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { ++g.calls["engine.UninitGlobals"]; }
 
-    static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage) {
+    static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage, lua_State* L) {
         player = -1; unitID = -1; damage = -1;
         ICvUnit1* unit = info->GetUnit(side);
         if (unit) {
@@ -420,15 +422,36 @@ struct Engine : EngineStubs {
         ICvCity1* city = info->GetCity(side);
         if (!city) return "null";
         player = city->GetOwner(); int id = city->GetID(); city->Destroy();
+        if (!readOnlyScalar(L, "Players[" + num(player) + "]:GetCityByID(" + num(id) + "):GetDamage()", damage)) fail("city combat damage getter unavailable");
         return "{\"kind\":\"city\",\"player\":" + num(player) + ",\"id\":" + num(id) + "}";
     }
-    uint GameplayUnitCombat(ICvCombatInfo1* info) override {
+    uint GameplayUnitCombat(ICvCombatInfo1* info) override { return recordCombat(info, "engine.GameplayUnitCombat"); }
+    uint GameplayCityCombat(ICvCombatInfo1* info) override { return recordCombat(info, "engine.GameplayCityCombat"); }
+    void GameplayCitySetDamage(ICvCity1* city, int damage, int oldDamage) override {
+        ++g.calls["engine.GameplayCitySetDamage"];
+        if (!city) { fail("city damage callback has no city"); return; }
+        int player = city->GetOwner(), id = city->GetID(), observed = -1;
+        if (!readOnlyScalar(script.state(), "Players[" + num(player) + "]:GetCityByID(" + num(id) + "):GetDamage()", observed)) {
+            fail("city damage callback getter unavailable"); return;
+        }
+        // The setter calls before its write; graphics setup/kill callers also use this callback.
+        // Record the actual getter as well as arguments. A later snapshot must prove application.
+        std::string event = "{\"seq\":" + num((int)g.cityDamageEvents.size() + 1) + ",\"turn\":" + num(ctx->GetGame()->GetGameTurn());
+        event += ",\"player\":" + num(player) + ",\"id\":" + num(id) + ",\"old_damage\":" + num(oldDamage);
+        event += ",\"new_damage\":" + num(damage) + ",\"observed_damage\":" + num(observed) + "}";
+        FILE* f = fopen((std::string(g.arg("out")) + "\\city_damage.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write city damage event"); return; }
+        int wrote = fprintf(f, "%s\n", event.c_str());
+        if (fclose(f) || wrote < 0) { fail("city damage event write failed"); return; }
+        g.cityDamageEvents.push_back(event);
+    }
+    uint recordCombat(ICvCombatInfo1* info, const char* call) {
         // This callback precedes ResolveCombat. Record computed inputs, never resolve damage here.
-        ++g.calls["engine.GameplayUnitCombat"];
+        ++g.calls[call];
         if (!info) { fail("combat info unavailable"); return 0; }
         int beforeA = -1, beforeD = -1;
-        std::string attacker = combatParticipant(info, BATTLE_UNIT_ATTACKER, g.combatAttackerPlayer, g.combatAttackerUnit, beforeA);
-        std::string defender = combatParticipant(info, BATTLE_UNIT_DEFENDER, g.combatDefenderPlayer, g.combatDefenderUnit, beforeD);
+        std::string attacker = combatParticipant(info, BATTLE_UNIT_ATTACKER, g.combatAttackerPlayer, g.combatAttackerUnit, beforeA, script.state());
+        std::string defender = combatParticipant(info, BATTLE_UNIT_DEFENDER, g.combatDefenderPlayer, g.combatDefenderUnit, beforeD, script.state());
         ICvPlot1* plot = info->GetPlot(); int x = -1, y = -1;
         if (plot) { plot->GetPosition(x, y); plot->Destroy(); }
         g.combatFinalAttacker = info->GetFinalDamage(BATTLE_UNIT_ATTACKER);

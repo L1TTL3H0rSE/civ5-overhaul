@@ -112,8 +112,9 @@ never calls `CanPromote`, tests readiness, changes damage or draws RNG.
 
 `last_event` contains sequence, turn, callback phase, attacker/defender kind/player/ID, plot,
 ranged/advancement/retaliation flags, observed pre-hit damage, inflicted and computed final damage.
-Pre-hit damage comes from each actual unit's `ICvUnit1::GetDamage` at the callback; it is null for
-city participants because the current city interface lacks that getter. It is not reverse-calculated
+Pre-hit damage comes from each actual unit's `ICvUnit1::GetDamage` at the callback. P2.5 adds the
+read-only Lua city `GetDamage` binding for city participants (older P2.4 artifacts contain null).
+It is not reverse-calculated
 from final damage. This distinguishes normal healing before the AI phase from intervening hits.
 For a non-retaliated ranged attacker the callback's final-damage slot is zero even when the attacker
 is already damaged; its observed pre-hit damage remains the state value. `CvDllCombatInfo`
@@ -124,6 +125,23 @@ visible combat defender, including ranged defenders. Death callback is presentat
 VP has committed lethal damage; delayed deletion remains VP-owned. Promotion readiness additionally
 requires remaining attack availability (`CvUnit::testPromotionReady`,25568); the normal promotion
 path can heal damage (`CvUnit::promote`,13757). Neither XP threshold nor unchanged HP is assumed.
+
+P2.5 adds `diagnostics.city_health` version1: all living cities ordered by player/ID with
+`damage` and `max_hp`, plus ordered `changes`. Damage uses the const `CvCity::getDamage` getter
+(`CvCity.cpp:27842`, Lua binding5366); maximum uses `ICvCity1::GetMaxHitPoints`. Maximum health
+includes population (`CvCity.cpp:34215-34228`), so normal growth and population-granting policies
+can change it. No heal-rate or combat evaluation is invoked by observation.
+
+`changes` and `city_damage.jsonl` record `GameplayCitySetDamage` arguments and independently read
+`observed_damage`: sequence, game turn, player/city ID, old/new damage and current damage. The setter
+invokes the callback before assigning `m_iDamage` (`27863-27886`). Other callers initialize graphics
+(`1845`) or stop fires before destruction (`CvPlayer.cpp:11878`, `CvUnitCombat.cpp:2616`); a callback
+alone is not proof of a write. Retained own-city checks require a consistent observed chain and actual
+final health. This exposes the normal `CvCity::doTurn` healing (`2344-2376`) after the AI hit: in the
+observed case0->38 at46,38->29 at47, then29->20->11->2. No subtraction is invented by the validator.
+City combat uses the same callback record as unit combat; all four source callers subsequently run
+`ResolveCombat` themselves. Capture/destruction and arbitrary graphics restoration are outside this
+small scenario's verified city lifecycle. These are still full-world diagnostic fields.
 
 P2.3 adds `diagnostics.work` version 1 for `BUILD_FARM`: exact build/improvement metadata and plots
 owned by living human players or occupied by their units, ordered by index. Each plot has index/x/y,

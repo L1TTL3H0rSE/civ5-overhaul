@@ -320,6 +320,28 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Diagnost
     return out + "],\"last_event\":" + g.lastCombat + "}";
 }
 
+static std::string diagnosticCityHealth(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+    std::string out = "{\"version\":1,\"cities\":["; bool first = true;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        if (!player) continue;
+        std::map<int, ICvCity1*> cities; int it = 0;
+        if (player->IsAlive()) for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
+        for (std::map<int, ICvCity1*>::iterator c = cities.begin(); c != cities.end(); ++c) {
+            std::string path = "diagnostics.city_health.cities[player=" + num(p) + ",id=" + num(c->first) + "]";
+            out += std::string(first ? "" : ",") + "{\"player\":" + num(p) + ",\"id\":" + num(c->first);
+            out += ",\"damage\":" + diagnosticLua(L, "Players[" + num(p) + "]:GetCityByID(" + num(c->first) + "):GetDamage()", path + ".damage", coverage);
+            out += ",\"max_hp\":" + num(c->second->GetMaxHitPoints()) + "}";
+            coverage.seen(path + ".max_hp", ""); first = false; c->second->Destroy();
+        }
+        player->Destroy();
+    }
+    coverage.seen("diagnostics.city_health", "");
+    out += "],\"changes\":[";
+    for (size_t i = 0; i < g.cityDamageEvents.size(); ++i) out += std::string(i ? "," : "") + g.cityDamageEvents[i];
+    return out + "]}";
+}
+
 static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Connection* db) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame();
@@ -402,6 +424,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"economy\": " + diagnosticEconomy(ctx, L, db, coverage);
     out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
     out += ", \"combat\": " + diagnosticCombat(ctx, L, coverage);
+    out += ", \"city_health\": " + diagnosticCityHealth(ctx, L, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");

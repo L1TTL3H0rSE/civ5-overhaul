@@ -119,6 +119,13 @@ unit or actual disappearance, not presented as an already-applied state. `attack
 advancement after defeating the defender; it does not mean every attack moves. Snapshot
 `diagnostics.combat` is full-world debug information and must not be given to a player as observation.
 
+P2.5 also records `GameplayCityCombat` through the same read-only callback path. Ordered
+`city_damage.jsonl` and `diagnostics.city_health` separate observed health changes from attack
+calculation, including healing before the next human boundary. A display callback does not assign
+health: VP's setter and turn processing remain responsible. A produced Settler may disappear after
+the accepted `found` command only when the exact new owned city at its coordinates is observed;
+that city becomes the retained completion evidence.
+
 P2.1 adds `found` (settler unit, empty parameters), `research` (`TECH_*`, no unit), and
 `production` (`BUILDING_*`, exact city coordinates). All require `human_active`.
 The nine-token file uses `unit=-1 x y BUILDING_*`; live stdio supplies the acknowledged city ID
@@ -229,6 +236,11 @@ Fixture map `host/fixtures/tiny_map.lua`: 16x10 grassland with a coast border, n
 fixed starting plots; no AssignStartingPlots, no city states, no mod Lua (GameEvents have no listeners), no autosave,
 all user options at their defaults except "Wait at end of turn". One AI turn exercises the DLL's own AI (the AI
 founded its capital in the first turn); diplomacy screens, popups and notifications are not driven.
+
+`tiny_hill_capitals.lua` is a separate P2.5 fixture: the same dimensions, coast, seed and start
+coordinates, but both starting plots are hills. The two added hill tiles provide normal terrain
+production for the bounded development scenario. It has its own hash; it does not replace tiny_map
+or claim equality with any earlier fixture or original-client reference.
 
 ## Artifacts in `--out`
 
