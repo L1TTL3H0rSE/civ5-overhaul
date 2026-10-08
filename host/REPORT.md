@@ -1,3 +1,55 @@
+# V1: serialized-state initialization audit, 2026-10-09 — PARTIAL
+
+Ten missing initializations are fixed in a private x86 VP 5.4.6 tree. The DLL built successfully;
+fixed-DLL regression and the full `stand.test_real` run are **NOT_RUN**, waiting for the owner's
+game/other x86 processes. This is not a completed engine acceptance.
+
+- Branch `codex/V1`, base `a851c767`; VP source base `dcb33a654cd9e8efb038a0733b4025e19cbcd8ba`,
+  private source commit `8bf6999f52a4db344a80ec024a78ab077e3e3d50` on `codex/V1` at
+  `C:/Dev/_Personal/_Mods/civ5-vp-v1`. Main and its `vp-src` are read-only references.
+- [vp_state_audit.py](vp_state_audit.py): 3,065 serialized-member references, 141 classes;
+  115 conservative candidates: 10 fixed, 101 category 4, four category 5. The requested classes
+  have 80/389/369/669/92/106/19/27 references (Plot/Unit/City/Player/Team/Game/Map/Area).
+  Sixteen additional nonserialized candidates from compiler warnings were traced to helpers,
+  producer-before-reader paths, iterators, executable setup or unused declarations.
+- [vp_state_init.patch](vp_state_init.patch): ten insertion-only hunks in five files, one reason
+  per member. Includes the plot-init assignment; apply with `git apply --unidiff-zero`.
+  Fixes the plot free-move counter; player arts-aid counter; three tile-yield trait flags;
+  three initial public-opinion values; two cleared notification-slot fields. No field layout,
+  serializer ordering, balance formula or AI logic was changed.
+- `clang-tidy` LLVM19 `cppcoreguidelines-pro-type-member-init`: 172/172 TUs completed after
+  generating the private tree's missing `commit_id.inc` and retrying `CvGame`. Warnings remain
+  because this checker does not follow VP's reset/init helpers; this is not a warning-free or
+  whole-program dataflow claim. Six pure checks passed (audit negative control/parser, job cap,
+  fail-closed process gate including Tablet and Rust processes).
+- Stock **before**: exactly one series of all three affected scenarios, three fresh processes
+  each, execution/pins/raw-map repeatability **PASS**. Historical map divergence did not recur;
+  the earlier FAIL evidence is retained and no retry was used to manufacture a new FAIL.
+- Build: unchanged reference LLVM19 clang-cl Release x86/43-civ flags and defines, compilation
+  and LTO capped at four jobs. DLL: `host/out/v1/CvGameCore_Expansion2.dll`, I386,
+  SHA256 `08310d6397e54d9ecc6fa26866cdd55a0a3b29213abea5c8dd8bc1253ccf4014`.
+  Serialized build marker is the reference tag plus `Dirty`, as generated before the local source
+  commit. [vp_state_build.py](vp_state_build.py) reproduces the bounded reference recipe.
+
+Four category-5 serialized fields remain unchanged: `CvDllNetInitInfo::m_bStatReporting`,
+`m_iNumVictories`, `m_iPitbossTurnTime`, and `CvReplayInfo::m_eGameType`. Their missing writes
+are source-visible but a correct network/replay producer value was not established; each has
+an explicit next consumer probe. They are not ACCEPTED_DIVERGENCE. Every candidate and its
+reason, before verdicts, source/binary hashes and actual commands are in
+[the V1 evidence](../stand/evidence/v1-state-init.json); [upstream draft](../mods/upstream/vp_state_init.md).
+
+Fixed runs use copied experiment/pin metadata with an explicit candidate DLL hash and the
+original semantic checkpoint/journal values, never new expected values. The original scenario
+files and `STOCK_MAP_DEFECT` exclusion remain unchanged. The full historical suite must select
+stock/plot-init/P15 by their original SHA; merely adding the candidate to `CIV5_DLLS` does not
+substitute it. `vp_state_regression.py` records the candidate qualification separately.
+
+No game was launched, no installed data/saves/fixtures/pins/policy/Austria reference or other
+VP tree was modified; no download/push/merge/PR. The only authorized main write is the pipeline
+status file. Initializing new state does not repair garbage already stored in old saves.
+
+---
+
 # B1 deterministic bench — PARTIAL, 2026-10-09
 
 Implementation `1848955` on `codex/B1` adds `stand/bench/agent.py`, a strict input guard and

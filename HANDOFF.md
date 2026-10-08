@@ -1,5 +1,19 @@
 # Handoff, 2026-10-09 (R1 слита: инициализация x64 до CacheResults, PARTIAL)
 
+**V1, 9 октября — PARTIAL, `codex/V1`.** Аудит 141 класса/3 065 ссылок сериализации дал 115 кандидатов:
+10 исправлены (plot free move, player arts aid, три trait-флага, три поля общественного мнения,
+два поля пустых уведомлений); 101 объяснён существующей инициализацией, четыре сетевых/replay-поля
+оставлены категорией 5 с причинами. Ещё 16 несериализуемых предупреждений разобраны без правок.
+Патч `host/vp_state_init.patch` содержит десять отдельных hunks; source commit `8bf6999f` в
+`C:/Dev/_Personal/_Mods/civ5-vp-v1` (`codex/V1`). LLVM19 clang-tidy: 172 TU, шесть pure-проверок PASS.
+Собрана x86 DLL `host/out/v1/CvGameCore_Expansion2.dll`, SHA256
+`08310d6397e54d9ecc6fa26866cdd55a0a3b29213abea5c8dd8bc1253ccf4014` (≤4 jobs).
+Stock before: три сценария ×3, execution/pins/raw-map repeatability PASS; исторический FAIL в этой
+серии не воспроизвёлся. Fixed regression и полный `stand.test_real` пока NOT_RUN: ожидают закрытия
+игры и свободного x86-слота. Исключение STOCK_MAP_DEFECT и исходные пины не менялись; факты и команды —
+`stand/evidence/v1-state-init.json`, upstream-текст — `mods/upstream/vp_state_init.md` (PR не открыт).
+
+
 **B1, 9 октября — PARTIAL, ветка `codex/B1`, реализация `1848955`.** Добавлены детерминированный Python-агент,
 проверка точных ключей/типов до передачи входа процессу и `stand/bench/run_episode.py`, использующий существующий
 stand/Rust для bootstrap. 30 тестов PASS (17 новых + 13 session/observation). Эпизоды `stand/bench/b1-1` и `b1-2`
