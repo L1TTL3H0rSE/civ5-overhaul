@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -74,10 +75,18 @@ def git(*args, check=True):
     return sh(['git', *args], check=check).stdout.strip()
 
 
+def codex_command():
+    # npm installs a .cmd shim on Windows; CreateProcess needs the node entry point behind it.
+    exe = shutil.which('codex')
+    if exe and exe.lower().endswith('.cmd'):
+        return [shutil.which('node'), str(Path(exe).parent / 'node_modules' / '@openai' / 'codex' / 'bin' / 'codex.js')]
+    return [exe or 'codex']
+
+
 def codex(prompt, cwd, log, timeout):
     # The user's own config (model, sandbox) applies; the driver adds nothing dangerous.
     with log.open('w', encoding='utf-8') as stream:
-        process = subprocess.Popen(['codex', 'exec', '-C', str(cwd), '--skip-git-repo-check', prompt],
+        process = subprocess.Popen([*codex_command(), 'exec', '-C', str(cwd), '--skip-git-repo-check', prompt],
                                    stdout=stream, stderr=subprocess.STDOUT, cwd=cwd)
         try:
             process.wait(timeout=timeout)
