@@ -1,0 +1,2877 @@
+{
+  "acceptance": {
+    "end_reason": "turn_limit",
+    "fixed_action_pins": "PASS: 48/48",
+    "fixed_action_regression": "FAIL: stock raw-map cross-path comparison",
+    "identical_step_journals": true,
+    "interactive": true,
+    "observation_audit": "PASS",
+    "refused_commands_each": 0,
+    "step_journal_sha256": "367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f",
+    "terminal_state": "alive",
+    "turns_30": "PASS"
+  },
+  "boundary": {
+    "agent_input": "exact complete validated player_v1 v2 plus constant command schemas; no snapshots, audit, DB or environment files",
+    "choices_source": "engine GameInfoTypes registry plus VP CanResearch/CanConstruct/CanTrain/CanCreate/CanMaintain/CanUnlockPolicyBranch/CanAdoptPolicy getters",
+    "guards_unchanged_from_base": {
+      "base": "6857374",
+      "functions": {
+        "active_human": true,
+        "check_city_health": true,
+        "check_combat": true,
+        "check_progress": true,
+        "check_training": true,
+        "first_difference": true,
+        "snapshot_shape": true,
+        "turn_combat_effect": true,
+        "unchanged_snapshot": true
+      }
+    },
+    "mandatory_source": "engine current research, legal research presence, own city order queues/puppet status and GetEndTurnBlockingType",
+    "owner_clarification": "mandate section 8 allows all met/visible identities already in the observation",
+    "persisted_payload_audit": {
+      "report": {
+        "bytes": 407,
+        "path": "host/work/r3-agent-input-audit.json",
+        "sha256": "692a507e378a8c6633ef9d53e96639aaf55c12dba7567d2081b817cab68ca852"
+      },
+      "result": {
+        "episodes": {
+          "r3-1": 187,
+          "r3-2": 187
+        },
+        "exact_keys": [
+          "observation",
+          "allowed_commands"
+        ],
+        "observation": "exact complete corresponding player_v1 v2 file content",
+        "other_input": "only constant command schemas from agent.COMMANDS",
+        "payloads": 374,
+        "recorded_hashes": "all payload and observation SHA256 values match step journals",
+        "status": "PASS"
+      },
+      "script": {
+        "bytes": 1595,
+        "path": "host/work/r3-agent-input-audit.py",
+        "sha256": "96763e2281189af00bb585c4dd2b3dae515731811ee0824036e0369cfb1b3472"
+      }
+    },
+    "terminal_source": "IsAlive, same-team IsObserver, GetGameState, GetWinner, GetVictory and engine victory symbol"
+  },
+  "build": {
+    "host": {
+      "bytes": 3148,
+      "path": "host/work/r3-build.log",
+      "sha256": "efda3ed6d0afaea98392ab10dfad5c0c17f57b9070031517b2924514c862be0a"
+    },
+    "host_command": "CIV5_TOOLCHAIN=C:/Dev/_Personal/_Mods/civ5/toolchain CIV5_VP_SRC=C:/Dev/_Personal/_Mods/civ5/vp-src python host/build.py",
+    "rust": {
+      "bytes": 148,
+      "path": "host/work/r3-rust-build.log",
+      "sha256": "82378e8ce39849c532497c7581430faa51a87bf88fe8fba3167ca4e3ff49a421"
+    },
+    "rust_command": "portable cargo build --manifest-path runtime/Cargo.toml --locked --offline",
+    "warnings": "external legacy FireWorks PDB files missing (LNK4099); executable built"
+  },
+  "constraints": {
+    "engine_policy_modified": false,
+    "fixtures_modified": false,
+    "game_launched": false,
+    "installed_game_modified": false,
+    "main_code_modified": false,
+    "main_only_write": "host/work/pipeline/R3/impl-status.md",
+    "pins_modified": false,
+    "protected_tracked_paths_diff": [],
+    "push_or_merge": false,
+    "saves_modified": false
+  },
+  "downloads": [],
+  "episodes": [
+    {
+      "commands": {
+        "end_turn": 30,
+        "found": 1,
+        "move": 150,
+        "policy_branch": 1,
+        "production": 2,
+        "research": 3
+      },
+      "environment": {
+        "downloads": [],
+        "git": {
+          "dirty": false,
+          "head": "de5b664d0d9f03c0d0b06a251daf42254e3697b3"
+        },
+        "inputs": {
+          "agent": {
+            "mtime_utc": "2026-10-08T22:25:21.077920+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\stand\\bench\\agent.py",
+            "sha256": "acb484a4dbbd15b3b62c57a52eee4d7516212eaf413a0d68adf0400b47116c19",
+            "size": 11704
+          },
+          "controller": {
+            "mtime_utc": "2026-10-08T22:31:41.470309+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\stand\\bench\\run_episode.py",
+            "sha256": "01ba452b505f7c34ee5cfed0829b4f35f150de8d2ac9d39b2398a2b221996bb5",
+            "size": 16875
+          },
+          "db": {
+            "mtime_utc": "2026-10-08T22:07:32.715662+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\work\\modded.db",
+            "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "size": 7582720
+          },
+          "dll": {
+            "mtime_utc": "2026-10-07T23:26:19.266260+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-runtime\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+            "sha256": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+            "size": 16982528
+          },
+          "fixture": {
+            "mtime_utc": "2026-10-08T22:07:32.503254+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\fixtures\\tiny_map.lua",
+            "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+            "size": 1233
+          },
+          "host": {
+            "mtime_utc": "2026-10-08T22:33:55.481661+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\out\\civ5host.exe",
+            "sha256": "e52510c4066adeeebbf5fe5185a03d5fb0b040d42da71eec6819dd096397bb2d",
+            "size": 706560
+          },
+          "localization": {
+            "mtime_utc": "2026-10-08T22:07:32.741754+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\work\\localization.db",
+            "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "size": 53306368
+          },
+          "observation_source": {
+            "mtime_utc": "2026-10-08T22:20:49.916084+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\src\\observation.rs",
+            "sha256": "15054e6999006a0e0a2f7efc8ec106ee6c0667410a27bf8fb210b7fe04b49ad1",
+            "size": 21442
+          },
+          "runtime_source": {
+            "mtime_utc": "2026-10-08T22:34:30.874852+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\src\\main.rs",
+            "sha256": "fc6a50f583168bcd376121fd50c6650a1565d5f809dc1cc14fdd5611f86bc82c",
+            "size": 93888
+          },
+          "rust": {
+            "mtime_utc": "2026-10-08T22:34:33.787122+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\target\\debug\\civ5-runtime.exe",
+            "sha256": "5275d0dde3e2fbfa5001742992f92318dd65925ff29f4cb1c80986b526f96cb6",
+            "size": 24029924
+          }
+        },
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "observation": "player_v1",
+        "observation_version": 2,
+        "observe_players": [
+          0,
+          1
+        ],
+        "player": 0,
+        "protocol": "runtime-interactive-v1",
+        "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+        "seed": 12345,
+        "version": 2
+      },
+      "environment_file": {
+        "bytes": 3246,
+        "path": "stand/bench/r3-1/environment.json",
+        "sha256": "9ab0476b418f3229985ff171b3684259cc39269a0c159acd2db30307b8b76e52"
+      },
+      "journal": {
+        "bytes": 149014,
+        "path": "stand/bench/r3-1/steps.jsonl",
+        "sha256": "367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f"
+      },
+      "path": "stand/bench/r3-1",
+      "process_gate": {
+        "bytes": 278,
+        "path": "stand/bench/r3-1/process-gate.jsonl",
+        "sha256": "8fb9e4a6dccde02854bf0cdce3a868f979e73fb017b33852c11c5ba956fcd1a3"
+      },
+      "result": {
+        "acceptance_30_turns": true,
+        "agent_commands_dispatched": 187,
+        "agent_decisions": 187,
+        "detail": "N reached",
+        "end_reason": "turn_limit",
+        "environment": "environment.json",
+        "journal_sha256": "367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f",
+        "last_observed_turn": 30,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "observation_audit": "PASS",
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 35836,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 30,
+        "version": 2
+      },
+      "result_file": {
+        "bytes": 972,
+        "path": "stand/bench/r3-1/result.json",
+        "sha256": "58c1a5eb0da02284bc2478568b0cfd38bc90e499e400b12cb8083fe3925d9630"
+      }
+    },
+    {
+      "commands": {
+        "end_turn": 30,
+        "found": 1,
+        "move": 150,
+        "policy_branch": 1,
+        "production": 2,
+        "research": 3
+      },
+      "environment": {
+        "downloads": [],
+        "git": {
+          "dirty": false,
+          "head": "de5b664d0d9f03c0d0b06a251daf42254e3697b3"
+        },
+        "inputs": {
+          "agent": {
+            "mtime_utc": "2026-10-08T22:25:21.077920+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\stand\\bench\\agent.py",
+            "sha256": "acb484a4dbbd15b3b62c57a52eee4d7516212eaf413a0d68adf0400b47116c19",
+            "size": 11704
+          },
+          "controller": {
+            "mtime_utc": "2026-10-08T22:31:41.470309+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\stand\\bench\\run_episode.py",
+            "sha256": "01ba452b505f7c34ee5cfed0829b4f35f150de8d2ac9d39b2398a2b221996bb5",
+            "size": 16875
+          },
+          "db": {
+            "mtime_utc": "2026-10-08T22:07:32.715662+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\work\\modded.db",
+            "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "size": 7582720
+          },
+          "dll": {
+            "mtime_utc": "2026-10-07T23:26:19.266260+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-runtime\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+            "sha256": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+            "size": 16982528
+          },
+          "fixture": {
+            "mtime_utc": "2026-10-08T22:07:32.503254+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\fixtures\\tiny_map.lua",
+            "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+            "size": 1233
+          },
+          "host": {
+            "mtime_utc": "2026-10-08T22:33:55.481661+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\out\\civ5host.exe",
+            "sha256": "e52510c4066adeeebbf5fe5185a03d5fb0b040d42da71eec6819dd096397bb2d",
+            "size": 706560
+          },
+          "localization": {
+            "mtime_utc": "2026-10-08T22:07:32.741754+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\host\\work\\localization.db",
+            "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "size": 53306368
+          },
+          "observation_source": {
+            "mtime_utc": "2026-10-08T22:20:49.916084+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\src\\observation.rs",
+            "sha256": "15054e6999006a0e0a2f7efc8ec106ee6c0667410a27bf8fb210b7fe04b49ad1",
+            "size": 21442
+          },
+          "runtime_source": {
+            "mtime_utc": "2026-10-08T22:34:30.874852+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\src\\main.rs",
+            "sha256": "fc6a50f583168bcd376121fd50c6650a1565d5f809dc1cc14fdd5611f86bc82c",
+            "size": 93888
+          },
+          "rust": {
+            "mtime_utc": "2026-10-08T22:34:33.787122+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r3\\runtime\\target\\debug\\civ5-runtime.exe",
+            "sha256": "5275d0dde3e2fbfa5001742992f92318dd65925ff29f4cb1c80986b526f96cb6",
+            "size": 24029924
+          }
+        },
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "observation": "player_v1",
+        "observation_version": 2,
+        "observe_players": [
+          0,
+          1
+        ],
+        "player": 0,
+        "protocol": "runtime-interactive-v1",
+        "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+        "seed": 12345,
+        "version": 2
+      },
+      "environment_file": {
+        "bytes": 3246,
+        "path": "stand/bench/r3-2/environment.json",
+        "sha256": "9ab0476b418f3229985ff171b3684259cc39269a0c159acd2db30307b8b76e52"
+      },
+      "journal": {
+        "bytes": 149014,
+        "path": "stand/bench/r3-2/steps.jsonl",
+        "sha256": "367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f"
+      },
+      "path": "stand/bench/r3-2",
+      "process_gate": {
+        "bytes": 280,
+        "path": "stand/bench/r3-2/process-gate.jsonl",
+        "sha256": "fc3d05926e7c4755597e8b80daf7219b3cb5fc02c0c81f8ab7d43451cdce42e9"
+      },
+      "result": {
+        "acceptance_30_turns": true,
+        "agent_commands_dispatched": 187,
+        "agent_decisions": 187,
+        "detail": "N reached",
+        "end_reason": "turn_limit",
+        "environment": "environment.json",
+        "journal_sha256": "367d574f8b92c7bd57ecc43417b95220793fefc05ced74b45395b3633b3c999f",
+        "last_observed_turn": 30,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "observation_audit": "PASS",
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 33168,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 30,
+        "version": 2
+      },
+      "result_file": {
+        "bytes": 972,
+        "path": "stand/bench/r3-2/result.json",
+        "sha256": "61318b065ca5590c65c8840bce2ad98e4a09a468ac27e22426105a6f5e096d37"
+      }
+    }
+  ],
+  "implementation_commits": [
+    "1682c7637da12872c266aa69471f9a74944fec91",
+    "074e7c88513cf366705406df1558c556edea6c24",
+    "809dc279b99908690e1036e42a0ce3ea25e1454d",
+    "de5b664d0d9f03c0d0b06a251daf42254e3697b3",
+    "d7c49b4e970c0e3fff043d8e7426b4dad71dc16b"
+  ],
+  "limitations": [
+    "Live victory and player elimination not exercised; all four terminal cases covered by fake tests, live alive/observer verified",
+    "Existing productive-turn/combat/city-capture guards remain bounded; no general gameplay claim beyond the tested episode",
+    "Individual policy, project and process choices are visible, but no new actions for them were added",
+    "No live LLM, network provider or original-client gameplay conformance added"
+  ],
+  "live_observer": {
+    "fix_commit": "d7c49b4",
+    "foreign_map_counts": {
+      "contacts": 0,
+      "plots": 0,
+      "visible_cities": 0,
+      "visible_units": 0
+    },
+    "initial_stand_verdict": "INCONSISTENT: never-alive observer absent from IsEverAlive debug roster",
+    "path": "host/work/r3-boundary-real/observer/probe-boundary-1",
+    "reaudit": "PASS",
+    "reaudit_problems": [],
+    "runtime_status": "pass",
+    "terminal": {
+      "reason": {
+        "alive": false,
+        "game_state": 0,
+        "observer": true,
+        "victory": null,
+        "winner_team": -1
+      },
+      "state": "observer"
+    },
+    "tests": "stand.test_choices.ChoiceTests.test_never_alive_observer_has_no_private_history_or_foreign_view",
+    "viewer": {
+      "can_issue_commands": false,
+      "player": 2,
+      "team": 42
+    }
+  },
+  "live_refusal": {
+    "process_gate": {
+      "bytes": 170,
+      "path": "host/work/r3-refusal/process-gate.jsonl",
+      "sha256": "c9664285510a52d729ae9ce3d443b379d2f1c026f9d335e5c2812e7d2758e1e2"
+    },
+    "protocol": {
+      "bytes": 1056,
+      "path": "host/work/r3-refusal/sessions/probe-refusal-1/protocol.jsonl",
+      "sha256": "d01e460d2093f86759f3950ec795732aae61a47e475eaf47494f5d4b4881df97"
+    },
+    "result": {
+      "refused_by_reason": {
+        "research/production/policy branch command not applicable": 1
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 19404,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "steps": [
+        {
+          "error": null,
+          "id": 0,
+          "status": "ready"
+        },
+        {
+          "error": "research/production/policy branch command not applicable",
+          "id": 1,
+          "status": "rejected"
+        },
+        {
+          "error": null,
+          "id": 2,
+          "status": "ok"
+        },
+        {
+          "error": null,
+          "id": 3,
+          "status": "closed"
+        }
+      ]
+    }
+  },
+  "preparatory_trial": {
+    "acceptance_used": false,
+    "path": "stand/bench/r3-trial-1",
+    "reason": "prepared while work continued and waited for the game to close; final acceptance uses the two fresh committed-code episodes above"
+  },
+  "recorded_utc": "2026-10-08T23:08:14.320161+00:00",
+  "remaining_gap": "The sole stand.test_real invocation failed at the unchanged cross-path raw map assertion for stock tiny_map_city_five_turns. All required pins pass, but no full-suite PASS is claimed. Resolving this requires separate handling of the known stock map serialization defect and a newly authorized real regression run; no pins, fixtures or guards were weakened.",
+  "self_review": "Combined R3 scope and Ponytail self-review; no independent review",
+  "status": "PARTIAL",
+  "task": "R3",
+  "tests": {
+    "existing_runner_pins_diagnostics": {
+      "log": {
+        "bytes": 33723,
+        "path": "host/work/r3-runner-regression.log",
+        "sha256": "a276fae0024d2fb5c17db7792e17fb3aa42712daa57198001e3977962f928932"
+      },
+      "passed": 35
+    },
+    "python_boundary_agent_stand": {
+      "log": {
+        "bytes": 15623,
+        "path": "host/work/r3-pure-tests.log",
+        "sha256": "f75260ae8f5d43c4a0e6fb1594e19b30c387fa30a5811c60f29502dec03a9017"
+      },
+      "passed": 40
+    },
+    "stand_test_real": {
+      "cross_path": [
+        {
+          "batch": "stand/runs/20261008-224051-austria_skip_turn-1",
+          "differences": [],
+          "scenario": "austria_skip_turn",
+          "session": "stand/runs/20261008-224129-austria_skip_turn-1"
+        },
+        {
+          "batch": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-1",
+          "differences": [],
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "session": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-1"
+        },
+        {
+          "batch": "stand/runs/20261008-224550-tiny_map_city_five_turns-1",
+          "differences": [
+            "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"a500c5864104e881\" != \"c03ca6d40f992701\"",
+            "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"a500c5864104e881\" != \"c03ca6d40f992701\"",
+            "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"dee3525e079810fc\" != \"56399d3f99d1df7c\"",
+            "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"b009cac8f4ed92ba\" != \"69e43b2bb44e603a\"",
+            "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"f5c22be2d7dc3f1d\" != \"58eda978ffa3a39d\"",
+            "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"2d0788854a74b541\" != \"cbfb5b7565acb9c1\"",
+            "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"fc2dd151d0b5a92b\" != \"cddae02487cfd5ab\"",
+            "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"a23ba59ab31db880\" != \"4e6c0a95cbf51200\"",
+            "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-1: state_hash.map: \"dee3525e079810fc\" != \"56399d3f99d1df7c\""
+          ],
+          "scenario": "tiny_map_city_five_turns",
+          "session": "stand/runs/20261008-224759-tiny_map_city_five_turns-1"
+        },
+        {
+          "batch": "stand/runs/20261008-224917-tiny_map_combat_promotion-1",
+          "differences": [],
+          "scenario": "tiny_map_combat_promotion",
+          "session": "stand/runs/20261008-225008-tiny_map_combat_promotion-1"
+        },
+        {
+          "batch": "stand/runs/20261008-225148-tiny_map_move_turn-1",
+          "differences": [],
+          "scenario": "tiny_map_move_turn",
+          "session": "stand/runs/20261008-225255-tiny_map_move_turn-1"
+        },
+        {
+          "batch": "stand/runs/20261008-225350-tiny_map_policy_completion-1",
+          "differences": [],
+          "scenario": "tiny_map_policy_completion",
+          "session": "stand/runs/20261008-225436-tiny_map_policy_completion-1"
+        },
+        {
+          "batch": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-1",
+          "differences": [],
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "session": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-1"
+        },
+        {
+          "batch": "stand/runs/20261008-225908-tiny_map_worker_farm-1",
+          "differences": [],
+          "scenario": "tiny_map_worker_farm",
+          "session": "stand/runs/20261008-230029-tiny_map_worker_farm-1"
+        }
+      ],
+      "diagnostics": [
+        {
+          "final": {
+            "bytes": 57062,
+            "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-final/snap_final.json",
+            "sha256": "e1eb63f0c272d5d9a773c6cf6decb91f38f420b2d231c743dfb067765444e9b5"
+          },
+          "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-final",
+          "result": {
+            "bytes": 2525,
+            "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-final/result.json",
+            "sha256": "67dba9bd0e7cfa8a9c5220abfd03e4e29a2a4ba2289e2700bdba4026d543c975"
+          }
+        },
+        {
+          "final": {
+            "bytes": 57062,
+            "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-full/snap_final.json",
+            "sha256": "a771ab43ed6f57b232b769fd47ddb09405da0f9268412ba3f7c17ca77f978026"
+          },
+          "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-full",
+          "result": {
+            "bytes": 4737,
+            "path": "stand/runs/test-session-tiny_hill_two_city_fifty_turns-full/result.json",
+            "sha256": "a4b44dbc4b0ca2e3b675c5d82e120027510c47eb4336dbe5b64bc5a36d3eee70"
+          }
+        },
+        {
+          "final": {
+            "bytes": 31389,
+            "path": "stand/runs/test-session-tiny_map_city_five_turns-final/snap_final.json",
+            "sha256": "8f9d52ba844cee131e280d6591ea6d33d19c00145efa5a31cc594dda203e4f55"
+          },
+          "path": "stand/runs/test-session-tiny_map_city_five_turns-final",
+          "result": {
+            "bytes": 2162,
+            "path": "stand/runs/test-session-tiny_map_city_five_turns-final/result.json",
+            "sha256": "07a08391eb8bf45ffa80da89edc97d9e5f6da42b131e00b4370ee55c083dd373"
+          }
+        },
+        {
+          "final": {
+            "bytes": 31389,
+            "path": "stand/runs/test-session-tiny_map_city_five_turns-full/snap_final.json",
+            "sha256": "1ce16873bffa44a0b1d128e2b3ffabaefe345d10f7a129be9f98b59eb742f4b4"
+          },
+          "path": "stand/runs/test-session-tiny_map_city_five_turns-full",
+          "result": {
+            "bytes": 2358,
+            "path": "stand/runs/test-session-tiny_map_city_five_turns-full/result.json",
+            "sha256": "531fce7a36b0a99ba7f8652c84dbc571ebb6d26200c68c60b75468051a13e944"
+          }
+        },
+        {
+          "final": {
+            "bytes": 43032,
+            "path": "stand/runs/test-session-tiny_map_combat_promotion-final/snap_final.json",
+            "sha256": "cc46945306a186f0a490c77058d6fd657bbe15b09f227f0fc21a0a21e00e2bef"
+          },
+          "path": "stand/runs/test-session-tiny_map_combat_promotion-final",
+          "result": {
+            "bytes": 2383,
+            "path": "stand/runs/test-session-tiny_map_combat_promotion-final/result.json",
+            "sha256": "6f448d84ba387ff357a2badbefd7cc51a4650d6f279f294f5a76176a77312bf0"
+          }
+        },
+        {
+          "final": {
+            "bytes": 43032,
+            "path": "stand/runs/test-session-tiny_map_combat_promotion-full/snap_final.json",
+            "sha256": "4c7bd50016e69928caee56f1d63a583878de57ae0e5980de3019a10cfe63ec3d"
+          },
+          "path": "stand/runs/test-session-tiny_map_combat_promotion-full",
+          "result": {
+            "bytes": 3481,
+            "path": "stand/runs/test-session-tiny_map_combat_promotion-full/result.json",
+            "sha256": "bce4dce42af0c218fa322f8e6c0a950b7055da4dbb045f8d45d2bc1ae7dc7da7"
+          }
+        },
+        {
+          "final": {
+            "bytes": 26936,
+            "path": "stand/runs/test-session-tiny_map_move_turn-final/snap_final.json",
+            "sha256": "44910d0f91059fd318278d9a6ac72cf0267212c2c90595540c3e918088e0910f"
+          },
+          "path": "stand/runs/test-session-tiny_map_move_turn-final",
+          "result": {
+            "bytes": 1890,
+            "path": "stand/runs/test-session-tiny_map_move_turn-final/result.json",
+            "sha256": "79e3ccd7346e6867c7aa9f5d1ff46f86bbb664697761def909b0e6f4f5a763cc"
+          }
+        },
+        {
+          "final": {
+            "bytes": 26936,
+            "path": "stand/runs/test-session-tiny_map_move_turn-full/snap_final.json",
+            "sha256": "61c35b17b470185d50b44a06cba7a5e5aa1bbdf0288480cb0fda1031b972c288"
+          },
+          "path": "stand/runs/test-session-tiny_map_move_turn-full",
+          "result": {
+            "bytes": 1983,
+            "path": "stand/runs/test-session-tiny_map_move_turn-full/result.json",
+            "sha256": "64c220406da8671ab248125ecbec230d0b99b957ff151f0c836022d758e2c271"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40847,
+            "path": "stand/runs/test-session-tiny_map_policy_completion-final/snap_final.json",
+            "sha256": "0c011fb6d204fe27e3174b3e2a5556068622c3cd084a69aa805661926a522534"
+          },
+          "path": "stand/runs/test-session-tiny_map_policy_completion-final",
+          "result": {
+            "bytes": 2337,
+            "path": "stand/runs/test-session-tiny_map_policy_completion-final/result.json",
+            "sha256": "581b00314baa499f7c6f934275b4353bd1faf9a023f04d1111b8eef1f72e39df"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40847,
+            "path": "stand/runs/test-session-tiny_map_policy_completion-full/snap_final.json",
+            "sha256": "4b06525fd65d2b39649324ba41df1939cbea5aa55ff538f8553b076047819e9f"
+          },
+          "path": "stand/runs/test-session-tiny_map_policy_completion-full",
+          "result": {
+            "bytes": 3178,
+            "path": "stand/runs/test-session-tiny_map_policy_completion-full/result.json",
+            "sha256": "c1e330bf296fc38ee94aa19da5cb5d023251d7ca93698ffb4c856c2f35b90edf"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40847,
+            "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-final/snap_final.json",
+            "sha256": "2dd14a7357a388ebe5800368ac6faba0e4d5f1d4b1838877887485c1a9f3dae4"
+          },
+          "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-final",
+          "result": {
+            "bytes": 2395,
+            "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-final/result.json",
+            "sha256": "433d7067be4121e4dd57f2925d0a13fddc3163e19a50bb16e08a1c39010bf82f"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40847,
+            "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-full/snap_final.json",
+            "sha256": "faad5de63ddd0c0df1e47054f37235df23c8496c9e3fdbd6549243f8fe477f67"
+          },
+          "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-full",
+          "result": {
+            "bytes": 3236,
+            "path": "stand/runs/test-session-tiny_map_policy_completion_plot_init-full/result.json",
+            "sha256": "6f95b46e3fcdf5ad6796e13d47051f3c4d0b6d36a22e2c189a6e9c8a88928b68"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40470,
+            "path": "stand/runs/test-session-tiny_map_worker_farm-final/snap_final.json",
+            "sha256": "bc505fc9bac60c00372940c593c46fe98908944445d75a63ca4c6dc4b6998261"
+          },
+          "path": "stand/runs/test-session-tiny_map_worker_farm-final",
+          "result": {
+            "bytes": 2360,
+            "path": "stand/runs/test-session-tiny_map_worker_farm-final/result.json",
+            "sha256": "62e21ce7bac1693fe2c4da3f7e2fdbdab2ec9b8174b2b71e46befa803e62e56e"
+          }
+        },
+        {
+          "final": {
+            "bytes": 40470,
+            "path": "stand/runs/test-session-tiny_map_worker_farm-full/snap_final.json",
+            "sha256": "1cd3b7c2f320471b62266b7132dc204ad7586166c41b96d4c5f67b9549aab820"
+          },
+          "path": "stand/runs/test-session-tiny_map_worker_farm-full",
+          "result": {
+            "bytes": 3234,
+            "path": "stand/runs/test-session-tiny_map_worker_farm-full/result.json",
+            "sha256": "6ff52d9ca223dae2e25c2f6007dbda51717f37ea2b21a15aa49b4562443e4816"
+          }
+        }
+      ],
+      "engine_processes": 62,
+      "failed": 1,
+      "failure": "tiny_map_city_five_turns batch/session first runs differ only at state_hash.map in 9 snapshots; the existing test permits within-mode stock raw-map differences but not this cross-path difference",
+      "gated_invocation": {
+        "bytes": 2210,
+        "path": "host/work/r3-final-regression.py",
+        "sha256": "4d860e846d1c71e86f040aace9bb97459040026412fd05269aa174a17c0b759b"
+      },
+      "invocations": 1,
+      "known_stock_raw_map_failures": [
+        "stand/runs/20261008-224759-tiny_map_city_five_turns-1",
+        "stand/runs/20261008-224759-tiny_map_city_five_turns-2",
+        "stand/runs/20261008-224759-tiny_map_city_five_turns-3",
+        "stand/runs/20261008-225436-tiny_map_policy_completion-1",
+        "stand/runs/20261008-225436-tiny_map_policy_completion-2",
+        "stand/runs/20261008-225436-tiny_map_policy_completion-3"
+      ],
+      "log": {
+        "bytes": 83603,
+        "path": "host/work/r3-test-real.log",
+        "sha256": "587233c52fc5bc2cf03d5dbe594178d8223f93befd5e72d63cd0a39f3ee2c99f"
+      },
+      "note": "48 fixed-action processes (8 scenarios, 3 batch plus 3 session each) and 14 full/final diagnostics controls; no skips",
+      "passed": 1,
+      "private_austria_save_copy": {
+        "copy": "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "original_modified": false,
+        "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+        "source": "C:/Dev/_Personal/_Mods/civ5/stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save"
+      },
+      "process_gate": {
+        "bytes": 26311,
+        "path": "host/work/r3-regression-process-gate.jsonl",
+        "sha256": "1761a3dd51074f1080bb0832549f4670e1d43a24dcdc8d95e4fd04f03bd60c23"
+      },
+      "runs": [
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 9806,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-1/manifest.json",
+            "sha256": "18f8795afc5f0ed49e2e1e30592ac2b288f0931e4a007aaed706050ea035c035"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224051-austria_skip_turn-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177511,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-1/verdict.json",
+            "sha256": "05a7e71ace01e114e083bcab5469c7d8b8f32a19056d9340d11e6da3f28ba070"
+          }
+        },
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 9806,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-2/manifest.json",
+            "sha256": "4702dd5b7056d5c91893fa355f21945767b16b55bd21f547f4524c97f4b530ac"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224051-austria_skip_turn-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177513,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-2/verdict.json",
+            "sha256": "53913524359dde32918a3fc9adfd86e7adc86d3c9ced714b405270586652365c"
+          }
+        },
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 9806,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-3/manifest.json",
+            "sha256": "518ff1b627bf873761923f921a878bcefba52bee759e46c5f2e118f14d03e5da"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224051-austria_skip_turn-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177512,
+            "path": "stand/runs/20261008-224051-austria_skip_turn-3/verdict.json",
+            "sha256": "19e954f3b1f9cfe4ef3aa1f67286d1f506296b12ec719224309933b08e6316b6"
+          }
+        },
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 10472,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-1/manifest.json",
+            "sha256": "1f44cf5e63413a50faa4fca2cc5ba41aaf687a543e4c298e8ec73946fb2cb363"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224129-austria_skip_turn-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177747,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-1/verdict.json",
+            "sha256": "7612923dbd9e84c0e17622e41c1cad15158dc5f4ebbe3b39445dd7c21fa22ba3"
+          }
+        },
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 10472,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-2/manifest.json",
+            "sha256": "4ccb27955ecea1a713f21f60c44599e29885c6cb7cd03bca6d36df3cb450c582"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224129-austria_skip_turn-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177747,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-2/verdict.json",
+            "sha256": "978e16395407497fd9b2e920f4df9bc2fcac9a2132e55d942429dc91c8c9a881"
+          }
+        },
+        {
+          "conformance": "PASS",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 10472,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-3/manifest.json",
+            "sha256": "8d99285667abf39e5c6190b89cb79e5dbec4cbbda48025fc1ff6f3d7573740b3"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224129-austria_skip_turn-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "austria_skip_turn",
+          "trace_repeatability": "PASS",
+          "verdict": {
+            "bytes": 177747,
+            "path": "stand/runs/20261008-224129-austria_skip_turn-3/verdict.json",
+            "sha256": "53dc883c452410b9286928bba18f74dd1f1930bce6a66556a472707b5622a38d"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7333,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-1/manifest.json",
+            "sha256": "9247d2388e170ed42c52e80a7bc9c4b0ab1cef778467750c82ddd1d6ee460374"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923428,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-1/verdict.json",
+            "sha256": "a3c6583af417f4e8793628ec111542bb25cc424b329db400f62ba90ed71bbc59"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7333,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-2/manifest.json",
+            "sha256": "b42de009be251d71ea9adb14b14e2b7892a2b94bc222b155346949440a1e466c"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923427,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-2/verdict.json",
+            "sha256": "8b340bf5b8bc542f0c717b424c97ccac20910ea25a451dc0dacb2ec682a21ea8"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7333,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-3/manifest.json",
+            "sha256": "03c75b1dab27d2a00e56d8b271fe7c84e2221de313865e697a4ff4eb24887425"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923427,
+            "path": "stand/runs/20261008-224157-tiny_hill_two_city_fifty_turns-3/verdict.json",
+            "sha256": "820315d9dc552411c71571f5e4f1e50eabd4693fe6069e844ad364b0af9cc1c3"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8011,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-1/manifest.json",
+            "sha256": "88e3bf6313144caf8267a5f92030608871295141ee18a1ed7ef717b0dec493fd"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923675,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-1/verdict.json",
+            "sha256": "b8691998b3a283e4ae00766dfbcdb479798bf45153427ba0b968907d8898b482"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8011,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-2/manifest.json",
+            "sha256": "5a7770eb46985a60ffcf414d74c413bdffe35d0c88836deb0d105f40010e180a"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923675,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-2/verdict.json",
+            "sha256": "006fe7ced6df61240a0672df07c872eab4e04bd39126e59c785ceb5b611fa640"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8011,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-3/manifest.json",
+            "sha256": "08188030e6189807dba7bb2799df5c125404ddaa31e7fe5e45a7f8cbfadd682e"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_hill_two_city_fifty_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 3923676,
+            "path": "stand/runs/20261008-224300-tiny_hill_two_city_fifty_turns-3/verdict.json",
+            "sha256": "da9b12185edd57c2401f73e11b9724532c5bdbc08be8ea25d24fafafcc5c48a6"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7162,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-1/manifest.json",
+            "sha256": "6f66646a3ffcee6bf6861179a187d2cb1a68cf20c3f71967d0b4f0d1e060eef8"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 178768,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-1/verdict.json",
+            "sha256": "8d3492425ed605e158d10457093ee51e494d83208749f448cfa0ed0d903fef93"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7162,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-2/manifest.json",
+            "sha256": "19a978283c7a0dad59f65b703445a35d8b161130d84cd375e9fdc785e46a75a0"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 178768,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-2/verdict.json",
+            "sha256": "ec4f2ba091cfab29468b841e5305d7ffac6c79fda3cfa5ab3d9aae98a3ea65dc"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7162,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-3/manifest.json",
+            "sha256": "6587f87907d5afb2193ac91b69635699f5cb304c642ac4594da0f11a9283403c"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 178768,
+            "path": "stand/runs/20261008-224550-tiny_map_city_five_turns-3/verdict.json",
+            "sha256": "00a49555c46daca6c29920437c704ab9e5b9446191bc3d350492fc1a0be02aa1"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7835,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-1/manifest.json",
+            "sha256": "f6d76b61fe78222ca3974d68ee6833442b8c82e62e8bd8dceb583a45bbbe279e"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 188748,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-1/verdict.json",
+            "sha256": "5393daebbe9a6daf40789496547b544038f9dde8eb8876819bbcdd1df44567c5"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7835,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-2/manifest.json",
+            "sha256": "866682d7853ab9bbc73b1a2e4df653399bec05c74082583c52141b7e2959dd6e"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 188749,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-2/verdict.json",
+            "sha256": "cf46c854aa81a6c118a6105ccd58753f70bd9bae9e9ff0b4e48bca2e07d78375"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7835,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-3/manifest.json",
+            "sha256": "eb20137124d9cf9a1f12b113bd19c5af2dd75a530f63060868a2154e07c169ad"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_choices.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_command.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_after_found.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_final.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_initial.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"69e43b2bb44e603a\" != \"b009cac8f4ed92ba\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_10.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_11.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_12.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_13.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_14.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_15.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_16.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_17.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_18.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_19.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_20.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_21.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_22.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_23.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_24.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_25.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_6.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_7.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"c03ca6d40f992701\" != \"a500c5864104e881\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_8.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_step_9.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_1.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"58eda978ffa3a39d\" != \"f5c22be2d7dc3f1d\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_2.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cbfb5b7565acb9c1\" != \"2d0788854a74b541\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_3.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"cddae02487cfd5ab\" != \"fc2dd151d0b5a92b\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_4.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"4e6c0a95cbf51200\" != \"a23ba59ab31db880\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-2: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\"",
+              "snap_turn_5.json run 1 vs 20261008-224759-tiny_map_city_five_turns-3: state_hash.map: \"56399d3f99d1df7c\" != \"dee3525e079810fc\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_city_five_turns",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 188749,
+            "path": "stand/runs/20261008-224759-tiny_map_city_five_turns-3/verdict.json",
+            "sha256": "960ed928e49d50d344f97d1e5cfad440e42fa0035fac7db24fc4ba9702a9609c"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7246,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-1/manifest.json",
+            "sha256": "201d7f81cb43f16e72dd46d0cf5e09a333c64c60a3991c7fdf9252c34d5a5bff"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876275,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-1/verdict.json",
+            "sha256": "892fc74d59d3d15425c9c55462833e130f72db6446e52f1a87580d5db421f729"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7246,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-2/manifest.json",
+            "sha256": "f2edd6a09185324c58b7494142293b18f332a8474ec158015683771cd4947529"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876274,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-2/verdict.json",
+            "sha256": "75721a5ab1d8b209e21409246415f23192f30f70e76018ae74ca4ecbb05e8833"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7246,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-3/manifest.json",
+            "sha256": "d5d95f4e1ec637855f8d6782f0852345895e2e82ae86e18f590a1f0dc83fe278"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876275,
+            "path": "stand/runs/20261008-224917-tiny_map_combat_promotion-3/verdict.json",
+            "sha256": "2fc4a45dba1a1af00d0a2dec49fcaf754ee57f5304389b5614cc660007fc699c"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7920,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-1/manifest.json",
+            "sha256": "9089ea8583638c96717c7dc3f31fe0182f594fc8de2e9bbeb5ceacdbf0cb5d53"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876523,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-1/verdict.json",
+            "sha256": "5e984f2c11a1b119980384fc28644d733e80f3a18c17f8f10d8116344fff9bfb"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7920,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-2/manifest.json",
+            "sha256": "807854df69479fba86621099d533d1c053688c1ec403414d16bcfa88e5dce977"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876522,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-2/verdict.json",
+            "sha256": "1d8f86bbcd9ad6ed92fb86f71cbed908bfa8c41f28ca90eceb2553aabf68951a"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7920,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-3/manifest.json",
+            "sha256": "a0af74600081f169dd8e38d022dbf45fee399a750aa24fd27a01a9d1e0e36b7f"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_combat_promotion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1876521,
+            "path": "stand/runs/20261008-225008-tiny_map_combat_promotion-3/verdict.json",
+            "sha256": "ea94162f93659cb3bcd513d05c1042cd68a5482f933d87e9e3304ad9b11cddfb"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7096,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-1/manifest.json",
+            "sha256": "111bf8fc8e9f10c7a2ff79983ae1ca2293259f84e89175efb3818d8d86808f47"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225148-tiny_map_move_turn-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 51935,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-1/verdict.json",
+            "sha256": "1c9fc8552b7953bb167f2799f11f25704e25dc46d5d18f00b21d6124aeaad758"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7096,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-2/manifest.json",
+            "sha256": "409041583a7469e842e12c9c2af9ae9e46f0c92adf65bd09e234fb733cc16f3e"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225148-tiny_map_move_turn-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 51937,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-2/verdict.json",
+            "sha256": "c3b9fa6a162c248570d9ee059af6d159b28cc4c09e70f57f4c6faffa930b603d"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7096,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-3/manifest.json",
+            "sha256": "c086bebe8b90016860633f2d2bbd58e14894a240e8e8cc79a8a8476182f28ef4"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225148-tiny_map_move_turn-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 51937,
+            "path": "stand/runs/20261008-225148-tiny_map_move_turn-3/verdict.json",
+            "sha256": "0ea72c9c8229b469f9e24d5d28c233da61672f3493b4f9003657a70fa859218b"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7763,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-1/manifest.json",
+            "sha256": "0d16dbce1759779369fb3ce271941d8bc31e92b220e3cce01a5bc7ee12bb52c5"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225255-tiny_map_move_turn-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 52185,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-1/verdict.json",
+            "sha256": "e7dfa6d179ef4a6c31f615a83269e25105d9d7a26518c02bbcefd882ad4851ee"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7763,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-2/manifest.json",
+            "sha256": "251c2944b96d8ab1581437d080cdf8ded127de7c18b5ef85b729cbcb0858329a"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225255-tiny_map_move_turn-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 52184,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-2/verdict.json",
+            "sha256": "23be73d4fc364b4e6de4047a5112e0bc29f0be215cfa66c2dcf22e30aa12afdf"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7763,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-3/manifest.json",
+            "sha256": "7c953bba246e1b96e836d5237ed38177b0b6f43ed3d5d86a505ac28a3e0f967a"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225255-tiny_map_move_turn-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_move_turn",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 52185,
+            "path": "stand/runs/20261008-225255-tiny_map_move_turn-3/verdict.json",
+            "sha256": "8ade461b4f0318d79acc439892de2e9ec04e1a5e21d146615006d308e856f2b9"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7185,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-1/manifest.json",
+            "sha256": "291e39c9268934e7db8b170b394249e8eed885e83ae630b23cfc371682a3c457"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225350-tiny_map_policy_completion-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1403999,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-1/verdict.json",
+            "sha256": "3ddc348eba171fd2586ff81b712178ef17c2aad6f06dfb551a3b644c8395bf07"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7185,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-2/manifest.json",
+            "sha256": "d8aedcaedd6e18ffea1438dddf75387ec4825e6254011fc38891155554d51634"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225350-tiny_map_policy_completion-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1403999,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-2/verdict.json",
+            "sha256": "8796dae6ef73003e144866c221b1a2b81eb7997a61a2dd18d0dbeeb8dbcafe16"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7185,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-3/manifest.json",
+            "sha256": "484758b337da09c044b325679217bffebfed936499622d49698ba18fcb635aeb"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225350-tiny_map_policy_completion-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1403999,
+            "path": "stand/runs/20261008-225350-tiny_map_policy_completion-3/verdict.json",
+            "sha256": "8c5a16ce50a6237505cc63de1b16590d12106c2eabaf614c20aaaf7671a69325"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-1/manifest.json",
+            "sha256": "be90d92237e12f4b38e504cba6245091570e7e3586a82d4da8fa2412e87fcf76"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225436-tiny_map_policy_completion-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_command.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_after_found.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_after_production_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_after_research_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_after_research_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_before_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_final.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_initial.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"b009cac8f4ed92ba\" != \"6490fc1b4c51de4a\"",
+              "snap_step_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_100.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_101.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_102.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_103.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_104.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_105.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_106.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_107.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_108.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_109.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_110.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_111.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_112.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_113.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_114.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_115.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_116.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_117.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_118.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_119.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_120.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_121.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_122.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_123.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_124.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_125.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_126.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_127.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_128.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_129.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_130.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_30.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_31.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_32.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_33.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_34.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_35.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_36.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_37.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_38.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_39.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_40.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_41.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_42.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_43.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_44.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_45.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_46.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_47.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_48.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_49.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_50.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_51.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_52.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_53.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_54.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_55.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_56.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_57.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_58.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_59.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_60.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_61.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_62.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_63.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_64.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_65.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_66.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_67.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_68.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_69.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_70.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_71.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_72.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_73.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_74.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_75.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_76.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_77.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_78.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_79.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_80.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_81.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_82.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_83.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_84.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_85.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_86.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_87.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_88.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_89.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_90.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_91.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_92.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_93.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_94.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_95.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_96.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_97.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_98.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_99.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_turn_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_turn_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_turn_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_turn_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_turn_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_turn_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_turn_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_turn_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_turn_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_turn_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_turn_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_turn_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_turn_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_turn_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_turn_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_turn_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_turn_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_turn_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_turn_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_turn_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_turn_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_turn_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_turn_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_turn_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_turn_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_turn_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_turn_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1428146,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-1/verdict.json",
+            "sha256": "1d74926d58092bd7d437fa916aa131a4f19df94d01af0c8bd0989fdbb21bb78f"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-2/manifest.json",
+            "sha256": "dfc0da4f1917b59ef490eb6c4f282f65fc30101208b8596d157f7358cefeec02"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225436-tiny_map_policy_completion-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_command.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_after_found.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_after_production_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_after_research_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_after_research_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_before_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_final.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_initial.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"b009cac8f4ed92ba\" != \"6490fc1b4c51de4a\"",
+              "snap_step_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_100.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_101.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_102.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_103.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_104.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_105.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_106.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_107.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_108.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_109.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_110.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_111.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_112.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_113.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_114.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_115.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_116.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_117.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_118.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_119.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_120.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_121.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_122.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_123.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_124.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_125.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_126.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_127.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_128.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_129.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_130.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_30.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_31.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_32.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_33.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_34.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_35.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_36.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_37.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_38.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_39.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_40.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_41.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_42.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_43.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_44.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_45.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_46.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_47.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_48.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_49.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_50.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_51.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_52.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_53.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_54.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_55.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_56.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_57.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_58.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_59.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_60.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_61.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_62.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_63.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_64.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_65.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_66.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_67.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_68.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_69.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_70.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_71.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_72.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_73.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_74.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_75.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_76.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_77.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_78.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_79.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_80.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_81.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_82.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_83.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_84.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_85.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_86.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_87.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_88.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_89.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_90.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_91.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_92.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_93.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_94.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_95.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_96.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_97.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_98.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_99.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_turn_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_turn_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_turn_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_turn_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_turn_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_turn_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_turn_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_turn_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_turn_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_turn_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_turn_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_turn_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_turn_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_turn_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_turn_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_turn_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_turn_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_turn_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_turn_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_turn_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_turn_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_turn_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_turn_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_turn_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_turn_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_turn_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_turn_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1428145,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-2/verdict.json",
+            "sha256": "17f2c5daa62a049608db0ce32c33653d3774ead8e8ce017f0b68758d9e11613b"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-3/manifest.json",
+            "sha256": "37fa7351bdb59f1d3129554c9765c47e1b865b29a6eeb8fbcac3961bad75b60c"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225436-tiny_map_policy_completion-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [
+              "snap_after_choices.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_command.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_after_found.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_after_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_after_production_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_after_research_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_after_research_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_before_policy.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_final.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_initial.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"b009cac8f4ed92ba\" != \"6490fc1b4c51de4a\"",
+              "snap_step_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_100.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_101.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_102.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_103.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_104.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_105.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_step_106.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_107.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_108.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_109.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_step_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_110.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_111.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_112.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_113.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_step_114.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_115.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_116.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_117.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_step_118.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_119.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_120.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_121.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_step_122.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_123.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_124.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_125.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_126.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_step_127.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_128.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"8bcb8726f2e0331c\"",
+              "snap_step_129.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_130.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_step_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_step_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_step_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_step_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_step_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_30.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_31.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_step_32.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_33.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_34.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_35.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_step_36.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_37.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_38.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_39.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_step_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_40.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_41.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_42.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_43.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\"",
+              "snap_step_44.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_45.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_46.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_47.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_48.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_49.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_step_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_50.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_51.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_52.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_53.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_step_54.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_55.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_56.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_57.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_step_58.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_59.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_60.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_61.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_step_62.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_63.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_64.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_65.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_step_66.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_67.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_68.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_69.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_step_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"6b8f6ad8a6e57451\"",
+              "snap_step_70.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_71.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_72.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_73.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_step_74.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_75.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_76.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_77.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_78.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_79.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_step_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_80.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_81.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_82.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_83.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_step_84.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_85.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_86.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_87.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_step_88.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_89.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_step_90.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_91.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_92.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_93.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_step_94.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_95.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_96.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_97.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_step_98.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_step_99.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_1.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"cda6f2953ac7b1ed\"",
+              "snap_turn_10.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"210ce5bc988e62e8\"",
+              "snap_turn_11.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"84b92e11d866d965\"",
+              "snap_turn_12.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"275d28219235ad17\"",
+              "snap_turn_13.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"79b9616dd10e854b\"",
+              "snap_turn_14.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"fa308a9430d67a11\"",
+              "snap_turn_15.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"533b25bebc54101a\"",
+              "snap_turn_16.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"d065e8a6e46d0b94\"",
+              "snap_turn_17.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"7bcafc6556501c7c\"",
+              "snap_turn_18.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"5725fd01c2881fbc\"",
+              "snap_turn_19.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"c68d85ecfa7eb281\"",
+              "snap_turn_2.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"8b01330fecdf32b1\"",
+              "snap_turn_20.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"36182c6d3522f658\"",
+              "snap_turn_21.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"2d8aedfc105e31e4\"",
+              "snap_turn_22.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"e7220cb9d8aa2b94\"",
+              "snap_turn_23.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"91fbc894530c8d6c\"",
+              "snap_turn_24.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"e8cd43cbd976d290\"",
+              "snap_turn_25.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"fb5f4c04f65077c8\"",
+              "snap_turn_26.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"0b2f4d02ea159101\"",
+              "snap_turn_27.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"d9a14a80d8241549\"",
+              "snap_turn_28.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"5fee8d2046bb862f\"",
+              "snap_turn_29.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"c6c88179269c245c\"",
+              "snap_turn_3.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"3448d6e8207479fb\"",
+              "snap_turn_4.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"0d288eaffd244170\"",
+              "snap_turn_5.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"a7dee9f31e6981ec\"",
+              "snap_turn_6.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"ca35100f8bc93a90\"",
+              "snap_turn_7.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"a26b66dd2ad07956\"",
+              "snap_turn_8.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"7078ca4a3f551040\"",
+              "snap_turn_9.json run 1 vs 20261008-225436-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"d2158859416eecb1\""
+            ],
+            "status": "FAIL"
+          },
+          "scenario": "tiny_map_policy_completion",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1428146,
+            "path": "stand/runs/20261008-225436-tiny_map_policy_completion-3/verdict.json",
+            "sha256": "6591890cee647ed131f475db16d424f37508f46e3562352c9a905a9233a27256"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7367,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-1/manifest.json",
+            "sha256": "2c3496ad786861e524d233a6a377220a7f4b87d1d756b5177a00dda12c944363"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405069,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-1/verdict.json",
+            "sha256": "e71c55c1d8b5bca1d3cc5f69801c2256772e541643c21d8e3700c727874ec550"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7367,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-2/manifest.json",
+            "sha256": "7110f8ae315e39ebf8a59872c1f9523d630e234efea61a4bfe8b4b5e2761b1b7"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405068,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-2/verdict.json",
+            "sha256": "b11675ea5a0b6fd05ef486b77a19c49455bfe90df65475f5a86be8d9741268aa"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7367,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-3/manifest.json",
+            "sha256": "6bd3239e457a8a85241e5b1b0bc2c8cdc2e4e09b82a736b339d4822a3a49e65d"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405069,
+            "path": "stand/runs/20261008-225608-tiny_map_policy_completion_plot_init-3/verdict.json",
+            "sha256": "8523b86ac89a359c54c3e4b8269e8f8473841a5841c107bc30271a6aa9e0d56e"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8052,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-1/manifest.json",
+            "sha256": "74f63d04135c03eaf0f5c4cd34da31ff7f6516d96938cffafb0de7fdc09ebcdc"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405315,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-1/verdict.json",
+            "sha256": "fbcfac7876d7fc9c2ccbee37510dbf1c67b5b6fe94bf4b7ed3f524d4988222df"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8052,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-2/manifest.json",
+            "sha256": "068cf9b6e0056620cf1aed60091d0e56eca493bd378da4b147b048b38d5748cd"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405316,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-2/verdict.json",
+            "sha256": "5e8abe22bb26183cd4752cea81f822f43e7cf954587b4157bda6f90b17e6553d"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 8052,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-3/manifest.json",
+            "sha256": "61af3efbf6c101450a351cd78edb19843d2beb8a04007154c13a6d653da1621e"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_policy_completion_plot_init",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1405316,
+            "path": "stand/runs/20261008-225725-tiny_map_policy_completion_plot_init-3/verdict.json",
+            "sha256": "e2493d07ea3dc13d701b26ae9a7afefc821f4347db6b751b1689a2d158310b2f"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7191,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-1/manifest.json",
+            "sha256": "90795422d686b49b9433534673532bf0bf6e392a33a6c31c72aab5aeb85201d5"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225908-tiny_map_worker_farm-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443443,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-1/verdict.json",
+            "sha256": "35fc35d409107dd86b667f3fa4c71bb447f736fa1b206c4daf06d23c2b7725fd"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7191,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-2/manifest.json",
+            "sha256": "03f1504312d1de30e54a31aba3a98ba0b6a09ee4236c638826b5bf7d4dd1bbc2"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225908-tiny_map_worker_farm-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443443,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-2/verdict.json",
+            "sha256": "cb8d5e6f89eaefa7ba4586d2ee8461923ea2c3bbc46e12db3d7e13c9bf808a4e"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7191,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-3/manifest.json",
+            "sha256": "e4c16c98c28b6534874c6c7c106dfdaeb5ff9170575315ae472e9d2bbb296c38"
+          },
+          "mode": "batch",
+          "path": "stand/runs/20261008-225908-tiny_map_worker_farm-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443442,
+            "path": "stand/runs/20261008-225908-tiny_map_worker_farm-3/verdict.json",
+            "sha256": "dda174ef5b3df38c12bbe7caa29344f0b73b29e157ac142d656e8352605c02b6"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-1/manifest.json",
+            "sha256": "899968162ae360960605065a8648e3b3fc0e45713261bced1283683be8211907"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-230029-tiny_map_worker_farm-1",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443689,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-1/verdict.json",
+            "sha256": "8d897b27d48f79ae7ebfb7c57132b017b33d0f51550645a96ae2181db0354b57"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-2/manifest.json",
+            "sha256": "db1710d9427fbc0c15017ede594e46ecf324e11eda72d4600b5ff269ef19ece0"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-230029-tiny_map_worker_farm-2",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443691,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-2/verdict.json",
+            "sha256": "3cfeec179b5cb2aa0b3c721ff8daa4270a862e73a25f010c749cced29a2147b1"
+          }
+        },
+        {
+          "conformance": "NOT_CHECKED",
+          "execution": {
+            "runs": 3,
+            "status": "PASS"
+          },
+          "manifest": {
+            "bytes": 7860,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-3/manifest.json",
+            "sha256": "7ea5ac7b29313366f0ff391965bf29e4d78f46ddeaa770c98455315fbfe016ad"
+          },
+          "mode": "session",
+          "path": "stand/runs/20261008-230029-tiny_map_worker_farm-3",
+          "pins": "PASS",
+          "repeatability": {
+            "problems": [],
+            "status": "PASS"
+          },
+          "scenario": "tiny_map_worker_farm",
+          "trace_repeatability": "NOT_CHECKED",
+          "verdict": {
+            "bytes": 1443691,
+            "path": "stand/runs/20261008-230029-tiny_map_worker_farm-3/verdict.json",
+            "sha256": "62c0a05758e5a784d9b3927ce3c254ab21029dd559f25afaa00c38b578301f54"
+          }
+        }
+      ],
+      "skipped": 0,
+      "status": "FAIL",
+      "tasklist_waits": 137,
+      "test_source_unchanged_from_base": "6857374 (git diff empty; workspace CRLF ignored)",
+      "unchanged_test": {
+        "bytes": 6468,
+        "path": "stand/test_real.py",
+        "sha256": "87d935fcb8db5f47d8126b810e0ca23eacc1a04c09ebeee1816d1f2270479f39"
+      }
+    },
+    "test_interactive": {
+      "log": {
+        "bytes": 112,
+        "path": "host/work/r3-test_interactive.log",
+        "sha256": "d93c2a39edc52f5b413be9edc0b9aeb0eef184e170ac46e01511f248adb84775"
+      },
+      "passed": 9
+    },
+    "test_observation": {
+      "log": {
+        "bytes": 115,
+        "path": "host/work/r3-test_observation.log",
+        "sha256": "0678b733bf50ef23882e536473b605232563c75c9f0b05ad6b6509f55a209a91"
+      },
+      "passed": 10
+    },
+    "test_observation_v2": {
+      "log": {
+        "bytes": 108,
+        "path": "host/work/r3-test_observation_v2.log",
+        "sha256": "c4e527e4b771659e79d0d148bb89ac9e66d8a2667ce9488390c0c8f1ee6c657f"
+      },
+      "passed": 5
+    },
+    "test_session": {
+      "log": {
+        "bytes": 6902,
+        "path": "host/work/r3-test_session.log",
+        "sha256": "3400f825bc2410efa1dfbc861a19daffaa7786c9f1e73670837672e3e17dac6c"
+      },
+      "passed": 49
+    },
+    "test_state_guard": {
+      "log": {
+        "bytes": 1129,
+        "path": "host/work/r3-test_state_guard.log",
+        "sha256": "25faabdcef1c68bb74e06f9ebcaafaa72d559507fead32b17c85784057ea33b7"
+      },
+      "passed": 7
+    }
+  },
+  "v1_byte_control": {
+    "baseline_manifest": {
+      "bytes": 7735,
+      "path": "host/work/r3-boundary-real/baseline/probe-boundary-1/manifest.json",
+      "sha256": "e76677d978b7c7c97d37b5acea1098cb1127b75d6653229dc894beba426557b7"
+    },
+    "candidate_manifest": {
+      "bytes": 7743,
+      "path": "host/work/r3-boundary-real/default/probe-boundary-1/manifest.json",
+      "sha256": "7042a88819ab0c03f4f54146481e1786b4756be233ce09dffe896d327a6e0972"
+    },
+    "result": {
+      "byte_identical": true,
+      "files": [
+        "obs_after_command_p0.json",
+        "obs_after_command_p1.json",
+        "obs_after_found_p0.json",
+        "obs_after_found_p1.json",
+        "obs_final_p0.json",
+        "obs_final_p1.json",
+        "obs_initial_p0.json",
+        "obs_initial_p1.json",
+        "obs_step_1_p0.json",
+        "obs_step_1_p1.json",
+        "obs_step_2_p0.json",
+        "obs_step_2_p1.json"
+      ],
+      "sha256": {
+        "obs_after_command_p0.json": "94407935635e576baf4308c0e56d41a73c0cbaca58cab28662ffb753706ebed0",
+        "obs_after_command_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03",
+        "obs_after_found_p0.json": "94407935635e576baf4308c0e56d41a73c0cbaca58cab28662ffb753706ebed0",
+        "obs_after_found_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03",
+        "obs_final_p0.json": "94407935635e576baf4308c0e56d41a73c0cbaca58cab28662ffb753706ebed0",
+        "obs_final_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03",
+        "obs_initial_p0.json": "173ee360e5ce94fc9012fd2b108358bf986007903a02e88ef41cb429497e48b1",
+        "obs_initial_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03",
+        "obs_step_1_p0.json": "94407935635e576baf4308c0e56d41a73c0cbaca58cab28662ffb753706ebed0",
+        "obs_step_1_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03",
+        "obs_step_2_p0.json": "94407935635e576baf4308c0e56d41a73c0cbaca58cab28662ffb753706ebed0",
+        "obs_step_2_p1.json": "c27a39619ccd51ee3f0dfc8638f8845004e00222ded2e76daecb18ca6702cd03"
+      }
+    }
+  },
+  "version": 1
+}
