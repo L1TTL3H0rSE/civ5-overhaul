@@ -298,6 +298,42 @@ train/build commands must preserve the entire accepted snapshot; subsequent vali
 same fixed fixture. Accepted journal numbering remains contiguous even when requests are rejected.
 Pure checks use explicitly synthetic timings/IDs and never count as engine evidence.
 
+## Combat and earned promotion (P2.4)
+
+`tiny_map_combat_promotion.json` retains the exact 126-command Worker/Farm prefix and its explicit
+plot-init DLL pin. The observed continuation attacks Barbarian unit 1012 at (3,5) with Warrior 1002
+on turn 27, approaches (4,6) on turn 28, explicitly selects Archery on turn 29, and survives the AI
+attacks to earn Shock I on turn 30. The final Warrior has level 2, experience100 1900 and damage 79;
+the earned promotion heals 10 HP. These are fixed commands from an engine probe, with no adaptive choices.
+
+Attack JSON uses `params: {x, y, target_player, target_unit}` and a concrete attacker ID. The ninth
+wire token is `target_player:target_unit`. Promotion JSON uses `params: {promotion}`; the supported
+symbols are `PROMOTION_SHOCK_1` and `PROMOTION_DRILL_1`, with wire coordinates -1/-1.
+Both commands require `human_active`. Attacks require existing war; they do not declare war.
+
+Combat checks require complete version-1 diagnostics for every living unit, observed callback damage
+before each hit, and the ordered `events` array. Every checkpoint's array must equal its prefix of
+`combat.jsonl`, and `last_event` must equal its last entry. The separate greeting `events.jsonl` stays
+unchanged. Direct attacks must match their exact new melee callback, resolved damage, movement,
+position and experience. Raw lethal damage may exceed maximum HP; removal must then be observed.
+The advance flag only permits movement into a defeated defender's tile. A ranged attacker's unused
+final-damage field is not its actual health. Turn checks reconcile every hit against the observed
+starting damage, including healing before the first AI hit, and reject an unexplained disappearance.
+
+```powershell
+python -m unittest stand.test_combat.CombatRunner -v
+$env:CIV5_COMBAT_REAL = '1'
+$env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_combat.RealCombat -v
+```
+
+Real checks run serially: three fresh batch runs, three fresh sessions, rejected commands followed by
+the valid fixture, and full-versus-final-only observation. Two fixed death controls cover a second
+melee attack on turn 29 and movement after promotion on turn 30 followed by lethal ranged attacks.
+Commands for the dead unit must be rejected without changing accepted state, after which a valid
+checkpoint and clean close must still work. Every combat event remains in repeatability comparisons,
+including earlier AI callbacks. Original-client conformance remains `NOT_CHECKED` without a reference.
+
 ## Artifacts
 
 The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize

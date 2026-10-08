@@ -155,7 +155,7 @@ def read_experiment(path):
         exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
         if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
             raise Refused(f'action {seq}: invalid seq/turn/player/unit')
-        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch', 'train', 'build'):
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch', 'train', 'build', 'attack', 'promote'):
             raise Refused(f'action {seq}: unknown phase/type')
         if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
             raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
@@ -163,20 +163,25 @@ def read_experiment(path):
         if turn is not None and c['turn'] != turn:
             raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
         turn = c['turn'] + (c['type'] == 'end_turn')
-        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch', 'train': 'x y unit_type', 'build': 'x y build'}.get(c['type'], ''), f'action {seq} params')
-        if c['type'] in ('move', 'skip', 'found', 'build'):
+        exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch', 'train': 'x y unit_type', 'build': 'x y build', 'attack': 'x y target_player target_unit', 'promote': 'promotion'}.get(c['type'], ''), f'action {seq} params')
+        if c['type'] in ('move', 'skip', 'found', 'build', 'attack', 'promote'):
             if c['unit'] < 0:
                 raise Refused(f'action {seq}: a concrete unit ID is required')
         elif c['unit'] != -1:
             raise Refused(f'action {seq}: unit must be -1')
-        if c['type'] in ('move', 'production', 'train', 'build') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
+        if c['type'] in ('move', 'production', 'train', 'build', 'attack') and any(type(c['params'][k]) is not int or c['params'][k] < 0 for k in ('x', 'y')):
             raise Refused(f'action {seq}: coordinates must be nonnegative integers')
-        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_'), ('unit_type', 'UNIT_'), ('build', 'BUILD_')):
+        for key, prefix in (('tech', 'TECH_'), ('building', 'BUILDING_'), ('branch', 'POLICY_BRANCH_'), ('unit_type', 'UNIT_'), ('build', 'BUILD_'), ('promotion', 'PROMOTION_')):
             if key in c['params'] and (not isinstance(c['params'][key], str) or len(c['params'][key]) > 96
                                        or not re.fullmatch(prefix + r'[A-Z0-9_]+', c['params'][key])):
                 raise Refused(f'action {seq}: {key} must be a {prefix} type string')
         if c['type'] == 'build' and c['params']['build'] != 'BUILD_FARM':
             raise Refused(f'action {seq}: build currently supports only BUILD_FARM')
+        if c['type'] == 'attack' and (type(c['params']['target_player']) is not int or not 0 <= c['params']['target_player'] < 64
+                or c['params']['target_player'] == c['player'] or type(c['params']['target_unit']) is not int or c['params']['target_unit'] < 0):
+            raise Refused(f'action {seq}: attack requires an explicit enemy player and concrete target unit')
+        if c['type'] == 'promote' and c['params']['promotion'] not in ('PROMOTION_SHOCK_1', 'PROMOTION_DRILL_1'):
+            raise Refused(f'action {seq}: promote supports only first-tier Shock or Drill')
         if c['type'] == 'checkpoint':
             name = c['params']['name']
             if not isinstance(name, str) or not re.fullmatch('[a-z0-9_]{1,48}', name) or name in names or name in ('loaded', 'post_load', 'after_command'):
@@ -204,7 +209,8 @@ def action_text(actions):
     lines = []
     for c in actions:
         p = c['params']
-        symbol = next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build') if k in p), '-')
+        symbol = (f'{p["target_player"]}:{p["target_unit"]}' if c['type'] == 'attack' else
+                  next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build', 'promotion') if k in p), '-'))
         lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), symbol)))
     return '\n'.join(lines) + '\n'
 
@@ -359,6 +365,101 @@ def validate_work(snapshot):
     if any(k in ('diagnostics', 'diagnostics.work') or k.startswith('diagnostics.work.') for k in missing):
         raise Refused('work has a declared coverage gap')
     return work
+
+
+def validate_combat_event(event):
+    exact_keys(event, 'seq turn phase type attacker defender plot ranged attacker_advances defender_retaliates attacker_inflicts defender_inflicts attacker_before_damage defender_before_damage attacker_final_damage defender_final_damage', 'combat event')
+    if (type(event['seq']) is not int or event['seq'] <= 0 or type(event['turn']) is not int or event['turn'] < 0
+            or event['phase'] != 'engine_callback' or event['type'] != 'combat'
+            or any(type(event[k]) is not bool for k in ('ranged', 'attacker_advances', 'defender_retaliates'))
+            or any(type(event[k]) is not int or event[k] < 0 for k in
+                   ('attacker_inflicts', 'defender_inflicts', 'attacker_final_damage', 'defender_final_damage'))):
+        raise Refused('combat event: invalid sequence, context, flags or damage')
+    for key in ('attacker', 'defender'):
+        party = event[key]
+        exact_keys(party, 'kind player id', f'combat {key}')
+        if (party['kind'] not in ('unit', 'city') or type(party['player']) is not int or not 0 <= party['player'] < 64
+                or type(party['id']) is not int or party['id'] < 0):
+            raise Refused(f'combat {key}: invalid identity')
+        damage = event[key + '_before_damage']
+        if damage is None and party['kind'] == 'city':
+            continue
+        if type(damage) is not int or damage < 0:
+            raise Refused(f'combat {key}: missing observed damage before combat')
+    exact_keys(event['plot'], 'x y', 'combat plot')
+    if any(type(event['plot'][k]) is not int or event['plot'][k] < 0 for k in ('x', 'y')):
+        raise Refused('combat event: invalid plot coordinates')
+
+
+def validate_combat(snapshot):
+    """Bounded combat observation; every living root unit must have complete combat feedback."""
+    combat = snapdiff.get_path(snapshot, 'diagnostics.combat')
+    exact_keys(combat, 'version promotion_types units events last_event', 'diagnostics.combat')
+    if (type(combat['version']) is not int or combat['version'] != 1
+            or not isinstance(combat['promotion_types'], list) or not isinstance(combat['units'], list)):
+        raise Refused('combat requires version 1, promotion metadata and unit lists')
+    types, promotion_ids = set(), set()
+    for promotion in combat['promotion_types']:
+        exact_keys(promotion, 'id type', 'combat promotion type')
+        if (type(promotion['id']) is not int or promotion['id'] < 0 or promotion['id'] in promotion_ids
+                or promotion['type'] not in ('PROMOTION_SHOCK_1', 'PROMOTION_DRILL_1') or promotion['type'] in types):
+            raise Refused('combat promotion: invalid or duplicate identity')
+        types.add(promotion['type'])
+        promotion_ids.add(promotion['id'])
+    if types != {'PROMOTION_SHOCK_1', 'PROMOTION_DRILL_1'}:
+        raise Refused('combat requires both supported promotion identities')
+    units = {}
+    for unit in combat['units']:
+        exact_keys(unit, 'player id max_hp experience100 level promotion_ready in_combat promotions', 'combat unit')
+        if (any(type(unit[k]) is not int for k in ('player', 'id', 'max_hp', 'experience100', 'level'))
+                or not 0 <= unit['player'] < 64 or unit['id'] < 0 or unit['max_hp'] <= 0
+                or unit['experience100'] < 0 or unit['level'] < 1
+                or any(type(unit[k]) is not bool for k in ('promotion_ready', 'in_combat'))
+                or not isinstance(unit['promotions'], list)
+                or any(type(p) is not int or p < 0 for p in unit['promotions'])
+                or len(set(unit['promotions'])) != len(unit['promotions'])
+                or (unit['player'], unit['id']) in units):
+            raise Refused('combat unit: invalid, missing or duplicate state')
+        units[unit['player'], unit['id']] = unit
+    players = snapshot.get('players')
+    if not isinstance(players, list):
+        raise Refused('combat requires the root player/unit lists')
+    roots, ids = {}, set()
+    for player in players:
+        if (not isinstance(player, dict) or type(player.get('id')) is not int or not 0 <= player['id'] < 64
+                or player['id'] in ids):
+            raise Refused('combat root players: invalid or duplicate identity')
+        ids.add(player['id'])
+        for identity, unit in player_entities(snapshot, player['id'], 'units').items():
+            if any(type(unit.get(k)) is not int or unit[k] < 0 for k in ('damage', 'moves', 'x', 'y')):
+                raise Refused('combat root unit: missing or invalid damage, moves or position')
+            roots[player['id'], identity] = unit
+    if roots.keys() != units.keys():
+        raise Refused('combat unit coverage does not match the living root units')
+    if any(roots[key]['damage'] >= unit['max_hp'] for key, unit in units.items()):
+        raise Refused('combat living unit damage reaches its maximum health')
+    if not isinstance(combat['events'], list):
+        raise Refused('combat requires an explicit ordered event history')
+    event_turn = -1
+    for seq, event in enumerate(combat['events'], 1):
+        validate_combat_event(event)
+        if event['seq'] != seq or event['turn'] < event_turn:
+            raise Refused('combat event history omitted or reordered a callback')
+        event_turn = event['turn']
+    if combat['last_event'] is not None:
+        validate_combat_event(combat['last_event'])
+    if combat['last_event'] != (combat['events'][-1] if combat['events'] else None):
+        raise Refused('combat last_event disagrees with its complete event history')
+    missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
+    if not isinstance(missing, dict) or any(not isinstance(k, str) for k in missing):
+        raise Refused('combat requires explicit coverage.missing')
+    observed = snapdiff.get_path(snapshot, 'diagnostics.coverage.observed')
+    if (not isinstance(observed, list) or any(not isinstance(k, str) for k in observed)
+            or 'diagnostics.combat' not in observed or any(not isinstance(v, str) or not v for v in missing.values())):
+        raise Refused('combat requires explicit observed coverage and missing-field reasons')
+    if any(k in ('diagnostics', 'diagnostics.combat') or k.startswith('diagnostics.combat.') for k in missing):
+        raise Refused('combat has a declared coverage gap')
+    return combat
 
 
 def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
@@ -641,6 +742,185 @@ def check_worker_effects(run_dir, exp, *, yield_delta):
         raise Refused('worker smoke did not complete an unpillaged farm')
 
 
+def read_combat_events(run_dir):
+    with open(os.path.join(run_dir, 'combat.jsonl'), encoding='utf-8') as f:
+        lines = list(f)
+    if any(not line.endswith('\n') for line in lines):
+        raise Refused('truncated combat journal entry')
+    events = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
+    turn = -1
+    for seq, event in enumerate(events, 1):
+        validate_combat_event(event)
+        if event['seq'] != seq or event['turn'] < turn:
+            raise Refused('combat journal sequence/turn regressed or omitted an event')
+        turn = event['turn']
+    return events
+
+
+def check_combat_turn(before, after):
+    """Reconcile human units across one turn's observed combat, including every hit before a death."""
+    old, new = validate_combat(before), validate_combat(after)
+    if after['turn'] != before['turn'] + 1 or after['active_player'] != before['active_player']:
+        raise Refused('combat turn requires consecutive boundaries for the same human player')
+    if new['events'][:len(old['events'])] != old['events']:
+        raise Refused('combat turn rewrote its earlier callbacks')
+    events = new['events'][len(old['events']):]
+    player = before['active_player']
+    old_units = {u['id']: u for u in old['units'] if u['player'] == player}
+    new_units = {u['id']: u for u in new['units'] if u['player'] == player}
+    before_roots, after_roots = (player_entities(s, player, 'units') for s in (before, after))
+    for identity, unit in old_units.items():
+        damage, hit = before_roots[identity]['damage'], False
+        for event in events:
+            for side, incoming in (('attacker', 'defender_inflicts'), ('defender', 'attacker_inflicts')):
+                if event[side] != dict(kind='unit', player=player, id=identity):
+                    continue
+                observed = event[side + '_before_damage']
+                if (event['turn'] != before['turn'] or damage >= unit['max_hp']
+                        or observed != damage and (hit or observed > damage)):
+                    raise Refused('combat turn has a missing hit, revived unit or inconsistent observed starting damage')
+                # A skipped unit may heal before its first AI hit. Read the callback getter, never infer it.
+                damage = observed
+                if side == 'attacker' and event['ranged']:
+                    if event['defender_inflicts'] != 0:
+                        raise Refused('ranged combat unexpectedly retaliated')
+                else:
+                    damage += event[incoming]
+                    if damage != event[side + '_final_damage']:
+                        raise Refused('combat turn callback damage does not account for the observed hit')
+                hit = True
+        root, retained = after_roots.get(identity), new_units.get(identity)
+        if damage >= unit['max_hp']:
+            if root is not None or retained is not None:
+                raise Refused('combat turn retained a lethally damaged unit')
+        elif (root is None or retained is None or retained['in_combat']
+                or retained['max_hp'] != unit['max_hp'] or retained['experience100'] < unit['experience100']
+                or root['type'] != before_roots[identity]['type']
+                or (root['damage'] != damage if hit else root['damage'] > damage)):
+            raise Refused('combat turn lost a survivor or disagrees with its observed damage/experience')
+
+
+def check_combat_effects(run_dir, exp, *, promotion_heal):
+    """Match each declared attack to its callback and resolved state, then prove the earned promotion."""
+    checkpoints = {c['params']['name']: c for c in exp['actions'] if c['type'] == 'checkpoint'}
+    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
+                 for name in ('initial', *checkpoints, 'final')}
+    combat = {name: validate_combat(snapshot) for name, snapshot in snapshots.items()}
+    metadata = combat['initial']['promotion_types']
+    if any(value['promotion_types'] != metadata for value in combat.values()):
+        raise Refused('combat promotion metadata changed')
+    events = read_combat_events(run_dir)
+    previous_seq = 0
+    for name, value in combat.items():
+        event = value['last_event']
+        seq = event['seq'] if event is not None else 0
+        if value['events'] != events[:seq]:
+            raise Refused(f'{name}: combat event history disagrees with the journal prefix')
+        if seq < previous_seq or seq > len(events) or seq and (event != events[seq - 1] or event['turn'] > snapshots[name]['turn']):
+            raise Refused(f'{name}: last combat event does not match its chronological journal')
+        if seq < len(events) and events[seq]['turn'] < snapshots[name]['turn']:
+            raise Refused(f'{name}: last combat event omits a callback from an earlier turn')
+        previous_seq = seq
+    if previous_seq != len(events):
+        raise Refused('final combat event omits a journal entry')
+    previous = snapshots['initial']
+    for name in checkpoints:
+        current = snapshots[name]
+        if current['turn'] > previous['turn']:
+            check_combat_turn(previous, current)
+        previous = current
+    difference = snapdiff.first_diff(snapshots[next(reversed(checkpoints))], snapshots['final'])
+    if difference:
+        raise Refused('close changed the last combat checkpoint: ' + snapdiff.describe(difference))
+    attacks = [c for c in exp['actions'] if c['type'] == 'attack']
+    promotions = [c for c in exp['actions'] if c['type'] == 'promote']
+    if not attacks or len(promotions) != 1:
+        raise Refused('combat smoke requires explicit attacks and exactly one earned promotion')
+    xp_gained = False
+    for action in [c for c in exp['actions'] if c['type'] in ('attack', 'promote')]:
+        index = action['seq'] - 1
+        if index < 1 or index + 1 >= len(exp['actions']):
+            raise Refused('combat action requires adjacent effect checkpoints')
+        adjacent = (exp['actions'][index - 1], exp['actions'][index + 1])
+        if any(c['type'] != 'checkpoint' or c['turn'] != action['turn'] or c['player'] != action['player'] for c in adjacent):
+            raise Refused('combat action requires adjacent same-turn effect checkpoints')
+        before_name, after_name = (c['params']['name'] for c in adjacent)
+        before, after = snapshots[before_name], snapshots[after_name]
+        if any(state.get('turn') != action['turn'] or state.get('active_player') != action['player'] for state in (before, after)):
+            raise Refused('combat checkpoints disagree with action turn/player')
+        before_units = {(u['player'], u['id']): u for u in combat[before_name]['units']}
+        after_units = {(u['player'], u['id']): u for u in combat[after_name]['units']}
+        actor = (action['player'], action['unit'])
+        old = before_units.get(actor)
+        if old is None or old['in_combat']:
+            raise Refused(f'{before_name}: acting unit missing or still in combat')
+        old_root = player_entities(before, actor[0], 'units')[actor[1]]
+        old_event, event = combat[before_name]['last_event'], combat[after_name]['last_event']
+        if action['type'] == 'promote':
+            promotion_id, = [p['id'] for p in metadata if p['type'] == action['params']['promotion']]
+            new = after_units.get(actor)
+            root = player_entities(after, actor[0], 'units').get(actor[1])
+            if (not old['promotion_ready'] or promotion_id in old['promotions'] or new is None or root is None
+                    or new['in_combat'] or new['level'] != old['level'] + 1 or new['experience100'] != old['experience100']
+                    or new['max_hp'] != old['max_hp'] or set(new['promotions']) != set(old['promotions']) | {promotion_id}
+                    or event != old_event):
+                raise Refused(f'{after_name}: promotion lacks exactly one earned ownership/level effect')
+            if (any(root[k] != old_root[k] for k in ('x', 'y', 'moves', 'type'))
+                    or root['damage'] != max(0, old_root['damage'] - promotion_heal)):
+                raise Refused(f'{after_name}: promotion changed position/movement or has the wrong observed heal')
+            for name, checkpoint in checkpoints.items():
+                if checkpoint['seq'] > action['seq']:
+                    retained = next((u for u in combat[name]['units'] if (u['player'], u['id']) == actor), None)
+                    if retained is None or not set(new['promotions']) <= set(retained['promotions']) or retained['level'] < new['level']:
+                        raise Refused(f'{name}: earned promotion or its unit disappeared')
+            continue
+        target = (action['params']['target_player'], action['params']['target_unit'])
+        defender = before_units.get(target)
+        target_root = player_entities(before, target[0], 'units').get(target[1])
+        if (defender is None or defender['in_combat'] or target_root is None or old_root['moves'] <= 0
+                or (target_root['x'], target_root['y']) != (action['params']['x'], action['params']['y'])):
+            raise Refused(f'{before_name}: attack requires a movable attacker and the exact live target')
+        teams = [snapdiff.get_path(before, f'diagnostics.ai.players[id={p}].team') for p in (actor[0], target[0])]
+        if any(type(team) is not int or team < 0 for team in teams):
+            raise Refused('attack team identity unavailable')
+        war_paths = [f'diagnostics.teams[id={a}].at_war[{b}]' for a, b in (teams, teams[::-1])]
+        if any(snapdiff.get_path(before, path) is not True for path in war_paths) or snapdiff.compare_required(after, before, war_paths):
+            raise Refused('attack requires existing war and must not declare war')
+        if (event is None or event['seq'] != (old_event['seq'] if old_event else 0) + 1
+                or event['turn'] != action['turn'] or event['ranged'] or event['attacker_inflicts'] <= 0
+                or event['attacker'] != dict(kind='unit', player=actor[0], id=actor[1])
+                or event['defender'] != dict(kind='unit', player=target[0], id=target[1])
+                or event['plot'] != dict(x=action['params']['x'], y=action['params']['y'])):
+            raise Refused(f'{after_name}: attack lacks its new exact melee combat event')
+        if not event['defender_retaliates'] and event['defender_inflicts'] != 0:
+            raise Refused(f'{after_name}: combat flags contradict retaliation')
+        for key, identity, old_unit, root_before, inflicted in (
+                ('attacker', actor, old, old_root, event['defender_inflicts']),
+                ('defender', target, defender, target_root, event['attacker_inflicts'])):
+            damage = event[key + '_final_damage']
+            if event[key + '_before_damage'] != root_before['damage'] or damage != event[key + '_before_damage'] + inflicted:
+                raise Refused(f'{after_name}: {key} callback damage does not account for inflicted damage')
+            new = after_units.get(identity)
+            root = player_entities(after, identity[0], 'units').get(identity[1])
+            if damage >= old_unit['max_hp']:
+                if new is not None or root is not None:
+                    raise Refused(f'{after_name}: lethally damaged {key} was not removed')
+                continue
+            if (new is None or root is None or new['in_combat'] or root['damage'] != damage
+                    or root['type'] != root_before['type'] or new['max_hp'] != old_unit['max_hp']
+                    or new['level'] != old_unit['level'] or new['promotions'] != old_unit['promotions']
+                    or new['experience100'] < old_unit['experience100']):
+                raise Refused(f'{after_name}: surviving {key} disagrees with resolved combat')
+            advances = key == 'attacker' and event['attacker_advances'] and event['defender_final_damage'] >= defender['max_hp']
+            expected_xy = (action['params']['x'], action['params']['y']) if advances else (root_before['x'], root_before['y'])
+            if (root['x'], root['y']) != expected_xy or key == 'attacker' and root['moves'] >= root_before['moves']:
+                raise Refused(f'{after_name}: attack did not spend movement or resolve the reported position')
+            if key == 'attacker':
+                xp_gained |= new['experience100'] > old_unit['experience100']
+    if not xp_gained:
+        raise Refused('combat smoke gained no observed attacker experience')
+
+
 def prepare_experiment(a):
     a.experiment_data = None
     if a.session_client and not a.experiment:
@@ -702,16 +982,19 @@ def check_experiment_run(run_dir, exp):
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
     if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion',
-                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm'):
+                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm', 'tiny_map_combat_promotion'):
         try:
             policy = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
-            worker = exp['name'] == 'tiny_map_worker_farm'
-            check_city_effects(run_dir, exp, turns=29 if policy else 27 if worker else 5,
+            fighting = exp['name'] == 'tiny_map_combat_promotion'
+            worker = fighting or exp['name'] == 'tiny_map_worker_farm'
+            check_city_effects(run_dir, exp, turns=30 if fighting else 29 if policy else 27 if worker else 5,
                                require_completed=policy or worker)
             if policy:
                 check_policy_effects(run_dir, exp)
             if worker:
                 check_worker_effects(run_dir, exp, yield_delta=(1, 0, 0))
+            if fighting:
+                check_combat_effects(run_dir, exp, promotion_heal=10)
             if exp.get('intro_greeting', 'reject') != 'close':
                 raise Refused('city smoke requires an explicitly declared intro_greeting close policy')
             with open(os.path.join(run_dir, 'events.jsonl'), encoding='utf-8') as f:
@@ -1057,6 +1340,27 @@ def compare_snapshots(run_dirs, expected_names=(), first_diffs=None, *, expected
     return names, problems
 
 
+def compare_combat_journals(run_dirs, first_diffs=None):
+    """Compare every combat callback, including earlier AI events absent from final snapshots."""
+    problems, base = [], None
+    for directory in run_dirs:
+        try:
+            events = read_combat_events(directory)
+            if base is None:
+                base = events
+            else:
+                difference = snapdiff.first_diff(base, events)
+                if difference:
+                    problems.append(f'combat.jsonl run 1 vs {os.path.basename(directory)}: ' + snapdiff.describe(difference))
+                    for path in (run_dirs[0], directory):
+                        keep_first_diff(first_diffs, path, 'combat_repeatability', 'combat.jsonl', difference)
+        except (OSError, ValueError, Refused) as error:
+            problems.append(f'combat.jsonl in {directory}: {error}')
+            keep_first_diff(first_diffs, directory, 'combat_repeatability', 'combat.jsonl',
+                            ('<file>', 'missing or invalid journal', 'complete ordered combat journal'), str(error))
+    return problems
+
+
 def assess(a, records, repeat_problems, first_diffs=None):
     """Persist the four independent claims; execution PASS never implies conformance."""
     exp = a.experiment_data
@@ -1203,6 +1507,11 @@ def main(argv=None):
             print(f'snapshots agree: {", ".join(names)} x {len(records)} runs')
         elif not names:
             print('no snapshots to compare')
+        if a.experiment_data and any(c['type'] == 'attack' for c in a.experiment_data['actions']):
+            combat_problems = compare_combat_journals([r['run_dir'] for r in records], first_diffs)
+            for p in combat_problems:
+                print(f'COMBAT DIFF {p}')
+            problems += combat_problems
         ok = ok and not problems
     summary = assess(a, records, problems, first_diffs)
     ok = ok and summary['conformance']['status'] != 'FAIL' and summary['trace_repeatability']['status'] != 'FAIL'
