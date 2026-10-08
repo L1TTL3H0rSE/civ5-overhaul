@@ -1,4 +1,61 @@
-# P2.5 fifty-turn development, 2026-10-08 (current run)
+# P2.6 player observation and final regressions, 2026-10-08 (current run)
+
+The same279-command,50-turn world now runs with separate version1 observations for players0/1.
+Rust resolves actions from that player's DTO; full debug state only verifies the effects afterward.
+Requested missing or malformed observations fail before dispatch. The old explicit `debug_control`
+mode remains for save/Austria regression; it is not described as fog-safe player input.
+Pins and compact proof: [p26-observation.json](../stand/evidence/p26-observation.json).
+
+Three fresh batch and three Rust processes agree at every common checkpoint. Each batch emits92
+world checkpoints and184 player observations; each Rust session emits371 and742 respectively.
+The same living foreign units enter and leave visibility:4 identities for viewer0 and11 for viewer1.
+Reversing viewer order0,1 ->1,0 preserves the world/RNG, both callback journals and each player's view.
+A final-only debug control also agrees. No active-player switch is used to read a different view.
+
+Three fresh resource probes use a separate pinned map: visible Iron(4,3) is hidden until the required
+technology, Wheat(4,4) is visible with known Agriculture, and unexplored Iron(14,7) is omitted.
+The view uses team-revealed caches under fog and additionally checks invisibility/cargo for foreign
+units. Audit files independently assemble getter evidence but share underlying VP getters: they are
+verification artifacts, not an independent engine or player context. Live cargo/invisible-unit
+fixtures remain NOT_OBSERVED. AI-own economy has strict scope/identity/research checks, not a second
+independent full economy projection. Debug/observer teams, hidden-nationality metadata and arbitrary
+save loading are explicitly unsupported in observation mode; there is no broad fallback.
+
+Lead checks:117 pure tests plus the new Path-metadata regression,49 legacy Rust fake and10 observation
+fake tests PASS. Three real observation methods PASS (the resource method reran after a JSON-evidence
+serialization repair). Final regressions:23 stock P0/P1/session/city,13 private-DLL P0/P1,6 policy/Worker,
+4 combat and1 two-city rejection method PASS, zero SKIP. Fault-injection tests correctly expect
+engine failure/crash/timeout; they are not successful gameplay. Austria again passes3 batch +3 Rust
+required projections/traces, while all3 reverse controls fail conformance as expected. No new original
+client process ran in this package; those references are the existing independent P1.5 captures.
+
+Two failures discovered during verification remain preserved. The first resource probe passed its
+game assertions but failed writing a Path into JSON; `file_info` now serializes filesystem paths and
+has a focused existing/missing-file check. Older combat scenarios with no city damage lacked a journal;
+the host now creates an explicit empty journal before DLL initialization. Missing files still fail
+the assessor; all4 real combat methods passed after repair. The first audit also exposed Lua's integer
+fourth argument for `IsInvisible`; the final audit passes1, matching the native default cargo check.
+
+Both isolated agents reviewed the integrated observation contracts, getters, runtime and stand;
+their earlier identity/observer-team findings are fixed. `snapdiff.py` is unchanged since P2.1,
+with no added volatile exclusions. Engine37 implemented/29 no-op/189 unsupported; UI32/18/98, script11.
+Narrow animation/message no-ops added during the package have source-specific justifications.
+Dependencies remain unchanged. No installed game/configuration writes, Vox integration, LLM/API,
+push or merge. Execution/repeatability PASS for the private-DLL scenarios; new original-client
+conformance NOT_CHECKED, full Austria conformance still PARTIAL. The longer stock policy control
+reproduces a map-byte repeatability failure already at the initial snapshot: all6 engine executions
+PASS, batch repeatability FAIL;2 of3 test methods PASS and1 FAIL. The same private-DLL policy scenario
+passes above. The shorter stock regression passing does not close this defect.
+
+```powershell
+$env:CIV5_SESSION_DLL='C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll'
+$env:CIV5_OBSERVATION_REAL='1'
+python -m unittest stand.test_observation.RealObservation -v
+```
+
+---
+
+# P2.5 fifty-turn development, 2026-10-08 (previous run)
 
 The fixed279-command scenario now develops two cities through50 turns in both batch and Rust.
 Monument completes13, Worker1020 is born29, Farm completes36, Settler1030 is born43 and founds

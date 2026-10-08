@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "milestone": "P2.6",
+  "date_local": "2026-10-08",
+  "baseline": "db3c1fb",
+  "code_sha": "5f9487be03a295f26a10c5f8b320967f9c1eb809",
+  "vp_source": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+  "files": {
+    "host/out/civ5host.exe": "c546cbd3b9002182e14c61b789f235f10fb16a860113f679d5575e0b594dab3e",
+    "host/out/civ5host.pdb": "a7f3381828a91752c70fb259b0ccfad06c9ad07374343ca3522bb34e0868870c",
+    "runtime/target/debug/civ5-runtime.exe": "4e5aa817feced27a2cb4c13961f12241952d16cad8835d934b1a4479031ef177",
+    "host/fixtures/tiny_hill_capitals.lua": "a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19",
+    "host/fixtures/tiny_observation_resources.lua": "b6606de2cc10d4b81b5790927fca8eee7b8c31061078e29dd062c9d4f52fbe29",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.pdb": "275c292474474965eafabef2200f3a2e3d0343984d77b587f2f52cf2cbf28187",
+    "stand/scenarios/tiny_hill_two_city_fifty_turns.json": "cfd2b351f31fb0f44a9da044d36dfa3ad5081063a4d30320748d7ce257cbc0b3"
+  },
+  "build_defines": [
+    "FXS_IS_DLL",
+    "WIN32",
+    "_WINDOWS",
+    "EXTERNAL_PAUSING",
+    "FINAL_RELEASE",
+    "_CRT_SECURE_NO_WARNINGS",
+    "STRONG_ASSUMPTIONS",
+    "NDEBUG",
+    "VPRELEASE_ERRORMSG",
+    "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+  ],
+  "observation": {
+    "version": 1,
+    "players": [
+      0,
+      1
+    ],
+    "batch": {
+      "runs": [
+        "stand/runs/20261008-010138-tiny_hill_two_city_fifty_turns-1",
+        "stand/runs/20261008-010138-tiny_hill_two_city_fifty_turns-2",
+        "stand/runs/20261008-010138-tiny_hill_two_city_fifty_turns-3"
+      ],
+      "pids": [
+        16440,
+        10048,
+        9516
+      ],
+      "code": {
+        "head": "1a474a0eb125345ca0018751e2cadd6a20291f71",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "snapshots_per_run": 92,
+      "observations_per_run": 184,
+      "commands_sha256": "b837028ed6889fa3cc594ac9c02862c4f8e6b10018e22babff058e4f07554397",
+      "combat_sha256": "192a5a53ee095461056ad0dd62ed41f8d2fbf8584086fc0594b572d85ecbe086",
+      "city_damage_sha256": "5de9b02d93ce149aed0c91875c17fee9cd6cd290d72ef20c1cec6abfbd086cfd"
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-1",
+        "stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-2",
+        "stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-3"
+      ],
+      "pids": [
+        39068,
+        31496,
+        2892
+      ],
+      "code": {
+        "head": "1a474a0eb125345ca0018751e2cadd6a20291f71",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "snapshots_per_run": 371,
+      "observations_per_run": 742,
+      "commands_sha256": "b837028ed6889fa3cc594ac9c02862c4f8e6b10018e22babff058e4f07554397",
+      "combat_sha256": "192a5a53ee095461056ad0dd62ed41f8d2fbf8584086fc0594b572d85ecbe086",
+      "city_damage_sha256": "5de9b02d93ce149aed0c91875c17fee9cd6cd290d72ef20c1cec6abfbd086cfd"
+    },
+    "visibility": [
+      {
+        "viewer": 0,
+        "living_enter_exit_identities": 4,
+        "first_enter": {
+          "viewer": 0,
+          "player": 1,
+          "unit": 1006,
+          "before": "snap_turn_3.json",
+          "after": "snap_turn_4.json",
+          "direction": "enter",
+          "alive_both": true
+        },
+        "first_exit": {
+          "viewer": 0,
+          "player": 1,
+          "unit": 1006,
+          "before": "snap_turn_6.json",
+          "after": "snap_turn_7.json",
+          "direction": "exit",
+          "alive_both": true
+        }
+      },
+      {
+        "viewer": 1,
+        "living_enter_exit_identities": 11,
+        "first_enter": {
+          "viewer": 1,
+          "player": 0,
+          "unit": 1002,
+          "before": "snap_turn_3.json",
+          "after": "snap_turn_4.json",
+          "direction": "enter",
+          "alive_both": true
+        },
+        "first_exit": {
+          "viewer": 1,
+          "player": 0,
+          "unit": 1002,
+          "before": "snap_turn_5.json",
+          "after": "snap_turn_6.json",
+          "direction": "exit",
+          "alive_both": true
+        }
+      }
+    ]
+  },
+  "controls": {
+    "debug-control": {
+      "run": "stand/runs/test-session-observation-debug-control",
+      "result_sha256": "0770cd6a2d8ff022fead89e5ad94b4ffc809bc4b6b7740854a3c99f644324578",
+      "world_rng_and_journals_match": true
+    },
+    "forward": {
+      "run": "stand/runs/test-session-observation-forward",
+      "result_sha256": "41239ee81b5b5eb63e1ebd30758e5148fd7347dfbf159a7a04cdbf5cc8837685",
+      "world_rng_and_journals_match": true
+    },
+    "reverse": {
+      "run": "stand/runs/test-session-observation-reverse",
+      "result_sha256": "9f033881bb8dcd0406a863e47864c6357ced1ee9413c644a55abe363e6957a1f",
+      "world_rng_and_journals_match": true
+    }
+  },
+  "resources": {
+    "runs": [
+      {
+        "run": "stand/runs/test-session-observation-resources-1.2",
+        "proof_sha256": "edb19ab3bbbe9c92c644250c9f1aab132e8d6e44437e126cb789b34156d5d5bd",
+        "runtime_database_sha256": "ec35fd45b071f5b635b4f17ad4370b504b66ffcdd4f8cf81fd65d199e594852b"
+      },
+      {
+        "run": "stand/runs/test-session-observation-resources-2",
+        "proof_sha256": "85b204fa48efc27bfbfb814430d7c5459ceec1f98da048985e4651cb439e19b2",
+        "runtime_database_sha256": "ec35fd45b071f5b635b4f17ad4370b504b66ffcdd4f8cf81fd65d199e594852b"
+      },
+      {
+        "run": "stand/runs/test-session-observation-resources-3",
+        "proof_sha256": "666f35bb6bc4a4cfffc1d3f0ecc0d9d5b84e3b62db844226b7e4395730d6b0e3",
+        "runtime_database_sha256": "ec35fd45b071f5b635b4f17ad4370b504b66ffcdd4f8cf81fd65d199e594852b"
+      }
+    ],
+    "iron": {
+      "x": 4,
+      "y": 3,
+      "raw": 0,
+      "observed": -1,
+      "tech_known": false
+    },
+    "wheat": {
+      "x": 4,
+      "y": 4,
+      "raw": 6,
+      "observed": 6,
+      "tech_known": true
+    },
+    "unexplored_iron": {
+      "x": 14,
+      "y": 7,
+      "raw": 0,
+      "plot_omitted": true
+    }
+  },
+  "tests": {
+    "pure": {
+      "count": 117,
+      "status": "PASS",
+      "log": "host/work/p26-baseline/pure-all.log"
+    },
+    "file_metadata_regression": {
+      "count": 1,
+      "status": "PASS",
+      "test": "stand.test_stand.RunnerOnFakeHost.test_file_info_accepts_paths_in_json_evidence"
+    },
+    "rust_fake": {
+      "count": 49,
+      "status": "PASS",
+      "log": "host/work/p26-baseline/rust-tests.log"
+    },
+    "rust_observation_fake": {
+      "count": 10,
+      "status": "PASS",
+      "log": "host/work/p26-baseline/rust-observation-tests.log"
+    },
+    "real_observation": {
+      "count": 3,
+      "status": "PASS after resource-proof serialization repair",
+      "original_log": "host/work/p26-baseline/real-observation.log",
+      "resource_rerun": "host/work/p26-baseline/resources-reviewed.log"
+    },
+    "real_combat": {
+      "count": 4,
+      "status": "PASS",
+      "log": "host/work/p26-baseline/combat-reviewed.log"
+    },
+    "regressions": {
+      "austria": {
+        "exit": 0,
+        "seconds": 43.426
+      },
+      "legacy-stock": {
+        "exit": 0,
+        "seconds": 187.55
+      },
+      "p0p1-final": {
+        "exit": 0,
+        "seconds": 74.689
+      },
+      "policy-work-final": {
+        "exit": 0,
+        "seconds": 183.613
+      },
+      "development-negative-final": {
+        "exit": 0,
+        "seconds": 30.186
+      }
+    },
+    "stock_legacy": {
+      "count": 23,
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    "stock_policy": {
+      "count": 3,
+      "failures": [
+        "test_completion_repeats_and_batch_session_match (stand.test_policy.RealPolicy.test_completion_repeats_and_batch_session_match)"
+      ],
+      "errors": [],
+      "skipped": [],
+      "log": "host/work/p26-baseline/policy-stock.log",
+      "batch": {
+        "runs": [
+          "stand/runs/20261008-012036-tiny_map_policy_completion-1",
+          "stand/runs/20261008-012036-tiny_map_policy_completion-2",
+          "stand/runs/20261008-012036-tiny_map_policy_completion-3"
+        ],
+        "pids": [
+          30080,
+          7772,
+          30176
+        ],
+        "code": {
+          "head": "5f9487be03a295f26a10c5f8b320967f9c1eb809",
+          "dirty": false
+        },
+        "execution": {
+          "status": "PASS",
+          "runs": 3
+        },
+        "repeatability": {
+          "status": "FAIL",
+          "problems": [
+            "snap_after_choices.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"07fefeb06f6bde91\"",
+            "snap_after_command.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"6712a7d4b642eefc\"",
+            "snap_after_found.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a500c5864104e881\" != \"07fefeb06f6bde91\"",
+            "snap_after_policy.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"2a96ec313853bc8c\" != \"3c8d4004f0dc4f3c\"",
+            "snap_after_production_1.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"135e4528eba680bc\"",
+            "snap_after_research_1.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"e6e66ac1c7878b08\"",
+            "snap_after_research_2.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"659f5c372db59f98\"",
+            "snap_before_policy.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"a0e8693e430d508f\"",
+            "snap_final.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"6712a7d4b642eefc\"",
+            "snap_initial.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"b009cac8f4ed92ba\" != \"e4d2496e25764c0a\"",
+            "snap_turn_1.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"f5c22be2d7dc3f1d\" != \"2d9d7358afe2fcad\"",
+            "snap_turn_10.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"e9448605f44332f8\" != \"e6e66ac1c7878b08\"",
+            "snap_turn_11.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"8b44367e414526d5\" != \"a5b79c5605cd0c05\"",
+            "snap_turn_12.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"ce96f3c402759c87\" != \"01456ff540124617\"",
+            "snap_turn_13.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"7f0232e353f7fcbb\" != \"4cd126b7e147e18b\"",
+            "snap_turn_14.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"1aa8c7a6ac14caa1\" != \"4212708d193bc351\"",
+            "snap_turn_15.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"cdee247166ffd7ca\" != \"3e8aff0d6a98909a\"",
+            "snap_turn_16.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"239df5bd71b828a4\" != \"8da9f42f644b22b4\"",
+            "snap_turn_17.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"9ca60b877f44abac\" != \"135e4528eba680bc\"",
+            "snap_turn_18.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"2dcaeb85d2439aec\" != \"e00f63a4d6e88a7c\"",
+            "snap_turn_19.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"f7c4c7cfad814271\" != \"10a4b56c6a8d7e41\"",
+            "snap_turn_2.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"2d0788854a74b541\" != \"667d91e6a26413b1\"",
+            "snap_turn_20.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"56387f83a0137aa8\" != \"659f5c372db59f98\"",
+            "snap_turn_21.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"f5c122e909e1bbb4\" != \"ee6c9f8cb0fc91a4\"",
+            "snap_turn_22.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"f6c69f96f1215304\" != \"cc733fe564bf1b94\"",
+            "snap_turn_23.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"1bfdfd8ae5c0d43c\" != \"afec9e538da8e4ec\"",
+            "snap_turn_24.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"896b93d4d49d4640\" != \"eaa54294a7a54650\"",
+            "snap_turn_25.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"5f0f20f2db23adf8\" != \"3f901a75d1267e08\"",
+            "snap_turn_26.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"d4161550245c5ef1\" != \"cae4f41b6ce04d01\"",
+            "snap_turn_27.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"decd628fdc52b559\" != \"6c13f4fc6facac09\"",
+            "snap_turn_28.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"0f5db8af68fcc59f\" != \"a0e8693e430d508f\"",
+            "snap_turn_29.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a5248012b17f6e6c\" != \"6712a7d4b642eefc\"",
+            "snap_turn_3.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"fc2dd151d0b5a92b\" != \"c8e3c7f1df201d9b\"",
+            "snap_turn_4.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"a23ba59ab31db880\" != \"6a6d03549a643870\"",
+            "snap_turn_5.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"dee3525e079810fc\" != \"60034025acf1370c\"",
+            "snap_turn_6.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"083d5a4353573040\" != \"0e5eee5fbac76c30\"",
+            "snap_turn_7.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"305702cd3efa32a6\" != \"6821e8ab1b593856\"",
+            "snap_turn_8.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"84e5dc4f521d74f0\" != \"47e239368f72f5c0\"",
+            "snap_turn_9.json run 1 vs 20261008-012036-tiny_map_policy_completion-2: state_hash.map: \"ff7b2fa8ccd8a581\" != \"5e80d95112668db1\""
+          ]
+        },
+        "conformance": {
+          "status": "NOT_CHECKED",
+          "required": false,
+          "problems": []
+        },
+        "snapshots_per_run": 39,
+        "observations_per_run": 0,
+        "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+        "combat_sha256": "3afe39fc1f258d85fadfec7120b062ed25e57461a59ece28d7791b0e4aac798d",
+        "city_damage_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "session": {
+        "runs": [
+          "stand/runs/20261008-012056-tiny_map_policy_completion-1",
+          "stand/runs/20261008-012056-tiny_map_policy_completion-2",
+          "stand/runs/20261008-012056-tiny_map_policy_completion-3"
+        ],
+        "pids": [
+          13336,
+          31348,
+          19568
+        ],
+        "code": {
+          "head": "5f9487be03a295f26a10c5f8b320967f9c1eb809",
+          "dirty": true
+        },
+        "execution": {
+          "status": "PASS",
+          "runs": 3
+        },
+        "repeatability": {
+          "status": "PASS",
+          "problems": []
+        },
+        "conformance": {
+          "status": "NOT_CHECKED",
+          "required": false,
+          "problems": []
+        },
+        "snapshots_per_run": 169,
+        "observations_per_run": 0,
+        "commands_sha256": "50bd7378a0fb08e43f9ee96b1ee2c7b7aa8678f36aec806f60e0518fd110ab8c",
+        "combat_sha256": "3afe39fc1f258d85fadfec7120b062ed25e57461a59ece28d7791b0e4aac798d",
+        "city_damage_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "first_observed_difference": [
+        "state_hash.map",
+        "b009cac8f4ed92ba",
+        "e4d2496e25764c0a"
+      ]
+    },
+    "skipped": 0
+  },
+  "austria": {
+    "batch": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011143-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011143-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011143-austria_skip_turn-3"
+      ]
+    },
+    "session": {
+      "exit": 0,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011156-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011156-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011156-austria_skip_turn-3"
+      ]
+    },
+    "reverse": {
+      "exit": 1,
+      "runs": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011210-austria_skip_turn-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011210-austria_skip_turn-2",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-011210-austria_skip_turn-3"
+      ]
+    }
+  },
+  "review": [
+    "Two isolated agents independently reviewed host/getters, runtime observation boundary and stand audit.",
+    "Exact foreign (owner,id) duplicates and observer-team contact bypass were corrected before final runs.",
+    "Stand agent reviewed file_info Path repair; Rust agent reviewed explicit empty city-damage journal."
+  ],
+  "preserved_failures": [
+    {
+      "log": "host/work/p26-baseline/combat-regression.log",
+      "reason": "Two methods failed: missing zero-event city_damage.jsonl; producer fixed, strict checker retained."
+    },
+    {
+      "log": "host/work/p26-baseline/real-observation.log",
+      "reason": "Resource test assertions passed but Path metadata could not serialize; helper fixed, three fresh sessions rerun."
+    },
+    {
+      "run": "stand/runs/test-session-observation-initial",
+      "reason": "Audit Lua IsInvisible fourth argument requires integer1, not booleantrue; fixed before final runs."
+    },
+    {
+      "log": "host/work/p26-baseline/policy-stock.log",
+      "reason": "Stock policy3 methods:2 PASS/1 FAIL; all six executions passed but batch repeatability fails state_hash.map already at initial. Stock legacy23 PASS does not close this defect."
+    }
+  ],
+  "limits": [
+    "Original-client conformance NOT_CHECKED for P2.3-P2.6; new diagnostic projection is not full engine equivalence.",
+    "Austria required projection/trace PASS against existing independent reference, reverse control FAIL; full conformance PARTIAL, no new original runs.",
+    "Audit and observation share underlying VP getters; audit is not an independent engine/reference.",
+    "AI own economy has strict identity/research/city checks but no independent complete AI economy projection.",
+    "Live cargo/invisible-unit fixture NOT_OBSERVED; getter source and synthetic omission checks only.",
+    "New games only; observer/debug/hidden-nationality data unsupported and explicitly refused.",
+    "Private plot-init DLL, separate hill/resource fixtures, no changed rules/seed or new broad volatile exclusions.",
+    "No installed game/configuration writes, Vox dependency, external LLM/API, push or merge."
+  ]
+}
