@@ -1,4 +1,54 @@
-# P2.4 combat/promotion, 2026-10-08 (current run)
+# P2.5 fifty-turn development, 2026-10-08 (current run)
+
+The fixed279-command scenario now develops two cities through50 turns in both batch and Rust.
+Monument completes13, Worker1020 is born29, Farm completes36, Settler1030 is born43 and founds
+Antium1032 at(7,3) on45. Tradition26 and Authority41 (`POLICY_HONOR`) are explicit choices.
+Warrior1002 kills a barbarian45, performs a defensive75-damage hit47 (not a kill), and earns
+Shock I48. Antium production grows125/250/375/500/625 on46..50. Pins, process identities,
+commands and compact proof: [p25-development.json](../stand/evidence/p25-development.json).
+
+This uses a separate map with both original starting plots made hills. Flat-map probes with the
+chosen production sequence exceeded the50-turn boundary; their outputs remain preserved. The two
+terrain differences and map hash are explicit. No game speed, seed or rules were adjusted, and
+the original tiny_map scenarios remain unchanged.
+
+Real city combat required `GameplayCityCombat` and `GameplayCitySetDamage` observations. The
+latter is called before the damage field is written, so the trace records old/new arguments and
+the actual getter; the next snapshot must prove application. Antium takes38 damage on46, then
+heals through29/20/11/2. Complete callback chains distinguish damage from healing between snapshots.
+The runtime also recognizes science after a verified kill with the Authority opener already owned:
+observed research increases300. It does not allow arbitrary same-turn progress or regressions.
+
+The previous continuation (`test-session-hill-development-extended.4`) remains an acceptance FAIL:
+Antium production500->125 on50. Barbarian theft is a source-supported candidate, but its exact
+call was not observed. The final script explicitly orders the defensive hit; it does not weaken
+production checks. Adding the city-damage trace alone preserved the earlier commands and retained
+projection across362 snapshots. The final full/final-only control also matches state/RNG and both
+callback journals.
+
+Lead verification: **3 real development methods PASS**, covering3 batch +3 Rust processes,
+continued rejected commands and observer control; **71 pure and49 Rust fake checks PASS**, no
+skips in these targeted runs. The earlier broad pure invocation separately skipped3 opt-in real
+methods, subsequently run above. Independent review found that same-turn intermediate city damage
+could be changed and restored without the stand noticing. The final assessor rejects that, damaged
+new cities, and unexplained same-turn maximum-HP changes. All6 recorded runs pass the corrected
+assessor. Host and runtime were independently reviewed by the two isolated agents.
+
+Execution/repeatability PASS; original-client conformance NOT_CHECKED. City capture and commanded
+city attacks remain outside this bounded proof. P2.4's previous P0/P1 checks and Austria's existing
+partial proof remain historical; the full regression pass is scheduled at the P2.6 boundary.
+Stock P2.2 map FAIL remains recorded. No broad exclusions, installed changes or Vox dependency.
+Local commits only. Continuing approved P2.6 player observation.
+
+```powershell
+$env:CIV5_DEVELOPMENT_REAL='1'
+$env:CIV5_SESSION_DLL='C:/Dev/_Personal/_Mods/civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_multi_city.RealDevelopment -v
+```
+
+---
+
+# P2.4 combat/promotion, 2026-10-08 (previous run)
 
 The fixed 150-action experiment now performs a real melee attack at27, follows the target,
 survives multiple AI attacks, and earns Shock I at30. Warrior1002 deals41 damage and receives18

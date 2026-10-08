@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "milestone": "P2.5",
+  "date_local": "2026-10-08",
+  "baseline": "003873b",
+  "code_sha": "c46d35e28a658a3616c06518f31eb6b44c1be6ff",
+  "files": {
+    "host/out/civ5host.exe": "88e2e50be2490d696cba4e0e9236a4771f6ec6976f77c95321e08e453f4c49d7",
+    "host/out/civ5host.pdb": "6888ad70be059b3d2a85da5bc1eb1db6259c9a97b6ece96a75b442ead801b88f",
+    "runtime/target/debug/civ5-runtime.exe": "d0e60870a00e80bb862fa0d1278edb081bbf77d7c880b831db804a6e5fca8ae6",
+    "host/fixtures/tiny_hill_capitals.lua": "a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19",
+    "host/work/modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "host/work/localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+    "../civ5-vp-runtime/clang-output/Release/CvGameCore_Expansion2.dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+    "stand/scenarios/tiny_hill_two_city_fifty_turns.json": "cfd2b351f31fb0f44a9da044d36dfa3ad5081063a4d30320748d7ce257cbc0b3"
+  },
+  "development": {
+    "batch": {
+      "runs": [
+        "stand/runs/20261008-004245-tiny_hill_two_city_fifty_turns-1",
+        "stand/runs/20261008-004245-tiny_hill_two_city_fifty_turns-2",
+        "stand/runs/20261008-004245-tiny_hill_two_city_fifty_turns-3"
+      ],
+      "pids": [
+        32792,
+        17652,
+        29776
+      ],
+      "code": {
+        "head": "fd8eab1434d4f6fdaa76bcbf9b8aea0dd837f383",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "b837028ed6889fa3cc594ac9c02862c4f8e6b10018e22babff058e4f07554397",
+      "combat_sha256": "192a5a53ee095461056ad0dd62ed41f8d2fbf8584086fc0594b572d85ecbe086",
+      "city_damage_sha256": "5de9b02d93ce149aed0c91875c17fee9cd6cd290d72ef20c1cec6abfbd086cfd",
+      "first_diff": null
+    },
+    "session": {
+      "runs": [
+        "stand/runs/20261008-004318-tiny_hill_two_city_fifty_turns-1",
+        "stand/runs/20261008-004318-tiny_hill_two_city_fifty_turns-2",
+        "stand/runs/20261008-004318-tiny_hill_two_city_fifty_turns-3"
+      ],
+      "pids": [
+        35932,
+        29192,
+        32724
+      ],
+      "code": {
+        "head": "fd8eab1434d4f6fdaa76bcbf9b8aea0dd837f383",
+        "dirty": false
+      },
+      "execution": {
+        "status": "PASS",
+        "runs": 3
+      },
+      "repeatability": {
+        "status": "PASS",
+        "problems": []
+      },
+      "conformance": {
+        "status": "NOT_CHECKED",
+        "required": false,
+        "problems": []
+      },
+      "commands_sha256": "b837028ed6889fa3cc594ac9c02862c4f8e6b10018e22babff058e4f07554397",
+      "combat_sha256": "192a5a53ee095461056ad0dd62ed41f8d2fbf8584086fc0594b572d85ecbe086",
+      "city_damage_sha256": "5de9b02d93ce149aed0c91875c17fee9cd6cd290d72ef20c1cec6abfbd086cfd",
+      "first_diff": null
+    }
+  },
+  "tests": {
+    "pure": {
+      "count": 71,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p25-baseline/pure-reviewed.log"
+    },
+    "rust_fake": {
+      "count": 49,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p25-baseline/rust-tests.log"
+    },
+    "real_development": {
+      "count": 3,
+      "status": "PASS",
+      "skipped": 0,
+      "log": "host/work/p25-baseline/real.log"
+    }
+  },
+  "controls": {
+    "development-rejections": {
+      "run": "stand/runs/test-session-development-rejections",
+      "result_sha256": "231c340175709c0cf5375c4f78bc468d961cb4a1e5a27c7746fed55d8ff4ff6c",
+      "final_sha256": "26cc060da0aea973cda518e35a9c7d00b26b696a05d68260e086ada34f821205",
+      "rejected": 26,
+      "rejections_sha256": "b4241dabe959a606c7c6ce016dfae14b21a35fc8858c9586730aa76ec1c79bdd"
+    },
+    "development-observer-full": {
+      "run": "stand/runs/test-session-development-observer-full",
+      "result_sha256": "15ff080e5affcab4f8681972b21c9c912951387c521f81b8c1384b4e2d06e66c",
+      "final_sha256": "4c6b27f20720135be48233f4f5ef05c4df61c5756ca52539733a1b8910ea9eef"
+    },
+    "development-observer-final": {
+      "run": "stand/runs/test-session-development-observer-final",
+      "result_sha256": "040d3ad4bb665193a50aba170ce1ae4f588022840ab0e0aef22f382b88f0b677",
+      "final_sha256": "3618910a0854261a860591cb59196bc30d2aed67a80eedc8d53d44882c6a41c4"
+    }
+  },
+  "observed": {
+    "commands": 279,
+    "turns": 50,
+    "monument_complete": 13,
+    "worker_born": 29,
+    "farm_complete": 36,
+    "settler_born": 43,
+    "second_city_founded": 45,
+    "second_city": {
+      "id": 1032,
+      "x": 7,
+      "y": 3
+    },
+    "policy_turns": [
+      26,
+      41
+    ],
+    "attacks": [
+      {
+        "turn": 45,
+        "target": 1017,
+        "inflicted": 111,
+        "lethal": true
+      },
+      {
+        "turn": 47,
+        "target": 1033,
+        "inflicted": 75,
+        "lethal": false
+      }
+    ],
+    "promotion_turn": 48,
+    "promotion": "PROMOTION_SHOCK_1",
+    "authority_kill_research100": 300,
+    "combat_events": 40,
+    "city_damage_changes": 5,
+    "city_damage": [
+      0,
+      38,
+      29,
+      20,
+      11,
+      2
+    ],
+    "second_city_production100": [
+      125,
+      250,
+      375,
+      500,
+      625
+    ]
+  },
+  "review": [
+    "Rust agent reviewed host callback/getter semantics and stand; found same-turn city HP false PASS, fixed c46d35e with negative tests.",
+    "Stand agent independently reviewed runtime c5a2959: no blockers.",
+    "Lead repeated 71 pure,49 fake,3 real methods (3 batch+3 session), and reapplied final assessor to all6 saved runs: PASS; log host/work/p25-baseline/reviewed-replay.log."
+  ],
+  "preserved_failures": [
+    {
+      "run": "stand/runs/test-session-hill-development-extended.4",
+      "status": "FAIL",
+      "reason": "Second city production100 falls500->125 at50; no regression waiver. Barbarian theft source is a candidate, exact theft callback not observed."
+    },
+    {
+      "log": "host/work/p25-baseline/city-trace-observer.log",
+      "status": "PASS",
+      "scope": "Same commands and retained projection across362 snapshots before/after adding city damage trace; existing missing fields stay unknown."
+    }
+  ],
+  "limits": [
+    "New hill fixture differs explicitly in two capital hill tiles; original tiny_map and stock pins unchanged.",
+    "Original-client conformance NOT_CHECKED. P1.5 Austria partial boundary and stock P2.2 map FAIL unchanged.",
+    "Bounded nonlethal city defense/healing, no city attacks/capture proof. Private plot-init DLL, no new VP patch.",
+    "Full diagnostics are not a player observation. No installed game, Vox Deorum, external services, dependencies, push or merge changed."
+  ]
+}
