@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "milestone": "P3.0",
+  "date_local": "2026-10-08",
+  "baseline": "cce455d",
+  "code_sha": "feda1ae6e2ce9d0c72f19ab8b299d990e07ea251",
+  "execution": "PASS",
+  "x86_link": "PASS",
+  "x64_compile": "PASS",
+  "x64_link": "BLOCKED",
+  "conformance": "NOT_CHECKED",
+  "probe": {
+    "run": "host/work/p30-final",
+    "result_sha256": "f82890d7dea5ab6d33bfee1574d5427f983770214695a12ce765d648c663190f",
+    "script_sha256": "7451c0538e1c2a84950e383ab27aa704cfb4603372e16c6903fa49984f71666e",
+    "source_sha256": "89db92346cdd17232606f82d4517bb62f49ddbd7ae22ecc965d44ce72dc381c2",
+    "compiler": "clang version 19.1.7",
+    "architectures": {
+      "x86": {
+        "object_machine": "I386",
+        "required_symbol": "__imp_?Execute@Connection@Database@@QBE_NAAVResults@2@PBDH@Z",
+        "link_exit": 0,
+        "import_dll": "CvGameDatabaseWin32Final Release.dll"
+      },
+      "x64": {
+        "object_machine": "AMD64",
+        "required_symbol": "__imp_?Execute@Connection@Database@@QEBA_NAEAVResults@2@PEBDH@Z",
+        "link_exit": 1,
+        "error": "lld-link: error: undefined symbol: __declspec(dllimport) public: bool __cdecl Database::Connection::Execute(class Database::Results &, char const *, int) const\n>>> referenced by C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p30-final\\x64.obj:(probe_db_execute)"
+      }
+    },
+    "headers": {
+      "CvGameDatabase.h": "ba6070827ec25b0299d62de65ae8b2096a9a4ade10306b0926d04916101b11a3",
+      "Database.h": "27ab8155d2c2a20e9cfe23e094542dbe53eb08a20b6a4bc0369d93b0d55a9b8e",
+      "DatabaseIO.h": "64fc70b25abb158a89c10967675cbaf9364c409d47facfb1eb2fa81e4a2b87f6",
+      "DatabaseResults.h": "455053d912951bf8cffb5dd8e6e9a9ac08dc21d1534d00436261bb3f9e25ba10",
+      "IDatabaseLogger.h": "0344100a49909772d54edd31a6e31f4cb9c2fc38876ecbeeb27b9475cabfc7b4",
+      "LuaExposures.h": "529a5ff7cc2b9da1cb0c5276b5e633c518c00784201b10431398d9d498905f34",
+      "ResultsCache.h": "26608cb2f6f88588a2b6e27bbfbea47fc62e2b382c09abd8b069aedce03c1553",
+      "XmlSerializer.h": "362bf51a9e9ca071946019af3400d8519ca8444107521b3a1c7df52cccb9adc4"
+    },
+    "negative_checks": {
+      "existing_output_refused_without_overwrite": true,
+      "missing_toolchain_execution_fails": true
+    }
+  },
+  "inventory": {
+    "vp_source": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+    "private_source": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+    "libraries": {
+      "CvGameCoreDLLUtil/lib/CvGameCoreDLLUtilWin32.lib": {
+        "sha256": "8660209ead4e9e7350194f17e7560b4fa1a99a648838923aa3ce36cfa54323e1",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 4
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 4
+        }
+      },
+      "CvGameDatabase/lib/CvGameDatabaseWin32.lib": {
+        "sha256": "a9b2a21a737dae526089300aa0da2fe568e6e5fbe033283b7749ea9e1c144779",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 3
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 3,
+          "COFF-import-file-i386": 135
+        }
+      },
+      "CvLocalization/lib/CvLocalizationWin32.lib": {
+        "sha256": "3b335758ed15ee2cfc0a6a2063066ba3a03f7493c2745a17cf9db52ec47bb7ad",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 3
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 3,
+          "COFF-import-file-i386": 100
+        }
+      },
+      "FirePlace/lib/FireWorksWin32.obj": {
+        "sha256": "b8bd8ad6b1a68037bc6524135417929f9accdb1c9fa3d96fd55c5fc5939d5157",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 33
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 33
+        }
+      },
+      "FirePlace/lib/FLuaWin32.lib": {
+        "sha256": "5eebc2eb9927f47573634a6f395bdcb8ef3355e0eb16d61a7990de9d3ba95c54",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 4
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 4
+        }
+      },
+      "ThirdPartyLibs/Lua51/lib/lua51_Win32.lib": {
+        "sha256": "9b33312f887574ddc207f043371ca32c5fd2a620671e4267b3c2465f133ac230",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 3
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 3,
+          "COFF-import-file-i386": 123
+        }
+      },
+      "CvWorldBuilderMap/lib/CvWorldBuilderMapWin32.obj": {
+        "sha256": "9e37c50b3a36e004efd9bf196b30737c7756dd55975e8edc5941ccf2b1619c40",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 5
+        },
+        "imports": [],
+        "private_copy_identical": true,
+        "formats": {
+          "COFF-i386": 5
+        }
+      }
+    },
+    "binaries": {
+      "host": {
+        "sha256": "c546cbd3b9002182e14c61b789f235f10fb16a860113f679d5575e0b594dab3e",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "KERNEL32.dll",
+          "MSVCR90.dll",
+          "MSVCP90.dll",
+          "USER32.dll",
+          "CvLocalizationWin32Final Release.dll",
+          "CvGameDatabaseWin32Final Release.dll",
+          "lua51_Win32.dll"
+        ],
+        "file": "civ5host.exe"
+      },
+      "VP": {
+        "sha256": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "MSVCR90.dll",
+          "lua51_Win32.dll",
+          "CvLocalizationWin32Final Release.dll",
+          "CvGameDatabaseWin32Final Release.dll",
+          "KERNEL32.dll",
+          "ole32.dll",
+          "WINMM.dll",
+          "ADVAPI32.dll",
+          "USER32.dll",
+          "MSVCP90.dll",
+          "dbghelp.dll",
+          "PSAPI.DLL"
+        ],
+        "file": "CvGameCore_Expansion2.dll"
+      },
+      "database": {
+        "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "KERNEL32.dll",
+          "lua51_Win32.dll",
+          "MSVCP90.dll",
+          "MSVCR90.dll"
+        ],
+        "file": "CvGameDatabaseWin32Final Release.dll"
+      },
+      "localization": {
+        "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "CvGameDatabaseWin32Final Release.dll",
+          "KERNEL32.dll",
+          "MSVCP90.dll",
+          "MSVCR90.dll"
+        ],
+        "file": "CvLocalizationWin32Final Release.dll"
+      },
+      "lua51": {
+        "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "KERNEL32.dll",
+          "MSVCR90.dll"
+        ],
+        "file": "lua51_Win32.dll"
+      },
+      "zlib": {
+        "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+        "machine_records": {
+          "IMAGE_FILE_MACHINE_I386": 1
+        },
+        "imports": [
+          "MSVCRT.dll",
+          "KERNEL32.dll"
+        ],
+        "file": "zlib1.dll"
+      }
+    },
+    "vp_link_response_sha256": "5b7d1a0d2f3daea35d6e0c109cf60f307aa444abbdf63c389245c21fb431b760"
+  },
+  "graph": {
+    "host_static": [
+      "CvGameCoreDLLUtilWin32.lib",
+      "FireWorksWin32.obj",
+      "FLuaWin32.lib"
+    ],
+    "host_delayed": [
+      "CvGameDatabaseWin32Final Release.dll",
+      "CvLocalizationWin32Final Release.dll",
+      "lua51_Win32.dll"
+    ],
+    "host_dynamic": [
+      "CvGameCore_Expansion2.dll",
+      "zlib1.dll"
+    ],
+    "vp_additional_static": [
+      "CvWorldBuilderMapWin32.obj"
+    ],
+    "database": [
+      "lua51_Win32.dll"
+    ],
+    "localization": [
+      "CvGameDatabaseWin32Final Release.dll"
+    ]
+  },
+  "review": [
+    "Rust agent inventoried actual imports, supplied archives, VP link response and selected the real Execute boundary.",
+    "Stand agent independently verified x86 import positive control, AMD64 undefined symbol, fresh-output and compile-failure guards.",
+    "Lead implemented and repeated the actual compile/link probe and both negative guards at its final path. No engine or DLL was loaded."
+  ],
+  "limits": [
+    "No SQL execution, database replacement, runtime integration or x64 simulation.",
+    "Supplied prebuilt inputs are i386; Lua is open source, its supplied build being x86 does not make Lua closed source.",
+    "FireWorks and WorldBuilder .obj paths contain archives; machine_records count full COFF headers, formats also include compact import members.",
+    "No replacement declarations, stubs, forced unresolved linking, downloaded dependencies, installed writes or Vox dependency."
+  ],
+  "next_task": "P3.1: a bounded native x64 Database::Connection/Results implementation for open-readonly, Execute, Step, typed row reads and close, compared with the existing x86 library on identical private DB copies; no full VP port."
+}

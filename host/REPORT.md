@@ -1,7 +1,49 @@
-# P2.6 player observation and final regressions, 2026-10-08 (current run)
+# P3.0 database ABI probe, 2026-10-08 (current run)
+
+The approved reserve is now executable: `python host/x64_probe.py --out host/work/p30-local-check`.
+Choose a new output directory each time. The probe compiles one function against the actual
+`CvGameDatabase.h` in both architectures, then links only the supplied database import library.
+It does not load the resulting DLL, open a database or run the engine. Reproduction, header/library
+hashes and actual binary inventory: [p30-x64.json](../stand/evidence/p30-x64.json).
+
+The x86 positive control links and imports `Database::Connection::Execute(Results&,const char*,int)`
+from the game's database DLL. The identical source compiles to AMD64, but x64 linking fails on
+`__imp_?Execute@Connection@Database@@QEBA_NAEAVResults@2@PEBDH@Z`. The supplied x86 import is
+`__imp_?Execute@Connection@Database@@QBE_NAAVResults@2@PBDH@Z`; its runtime DLL is also I386.
+No replacement declaration, stub or forced unresolved link hides this boundary. Probe execution
+PASS means the expected boundary was reproduced; x64 linking remains BLOCKED, not a working port.
+
+Actual host/VP linkage and PE imports give this bounded graph (VP source `dcb33a6`, LLVM19.1.7):
+
+| Consumer | Supplied boundary |
+|---|---|
+| Host and VP | Utility, FireWorks and FLua static inputs; database, localization and Lua DLL imports |
+| VP additionally | WorldBuilder archive |
+| Localization DLL | Database DLL |
+| Database DLL | Lua DLL |
+| Save loader | Game's zlib DLL, loaded on demand |
+
+All seven supplied archive/import-library inputs and inspected runtime binaries are I386; the
+seven inputs are identical in the stock-source and private plot-init source trees. Lua is open
+source; this finding concerns its supplied build. FireWorks and WorldBuilder `.obj` files are
+archives, not single objects. The graph is not a full port dependency closure.
+
+Independent review checked the real header, exact imports/undefined symbol and absence of an x64
+output. The lead repeated the probe after promoting it to its final path. Existing output is
+refused without overwrite; a missing compiler records execution FAIL rather than the expected
+link boundary. The gameplay binaries/dependencies and installed files were untouched.
+
+Next proposed work is one native x64 database slice: read-only open, Execute/Step, typed row reads
+and close, compared with the existing x86 library on identical private DB copies. No SQL semantics,
+database replacement or x64 simulation is proven by P3.0, and that follow-up has not started.
+
+---
+
+# P2.6 player observation and final regressions, 2026-10-08 (same package)
 
 The same279-command,50-turn world now runs with separate version1 observations for players0/1.
-Rust resolves actions from that player's DTO; full debug state only verifies the effects afterward.
+Rust resolves actors, targets and city selectors from that player's DTO. Full debug state remains
+a private identity/effect verifier, including pre-dispatch checks; it cannot supply missing observed objects.
 Requested missing or malformed observations fail before dispatch. The old explicit `debug_control`
 mode remains for save/Austria regression; it is not described as fog-safe player input.
 Pins and compact proof: [p26-observation.json](../stand/evidence/p26-observation.json).

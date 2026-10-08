@@ -274,3 +274,10 @@ libraries the host loads, command line, timeout. The mods that built the gamepla
 reliable identifies them); the save header's mods list is printed by the host for `load`.
 User options the host answers for the exe (`getPlayerOption`, advisor interrupts, auto end turn, reward popups)
 are the host's choices, documented in host.cpp, not a user's configuration.
+
+`host/x64_probe.py --out <new-directory>` is a separate compile/link diagnostic for P3.0.
+It uses the actual database header/import library, requires a successful x86 import control,
+and records the exact unresolved x64 method after successful AMD64 compilation. It neither
+loads a DLL nor runs a game/SQL command. Exit0 means this expected boundary was reproduced;
+the result explicitly reports `x64_link: BLOCKED`. Unexpected compile/link behavior returns
+failure. Existing output directories are refused rather than overwritten.
