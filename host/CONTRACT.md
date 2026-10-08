@@ -377,3 +377,13 @@ The measured defines are OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED, OMI
 OMIT_TCL_VARIABLE, TEMP_STORE=2 and THREADSAFE=1 (each prefixed SQLITE_ for compilation).
 Connection construction checks explicit sqlite3_initialize() before Open. `/Od /fp:precise` preserves
 the measured conversions; the amalgamation is not patched. Its PE static imports contain KERNEL32 only.
+
+## Conformance scope (owner mandate, 2026-10-08)
+
+The product contract is the runtime's own: state and save integrity, commands through real game mechanisms, no
+false PASS, player-observation hiding, predictable turn/error/process termination, reproducibility within the
+declared contract (same runtime/rules/mods, initial state, command sequence and recorded external decisions).
+Byte/layout identity with the x86 process, every Firaxis-library symbol, legacy error wording, uninitialised memory
+content and the same world on turn 150 as the original exe are not required. Legacy-conformance corpora (P3.x,
+the Austria reference) remain as reproducible observations of legacy behaviour; a product test may pass with a
+documented difference recorded next to the contract/test (scope, old and new behaviour, reason, inputs, check).
