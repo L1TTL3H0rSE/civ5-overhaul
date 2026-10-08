@@ -1,3 +1,16 @@
+# R1 final check by Fable, 2026-10-09 (reviewer run, before merge)
+
+With the owner's game closed, the final `codex/R1` binaries (after the `Bind(int,int)` implementation) ran twice on
+`tiny_map.lua`: both exit 78, journals byte-identical (103,947 records, SHA256 `29d90d00…`, versus 99,375 in
+continuation-27), so `Bind(int,int)` is passed and the next first unsupported symbol is
+`Localization::Lookup(const char*)` (`?Lookup@Localization@@YA?AVString@1@PEBD@Z`) — the CacheResults path now needs real
+text lookups. Wall time 4–6 min per run (journal of 100k library calls). Record: `stand/evidence/r1-x64-final-check.json`.
+This closes the NOT_RUN item of the R1 status; it is not an independent code review. Merged into `main` on the owner's
+decision («сольём после 2 итерации»). Next R1 iteration starts at `Localization::Lookup` (mandate §4: adapter for the keys
+the core actually requests, logged).
+
+---
+
 # R1 AMD64 initialization — PARTIAL, continuation 2026-10-08
 
 Owner-approved manual continuation on `codex/R1`: code `60d3dd4`, isolated VP tree `c4be938`.

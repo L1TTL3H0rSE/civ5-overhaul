@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "milestone": "R1 final check (reviewer)",
+  "date_local": "2026-10-09",
+  "reviewed_commit": "6f492359be0e3155b5bb5706d3d856488968aa7e",
+  "command": [
+    "host/out/x64/civ5host64.exe",
+    "--mode",
+    "new",
+    "--fixture",
+    "tiny_map.lua",
+    "--out",
+    "<new dir>"
+  ],
+  "condition": "owner game closed; two fresh sequential x64 processes; final binaries after the Bind(int,int) implementation",
+  "binaries_sha256": {
+    "host/out/x64/civ5host64.exe": "7551f8ee7a3e2edfdc2928a540206cfcf90d5a7bdd1bacee73907038d0de7d31",
+    "host/out/x64/CvGameCore_Expansion2.dll": "b2e01629da47be66c8ebafcb5537517431afee2d8ec41deaf88cff350487d456",
+    "host/out/x64/r1_sqlite.dll": "5ac73166ec4402df05e71c7874b6326979cc6233f0341fdaddded470834b3393"
+  },
+  "runs": [
+    {
+      "out": "host\\work\\r1-fable-final-1",
+      "records": 103947,
+      "journal_sha256": "29d90d00a009236326708ef9b70758b0aaf521bdb8051507ad20a4ba74984e2d",
+      "exit": 78
+    },
+    {
+      "out": "host\\work\\r1-fable-final-2",
+      "records": 103947,
+      "journal_sha256": "29d90d00a009236326708ef9b70758b0aaf521bdb8051507ad20a4ba74984e2d",
+      "exit": 78
+    }
+  ],
+  "journals_identical": true,
+  "progress": "103947 records (continuation-27 had 99375); Bind(int,int) passed",
+  "first_unsupported": {
+    "symbol": "?Lookup@Localization@@YA?AVString@1@PEBD@Z",
+    "signature": "Localization::String Localization::Lookup(const char*)",
+    "args": [
+      "non-null pointer",
+      "non-null pointer"
+    ],
+    "exit_code": 78
+  },
+  "wall_time_s": [
+    231,
+    341
+  ],
+  "status": "PARTIAL",
+  "notes": "Reviewer run, not an independent review of the code; x86 host/game not run."
+}
