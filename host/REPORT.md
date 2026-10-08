@@ -1,3 +1,17 @@
+# Independent review of codex/p33-bind-reset, 2026-10-08
+
+Reproduced at `8ec9742`: 282 processes, all eight gates PASS, first diff null; `host.test_db_probe` 19/19 OK.
+Reviewer probe: the `cached` bind sequence on a mutated private copy of modded.db (TECH_POTTERY prerequisites
+replaced by TECH_SAILING and TECH_MINING) returns `[5, 4]` on both the Firaxis x86 DLL and the x64 slice, so the
+bound rows come from the database, not from fixed values. Codex's `stand.test_real` run (753 s, 2/2 OK,
+`host/work/p33/real.log`) was checked, not rerun: the host change is the one-line `--db-bind` dispatch plus the
+`_SECURE_SCL=0`/`_HAS_ITERATOR_DEBUGGING=0` layout alignment in `db_read.cpp`, which only affects that translation
+unit. Note for the record: in P3.1/P3.2 the consumer's `Results` object was larger than the DLL's 64-byte layout;
+benign (over-allocation), now aligned. Merged fast-forward into `main`. From here on the batch pipeline
+(`stand/pipeline.py`) runs P3.4–P3.6 with independent Codex reviews; Fable reviews per batch.
+
+---
+
 # P3.3 UTF-8 Bind and Reset, 2026-10-08
 
 Started from clean `main@07937f4` on local `codex/p33-bind-reset`. Production `49f1079`,

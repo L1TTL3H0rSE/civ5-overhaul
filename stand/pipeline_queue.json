@@ -1,0 +1,8 @@
+{
+  "approved_by_owner": "2026-10-08: серия P3.4–P3.6 согласована; ff-merge по VERDICT: PASS независимого ревью делает драйвер (stand/pipeline.py); стоп-сигналы и размер пачки — там же",
+  "tasks": [
+    {"id": "P3.4", "title": "x64-инвентаризация: VP под AMD64, список нерешённых символов"},
+    {"id": "P3.5", "title": "Остальные методы Database по частоте использования в VP"},
+    {"id": "P3.6", "title": "Localization::String/Lookup read-only срез против localization.db"}
+  ]
+}
