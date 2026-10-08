@@ -3,7 +3,6 @@ import copy
 import json
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
 
@@ -124,7 +123,7 @@ def fake_evidence(directory, exp):
 
 
 class WorkRunner(unittest.TestCase):
-    """[PURE/FAKE] Strict work schema, exact unit birth and genuine farm completion."""
+    """[PURE/FAKE] Fixed fixture, exact wire/journal fields and acknowledgments; effects are pinned (pins.py)."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='worker-fake-')
@@ -133,23 +132,11 @@ class WorkRunner(unittest.TestCase):
         self.exp = synthetic_experiment()
         fake_evidence(self.directory, self.exp)
 
-    def effects(self):
-        run.check_city_effects(self.directory, self.exp, turns=6, require_completed=True)
-        run.check_worker_effects(self.directory, self.exp, yield_delta=(1, 0, 0))
-
     def change(self, name, mutate):
         path = self.directory / f'snap_{name}.json'
         state = snapdiff.load(path)
         mutate(state)
         write(path, state)
-
-    def test_worker_may_spawn_next_to_city_then_complete_farm(self):
-        self.effects()
-        self.assertEqual(run.check_experiment_run(self.directory, self.exp), [])
-        self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
-        birth = snapdiff.load(self.directory / 'snap_turn_2.json')
-        worker = next(u for u in birth['players'][0]['units'] if u['type'] == 'UNIT_WORKER')
-        self.assertEqual((worker['x'], worker['y']), (3, 4))
 
     def test_observed_fixture_pins_actions_and_completion_boundary(self):
         exp = run.read_experiment(EXPERIMENT)
@@ -194,167 +181,6 @@ class WorkRunner(unittest.TestCase):
                 write(path, bad)
                 with self.assertRaises(run.Refused):
                     run.read_experiment(path)
-
-    def test_missing_work_schema_fields_and_coverage_fail(self):
-        base = snapdiff.load(self.directory / 'snap_before_build.json')
-        changes = [lambda w: w.pop('build'), lambda w: w.update(version=True),
-                   lambda w: w['build'].update(type='BUILD_MINE'), lambda w: w['build'].update(id=-1),
-                   lambda w: w['plots'].append(copy.deepcopy(w['plots'][0])),
-                   lambda w: w['plots'][0].update(owner=True), lambda w: w['plots'][0].update(progress=None),
-                   lambda w: w['plots'][0].update(improvement_type='IMPROVEMENT_FARM'),
-                   lambda w: w['plots'][0].update(pillaged=0), lambda w: w['plots'][0].update(yields=[2, 0]),
-                   lambda w: w['plots'][0].update(yields=[2, False, 0]),
-                   lambda w: w['plots'][0].update(build_time=[dict(player=0, value=400)] * 2),
-                   lambda w: w['plots'][0]['build_time'][0].update(value=None)]
-        for mutate in changes:
-            state = copy.deepcopy(base)
-            mutate(state['diagnostics']['work'])
-            with self.assertRaises(run.Refused):
-                run.validate_work(state)
-        for gap in ('diagnostics', 'diagnostics.work', 'diagnostics.work.plots[0].progress'):
-            state = copy.deepcopy(base)
-            state['diagnostics']['coverage']['missing'][gap] = 'getter unavailable'
-            with self.assertRaises(run.Refused):
-                run.validate_work(state)
-        for key in ('work', 'coverage'):
-            state = copy.deepcopy(base)
-            del state['diagnostics'][key]
-            with self.assertRaises(run.Refused):
-                run.validate_work(state)
-
-    def test_queue_idle_needs_exactly_one_new_owned_worker_and_retained_identity(self):
-        def units(state):
-            return state['players'][0]['units']
-
-        mutations = [
-            lambda s: s['players'][0].update(units=[u for u in units(s) if u['id'] != 2000]),
-            lambda s: next(u for u in units(s) if u['id'] == 2000).update(type='UNIT_SCOUT'),
-            lambda s: units(s).append(dict(id=2001, type='UNIT_WORKER', x=3, y=4, moves=120)),
-            lambda s: next(u for u in units(s) if u['id'] == 2000).update(id=2001),
-        ]
-        for name in ('turn_2', 'turn_3', 'turn_6'):
-            for mutate in mutations:
-                with self.subTest(checkpoint=name, mutation=mutate):
-                    fake_evidence(self.directory, self.exp)
-                    self.change(name, mutate)
-                    if name == 'turn_6':
-                        self.change('final', mutate)
-                    with self.assertRaises(run.Refused):
-                        self.effects()
-        fake_evidence(self.directory, self.exp)
-        # An existing unit acquiring the requested type is not a newly trained unit.
-        self.change('before_train', lambda s: units(s).append(dict(id=2000, type='UNIT_SCOUT', x=3, y=4, moves=120)))
-        with self.assertRaises(run.Refused):
-            self.effects()
-
-    def test_training_selection_progress_and_completion_cannot_be_faked(self):
-        for update in (dict(progress100=0), dict(type='UNIT_SCOUT'), dict(id=99),
-                       dict(kind='none', id=-1, type=None, progress100=None, cost=None)):
-            fake_evidence(self.directory, self.exp)
-            self.change('turn_1', lambda s: s['diagnostics']['economy']['players'][0]['cities'][0]['production'].update(update))
-            with self.assertRaises(run.Refused):
-                self.effects()
-        fake_evidence(self.directory, self.exp)
-        # Deleting all birth evidence must fail despite idle production and later building progress.
-        for path in self.directory.glob('snap_*.json'):
-            state = snapdiff.load(path)
-            state['players'][0]['units'] = [u for u in state['players'][0]['units'] if u['id'] != 2000]
-            write(path, state)
-        with self.assertRaises(run.Refused):
-            self.effects()
-        fake_evidence(self.directory, self.exp)
-        self.change('turn_2', lambda s: s['diagnostics']['economy']['players'][0]['cities'][0].update(
-            production=dict(kind='unit', id=11, type='UNIT_WORKER', progress100=400, cost=4)))
-        with self.assertRaisesRegex(run.Refused, 'before its production completed'):
-            self.effects()
-
-    def test_build_requires_worker_location_target_ownership_and_build_time(self):
-        def target(state):
-            return state['diagnostics']['work']['plots'][-1]
-
-        mutations = [lambda s: target(s).update(owner=1), lambda s: target(s).update(progress=100),
-                     lambda s: target(s).update(build_time=[]),
-                     lambda s: target(s).update(build_time=[dict(player=1, value=400)]),
-                     lambda s: s['diagnostics']['work']['plots'].pop(),
-                     lambda s: next(u for u in s['players'][0]['units'] if u['id'] == 2000).update(x=3),
-                     lambda s: next(u for u in s['players'][0]['units'] if u['id'] == 2000).update(moves=0)]
-        for mutate in mutations:
-            fake_evidence(self.directory, self.exp)
-            self.change('before_build', mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_reset_stall_regression_missing_improvement_and_wrong_yields_fail(self):
-        def target(state):
-            return state['diagnostics']['work']['plots'][-1]
-
-        cases = [('after_build', dict(progress=0)), ('turn_3', dict(progress=100)),
-                 ('turn_3', dict(build_time=[])),
-                 ('after_build', dict(improvement_id=1, improvement_type='IMPROVEMENT_MINE')),
-                 ('turn_4', dict(progress=150)), ('turn_5', dict(pillaged=True)),
-                 ('turn_5', dict(improvement_id=-1, improvement_type=None)),
-                 ('turn_5', dict(improvement_id=1, improvement_type='IMPROVEMENT_MINE')),
-                 ('turn_5', dict(progress=400)), ('turn_5', dict(yields=[2, 0, 0])),
-                 ('turn_5', dict(yields=[3, 1, 0])), ('turn_6', dict(pillaged=True)),
-                 ('turn_6', dict(improvement_id=-1, improvement_type=None, progress=500))]
-        for name, update in cases:
-            with self.subTest(checkpoint=name, update=update):
-                fake_evidence(self.directory, self.exp)
-                self.change(name, lambda s: target(s).update(update))
-                if name == 'turn_6':
-                    self.change('final', lambda s: target(s).update(update))
-                with self.assertRaises(run.Refused):
-                    self.effects()
-        fake_evidence(self.directory, self.exp)
-        for name, progress in (('turn_5', 350), ('turn_6', 375), ('final', 375)):
-            self.change(name, lambda s: target(s).update(progress=progress, improvement_id=-1,
-                                                       improvement_type=None, yields=[2, 0, 0]))
-        with self.assertRaisesRegex(run.Refused, 'did not complete'):
-            self.effects()
-        fake_evidence(self.directory, self.exp)
-        self.change('after_build', lambda s: next(u for u in s['players'][0]['units'] if u['id'] == 2000).update(moves=60))
-        with self.assertRaisesRegex(run.Refused, 'did not spend'):
-            self.effects()
-
-    def test_zero_effective_build_time_requires_immediate_actual_completion(self):
-        build = next(c for c in self.exp['actions'] if c['type'] == 'build')
-        names = ['initial', 'final'] + [c['params']['name'] for c in self.exp['actions'] if c['type'] == 'checkpoint']
-        after = {'final'} | {c['params']['name'] for c in self.exp['actions']
-                            if c['type'] == 'checkpoint' and c['seq'] > build['seq']}
-        for name in names:
-            def mutate(state):
-                plot = state['diagnostics']['work']['plots'][-1]
-                plot['build_time'][0]['value'] = 0
-                if name in after:
-                    plot.update(progress=0, improvement_id=0, improvement_type='IMPROVEMENT_FARM', yields=[3, 0, 0])
-            self.change(name, mutate)
-        self.effects()
-        self.change('after_build', lambda s: s['diagnostics']['work']['plots'][-1].update(
-            improvement_id=-1, improvement_type=None, yields=[2, 0, 0]))
-        with self.assertRaises(run.Refused):
-            self.effects()
-
-    def test_only_first_build_boundary_may_restore_movement_without_work(self):
-        def restoration():
-            fake_evidence(self.directory, self.exp)
-            mission = dict(type=33, data1=1, data2=-1, flags=0, push_turn=2)
-            for name in ('after_build', 'turn_3'):
-                self.change(name, lambda s: s['diagnostics'].update(ai=dict(players=[dict(id=0,
-                    units=[dict(id=2000, mission=mission)])])))
-            self.change('turn_3', lambda s: s['diagnostics']['work']['plots'][-1].update(progress=100))
-
-        restoration()
-        self.effects()
-        cases = [('turn_3', lambda s: next(u for u in s['players'][0]['units'] if u['id'] == 2000).update(moves=0)),
-                 ('turn_3', lambda s: s['diagnostics']['ai']['players'][0]['units'][0]['mission'].update(data1=2)),
-                 ('turn_3', lambda s: s['diagnostics']['coverage']['missing'].update({'diagnostics.ai': 'unavailable'})),
-                 ('after_build', lambda s: s['diagnostics'].pop('ai')),
-                 ('turn_4', lambda s: s['diagnostics']['work']['plots'][-1].update(progress=100))]
-        for name, mutate in cases:
-            restoration()
-            self.change(name, mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
 
     def test_exact_journal_city_build_identity_and_named_ack_are_required(self):
         path = self.directory / 'commands.jsonl'
@@ -411,28 +237,6 @@ class RealWork(unittest.TestCase):
         for key, value in self.host.inputs.items():
             self.args.extend(['--' + key.replace('_', '-'), value])
         run.prepare_experiment(run.parse(self.args))
-
-    def test_training_and_farm_repeat_and_batch_session_match(self):
-        host = self.host
-        if not os.path.isfile(host.client):
-            self.skipTest(f'Rust client missing: {host.client}')
-        batch_code, batch = run.main(self.args)
-        session_code, sessions = run.main(self.args + ['--session-client', host.client])
-        self.assertEqual((batch_code, session_code), (0, 0))
-        self.assertEqual(len({record['pid'] for record in batch + sessions}), 6)
-        journals = []
-        for record in batch + sessions:
-            for claim in ('execution', 'repeatability'):
-                self.assertEqual(record[claim]['status'], 'PASS')
-            self.assertEqual(record['conformance']['status'], 'NOT_CHECKED')
-            self.assertEqual(run.check_experiment_run(record['run_dir'], self.exp), [])
-            journals.append([json.loads(line) for line in
-                             Path(record['run_dir'], 'commands.jsonl').read_text().splitlines()])
-        for journal in journals[1:]:
-            self.assertIsNone(snapdiff.first_diff(journals[0], journal))
-        names = {p.name for p in Path(batch[0]['run_dir']).glob('snap_*.json')}
-        names.update(run.snapshot_names(self.exp['actions']))
-        self.assertEqual(run.compare_snapshots([batch[0]['run_dir'], sessions[0]['run_dir']], names, expected_only=True)[1], [])
 
     def test_rejected_training_and_building_preserve_state_then_continue(self):
         host = self.host
@@ -500,25 +304,6 @@ class RealWork(unittest.TestCase):
         self.assertIsNone(snapdiff.first_diff(journal, actual))
         self.assertEqual(run.check_experiment_run(host.directory, self.exp), [])
         write(Path(host.directory, 'rejections.json'), rejected)
-
-    def test_full_and_final_only_observation_preserve_gameplay(self):
-        snapshots = []
-        for mode in ('full', 'final'):
-            directory, args = self.host.prepare('worker-observer-' + mode)
-            actions = Path(directory, 'actions.txt')
-            actions.write_text(run.action_text(self.exp['actions']), encoding='ascii')
-            args += ['--actions', str(actions), '--diagnostics', mode, '--intro-greeting', 'close',
-                     '--seed', str(self.exp['seed'])]
-            with open(Path(directory, 'host.log'), 'wb') as log:
-                result = subprocess.run([self.host.inputs['host'], *args], cwd=directory,
-                                        stdout=log, stderr=log, timeout=120)
-            evidence = snapdiff.load(Path(directory, 'result.json'))
-            self.assertEqual((result.returncode, evidence['status']), (0, 'pass'))
-            snapshots.append(snapdiff.load(Path(directory, 'snap_final.json')))
-            self.assertEqual(snapshots[-1]['turn'], self.exp['actions'][-1]['turn'])
-            if mode == 'final':
-                self.assertEqual({p.name for p in Path(directory).glob('snap_*.json')}, {'snap_final.json'})
-        self.assertIsNone(snapdiff.first_diff(*snapshots))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,3575 @@
+{
+ "checkpoints": {
+  "after_choices": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 0,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 0,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 0,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 7,
+    "plots_hash": "9889030a259e19fc",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 0,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 0,
+     "human": false,
+     "id": 1,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1004,
+       "moves": 120,
+       "type": "UNIT_SETTLER",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 11,
+       "y": 7
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": []
+    }
+   ],
+   "turn": 0
+  },
+  "after_found": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 2,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": null,
+         "id": -1,
+         "kind": "none",
+         "progress100": null,
+         "type": null
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 0,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": null,
+       "id": -1,
+       "progress100": null,
+       "type": null
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 7,
+    "plots_hash": "9889030a259e19fc",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 0,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 0,
+     "human": false,
+     "id": 1,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1004,
+       "moves": 120,
+       "type": "UNIT_SETTLER",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 11,
+       "y": 7
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": []
+    }
+   ],
+   "turn": 0
+  },
+  "final": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 2000,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 500,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 3170,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "0050d128957f050e",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 25,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 24,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 13,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 1,
+       "y": 3
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1009,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 7,
+       "y": 8
+      },
+      {
+       "damage": 0,
+       "id": 1010,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_AXMAN",
+       "x": 6,
+       "y": 7
+      },
+      {
+       "damage": 0,
+       "id": 1011,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 9,
+       "y": 1
+      },
+      {
+       "damage": 0,
+       "id": 1012,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 8,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "turn": 5
+  },
+  "initial": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 0,
+       "free": 0,
+       "next_cost": 50,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": null,
+       "id": -1,
+       "progress100": null,
+       "type": null
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": -1,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": -1,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": -1,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 0,
+    "plots_hash": "8f4b690f5fc53137",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 0,
+     "human": true,
+     "id": 0,
+     "num_cities": 0,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1001,
+       "moves": 120,
+       "type": "UNIT_SETTLER",
+       "x": 3,
+       "y": 3
+      },
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 0,
+     "human": false,
+     "id": 1,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1004,
+       "moves": 120,
+       "type": "UNIT_SETTLER",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 11,
+       "y": 7
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": []
+    }
+   ],
+   "turn": 0
+  },
+  "turn_1": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 400,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 100,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 634,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "da2ae4047c2bc556",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 5,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 0,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 9,
+       "y": 6
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": []
+    }
+   ],
+   "turn": 1
+  },
+  "turn_2": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 800,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 200,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 1268,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "a3f9adeba5f6f8f6",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 10,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 6,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 7,
+       "y": 4
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": []
+    }
+   ],
+   "turn": 2
+  },
+  "turn_3": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 1200,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 300,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 1902,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "95daefa2e556a0a0",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 15,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 12,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 5,
+       "y": 4
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1009,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 7,
+       "y": 8
+      },
+      {
+       "damage": 0,
+       "id": 1010,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_AXMAN",
+       "x": 6,
+       "y": 7
+      }
+     ]
+    }
+   ],
+   "turn": 3
+  },
+  "turn_4": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 1600,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 400,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 2536,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "004c03b0a3224cc0",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 20,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 18,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 12,
+       "y": 6
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 6
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1009,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 7,
+       "y": 8
+      },
+      {
+       "damage": 0,
+       "id": 1010,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_AXMAN",
+       "x": 6,
+       "y": 7
+      }
+     ]
+    }
+   ],
+   "turn": 4
+  },
+  "turn_5": {
+   "active_player": 0,
+   "diagnostics.city_health": {
+    "changes": [],
+    "cities": [
+     {
+      "damage": 0,
+      "id": 1007,
+      "max_hp": 258,
+      "player": 0
+     },
+     {
+      "damage": 0,
+      "id": 1008,
+      "max_hp": 258,
+      "player": 1
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.combat.events": [],
+   "diagnostics.economy": {
+    "players": [
+     {
+      "blocking_type": 3,
+      "cities": [
+       {
+        "built_buildings": [
+         "BUILDING_PALACE"
+        ],
+        "id": 1007,
+        "owner": 0,
+        "production": {
+         "cost": 65,
+         "id": 25,
+         "kind": "building",
+         "progress100": 2000,
+         "type": "BUILDING_MONUMENT"
+        },
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "id": 0,
+      "known_techs": [
+       "TECH_AGRICULTURE"
+      ],
+      "policies": {
+       "branches": [
+        {
+         "id": 0,
+         "opener": "POLICY_TRADITION",
+         "type": "POLICY_BRANCH_TRADITION",
+         "unlocked": false
+        },
+        {
+         "id": 1,
+         "opener": "POLICY_LIBERTY",
+         "type": "POLICY_BRANCH_LIBERTY",
+         "unlocked": false
+        },
+        {
+         "id": 2,
+         "opener": "POLICY_HONOR",
+         "type": "POLICY_BRANCH_HONOR",
+         "unlocked": false
+        },
+        {
+         "id": 3,
+         "opener": "POLICY_PIETY",
+         "type": "POLICY_BRANCH_PIETY",
+         "unlocked": false
+        },
+        {
+         "id": 4,
+         "opener": "POLICY_PATRONAGE",
+         "type": "POLICY_BRANCH_PATRONAGE",
+         "unlocked": false
+        },
+        {
+         "id": 5,
+         "opener": "POLICY_AESTHETICS",
+         "type": "POLICY_BRANCH_AESTHETICS",
+         "unlocked": false
+        },
+        {
+         "id": 6,
+         "opener": "POLICY_COMMERCE",
+         "type": "POLICY_BRANCH_COMMERCE",
+         "unlocked": false
+        },
+        {
+         "id": 7,
+         "opener": "POLICY_EXPLORATION",
+         "type": "POLICY_BRANCH_EXPLORATION",
+         "unlocked": false
+        },
+        {
+         "id": 8,
+         "opener": "POLICY_RATIONALISM",
+         "type": "POLICY_BRANCH_RATIONALISM",
+         "unlocked": false
+        },
+        {
+         "id": 9,
+         "opener": null,
+         "type": "POLICY_BRANCH_FREEDOM",
+         "unlocked": false
+        },
+        {
+         "id": 10,
+         "opener": null,
+         "type": "POLICY_BRANCH_ORDER",
+         "unlocked": false
+        },
+        {
+         "id": 11,
+         "opener": null,
+         "type": "POLICY_BRANCH_AUTOCRACY",
+         "unlocked": false
+        }
+       ],
+       "culture100": 500,
+       "free": 0,
+       "next_cost": 52,
+       "owned": [],
+       "version": 1
+      },
+      "research": {
+       "cost": 63,
+       "id": 1,
+       "progress100": 3170,
+       "type": "TECH_POTTERY"
+      }
+     }
+    ],
+    "version": 1
+   },
+   "diagnostics.rng.sync": {
+    "call_count": 0,
+    "reset_count": 1,
+    "seed": "12345"
+   },
+   "diagnostics.work": {
+    "build": {
+     "id": 2,
+     "improvement_id": 3,
+     "improvement_type": "IMPROVEMENT_FARM",
+     "type": "BUILD_FARM"
+    },
+    "plots": [
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 35,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 36,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 2,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 50,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 2,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 51,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 3,
+      "yields": [
+       2,
+       1,
+       1
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 52,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 3,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 67,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 3,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "build_time": [
+       {
+        "player": 0,
+        "value": 600
+       }
+      ],
+      "improvement_id": -1,
+      "improvement_type": null,
+      "index": 68,
+      "owner": 0,
+      "pillaged": false,
+      "progress": 0,
+      "x": 4,
+      "y": 4,
+      "yields": [
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "version": 1
+   },
+   "map": {
+    "h": 10,
+    "land": 112,
+    "owned": 14,
+    "plots_hash": "0050d128957f050e",
+    "w": 16
+   },
+   "players": [
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1007,
+       "name": "TXT_KEY_CITY_NAME_ROME",
+       "pop": 1,
+       "x": 3,
+       "y": 3
+      }
+     ],
+     "civ": "CIVILIZATION_ROME",
+     "gold": 25,
+     "human": true,
+     "id": 0,
+     "num_cities": 1,
+     "turn_active": true,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1002,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 3,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1003,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 3,
+       "y": 2
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [
+      {
+       "id": 1008,
+       "name": "TXT_KEY_CITY_NAME_ATHENS",
+       "pop": 1,
+       "x": 12,
+       "y": 6
+      }
+     ],
+     "civ": "CIVILIZATION_GREECE",
+     "gold": 24,
+     "human": false,
+     "id": 1,
+     "num_cities": 1,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1005,
+       "moves": 120,
+       "type": "UNIT_WARRIOR",
+       "x": 13,
+       "y": 4
+      },
+      {
+       "damage": 0,
+       "id": 1006,
+       "moves": 180,
+       "type": "UNIT_SHOSHONE_PATHFINDER",
+       "x": 1,
+       "y": 3
+      }
+     ]
+    },
+    {
+     "alive": true,
+     "cities": [],
+     "civ": "CIVILIZATION_BARBARIAN",
+     "gold": 0,
+     "human": false,
+     "id": 63,
+     "num_cities": 0,
+     "turn_active": false,
+     "units": [
+      {
+       "damage": 0,
+       "id": 1009,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 7,
+       "y": 8
+      },
+      {
+       "damage": 0,
+       "id": 1010,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_AXMAN",
+       "x": 6,
+       "y": 7
+      },
+      {
+       "damage": 0,
+       "id": 1011,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 9,
+       "y": 1
+      },
+      {
+       "damage": 0,
+       "id": 1012,
+       "moves": 120,
+       "type": "UNIT_BARBARIAN_WARRIOR",
+       "x": 8,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "turn": 5
+  }
+ },
+ "journals": {
+  "city_damage.jsonl": [],
+  "events.jsonl": [
+   {
+    "action": "close",
+    "animation": 1,
+    "data": -1,
+    "from": 1,
+    "phase": "engine_callback",
+    "seq": 1,
+    "state": 0,
+    "turn": 2,
+    "type": "intro_greeting"
+   }
+  ]
+ },
+ "paths": [
+  "turn",
+  "active_player",
+  "players",
+  "map",
+  "diagnostics.rng.sync",
+  "diagnostics.economy",
+  "diagnostics.work",
+  "diagnostics.combat.events",
+  "diagnostics.city_health"
+ ],
+ "provenance": {
+  "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+  "dll_sha256": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+  "experiment": "tiny_map_city_five_turns",
+  "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+  "generated_utc": "2026-10-08T08:45:09+00:00",
+  "git": {
+   "dirty": true,
+   "head": "cf3511bd48c5e550ab59918c4cdfab3cc64e8403"
+  },
+  "host_sha256": "5e5a31fa1db6cc7339978ecd512603f62aa318ec715e6b942bc424ffc9ee7f12",
+  "kind": "host-regression-pin",
+  "reviewed_by": "lead review 2026-10-08",
+  "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1"
+ }
+}

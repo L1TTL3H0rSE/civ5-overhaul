@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import run          # noqa: E402
 import snapdiff     # noqa: E402
+import pins         # noqa: E402
 
 FAKE = os.path.join(HERE, 'fake_host.py')
 ROOT = os.path.dirname(HERE)
@@ -236,6 +237,22 @@ class RunnerOnFakeHost(unittest.TestCase):
         self.assertEqual((code, [r['verdict'] for r in rs]), (1, ['FAIL'] * 3))
         self.assertIn('unknown unit', rs[0]['error'])
 
+    def test_pins_regression(self):
+        """[FAKE HOST] no pins -> NOT_CHECKED; a pinned reviewed run -> PASS; a changed value -> FAIL, exit 1."""
+        path, exp = self.experiment()
+        code, rs = self.stand('pass', '--experiment', path)
+        self.assertEqual((code, rs[0]['pins']['status']), (0, 'NOT_CHECKED'))
+        self.assertEqual(pins.main(['--experiment', path, '--run-dir', rs[0]['run_dir'], '--reviewed-by', 'test']), 0)
+        pinned = pins.read(path)
+        self.assertEqual((pinned['provenance']['kind'], set(pinned['checkpoints'])), ('host-regression-pin', {'initial', 'after_human', 'final'}))
+        code, rs = self.stand('pass', '--experiment', path)
+        self.assertEqual((code, rs[0]['pins']['status'], rs[0]['pins']['problems']), (0, 'PASS', []))
+        self.assertEqual(pins.main(['--experiment', path, '--check', rs[0]['run_dir']]), 0)
+        code, rs = self.stand('random', '--experiment', path)          # every snapshot differs from the pinned run
+        self.assertEqual((code, rs[0]['execution']['status'], rs[0]['pins']['status']), (1, 'PASS', 'FAIL'))
+        self.assertIn('snap_initial.json: players[0].units[0].x: ', rs[0]['pins']['problems'][0])
+        self.assertEqual(pins.main(['--experiment', path, '--check', rs[0]['run_dir']]), 1)
+
     def test_required_conformance(self):
         """[FAKE HOST] execution PASS cannot hide absent reference, required field, or difference."""
         path, exp = self.experiment(required=True)
@@ -246,6 +263,15 @@ class RunnerOnFakeHost(unittest.TestCase):
         os.mkdir(reference)
         ref = {'version': 2, 'turn': 1, 'players': [{'id': 0, 'units': [{'id': 1001, 'x': 6, 'y': 4}]}],
                'diagnostics': {'rng': {'sync': {'seed': '12345'}}}}
+        with open(os.path.join(reference, 'snap_final.json'), 'w') as f:
+            json.dump(ref, f)
+        for kind in (None, 'host-regression-pin'):            # a host run (or no provenance) is never an original
+            if kind:
+                with open(os.path.join(reference, 'provenance.json'), 'w') as f:
+                    json.dump({'kind': kind}, f)
+            self.assertEqual(self.stand('pass', '--experiment', path, '--reference-dir', reference)[0], 2, kind)
+        with open(os.path.join(reference, 'provenance.json'), 'w') as f:
+            json.dump({'kind': 'independent-original-client'}, f)
         for mode in ('equal', 'different', 'missing_reference_field', 'missing_actual_field'):
             data = json.loads(json.dumps(ref))
             if mode == 'different':

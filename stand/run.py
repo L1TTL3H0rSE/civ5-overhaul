@@ -25,6 +25,7 @@ from contextlib import closing
 
 import snapdiff
 import decision_trace
+import pins
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -238,16 +239,6 @@ def production_city(snapshot, action):
     return cities[0]['id']
 
 
-def trained_unit(before, after, action):
-    """A queue becoming idle is not proof: observe one new owned unit of the requested type."""
-    old = player_entities(before, action['player'], 'units')
-    matches = [unit for identity, unit in player_entities(after, action['player'], 'units').items()
-               if identity not in old and unit.get('type') == action['params']['unit_type']]
-    if len(matches) > 1:
-        raise Refused('train: expected exactly one new owned unit of the requested type')
-    return matches[0] if matches else None
-
-
 def validate_economy(snapshot, *, require_policies=False):
     """Economic diagnostics; policies are additive to the historical P2.1 schema."""
     economy = snapdiff.get_path(snapshot, 'diagnostics.economy')
@@ -316,55 +307,6 @@ def validate_economy(snapshot, *, require_policies=False):
         raise Refused('economy requires explicit coverage.missing')
     if any(k in ('diagnostics', 'diagnostics.economy') or k.startswith('diagnostics.economy.') for k in missing):
         raise Refused('economy has a declared coverage gap')
-
-
-def validate_work(snapshot):
-    """P2.3 farm diagnostics: absent progress/improvement data must never look idle."""
-    work = snapdiff.get_path(snapshot, 'diagnostics.work')
-    exact_keys(work, 'version build plots', 'diagnostics.work')
-    if type(work['version']) is not int or work['version'] != 1 or not isinstance(work['plots'], list):
-        raise Refused('work requires version 1 and plots list')
-    build = work['build']
-    exact_keys(build, 'id type improvement_id improvement_type', 'work build')
-    if (any(type(build[k]) is not int or build[k] < 0 for k in ('id', 'improvement_id'))
-            or build['type'] != 'BUILD_FARM' or build['improvement_type'] != 'IMPROVEMENT_FARM'):
-        raise Refused('work requires concrete BUILD_FARM and IMPROVEMENT_FARM identities')
-    indices, coordinates = set(), set()
-    for plot in work['plots']:
-        exact_keys(plot, 'index x y owner improvement_id improvement_type pillaged yields progress build_time', 'work plot')
-        if (any(type(plot[k]) is not int or plot[k] < 0 for k in ('index', 'x', 'y', 'progress'))
-                or plot['index'] in indices or (plot['x'], plot['y']) in coordinates
-                or type(plot['owner']) is not int or not -1 <= plot['owner'] < 64
-                or type(plot['pillaged']) is not bool):
-            raise Refused('work plot: invalid/duplicate identity, ownership, pillaged flag or progress')
-        indices.add(plot['index'])
-        coordinates.add((plot['x'], plot['y']))
-        if type(plot['improvement_id']) is not int or plot['improvement_id'] < -1:
-            raise Refused('work plot: invalid improvement ID')
-        if plot['improvement_id'] == -1:
-            if plot['improvement_type'] is not None or plot['pillaged']:
-                raise Refused('work plot: absent improvement must have null type and cannot be pillaged')
-        elif not isinstance(plot['improvement_type'], str) or not re.fullmatch(r'IMPROVEMENT_[A-Z0-9_]+', plot['improvement_type']):
-            raise Refused('work plot: concrete improvement type required')
-        if (plot['improvement_id'] == build['improvement_id']) != (plot['improvement_type'] == build['improvement_type']):
-            raise Refused('work plot: farm improvement identity mismatch')
-        if not isinstance(plot['yields'], list) or len(plot['yields']) != 3 or any(type(v) is not int for v in plot['yields']):
-            raise Refused('work plot: three integer food/production/gold yields required')
-        if not isinstance(plot['build_time'], list):
-            raise Refused('work plot: build_time list required')
-        players = set()
-        for timing in plot['build_time']:
-            exact_keys(timing, 'player value', 'work build_time')
-            if (type(timing['player']) is not int or not 0 <= timing['player'] < 64 or timing['player'] in players
-                    or type(timing['value']) is not int or timing['value'] < 0):
-                raise Refused('work build_time: unique player and nonnegative integer time required')
-            players.add(timing['player'])
-    missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
-    if not isinstance(missing, dict) or any(not isinstance(k, str) for k in missing):
-        raise Refused('work requires explicit coverage.missing')
-    if any(k in ('diagnostics', 'diagnostics.work') or k.startswith('diagnostics.work.') for k in missing):
-        raise Refused('work has a declared coverage gap')
-    return work
 
 
 def validate_combat_event(event):
@@ -512,658 +454,6 @@ def validate_city_health(snapshot):
     if any(k in ('diagnostics', 'diagnostics.city_health') or k.startswith('diagnostics.city_health.') for k in missing):
         raise Refused('city health has a declared coverage gap')
     return health
-
-
-def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
-    """Bounded city smoke: real state changes, not merely accepted commands or equal repeats."""
-    checkpoints = {c['params']['name']: c['turn'] for c in exp['actions'] if c['type'] == 'checkpoint'}
-    required = {'after_found', 'after_choices'} | {f'turn_{n}' for n in range(1, turns + 1)}
-    if not required <= checkpoints.keys():
-        raise Refused('city smoke is missing required effect checkpoints')
-    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name in ('initial', *checkpoints, 'final')}
-    for snapshot in snapshots.values():
-        validate_economy(snapshot, require_policies=require_completed)
-    last = next(reversed(checkpoints))
-    difference = snapdiff.first_diff(snapshots[last], snapshots['final'])
-    if difference:
-        raise Refused(f'final changed state after {last}: ' + snapdiff.describe(difference))
-    foundings = [c for c in exp['actions'] if c['type'] == 'found']
-    if not foundings:
-        raise Refused('city smoke requires an explicit founding')
-    founding = foundings[0]
-    if (any(checkpoints[name] != founding['turn'] for name in ('after_found', 'after_choices'))
-            or any(checkpoints[f'turn_{n}'] != founding['turn'] + n for n in range(1, turns + 1))):
-        raise Refused('city smoke checkpoint turns do not match the declared advances')
-    researches = [c for c in exp['actions'] if c['type'] == 'research']
-    if not researches or not require_completed and len(researches) != 1:
-        raise Refused('city smoke requires an explicit research choice')
-    research = researches[0]
-    productions = [c for c in exp['actions'] if c['type'] in ('production', 'train')]
-    if not productions or not require_completed and len(productions) != 1:
-        raise Refused('city smoke requires an explicit production choice')
-    production = productions[0]
-    if len([c for c in exp['actions'] if c['type'] == 'end_turn']) != turns:
-        raise Refused(f'city smoke requires exactly {turns} explicit end_turn actions')
-    player_path = f'players[id={founding["player"]}]'
-    settler = player_entities(snapshots['initial'], founding['player'], 'units').get(founding['unit'])
-    if not isinstance(settler, dict) or (settler.get('x'), settler.get('y')) != (production['params']['x'], production['params']['y']):
-        raise Refused('initial settler does not occupy the declared founding coordinates')
-    city_id = production_city(snapshots['after_found'], production)
-    initial_cities = player_entities(snapshots['initial'], founding['player'], 'cities')
-    founded_cities = player_entities(snapshots['after_found'], founding['player'], 'cities')
-    if (city_id in initial_cities or set(founded_cities) != set(initial_cities) | {city_id}
-            or any((c['x'], c['y']) == (production['params']['x'], production['params']['y'])
-                   or (c['x'], c['y']) != (founded_cities[id]['x'], founded_cities[id]['y'])
-                   for id, c in initial_cities.items())):
-        raise Refused('after_found: expected exactly one new own city and unchanged existing city identities')
-    economy_path = f'diagnostics.economy.{player_path}'
-    # Every additional city must consume its concrete Settler at an observed before/after boundary.
-    founded, consumed = {founding['seq']: (city_id, production['params']['x'], production['params']['y'])}, {founding['unit']: founding['seq']}
-    for action in foundings[1:]:
-        index = action['seq'] - 1
-        adjacent = exp['actions'][index - 1:index] + exp['actions'][index + 1:index + 2]
-        if (index < 1 or len(adjacent) != 2 or action['player'] != founding['player']
-                or action['unit'] in consumed or any(c['type'] != 'checkpoint' or c['turn'] != action['turn']
-                or c['player'] != action['player'] for c in adjacent)):
-            raise Refused('later founding requires a unique Settler and adjacent same-turn checkpoints')
-        before, after = (snapshots[c['params']['name']] for c in adjacent)
-        settler = player_entities(before, action['player'], 'units').get(action['unit'])
-        before_cities, after_cities = (player_entities(s, action['player'], 'cities') for s in (before, after))
-        added = set(after_cities) - set(before_cities)
-        if (not settler or settler.get('type') != 'UNIT_SETTLER' or len(added) != 1
-                or set(after_cities) != set(before_cities) | added
-                or action['unit'] in player_entities(after, action['player'], 'units')
-                or any((c['x'], c['y']) != (after_cities[i]['x'], after_cities[i]['y']) for i, c in before_cities.items())):
-            raise Refused('later founding requires exactly one new own city and the consumed observed Settler')
-        identity, = added
-        coordinates = (settler.get('x'), settler.get('y'))
-        economic = snapdiff.get_path(after, economy_path + f'.cities[id={identity}]')
-        if ((after_cities[identity]['x'], after_cities[identity]['y']) != coordinates
-                or not isinstance(economic, dict)
-                or (economic['owner'], economic['x'], economic['y']) != (action['player'], *coordinates)):
-            raise Refused('later founding lacks matching new-city ownership and Settler coordinates')
-        founded[action['seq']] = (identity, *coordinates)
-        consumed[action['unit']] = action['seq']
-    choices, declared = {}, {}
-    for action in exp['actions']:
-        if action['type'] in ('research', 'production', 'train'):
-            key = 'research' if action['type'] == 'research' else ('production', action['params']['x'], action['params']['y'])
-            declared[key] = action
-        elif action['type'] == 'checkpoint':
-            choices[action['params']['name']] = dict(declared)
-    choices['final'] = dict(declared)
-    if any(('production', x, y) not in declared for _, x, y in founded.values()):
-        raise Refused('every founded city requires an explicit production choice')
-    train_before, born = {}, {}
-    for choice in [c for c in productions if c['type'] == 'train']:
-        before = exp['actions'][choice['seq'] - 2] if choice['seq'] > 1 else {}
-        if before.get('type') != 'checkpoint' or before['turn'] != choice['turn'] or before['player'] != choice['player']:
-            raise Refused('train requires an immediately preceding same-turn checkpoint')
-        train_before[choice['seq']] = snapshots[before['params']['name']]
-    for choice in researches[1:] + productions[1:]:
-        index = choice['seq'] - 1
-        if index < 1 or index + 1 >= len(exp['actions']):
-            raise Refused('follow-up choice requires adjacent effect checkpoints')
-        before, after = exp['actions'][index - 1], exp['actions'][index + 1]
-        if (before['type'] != 'checkpoint' or after['type'] != 'checkpoint'
-                or any(c['turn'] != choice['turn'] or c['player'] != choice['player'] for c in (before, after))):
-            raise Refused('follow-up choice requires adjacent effect checkpoints')
-    previous = {key: None for key in declared}
-    selected = dict(previous)
-    completed = {key: set() for key in declared}
-    progressed = {key: False for key in declared}
-    checkpoint_seq = {c['params']['name']: c['seq'] for c in exp['actions'] if c['type'] == 'checkpoint'}
-    checkpoint_seq['final'] = len(exp['actions']) + 1
-    for name in (*checkpoints, 'final'):
-        snapshot = snapshots[name]
-        turn = founding['turn'] + turns if name == 'final' else checkpoints[name]
-        if type(snapshot.get('turn')) is not int or snapshot['turn'] != turn:
-            raise Refused(f'{name}: expected turn {turn}')
-        if type(snapshot.get('active_player')) is not int or snapshot['active_player'] != founding['player']:
-            raise Refused(f'{name}: expected active founding player')
-        if production_city(snapshot, production) != city_id:
-            raise Refused(f'{name}: founded city ID changed')
-        own_cities = player_entities(snapshot, founding['player'], 'cities')
-        expected_cities = dict(initial_cities)
-        for seq, (identity, x, y) in founded.items():
-            if seq < checkpoint_seq[name]:
-                expected_cities[identity] = dict(x=x, y=y)
-        if (set(own_cities) != set(expected_cities) or any((own_cities[i]['x'], own_cities[i]['y']) != (c['x'], c['y'])
-                for i, c in expected_cities.items())):
-            raise Refused(f'{name}: founded city identities disappeared, moved or changed outside a founding')
-        for identity, coordinates in expected_cities.items():
-            economic = snapdiff.get_path(snapshot, economy_path + f'.cities[id={identity}]')
-            if (not isinstance(economic, dict)
-                    or (economic['owner'], economic['x'], economic['y']) != (founding['player'], coordinates['x'], coordinates['y'])):
-                raise Refused(f'{name}: founded city economy ownership/coordinates missing or changed')
-        if any(seq < checkpoint_seq[name] and identity in player_entities(snapshot, founding['player'], 'units')
-               for identity, seq in consumed.items()):
-            raise Refused(f'{name}: founding settler was not consumed')
-        player = snapdiff.get_path(snapshot, economy_path)
-        city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={city_id}]')
-        if not isinstance(player, dict) or not isinstance(city, dict) or any(city[k] != value
-                for k, value in dict(owner=founding['player'], x=production['params']['x'], y=production['params']['y']).items()):
-            raise Refused(f'{name}: founded city ownership/coordinates missing or changed')
-        if name == 'after_found':
-            if research['params']['tech'] in player['known_techs'] or production['params'].get('building') in city['built_buildings']:
-                raise Refused('after_found: selected technology/building already completed')
-            continue
-        trained = {}
-        for training in [c for c in productions if c['type'] == 'train' and c['seq'] < checkpoint_seq[name]]:
-            unit = trained_unit(train_before[training['seq']], snapshot, training)
-            identity = born.get(training['seq'])
-            settled = (identity is not None and training['params']['unit_type'] == 'UNIT_SETTLER'
-                       and identity in consumed and consumed[identity] < checkpoint_seq[name])
-            if identity is not None and (unit is None and not settled or unit is not None and unit['id'] != identity):
-                raise Refused(f'{name}: trained unit identity disappeared or changed')
-            production_key = ('production', training['params']['x'], training['params']['y'])
-            training_city_id = production_city(snapshot, training)
-            training_city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={training_city_id}]')
-            if unit is not None:
-                if (training_city['production']['kind'] == 'unit'
-                        and training_city['production']['type'] == training['params']['unit_type']
-                        and choices[name].get(production_key) == training):
-                    raise Refused(f'{name}: trained unit appeared before its production completed')
-                born[training['seq']] = unit['id']
-            if unit is not None or settled:
-                trained.setdefault(training_city_id, []).append(training['params']['unit_type'])
-        for label, choice in choices[name].items():
-            is_production = label != 'research'
-            label_name = 'production' if is_production else 'research'
-            if is_production:
-                selected_city_id = production_city(snapshot, choice)
-                selected_city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={selected_city_id}]')
-                if (not isinstance(selected_city, dict)
-                        or (selected_city['owner'], selected_city['x'], selected_city['y']) != (choice['player'], *label[1:])):
-                    raise Refused(f'{name}: selected city ownership/coordinates missing or changed')
-                state, key = selected_city['production'], 'building'
-                finished = selected_city['built_buildings'] + trained.get(selected_city_id, [])
-            else:
-                state, key, finished = player['research'], 'tech', player['known_techs']
-            is_training = choice['type'] == 'train'
-            if is_training:
-                key = 'unit_type'
-            target = choice['params'][key]
-            done = target in finished
-            if not completed[label] <= set(finished):
-                raise Refused(f'{name}: completed {label_name} disappeared')
-            if choice != selected[label]:
-                prior = selected[label]
-                prior_key = 'unit_type' if prior and prior['type'] == 'train' else 'building' if is_production else 'tech'
-                if prior and prior['params'][prior_key] not in completed[label]:
-                    raise Refused(f'{name}: previous {label_name} has not completed before replacement')
-                if done or state['type'] != target:
-                    raise Refused(f'{name}: explicit {label_name} choice was not applied')
-                selected[label], previous[label] = choice, None
-            if not done:
-                if state['type'] != target or (is_production and state['kind'] != ('unit' if is_training else 'building')):
-                    raise Refused(f'{name}: {label_name} selection changed before completion')
-                progress = state['progress100']
-                if previous[label] is not None:
-                    identity, amount = previous[label]
-                    if state['id'] != identity:
-                        raise Refused(f'{name}: {label_name} identity changed before completion')
-                    if progress < amount:
-                        raise Refused(f'{name}: {label_name} progress regressed')
-                    if name.startswith('turn_') and progress == amount:
-                        raise Refused(f'{name}: no {label_name} progress or completion during end_turn')
-                    progressed[label] |= progress > amount
-                previous[label] = (state['id'], progress)
-            if done:
-                completed[label].add(target)
-    for label in previous:
-        if not (progressed[label] or completed[label]):
-            raise Refused(f'{turns} turns produced no {label} progress or completion')
-        original = research['params']['tech'] if label == 'research' else production['params'].get('building', production['params'].get('unit_type'))
-        if (require_completed and label in ('research', ('production', production['params']['x'], production['params']['y']))
-                and original not in completed[label]):
-            raise Refused(f'{turns} turns did not complete selected {label}')
-    if any(action['unit'] not in born.values() for action in foundings[1:]):
-        raise Refused('later founding did not consume an observed trained Settler')
-
-
-def check_policy_effects(run_dir, exp):
-    """Each declared paid branch opening must preserve earlier ownership and spend its observed budget."""
-    choices = [c for c in exp['actions'] if c['type'] == 'policy_branch']
-    if not choices or len({c['player'] for c in choices}) != 1:
-        raise Refused('policy smoke requires explicit choices for one observed player')
-    old_fixture = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
-    if old_fixture and (len(choices) != 1 or choices[0]['params']['branch'] != 'POLICY_BRANCH_TRADITION'):
-        raise Refused('P2.2 policy smoke requires exactly one Tradition branch opening')
-    path = f'diagnostics.economy.players[id={choices[0]["player"]}]'
-    checkpoints = [('initial', 0)] + [(c['params']['name'], c['seq']) for c in exp['actions'] if c['type'] == 'checkpoint']
-    checkpoints.append(('final', len(exp['actions']) + 1))
-    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name, _ in checkpoints}
-    for snapshot in snapshots.values():
-        validate_economy(snapshot, require_policies=True)
-    initial = snapdiff.get_path(snapshots['initial'], path + '.policies')
-    transitions = [(0, initial['branches'], set(initial['owned']))]
-    for choice in choices:
-        index = exp['actions'].index(choice)
-        adjacent = exp['actions'][index - 1:index] + exp['actions'][index + 1:index + 2]
-        if (index < 1 or len(adjacent) != 2 or any(c['type'] != 'checkpoint' or c['turn'] != choice['turn']
-                or c['player'] != choice['player'] for c in adjacent)):
-            raise Refused('policy choice requires adjacent same-turn before/after checkpoints')
-        names = [c['params']['name'] for c in adjacent]
-        if len(set(names)) != 2 or old_fixture and names != ['before_policy', 'after_policy']:
-            raise Refused('policy choice requires unique adjacent before_policy/after_policy checkpoints')
-        if any(snapshots[name]['turn'] != choice['turn'] or snapshots[name]['active_player'] != choice['player'] for name in names):
-            raise Refused('policy checkpoints disagree with the declared turn/player')
-        before, after = (snapdiff.get_path(snapshots[name], path) for name in names)
-        old, new = before['policies'], after['policies']
-        matching = [b for b in old['branches'] if b['type'] == choice['params']['branch']]
-        if len(matching) != 1 or matching[0]['opener'] is None:
-            raise Refused('policy choice requires its observed branch and concrete opener')
-        branch, = matching
-        if old_fixture and branch['opener'] != 'POLICY_TRADITION':
-            raise Refused('policy smoke requires the Tradition branch and its observed opener')
-        if before['blocking_type'] != 0 or after['blocking_type'] in (0, 11):
-            raise Refused('policy choice must clear the mandatory policy blocker')
-        if branch['unlocked'] or branch['opener'] in old['owned']:
-            raise Refused(f'{names[0]}: branch/opener already owned')
-        if old['free'] != 0 or old['next_cost'] <= 0 or old['culture100'] < old['next_cost'] * 100:
-            raise Refused(f'{names[0]}: mandatory paid choice lacks its culture budget')
-        if new['free'] != 0 or new['culture100'] != old['culture100'] - old['next_cost'] * 100:
-            raise Refused(f'{names[1]}: culture/free budget does not match exactly one paid choice')
-        if new['next_cost'] <= old['next_cost']:
-            raise Refused(f'{names[1]}: next policy cost did not increase')
-        expected_branches = [dict(b, unlocked=True) if b['id'] == branch['id'] else b for b in old['branches']]
-        expected_owned = set(old['owned']) | {branch['opener']}
-        if new['branches'] != expected_branches or set(new['owned']) != expected_owned:
-            raise Refused(f'{names[1]}: expected exactly the chosen branch and opener ownership effect')
-        transitions.append((choice['seq'], expected_branches, expected_owned))
-    for name, seq in checkpoints:
-        _, branches, owned = next(state for state in reversed(transitions) if state[0] < seq or state[0] == seq == 0)
-        policies = snapdiff.get_path(snapshots[name], path + '.policies')
-        if policies['branches'] != branches or set(policies['owned']) != owned:
-            raise Refused(f'{name}: branch/opener ownership changed outside the declared choice')
-
-
-def check_worker_effects(run_dir, exp, *, yield_delta):
-    """One observed Worker birth followed by real, unpillaged Farm completion and yields."""
-    training, = [c for c in exp['actions'] if c['type'] == 'train' and c['params']['unit_type'] == 'UNIT_WORKER']
-    building, = [c for c in exp['actions'] if c['type'] == 'build']
-    if training['params']['unit_type'] != 'UNIT_WORKER' or building['params']['build'] != 'BUILD_FARM':
-        raise Refused('worker smoke requires UNIT_WORKER and BUILD_FARM')
-    if building['player'] != training['player']:
-        raise Refused('worker smoke requires the training player to own the builder')
-    checkpoints = {c['params']['name']: c for c in exp['actions'] if c['type'] == 'checkpoint'}
-    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name in ('initial', *checkpoints, 'final')}
-    work = {name: validate_work(snapshot) for name, snapshot in snapshots.items()}
-    if any(value['build'] != work['initial']['build'] for value in work.values()):
-        raise Refused('farm build/improvement identity changed')
-    before_training = exp['actions'][training['seq'] - 2] if training['seq'] > 1 else {}
-    if (before_training.get('type') != 'checkpoint' or before_training['turn'] != training['turn']
-            or before_training['player'] != training['player']):
-        raise Refused('train requires an immediately preceding same-turn checkpoint')
-    worker = trained_unit(snapshots[before_training['params']['name']], snapshots['final'], training)
-    if worker is None or worker['id'] != building['unit']:
-        raise Refused('build must use the exact newly trained Worker identity')
-    index = building['seq'] - 1
-    for neighbor, name in ((index - 1, 'before_build'), (index + 1, 'after_build')):
-        if not 0 <= neighbor < len(exp['actions']):
-            raise Refused('build requires adjacent before_build/after_build checkpoints')
-        checkpoint = exp['actions'][neighbor]
-        if (checkpoint['type'] != 'checkpoint' or checkpoint['params']['name'] != name
-                or checkpoint['turn'] != building['turn'] or checkpoint['player'] != building['player']):
-            raise Refused('build requires adjacent before_build/after_build checkpoints')
-
-    def target(name):
-        matches = [plot for plot in work[name]['plots']
-                   if (plot['x'], plot['y']) == (building['params']['x'], building['params']['y'])]
-        if len(matches) != 1:
-            raise Refused(f'{name}: missing or ambiguous farm target')
-        return matches[0]
-
-    before = target('before_build')
-    unit = player_entities(snapshots['before_build'], building['player'], 'units').get(building['unit'])
-    if (not unit or unit.get('type') != 'UNIT_WORKER' or type(unit.get('moves')) is not int or unit['moves'] <= 0
-            or (unit.get('x'), unit.get('y')) != (before['x'], before['y'])):
-        raise Refused('before_build: movable trained Worker must occupy the target')
-    starting_moves = unit['moves']
-    if before['owner'] != building['player'] or before['improvement_id'] != -1 or before['progress'] != 0:
-        raise Refused('before_build: an owned unimproved target with no existing build progress is required')
-    timings = [t['value'] for t in before['build_time'] if t['player'] == building['player']]
-    if len(timings) != 1:
-        raise Refused('before_build: missing build time for the builder player')
-    expected_yields = [value + change for value, change in zip(before['yields'], yield_delta)]
-    mission_path = f'diagnostics.ai.players[id={building["player"]}].units[id={building["unit"]}].mission'
-    mission = snapdiff.get_path(snapshots['after_build'], mission_path)
-    started_unit = player_entities(snapshots['after_build'], building['player'], 'units').get(building['unit'], {})
-    completed, progress = False, before['progress']
-    after = [name for name, c in checkpoints.items() if c['seq'] > building['seq']] + ['final']
-    for name in after:
-        plot = target(name)
-        unit = player_entities(snapshots[name], building['player'], 'units').get(building['unit'])
-        if (not unit or unit.get('type') != 'UNIT_WORKER' or (unit.get('x'), unit.get('y')) != (before['x'], before['y'])
-                or plot['index'] != before['index'] or plot['owner'] != building['player']):
-            raise Refused(f'{name}: worker/target identity, coordinates or ownership changed')
-        if name == 'after_build' and (type(unit.get('moves')) is not int or not 0 <= unit['moves'] < starting_moves):
-            raise Refused('after_build: build did not spend worker movement')
-        timings = [t['value'] for t in plot['build_time'] if t['player'] == building['player']]
-        if len(timings) != 1:
-            raise Refused(f'{name}: missing build time for the builder player')
-        done = plot['improvement_id'] == work[name]['build']['improvement_id'] and not plot['pillaged']
-        if done:
-            if plot['progress'] != 0 or plot['yields'] != expected_yields:
-                raise Refused(f'{name}: completed farm requires reset progress and the observed yield change')
-            completed = True
-        elif completed:
-            raise Refused(f'{name}: completed unpillaged farm disappeared')
-        else:
-            if any(plot[key] != before[key] for key in ('improvement_id', 'improvement_type', 'pillaged')):
-                raise Refused(f'{name}: pending farm changed improvement identity or pillage state')
-            advancing = name == 'after_build' or name.startswith('turn_')
-            # The initial build spends this turn's work; the first turn boundary may only restore movement.
-            restored = (name == f'turn_{building["turn"] + 1}' and plot['progress'] == progress
-                        and started_unit.get('moves') == 0 and type(unit.get('moves')) is int and unit['moves'] > 0
-                        and isinstance(mission, dict) and type(mission.get('type')) is int and mission['type'] >= 0
-                        and mission.get('data1') == work[name]['build']['id']
-                        and mission.get('data2') == -1 and mission.get('flags') == 0 and mission.get('push_turn') == building['turn']
-                        and not snapdiff.compare_required(snapshots[name], snapshots['after_build'], [mission_path]))
-            if (plot['progress'] <= 0 or (plot['progress'] <= progress and not restored if advancing else plot['progress'] != progress)
-                    or plot['progress'] >= timings[0]):
-                raise Refused(f'{name}: no farm progress or actual unpillaged completion')
-            progress = plot['progress']
-    if not completed:
-        raise Refused('worker smoke did not complete an unpillaged farm')
-
-
-def read_combat_events(run_dir):
-    with open(os.path.join(run_dir, 'combat.jsonl'), encoding='utf-8') as f:
-        lines = list(f)
-    if any(not line.endswith('\n') for line in lines):
-        raise Refused('truncated combat journal entry')
-    events = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
-    turn = -1
-    for seq, event in enumerate(events, 1):
-        validate_combat_event(event)
-        if event['seq'] != seq or event['turn'] < turn:
-            raise Refused('combat journal sequence/turn regressed or omitted an event')
-        turn = event['turn']
-    return events
-
-
-def read_city_damage(run_dir):
-    with open(os.path.join(run_dir, 'city_damage.jsonl'), encoding='utf-8') as f:
-        lines = list(f)
-    if any(not line.endswith('\n') for line in lines):
-        raise Refused('truncated city damage journal entry')
-    changes = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
-    turn = -1
-    for seq, change in enumerate(changes, 1):
-        validate_city_damage(change)
-        if change['seq'] != seq or change['turn'] < turn:
-            raise Refused('city damage journal omitted or reordered a callback')
-        turn = change['turn']
-    return changes
-
-
-def check_combat_turn(before, after):
-    """Reconcile human units/cities across one turn's observed combat, including every hit before a death."""
-    old, new = validate_combat(before), validate_combat(after)
-    if after['turn'] != before['turn'] + 1 or after['active_player'] != before['active_player']:
-        raise Refused('combat turn requires consecutive boundaries for the same human player')
-    if new['events'][:len(old['events'])] != old['events']:
-        raise Refused('combat turn rewrote its earlier callbacks')
-    events = new['events'][len(old['events']):]
-    player = before['active_player']
-    old_units = {u['id']: u for u in old['units'] if u['player'] == player}
-    new_units = {u['id']: u for u in new['units'] if u['player'] == player}
-    before_roots, after_roots = (player_entities(s, player, 'units') for s in (before, after))
-    for identity, unit in old_units.items():
-        damage, hit = before_roots[identity]['damage'], False
-        for event in events:
-            for side, incoming in (('attacker', 'defender_inflicts'), ('defender', 'attacker_inflicts')):
-                if event[side] != dict(kind='unit', player=player, id=identity):
-                    continue
-                observed = event[side + '_before_damage']
-                if (event['turn'] != before['turn'] or damage >= unit['max_hp']
-                        or observed != damage and (hit or observed > damage)):
-                    raise Refused('combat turn has a missing hit, revived unit or inconsistent observed starting damage')
-                # A skipped unit may heal before its first AI hit. Read the callback getter, never infer it.
-                damage = observed
-                if side == 'attacker' and event['ranged']:
-                    if event['defender_inflicts'] != 0:
-                        raise Refused('ranged combat unexpectedly retaliated')
-                else:
-                    damage += event[incoming]
-                    if damage != event[side + '_final_damage']:
-                        raise Refused('combat turn callback damage does not account for the observed hit')
-                hit = True
-        root, retained = after_roots.get(identity), new_units.get(identity)
-        if damage >= unit['max_hp']:
-            if root is not None or retained is not None:
-                raise Refused('combat turn retained a lethally damaged unit')
-        elif (root is None or retained is None or retained['in_combat']
-                or retained['max_hp'] != unit['max_hp'] or retained['experience100'] < unit['experience100']
-                or root['type'] != before_roots[identity]['type']
-                or (root['damage'] != damage if hit else root['damage'] > damage)):
-            raise Refused('combat turn lost a survivor or disagrees with its observed damage/experience')
-    if (any(event[side]['kind'] == 'city' and event[side]['player'] == player
-            for event in events for side in ('attacker', 'defender'))
-            or any('city_health' in state.get('diagnostics', {}) for state in (before, after))):
-        old_health, new_health = (validate_city_health(state) for state in (before, after))
-        if new_health['changes'][:len(old_health['changes'])] != old_health['changes']:
-            raise Refused('city combat turn rewrote its earlier damage callbacks')
-        changes = new_health['changes'][len(old_health['changes']):]
-        if any(not before['turn'] <= c['turn'] <= after['turn'] for c in changes):
-            raise Refused('city damage callback has the wrong turn boundary')
-        old_cities = {c['id']: c for c in old_health['cities'] if c['player'] == player}
-        new_cities = {c['id']: c for c in new_health['cities'] if c['player'] == player}
-        if any(c['player'] == player and c['id'] not in old_cities for c in changes):
-            raise Refused('city damage callback references an unobserved human city')
-        if any(event[side]['id'] not in old_cities for event in events for side in ('attacker', 'defender')
-               if event[side]['kind'] == 'city' and event[side]['player'] == player):
-            raise Refused('city combat references an unobserved human city')
-        for city in old_cities.values():
-            damage = city['damage']
-            city_changes = [c for c in changes if (c['player'], c['id']) == (player, city['id'])]
-            for change in city_changes:
-                if change['observed_damage'] != change['old_damage'] or change['old_damage'] != damage:
-                    raise Refused('city damage callback does not continue the observed HP chain')
-                damage = change['new_damage']
-            matched, next_change = set(), 0
-            for event in events:
-                for side, incoming in (('attacker', 'defender_inflicts'), ('defender', 'attacker_inflicts')):
-                    if event[side] != dict(kind='city', player=player, id=city['id']):
-                        continue
-                    observed = event[side + '_before_damage']
-                    if type(observed) is not int or event['turn'] != before['turn']:
-                        raise Refused('city combat lacks consistent observed damage before every hit')
-                    if side == 'attacker' and event['ranged']:
-                        if event['defender_inflicts'] != 0:
-                            raise Refused('ranged city combat unexpectedly retaliated')
-                        if observed not in [city['damage']] + [c['new_damage'] for c in city_changes]:
-                            raise Refused('ranged city attacker has unobserved starting damage')
-                        continue
-                    if observed + event[incoming] != event[side + '_final_damage']:
-                        raise Refused('city combat callback damage does not account for the observed hit')
-                    if event[incoming] == 0:
-                        continue
-                    found = next((i for i in range(next_change, len(city_changes))
-                                  if (city_changes[i]['turn'], city_changes[i]['old_damage'], city_changes[i]['new_damage'])
-                                  == (event['turn'], observed, event[side + '_final_damage'])), None)
-                    if found is None:
-                        raise Refused('city combat hit lacks its actual damage-change callback')
-                    matched.add(found)
-                    next_change = found + 1
-            if any(c['new_damage'] > c['old_damage'] and i not in matched for i, c in enumerate(city_changes)):
-                raise Refused('city damage increased without a matching combat callback')
-            retained = new_cities.get(city['id'])
-            if retained is None or retained['damage'] != damage:
-                raise Refused('city combat lost an owned city or disagrees with its resolved health')
-
-
-def check_city_health_phase(before, after, *, policy_opened=False):
-    """Same-turn actions retain city HP; only a policy opening can change maximum HP."""
-    if not any('city_health' in state.get('diagnostics', {}) for state in (before, after)):
-        return
-    if before['turn'] != after['turn'] or before['active_player'] != after['active_player']:
-        raise Refused('same-phase city health requires matching turn/player')
-    old, new = (validate_city_health(state) for state in (before, after))
-    if new['changes'][:len(old['changes'])] != old['changes']:
-        raise Refused('same-phase city health rewrote its earlier damage callbacks')
-    player = before['active_player']
-    prior = {c['id']: c for c in old['cities'] if c['player'] == player}
-    current = {c['id']: c for c in new['cities'] if c['player'] == player}
-    old_roots, new_roots = (player_entities(state, player, 'cities') for state in (before, after))
-    for identity, city in prior.items():
-        retained = current.get(identity)
-        if (retained is None or retained['damage'] != city['damage']
-                or not policy_opened and retained['max_hp'] != city['max_hp']
-                or any(new_roots[identity][key] != old_roots[identity][key] for key in ('x', 'y'))):
-            raise Refused('same-phase city health changed retained damage, maximum HP or identity')
-    if any(c['damage'] != 0 for identity, c in current.items() if identity not in prior):
-        raise Refused('new own city has unexplained initial damage')
-    for change in new['changes'][len(old['changes']):]:
-        if change['turn'] != before['turn']:
-            raise Refused('same-phase city damage callback has the wrong turn')
-        if change['player'] == player:
-            city = current.get(change['id'])
-            if city is None or any(change[key] != city['damage']
-                                   for key in ('old_damage', 'new_damage', 'observed_damage')):
-                raise Refused('same-phase city damage callback changed the observed HP chain')
-
-
-def check_combat_effects(run_dir, exp, *, promotion_heal):
-    """Match each declared attack to its callback and resolved state, then prove the earned promotion."""
-    checkpoints = {c['params']['name']: c for c in exp['actions'] if c['type'] == 'checkpoint'}
-    snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name in ('initial', *checkpoints, 'final')}
-    combat = {name: validate_combat(snapshot) for name, snapshot in snapshots.items()}
-    if any('city_health' in snapshot.get('diagnostics', {}) for snapshot in snapshots.values()):
-        city_changes = read_city_damage(run_dir)
-        previous_count = 0
-        for name, snapshot in snapshots.items():
-            health = validate_city_health(snapshot)
-            count = len(health['changes'])
-            if (health['changes'] != city_changes[:count] or count < previous_count
-                    or count and city_changes[count - 1]['turn'] > snapshot['turn']
-                    or count < len(city_changes) and city_changes[count]['turn'] < snapshot['turn']):
-                raise Refused(f'{name}: city damage history disagrees with its chronological journal prefix')
-            previous_count = count
-        if previous_count != len(city_changes):
-            raise Refused('final city damage history omits a journal entry')
-    metadata = combat['initial']['promotion_types']
-    if any(value['promotion_types'] != metadata for value in combat.values()):
-        raise Refused('combat promotion metadata changed')
-    events = read_combat_events(run_dir)
-    previous_seq = 0
-    for name, value in combat.items():
-        event = value['last_event']
-        seq = event['seq'] if event is not None else 0
-        if value['events'] != events[:seq]:
-            raise Refused(f'{name}: combat event history disagrees with the journal prefix')
-        if seq < previous_seq or seq > len(events) or seq and (event != events[seq - 1] or event['turn'] > snapshots[name]['turn']):
-            raise Refused(f'{name}: last combat event does not match its chronological journal')
-        if seq < len(events) and events[seq]['turn'] < snapshots[name]['turn']:
-            raise Refused(f'{name}: last combat event omits a callback from an earlier turn')
-        previous_seq = seq
-    if previous_seq != len(events):
-        raise Refused('final combat event omits a journal entry')
-    previous, previous_seq = snapshots['initial'], 0
-    for name in checkpoints:
-        current = snapshots[name]
-        if current['turn'] > previous['turn']:
-            check_combat_turn(previous, current)
-        else:
-            policy_opened = any(c['type'] == 'policy_branch'
-                                for c in exp['actions'][previous_seq:checkpoints[name]['seq']])
-            check_city_health_phase(previous, current, policy_opened=policy_opened)
-        previous, previous_seq = current, checkpoints[name]['seq']
-    difference = snapdiff.first_diff(snapshots[next(reversed(checkpoints))], snapshots['final'])
-    if difference:
-        raise Refused('close changed the last combat checkpoint: ' + snapdiff.describe(difference))
-    attacks = [c for c in exp['actions'] if c['type'] == 'attack']
-    if not attacks:
-        raise Refused('combat smoke requires an explicit attack')
-    xp_gained = False
-    for action in [c for c in exp['actions'] if c['type'] in ('attack', 'promote')]:
-        index = action['seq'] - 1
-        if index < 1 or index + 1 >= len(exp['actions']):
-            raise Refused('combat action requires adjacent effect checkpoints')
-        adjacent = (exp['actions'][index - 1], exp['actions'][index + 1])
-        if any(c['type'] != 'checkpoint' or c['turn'] != action['turn'] or c['player'] != action['player'] for c in adjacent):
-            raise Refused('combat action requires adjacent same-turn effect checkpoints')
-        before_name, after_name = (c['params']['name'] for c in adjacent)
-        before, after = snapshots[before_name], snapshots[after_name]
-        if any(state.get('turn') != action['turn'] or state.get('active_player') != action['player'] for state in (before, after)):
-            raise Refused('combat checkpoints disagree with action turn/player')
-        before_units = {(u['player'], u['id']): u for u in combat[before_name]['units']}
-        after_units = {(u['player'], u['id']): u for u in combat[after_name]['units']}
-        actor = (action['player'], action['unit'])
-        old = before_units.get(actor)
-        if old is None or old['in_combat']:
-            raise Refused(f'{before_name}: acting unit missing or still in combat')
-        old_root = player_entities(before, actor[0], 'units')[actor[1]]
-        old_event, event = combat[before_name]['last_event'], combat[after_name]['last_event']
-        if action['type'] == 'promote':
-            promotion_id, = [p['id'] for p in metadata if p['type'] == action['params']['promotion']]
-            new = after_units.get(actor)
-            root = player_entities(after, actor[0], 'units').get(actor[1])
-            if (not old['promotion_ready'] or promotion_id in old['promotions'] or new is None or root is None
-                    or new['in_combat'] or new['level'] != old['level'] + 1 or new['experience100'] != old['experience100']
-                    or new['max_hp'] != old['max_hp'] or set(new['promotions']) != set(old['promotions']) | {promotion_id}
-                    or event != old_event):
-                raise Refused(f'{after_name}: promotion lacks exactly one earned ownership/level effect')
-            if (any(root[k] != old_root[k] for k in ('x', 'y', 'moves', 'type'))
-                    or root['damage'] != max(0, old_root['damage'] - promotion_heal)):
-                raise Refused(f'{after_name}: promotion changed position/movement or has the wrong observed heal')
-            for name, checkpoint in checkpoints.items():
-                if checkpoint['seq'] > action['seq']:
-                    retained = next((u for u in combat[name]['units'] if (u['player'], u['id']) == actor), None)
-                    if retained is None or not set(new['promotions']) <= set(retained['promotions']) or retained['level'] < new['level']:
-                        raise Refused(f'{name}: earned promotion or its unit disappeared')
-            continue
-        target = (action['params']['target_player'], action['params']['target_unit'])
-        defender = before_units.get(target)
-        target_root = player_entities(before, target[0], 'units').get(target[1])
-        if (defender is None or defender['in_combat'] or target_root is None or old_root['moves'] <= 0
-                or (target_root['x'], target_root['y']) != (action['params']['x'], action['params']['y'])):
-            raise Refused(f'{before_name}: attack requires a movable attacker and the exact live target')
-        teams = [snapdiff.get_path(before, f'diagnostics.ai.players[id={p}].team') for p in (actor[0], target[0])]
-        if any(type(team) is not int or team < 0 for team in teams):
-            raise Refused('attack team identity unavailable')
-        war_paths = [f'diagnostics.teams[id={a}].at_war[{b}]' for a, b in (teams, teams[::-1])]
-        if any(snapdiff.get_path(before, path) is not True for path in war_paths) or snapdiff.compare_required(after, before, war_paths):
-            raise Refused('attack requires existing war and must not declare war')
-        if (event is None or event['seq'] != (old_event['seq'] if old_event else 0) + 1
-                or event['turn'] != action['turn'] or event['ranged'] or event['attacker_inflicts'] <= 0
-                or event['attacker'] != dict(kind='unit', player=actor[0], id=actor[1])
-                or event['defender'] != dict(kind='unit', player=target[0], id=target[1])
-                or event['plot'] != dict(x=action['params']['x'], y=action['params']['y'])):
-            raise Refused(f'{after_name}: attack lacks its new exact melee combat event')
-        if not event['defender_retaliates'] and event['defender_inflicts'] != 0:
-            raise Refused(f'{after_name}: combat flags contradict retaliation')
-        for key, identity, old_unit, root_before, inflicted in (
-                ('attacker', actor, old, old_root, event['defender_inflicts']),
-                ('defender', target, defender, target_root, event['attacker_inflicts'])):
-            damage = event[key + '_final_damage']
-            if event[key + '_before_damage'] != root_before['damage'] or damage != event[key + '_before_damage'] + inflicted:
-                raise Refused(f'{after_name}: {key} callback damage does not account for inflicted damage')
-            new = after_units.get(identity)
-            root = player_entities(after, identity[0], 'units').get(identity[1])
-            if damage >= old_unit['max_hp']:
-                if new is not None or root is not None:
-                    raise Refused(f'{after_name}: lethally damaged {key} was not removed')
-                continue
-            if (new is None or root is None or new['in_combat'] or root['damage'] != damage
-                    or root['type'] != root_before['type'] or new['max_hp'] != old_unit['max_hp']
-                    or new['level'] != old_unit['level'] or new['promotions'] != old_unit['promotions']
-                    or new['experience100'] < old_unit['experience100']):
-                raise Refused(f'{after_name}: surviving {key} disagrees with resolved combat')
-            advances = key == 'attacker' and event['attacker_advances'] and event['defender_final_damage'] >= defender['max_hp']
-            expected_xy = (action['params']['x'], action['params']['y']) if advances else (root_before['x'], root_before['y'])
-            if (root['x'], root['y']) != expected_xy or key == 'attacker' and root['moves'] >= root_before['moves']:
-                raise Refused(f'{after_name}: attack did not spend movement or resolve the reported position')
-            if key == 'attacker':
-                xp_gained |= new['experience100'] > old_unit['experience100']
-    if not xp_gained:
-        raise Refused('combat smoke gained no observed attacker experience')
 
 
 def observation_name(snapshot_name, player):
@@ -1394,7 +684,7 @@ def compare_observations(run_dirs, viewers, first_diffs=None, *, snapshot_files=
 
 
 def prepare_experiment(a):
-    a.experiment_data = None
+    a.experiment_data, a.pins = None, None
     if a.session_client and not a.experiment:
         raise Refused('--session-client requires --experiment')
     if not a.experiment:
@@ -1412,6 +702,10 @@ def prepare_experiment(a):
     if a.repeat is not None and a.repeat != exp['repeat']:
         raise Refused('--experiment requires exactly three repetitions')
     a.experiment_data, a.scenario, a.repeat, a.seed = exp, exp['mode'], exp['repeat'], exp['seed']
+    try:
+        a.pins = pins.read(a.experiment)                # None: no reviewed run pinned yet (status NOT_CHECKED)
+    except (OSError, ValueError) as e:
+        raise Refused(str(e)) from e
     kind = exp['fixture']['kind']
     if getattr(a, 'map' if kind == 'save' else 'save') is not None:
         raise Refused('fixture override does not match experiment mode')
@@ -1460,42 +754,6 @@ def check_experiment_run(run_dir, exp):
                 problems.append(f'{name}: snapshot version 2 required')
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
-    if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion',
-                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm', 'tiny_map_combat_promotion',
-                       'tiny_hill_two_city_fifty_turns'):
-        try:
-            development = exp['name'] == 'tiny_hill_two_city_fifty_turns'
-            policy = development or exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
-            fighting = development or exp['name'] == 'tiny_map_combat_promotion'
-            worker = fighting or exp['name'] == 'tiny_map_worker_farm'
-            check_city_effects(run_dir, exp, turns=50 if development else 30 if fighting else 29 if policy else 27 if worker else 5,
-                               require_completed=policy or worker)
-            if development:
-                if len([c for c in exp['actions'] if c['type'] == 'found']) != 2:
-                    raise Refused('P2.5 development fixture requires exactly two observed foundings')
-                validate_city_health(snapdiff.load(os.path.join(run_dir, 'snap_final.json')))
-            if policy:
-                check_policy_effects(run_dir, exp)
-            if worker:
-                check_worker_effects(run_dir, exp, yield_delta=(1, 0, 0))
-            if fighting:
-                if not development and len([c for c in exp['actions'] if c['type'] == 'promote']) != 1:
-                    raise Refused('P2.4 combat fixture requires exactly one earned promotion')
-                check_combat_effects(run_dir, exp, promotion_heal=10)
-            if exp.get('intro_greeting', 'reject') != 'close':
-                raise Refused('city smoke requires an explicitly declared intro_greeting close policy')
-            with open(os.path.join(run_dir, 'events.jsonl'), encoding='utf-8') as f:
-                lines = list(f)
-            if any(not line.endswith('\n') for line in lines):
-                raise Refused('truncated greeting event')
-            events = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
-            expected = [dict(seq=1, turn=3 if development else 2, phase='engine_callback', type='intro_greeting',
-                             **{'from': 1}, state=0, animation=1, data=-1, action='close')]
-            difference = snapdiff.first_diff(events, expected)
-            if difference:
-                raise Refused('intro greeting events: ' + snapdiff.describe(difference))
-        except (OSError, ValueError, Refused, KeyError, TypeError) as e:
-            problems.append(f'city effects: {e}')
     return problems
 
 
@@ -1721,7 +979,7 @@ def run_once(a, n, stamp, git, defines):
                '--timeout-ms', str(max(1, int(a.timeout * 1000))), '--'] + cmd[2 if host.endswith('.py') else 1:]
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
-                'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': sys.argv, 'git': git,
+                'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': a.argv, 'git': git,
                 'host': dict(file_info(host), fake=is_fake(host), build_defines=None if is_fake(host) else defines),
                 'inputs': inputs, 'references': references,
                 'observation_mode': 'player_v1' if a.observe_players else 'debug_control',
@@ -1847,16 +1105,15 @@ def compare_snapshots(run_dirs, expected_names=(), first_diffs=None, *, expected
 
 
 def compare_combat_journals(run_dirs, first_diffs=None):
-    """Compare every combat and observed city damage callback, including earlier AI events."""
+    """Compare every callback journal (combat, city damage, greeting) across runs, including earlier AI events."""
     problems = []
-    journals = [('combat.jsonl', read_combat_events)]
-    if any(os.path.isfile(os.path.join(d, 'city_damage.jsonl')) for d in run_dirs):
-        journals.append(('city_damage.jsonl', read_city_damage))
-    for name, read in journals:
+    for name in pins.JOURNALS:
+        if not any(os.path.isfile(os.path.join(d, name)) for d in run_dirs):
+            continue
         base = None
         for directory in run_dirs:
             try:
-                events = read(directory)
+                events = pins.read_journal(os.path.join(directory, name))
                 if base is None:
                     base = events
                 else:
@@ -1935,8 +1192,14 @@ def assess(a, records, repeat_problems, first_diffs=None):
                     trace_problems.append(f'{directory}: {snapdiff.describe(difference)}')
                     for compared in (traces[0][0], directory):
                         keep_first_diff(first_diffs, compared, 'trace_repeatability', 'host.log', difference)
+    pin_problems = []
+    if a.pins:
+        for rec in records:
+            pin_problems += [f'{rec["run_dir"]}: {p}' for p in pins.check(rec['run_dir'], exp, a.pins)]
     summary = {
         'execution': {'status': 'PASS' if records and all(r['verdict'] == 'PASS' for r in records) else 'FAIL', 'runs': len(records)},
+        'pins': {'status': ('FAIL' if pin_problems else 'PASS') if a.pins else 'NOT_CHECKED',
+                 'reviewed_run': a.pins['provenance']['run_dir'] if a.pins else None, 'problems': pin_problems},
         'repeatability': {'status': ('FAIL' if repeat_problems else 'PASS') if a.repeat > 1 and a.scenario != 'init' else 'NOT_CHECKED', 'problems': repeat_problems},
         'trace_repeatability': {'status': ('FAIL' if trace_problems else 'PASS') if a.reference_trace and a.repeat > 1 else 'NOT_CHECKED', 'problems': trace_problems},
         'conformance': {'status': ('FAIL' if conformance_problems else 'PASS') if checked else 'NOT_CHECKED', 'required': bool(a.reference_trace or exp and exp['conformance']['required']), 'problems': conformance_problems},
@@ -1949,6 +1212,8 @@ def assess(a, records, repeat_problems, first_diffs=None):
         with open(os.path.join(rec['run_dir'], 'verdict.json'), 'w', encoding='utf-8') as f:
             json.dump(rec, f, indent=1)
     print(' | '.join(f'{name}={value["status"]}' for name, value in summary.items()))
+    for problem in pin_problems:
+        print('PIN DIFF ' + problem)
     for problem in conformance_problems:
         print('CONFORMANCE ' + problem)
     for problem in trace_problems:
@@ -1987,6 +1252,7 @@ def parse(argv):
     for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):
         p.add_argument('--' + key.replace('_', '-'), dest=key, default=DEFAULTS[key], help=f'default {DEFAULTS[key]}')
     a = p.parse_args(argv)
+    a.argv = sys.argv[1:] if argv is None else list(argv)
     a.dll, a.runs_dir = os.path.abspath(a.dll), os.path.abspath(a.runs_dir)
     if a.session_client:
         a.session_client = os.path.abspath(a.session_client)
@@ -2005,6 +1271,13 @@ def main(argv=None):
             raise Refused('repeat and timeout must be positive')
         if a.reference_dir and not a.experiment_data:
             raise Refused('--reference-dir requires --experiment')
+        if a.reference_dir:
+            try:
+                kind = snapdiff.load(os.path.join(a.reference_dir, 'provenance.json')).get('kind')
+            except (OSError, ValueError, AttributeError) as e:
+                raise Refused(f'--reference-dir needs provenance.json: {e}') from e
+            if kind != 'independent-original-client':
+                raise Refused(f'--reference-dir provenance kind {kind!r} is not independent-original-client')
         if not os.path.isfile(a.host):
             raise Refused(f'host {a.host} does not exist (python host/build.py)')
         if a.session_client and not os.path.isfile(a.session_client):
@@ -2028,7 +1301,7 @@ def main(argv=None):
             print(f'snapshots agree: {", ".join(names)} x {len(records)} runs')
         elif not names:
             print('no snapshots to compare')
-        if a.experiment_data and any(c['type'] == 'attack' for c in a.experiment_data['actions']):
+        if a.experiment_data:
             combat_problems = compare_combat_journals([r['run_dir'] for r in records], first_diffs)
             for p in combat_problems:
                 print(f'COMBAT DIFF {p}')
@@ -2040,7 +1313,7 @@ def main(argv=None):
             problems += observation_problems
         ok = ok and not problems
     summary = assess(a, records, problems, first_diffs)
-    ok = ok and summary['conformance']['status'] != 'FAIL' and summary['trace_repeatability']['status'] != 'FAIL'
+    ok = ok and all(summary[k]['status'] != 'FAIL' for k in ('pins', 'conformance', 'trace_repeatability'))
     print(f'{sum(r["verdict"] == "PASS" for r in records)}/{len(records)} execution PASS; overall {"PASS" if ok else "FAIL"}')
     return (0 if ok else 1), records
 

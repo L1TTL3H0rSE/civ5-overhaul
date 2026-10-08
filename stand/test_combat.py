@@ -3,13 +3,12 @@ import copy
 import json
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
 
 from stand.test_city import write, write_lines
 from stand.test_work import EXPERIMENT as WORK_EXPERIMENT
-from stand.test_stand import run, snapdiff
+from stand.test_stand import pins, run, snapdiff
 from stand import test_session
 
 EXPERIMENT = Path(__file__).resolve().parent / 'scenarios' / 'tiny_map_combat_promotion.json'
@@ -110,37 +109,6 @@ class CombatRunner(unittest.TestCase):
         self.exp = synthetic_experiment()
         fake_evidence(self.directory, self.exp)
 
-    def effects(self):
-        run.check_combat_effects(self.directory, self.exp, promotion_heal=10)
-
-    def change(self, name, mutate):
-        path = self.directory / f'snap_{name}.json'
-        state = snapdiff.load(path)
-        mutate(state)
-        write(path, state)
-
-    def change_event(self, mutate):
-        path = self.directory / 'combat.jsonl'
-        events = [json.loads(line) for line in path.read_text().splitlines()]
-        mutate(events[0])
-        write_lines(path, events)
-        for path in self.directory.glob('snap_*.json'):
-            state = snapdiff.load(path)
-            if state['diagnostics']['combat']['last_event'] is not None:
-                state['diagnostics']['combat']['last_event'] = copy.deepcopy(events[0])
-                state['diagnostics']['combat']['events'] = copy.deepcopy(events)
-                write(path, state)
-
-    def test_exact_attack_event_promotion_journal_and_acknowledgments(self):
-        self.effects()
-        self.assertEqual(run.check_experiment_run(self.directory, self.exp), [])
-        self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
-
-    def test_generic_combat_checks_only_promotions_declared_by_the_scenario(self):
-        self.exp['actions'] = self.exp['actions'][:3]
-        write(self.directory / 'snap_final.json', snapdiff.load(self.directory / 'snap_after_attack.json'))
-        self.effects()
-
     def test_fixed_fixture_retains_observed_worker_prefix_and_explicit_combat_choices(self):
         exp, worker = run.read_experiment(EXPERIMENT), run.read_experiment(WORK_EXPERIMENT)
         self.assertEqual(exp['actions'][:126], worker['actions'])
@@ -210,63 +178,13 @@ class CombatRunner(unittest.TestCase):
             with self.assertRaises(run.Refused):
                 run.validate_combat(state)
 
-    def test_turn_combat_uses_every_observed_hit_and_allows_only_first_hit_healing(self):
-        before = snapdiff.load(self.directory / 'snap_before_attack.json')
-        before['players'][0]['units'][0]['damage'] = 33
-        after = copy.deepcopy(before)
-        after['turn'] = 1
-        event = run.read_combat_events(self.directory)[0]
-        event.update(attacker=dict(kind='unit', player=63, id=1012), defender=dict(kind='unit', player=0, id=1002),
-                     attacker_before_damage=0, defender_before_damage=23, attacker_inflicts=13,
-                     defender_inflicts=0, attacker_final_damage=0, defender_final_damage=36,
-                     ranged=True, defender_retaliates=False)
-        second = dict(event, seq=2, defender_before_damage=36, attacker_inflicts=64, defender_final_damage=100)
-        after['players'][0]['units'] = []
-        after['diagnostics']['combat'].update(units=[after['diagnostics']['combat']['units'][1]],
-                                              events=[event, second], last_event=second)
-        run.check_combat_turn(before, after)
-        for mutate in (lambda s: s['diagnostics']['combat']['events'][0].update(defender_before_damage=34),
-                       lambda s: s['diagnostics']['combat']['events'][0].update(defender_final_damage=37),
-                       lambda s: s['diagnostics']['combat']['events'][1].update(defender_before_damage=35),
-                       lambda s: s['diagnostics']['combat'].update(events=[], last_event=None)):
-            bad = copy.deepcopy(after)
-            mutate(bad)
-            with self.assertRaises(run.Refused):
-                run.check_combat_turn(before, bad)
-        survivor = copy.deepcopy(after)
-        survivor['diagnostics']['combat'].update(events=[event], last_event=event)
-        survivor['players'][0]['units'] = [dict(before['players'][0]['units'][0], damage=36)]
-        survivor['diagnostics']['combat']['units'].append(before['diagnostics']['combat']['units'][0])
-        run.check_combat_turn(before, survivor)
-        survivor['players'][0]['units'][0]['damage'] = 35
-        with self.assertRaises(run.Refused):
-            run.check_combat_turn(before, survivor)
-
-    def city_turn(self):
-        """Synthetic city: heal30->20, hits20->35->45, then observed healing45->36 and population growth."""
+    def test_city_health_requires_all_living_cities_complete_hp_and_observed_coverage(self):
         before = snapdiff.load(self.directory / 'snap_before_attack.json')
         for player in before['players']:
             player['cities'] = []
         before['players'][0]['cities'] = [dict(id=42, x=3, y=3, pop=1)]
         before['diagnostics']['city_health'] = dict(version=1, cities=[dict(player=0, id=42, damage=30, max_hp=200)], changes=[])
         before['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
-        after = copy.deepcopy(before)
-        after['turn'] = 1
-        after['diagnostics']['city_health']['cities'][0].update(damage=36, max_hp=208)
-        after['diagnostics']['city_health']['changes'] = [
-            dict(seq=seq, turn=turn, player=0, id=42, old_damage=old, new_damage=new, observed_damage=old)
-            for seq, (turn, old, new) in enumerate([(0, 30, 20), (0, 20, 35), (0, 35, 45), (1, 45, 36)], 1)]
-        event = run.read_combat_events(self.directory)[0]
-        event.update(attacker=dict(kind='unit', player=63, id=1012), defender=dict(kind='city', player=0, id=42),
-                     plot=dict(x=3, y=3), attacker_before_damage=0, defender_before_damage=20,
-                     attacker_inflicts=15, defender_inflicts=0, attacker_final_damage=0, defender_final_damage=35,
-                     ranged=True, defender_retaliates=False)
-        second = dict(event, seq=2, defender_before_damage=35, attacker_inflicts=10, defender_final_damage=45)
-        after['diagnostics']['combat'].update(events=[event, second], last_event=second)
-        return before, after
-
-    def test_city_health_requires_all_living_cities_complete_hp_and_observed_coverage(self):
-        before, _ = self.city_turn()
         run.validate_city_health(before)
         changes = [lambda s: s['diagnostics'].pop('city_health'),
                    lambda s: s['diagnostics']['city_health'].pop('changes'),
@@ -288,219 +206,9 @@ class CombatRunner(unittest.TestCase):
             with self.assertRaises(run.Refused):
                 run.validate_city_health(state)
 
-    def test_human_city_turn_requires_actual_pre_hit_damage_full_chain_and_resolved_hp(self):
-        before, after = self.city_turn()
-        run.check_combat_turn(before, after)
-        changes = [lambda s: s['diagnostics'].pop('city_health'),
-                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=0),
-                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=30),
-                   lambda s: s['diagnostics']['city_health']['changes'].pop(),
-                   lambda s: s['diagnostics']['city_health']['changes'][1].update(observed_damage=0),
-                   lambda s: s['diagnostics']['city_health']['changes'][3].update(new_damage=35),
-                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_before_damage=None),
-                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_before_damage=31),
-                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_final_damage=34),
-                   lambda s: s['diagnostics']['combat']['events'][1].update(defender_before_damage=34),
-                   lambda s: s['diagnostics']['combat']['events'][1]['defender'].update(id=43),
-                   lambda s: s['diagnostics']['combat'].update(events=[], last_event=None)]
-        for mutate in changes:
-            state = copy.deepcopy(after)
-            mutate(state)
-            with self.assertRaises(run.Refused):
-                run.check_combat_turn(before, state)
-        del before['diagnostics']['city_health']
-        with self.assertRaises(run.Refused):
-            run.check_combat_turn(before, after)
-
-    def test_city_damage_journal_is_complete_strict_and_part_of_repeatability(self):
-        _, after = self.city_turn()
-        changes = after['diagnostics']['city_health']['changes']
-        write_lines(self.directory / 'city_damage.jsonl', changes)
-        self.assertEqual(run.read_city_damage(self.directory), changes)
-        with tempfile.TemporaryDirectory(prefix='city-damage-other-') as other:
-            write_lines(Path(other, 'combat.jsonl'), run.read_combat_events(self.directory))
-            write_lines(Path(other, 'city_damage.jsonl'), changes)
-            self.assertEqual(run.compare_combat_journals([self.directory, other]), [])
-            write_lines(Path(other, 'city_damage.jsonl'), changes[:-1])
-            self.assertTrue(run.compare_combat_journals([self.directory, other]))
-            Path(other, 'city_damage.jsonl').unlink()
-            self.assertTrue(run.compare_combat_journals([self.directory, other]))
-        path = self.directory / 'city_damage.jsonl'
-        original = path.read_text()
-        for data in (original.rstrip('\n'), original + original):
-            path.write_text(data)
-            with self.assertRaises(run.Refused):
-                run.read_city_damage(self.directory)
-
-    def test_same_phase_city_health_retains_damage_and_maximum_except_policy_growth(self):
-        before, _ = self.city_turn()
-        after = copy.deepcopy(before)
-        run.check_city_health_phase(before, after)
-        after['diagnostics']['city_health']['cities'][0]['max_hp'] += 8
-        run.check_city_health_phase(before, after, policy_opened=True)
-        with self.assertRaises(run.Refused):
-            run.check_city_health_phase(before, after)
-        for mutate in (
-                lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=0),
-                lambda s: s['players'][0]['cities'][0].update(x=4),
-                lambda s: s['diagnostics']['city_health']['changes'].append(dict(
-                    seq=1, turn=0, player=0, id=42, old_damage=30, new_damage=20, observed_damage=30))):
-            after = copy.deepcopy(before)
-            mutate(after)
-            with self.assertRaises(run.Refused):
-                run.check_city_health_phase(before, after, policy_opened=True)
-        after = copy.deepcopy(before)
-        after['players'][0]['cities'].append(dict(id=43, x=6, y=3, pop=1))
-        after['diagnostics']['city_health']['cities'].append(dict(player=0, id=43, damage=0, max_hp=200))
-        run.check_city_health_phase(before, after)
-        after['diagnostics']['city_health']['cities'][1]['damage'] = 1
-        with self.assertRaisesRegex(run.Refused, 'initial damage'):
-            run.check_city_health_phase(before, after)
-
-    def test_every_same_turn_checkpoint_preserves_city_health_before_later_recovery(self):
-        for path in self.directory.glob('snap_*.json'):
-            state = snapdiff.load(path)
-            for player in state['players']:
-                player['cities'] = []
-            state['players'][0]['cities'] = [dict(id=42, x=3, y=3, pop=1)]
-            state['diagnostics']['city_health'] = dict(version=1, cities=[
-                dict(player=0, id=42, damage=30, max_hp=200)], changes=[])
-            state['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
-            write(path, state)
-        write_lines(self.directory / 'city_damage.jsonl', [])
-        self.effects()
-        for name, field, value in (('before_attack', 'damage', 0), ('after_attack', 'max_hp', 208)):
-            path = self.directory / f'snap_{name}.json'
-            original = snapdiff.load(path)
-            self.change(name, lambda s: s['diagnostics']['city_health']['cities'][0].update({field: value}))
-            with self.assertRaisesRegex(run.Refused, 'same-phase city health changed'):
-                self.effects()
-            write(path, original)
-
-    def test_checkpoint_city_change_history_cannot_omit_a_journal_entry(self):
-        for path in self.directory.glob('snap_*.json'):
-            state = snapdiff.load(path)
-            for player in state['players']:
-                player['cities'] = []
-            state['diagnostics']['city_health'] = dict(version=1, cities=[], changes=[])
-            state['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
-            write(path, state)
-        write_lines(self.directory / 'city_damage.jsonl', [])
-        self.effects()
-        change = dict(seq=1, turn=0, player=0, id=42, old_damage=10, new_damage=0, observed_damage=10)
-        write_lines(self.directory / 'city_damage.jsonl', [change])
-        with self.assertRaisesRegex(run.Refused, 'final city damage history omits'):
-            self.effects()
-        write_lines(self.directory / 'city_damage.jsonl', [])
-        self.change('after_promote', lambda s: s['diagnostics']['city_health'].update(changes=[change]))
-        with self.assertRaisesRegex(run.Refused, 'city damage history disagrees'):
-            self.effects()
-
-    def test_attack_requires_its_own_melee_event_and_consistent_damage(self):
-        cases = [lambda e: e['attacker'].update(id=1003), lambda e: e['defender'].update(id=1013),
-                 lambda e: e['defender'].update(kind='city'), lambda e: e['plot'].update(x=4),
-                 lambda e: e.update(ranged=True), lambda e: e.update(attacker_inflicts=0),
-                 lambda e: e.update(attacker_inflicts=41), lambda e: e.update(attacker_final_damage=21),
-                 lambda e: e.update(attacker_before_damage=1, attacker_final_damage=21),
-                 lambda e: e.update(defender_retaliates=False)]
-        for mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change_event(mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-        fake_evidence(self.directory, self.exp)
-        prior = snapdiff.load(self.directory / 'snap_after_attack.json')['diagnostics']['combat']['last_event']
-        self.change('before_attack', lambda s: s['diagnostics']['combat'].update(last_event=prior, events=[prior]))
-        with self.assertRaisesRegex(run.Refused, 'new exact melee'):
-            self.effects()
-
-    def test_damage_experience_positions_and_living_unit_identity_must_resolve(self):
-        cases = [lambda s: s['players'][0]['units'][0].update(moves=120),
-                 lambda s: s['players'][0]['units'][0].update(x=4),
-                 lambda s: s['players'][1]['units'][0].update(damage=0),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(in_combat=True),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(experience100=400),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(level=2),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(promotions=[5, 11])]
-        for mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change('after_attack', mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-        fake_evidence(self.directory, self.exp)
-        self.change('after_attack', lambda s: s['players'][1].update(units=[]))
-        self.change('after_attack', lambda s: s['diagnostics']['combat']['units'].pop())
-        with self.assertRaisesRegex(run.Refused, 'surviving defender'):
-            self.effects()
-        fake_evidence(self.directory, self.exp)
-        for name in ('after_attack', 'after_promote', 'final'):
-            self.change(name, lambda s: s['diagnostics']['combat']['units'][0].update(experience100=500))
-        with self.assertRaisesRegex(run.Refused, 'no observed attacker experience'):
-            self.effects()
-
-    def test_lethal_event_requires_removal_and_reported_attacker_advance(self):
-        self.change_event(lambda e: e.update(attacker_inflicts=103, defender_final_damage=103, attacker_advances=True))
-        for name in ('after_attack', 'after_promote', 'final'):
-            self.change(name, lambda s: s['players'][1].update(units=[]))
-            self.change(name, lambda s: s['diagnostics']['combat']['units'].pop())
-            self.change(name, lambda s: s['players'][0]['units'][0].update(x=3, y=5))
-        self.effects()
-        self.change('after_attack', lambda s: s['players'][0]['units'][0].update(y=4))
-        with self.assertRaisesRegex(run.Refused, 'reported position'):
-            self.effects()
-
-    def test_advance_flag_does_not_move_attacker_into_a_surviving_defender(self):
-        self.change_event(lambda e: e.update(attacker_advances=True))
-        self.effects()
-
-    def test_attack_does_not_create_war_or_substitute_a_different_target(self):
-        cases = [lambda s: s['players'][1]['units'][0].update(x=4),
-                 lambda s: s['players'][0]['units'][0].update(moves=0),
-                 lambda s: s['diagnostics']['teams'][0]['at_war'].__setitem__(63, False),
-                 lambda s: s['diagnostics']['coverage']['missing'].update({'diagnostics.teams': 'unavailable'})]
-        for mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change('before_attack', mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_promotion_requires_ready_earned_ownership_level_and_observed_heal(self):
-        fake_evidence(self.directory, self.exp)
-        self.change('after_attack', lambda s: s['diagnostics']['combat']['units'][0].update(promotion_ready=False))
-        with self.assertRaisesRegex(run.Refused, 'earned ownership'):
-            self.effects()
-        cases = [lambda s: s['diagnostics']['combat']['units'][0].update(promotions=[5]),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(promotions=[5, 11, 12]),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(level=1),
-                 lambda s: s['diagnostics']['combat']['units'][0].update(experience100=0),
-                 lambda s: s['players'][0]['units'][0].update(damage=20),
-                 lambda s: s['players'][0]['units'][0].update(moves=120)]
-        for mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change('after_promote', mutate)
-            self.change('final', mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_event_and_command_journals_and_named_ack_cannot_diverge(self):
-        path = self.directory / 'combat.jsonl'
-        original = path.read_text()
-        for text in ('', original.rstrip('\n'), original + original):
-            path.write_text(text)
-            with self.assertRaises(run.Refused):
-                self.effects()
-        fake_evidence(self.directory, self.exp)
-        self.change('step_3', lambda s: s['diagnostics']['combat']['units'][0].update(experience100=999))
-        self.assertTrue(run.check_session_run(self.directory, self.exp['actions'], 1234))
-        fake_evidence(self.directory, self.exp)
-        journal = [json.loads(line) for line in (self.directory / 'commands.jsonl').read_text().splitlines()]
-        journal[1]['params']['target_unit'] += 1
-        write_lines(self.directory / 'commands.jsonl', journal)
-        self.assertTrue(run.check_experiment_run(self.directory, self.exp))
-
     def test_every_combat_event_remains_in_repeatability_even_before_last_event(self):
         with tempfile.TemporaryDirectory(prefix='combat-other-') as other:
-            events = run.read_combat_events(self.directory)
+            events = pins.read_journal(self.directory / 'combat.jsonl')
             write_lines(Path(other, 'combat.jsonl'), events)
             self.assertEqual(run.compare_combat_journals([self.directory, other]), [])
             events[0]['attacker_inflicts'] += 1
@@ -508,23 +216,6 @@ class CombatRunner(unittest.TestCase):
             differences = {}
             self.assertTrue(run.compare_combat_journals([self.directory, other], differences))
             self.assertEqual(differences[other]['path'], '[0].attacker_inflicts')
-
-    def test_checkpoint_cannot_omit_an_earlier_turns_combat_callback(self):
-        events = run.read_combat_events(self.directory)
-        older = copy.deepcopy(events[0])
-        older['attacker']['player'] = 63
-        current = dict(events[0], seq=2, turn=1)
-        write_lines(self.directory / 'combat.jsonl', [older, current])
-        for action in self.exp['actions']:
-            action['turn'] = 1
-        for name in ('before_attack', 'after_attack', 'after_promote', 'final'):
-            self.change(name, lambda s: s.update(turn=1))
-            self.change(name, lambda s: s['diagnostics']['combat'].update(last_event=older if name == 'before_attack' else current,
-                                                                       events=[older] if name == 'before_attack' else [older, current]))
-        self.effects()
-        self.change('before_attack', lambda s: s['diagnostics']['combat'].update(last_event=None, events=[]))
-        with self.assertRaisesRegex(run.Refused, 'earlier turn'):
-            self.effects()
 
     def test_combat_and_unrecognized_fields_stay_in_snapshot_comparisons(self):
         base = snapdiff.load(self.directory / 'snap_final.json')
@@ -555,34 +246,6 @@ class RealCombat(unittest.TestCase):
         for key, value in self.host.inputs.items():
             self.args.extend(['--' + key.replace('_', '-'), value])
         run.prepare_experiment(run.parse(self.args))
-
-    def test_combat_promotion_repeats_and_batch_session_match(self):
-        if not os.path.isfile(self.host.client):
-            self.skipTest(f'Rust client missing: {self.host.client}')
-        batch_code, batch = run.main(self.args)
-        session_code, sessions = run.main(self.args + ['--session-client', self.host.client])
-        self.assertEqual((batch_code, session_code), (0, 0))
-        self.assertEqual(len({record['pid'] for record in batch + sessions}), 6)
-        journals = []
-        for record in batch + sessions:
-            for claim in ('execution', 'repeatability'):
-                self.assertEqual(record[claim]['status'], 'PASS')
-            self.assertEqual(record['conformance']['status'], 'NOT_CHECKED')
-            self.assertEqual(run.check_experiment_run(record['run_dir'], self.exp), [])
-            final = snapdiff.load(Path(record['run_dir'], 'snap_final.json'))
-            warrior = run.player_entities(final, 0, 'units')[1002]
-            combat = next(u for u in run.validate_combat(final)['units'] if (u['player'], u['id']) == (0, 1002))
-            self.assertEqual((warrior['damage'], combat['experience100'], combat['level'], combat['promotion_ready']),
-                             (79, 1900, 2, False))
-            self.assertEqual(combat['promotions'], [36, 303])
-            journals.append([json.loads(line) for line in
-                             Path(record['run_dir'], 'commands.jsonl').read_text().splitlines()])
-        for journal in journals[1:]:
-            self.assertIsNone(snapdiff.first_diff(journals[0], journal))
-        self.assertEqual(run.compare_combat_journals([r['run_dir'] for r in batch + sessions]), [])
-        names = {p.name for p in Path(batch[0]['run_dir']).glob('snap_*.json')}
-        names.update(run.snapshot_names(self.exp['actions']))
-        self.assertEqual(run.compare_snapshots([batch[0]['run_dir'], sessions[0]['run_dir']], names, expected_only=True)[1], [])
 
     def test_rejections_preserve_accepted_state_and_valid_combat_continues(self):
         host = self.host
@@ -655,15 +318,12 @@ class RealCombat(unittest.TestCase):
                 actions = death_actions(self.exp, moved=moved)
                 journal = []
                 for action in actions:
-                    previous = state
                     city = run.production_city(state, action) if action['type'] in ('production', 'train') else None
                     outgoing = dict(action, unit=city if city is not None else action['unit'])
                     response = host.send('1 ' + run.action_text([outgoing]).strip())
                     self.assertEqual((response['id'], response['status']), (action['seq'], 'ok'), response)
                     state = host.snapshot(response)
                     run.validate_combat(state)
-                    if action['type'] == 'end_turn':
-                        run.check_combat_turn(previous, state)
                     if action['type'] == 'checkpoint':
                         named = snapdiff.load(Path(host.directory, f'snap_{action["params"]["name"]}.json'))
                         self.assertIsNone(snapdiff.first_diff(named, state))
@@ -698,29 +358,8 @@ class RealCombat(unittest.TestCase):
                 self.assertEqual((result['status'], result['stages']['teardown']), ('pass', 'pass'))
                 actual = [json.loads(line) for line in Path(host.directory, 'commands.jsonl').read_text().splitlines()]
                 self.assertIsNone(snapdiff.first_diff(journal, actual))
-                self.assertEqual(run.read_combat_events(host.directory), combat['events'])
+                self.assertEqual(pins.read_journal(os.path.join(host.directory, 'combat.jsonl')), combat['events'])
                 write(Path(host.directory, 'rejections.json'), rejected)
-
-    def test_full_and_final_only_observation_preserve_gameplay_and_events(self):
-        snapshots, directories = [], []
-        for mode in ('full', 'final'):
-            directory, args = self.host.prepare('combat-observer-' + mode)
-            directories.append(directory)
-            actions = Path(directory, 'actions.txt')
-            actions.write_text(run.action_text(self.exp['actions']), encoding='ascii')
-            args += ['--actions', str(actions), '--diagnostics', mode, '--intro-greeting', 'close',
-                     '--seed', str(self.exp['seed'])]
-            with open(Path(directory, 'host.log'), 'wb') as log:
-                result = subprocess.run([self.host.inputs['host'], *args], cwd=directory,
-                                        stdout=log, stderr=log, timeout=120)
-            evidence = snapdiff.load(Path(directory, 'result.json'))
-            self.assertEqual((result.returncode, evidence['status']), (0, 'pass'))
-            snapshots.append(snapdiff.load(Path(directory, 'snap_final.json')))
-            self.assertEqual(snapshots[-1]['turn'], self.exp['actions'][-1]['turn'])
-            if mode == 'final':
-                self.assertEqual({p.name for p in Path(directory).glob('snap_*.json')}, {'snap_final.json'})
-        self.assertIsNone(snapdiff.first_diff(*snapshots))
-        self.assertEqual(run.compare_combat_journals(directories), [])
 
 
 if __name__ == '__main__':

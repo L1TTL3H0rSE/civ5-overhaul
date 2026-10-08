@@ -42,6 +42,18 @@ Findings, most important first:
 5. Leftovers: `ICv*` wrappers obtained in `checkAction` error paths are not released; `host/REPORT.md` at f8847e4 was
    UTF-16 (fixed by Codex's rewrite).
 
+Follow-up on 4 (same branch): the rules oracle is replaced by data. `stand/pins.py` pins, for every named checkpoint
+of a scenario, the semantic paths `turn, active_player, players, map, diagnostics.rng.sync/economy/work/combat.events/
+city_health` plus the `events/combat/city_damage.jsonl` journals of one reviewed run into
+`stand/scenarios/<name>.pins.json` with provenance (git head, host/DLL/DB/fixture hashes, run dir, reviewer). `run.py`
+reports a separate `pins` status (PASS/FAIL/NOT_CHECKED; FAIL fails the overall exit) next to execution/repeatability/
+conformance; `--reference-dir` now requires `provenance.json` with kind `independent-original-client`, so a host run
+cannot pose as an original. All eight scenarios were pinned from fresh batch runs on this host (run 1) and re-checked
+against runs 2 and 3; raw block hashes are never pinned. `run.py` 2050 -> ~1320 lines; the per-scenario effect
+validators, their fake-evidence tests and the six copies of "3 batch + 3 Rust match" are gone (`stand/test_real.py`
+runs every scenario with `CIV5_REAL=1 CIV5_DLLS=<a>;<b>`). The observation-vs-audit verifier stays: it checks the
+host's fog projection against the host's own audit, not game rules.
+
 ---
 
 # P3.0 database ABI probe, 2026-10-08 (current run)

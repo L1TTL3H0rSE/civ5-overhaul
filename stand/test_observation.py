@@ -78,31 +78,6 @@ def fake_observations():
     return state, audit, observations, promotions
 
 
-def visibility_changes(directory, viewers, actions):
-    """An absent foreign object counts as fog exit only while its exact identity remains alive."""
-    names = run.snapshot_names(actions)
-    changes, previous = [], None
-    for name in names:
-        state = snapdiff.load(Path(directory, name))
-        living = {(p['id'], u['id']): u for p in state['players'] for u in p['units']}
-        visible = {}
-        for viewer in viewers:
-            observation = snapdiff.load(Path(directory, run.observation_name(name, viewer)))
-            visible[viewer] = {(p, identity) for (p, identity), root in living.items() if p != viewer
-                and any(u['id'] == identity and (u['owner'] is None or u['owner'] == p)
-                        and all(u[k] == root[k] for k in ('x', 'y', 'type')) for u in observation['visible_units'])}
-        if previous:
-            before_name, before_living, before_visible = previous
-            for viewer in viewers:
-                for key in sorted(set(living) & set(before_living)):
-                    was, now = key in before_visible[viewer], key in visible[viewer]
-                    if was != now:
-                        changes.append(dict(viewer=viewer, player=key[0], unit=key[1],
-                            before=before_name, after=name, direction='enter' if now else 'exit', alive_both=True))
-        previous = name, living, visible
-    return changes
-
-
 class ObservationRunner(unittest.TestCase):
     """[PURE/FAKE] No game executable is started."""
 
@@ -247,23 +222,6 @@ class ObservationRunner(unittest.TestCase):
             self.assertEqual(manifest['observation_mode'], 'player_v1')
             self.assertIn('requested player observations were not used', str(record['why']))
 
-    def test_visibility_exit_requires_the_same_foreign_unit_alive_on_both_boundaries(self):
-        with tempfile.TemporaryDirectory() as directory:
-            hidden, hidden_view = copy.deepcopy(self.state), copy.deepcopy(self.views[0])
-            hidden['players'][2]['units'][0]['x'] = 2
-            hidden_view['visible_units'] = []
-            for name, state, view in (('initial', self.state, self.views[0]), ('hidden', hidden, hidden_view),
-                                      ('returned', self.state, self.views[0]), ('final', self.state, self.views[0])):
-                write(Path(directory, f'snap_{name}.json'), state)
-                write(Path(directory, f'obs_{name}_p0.json'), view)
-            actions = [dict(type='checkpoint', params=dict(name=n)) for n in ('hidden', 'returned')]
-            changes = visibility_changes(directory, [0], actions)
-            self.assertEqual([c['direction'] for c in changes], ['exit', 'enter'])
-            self.assertTrue(all((c['player'], c['unit'], c['alive_both']) == (63, 73, True) for c in changes))
-            hidden['players'][2]['units'] = []
-            write(Path(directory, 'snap_hidden.json'), hidden)
-            self.assertEqual(visibility_changes(directory, [0], actions), [])
-
 
 @unittest.skipUnless(os.environ.get('CIV5_OBSERVATION_REAL') == '1', 'REAL ENGINE observations require CIV5_OBSERVATION_REAL=1')
 class RealObservation(unittest.TestCase):
@@ -275,33 +233,6 @@ class RealObservation(unittest.TestCase):
 
     def setUp(self):
         RealDevelopment.setUp(self)
-
-    def test_three_batch_and_three_sessions_preserve_views_and_alive_visibility_transitions(self):
-        self.assertTrue(os.path.isfile(self.host.client), self.host.client)
-        args = self.args + ['--observe-players', '0,1']
-        batch_code, batch = run.main(args)
-        session_code, sessions = run.main(args + ['--session-client', self.host.client])
-        self.assertEqual((batch_code, session_code), (0, 0))
-        records = batch + sessions
-        self.assertEqual(len({r['pid'] for r in records}), 6)
-        for record in records:
-            self.assertEqual(record['execution']['status'], 'PASS')
-            self.assertEqual(record['repeatability']['status'], 'PASS')
-            self.assertEqual(record['conformance']['status'], 'NOT_CHECKED')
-            self.assertEqual(run.check_observation_run(record['run_dir'], [0, 1], self.exp['actions']), [])
-            manifest = snapdiff.load(Path(record['run_dir'], 'manifest.json'))
-            self.assertEqual((manifest['observation_mode'], manifest['observe_players']), ('player_v1', [0, 1]))
-            changes = visibility_changes(record['run_dir'], [0, 1], self.exp['actions'])
-            for viewer in (0, 1):
-                entered = {(c['player'], c['unit']) for c in changes if c['viewer'] == viewer and c['direction'] == 'enter'}
-                exited = {(c['player'], c['unit']) for c in changes if c['viewer'] == viewer and c['direction'] == 'exit'}
-                self.assertTrue(entered & exited, f'viewer{viewer}: no same living unit entered and exited')
-            write(Path(record['run_dir'], 'visibility_changes.json'), changes)
-        directories = [r['run_dir'] for r in records]
-        names = run.snapshot_names(self.exp['actions'])
-        self.assertEqual(run.compare_snapshots(directories, names, expected_only=True)[1], [])
-        self.assertEqual(run.compare_combat_journals(directories), [])
-        self.assertEqual(run.compare_observations(directories, [0, 1], snapshot_files=names), [])
 
     def test_reverse_viewer_order_and_final_only_debug_control_preserve_world_rng_and_events(self):
         directories, snapshots = [], []

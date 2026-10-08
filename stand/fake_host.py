@@ -53,8 +53,11 @@ def main():
 
     def snapshot(name):
         x = random.SystemRandom().getrandbits(32) if behaviour == 'random' else current_x
-        data = {'version': 2, 'turn': current_turn if actions else turns, 'players': [{'id': 0, 'units': [{'id': 1001, 'x': x, 'y': 4}]}],
-                'diagnostics': {'rng': {'sync': {'seed': '12345'}}, 'coverage': {'observed': ['turn', 'players', 'diagnostics.rng.sync.seed'], 'missing': {}}}}
+        data = {'version': 2, 'turn': current_turn if actions else turns, 'active_player': 0, 'players': [{'id': 0, 'units': [{'id': 1001, 'x': x, 'y': 4}]}],
+                'map': {'w': 16, 'h': 10, 'owned': 0, 'plots_hash': '0'},      # constant sections so pins can be made/checked on the fake
+                'diagnostics': {'rng': {'sync': {'seed': '12345'}}, 'economy': {'version': 1, 'players': []}, 'work': {'version': 1, 'plots': []},
+                                'combat': {'version': 1, 'events': []}, 'city_health': {'version': 1, 'cities': [], 'changes': []},
+                                'coverage': {'observed': ['turn', 'players', 'diagnostics.rng.sync.seed'], 'missing': {}}}}
         if behaviour == 'missing_field':
             del data['diagnostics']['rng']['sync']['seed']
         with open(os.path.join(out, name), 'w') as f:

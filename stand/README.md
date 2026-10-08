@@ -42,12 +42,12 @@ python stand/run.py --experiment stand/scenarios/austria_skip_turn.json --dll ..
 
 Append `--post-load baseline` for the negative control: executions complete, but conformance must fail.
 The reference bundle is local/private; its `provenance.json` identifies the original-client saves and
-shared decoder. Missing reference data is a failure, never a generated host substitute. Rebuilding the
+shared decoder, and must declare kind `independent-original-client` or `--reference-dir` is refused. Missing reference data is a failure, never a generated host substitute. Rebuilding the
 diagnostic DLL can change its binary hash; qualify and record the new matching pair before changing a pin.
 
 The city experiment additionally pins `environment.text_sha256` and declares `intro_greeting: close`.
-Only DEFAULT_ROOT + INTRO + data -1 may close; its exact turn-2/player-1 event must be recorded in
-`events.jsonl`. Other diplomatic dialogs stop the host. The default policy is reject.
+Only DEFAULT_ROOT + INTRO + data -1 may close; its exact turn-2/player-1 event is recorded in
+`events.jsonl`, which the scenario's pins compare. Other diplomatic dialogs stop the host. The default policy is reject.
 
 Each JSON fixes the fixture's full SHA256, DLL and gameplay DB hashes, seed, exact commands and checkpoints.
 Paths in the JSON are relative to that JSON. `--save` / `--map` may locate the same fixture elsewhere; its hash
@@ -86,6 +86,7 @@ journal to the declared actions and requires version 2 `snap_<checkpoint>.json`,
 | Assessment | What PASS establishes |
 |---|---|
 | execution | Required stages completed, exact journal and checkpoint files exist, snapshot schema version is 2 |
+| pins | Every named checkpoint's pinned paths and callback journals equal the reviewed run in `<scenario>.pins.json` (regression, not conformance); `NOT_CHECKED` without one |
 | repeatability | Every expected checkpoint and every extra snapshot exists and is equal across all three processes |
 | trace_repeatability | With `--reference-trace`, complete ordered decision traces agree across repeats independently of snapshots |
 | conformance | Every required field equals an explicitly supplied reference; missing/null fields and declared coverage gaps fail |
@@ -178,23 +179,22 @@ make the journals equal. Session request validation uses the immediately precedi
 Snapshot v2 adds `diagnostics.economy` version 1: player ID, numeric `blocking_type`, `known_techs`,
 research `{id,type,progress100,cost}`, and cities with `{id,owner,x,y,production,built_buildings}`.
 Production adds `kind` (`none`, `building`, or `unit`) to the research-shaped fields. Idle selections use
-ID -1 and null type/progress/cost; these are valid states. Missing getters must declare coverage gaps,
-which fail the effect check. The runner also requires the founding settler to disappear, a new city to
-retain its ID/owner/coordinates, all five actual turn advances, and positive research and production
-progress (or completed technology/building). A selected queue cannot silently change before completion.
+ID -1 and null type/progress/cost; these are valid states. Missing getters must declare coverage gaps.
+The gameplay outcome (settler consumed, city ID/owner/coordinates, five turn advances, research and
+production progress) is not re-derived by a rules oracle; the reviewed run is pinned (see Tests).
 
 Repeatability and explicit batch/session comparison include the whole economy projection with no new
 excluded fields. Original-client conformance remains `NOT_CHECKED` without an independent reference.
 Its required-field extension names always-populated economy fields at `after_choices` and each turn;
 it does not claim complete economic conformance. The existing required-field comparator rejects nulls,
-so nullable selected type/progress/cost are checked by the effect validator and exact snapshot comparisons,
+so nullable selected type/progress/cost are checked by pins and exact snapshot comparisons,
 not added as always-required original-reference fields. No original reference is fabricated from host runs.
 
 P2.2 adds `policies` to each economy player: `{version:1,culture100,next_cost,free,owned,branches}`.
 `owned` contains unique `POLICY_*` strings; each branch is `{id,type,opener,unlocked}`, with a
 `POLICY_BRANCH_*` type, nullable `POLICY_*` opener and boolean unlocked flag. Budget values are integers.
-Historical P2.1 snapshots remain valid without this additive projection; P2.2 requires it and explicit
-coverage at every effect checkpoint. Policy commands use `human_active`, player ID and unit -1 in both
+Historical P2.1 snapshots remain valid without this additive projection; P2.2 snapshots carry it with
+explicit coverage. Policy commands use `human_active`, player ID and unit -1 in both
 transports; their journal retains exactly `type:"policy_branch",params:{branch:"POLICY_BRANCH_TRADITION"}`.
 
 Pure checks (no game code), and the separately opted-in real checks:
@@ -207,9 +207,10 @@ python -m unittest stand.test_city.RealCity -v
 ```
 
 Real city checks reuse the `CIV5_SESSION_*` and `CIV5_FIXTURE_MAP` input overrides documented below.
-They run three batch and three session repetitions, verify effects and equal common snapshots, and
-exercise rejected founding/research/production commands without state advancement, followed by valid
-choices in the same session. Missing inputs are explicit skips, never engine proof. Run these serially.
+They exercise rejected founding/research/production commands without state advancement, followed by
+valid choices in the same session, plus the greeting guard and a moved settler. Batch/session and
+final-only runs of every scenario are `stand.test_real` (Tests). Missing inputs are explicit skips,
+never engine proof. Run these serially.
 
 ## Policy and completed choices experiment (P2.2)
 
@@ -225,13 +226,8 @@ mandatory blocker 0, culture100 5200, next_cost 52 and free 0. The sole policy a
 `after_policy` observes culture100 0, next_cost 74, branch 0 unlocked and owned `POLICY_TRADITION`.
 The final full turn reaches 29; a newly required research choice is a valid stopping boundary.
 
-The effect validator requires all 29 actual advances, completed original Pottery and Monument,
-explicit applied follow-ups, an affordable mandatory policy choice, exactly one branch/opener ownership
-delta, exact culture deduction, a cleared policy blocker and persisted ownership. Missing policy/economy
-data or coverage fails. Every declared research/building selection retains its identity and progresses
-until completed; replacement requires the immediately previous selection to be completed already.
-All observed completions remain present through close, while the last follow-up may remain unfinished.
-Research, building and branch symbols share the host/runtime limit of 96 ASCII bytes.
+There is no separate effect validator: those advances, completions, the culture deduction and the
+branch/opener ownership are regression-pinned from the reviewed run. Research, building and branch symbols share the host/runtime limit of 96 ASCII bytes.
 Named checkpoints must match session acknowledgments; all journals and the entire
 observed projection, including policy budgets and RNG, stay in repeat and transport comparisons.
 Original-client conformance remains `NOT_CHECKED` without an independent reference.
@@ -242,8 +238,8 @@ $env:CIV5_POLICY_REAL = '1'
 python -m unittest stand.test_policy.RealPolicy -v
 ```
 
-The opted-in real tests reuse the same input overrides and run serially: three fresh batch processes,
-three fresh sessions, full-versus-final-only observation, and one continued negative session. Rejected
+The opted-in real test reuses the same input overrides: one continued negative session, compared with
+the scenario's pins at close (batch/session/final-only runs: `stand.test_real`). Rejected
 early, malformed-context, unknown, era-locked and duplicate branch actions plus blocked End Turn must
 leave state unchanged; explicit valid actions then finish the same session. `rejections.json` records
 the requests and actual responses. Missing inputs skip explicitly. Pure synthetic checks never count as
@@ -273,17 +269,13 @@ Snapshot v2 adds `diagnostics.work` version 1, with `build:{id,type,improvement_
 `plots:[{index,x,y,owner,improvement_id,improvement_type,pillaged,yields,progress,build_time}]`.
 `yields` is [food,production,gold]; `build_time` contains `{player,value}` records. IDs/progress/times are
 integers; absent improvement is ID -1 with null type and false pillaged. The host covers human-owned plots
-and plots occupied by human units. Missing fields, target feedback or declared work coverage gaps fail.
+and plots occupied by human units.
 
-Completion requires exactly one new owned unit of the requested type versus the checkpoint immediately
-before training. It may spawn next to its city. Its ID persists through close; an idle production queue
-alone is insufficient. Build acknowledgment must spend movement and advance work or complete an actual
-unpillaged Farm. The observed immediate work is 90 of effective time 600. The first End Turn restores
-movement while retaining that progress and the exact BUILD mission; only this first boundary may do so,
-with explicit mission coverage. Each later End Turn advances work or completes the Farm. Reset progress
-without the improvement, a changed pending improvement, lost ownership, or wrong completed yields fails.
-All work, unit, economy, RNG and additional observed fields remain in snapshot comparisons.
-Nullable plot improvement types stay in exact comparisons and effect checks; only always-populated work
+In the reviewed run the Worker spawns next to its city and persists through close; the build spends its
+movement with immediate work 90 of effective time 600, the first End Turn restores movement while keeping
+that progress and the BUILD mission, and later turns complete the Farm. That trajectory is pinned; there
+is no Worker/Farm rules oracle. All work, unit, economy, RNG and additional observed fields remain in
+snapshot comparisons. Nullable plot improvement types stay in exact comparisons; only always-populated work
 metadata is listed as required original-reference fields, following the existing economy convention.
 
 ```powershell
@@ -293,8 +285,8 @@ $env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
 python -m unittest stand.test_work.RealWork -v
 ```
 
-Real checks use the existing `CIV5_SESSION_*` input overrides and run serially: three fresh batch runs,
-three fresh sessions, full-versus-final-only observation, and a continued rejection session. Rejected
+Real checks use the existing `CIV5_SESSION_*` input overrides and run serially: a continued rejection
+session (batch/session/final-only runs: `stand.test_real`). Rejected
 train/build commands must preserve the entire accepted snapshot; subsequent valid actions complete the
 same fixed fixture. Accepted journal numbering remains contiguous even when requests are rejected.
 Pure checks use explicitly synthetic timings/IDs and never count as engine evidence.
@@ -312,14 +304,12 @@ wire token is `target_player:target_unit`. Promotion JSON uses `params: {promoti
 symbols are `PROMOTION_SHOCK_1` and `PROMOTION_DRILL_1`, with wire coordinates -1/-1.
 Both commands require `human_active`. Attacks require existing war; they do not declare war.
 
-Combat checks require complete version-1 diagnostics for every living unit, observed callback damage
-before each hit, and the ordered `events` array. Every checkpoint's array must equal its prefix of
-`combat.jsonl`, and `last_event` must equal its last entry. The separate greeting `events.jsonl` stays
-unchanged. Direct attacks must match their exact new melee callback, resolved damage, movement,
-position and experience. Raw lethal damage may exceed maximum HP; removal must then be observed.
-The advance flag only permits movement into a defeated defender's tile. A ranged attacker's unused
-final-damage field is not its actual health. Turn checks reconcile every hit against the observed
-starting damage, including healing before the first AI hit, and reject an unexplained disappearance.
+Combat diagnostics (version 1) cover every living unit, observed callback damage before each hit, and
+the ordered `events` array mirrored by `combat.jsonl`; the greeting `events.jsonl` is separate. Raw
+lethal damage may exceed maximum HP. The advance flag only permits movement into a defeated defender's
+tile. A ranged attacker's unused final-damage field is not its actual health. The reviewed attack,
+damage, experience and promotion trajectory, including `combat.jsonl`, is pinned; there is no combat
+rules oracle.
 
 ```powershell
 python -m unittest stand.test_combat.CombatRunner -v
@@ -328,24 +318,15 @@ $env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
 python -m unittest stand.test_combat.RealCombat -v
 ```
 
-Real checks run serially: three fresh batch runs, three fresh sessions, rejected commands followed by
-the valid fixture, and full-versus-final-only observation. Two fixed death controls cover a second
-melee attack on turn 29 and movement after promotion on turn 30 followed by lethal ranged attacks.
-Commands for the dead unit must be rejected without changing accepted state, after which a valid
-checkpoint and clean close must still work. Every combat event remains in repeatability comparisons,
-including earlier AI callbacks. Original-client conformance remains `NOT_CHECKED` without a reference.
+Real checks run serially: rejected commands followed by the valid fixture, and two fixed death controls
+covering a second melee attack on turn 29 and movement after promotion on turn 30 followed by lethal
+ranged attacks (batch/session/final-only runs: `stand.test_real`). Commands for the dead unit must be
+rejected without changing accepted state, after which a valid checkpoint and clean close must still work.
+Every combat event remains in repeatability comparisons, including earlier AI callbacks.
+Original-client conformance remains `NOT_CHECKED` without a reference.
 
-The extended city assessor keeps each city's production queue separate from shared player research.
-Every later founding needs adjacent checkpoints, an observed trained Settler, exactly one new owned
-city at its coordinates, and retained existing cities. The consumed Settler remains evidence of
-completed training; unexplained disappearance does not. Every founded city must receive an explicit
-production choice with real progress. Its last item may still be unfinished at the final boundary.
-Pure multiple-city checks run with `python -m unittest stand.test_multi_city -v`.
-Multiple declared policy branches use distinct adjacent checkpoints. Each opening must clear its
-mandatory blocker, spend exactly its own observed culture cost, open only its chosen branch/opener,
-and preserve all earlier ownership at every checkpoint. The historical P2.2 fixtures still require
-exactly one Tradition opening. Synthetic multi-branch checks run with
-`python -m unittest stand.test_policy.MultiplePolicyEffects -v`.
+Multiple cities and multiple policy branches likewise have no rules oracle; their outcome is pinned
+per scenario (P2.5). Pure multiple-city journal checks run with `python -m unittest stand.test_multi_city -v`.
 
 ## Fifty-turn development (P2.5)
 
@@ -367,11 +348,9 @@ The fixed 279-command sequence comes from a completed probe:
 `diagnostics.city_health` version 1 covers every living city with `player`, `id`, `damage`, and
 `max_hp`, plus the complete ordered `changes` callback history. `city_damage.jsonl` contains the same
 records: `seq`, `turn`, `player`, `id`, `old_damage`, `new_damage`, and actual `observed_damage` at the
-callback. Human-city damage must follow this exact chain; each damaging change must match combat,
-and healing must have its own observed callback. No healing amount or absent HP is inferred.
-Maximum HP may change with population. In the verified trajectory, the new city takes 38 damage,
-then heals through 29, 20, 11 and 2. Every snapshot history must match its full journal prefix;
-both callback journals participate in repeatability and observer comparisons.
+callback. No healing amount or absent HP is inferred. Maximum HP may change with population. In the
+verified (pinned) trajectory, the new city takes 38 damage, then heals through 29, 20, 11 and 2.
+Both callback journals participate in pins, repeatability and observer comparisons.
 
 ```powershell
 python -m unittest stand.test_multi_city.MultipleCityRunner stand.test_combat.CombatRunner -v
@@ -380,9 +359,9 @@ $env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
 python -m unittest stand.test_multi_city.RealDevelopment -v
 ```
 
-The three real methods cover three fresh batch runs plus three fresh sessions, a continued rejection
-session including second-city identity/routing, and full-versus-final-only observation. They reuse the
-existing `CIV5_SESSION_*` inputs and select this fixture's separately pinned map. The earlier probe
+The real method is a continued rejection session including second-city identity/routing
+(batch/session/final-only runs: `stand.test_real`). It reuses the existing `CIV5_SESSION_*` inputs and
+selects this fixture's separately pinned map. The earlier probe
 `test-session-hill-development-extended.4` remains failed evidence: production in city 1032 regressed
 from 500 to 125 at turn 50. The later fixed defense avoids that regression; the checker was not relaxed.
 Original-client conformance remains `NOT_CHECKED` without original-client reference evidence.
@@ -405,9 +384,7 @@ Human economy is compared with debug economy; AI economy has strict viewer/city/
 and source getter evidence, but no separate full AI economic projection. The audit and projection
 still share VP's underlying getters; this is not independent original-client conformance.
 
-The real harness reuses the unchanged P2.5 fifty-turn script for three batch runs and three sessions.
-It requires each viewer to observe a foreign unit enter and exit while the exact unit stays alive
-in both debug states. A separate three-run control compares observer-absent with final-only diagnostics
+The real harness reuses the unchanged P2.5 fifty-turn script. A three-run control compares observer-absent with final-only diagnostics
 against full `0,1` and `1,0` observations, including world/RNG and both combat/city-damage journals.
 Forward/reverse order also compares every debug checkpoint and player sidecar. This is a
 final-only diagnostic control, not a mode that disables all diagnostics.
@@ -483,6 +460,25 @@ Runner-only check (never starts the real host):
 `[FAKE HOST]` / `[runner only]` tests check the stand itself against `stand/fake_host.py` (no VP code runs).
 `[REAL ENGINE]` tests run the real host and DLL; they are skipped with the reason when the host or an input is
 missing. `CIV5_FIXTURE_SAVE=<file.Civ5Save>` adds the truncated-save test, `CIV5_FIXTURE_MAP` sets the map for `new`.
+
+Gameplay regression is data, not a per-scenario rules oracle. Pin a reviewed run:
+
+    python stand/pins.py --experiment stand/scenarios/<name>.json --run-dir <reviewed run> --reviewed-by <who>
+
+This writes `<name>.pins.json` (each named checkpoint's `pins.PATHS` plus `events/combat/city_damage.jsonl`,
+with provenance). `--check <run>` compares one run; `run.py --experiment` prints `pins=PASS|FAIL|NOT_CHECKED`
+for every record. A pin is host regression on the pinned DLL/data, never original-client conformance;
+`--reference-dir` requires a `provenance.json` with kind `independent-original-client`.
+
+Every scenario on the real engine (batch vs session with pins, final-only vs full diagnostics), serially;
+each scenario uses the `CIV5_DLLS` entry matching its `dll_sha256` and skips otherwise:
+
+    CIV5_REAL=1 CIV5_DLLS=<a>;<b> [CIV5_AUSTRIA_REFERENCE_DIR=stand/runs/p15-reference-bundle] python -m unittest stand.test_real -v
+
+New-game scenarios run with `--observe-players 0,1` (strict Rust mode, fog audit on every snapshot). For the three
+stock-DLL scenarios (`STOCK_MAP_DEFECT` in `test_real.py`) the raw `state_hash.map` may differ between fresh processes
+(uninitialised `m_iFreeMoveAcross`, P2.2 in host/REPORT.md); repeatability then reports FAIL and exit 1 as usual, and the
+test accepts only that difference — pins, execution and every other field must still agree.
 
 P2 real session checks additionally require explicit opt-in, and should run serially:
 

@@ -1,9 +1,7 @@
 """P2.5 multiple-city evidence checks. Synthetic timings and IDs are never an engine fixture."""
-import copy
 import json
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
 
@@ -122,9 +120,6 @@ class MultipleCityRunner(unittest.TestCase):
         self.exp = synthetic_experiment()
         fake_evidence(self.directory, self.exp)
 
-    def effects(self):
-        run.check_city_effects(self.directory, self.exp, turns=5, require_completed=True)
-
     def test_fifty_turn_fixture_is_separate_and_contains_only_observed_explicit_choices(self):
         development = run.read_experiment(DEVELOPMENT_EXPERIMENT)
         old = run.read_experiment(EXPERIMENT)
@@ -144,60 +139,6 @@ class MultipleCityRunner(unittest.TestCase):
         self.assertEqual([(a['turn'], a['params']['promotion']) for a in development['actions'] if a['type'] == 'promote'],
                          [(48, 'PROMOTION_SHOCK_1')])
 
-    def change(self, name, mutate):
-        path = self.directory / f'snap_{name}.json'
-        state = snapdiff.load(path)
-        mutate(state)
-        write(path, state)
-
-    def test_two_city_queues_keep_separate_progress_and_completed_settler_birth(self):
-        self.effects()
-        self.assertEqual(run.check_experiment_run(self.directory, self.exp), [])
-        self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
-        state = snapdiff.load(self.directory / 'snap_final.json')
-        cities = state['diagnostics']['economy']['players'][0]['cities']
-        self.assertEqual(cities[0]['built_buildings'], ['BUILDING_MONUMENT', 'BUILDING_GRANARY'])
-        self.assertEqual((cities[1]['production']['type'], cities[1]['production']['progress100']), ('BUILDING_MONUMENT', 200))
-
-    def test_founding_requires_settler_consumption_exact_city_delta_and_matching_owner_position(self):
-        cases = [lambda s: s['players'][0]['units'].append(dict(id=2000, type='UNIT_SETTLER', x=6, y=3)),
-                 lambda s: s['players'][0]['cities'].pop(),
-                 lambda s: s['players'][0]['cities'].pop(0),
-                 lambda s: s['players'][0]['cities'].append(dict(id=44, x=7, y=3)),
-                 lambda s: s['players'][0]['cities'][1].update(x=7),
-                 lambda s: s['diagnostics']['economy']['players'][0]['cities'][1].update(owner=1),
-                 lambda s: s['diagnostics']['economy']['players'][0]['cities'][1].update(x=7)]
-        for mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change('after_found_2', mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_first_missing_city_or_birth_effect_fails_even_when_later_evidence_recovers(self):
-        cases = [('turn_3', lambda s: s['players'][0].update(units=[])),
-                 ('before_found_2', lambda s: s['players'][0]['units'][0].update(type='UNIT_WORKER')),
-                 ('turn_4', lambda s: s['players'][0]['cities'].pop()),
-                 ('turn_4', lambda s: s['players'][0]['units'].append(dict(id=2000, type='UNIT_SETTLER', x=6, y=3))),
-                 ('turn_4', lambda s: s['diagnostics']['economy']['players'][0]['cities'][0]['built_buildings'].remove('BUILDING_MONUMENT'))]
-        for name, mutate in cases:
-            fake_evidence(self.directory, self.exp)
-            self.change(name, mutate)
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_second_city_cannot_borrow_capital_completion_or_idle_before_completion(self):
-        for name in ('after_production_2', 'turn_4'):
-            for mutate in (lambda p: p.update(kind='none', id=-1, type=None, progress100=None, cost=None),
-                           lambda p: p.update(type='BUILDING_GRANARY')):
-                fake_evidence(self.directory, self.exp)
-                self.change(name, lambda s: mutate(s['diagnostics']['economy']['players'][0]['cities'][1]['production']))
-                with self.assertRaises(run.Refused):
-                    self.effects()
-        fake_evidence(self.directory, self.exp)
-        self.change('turn_4', lambda s: s['diagnostics']['economy']['players'][0]['cities'][1]['production'].update(progress100=0))
-        with self.assertRaises(run.Refused):
-            self.effects()
-
     def test_second_city_journal_must_resolve_its_own_observed_id(self):
         journal = [json.loads(line) for line in (self.directory / 'commands.jsonl').read_text().splitlines()]
         selected = next(c for c in journal if c['type'] == 'production' and c['params']['x'] == 6)
@@ -205,20 +146,6 @@ class MultipleCityRunner(unittest.TestCase):
         selected['params']['city'] = 42
         write_lines(self.directory / 'commands.jsonl', journal)
         self.assertTrue(run.check_experiment_run(self.directory, self.exp))
-
-    def test_undeclared_or_untrained_settler_cannot_create_a_city(self):
-        for kind in ('found', 'train'):
-            self.exp = synthetic_experiment()
-            self.exp['actions'] = [dict(c, type='skip', unit=2000, params={})
-                                   if c['type'] == kind and c['unit'] != 1001 else c for c in self.exp['actions']]
-            with self.assertRaises(run.Refused):
-                self.effects()
-
-    def test_each_new_city_requires_its_own_explicit_production_choice(self):
-        self.exp['actions'] = [dict(c, type='skip', unit=1002, params={})
-                               if c['type'] == 'production' and c['params']['x'] == 6 else c for c in self.exp['actions']]
-        with self.assertRaisesRegex(run.Refused, 'every founded city'):
-            self.effects()
 
 
 @unittest.skipUnless(os.environ.get('CIV5_DEVELOPMENT_REAL') == '1', 'REAL ENGINE development requires CIV5_DEVELOPMENT_REAL=1')
@@ -238,44 +165,6 @@ class RealDevelopment(unittest.TestCase):
         for key, value in self.host.inputs.items():
             self.args.extend(['--' + key.replace('_', '-'), value])
         run.prepare_experiment(run.parse(self.args))
-
-    def test_three_batch_and_three_sessions_preserve_complete_development_and_callback_evidence(self):
-        if not os.path.isfile(self.host.client):
-            self.skipTest(f'Rust client missing: {self.host.client}')
-        batch_code, batch = run.main(self.args)
-        session_code, sessions = run.main(self.args + ['--session-client', self.host.client])
-        self.assertEqual((batch_code, session_code), (0, 0))
-        self.assertEqual(len({r['pid'] for r in batch + sessions}), 6)
-        journals = []
-        for record in batch + sessions:
-            self.assertEqual(record['execution']['status'], 'PASS')
-            self.assertEqual(record['repeatability']['status'], 'PASS')
-            self.assertEqual(record['conformance']['status'], 'NOT_CHECKED')
-            self.assertEqual(run.check_experiment_run(record['run_dir'], self.exp), [])
-            final = snapdiff.load(Path(record['run_dir'], 'snap_final.json'))
-            self.assertEqual(final['turn'], 50)
-            self.assertEqual({(c['id'], c['x'], c['y']) for c in run.player_entities(final, 0, 'cities').values()},
-                             {(1007, 3, 3), (1032, 7, 3)})
-            self.assertNotIn(1030, run.player_entities(final, 0, 'units'))
-            player = snapdiff.get_path(final, 'diagnostics.economy.players[id=0]')
-            self.assertEqual(set(player['policies']['owned']), {'POLICY_TRADITION', 'POLICY_HONOR'})
-            self.assertTrue({'TECH_POTTERY', 'TECH_MINING', 'TECH_ANIMAL_HUSBANDRY', 'TECH_ARCHERY'} <= set(player['known_techs']))
-            self.assertIn('BUILDING_MONUMENT', player['cities'][0]['built_buildings'])
-            second = next(c for c in player['cities'] if c['id'] == 1032)
-            self.assertEqual((second['production']['type'], second['production']['progress100']), ('BUILDING_MONUMENT', 625))
-            warrior = next(u for u in run.validate_combat(final)['units'] if (u['player'], u['id']) == (0, 1002))
-            self.assertEqual((warrior['experience100'], warrior['level'], warrior['promotion_ready'], warrior['promotions']),
-                             (1000, 2, False, [36, 303]))
-            city_health = next(c for c in run.validate_city_health(final)['cities'] if (c['player'], c['id']) == (0, 1032))
-            self.assertEqual(city_health['damage'], 2)
-            self.assertEqual(run.read_city_damage(record['run_dir']), final['diagnostics']['city_health']['changes'])
-            journals.append([json.loads(line) for line in Path(record['run_dir'], 'commands.jsonl').read_text().splitlines()])
-        for journal in journals[1:]:
-            self.assertIsNone(snapdiff.first_diff(journals[0], journal))
-        self.assertEqual(run.compare_combat_journals([r['run_dir'] for r in batch + sessions]), [])
-        names = {p.name for p in Path(batch[0]['run_dir']).glob('snap_*.json')}
-        names.update(run.snapshot_names(self.exp['actions']))
-        self.assertEqual(run.compare_snapshots([batch[0]['run_dir'], sessions[0]['run_dir']], names, expected_only=True)[1], [])
 
     def test_rejections_preserve_state_and_both_city_choices_continue(self):
         host = self.host
@@ -337,25 +226,6 @@ class RealDevelopment(unittest.TestCase):
         self.assertIsNone(snapdiff.first_diff(journal, actual))
         self.assertEqual(run.check_experiment_run(host.directory, self.exp), [])
         write(Path(host.directory, 'rejections.json'), rejected)
-
-    def test_full_and_final_only_observation_preserve_every_combat_and_city_damage_event(self):
-        snapshots, directories = [], []
-        for mode in ('full', 'final'):
-            directory, args = self.host.prepare('development-observer-' + mode)
-            directories.append(directory)
-            actions = Path(directory, 'actions.txt')
-            actions.write_text(run.action_text(self.exp['actions']), encoding='ascii')
-            args += ['--actions', str(actions), '--diagnostics', mode, '--intro-greeting', 'close', '--seed', str(self.exp['seed'])]
-            with open(Path(directory, 'host.log'), 'wb') as log:
-                result = subprocess.run([self.host.inputs['host'], *args], cwd=directory, stdout=log, stderr=log, timeout=180)
-            evidence = snapdiff.load(Path(directory, 'result.json'))
-            self.assertEqual((result.returncode, evidence['status'], evidence['stages']['teardown']), (0, 'pass', 'pass'))
-            snapshots.append(snapdiff.load(Path(directory, 'snap_final.json')))
-            self.assertEqual(snapshots[-1]['turn'], 50)
-            if mode == 'final':
-                self.assertEqual({p.name for p in Path(directory).glob('snap_*.json')}, {'snap_final.json'})
-        self.assertIsNone(snapdiff.first_diff(*snapshots))
-        self.assertEqual(run.compare_combat_journals(directories), [])
 
 
 if __name__ == '__main__':
