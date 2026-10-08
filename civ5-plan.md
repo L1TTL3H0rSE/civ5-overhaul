@@ -190,12 +190,79 @@ Civ V / Vox Populi с перспективой Rust-runtime, 64-битной с�
 Удаление старых веток/worktrees — только по отдельному указанию владельца. Пути к private DLL, эталону, командам прогонов и
 список открытых находок — `HANDOFF.md`. Репозиторий https://github.com/L1TTL3H0rSE/civ5-overhaul приватный;
 тулчейн, `vp-src`, сейвы и скриншоты не публикуются.
-1. P3.2 реализована локально: 156 запусков x86/static x64, 16 тестов, before/after устраняет расхождения
-   SQLite из ревью P3.1. Код `f4a7180`, доказательства `stand/evidence/p32-database.json`; push/merge отдельно.
-   Следующее предложение — Bind UTF-8 + Reset/rebind для запроса prerequisites (P3.3), без подключения к VP.
+1. P3.2 слита в `main`: 156 запусков x86/static x64, 16 тестов, before/after; ревью Fable воспроизвело прогон,
+   20 проб вне корпуса теперь без расхождений (`host/REPORT.md`). Следующая задача — P3.3 ниже: Bind UTF-8 +
+   Reset/rebind на реальном запросе prerequisites, измерение на x86 первым.
 2. Отправить upstream в VP однострочный фикс `host/vp_plot_init.patch` (`m_iFreeMoveAcross` не инициализируется).
 3. Vox Deorum ведёт другой агент; интеграция не входит в P2 и не блокирует runtime (`stand/vox-boundary.md`).
 4. Ты: партия на 43 цивилизации (лаунчер сам пишет память в `civ5_uiscale.log`) и одна сетевая сессия с логами.
+
+## Задача P3.3: Bind и Reset на реальном запросе VP
+
+**Предложение Fable, 8 октября 2026. Ещё не согласовано владельцем; начинать только после «Делай 3.3».**
+Baseline — `main` после слияния P3.2 (проверить actual HEAD). Источники: `host/db_read.cpp`, `host/db_x64.cpp`,
+`host/db_probe.py`, `host/test_db_probe.py`, `host/x64_probe.py`, `vp-src/CvGameCoreDLL_Expansion2/CvTechClasses.cpp`
+(блок PrereqTechs, ~195–213), `vp-src/CvGameCoreDLL_Expansion2/CvDatabaseUtility.cpp` (`GetResults`/`PrepareResults`,
+20–80), `DatabaseResults.h` (Bind/Reset/TryReset/operator new), верх `host/REPORT.md` P3.2.
+
+**Почему.** Весь кэш игровых данных VP (`CvDatabaseUtility`) работает по одному шаблону: `new Results()`,
+`DB.Execute(*r, sql)` один раз, затем на каждую запись `GetResults(key)` → `Reset()` → `Bind(1, szType, -1, false)` →
+`while(Step()) GetInt(0)` → `Reset()`. P3.1–P3.2 покрыли только Execute/Step без параметров. Без Bind/Reset срез
+не читает ни одной реальной таблицы связей так, как это делает DLL.
+
+**Результат.** Тот же DB-only стенд (`x64_probe.py --read-db`) выполняет на x86 Firaxis DLL и на статической
+x64 3.7.17 фиксированные последовательности действий над реальным запросом prerequisites и сравнивает типизированные
+результаты и исходы ошибок каждого шага. Срез x64 получает `Bind(idx, const char*, int len, bool copy)`,
+`Bind(idx, const char*, bool copy)`, `Reset()`, `TryReset()` и heap-конструирование `new Results()`/`delete`.
+
+1. **Последовательности — в C++, не в скрипте.** Расширить общий потребитель `db_read.cpp` режимом
+   `--db-bind <case> --db <copy> --out <json> --game <dir>`: каждый case — функция с фиксированной цепочкой
+   шагов, одинаковая для обеих архитектур; никакого парсера команд. Каждый шаг пишет
+   `{op, args, returned, error_code, error_message, statement_count, rows}`; выходной JSON — список шагов плюс тот же
+   верхний контракт (`status`, `stage`, `closed`, `file_reopened_exclusively`). Python только сравнивает.
+2. **Сначала эталон на x86.** Измерить, не предполагать:
+   время жизни аргумента при `copy=false` (привязать `TECH_AGRICULTURE`, перезаписать буфер на `TECH_POTTERY` до
+   Step — чьи строки вернулись) и при `copy=true` (буфер перезаписан — строки прежние);
+   `len=-1` против явной длины короче строки (`TECH` → 0 строк) — без вложенных NUL;
+   `Reset()` после полного обхода: возвращаемое значение, `ErrorCode()`, что Step без новой привязки даёт 0 строк
+   (параметр NULL), что `StatementCount()` остаётся 1; повторная привязка после Reset даёт строки нового типа;
+   `Reset()` и `TryReset()` после ошибочного Step (на read-only UPDATE с параметром): возвращаемое значение и код;
+   `Bind` с индексом 0 и 2 на запросе с одним параметром (ожидаемо 25/SQLITE_RANGE — проверить);
+   `Bind`/`Reset` на Results после `Release()` и на никогда не подготовленном Results — исход процесса тоже
+   результат (exit code, stage), если DLL падает — это запись, а не повод подменять поведение;
+   `new Results()`/`delete` через экспортированные operator new/delete, `Release` до `Close`;
+   `Close()` при неосвобождённом statement — что делает DLL (код, остаётся ли файл заблокирован).
+3. **Фиксированный корпус.** Реальный SQL из CvTechClasses без изменений:
+   `select Technologies.ID from Technology_PrereqTechs inner join Technologies on Technologies.Type = PrereqTech
+   where TechType = ?` на `host/work/modded.db`; типы: без prerequisites (`TECH_AGRICULTURE`), с одним
+   (`TECH_POTTERY`), с четырьмя (`TECH_FUTURE_TECH`; в Python-копии без ORDER BY строки идут 78, 76, 77, 75 — на
+   x86 измерить, не переносить), отсутствующий `TECH_NOT_IN_DB` (0 строк), пустая строка. Оригинальный запрос
+   сравнивать как есть (порядок без ORDER BY — измеряемое поведение одной версии SQLite на одной базе), контрольный
+   вариант с `ORDER BY Technologies.ID` — отдельным случаем.
+   Sentinel независимо от согласия x86/x64: результат связанного запроса на x86 равен результату того же запроса с
+   литералом вместо `?` (существующий путь `--db-read`).
+4. **Отрицательные контроли.** Неверный индекс; устаревшая привязка после Reset; усечённая длина; освобождённый
+   Results; мутация одного ID/шага/returned в выводе ломает сравнение с точным путём; x64 до реализации Bind не
+   собирается или даёт явный отказ — не пустую выборку. Все исходные базы и копии неизменны по sha256.
+5. **Повторяемость и регрессии.** Как в P3.2: три свежих процесса на путь, приватные копии, освобождённые
+   statement/процессы, `backend_identity` остаётся обязательным gate. `host.test_db_probe` расширить на новые
+   случаи. x86-хост пересобирается (`db_read.cpp` вкомпилирован) — в конце один `stand.test_real`; Rust не трогать.
+
+**Приёмка одной командой:** `python host/x64_probe.py --read-db host/work/modded.db --out <новый каталог>` → PASS
+только если все bind-случаи conformance PASS, sentinel «связанный = литерал» PASS на x86, `first_diff` пуст.
+Обновить `host/CONTRACT.md` (срез, режим `--db-bind`), верх `host/REPORT.md` (таблица измерений x86, включая
+неожиданные), `HANDOFF.md`, `stand/evidence/p33-database.json`.
+
+**Границы:** только UTF-8 `Bind` строкой, `Reset`/`TryReset`, `new`/`delete`. Не делать `Bind` для wchar_t,
+int/int64/double/NULL, `SingleQuery`, именованные геттеры, `GetText16`, `SelectAt/SelectWhere`, `Count`, транзакции,
+write-API; их отсутствие в x64 — явный отказ, не заглушка. Не подключать backend к VP/игре; не трогать заголовки
+Firaxis, amalgamation, установленную игру, fixture/pins/reference, state guard. Локальные коммиты разрешены;
+push/merge — отдельное указание. Ведущий делает x86-измерения, реализацию и все реальные прогоны; помощник A —
+независимые тесты корпуса, B — read-only ревью; максимум два, без вложенных.
+
+**После неё (не начинать):** P3.4 — остальные перегрузки Bind/геттеры по частоте использования в
+`CvDatabaseUtility`/`Cv*Classes.cpp`, затем первое подключение x64-среза к загрузке одного класса данных
+(`CvTechEntry::CacheResults` целиком) вне игры.
 
 ## Задача P3.2: тот же SQLite, что у Firaxis, под x64
 

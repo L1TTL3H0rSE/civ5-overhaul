@@ -1,3 +1,19 @@
+# Independent review of codex/p32-sqlite-parity, 2026-10-08
+
+Reproduced at `051dd2a`: `python host/x64_probe.py --read-db host/work/modded.db --out host/work/p32-review-fable`
+→ PASS, 156 processes (96 exit 0, 60 exit 2), all six gates PASS, first diff null; both backends report 3.7.17 /
+`2013-05-20 00:56:22 118a3b35…` and the seven options; the x64 executable imports KERNEL32 only; manifest source
+hashes equal the committed files. `host.test_db_probe` 16/16 OK. The pinned archive (`022ef41b…`) unpacks to the
+pinned `sqlite3.c`/`sqlite3.h`, and the check-in `118a3b35…` on sqlite.org is tagged `version-3.7.17`, the same id
+the Firaxis DLL reports. Evidence artifact hashes match the local before/after runs; the "before" control fails
+on `$.error_message` as recorded. The 20 reviewer probes from the P3.1 review (overflow, printf, empty SQL, bool
+text variants, declarations, BLOB, multi-statement, write attempts, conversions) now give diff null on all cases.
+`stand.test_real` with the rebuilt host: 2/2 OK in 729 s; `tiny_map_move_turn` and `tiny_map_policy_completion`
+(stock DLL) failed repeatability on `state_hash.map` only, the known `m_iFreeMoveAcross` defect, pins PASS.
+Merged fast-forward into `main`. Next task proposed: P3.3 (Bind/Reset on the real prerequisite query), plan section.
+
+---
+
 # P3.2 pinned SQLite backend, 2026-10-08
 
 Started from clean `main@f6483c8` on local `codex/p32-sqlite-parity`; corpus/tests `673424e`,
