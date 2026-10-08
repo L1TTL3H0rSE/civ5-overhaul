@@ -1,4 +1,4 @@
-# Handoff, 2026-10-09 (R1 слита: инициализация x64 до CacheResults, PARTIAL)
+# Handoff, 2026-10-09 (V1 и R3 слиты; R1 итерация 4; DLL V1 ждёт установки)
 
 **V1, 9 октября — DONE, `codex/V1`.** Разобраны 149 кандидатов: 115 без явной инициализации,
 18 хвостов массивов, 16 несериализуемых предупреждений; 10 исправлены, 135 категория 4,
@@ -60,26 +60,30 @@ Host/VP/Rust, фикстуры и пины не менялись; перед к�
 
 ## Состояние
 
-- **Работа приостановлена решением владельца 8 октября (вечер).** Действующий документ — `civ5-plan.md`, раздел
-  «Мандат»: цель — играемая игра на VP, не эмулятор Firaxis; граница совместимости первой версии; классификация
-  различий; два трека (R — x64-ядро, B — замкнутый цикл наблюдение→действие) и четыре вехи; проекты заданий R1 и B1.
-  Конвейер, пачка P3.4–P3.6, автослияние и обращения к моделям не возобновлять без отдельного решения владельца;
-  прежняя инструкция «убрать P3.4 из state.json и запустить драйвер» **не действует**.
-- `main` = `origin/main` = `63035e6` + локальный коммит мандата (не опубликован): P3.0–P3.3 слиты, конвейер и
-  пустая очередь на месте. Ветка `codex/P3.4` = `origin/codex/P3.4` = `01c37f4` — **не слита**: инвентаризация
-  x64 (x86 174/174 TU, 0 нерешённых; x64 172/174, `min`/`max` с `size_t` в `CvEspionageClasses.cpp:7833`,
-  `CvTacticalAI.cpp:9395`; 485 нерешённых: Database 46 (18 покрыты), Localization 16, FireWorks 76, lua51 42,
-  CRT 0, прочее 305 — разбор в мандате §4). Три ревью — `stand/evidence/reviews/P3.4-review-{1,2,3}.md`;
-  `<root>`-фикс парсера начат в `01c37f4`, evidence/REPORT после него не перевыпущены — последняя правка
-  непроверена, прежнее измерение 485 проверено. Ограниченное завершение — мандат §5.
-- Установленная игра: DLL `MODS\(1) Community Patch\CvGameCore_Expansion2.dll` = наша сборка VP 5.4.6 (`23fb48dd…`),
-  `config.ini` без AILogging, сейвы в `ModdedSaves\single` целы. По решению владельца (мандат §0 п. 8) исправлен
-  `MODS\(3a) VP - EUI Compatibility Files\ImprovedTopPanel\TopPanel.lua`: `os.clock()` → `(os and os.clock() or 0)`
-  в строках 13 и 3275 (в Lua игры нет `os`, ошибка обрывала обработчик `SequenceGameInitComplete`); было
-  `bfffdd0a…` (сохранено как `TopPanel.lua.bak`), стало `1161b88f…`. Партия на 20 цивилизаций 8 октября:
-  32-битный процесс дошёл до 3.6/4 ГБ адресного пространства, интерфейс мерцал — измерено лаунчером
-  (`civ5_uiscale.log`); это продуктовое обоснование трека R.
-- Полный отчёт по P3.1–P3.3 и ревью — `host/REPORT.md`; evidence — `stand/evidence/`.
+- **Работа идёт вручную по мандату** (`civ5-plan.md`, «Мандат» §0–§10): Codex делает → Fable принимает → merge по
+  результату. Конвейер/автослияние приостановлены; очередь пуста.
+- `main` = `origin/main` (9 октября ~02:30): слиты B1 (`901ca92`), U1 (`ef4b84a`), **V1** (`b6d9f49`), **R3** (`58cb224`).
+  На `main` пересобраны `runtime/target/debug/civ5-runtime.exe` (`08ea580a…`) и `host/out/civ5host.exe`; fake-наборы
+  session/state-guard/observation/interactive/observation_v2 — OK.
+- **R3 (интерактивная граница) — готово.** `session --interactive`, `player_v1` v2 (`choices`/`mandatory`/`terminal`
+  из геттеров движка, v1 байт-в-байт), аудит скрытой информации расширен. B1-агент сыграл два эпизода по 30 ходов,
+  187 команд, 0 отказов, одинаковые журналы (`stand/evidence/r3-interactive.json`). Единственный FAIL в `test_real` —
+  stock-дефект `state_hash.map` на `tiny_map_city_five_turns` по пути batch-vs-session (`stand/test_real.py:76`), который
+  `STOCK_MAP_DEFECT` не покрывал; с DLL V1 причина исчезает.
+- **V1 (аудит неинициализированных полей VP) — готово.** 149 кандидатов: 10 исправлены (`host/vp_state_init.patch`:
+  `CvPlot::m_iFreeMoveAcross`, `CvPlayer::m_iTotalArtsyAid`, три флага `CvPlayerTraits`, `CvPlayerCulture`
+  opinion/ideology ×3, два поля уведомлений), 135 — категория 4 с причинами, 4 — категория 5. С DLL V1 все 8 сценариев
+  × 3 процесса повторяемы по сырым `state_hash.map` **и** `players`; полный `test_real` PASS. DLL:
+  `C:\Dev\_Personal\_Mods\civ5-v1\host\out1\CvGameCore_Expansion2.dll` (`08310d63…`), дерево `civ5-vp-v1`,
+  PR-текст `mods/upstream/vp_state_init.md`. Архив аудита — `host/work/v1-state-audit.zip` (`3adbd3e5…`, вне git).
+  **Установка в игру — по явному слову владельца** (§0 п.8): одной заменой вместо plot-init.
+- **R1 (x64-ядро)** — итерация 4 идёт (`codex/R1`, не слита): инициализация прошла `CvGlobals::Init`, здания,
+  handicaps, дошла до `CvPolicyEntry::CacheResults`; блокер — чтение отсутствующей колонки `RouteBuilderCostMod`
+  (есть только в коде DLL) → измеряется контракт Firaxis для отсутствующих именованных колонок на x86, затем x64.
+- **U1** — YnAMP TSL-пул установлен в активный v25 (патчи `mods/patches/`, `.bak`, хеши в `mods/hashes.json`); в игре
+  не проверено. «Двойная панель» — это встроенный Score List игры (Options → Interface → Score List), не дефект.
+- Установленная игра: DLL `23fb48dd…` (наша сборка VP 5.4.6 без патчей), `TopPanel.lua` исправлен (`1161b88f…`,
+  `.bak`), три файла YnAEMP v25 исправлены (хеши в `mods/hashes.json`). Сессии владельца — `stand/playlog.py`.
 
 ## Что лежит вне git (нужно для реальных прогонов)
 
