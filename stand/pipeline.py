@@ -41,6 +41,8 @@ acceptance and boundaries. The owner has approved this task in advance (pipeline
 Work on branch codex/{id} created from main (HEAD {head}); local commits only; never push, never merge, never
 rewrite main. Never run the game yourself; real engine processes strictly one at a time. Do not touch the installed
 game, user saves, host/fixtures, stand/scenarios/*.pins.json, the original-client reference or engine_policy.txt.
+Run the acceptance that produces the evidence only from a clean committed checkout (commit all code first, `git status`
+empty), so every recorded source hash equals the committed bytes; evidence made from edited working files is a FAIL.
 Finish with: acceptance command PASS (or an honest BLOCKED with the exact symbol/behaviour), updated host/REPORT.md
 (top), HANDOFF.md, host/CONTRACT.md where relevant, stand/evidence/<id>.json, and the regression required by the task.
 Write the final one-paragraph status to {work}/impl-status.md (first line: STATUS: DONE or STATUS: BLOCKED)."""
@@ -63,7 +65,8 @@ PASS only if everything reproduced, no finding would mislead the owner, and no r
 
 FIX_PROMPT = """Task {id}, branch codex/{id} in {root}. An independent review returned FAIL; its findings are in
 {work}/review.md. Address every finding at the root cause (no masking, no loosened gates, no excluded paths), rerun
-the acceptance and the tests, update REPORT/HANDOFF/evidence, commit locally. Never push or merge.
+the acceptance and the tests from a clean committed checkout (commit code first), update REPORT/HANDOFF/evidence, commit locally.
+Never push or merge.
 Write {work}/impl-status.md (first line STATUS: DONE or STATUS: BLOCKED) with what changed and why."""
 
 
