@@ -7229,7 +7229,7 @@
     "tokens": 672137,
     "existing_path_token_sha256": "84938d3812a7046a24865a710a625a70b78d644bc6b55d293592b4c43ba488d1",
     "excluded_additions": [
-      "namedColumns/countRows fixed probe functions",
+      "namedColumns/countRows/selectInt fixed probe functions",
       "new case recognition",
       "new case dispatch and enclosing else braces"
     ],

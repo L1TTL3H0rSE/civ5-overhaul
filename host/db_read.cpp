@@ -183,6 +183,24 @@ void countRows(BindTrace& t, Database::Results& r) {
         }
     }
 }
+void selectInt(BindTrace& t, Database::Results& r) {
+    for (int single=0;single<2;++single) for (int byID=0;byID<2;++byID)
+    for (int missing=0;missing<2;++missing) {
+        Database::SingleResult one;
+        Database::Results& selected=single ? one : r;
+        const char* table=byID ? "Worlds" : "TurnTimers";
+        int id=missing ? 987654321 : 3;
+        std::ostringstream args; args << '[' << quote(table) << ",\"ID\"," << id << ',' << (single ? "true" : "false") << ']';
+        t.begin(byID ? "SelectAt.id" : "SelectAt.int");
+        bool ok=byID ? t.db.SelectAt(selected,table,id) : t.db.SelectAt(selected,table,"ID",id);
+        t.record(args.str().c_str(),ok ? "true" : "false");
+        if (single && ok) {
+            t.begin("CurrentRow.ID"); std::ostringstream value; value << selected.GetInt("ID");
+            t.record("[]",value.str().c_str());
+        } else if (!single) t.drain(selected);
+        t.reset(selected); t.drain(selected); t.release(selected);
+    }
+}
 #endif
 
 int bindMain(const std::map<std::string,std::string>& args) {
@@ -194,6 +212,7 @@ int bindMain(const std::map<std::string,std::string>& args) {
 #if !defined(CIV5_DB_X64) || defined(CIV5_HOST_X64)
     if (name=="named_columns") known=true;
     if (name=="count_rows") known=true;
+    if (name=="select_int") known=true;
 #endif
     for (size_t i=0;i<sizeof(names)/sizeof(names[0]);++i) if (name==names[i]) known=true;
     if (!known) return 3;
@@ -218,6 +237,7 @@ int bindMain(const std::map<std::string,std::string>& args) {
 #if !defined(CIV5_DB_X64) || defined(CIV5_HOST_X64)
         if (name=="named_columns") namedColumns(t,*r);
         else if (name=="count_rows") countRows(t,*r);
+        else if (name=="select_int") selectInt(t,*r);
         else
 #endif
         {

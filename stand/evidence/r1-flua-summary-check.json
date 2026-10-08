@@ -1,0 +1,52 @@
+{
+  "status": "PASS_COUNTS_ONLY",
+  "identical_initial_records": 63102,
+  "compared_calls": 65536,
+  "summary": {
+    "event": "summary",
+    "symbol": "r1.library_calls",
+    "args": {
+      "calls": 65536,
+      "ordered_fnv1a64": "079f490aa9bcaa4d",
+      "counts": {
+        "Database::Connection::BeginTransaction": 1,
+        "Database::Connection::Count": 1,
+        "Database::Connection::EndTransaction": 1,
+        "Database::Connection::Execute": 85,
+        "Database::Connection::SelectAll": 1,
+        "Database::Results::Bind": 318,
+        "Database::Results::Bind.int": 86,
+        "Database::Results::ColumnCount": 4,
+        "Database::Results::ColumnName": 3,
+        "Database::Results::ColumnPosition": 219,
+        "Database::Results::Execute": 19,
+        "Database::Results::GetColumns": 1,
+        "Database::Results::GetInt": 131,
+        "Database::Results::GetText": 279,
+        "Database::Results::GetText.name": 219,
+        "Database::Results::HashColumnPositions": 1,
+        "Database::Results::Release": 162,
+        "Database::Results::Reset": 86,
+        "Database::Results::Results": 81,
+        "Database::Results::SetCommand": 81,
+        "Database::Results::SingleQuery.get": 1,
+        "Database::Results::Step": 279,
+        "Database::Results::~Results": 81,
+        "FCRC::Calc": 152,
+        "FLua::Details::CCallWithErrorHandling": 2,
+        "FLua::Table::Push": 7732,
+        "FLua::Value::Push": 15464,
+        "FLua::Value::Set.stack": 8010,
+        "FLua::Value::Unref": 16018,
+        "FLua::Value::Value": 7733,
+        "FLua::Value::Value.stack": 277,
+        "FLua::Value::~Value": 8008
+      }
+    }
+  },
+  "old_journal": "host\\work\\r1\\iteration4-11\\calls.jsonl",
+  "old_sha256": "1b0044c1886731bb8d852accfb847bae04dcf6caf73f22284f5cdb6054862d07",
+  "new_journal": "host\\work\\r1\\iteration4-12\\calls.jsonl",
+  "new_sha256": "1a98375e040a6962e82c82889d73bc12b15af24d34c557a76704f998ea0f5660",
+  "scope": "Initial records match exactly and the first changed 65536-call batch has identical method counts. Its ordered hash cannot be reconstructed from older separate Database summaries, so it is NOT claimed checked here. The native full/summary test verifies order and counts on its actual full trace."
+}

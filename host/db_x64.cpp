@@ -129,6 +129,20 @@ bool Connection::SelectAt(Results& results, const char* table, const char* colum
     sqlite3_free(query);
     return ok && (!results.SingleQuery() || results.Step());
 }
+bool Connection::SelectAt(Results& results, const char* table, const char* column, int value) {
+    R1_DB_CALL("Connection::SelectAt.int");
+    if (!table || !*table || !column || !*column) r1_unsupported("Database::Connection::SelectAt.arguments");
+    // The x86 probe retains the selected integer after Reset, which clears bound parameters.
+    char* query = sqlite3_mprintf("SELECT %s FROM \"%w\" WHERE \"%w\" = %d", results.GetColumns(), table, column, value);
+    if (!query) throw std::bad_alloc();
+    bool ok = Execute(results, query);
+    sqlite3_free(query);
+    return ok && (!results.SingleQuery() || results.Step());
+}
+bool Connection::SelectAt(Results& results, const char* table, int rowID) {
+    R1_DB_CALL("Connection::SelectAt.id");
+    return SelectAt(results, table, "ID", rowID);
+}
 bool Connection::SelectWhere(Results& results, const char* table, const char* condition) {
     R1_DB_CALL("Connection::SelectWhere");
     if (!table || !*table || !condition || !*condition) r1_unsupported("Database::Connection::SelectWhere.arguments");

@@ -46,7 +46,8 @@ class RefusalTools(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
     def test_native_database_sequences(self):
         root = Path(__file__).resolve().parent.parent
-        for case, evidence in [('named_columns', 'r1-db-named-columns.json'), ('count_rows', 'r1-db-count.json')]:
+        for case, evidence in [('named_columns', 'r1-db-named-columns.json'), ('count_rows', 'r1-db-count.json'),
+                               ('select_int', 'r1-db-select-int.json')]:
             reference = json.loads((root / 'stand/evidence' / evidence).read_text())['reference_trace']
             with self.subTest(case=case), tempfile.TemporaryDirectory(dir=root / 'host/work/r1') as temporary:
                 work = Path(temporary)
