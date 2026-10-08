@@ -15,6 +15,33 @@ from host import r1_stubs
 
 class RefusalTools(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
+    def test_native_lua_boundary(self):
+        root = Path(__file__).resolve().parent.parent
+        out = root / 'host/out/x64'
+        tc = Path(os.environ['CIV5_TOOLCHAIN'])
+        vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
+        sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
+        env = dict(os.environ, INCLUDE=str(sdk / 'Include') + ';' + str(vc / 'include'),
+                   PATH=str(out) + os.pathsep + os.environ['PATH'])
+        metadata = json.loads((out / 'build.json').read_text())
+        recipe = next(c['argv'] for c in metadata['commands'] if c['name'] == 'db_read')
+        with tempfile.TemporaryDirectory(dir=root / 'host/work/r1') as temporary:
+            work = Path(temporary)
+            for mode in ['dll', 'exe']:
+                obj = work / (mode + '.obj')
+                compile = [str(root / 'host/lua_boundary_probe.cpp') if a.endswith('host\\db_read.cpp') else
+                           '/Fo' + str(obj) if a.startswith('/Fo') else a for a in recipe]
+                if mode == 'dll': compile.append('/DR1_PROBE_DLL')
+                subprocess.run(compile, env=env, capture_output=True, check=True)
+                link = [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/OUT:' + str(work / ('boundary.' + mode)),
+                        '/NODEFAULTLIB:msvcrt.lib', '/NODEFAULTLIB:msvcprt.lib', '/LIBPATH:' + str(vc / 'lib/amd64'),
+                        '/LIBPATH:' + str(sdk / 'Lib/x64'), 'libcmt.lib', 'libcpmt.lib', 'kernel32.lib', obj, out / 'r1_lua.lib']
+                if mode == 'dll': link += ['/DLL', '/include:_DllMainCRTStartup']
+                subprocess.run(link, env=env, capture_output=True, check=True)
+            run = subprocess.run([work / 'boundary.exe', work / 'boundary.dll'], env=env, capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
     def test_native_database_sequences(self):
         root = Path(__file__).resolve().parent.parent
         for case, evidence in [('named_columns', 'r1-db-named-columns.json'), ('count_rows', 'r1-db-count.json')]:
@@ -183,7 +210,7 @@ int main(int argc, char** argv) {
                 '/LIBPATH:' + str(sdk / 'Lib/x64'), 'libcmt.lib', 'libcpmt.lib', 'kernel32.lib',
                 work / 'probe.obj', work / 'stub.obj', out / 'fireworks.obj', out / 'r1_journal.obj', out / 'db_x64.obj',
                 out / 'r1_sqlite.lib', out / 'r1_varargs.obj', out / 'r1_closed_data.obj', out / 'CvGameCore_Expansion2-abort.obj',
-                *sorted(out.glob('lua-*.obj'))], check=True, capture_output=True)
+                out / 'r1_lua.lib'], check=True, capture_output=True)
             journal = work / 'calls.jsonl'
             run = subprocess.run([exe], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 78, run.stderr)

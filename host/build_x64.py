@@ -94,8 +94,8 @@ def main(argv=None):
         lua_objects = [out / ('lua-' + p.stem + '.obj') for p in lua_sources]
         host_sources = ['host.cpp', 'fireworks.cpp', 'save.cpp', 'db_read.cpp']
         common_sources = ['db_x64.cpp', 'r1_journal.cpp', 'r1_varargs.cpp']
-        # Connections cross the host/VP boundary, so SQLite must have one allocator/global state.
-        common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'r1_sqlite.lib'] + lua_objects
+        # Connections and Lua states cross modules; both libraries need one allocator/global state.
+        common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'r1_sqlite.lib', out / 'r1_lua.lib']
         host_objects = [out / (Path(s).stem + '.obj') for s in host_sources]
         if not args.link_only:
             stub_env = dict(env, CIV5_VP_SRC=str(vp))
@@ -115,7 +115,7 @@ def main(argv=None):
             compile_source(here / 'r1_closed_data.cpp', 'r1_closed_data')
             compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/DSQLITE_API=__declspec(dllexport)', *('/D' + d for d in SQLITE_DEFINES)])
             for source in lua_sources:
-                compile_source(source, 'lua-' + source.stem)
+                compile_source(source, 'lua-' + source.stem, ['/DLUA_BUILD_AS_DLL'])
         # FireWorks implementations are shared source, but linked separately in each module.
         dll_objects = vp_objects + common_objects + [out / 'fireworks.obj', out / 'r1_closed_data.obj']
         libpaths = ['/LIBPATH:' + str(Path(build.VC) / 'lib/amd64'), '/LIBPATH:' + str(Path(build.SDK) / 'Lib/x64')]
@@ -123,6 +123,7 @@ def main(argv=None):
                 'shell32.lib', 'ole32.lib', 'psapi.lib']
         for name, objects, flags in [
             ('r1_sqlite', [out / 'sqlite3.obj'], ['/DLL', '/include:_DllMainCRTStartup']),
+            ('r1_lua', lua_objects, ['/DLL', '/include:_DllMainCRTStartup']),
             ('CvGameCore_Expansion2', dll_objects, ['/DLL', '/include:_DllMainCRTStartup', '/DEF:' + str(vp / config['DEF_FILE'])]),
             ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE', '/EXPORT:r1_record'])]:
             extension = '.dll' if '/DLL' in flags else '.exe'
