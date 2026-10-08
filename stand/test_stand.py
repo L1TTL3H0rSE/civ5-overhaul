@@ -6,6 +6,7 @@ RealEngine        - civ5host.exe + the VP DLL on the real inputs. Labelled [REAL
                     test (the file is copied, never modified); CIV5_FIXTURE_MAP overrides the map script for 'new'."""
 import json
 import os
+from pathlib import Path
 import random
 import shutil
 import sqlite3
@@ -71,6 +72,10 @@ class RunnerOnFakeHost(unittest.TestCase):
         with sqlite3.connect(os.path.join(r['run_dir'], 'gameplay.db')) as c:
             self.assertEqual(c.execute('select v from t').fetchall(), [('row',)])
         c.close()
+
+    def test_file_info_accepts_paths_in_json_evidence(self):
+        for path in (self.save, os.path.join(self.tmp, 'missing')):
+            self.assertEqual(json.loads(json.dumps(run.file_info(Path(path)))), run.file_info(path))
 
     def test_fail(self):
         """[FAKE HOST] stage fail + exit 2 -> FAIL with the stage and error"""

@@ -1594,6 +1594,7 @@ def sha256(path):
 
 
 def file_info(path):
+    path = os.fspath(path)
     if not os.path.isfile(path):
         return {'path': path, 'missing': True}
     st = os.stat(path)
