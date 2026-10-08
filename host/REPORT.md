@@ -1,4 +1,77 @@
-# Rust state validation, 2026-10-08 (current run)
+# P3.1 native database read slice, 2026-10-08
+
+Baseline `main@f58f3a1bcb2e92edda830ff0b148958dac5c0321`; local branch `codex/p31-database-slice`.
+Tests `a24981c`, native implementation `e93437d`, CLI failure handling/test `46cb5c3`/`e391abc`.
+No merge/push. Exact input/binary hashes and compact results: [p31-database.json](../stand/evidence/p31-database.json).
+
+An actual AMD64 process now reads private database copies through a selected implementation of
+the unchanged Database::Connection/Results declarations. It uses system winsqlite3 (SQLite 3.51.1),
+while the original x86 host calls the installed Firaxis DLL (SQLite 3.7.17). Python SQLite constructs
+only the synthetic fixture. The candidate's only static DLL import is KERNEL32; it loads native
+system SQLite directly. It does not proxy queries through x86. All eight public headers match
+the P3.0 hashes. The x86 diagnostic dispatch precedes game/session initialization.
+
+Lead's one-command run at `e93437d`: 13 cases × 3 fresh processes × 2 architectures = 78.
+Execution, repeatability, database conformance, negative controls and bounded coverage PASS;
+first diff is null. All source/private database hashes are unchanged; each query releases its
+statement, successful queries repeat on the same Results, Close permits an exclusive file reopen,
+and all owned processes are reaped. There are 36 successful-query processes and 42 expected-error
+processes: missing DB (open/14), corrupt DB (prepare/26), bad SQL/table/column (prepare/1), forbidden
+write (step/8), integer overflow during stepping (step/1). Empty results instead end with DONE/101.
+Error stage/code are read before Release; a false Step never alone means success.
+
+Actual Firaxis behavior matters: INTEGER becomes COLTYPE_BOOL only for declared lowercase
+`boolean`, while `BOOLEAN` remains INTEGER. ColumnTypeName gives runtime names. GetBool uses
+32-bit integer != 0, leading t/T for text, and false for FLOAT/NULL. GetColumns defaults to `*`.
+The corpus preserves int64 extremes and values above 2^53, IEEE double bits, UTF-8 and NULL versus
+empty text. Independent input sentinels guard against common serializer mistakes. Only four
+diagnostic fields are excluded from cross-backend equality: pointer_bits, module, sqlite_version
+and version-dependent error_message wording. Raw values remain recorded and validated; numeric
+error code, stage, cell types and values remain compared. Gameplay normalization/pins are untouched.
+
+Agent A (`p31_db_tests`, separate worktree) supplied fixed-corpus and mutation tests; the lead
+repeated all 13 tests. Cell/type/missing-row mutations produce exact first paths; missing fields,
+false EOF, retained statements, changed DB copies and shared wrong sentinel values fail. A final
+CLI test caught missing status raising KeyError; it now returns explicit failure (1), with the
+result retained. Agent B (`p31_db_review`) reviewed source and original-DLL disassembly read-only.
+Its GetColumns finding was fixed before the formal native run; final review had no blockers.
+
+Regression on the fresh Rust executable (`6fbe0902fb082988b4b5d8407cee5d7df23f49eb153603f1d452f31538cf05ef`):
+49 session + 7 state-guard + 10 observation tests PASS. `stand.test_real` passed 2/2 methods without
+SKIP: 24 batch + 24 Rust sessions across eight scenarios, plus 14 full/final diagnostics processes.
+All scenario execution and pins PASS. The stock city batch group reproduces the known raw-map
+repeatability FAIL, already at snap_initial (run 1 `b009cac8f4ed92ba`, run 3 `c2bdf5f49baaa65a`).
+The existing narrow test expectation accepts this known defect; the stand still records FAIL.
+All other groups' repeatability PASS; no new exclusion, pin change or VP fix was introduced.
+The seven new-game scenarios retain player_v1 and the loaded Austria fixture retains debug_control.
+Austria's existing original reference passes in 3 batch + 3 Rust sessions. A further 3 Rust runs with
+`--post-load baseline` execute successfully but fail pins/conformance and return stand exit 1, as
+required. No new original-client runs: other scenarios' original conformance remains NOT_CHECKED.
+No required P3.1 check was skipped/blocked. Logs and a compact per-run index are in `host/work/p31/`.
+
+Reproduce with the existing local toolchain/inputs from HANDOFF:
+
+```powershell
+python host/x64_probe.py --read-db host/work/modded.db --out host/work/p31-new
+python -m unittest host.test_db_probe -v
+```
+
+`host/work/p31/final-native/` holds build commands/header/compiler/CRT hashes, native manifests,
+raw typed rows/errors and first-diff.json. The default P3.0 compile/link control also still passes:
+x86 link PASS, supplied x86 import library's x64 link BLOCKED (the expected old boundary).
+Native production code was not changed after this run; the subsequent Python CLI fix is separately
+covered by the pass/fail/missing-status test.
+
+This is database conformance for a fixed method/query corpus, not full C++ ABI compatibility or
+x64 simulation. Bind/Reset, named getters, UTF-16, BLOB/embedded-NUL text, writes and game initialization
+are outside the slice; unsupported methods are not replaced by success stubs. No gameplay rules,
+Rust guard, installed files, fixtures/pins/reference, dependencies or neighboring project changed.
+The next proposed slice is UTF-8 Bind + Reset/rebind for the actual technology-prerequisite query
+in CvTechEntry::CacheResults, measured against x86 first; no game-backend integration yet.
+
+---
+
+# Rust state validation, 2026-10-08 (previous run)
 
 Baseline: clean `main@0ea0b35a75e252e4f3604d03ca6305a3e5df7b13`. Local commits: `b4fcb68`
 (independent fake-host tests), `5124606` (production guards). No push or merge. Exact source/binary

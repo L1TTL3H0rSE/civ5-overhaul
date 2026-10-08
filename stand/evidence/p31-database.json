@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "milestone": "P3.1",
+  "date_local": "2026-10-08",
+  "baseline": "f58f3a1bcb2e92edda830ff0b148958dac5c0321",
+  "code_sha": "e93437de0c641ffa9a0649fdb4552d0c8a913d8f",
+  "native_run": "host/work/p31/final-native",
+  "reproduction": "python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>",
+  "results": {
+    "status": "PASS",
+    "execution": "PASS",
+    "repeatability": "PASS",
+    "database_conformance": "PASS",
+    "negative_controls": "PASS",
+    "coverage": "PASS",
+    "runs": 78,
+    "first_diff": null
+  },
+  "fresh_processes": {
+    "x86": 39,
+    "x64": 39,
+    "per_case_per_backend": 3,
+    "successful_query_processes": 36,
+    "expected_error_processes": 42
+  },
+  "binaries": {
+    "x86": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\out\\civ5host.exe",
+      "sha256": "ff3f0d68c3585040f4ac9036d9bdd647804a4750f8cb8d4647c15ae5eb648602",
+      "machine": "I386"
+    },
+    "x64": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p31\\final-native\\db-read-x64.exe",
+      "sha256": "8b9741f3b62ba5ff45606657e050a4ef373fe26b8781e8d05cf038b315c81a3b",
+      "machine": "AMD64"
+    }
+  },
+  "backends": {
+    "x86": {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+      "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+      "machine": "I386",
+      "sqlite_version": "3.7.17"
+    },
+    "x64": {
+      "path": "C:\\WINDOWS\\system32\\winsqlite3.dll",
+      "sha256": "35693293036935d8c459850f3a43c7382b81f81b20322d78423e8ec94fb78754",
+      "machine": "AMD64",
+      "sqlite_version": "3.51.1"
+    }
+  },
+  "inputs": {
+    "modded": {
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "unchanged": true
+    },
+    "fixture": {
+      "sha256": "32a230e0a6eb3a8e3991b29689ddb75ac4ee5c7b70dad86545c57c9fc68b1925",
+      "unchanged": true
+    },
+    "corrupt": {
+      "sha256": "75300ecbbddd32de3e063932ba8f09de290bbfc392d2f5d6db479a74420e0e13",
+      "unchanged": true
+    },
+    "missing": {
+      "sha256": null,
+      "unchanged": true
+    }
+  },
+  "all_private_copies_unchanged": true,
+  "all_processes_reaped": true,
+  "public_headers_unchanged_from_p30": true,
+  "candidate_static_imports": [
+    "KERNEL32.dll"
+  ],
+  "build_manifest": "host/work/p31/final-native/db-build.json",
+  "native_manifest": "host/work/p31/final-native/db-read/manifest.json",
+  "artifact_hashes": {
+    "host/work/p31/final-native/db-build.json": "45941a5231de2d2009f28bb871865c5154eee1ca8173f9e7f5976f1007af38f1",
+    "host/work/p31/final-native/db-read/manifest.json": "283431cfe1af971f7ac5eba0fc78b324649a4c8a8aca7bd13cedf6176d615308",
+    "host/work/p31/final-native/result.json": "0673b64a8deacbe33e5615fac9e0ca1698c8ced26819a06afbf620a81a5b4d8b",
+    "host/work/p31/final-native/db-read/first-diff.json": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+    "host/work/p31/final-native/pe-imports.log": "2b74676ef43dbc358648122a9cb2dedfc61187b9f3b15170a72bf47586d16cf6"
+  },
+  "coverage": {
+    "runtime_types": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "int64_min": true,
+    "int64_max": true,
+    "beyond_json_double": true,
+    "null": true,
+    "empty_text": true,
+    "utf8": true,
+    "not_covered": [
+      "BLOB",
+      "binding",
+      "write APIs",
+      "full ABI/layout compatibility",
+      "engine initialization"
+    ]
+  },
+  "excluded_comparison_fields": {
+    "pointer_bits": "Expected 32/64 difference; strict schema and PE machine checked separately.",
+    "module": "Different backend paths; filename, architecture and hashes recorded/validated.",
+    "sqlite_version": "Actual x86 SQLite 3.7.17 versus AMD64 system SQLite 3.51.1; not assumed SQL-equivalent outside corpus.",
+    "error_message": "Version-dependent wording retained raw. Exact numeric error code and error stage compared."
+  },
+  "observed_firaxis_semantics": [
+    "Runtime INTEGER gets COLTYPE_BOOL=6 only for declared lowercase boolean; uppercase BOOLEAN remains INTEGER.",
+    "ColumnTypeName reports runtime type names, not declared SQL types.",
+    "GetBool uses 32-bit integer != 0 for INT/BOOL, leading t/T for TEXT, false for FLOAT/NULL.",
+    "Default Results::GetColumns returns *. Non-default constructor columns excluded from native slice.",
+    "Step=false captured as DONE101 or error before Release; never inferred from empty rows."
+  ],
+  "negative_cases": {
+    "missing_db": {
+      "stage": "open",
+      "error_code": 14,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "corrupt_db": {
+      "stage": "execute",
+      "error_code": 26,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "invalid_sql": {
+      "stage": "execute",
+      "error_code": 1,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "missing_table": {
+      "stage": "execute",
+      "error_code": 1,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "missing_column": {
+      "stage": "execute",
+      "error_code": 1,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "readonly_write": {
+      "stage": "step",
+      "error_code": 8,
+      "query_exit": 2,
+      "test": "PASS"
+    },
+    "step_error": {
+      "stage": "step",
+      "error_code": 1,
+      "query_exit": 2,
+      "test": "PASS"
+    }
+  },
+  "pure_tests": {
+    "status": "PASS",
+    "count": 13,
+    "command": "python -m unittest host.test_db_probe -v",
+    "log": "host/work/p31/database-tests.log",
+    "log_sha256": "ee433839bc9098a09bbeef77d14486a372a3a0d10018385ce687a0b1bb06f387"
+  },
+  "runtime_regression": {
+    "status": "PASS",
+    "counts": {
+      "session": 49,
+      "state_guard": 7,
+      "observation": 10
+    },
+    "executable": "host/work/p31/runtime/debug/civ5-runtime.exe",
+    "sha256": "6fbe0902fb082988b4b5d8407cee5d7df23f49eb153603f1d452f31538cf05ef",
+    "logs": {
+      "rust-build.log": "3ba152be693f722f12eee5e12277d37603c5c960070d60c6287917377feb0618",
+      "fake-session.log": "70e4cc4c32ec61afce05f85ab023b9e8eedd93f39b71bd5c4510032f28750b8a",
+      "fake-guard.log": "3fd5dda3e8d19d1cf2c56a31d37e16b7a151e84486a250300ad1898ee94d863e",
+      "fake-observation.log": "25150dc388a170016abc51ba4fa7af5cd3478bab24b601257af46e3de4e3092e"
+    }
+  },
+  "p30_control": {
+    "execution": "PASS",
+    "x86_link": "PASS",
+    "x64_link": "BLOCKED",
+    "artifact": "host/work/p31/p30-control/result.json"
+  },
+  "independent_review": {
+    "agent": "p31_db_review",
+    "commit": "e93437d",
+    "mode": "read-only source and original DLL disassembly, no native runs",
+    "blocking_findings": 0,
+    "followup_commits": [
+      "46cb5c3",
+      "e391abc"
+    ]
+  },
+  "limits": [
+    "Only the fixed read-only public-method slice is compared; no full ABI/drop-in compatibility or x64 engine claim.",
+    "One shared C++ consumer serializes both backends; independent fixed-input sentinels and mutated-output tests bound common-mode errors.",
+    "No new original-client runs; gameplay conformance uses only the preserved Austria reference.",
+    "Historical stock m_iFreeMoveAcross repeatability FAIL remains open; no pins or gameplay validators changed."
+  ],
+  "cli_followup": {
+    "production_commit": "46cb5c3",
+    "test_commit": "e391abc",
+    "native_source_unchanged": true,
+    "pass_exit": 0,
+    "fail_or_missing_status_exit": 1
+  },
+  "production_source_sha256": {
+    "host/host.cpp": "b4e3fc57b054542c49d2fcc8244547f93a49e762f0608a49ff0941fe071b57cc",
+    "host/build.py": "faddf5dc21a605f7550f27a3a93350420ced40acf590fc13c952cc03fc778ac0",
+    "host/db_read.cpp": "04902cafe3b500d7a7c0421ab9de497ee8da415f0fee8df40690a1d688e38a3a",
+    "host/db_x64.cpp": "4bed52dd55a25b1ee43e3f2d819745d8b64e2354b6e6267f868a184456700b53",
+    "host/x64_probe.py": "b431f60343231dc313d12688e2304a130848f59a43a8fddb528b68c3b2ce3b3f",
+    "host/db_probe.py": "1a351672e30c82e060cc3a217b02d0b14e38f91293dcc4359294b74d3f1a1784",
+    "host/test_db_probe.py": "70d26801ba0efbaeed7e3ce1d3ce048a9d5d1e0eb1137a79e033d73014d327c4"
+  },
+  "game_regression": {
+    "test_status": "PASS",
+    "command": "python -m unittest stand.test_real -v",
+    "methods": 2,
+    "skipped": 0,
+    "blocked": 0,
+    "host_processes": 62,
+    "counts": {
+      "batch": 24,
+      "rust": 24,
+      "diagnostics-full-final": 14
+    },
+    "execution": "PASS",
+    "pins": "PASS",
+    "repeatability": "FAIL only in stock city batch group; all other groups PASS",
+    "known_stock_failure": {
+      "group": "stand/runs/20261008-115416-tiny_map_city_five_turns-1",
+      "first_recorded_diff": "snap_after_choices.json run 1 vs 20261008-115416-tiny_map_city_five_turns-3: state_hash.map: \"a500c5864104e881\" != \"423fe871da923ea1\"",
+      "initial_diff": "snap_initial.json run 1 vs 20261008-115416-tiny_map_city_five_turns-3: state_hash.map: \"b009cac8f4ed92ba\" != \"c2bdf5f49baaa65a\""
+    },
+    "full_final_diagnostics": "PASS, 14 processes; existing stock raw-map exclusion retained",
+    "original_conformance": {
+      "austria_batch": 3,
+      "austria_rust": 3,
+      "status": "PASS within existing required projection/trace",
+      "other_scenarios": "NOT_CHECKED",
+      "new_original_client_runs": 0
+    },
+    "log": "host/work/p31/real.log",
+    "log_sha256": "89f16c899003911d799e883625a06b02dda312664987c908ddd8dab40a57c4e3",
+    "run_index": "host/work/p31/real-summary.json",
+    "run_index_sha256": "f84a2ec729de5521ad60c85178e6c7ff0098fea389ca485c774b85b06625d627"
+  },
+  "austria_reverse_control": {
+    "test_status": "PASS",
+    "post_load": "baseline",
+    "fresh_rust_processes": 3,
+    "execution": "PASS",
+    "pins": "FAIL",
+    "conformance": "FAIL",
+    "stand_exit": 1,
+    "runs": [
+      "stand/runs/20261008-120424-austria_skip_turn-1",
+      "stand/runs/20261008-120424-austria_skip_turn-2",
+      "stand/runs/20261008-120424-austria_skip_turn-3"
+    ],
+    "artifact": "host/work/p31/austria-negative.json",
+    "sha256": "ccc22778a8d58b61cb82e6c4745b807acc389cc6d646aaf1ece3de956960ea2b"
+  },
+  "helpers": {
+    "A": "p31_db_tests: separate worktree; corpus, independent negative controls, developmental native run; lead repeated final tests",
+    "B": "p31_db_review: separate worktree, read-only source/original-DLL review; no native or VP runs",
+    "lead": "native production, integration, final database run and all serial VP runs"
+  }
+}

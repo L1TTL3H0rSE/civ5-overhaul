@@ -297,3 +297,36 @@ and records the exact unresolved x64 method after successful AMD64 compilation. 
 loads a DLL nor runs a game/SQL command. Exit0 means this expected boundary was reproduced;
 the result explicitly reports `x64_link: BLOCKED`. Unexpected compile/link behavior returns
 failure. Existing output directories are refused rather than overwritten.
+
+`python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>` adds the
+P3.1 database-only comparison. It builds the existing x86 host and a native AMD64 executable.
+The host's first-argument `--db-read <sql-file> --db <private-copy> --out <new-json> --game <dir>`
+dispatches before game/session initialization and calls the installed Firaxis database DLL.
+The AMD64 executable implements selected declarations from the unchanged public headers,
+using the system `winsqlite3.dll`; it does not link or delegate to an x86 library/process.
+Neither path starts VP. The Python SQLite module only constructs the small synthetic input.
+
+Supported slice: Connection Open(READONLY), Execute(Results&, SQL), ErrorCode/ErrorMessage,
+StatementCount, Close; default Results, GetColumns, Step, Release/reuse, ColumnCount/Name/Type/
+TypeName and indexed GetInt/GetInt64/GetDouble/GetBool/GetText. Logger ownership and allocation
+helpers support those calls. Other overloads/methods are not implemented; non-default Results
+columns and non-read-only Open flags are explicitly rejected. This is a fixed-query diagnostic,
+not a drop-in ABI replacement or the game's database provider. Binding/Reset, named getters,
+UTF-16, BLOB/embedded-NUL text, write APIs and engine initialization are outside the tested slice.
+
+Thirteen cases run in three fresh processes per architecture (78 total), on private byte copies.
+They include ordered Units/Buildings/Technologies/prerequisite rows, typed sentinels, empty EOF
+and seven error cases. Step=false is successful EOF only with error code 101, read before Release;
+prepare/open/step errors retain their stage and numeric code. Each successful query is repeated
+after Release, requires zero remaining statements, then Close and an exclusive file reopen.
+Exit 0/2/3 means query success / database-operation error / invalid invocation or output failure.
+The runner requires the expected exit, unchanged input hashes, released processes and every gate.
+
+`db-build.json` records native build commands, compiler/linker, public headers and CRT hashes;
+`db-read/manifest.json` records source commit/hashes, PE machines, executable/backend hashes,
+SQLite versions, SQL, database copies, exact argv/PIDs/exits. Raw outputs remain available.
+`result.json` separates execution, repeatability, database_conformance, negative_controls and
+coverage; overall PASS requires all five. A required omission or difference returns nonzero,
+with `first-diff.json` pointing to the first structural mismatch. Only pointer width, module path,
+SQLite version and human-readable error wording are excluded from cross-backend comparison;
+they remain recorded/validated. No gameplay snapshot normalizer or pin is changed.

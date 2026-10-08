@@ -1,11 +1,20 @@
-# Handoff, 2026-10-08 (после Rust state validation и его ревью)
+# Handoff, 2026-10-08 (после P3.1)
 
 ## Состояние
 
+- P3.1 на локальной `codex/p31-database-slice`, от `main@f58f3a1`: тесты `a24981c`, нативный
+  Database-срез `e93437d`. 78 отдельных DB-only процессов прошли сравнение x86 Firaxis / AMD64
+  system SQLite; 13 независимых тестов проверяющего PASS. Код ещё не merged/pushed.
+  Сборка, точные хеши и границы — верх REPORT и `stand/evidence/p31-database.json`.
+- Регрессия P3.1: Rust fake 49+7+10 PASS; `stand.test_real` 2/2 без SKIP (62 headless-процесса).
+  Execution/pins PASS; stock city batch снова даёт известный repeatability FAIL только по raw map.
+  Австрия: 3 batch + 3 Rust conformance PASS; 3 обратных контроля baseline правильно дают FAIL/exit 1.
+  Новых прогонов оригинала нет; журнал — `host/work/p31/real.log`, подробности — верх REPORT.
 - `main` = `0ea0b35` (P3.0 + ревью + пины) + Codex `codex/runtime-state-validation` (тесты `b4fcb68`, guard `5124606`,
   docs `62c4a39`) + коммит ревью (фикстуры `-text`, перепин хеша `tiny_hill_capitals.lua`). Ветки `codex/*`, `work/*`,
   `review/*` и worktrees (`civ5-p15-*`, `civ5-p2*-*`, `.codex\worktrees\*`, `host/work/runtime-state-validation/real-checkout`)
-  больше не нужны — удалять по желанию владельца (`git worktree remove`, `git branch -d`).
+  относятся к прежним этапам; их удаление — только по отдельному запросу владельца. Активная ветка P3.1
+  и её worktrees/dоказательства в этот исторический перечень не входят.
 - Установленная игра не менялась: DLL `MODS\(1) Community Patch\CvGameCore_Expansion2.dll` = наша сборка VP 5.4.6
   (`23fb48dd…`, 2026-10-07 13:24), `config.ini` без AILogging, 10 сейвов в `ModdedSaves\single` целы.
 - Полный отчёт ревью и находки — верх `host/REPORT.md`; план — `civ5-plan.md` (таблица P0–P4, «Ближайшие шаги»).
@@ -78,18 +87,19 @@
 4. P1.5 conformance Австрии: после `--post-load landmasses` блоки map и support совпадают с клиентом байт в байт на ходах
    0 и 1; остаётся PARTIAL по game/teams/players (VP пишет неинициализированные байты/указатели) и по непокрытым
    RNG/AI/Lua. Новых прогонов оригинального клиента не было; для новых сценариев conformance NOT_CHECKED.
-5. P3.0 — честная, но тавтологичная проба (I386 .lib не линкуется под AMD64); P3.1 (x64-срез Database read-only) не
-   начата. `host/x64_probe.py --out <новый каталог>`.
+5. P3.0 сохраняет x64 link BLOCKED на исходной I386 import library. P3.1 обходит только эту выбранную границу:
+   нативное read-only чтение через выбранные методы Database проверено против реальной x86 DLL;
+   это ещё не x64-симуляция и не замена полного ABI. `host/x64_probe.py --read-db host/work/modded.db --out <новый каталог>`.
 6. Мелочи: `ICv*` обёртки в error-путях `checkAction` не освобождаются; `test_session.RealSession.
    test_fixed_batch_and_session_share_existing_checkpoints` дублирует `test_real` для `tiny_map_move_turn`.
 
 ## Следующая задача (одна)
 
-P3.1: минимальный read-only x64-срез Database (open, Execute/Step, typed reads, close) на одинаковых частных копиях
-базы, сравнение построчно с настоящей x86-библиотекой через существующий хост. Выбрать границу по `host/x64_probe.py`
-(реальный заголовок `CvGameDatabase.h`, импорт `Database::Connection::Execute`); не начинать перенос VP, клиент и
-сеть. Приёмка: одна команда, три свежих процесса, одинаковые типизированные строки на `host/work/modded.db` (копия)
-для фиксированного набора запросов, отрицательный контроль (повреждённая копия → ошибка, не пустой результат).
+Предлагается P3.2: добавить к тому же DB-only срезу Bind UTF-8 + Reset/rebind для реального запроса
+`CvTechEntry::CacheResults` к Technology_PrereqTechs (CvTechClasses.cpp:202–213). Сначала измерить на x86
+время жизни аргумента, очистку привязок и ошибки, затем сравнить x64 на тех же копиях. Неправильный индекс,
+устаревшая привязка и повторный запрос должны иметь отрицательные контроли. Не подключать backend к VP
+и не начинать полный CacheResults/ABI-порт. Это предложение следующей задачи, ещё не разрешение выполнять её.
 
 ## Правила, которые остаются в силе
 
