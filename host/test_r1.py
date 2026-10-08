@@ -116,8 +116,13 @@ struct NativeArchiveOwner {
     std::string stackTraceRemark(const FAutoVariableBase&) const { return "test"; }
 };
 namespace Database { void R1Probe(int,double,void*,bool,int,float); }
-namespace FLua { namespace Details { void Error(const char*, ...); } }
+namespace FLua { namespace Details { void Error(const char*, ...); bool CCallWithErrorHandling(lua_State*, lua_CFunction, void*); } }
+static int protectedSuccess(lua_State* L) { ++*(int*)lua_touserdata(L, 1); lua_pushinteger(L, 41); lua_setglobal(L, "registered"); return 0; }
+static int protectedError(lua_State* L) { return luaL_error(L, "controlled protected error"); }
 int main(int argc, char** argv) {
+    if (argc > 1 && !strcmp(argv[1], "protected_error")) {
+        lua_State* L = luaL_newstate(); FLua::Details::CCallWithErrorHandling(L, protectedError, NULL); return 53;
+    }
     if (argc > 2 && !strcmp(argv[1], "localization")) {
         Database::Connection db;
         if (!db.Open(argv[2], Database::OPEN_READONLY) || !Localization::Initialize(NULL, db, "Languages", "en_US", false)) return 40;
@@ -192,6 +197,31 @@ int main(int argc, char** argv) {
     lua_State* lua = luaL_newstate(); if (!lua) return 16;
     luaL_openlibs(lua);
     if (luaL_dostring(lua, "local x=0 for i=1,3 do x=x+i end return x") || lua_tointeger(lua,-1) != 6) return 17;
+    int called = 0;
+    if (!FLua::Details::CCallWithErrorHandling(lua, protectedSuccess, &called) || called != 1 || lua_gettop(lua) != 1 || lua_tointeger(lua, -1) != 6) return 54;
+    lua_getglobal(lua, "registered"); if (lua_tointeger(lua, -1) != 41) return 55;
+    {
+        FLua::Value value(lua, -1), copy(value), empty;
+        if (!value.Valid() || !copy.Valid() || empty.Valid() || empty.Push()) return 56;
+        lua_pop(lua, 1); value.Clear();
+        if (!copy.Push() || lua_tointeger(lua, -1) != 41) return 57;
+        value.Set(lua, -1); value.Set(lua, -1);
+        if (lua_gettop(lua) != 2 || !value.Push() || lua_tointeger(lua, -1) != 41) return 59;
+        lua_pop(lua, 1);
+        lua_pushinteger(lua, 99); value.Set(lua, -1); lua_pop(lua, 1);
+        if (!value.Push() || lua_tointeger(lua, -1) != 99) return 60;
+        lua_pop(lua, 1);
+        lua_pop(lua, 1);
+        lua_pushnil(lua); FLua::Value nil(lua, -1); lua_pop(lua, 1);
+        if (!nil.Valid() || !nil.Push() || !lua_isnil(lua, -1)) return 58;
+        lua_pop(lua, 1);
+        lua_newtable(lua); FLua::Table table(lua, -1), emptyTable; lua_pop(lua, 1);
+        table["answer"] = 42;
+        if (emptyTable.Push() || !table.Push()) return 61;
+        lua_getfield(lua, -1, "answer");
+        if (lua_tointeger(lua, -1) != 42) return 62;
+        lua_pop(lua, 2);
+    }
     lua_close(lua);
     Database::R1Probe(-7, 2.5, &g_CRC32, true, -99, 1.25f);
     return 99;
@@ -247,6 +277,12 @@ int main(int argc, char** argv) {
             self.assertEqual(run.returncode, 78, run.stderr)
             record = json.loads(journal.read_text().splitlines()[-1])
             self.assertEqual(record['args'], dict(format='id=%d label=%s', formatted_arguments='id=-7 label=quoted text', truncated=False))
+            journal = work / 'protected-error.jsonl'
+            run = subprocess.run([exe, 'protected_error'], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 78, run.stderr)
+            record = json.loads(journal.read_text().splitlines()[-1])
+            self.assertEqual(record['symbol'], 'FLua::Details::CCallWithErrorHandling.error')
+            self.assertEqual(record['args'], ['controlled protected error'])
             journal = work / 'worldbuilder.jsonl'
             run = subprocess.run([exe, 'worldbuilder', 'preload'], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 78, run.stderr)

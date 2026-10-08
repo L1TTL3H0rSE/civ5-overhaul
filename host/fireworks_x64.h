@@ -11,6 +11,45 @@
 #include <climits>
 #include "CvStringUtils.h"
 
+// FLuaTypes.h owns the registry reference; StackValue::Reference supplies the public ref/pop sequence.
+FLua::Value::Value() : m_pkLuaState(NULL), m_iRef(LUA_NOREF) { r1_call("FLua::Value::Value"); }
+FLua::Value::Value(lua_State* state, int index) : m_pkLuaState(NULL), m_iRef(LUA_NOREF) {
+    r1_call("FLua::Value::Value.stack");
+    Set(state, index);
+}
+void FLua::Value::Set(lua_State* state, int index) {
+    r1_call("FLua::Value::Set.stack");
+    if (!state || lua_type(state, index) == LUA_TNONE || !lua_checkstack(state, 1))
+        r1_unsupported("FLua::Value::Set.stack.arguments");
+    lua_pushvalue(state, index);
+    int ref = luaL_ref(state, LUA_REGISTRYINDEX);
+    Unref();
+    m_pkLuaState = state; m_iRef = ref;
+}
+FLua::Value::Value(const Value& other) : m_pkLuaState(other.m_pkLuaState), m_iRef(LUA_NOREF) {
+    r1_call("FLua::Value::Value.copy");
+    if (other.Push()) m_iRef = luaL_ref(m_pkLuaState, LUA_REGISTRYINDEX);
+}
+FLua::Value::~Value() { r1_call("FLua::Value::~Value"); Unref(); }
+void FLua::Value::Unref() {
+    r1_call("FLua::Value::Unref");
+    if (m_pkLuaState) luaL_unref(m_pkLuaState, LUA_REGISTRYINDEX, m_iRef);
+    m_pkLuaState = NULL; m_iRef = LUA_NOREF;
+}
+bool FLua::Value::Push() const {
+    r1_call("FLua::Value::Push");
+    if (!Valid()) return false;
+    if (!lua_checkstack(m_pkLuaState, 1)) r1_unsupported("FLua::Value::Push.stack");
+    lua_rawgeti(m_pkLuaState, LUA_REGISTRYINDEX, m_iRef);
+    return true;
+}
+bool FLua::Table::Push() const {
+    r1_call("FLua::Table::Push");
+    if (!m_kLuaVal.Push()) return false;
+    if (!lua_istable(GetLuaState(), -1)) r1_unsupported("FLua::Table::Push.not_table");
+    return true;
+}
+
 std::wstring CvStringUtils::FromUTF8ToUTF16(const std::string& text) {
     r1_call("CvStringUtils::FromUTF8ToUTF16");
     if (text.empty()) return std::wstring();
