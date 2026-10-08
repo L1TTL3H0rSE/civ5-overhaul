@@ -44,6 +44,8 @@ def main(argv=None):
     here = Path(build.HERE)
     out = here / 'out/x64'
     out.mkdir(parents=True, exist_ok=True)
+    manifest = out / 'host-amd64.manifest'
+    manifest.write_text((here / 'host.manifest').read_text().replace('processorArchitecture="x86"', 'processorArchitecture="amd64"'))
     config = recipe(tc)
     env = dict(os.environ, INCLUDE=str(Path(build.SDK) / 'Include') + ';' + str(Path(build.VC) / 'include'))
     commands = []
@@ -59,7 +61,7 @@ def main(argv=None):
             raise RuntimeError(name + ' failed: ' + log[-4000:])
         return p.returncode, log
 
-    cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MT', '/EHsc', '/O1', '/Ob2', '/Zi',
+    cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O1', '/Ob2', '/Zi',
           '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/fp:precise',
           '/DCIV5_HOST_X64', '/DCIV5_DB_X64', '/DCvGameDatabaseAPI=', '/DCvLocalizationAPI=',
           '/DMOD_GLOBAL_MAX_MAJOR_CIVS=43', '/D_SECURE_SCL=0', '/D_HAS_ITERATOR_DEBUGGING=0',
@@ -119,7 +121,7 @@ def main(argv=None):
         # FireWorks implementations are shared source, but linked separately in each module.
         dll_objects = vp_objects + common_objects + [out / 'fireworks.obj', out / 'r1_closed_data.obj']
         libpaths = ['/LIBPATH:' + str(Path(build.VC) / 'lib/amd64'), '/LIBPATH:' + str(Path(build.SDK) / 'Lib/x64')]
-        libs = ['libcmt.lib', 'libcpmt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
+        libs = ['msvcrt.lib', 'msvcprt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
                 'shell32.lib', 'ole32.lib', 'psapi.lib']
         for name, objects, flags in [
             ('r1_sqlite', [out / 'sqlite3.obj'], ['/DLL', '/include:_DllMainCRTStartup']),
@@ -128,7 +130,8 @@ def main(argv=None):
             ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE', '/EXPORT:r1_record'])]:
             extension = '.dll' if '/DLL' in flags else '.exe'
             link = [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/DEBUG', '/OPT:REF', '/OPT:ICF',
-                    '/NODEFAULTLIB:msvcrt.lib', '/NODEFAULTLIB:msvcprt.lib',
+                    '/NODEFAULTLIB:libcmt.lib', '/NODEFAULTLIB:libcpmt.lib',
+                    '/MANIFEST:EMBED', '/MANIFESTINPUT:' + str(manifest),
                     '/INCREMENTAL:NO', '/ERRORLIMIT:0', '/demangle:no', '/OUT:' + str(out / (name + extension)),
                     *flags, *libpaths, *libs, *objects]
             rsp = out / (name + '.rsp')
