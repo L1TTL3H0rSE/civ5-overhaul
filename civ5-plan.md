@@ -199,7 +199,7 @@ Civ V / Vox Populi с перспективой Rust-runtime, 64-битной с�
 
 ## Задача P3.2: тот же SQLite, что у Firaxis, под x64
 
-**Предложение Fable, 8 октября 2026. Ещё не согласовано владельцем; начинать только после «Делай 3.2».**
+**Согласовано владельцем 8 октября 2026: «Делай теперь 3.2». Baseline реализации — `f6483c8`, ветка `codex/p32-sqlite-parity`.**
 Baseline — `main@58b8096`; перед началом проверить actual HEAD. Источники: `HANDOFF.md` (находка 7),
 верх `host/REPORT.md` (пробы ревью), `host/db_x64.cpp`, `host/db_read.cpp`, `host/db_probe.py`,
 `host/x64_probe.py`, `host/test_db_probe.py`, `stand/evidence/p31-database.json`.

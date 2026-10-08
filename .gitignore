@@ -5,6 +5,7 @@ toolchain/dl/
 toolchain/dbg/
 toolchain/dumps/
 toolchain/out/
+toolchain/sqlite-3071700/
 toolchain/build.log
 toolchain/build_vp_clang_local.py
 # Vox Populi sources: separate git clone (github.com/LoneGazebo/Community-Patch-DLL, tag Release-5.4.6)

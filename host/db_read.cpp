@@ -56,7 +56,7 @@ int databaseReadMain(int argc, char** argv) {
     std::ifstream source(args["--db-read"].c_str(), std::ios::binary);
     if (!source) return 3;
     std::ostringstream sql; sql << source.rdbuf();
-    if (sql.str().empty() || sql.str().find('\0')!=std::string::npos) return 3;
+    if (sql.str().find('\0')!=std::string::npos) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
 #ifndef CIV5_DB_X64
     SetDllDirectoryA(args["--game"].c_str());
@@ -116,7 +116,7 @@ int databaseReadMain(int argc, char** argv) {
             else { success=false; stage="close"; error=-1; message="database still locked after Close"; }
         }
 #ifdef CIV5_DB_X64
-        HMODULE library=GetModuleHandleA("winsqlite3.dll");
+        HMODULE library=GetModuleHandleA(NULL); // P3.2 SQLite is statically linked into this native executable.
 #else
         HMODULE library=GetModuleHandleA("CvGameDatabaseWin32Final Release.dll");
 #endif
