@@ -1024,7 +1024,7 @@ static int runHost(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
-    if (argc > 1 && !strcmp(argv[1], "--db-read")) {
+    if (argc > 1 && (!strcmp(argv[1], "--db-read") || !strcmp(argv[1], "--db-bind"))) {
         extern int databaseReadMain(int, char**);
         return databaseReadMain(argc, argv); // isolated read-only database probe; no VP/game initialisation
     }
