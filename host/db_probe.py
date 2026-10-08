@@ -1,4 +1,4 @@
-"""Fixed P3.1 database corpus. Only native Firaxis x86 output is the reference."""
+"""Fixed P3.2 database corpus. Only native Firaxis x86 output is the reference."""
 from contextlib import closing
 import hashlib
 import json
@@ -15,11 +15,18 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from stand.snapdiff import first_diff
 
-DIAGNOSTICS = {'pointer_bits', 'module', 'sqlite_version', 'error_message'}
-TOP_KEYS = DIAGNOSTICS | {'version', 'status', 'stage', 'error_code', 'closed', 'file_reopened_exclusively', 'passes'}
+DIAGNOSTICS = {'pointer_bits', 'module'}
+TOP_KEYS = DIAGNOSTICS | {'version', 'sqlite_version', 'status', 'stage', 'error_code', 'error_message',
+                          'closed', 'file_reopened_exclusively', 'passes'}
 PASS_KEYS = {'columns', 'rows', 'terminal_code', 'statements_before_release', 'statements_after_release'}
 CELL_KEYS = {'type', 'type_name', 'int32', 'int64', 'float64_bits', 'bool', 'text'}
 TYPE_NAMES = {1: 'integer', 2: 'float', 3: 'text', 5: 'null', 6: 'boolean'}
+# Measured in the real Firaxis DLL; agreement on an unknown backend is insufficient.
+SQLITE_VERSION = '3.7.17'
+SQLITE_SOURCE_ID = '2013-05-20 00:56:22 118a3b35693b134d56ebd780123b7fd6f1497668'
+SQLITE_OPTIONS = ['OMIT_AUTHORIZATION', 'OMIT_AUTOINIT', 'OMIT_DEPRECATED', 'OMIT_PROGRESS_CALLBACK',
+                  'OMIT_TCL_VARIABLE', 'TEMP_STORE=2', 'THREADSAFE=1']
+IDENTITY_CASES = ('backend_identity', 'backend_options')
 # name, database, SQL, expected stage(s), error code, row expectation
 CASES = [
     ('units', 'modded', 'SELECT ID, Type, Cost FROM Units ORDER BY ID LIMIT 8', ('complete',), 101, 'rows'),
@@ -38,6 +45,21 @@ CASES = [
     ('missing_column', 'fixture', 'SELECT missing_column FROM Probe', ('execute',), 1, 'empty'),
     ('readonly_write', 'fixture', 'UPDATE Probe SET i32 = 123 WHERE id = 0', ('step',), 8, 'empty'),
     ('step_error', 'fixture', 'SELECT abs(-9223372036854775808)', ('step',), 1, 'empty'),
+    ('backend_identity', 'fixture', 'SELECT sqlite_version(), sqlite_source_id()', ('complete',), 101, 1),
+    ('backend_options', 'fixture', 'PRAGMA compile_options', ('complete',), 101, 7),
+    ('real_overflow_up', 'fixture', 'SELECT 1e21 AS value', ('complete',), 101, 1),
+    ('real_overflow_down', 'fixture', 'SELECT -1e21 AS value', ('complete',), 101, 1),
+    ('add_overflow_up', 'fixture', 'SELECT 9223372036854775807 + 1 AS value', ('complete',), 101, 1),
+    ('add_overflow_down', 'fixture', 'SELECT -9223372036854775808 - 1 AS value', ('complete',), 101, 1),
+    ('sum_overflow_up', 'fixture', 'SELECT sum(value) FROM (SELECT 1e21 AS value UNION ALL SELECT 1e21)',
+     ('complete',), 101, 1),
+    ('sum_overflow_down', 'fixture', 'SELECT sum(value) FROM (SELECT -1e21 AS value UNION ALL SELECT -1e21)',
+     ('complete',), 101, 1),
+    ('text_overflow_up', 'fixture', "SELECT '9223372036854775808' AS value", ('complete',), 101, 1),
+    ('text_overflow_down', 'fixture', "SELECT '-9223372036854775809' AS value", ('complete',), 101, 1),
+    ('printf', 'fixture', "SELECT printf('%d', 1)", ('execute',), 1, 'empty'),
+    ('empty_sql', 'fixture', '', ('execute',), 0, 'empty'),
+    ('comment_sql', 'fixture', '-- No SQL statement\n/* Still no statement */', ('execute',), 0, 'empty'),
 ]
 
 
@@ -74,7 +96,7 @@ def load_output(path):
 
 
 def semantic(record):
-    """Only four explicitly version/architecture-specific diagnostics are excluded."""
+    """Only the two architecture-specific diagnostics are excluded."""
     return {key: value for key, value in record.items() if key not in DIAGNOSTICS}
 
 
@@ -88,7 +110,7 @@ def validate(record, case, bits):
     require(type(record) is dict and set(record) == TOP_KEYS, f'{name}: invalid top-level schema')
     require(type(record['version']) is int and record['version'] == 1, f'{name}: unsupported version')
     require(type(record['pointer_bits']) is int and record['pointer_bits'] == bits, f'{name}: pointer width')
-    for key in DIAGNOSTICS - {'pointer_bits'}:
+    for key in ('module', 'sqlite_version', 'error_message'):
         require(type(record[key]) is str, f'{name}: invalid {key}')
     require(bool(record['module']), f'{name}: backend module missing')
     require(record['closed'] is True, f'{name}: connection was not closed')
@@ -110,7 +132,7 @@ def validate(record, case, bits):
         require(type(result['columns']) is list and type(result['rows']) is list, f'{name}: invalid columns/rows')
         for col in result['columns']:
             require(type(col) is dict and set(col) == {'name'} and type(col['name']) is str, f'{name}: invalid column')
-        expected_rows = 5 if name == 'typed' else 8 if rows == 'rows' else 0
+        expected_rows = rows if type(rows) is int else 5 if name == 'typed' else 8 if rows == 'rows' else 0
         require(len(result['rows']) == expected_rows, f'{name}: expected {expected_rows} rows')
         for row in result['rows']:
             require(type(row) is list and len(row) == len(result['columns']), f'{name}: row width mismatch')
@@ -127,6 +149,15 @@ def validate(record, case, bits):
                 require(cell['text'] is None or type(cell['text']) is str, f'{name}: invalid text conversion')
     if success:
         require(first_diff(passes[0], passes[1], '$.passes') is None, f'{name}: Release/reuse changed the result')
+    if name in IDENTITY_CASES:
+        columns = ['sqlite_version()', 'sqlite_source_id()'] if name == 'backend_identity' else ['compile_option']
+        require([col['name'] for col in passes[0]['columns']] == columns, f'{name}: unexpected identity columns')
+        expected = [[SQLITE_VERSION, SQLITE_SOURCE_ID]] if name == 'backend_identity' else [[item] for item in SQLITE_OPTIONS]
+        for row, cells in enumerate(expected):
+            for col, value in enumerate(cells):
+                require(passes[0]['rows'][row][col]['text'] == value,
+                        f'{name}: unknown backend at $.passes[0].rows[{row}][{col}].text')
+        require(record['sqlite_version'] == SQLITE_VERSION, f'{name}: unknown backend at $.sqlite_version')
 
 
 def fixture(path):
@@ -185,7 +216,7 @@ def run(out, db, game, host, candidate):
     out = out / 'db-read'
     out.mkdir(exist_ok=False)
     result = {'version': 1, 'execution': 'RUNNING', 'repeatability': 'NOT_CHECKED',
-              'database_conformance': 'NOT_CHECKED', 'negative_controls': 'NOT_CHECKED',
+              'database_conformance': 'NOT_CHECKED', 'backend_identity': 'NOT_CHECKED', 'negative_controls': 'NOT_CHECKED',
               'coverage': 'NOT_CHECKED', 'problems': [], 'runs': 0, 'first_diff': None}
     manifest = {'version': 1, 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 'sources': {}, 'binaries': {}, 'backends': {}, 'databases': {}, 'queries': {}, 'runs': [],
@@ -222,7 +253,7 @@ def run(out, db, game, host, candidate):
         for case in CASES:
             name, source, sql, _, code, _ = case
             sql_path = out / (name + '.sql')
-            sql_path.write_text(sql + ';\n', encoding='utf-8')
+            sql_path.write_text(sql if name in ('empty_sql', 'comment_sql') else sql + ';\n', encoding='utf-8')
             manifest['queries'][name] = {'path': str(sql_path), 'sha256': sha256(sql_path), 'sql': sql}
             for backend, binary, bits in [('x86', host, 32), ('x64', candidate, 64)]:
                 for repeat in range(3):
@@ -240,16 +271,17 @@ def run(out, db, game, host, candidate):
                     try:
                         run_info.update(execute(command, log))
                         require(not run_info['timed_out'] and run_info['process_reaped'], f'{key}: process did not finish')
-                        require(run_info['exit'] == (0 if code == 101 else 2), f'{key}: unexpected process exit {run_info["exit"]}')
                         record = load_output(output)
                         if type(record) is dict:
                             decoded[key] = record
+                        require(run_info['exit'] == (0 if code == 101 else 2), f'{key}: unexpected process exit {run_info["exit"]}')
                         validate(record, case, bits)
                         if name == 'typed':
                             typed_sentinels(record)
                         module = pe_file(Path(record['module']))
                         require(module['machine'] == ('I386' if bits == 32 else 'AMD64'), f'{key}: backend machine mismatch')
-                        require(Path(record['module']).name.lower() == ('cvgamedatabasewin32final release.dll' if bits == 32 else 'winsqlite3.dll'),
+                        expected_module = game / 'CvGameDatabaseWin32Final Release.dll' if bits == 32 else candidate
+                        require(Path(record['module']).resolve() == expected_module,
                                 f'{key}: unexpected backend module')
                         previous = manifest['backends'].get(backend)
                         require(previous is None or all(previous[field] == module[field] for field in module),
@@ -271,7 +303,7 @@ def run(out, db, game, host, candidate):
                             observations.pop(key, None)
                     result['runs'] += 1
         result['execution'] = 'FAIL' if result['problems'] else 'PASS'
-        repeat_diffs = conformance_diffs = False
+        repeat_diffs = conformance_diffs = identity_diffs = False
         complete = len(observations) == len(CASES) * 6
         for name, *_ in CASES:
             for backend in ('x86', 'x64'):
@@ -279,12 +311,19 @@ def run(out, db, game, host, candidate):
                 for repeat in (2, 3):
                     right = f'{name}-{backend}-{repeat}'
                     if left in decoded and right in decoded:
-                        repeat_diffs |= difference('repeatability', name, decoded[left], decoded[right], left, right)
+                        changed = difference('repeatability', name, decoded[left], decoded[right], left, right)
+                        repeat_diffs |= changed
+                        identity_diffs |= changed and name in IDENTITY_CASES
             left, right = f'{name}-x86-1', f'{name}-x64-1'
             if left in decoded and right in decoded:
-                conformance_diffs |= difference('conformance', name, decoded[left], decoded[right], left, right)
+                changed = difference('backend_identity' if name in IDENTITY_CASES else 'conformance',
+                                     name, decoded[left], decoded[right], left, right)
+                conformance_diffs |= changed
+                identity_diffs |= changed and name in IDENTITY_CASES
         result['repeatability'] = 'PASS' if complete and not repeat_diffs else 'FAIL'
         result['database_conformance'] = 'PASS' if complete and not conformance_diffs else 'FAIL'
+        result['backend_identity'] = 'PASS' if not identity_diffs and all(f'{name}-{backend}-{repeat}' in observations
+            for name in IDENTITY_CASES for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
         result['negative_controls'] = 'PASS' if all(f'{case[0]}-{backend}-{repeat}' in observations
             for case in CASES if case[4] != 101 for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
         typed = observations.get('typed-x86-1', {}).get('passes', [])
@@ -309,7 +348,7 @@ def run(out, db, game, host, candidate):
                 result['problems'].append(f'source database changed: {item["path"]}')
                 result['execution'] = 'FAIL'
         result['status'] = 'PASS' if not result['problems'] and all(result[key] == 'PASS' for key in
-            ('execution', 'repeatability', 'database_conformance', 'negative_controls', 'coverage')) else 'FAIL'
+            ('execution', 'repeatability', 'database_conformance', 'backend_identity', 'negative_controls', 'coverage')) else 'FAIL'
         result['files'] = {name: str(out / filename) for name, filename in
                            [('manifest', 'manifest.json'), ('result', 'result.json'), ('first_diff', 'first-diff.json')]}
         write_json(out / 'manifest.json', manifest)
