@@ -1,3 +1,63 @@
+# R1 AMD64 build and initialization — PARTIAL, 2026-10-08
+
+Explicitly authorized manual R1 on `codex/R1`, based on `main@a91c6ac`; implementation `eeb6a7e`.
+Both `host/out/x64/CvGameCore_Expansion2.dll` and `host/out/x64/civ5host64.exe` are AMD64 and link successfully.
+All 173 VP translation units compile; the x86-only bridge is replaced by the existing `db_x64.cpp`
+terminate bridge. Only Windows system DLLs are imported. SQLite 3.7.17 and
+[Lua 5.1.5](https://www.lua.org/ftp/) are compiled from verified source; no Firaxis delay-load libraries.
+This is a linked port with explicit refusals, **not a completed initialization or playable engine**.
+
+The first unsupported symbol is **`??0CvWorldBuilderMap@@QEAA@XZ`**, the WorldBuilder constructor.
+It is called by global `sg_kSave` at `CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp:24` during
+DLL loading, before DllMain, `DllGetGameContext`, either database, `CvGlobals::Init` or `DoGameStarted`.
+Choosing `tiny_map.lua` cannot avoid this eager global. The constructor logs its symbol and `this`
+argument, then terminates with **unsupported exit 78**. No successful empty object was substituted.
+Next source-level choice: defer/isolate WorldBuilder globals and their sentinels until an explicitly
+unsupported `.civ5map` operation. This exceeds R1's compiler-only VP edits and was not applied.
+
+The first exploratory refusal was `FAutoArchive` construction. Its header declares two owning STL
+containers; implementing their empty constructor/destructor lifecycle reached WorldBuilder.
+Archive registration, serialization and delta behavior remain unsupported.
+
+| Measured final prefix | Result |
+|---|---|
+| Host loader calls | 1 |
+| Completed library calls | 60 `FAutoArchive` constructors |
+| ICv calls | 0; context not reached |
+| First unsupported call | WorldBuilder constructor, exit 78 |
+| Repeatability | PIDs 20696 / 6360; 62 byte-identical JSONL records |
+| Journal SHA256 | `647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983` |
+
+Artifacts: [evidence](../stand/evidence/r1-x64-init.json), [journal](../stand/evidence/r1-x64-calls.jsonl),
+[abort inventory](../stand/evidence/r1-x64-abort-stubs.json),
+[raw arguments](../stand/evidence/r1-x64-raw-arguments.json), [VP patch and reasons](vp_x64.patch).
+Pointers are null/non-null in the repeatable journal; exact ABI bits are separate diagnostics, not
+claimed deterministic. There are 260 DLL / 24 host generated abort thunks (282 unique symbols), plus
+the explicit variadic FLua error refusal. Typed data globals invoke their declared constructors;
+unimplemented constructors abort. No successful closed-library stubs. The legacy `result.json`
+correctly remains `init=running`: exit 78 and the flushed journal prove the loader-time refusal.
+
+VP changes are exactly two hunks: `size_t` spy-count operand for `min`, and `size_t` tactical branch
+bound for `max`. Source copy: `C:\Dev\_Personal\_Mods\civ5-vp-x64`, snapshot `170fdbe`, reference VP
+`dcb33a6`. All 3,063 hashed reference files are unchanged; the copy differs only in those two files.
+The reference's partial Git history prevented an independent clone, so files and existing generated
+include inputs were copied and verified. P3.4 was read as data, never merged or rerun.
+
+Validation: 4 focused tests PASS, including AMD64 register/XMM/stack arguments and exit 78, printf
+refusal arguments, CRC known vector/chaining, recursive critical section, empty FString, monotonic
+timer and Lua execution. The same `civ5host64.exe --db-read` reads real Technologies rows twice
+identically, reports SQLite 3.7.17 / 64-bit pointers, closes the DB and preserves its hash. The three
+changed C++ files have identical x86 preprocessed tokens to `a91c6ac`; no x86 executable was built/run.
+Jobs >4 and the reference tree as x64 build input are rejected. Commands, logs, PE inspection and
+private runs are in `host/out/x64/` and `host/work/r1/`, with hashes in evidence. Self-review only.
+
+Not tested: database initialization, Localization, memory streams/saves, cross-module ownership,
+gameplay, x86 runtime or original-client conformance. Pointer-width warnings remain in the logs.
+No game launch, installed-file/save/fixture/pin/reference/Rust change, `stand.test_real`, pipeline,
+push or merge. Reports below are historical; their pipeline instructions do not supersede the mandate.
+
+---
+
 # Independent review of codex/p33-bind-reset, 2026-10-08
 
 Reproduced at `8ec9742`: 282 processes, all eight gates PASS, first diff null; `host.test_db_probe` 19/19 OK.

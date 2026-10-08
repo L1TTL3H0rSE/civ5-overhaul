@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "milestone": "R1",
+  "status": "PARTIAL",
+  "initialization": "BLOCKED",
+  "baseline": "a91c6aceb1d30f18db950bb689c17953063ab46d",
+  "code_commit": "eeb6a7e4ffad2fbfa9d613f0fd93481e254dd40d",
+  "authorization": "Owner explicitly authorized manual R1; no stand/pipeline.py, x86 engine or game process run.",
+  "build": {
+    "status": "PASS",
+    "vp_translation_units": 173,
+    "compiler_bridge": "Existing db_x64.cpp supplies __std_terminate; x86-only toolchain/clang.cpp is not compiled.",
+    "command": "python host/build.py --target AMD64 --vp C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64 --jobs 4",
+    "source_tree": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64",
+    "reference_tree": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src",
+    "vp_reference_commit": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+    "independent_copy_commit": "170fdbe64ab60bc7148b3f7afeb62ee21a60ad54",
+    "compiler": "clang-cl LLVM 19; SDK7.0 / VC9 AMD64 libraries",
+    "runtime": "/MT; _SECURE_SCL=0; _HAS_ITERATOR_DEBUGGING=0; same settings in host and VP",
+    "outputs": {
+      "civ5host64.exe": "4de61766919be1fb1a22747199f882c5bbc395ca70b17d7d6ccabbebd0abf4ac",
+      "CvGameCore_Expansion2.dll": "47c15f94032132c29dc9cd60a7241a8809bd725609b203035fa6b7c0224c56d4"
+    },
+    "imports": [
+      "ADVAPI32.dll",
+      "KERNEL32.dll",
+      "USER32.dll",
+      "WINMM.dll",
+      "ole32.dll"
+    ],
+    "max_parallel_jobs": 4,
+    "sqlite": {
+      "sha256": {
+        "sqlite-amalgamation-3071700.zip": "022ef41bd83a1333faf40dc8f1f8469205f4a18c30dc5e137889ba7ea924ef30",
+        "sqlite3.c": "38286d912279110582e1eb2dcc3758e8eec504c613dee1c739d77bd3b84c110b",
+        "sqlite3.h": "d00d21c50f6a13582182106be5cc35f563b6ed392c9da7b567e3f5fdeda07ee6"
+      },
+      "defines": [
+        "SQLITE_OMIT_AUTHORIZATION",
+        "SQLITE_OMIT_AUTOINIT",
+        "SQLITE_OMIT_DEPRECATED",
+        "SQLITE_OMIT_PROGRESS_CALLBACK",
+        "SQLITE_OMIT_TCL_VARIABLE",
+        "SQLITE_TEMP_STORE=2",
+        "SQLITE_THREADSAFE=1"
+      ]
+    },
+    "lua": {
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz",
+      "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
+    },
+    "lua_source_files_verified": 102,
+    "compiler_version": "clang version 19.1.7\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin",
+    "toolchain_inputs_sha256": {
+      "llvm19/bin/clang-cl.exe": "56ef1abd0df11a3b1b77822193e927c6345078c24511567ae10b3afd803d03a3",
+      "llvm19/bin/clang.exe": "56ef1abd0df11a3b1b77822193e927c6345078c24511567ae10b3afd803d03a3",
+      "llvm19/bin/lld-link.exe": "5db15319c74b694483a7c1f8b6a31e9d468c5d4243c700656cbc9f6d6754f9f4",
+      "build_vp_clang_local.py": "b0bbcd8da0bfb32bacb7221a59d9079a039a7ecc74adbcdc6d1acd2ba73e72bc",
+      "sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/lib/amd64/libcmt.lib": "390b3434c18a3d09607a6fe125c52b33d96575801df571d2e0c9102c1c39878d",
+      "sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/lib/amd64/libcpmt.lib": "23460c5285ace6876cdad03682daee81cb11a4773d9d1a6602e6506f10b3ad54"
+    }
+  },
+  "progress": {
+    "last_completed": "60 FAutoArchive constructors during VP DLL static initialization",
+    "load_library_returned": false,
+    "dll_get_game_context": false,
+    "gameplay_database_opened": false,
+    "localization_database_opened": false,
+    "cv_globals_init": false,
+    "cache_game_database_data": false,
+    "do_game_started": false,
+    "icv_calls": 0,
+    "library_calls_completed": 60,
+    "host_loader_calls": 1,
+    "unsupported_calls": 1
+  },
+  "first_unsupported": {
+    "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
+    "signature": "public: __cdecl CvWorldBuilderMap::CvWorldBuilderMap(void)",
+    "arguments": [
+      "non-null this pointer"
+    ],
+    "exit_code": 78,
+    "caller": "CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp:24: static CvWorldBuilderMap sg_kSave",
+    "why_blocked": "An eagerly constructed closed WorldBuilder object blocks even a scripted map. Its undocumented initialization is not replaced with a successful empty object.",
+    "next_source_level_choice": "Defer/isolate WorldBuilder globals and their sentinels until an explicitly unsupported .civ5map operation. This is beyond R1 compiler-only VP edits and was not applied."
+  },
+  "repeatability": {
+    "status": "PASS",
+    "fresh_processes": 2,
+    "byte_identical": true,
+    "records": 62,
+    "sha256": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+    "runs": [
+      {
+        "pid": 20696,
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--fixture",
+          "tiny_map.lua",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\final-1"
+        ],
+        "exit": 78,
+        "journal": "host\\work\\r1\\final-1\\calls.jsonl",
+        "sha256": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+        "records": 62,
+        "first_unsupported": {
+          "event": "unsupported",
+          "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
+          "args": [
+            "non-null pointer"
+          ]
+        }
+      },
+      {
+        "pid": 6360,
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--fixture",
+          "tiny_map.lua",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\final-2"
+        ],
+        "exit": 78,
+        "journal": "host\\work\\r1\\final-2\\calls.jsonl",
+        "sha256": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+        "records": 62,
+        "first_unsupported": {
+          "event": "unsupported",
+          "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
+          "args": [
+            "non-null pointer"
+          ]
+        }
+      }
+    ],
+    "contract": "Ordered symbols and explicit scalars; opaque pointers canonicalized to null/non-null. Raw addresses are separate diagnostics, not claimed deterministic."
+  },
+  "vp_patches": [
+    {
+      "file": "CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp",
+      "hunk": "min at original line 7833",
+      "reason": "Match size_t operands without narrowing vector length."
+    },
+    {
+      "file": "CvGameCoreDLL_Expansion2/CvTacticalAI.cpp",
+      "hunk": "max at original line 9395",
+      "reason": "Compute candidate bound as size_t; resolve mixed-width max."
+    }
+  ],
+  "abort_stubs": {
+    "artifact": "stand/evidence/r1-x64-abort-stubs.json",
+    "per_module": {
+      "civ5host64": 24,
+      "CvGameCore_Expansion2": 260
+    },
+    "unique_assembly_symbols": 282,
+    "success_stubs": 0
+  },
+  "checks": {
+    "native_self_checks": "PASS: 4 tests, including register/XMM/stack abort arguments, printf refusal, CRC known vector/chaining, critical section recursion, empty FString, monotonic FTimer and real Lua 5.1 execution",
+    "db_read": "PASS: same civ5host64.exe; real Technologies rows; two equal passes; SQLite 3.7.17; closed and input unchanged",
+    "x86_preprocessed_tokens": {
+      "status": "PASS",
+      "kind": "x86 preprocessing only; no executable built or run",
+      "files": [
+        {
+          "file": "host.cpp",
+          "status": "PASS",
+          "tokens": 1519618,
+          "sha256": "f383b4cd0fe338c038da38742940a053bdfe3a18d4f6bd08dcd8e041224a934d"
+        },
+        {
+          "file": "fireworks.cpp",
+          "status": "PASS",
+          "tokens": 1226404,
+          "sha256": "d017f8dc314af3fae89aac63db9ef878d10170cd10c5f9c2264033162482cc09"
+        },
+        {
+          "file": "db_read.cpp",
+          "status": "PASS",
+          "tokens": 690668,
+          "sha256": "5298a322f2f0989a5fa854ba3a0b11d60bf88d70390828d350f11a635c871e0a"
+        }
+      ]
+    },
+    "vp_reference_files_unchanged": 3063,
+    "private_database_inputs_unchanged": true,
+    "reference_patch_reverse_check": "PASS",
+    "protected_tracked_paths": "UNCHANGED: fixtures, scenario pins, references, Rust; main checkout clean",
+    "jobs_over_four": "REJECTED before compilation",
+    "reference_as_x64_tree": "REJECTED before compilation"
+  },
+  "p34": {
+    "branch": "codex/P3.4@01c37f4",
+    "usage": "Read existing JSON and script as data only; no merge or rerun",
+    "prior_total": 485
+  },
+  "limitations": [
+    "Initialization is blocked before DllMain/context/database loading. Raw legacy result.json correctly remains init=running; exit 78 and calls.jsonl identify refusal.",
+    "This is a linked abort-instrumented AMD64 port, not a playable engine. Database init methods, Localization, memory streams and remaining services stay unsupported.",
+    "Pointer-width compiler warnings are retained. Cross-module ownership, save serialization, gameplay, x86 runtime and original-client conformance are not tested.",
+    "No installed game, saves, fixture/pin updates, Rust sessions, stand.test_real, push or merge."
+  ],
+  "artifacts": {
+    "host/work/r1/manifest.json": "85ab128bd808272882341b29d9d18e943f96981ec0ef564095ca7cbea3df7626",
+    "host/out/x64/build.json": "1c1714f1fd0f09fbb18da59db75299921d9312097f9b0dc3ba2d25cf99b913f1",
+    "host/out/x64/pe-imports.log": "9089f564d58054671cd3169c62f52a04a5c950ee3f92c670196896df9f44a0cc",
+    "host/out/x64/CvGameCore_Expansion2-link.log": "aa58105e80f56afe18e760b8df2189246ff38b7e8cb7c5273f642e6d73e9f3c9",
+    "host/out/x64/CvGameCore_Expansion2-link-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/out/x64/civ5host64-link.log": "1c93718e0b0f795a18da9188fe5ce8a8e0db2562e14a168ff3743b0d61f18ece",
+    "host/out/x64/civ5host64-link-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/out/x64/CvGameCore_Expansion2-abort.s": "9835e83d1e6eb0e50eec0f0c059462487d97d2888ae220ea353ea35e5a53aa2e",
+    "host/out/x64/civ5host64-abort.s": "13c9aa5c3b58fff210e89cd4ebb0b1e20b9143dcdf22c4471820af59cac4ec9b",
+    "host/work/r1/tests.log": "6993449d387498448969fddf5d9b3462219bd5a79369620dc159b9d6640858ae",
+    "host/work/r1/db-control.json": "23230ceacc2d8313efbb3d9a935db5238c8da2cdb0146308bb2df21b662b76e6",
+    "host/work/r1/reference-check.json": "239da143957b06e3831960ff56e08a486a1695dbdee155d425ca0b584c477180",
+    "host/work/r1/x86-preprocess/result.json": "69e7d926dfe375cb428a002177a3ca9071b0b607566d83f8108f9baf756654f9",
+    "stand/evidence/r1-x64-calls.jsonl": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+    "stand/evidence/r1-x64-abort-stubs.json": "39fc2c34b661ca2025ebb9c4142743e2a78209f2c79d9415cec56c0f97766523",
+    "stand/evidence/r1-x64-raw-arguments.json": "4bbc5940305d9f2d7a58a7a205c45c0b4bf676e36ca5e0288f32fccc6eba55a4",
+    "host/work/r1/final-1/calls.jsonl": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+    "host/work/r1/final-1/calls.jsonl.raw": "bb4d4b2a972691bffac5b0f51b9ea1b508dfb5cfb04c9e4068137c95b3071139",
+    "host/work/r1/final-1/result.json": "3000ad9c4bf86d4cffa07a557a68146a49835c5d578a499d40528de3c6bd4f08",
+    "host/work/r1/final-1/stdout.log": "23ebe6bfc2abaa346ebf93fb9357591d53195127b7cbfe28f1c3768a377fb75c",
+    "host/work/r1/final-1/stderr.log": "4a91437411a69e35e39f71ec0db713f8c63b2bcf7235eb405d0e4607c0e6962b",
+    "host/work/r1/final-2/calls.jsonl": "647b8c9ce77edc51e3dea5694b46a3818d09bad0e7cc22aeb7ba80c50f07c983",
+    "host/work/r1/final-2/calls.jsonl.raw": "bb4d4b2a972691bffac5b0f51b9ea1b508dfb5cfb04c9e4068137c95b3071139",
+    "host/work/r1/final-2/result.json": "89b25f34d98264584a5e652a17ca061567ded84ddc990c4299d85b68f15c8d1f",
+    "host/work/r1/final-2/stdout.log": "23ebe6bfc2abaa346ebf93fb9357591d53195127b7cbfe28f1c3768a377fb75c",
+    "host/work/r1/final-2/stderr.log": "4a91437411a69e35e39f71ec0db713f8c63b2bcf7235eb405d0e4607c0e6962b"
+  }
+}

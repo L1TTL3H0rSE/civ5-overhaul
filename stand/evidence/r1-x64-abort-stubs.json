@@ -1,0 +1,1721 @@
+{
+  "schema": 1,
+  "code_commit": "eeb6a7e4ffad2fbfa9d613f0fd93481e254dd40d",
+  "exit_code": 78,
+  "modules": {
+    "civ5host64": [
+      {
+        "symbol": "??0FDataStream@@QEAA@XZ",
+        "signature": "public: __cdecl FDataStream::FDataStream(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0FMemoryStream@@QEAA@HPEBX@Z",
+        "signature": "public: __cdecl FMemoryStream::FMemoryStream(int,void const *)",
+        "argument_kinds": "pip",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1FDataStream@@UEAA@XZ",
+        "signature": "public: virtual __cdecl FDataStream::~FDataStream(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1FMemoryStream@@UEAA@XZ",
+        "signature": "public: virtual __cdecl FMemoryStream::~FMemoryStream(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?AtEnd@FMemoryStream@@UEBA_NXZ",
+        "signature": "public: virtual bool __cdecl FMemoryStream::AtEnd(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CopyToMem@FDataStream@@UEAAXPEAX@Z",
+        "signature": "public: virtual void __cdecl FDataStream::CopyToMem(void *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CopyToMem@FMemoryStream@@UEAAXPEAX@Z",
+        "signature": "public: virtual void __cdecl FMemoryStream::CopyToMem(void *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Execute@Results@Database@@QEAA_NXZ",
+        "signature": "public: bool __cdecl Database::Results::Execute(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?FastFwd@FMemoryStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FMemoryStream::FastFwd(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Flush@FDataStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FDataStream::Flush(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetBytesUsed@FDataStream@@UEBAIXZ",
+        "signature": "public: virtual unsigned int __cdecl FDataStream::GetBytesUsed(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetEOF@FMemoryStream@@UEBAIXZ",
+        "signature": "public: virtual unsigned int __cdecl FMemoryStream::GetEOF(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetPosition@FDataStream@@UEBAIXZ",
+        "signature": "public: virtual unsigned int __cdecl FDataStream::GetPosition(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetSizeLeft@FDataStream@@UEBAIXZ",
+        "signature": "public: virtual unsigned int __cdecl FDataStream::GetSizeLeft(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Init@FMemoryStream@@UEAAXHPEBX_N@Z",
+        "signature": "public: virtual void __cdecl FMemoryStream::Init(int,void const *,bool)",
+        "argument_kinds": "pipb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Initialize@Localization@@YA_NPEB_WAEAVConnection@Database@@PEBD2_N@Z",
+        "signature": "bool __cdecl Localization::Initialize(wchar_t const *,class Database::Connection &,char const *,char const *,bool)",
+        "argument_kinds": "ppppb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ReadIt@FMemoryStream@@UEAAIIPEAX@Z",
+        "signature": "public: virtual unsigned int __cdecl FMemoryStream::ReadIt(unsigned int,void *)",
+        "argument_kinds": "pup",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Rewind@FMemoryStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FMemoryStream::Rewind(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SetPosition@FDataStream@@UEAAXI@Z",
+        "signature": "public: virtual void __cdecl FDataStream::SetPosition(unsigned int)",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Skip@FMemoryStream@@UEAAXI@Z",
+        "signature": "public: virtual void __cdecl FMemoryStream::Skip(unsigned int)",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Truncate@FDataStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FDataStream::Truncate(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Truncate@FMemoryStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FMemoryStream::Truncate(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Uninit@FMemoryStream@@UEAAXXZ",
+        "signature": "public: virtual void __cdecl FMemoryStream::Uninit(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?WriteIt@FMemoryStream@@UEAAIIPEBX@Z",
+        "signature": "public: virtual unsigned int __cdecl FMemoryStream::WriteIt(unsigned int,void const *)",
+        "argument_kinds": "pup",
+        "disposition": "abort: exit 78"
+      }
+    ],
+    "CvGameCore_Expansion2": [
+      {
+        "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::CvWorldBuilderMap(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0CvWorldBuilderMapTypeDesc@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMapTypeDesc::CvWorldBuilderMapTypeDesc(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0FAutoVariableBase@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVFAutoArchive@@@Z",
+        "signature": "public: __cdecl FAutoVariableBase::FAutoVariableBase(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &,class FAutoArchive &)",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0FMemoryStream@@QEAA@XZ",
+        "signature": "public: __cdecl FMemoryStream::FMemoryStream(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0Player@CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::Player::Player(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0PlotMapData@CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::PlotMapData::PlotMapData(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0PlotScenarioData@CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::PlotScenarioData::PlotScenarioData(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0SingleResult@Database@@QEAA@PEBD@Z",
+        "signature": "public: __cdecl Database::SingleResult::SingleResult(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0String@Localization@@QEAA@AEBV01@@Z",
+        "signature": "public: __cdecl Localization::String::String(class Localization::String const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0String@Localization@@QEAA@PEBD@Z",
+        "signature": "public: __cdecl Localization::String::String(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0String@Localization@@QEAA@XZ",
+        "signature": "public: __cdecl Localization::String::String(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0Team@CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::Team::Team(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0Value@FLua@@QEAA@PEAUlua_State@@H@Z",
+        "signature": "public: __cdecl FLua::Value::Value(struct lua_State *,int)",
+        "argument_kinds": "ppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??0Value@FLua@@QEAA@XZ",
+        "signature": "public: __cdecl FLua::Value::Value(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1CvWorldBuilderMap@@QEAA@XZ",
+        "signature": "public: __cdecl CvWorldBuilderMap::~CvWorldBuilderMap(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1FAutoVariableBase@@UEAA@XZ",
+        "signature": "public: virtual __cdecl FAutoVariableBase::~FAutoVariableBase(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1FMemoryStream@@UEAA@XZ",
+        "signature": "public: virtual __cdecl FMemoryStream::~FMemoryStream(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1String@Localization@@UEAA@XZ",
+        "signature": "public: virtual __cdecl Localization::String::~String(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??1Value@FLua@@QEAA@XZ",
+        "signature": "public: __cdecl FLua::Value::~Value(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??4String@Localization@@QEAAAEAV01@AEBV01@@Z",
+        "signature": "public: class Localization::String & __cdecl Localization::String::operator=(class Localization::String const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??4String@Localization@@QEAAAEAV01@PEBD@Z",
+        "signature": "public: class Localization::String & __cdecl Localization::String::operator=(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ActivityTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ActivityTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ArtStyleTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ArtStyleTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4AutomateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum AutomateTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4BandwidthType@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum BandwidthType &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4BuildTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum BuildTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4BuildingClassTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum BuildingClassTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4BuildingTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum BuildingTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ButtonPopupTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ButtonPopupTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4CalendarTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum CalendarTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4CityAIFocusTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum CityAIFocusTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4CitySpecializationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum CitySpecializationTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4CivilizationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum CivilizationTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ClimateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ClimateTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4DiploUIStateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum DiploUIStateTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4DirectionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum DirectionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4EndTurnBlockingTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum EndTurnBlockingTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4EraTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum EraTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameMapTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameMapTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameMode@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameMode &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameOptionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameOptionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameSpeedTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameSpeedTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameStateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameStateTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GameTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GameTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4GreatPeopleDirectiveTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum GreatPeopleDirectiveTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4HandicapTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum HandicapTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ImprovementTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ImprovementTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4InvisibleTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum InvisibleTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeaderHeadTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeaderHeadTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeaderheadAnimationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeaderheadAnimationTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeagueNameTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeagueNameTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeagueProjectTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeagueProjectTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeagueSpecialSessionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeagueSpecialSessionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4LeagueTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum LeagueTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4MinorCivTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum MinorCivTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4MissionAITypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum MissionAITypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4MissionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum MissionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4NotificationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum NotificationTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4OrderTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum OrderTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4PlayerColorTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum PlayerColorTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4PlayerTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum PlayerTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4PolicyBranchTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum PolicyBranchTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ReligionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ReligionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ReplayMessageTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ReplayMessageTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ResolutionDecisionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ResolutionDecisionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ResolutionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ResolutionTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4ResourceTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum ResourceTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4RouteTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum RouteTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4SeaLevelTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum SeaLevelTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4SlotClaim@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum SlotClaim &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4SlotStatus@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum SlotStatus &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4StorageLocation@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum StorageLocation &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4TeamTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum TeamTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4TechTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum TechTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4TurnTimerTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum TurnTimerTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4UnitAITypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum UnitAITypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4UnitClassTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum UnitClassTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4UnitTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum UnitTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4VictoryTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum VictoryTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4VoteSourceTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum VoteSourceTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4VoteTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum VoteTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??5@YAAEAVFDataStream@@AEAV0@AEAW4WorldSizeTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator>>(class FDataStream &,enum WorldSizeTypes &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ActivityTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ActivityTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ArtStyleTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ArtStyleTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4AutomateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum AutomateTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4BandwidthType@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum BandwidthType const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4BuildTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum BuildTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4BuildingClassTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum BuildingClassTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4BuildingTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum BuildingTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ButtonPopupTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ButtonPopupTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4CalendarTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum CalendarTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4CityAIFocusTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum CityAIFocusTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4CitySpecializationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum CitySpecializationTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4CivilizationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum CivilizationTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ClimateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ClimateTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4DiploUIStateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum DiploUIStateTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4DirectionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum DirectionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4EndTurnBlockingTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum EndTurnBlockingTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4EraTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum EraTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameMapTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameMapTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameMode@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameMode const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameOptionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameOptionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameSpeedTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameSpeedTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameStateTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameStateTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GameTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GameTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4GreatPeopleDirectiveTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum GreatPeopleDirectiveTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4HandicapTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum HandicapTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ImprovementTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ImprovementTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4InvisibleTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum InvisibleTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeaderHeadTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeaderHeadTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeaderheadAnimationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeaderheadAnimationTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeagueNameTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeagueNameTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeagueProjectTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeagueProjectTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeagueSpecialSessionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeagueSpecialSessionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4LeagueTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum LeagueTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4MissionAITypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum MissionAITypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4MissionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum MissionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4NotificationTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum NotificationTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4OrderTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum OrderTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4PlayerColorTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum PlayerColorTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4PlayerTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum PlayerTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4PolicyBranchTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum PolicyBranchTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ReligionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ReligionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ReplayMessageTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ReplayMessageTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ResolutionDecisionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ResolutionDecisionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ResolutionTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ResolutionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4ResourceTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum ResourceTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4RouteTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum RouteTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4SeaLevelTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum SeaLevelTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4SlotClaim@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum SlotClaim const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4SlotStatus@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum SlotStatus const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4StorageLocation@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum StorageLocation const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4TeamTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum TeamTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4TechTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum TechTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4TurnTimerTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum TurnTimerTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4UnitAITypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum UnitAITypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4UnitClassTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum UnitClassTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4UnitTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum UnitTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4VictoryTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum VictoryTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4VoteSourceTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum VoteSourceTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4VoteTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum VoteTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "??6@YAAEAVFDataStream@@AEAV0@AEBW4WorldSizeTypes@@@Z",
+        "signature": "class FDataStream & __cdecl operator<<(class FDataStream &,enum WorldSizeTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Add@TypeMap@CvWorldBuilderMapTypeDesc@@QEAAIPEBD@Z",
+        "signature": "public: unsigned int __cdecl CvWorldBuilderMapTypeDesc::TypeMap::Add(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Analyze@Connection@Database@@QEBAXXZ",
+        "signature": "public: void __cdecl Database::Connection::Analyze(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?BeginTransaction@Connection@Database@@QEAAXXZ",
+        "signature": "public: void __cdecl Database::Connection::BeginTransaction(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Bind@Results@Database@@QEAA_NHH@Z",
+        "signature": "public: bool __cdecl Database::Results::Bind(int,int)",
+        "argument_kinds": "pii",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Bind@Results@Database@@QEAA_NHM@Z",
+        "signature": "public: bool __cdecl Database::Results::Bind(int,float)",
+        "argument_kinds": "pif",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Bind@Results@Database@@QEAA_NHN@Z",
+        "signature": "public: bool __cdecl Database::Results::Bind(int,double)",
+        "argument_kinds": "pid",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?BindNULL@Results@Database@@QEAA_NH@Z",
+        "signature": "public: bool __cdecl Database::Results::BindNULL(int)",
+        "argument_kinds": "pi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CCallWithErrorHandling@Details@FLua@@YA_NPEAUlua_State@@P6AH0@ZPEAX@Z",
+        "signature": "bool __cdecl FLua::Details::CCallWithErrorHandling(struct lua_State *,int (__cdecl*)(struct lua_State *),void *)",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CalculateMemoryStats@Connection@Database@@QEAAPEBDXZ",
+        "signature": "public: char const * __cdecl Database::Connection::CalculateMemoryStats(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ClearCountCache@Connection@Database@@QEAAXXZ",
+        "signature": "public: void __cdecl Database::Connection::ClearCountCache(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ClearScenarioData@CvWorldBuilderMap@@QEAAX_N@Z",
+        "signature": "public: void __cdecl CvWorldBuilderMap::ClearScenarioData(bool)",
+        "argument_kinds": "pb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ColumnPosition@Results@Database@@QEAAHPEBD@Z",
+        "signature": "public: int __cdecl Database::Results::ColumnPosition(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CommitTransaction@Connection@Database@@QEAAXXZ",
+        "signature": "public: void __cdecl Database::Connection::CommitTransaction(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Contains@CvWorldBuilderMapTypeGroup@@QEBA_NPEBD@Z",
+        "signature": "public: bool __cdecl CvWorldBuilderMapTypeGroup::Contains(char const *)const",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Copy@FStringA@@QEAAXHPEBDH@Z",
+        "signature": "public: void __cdecl FStringA::Copy(int,char const *,int)",
+        "argument_kinds": "pipi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Copy@FStringW@@QEAAXHPEB_WH@Z",
+        "signature": "public: void __cdecl FStringW::Copy(int,wchar_t const *,int)",
+        "argument_kinds": "pipi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?CopyToUTF8@FStringW@@QEBAXPEAVFStringA@@@Z",
+        "signature": "public: void __cdecl FStringW::CopyToUTF8(class FStringA *)const",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Count@Connection@Database@@QEAAHPEBD_N@Z",
+        "signature": "public: int __cdecl Database::Connection::Count(char const *,bool)",
+        "argument_kinds": "ppb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?EnableCallStacks@FAutoArchive@@SAX_N@Z",
+        "signature": "public: static void __cdecl FAutoArchive::EnableCallStacks(bool)",
+        "argument_kinds": "b",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?EndTransaction@Connection@Database@@QEAAXXZ",
+        "signature": "public: void __cdecl Database::Connection::EndTransaction(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Execute@Connection@Database@@QEBA_NPEBDH@Z",
+        "signature": "public: bool __cdecl Database::Connection::Execute(char const *,int)const",
+        "argument_kinds": "ppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Execute@Results@Database@@QEAA_NXZ",
+        "signature": "public: bool __cdecl Database::Results::Execute(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ExtractFileTitle@FStringW@@QEBAXAEAV1@_W@Z",
+        "signature": "public: void __cdecl FStringW::ExtractFileTitle(class FStringW &,wchar_t)const",
+        "argument_kinds": "ppH",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?FireFreeAlignedNoTracking@@YAXPEAX@Z",
+        "signature": "void __cdecl FireFreeAlignedNoTracking(void *)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?FireMallocAlignedNoTracking@@YAPEAX_K0PEBDH@Z",
+        "signature": "void * __cdecl FireMallocAlignedNoTracking(unsigned __int64,unsigned __int64,char const *,int)",
+        "argument_kinds": "qqpi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?FromUTF8ToUTF16@CvStringUtils@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z",
+        "signature": "class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> > __cdecl CvStringUtils::FromUTF8ToUTF16(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetBool@Results@Database@@QEAA_NPEBD@Z",
+        "signature": "public: bool __cdecl Database::Results::GetBool(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldAsBool@ModDataEntry@@QEBA_NI@Z",
+        "signature": "public: bool __cdecl ModDataEntry::GetFieldAsBool(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldAsFloat@ModDataEntry@@QEBAMI@Z",
+        "signature": "public: float __cdecl ModDataEntry::GetFieldAsFloat(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldAsInt@ModDataEntry@@QEBAHI@Z",
+        "signature": "public: int __cdecl ModDataEntry::GetFieldAsInt(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldAsString@ModDataEntry@@QEBAPEBDI@Z",
+        "signature": "public: char const * __cdecl ModDataEntry::GetFieldAsString(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldCount@ModType@@QEBAIXZ",
+        "signature": "public: unsigned int __cdecl ModType::GetFieldCount(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldDefaultAsBool@ModType@@QEBA_NI@Z",
+        "signature": "public: bool __cdecl ModType::GetFieldDefaultAsBool(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldDefaultAsFloat@ModType@@QEBAMI@Z",
+        "signature": "public: float __cdecl ModType::GetFieldDefaultAsFloat(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldDefaultAsInt@ModType@@QEBAHI@Z",
+        "signature": "public: int __cdecl ModType::GetFieldDefaultAsInt(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldDefaultAsString@ModType@@QEBAPEBDI@Z",
+        "signature": "public: char const * __cdecl ModType::GetFieldDefaultAsString(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldEnumType@ModType@@QEBAPEBVModEnum@@I@Z",
+        "signature": "public: class ModEnum const * __cdecl ModType::GetFieldEnumType(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldName@ModType@@QEBAPEBDI@Z",
+        "signature": "public: char const * __cdecl ModType::GetFieldName(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFieldType@ModType@@QEBA?AW4FieldType@1@I@Z",
+        "signature": "public: enum ModType::FieldType __cdecl ModType::GetFieldType(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFloat@Results@Database@@QEAAMH@Z",
+        "signature": "public: float __cdecl Database::Results::GetFloat(int)",
+        "argument_kinds": "pi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetFloat@Results@Database@@QEAAMPEBD@Z",
+        "signature": "public: float __cdecl Database::Results::GetFloat(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetInstance@FDebugHelper@@SAAEAV1@XZ",
+        "signature": "public: static class FDebugHelper & __cdecl FDebugHelper::GetInstance(void)",
+        "argument_kinds": "",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetInstance@FIFileSystem@@SAAEAV1@XZ",
+        "signature": "public: static class FIFileSystem & __cdecl FIFileSystem::GetInstance(void)",
+        "argument_kinds": "",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetInstance@FILogFileMgr@@SAAEAV1@XZ",
+        "signature": "public: static class FILogFileMgr & __cdecl FILogFileMgr::GetInstance(void)",
+        "argument_kinds": "",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetInt@Results@Database@@QEAAHPEBD@Z",
+        "signature": "public: int __cdecl Database::Results::GetInt(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetMapDataEntry@CvWorldBuilderMapModData@@QEAA?AVModDataEntry@@XZ",
+        "signature": "public: class ModDataEntry __cdecl CvWorldBuilderMapModData::GetMapDataEntry(void)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetMember@ModEnum@@QEBAPEBDI@Z",
+        "signature": "public: char const * __cdecl ModEnum::GetMember(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetPlotDataEntry@CvWorldBuilderMapModData@@QEAA?AVModDataEntry@@I@Z",
+        "signature": "public: class ModDataEntry __cdecl CvWorldBuilderMapModData::GetPlotDataEntry(unsigned int)",
+        "argument_kinds": "ppu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetText@Results@Database@@QEAAPEBDPEBD@Z",
+        "signature": "public: char const * __cdecl Database::Results::GetText(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?GetValue@Results@Database@@QEAAXPEBDAEAH@Z",
+        "signature": "public: void __cdecl Database::Results::GetValue(char const *,int &)",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?HasColumn@Results@Database@@QEAA_NPEBD@Z",
+        "signature": "public: bool __cdecl Database::Results::HasColumn(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?IsEmpty@String@Localization@@QEBA_NXZ",
+        "signature": "public: bool __cdecl Localization::String::IsEmpty(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?IsFieldDefaultValue@ModDataEntry@@QEBA_NI@Z",
+        "signature": "public: bool __cdecl ModDataEntry::IsFieldDefaultValue(unsigned int)const",
+        "argument_kinds": "pu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Load@CvWorldBuilderMap@@QEAA_NPEB_WAEBVCvWorldBuilderMapTypeDesc@@_N@Z",
+        "signature": "public: bool __cdecl CvWorldBuilderMap::Load(wchar_t const *,class CvWorldBuilderMapTypeDesc const &,bool)",
+        "argument_kinds": "pppb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?LoadSymbols@FDebugHelper@@QEAA_NPEAUHINSTANCE__@@@Z",
+        "signature": "public: bool __cdecl FDebugHelper::LoadSymbols(struct HINSTANCE__ *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Lookup@Localization@@YA?AVString@1@PEBD@Z",
+        "signature": "class Localization::String __cdecl Localization::Lookup(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PreviewPlayableCivCount@CvWorldBuilderMap@@SAIPEB_W@Z",
+        "signature": "public: static unsigned int __cdecl CvWorldBuilderMap::PreviewPlayableCivCount(wchar_t const *)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Push@Table@FLua@@QEBA_NXZ",
+        "signature": "public: bool __cdecl FLua::Table::Push(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Push@Value@FLua@@QEBA_NXZ",
+        "signature": "public: bool __cdecl FLua::Value::Push(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PushArgument@String@Localization@@QEAA_NAEBV12@@Z",
+        "signature": "public: bool __cdecl Localization::String::PushArgument(class Localization::String const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PushArgument@String@Localization@@QEAA_NH@Z",
+        "signature": "public: bool __cdecl Localization::String::PushArgument(int)",
+        "argument_kinds": "pi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PushArgument@String@Localization@@QEAA_NM@Z",
+        "signature": "public: bool __cdecl Localization::String::PushArgument(float)",
+        "argument_kinds": "pf",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PushArgument@String@Localization@@QEAA_NPEBD@Z",
+        "signature": "public: bool __cdecl Localization::String::PushArgument(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PushArgument@String@Localization@@QEAA_NPEBD_K@Z",
+        "signature": "public: bool __cdecl Localization::String::PushArgument(char const *,unsigned __int64)",
+        "argument_kinds": "ppq",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAD@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(char &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAE@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(unsigned char &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAF@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(short &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAG@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(unsigned short &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAH@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(int &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAI@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(unsigned int &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAK@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(unsigned long &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAM@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(float &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAU_GUID@@@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(struct _GUID &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEA_J@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(__int64 &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEA_K@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(unsigned __int64 &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Read@FDataStream@@IEAAXAEA_N@Z",
+        "signature": "protected: void __cdecl FDataStream::Read(bool &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Replace@FStringA@@QEAAHDD@Z",
+        "signature": "public: int __cdecl FStringA::Replace(char,char)",
+        "argument_kinds": "pcc",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Resize@CvWorldBuilderMap@@QEAAXII@Z",
+        "signature": "public: void __cdecl CvWorldBuilderMap::Resize(unsigned int,unsigned int)",
+        "argument_kinds": "puu",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Save@CvWorldBuilderMap@@QEBA_NPEB_WAEBVCvWorldBuilderMapTypeDesc@@_N@Z",
+        "signature": "public: bool __cdecl CvWorldBuilderMap::Save(wchar_t const *,class CvWorldBuilderMapTypeDesc const &,bool)const",
+        "argument_kinds": "pppb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SelectAll@Connection@Database@@QEAA_NAEAVResults@2@PEBD@Z",
+        "signature": "public: bool __cdecl Database::Connection::SelectAll(class Database::Results &,char const *)",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD11@Z",
+        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,char const *,char const *)",
+        "argument_kinds": "ppppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD1H@Z",
+        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,char const *,int)",
+        "argument_kinds": "ppppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBDH@Z",
+        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,int)",
+        "argument_kinds": "pppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SelectWhere@Connection@Database@@QEAA_NAEAVResults@2@PEBD1@Z",
+        "signature": "public: bool __cdecl Database::Connection::SelectWhere(class Database::Results &,char const *,char const *)",
+        "argument_kinds": "pppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Set@Value@FLua@@QEAAXPEAUlua_State@@H@Z",
+        "signature": "public: void __cdecl FLua::Value::Set(struct lua_State *,int)",
+        "argument_kinds": "ppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SetWorldType@CvWorldBuilderMap@@QEAAXPEBD@Z",
+        "signature": "public: void __cdecl CvWorldBuilderMap::SetWorldType(char const *)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SwapPlayers@CvWorldBuilderMap@@QEAAXEE@Z",
+        "signature": "public: void __cdecl CvWorldBuilderMap::SwapPlayers(unsigned char,unsigned char)",
+        "argument_kinds": "pBB",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ValidateFKConstraints@Connection@Database@@QEBA_N_N@Z",
+        "signature": "public: bool __cdecl Database::Connection::ValidateFKConstraints(bool)const",
+        "argument_kinds": "pb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBD@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(char const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBE@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(unsigned char const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBF@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(short const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBG@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(unsigned short const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBH@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(int const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBI@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(unsigned int const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBK@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(unsigned long const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBM@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(float const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBU_GUID@@@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(struct _GUID const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEB_J@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(__int64 const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEB_K@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(unsigned __int64 const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Write@FDataStream@@IEAAXAEB_N@Z",
+        "signature": "protected: void __cdecl FDataStream::Write(bool const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?clearDelta@FAutoArchive@@QEAAXXZ",
+        "signature": "public: void __cdecl FAutoArchive::clearDelta(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?debugDump@FAutoVariableBase@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@3@@Z",
+        "signature": "public: virtual class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FAutoVariableBase::debugDump(class std::vector<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > const &)const",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?hasDeltas@FAutoArchive@@QEBA_NXZ",
+        "signature": "public: bool __cdecl FAutoArchive::hasDeltas(void)const",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?reset@FAutoArchive@@QEAAXXZ",
+        "signature": "public: void __cdecl FAutoArchive::reset(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?saveDelta@FAutoArchive@@QEBAXAEAVFDataStream@@AEAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@@Z",
+        "signature": "public: void __cdecl FAutoArchive::saveDelta(class FDataStream &,class std::vector<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > &)const",
+        "argument_kinds": "ppp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBD@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(char const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBE@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(unsigned char const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBH@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(int const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBI@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(unsigned int const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBW4ActivityTypes@@@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(enum ActivityTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBW4DirectionTypes@@@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(enum DirectionTypes const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toString@FSerialization@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEB_N@Z",
+        "signature": "class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FSerialization::toString(bool const &)",
+        "argument_kinds": "pp",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toUTF8@String@Localization@@QEAAPEBDAEA_KH@Z",
+        "signature": "public: char const * __cdecl Localization::String::toUTF8(unsigned __int64 &,int)",
+        "argument_kinds": "ppi",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?toUTF8@String@Localization@@QEAAPEBDXZ",
+        "signature": "public: char const * __cdecl Localization::String::toUTF8(void)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      }
+    ]
+  },
+  "explicit_variadic_refusal": "FLua::Details::Error(const char*,...) captures printf arguments before exit 78",
+  "data_globals": "Typed declarations in host/r1_closed_data.cpp invoke abort-only constructors; no fabricated usable data objects.",
+  "capture": {
+    "pointers": "presence only in the repeatable journal; exact bits retained in calls.jsonl.raw",
+    "scalars": "declared widths; floating-point bits; Windows x64 register and stack locations"
+  }
+}

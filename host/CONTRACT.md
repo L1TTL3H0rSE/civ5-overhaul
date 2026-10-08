@@ -1,5 +1,32 @@
 # Headless host: run contract
 
+## R1 AMD64 initialization (separate from the x86 contract below)
+
+Manual build, with a separate source tree containing `host/vp_x64.patch`:
+
+    $env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
+    $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
+    python host/build.py --target AMD64 --vp C:\Dev\_Personal\_Mods\civ5-vp-x64 --jobs 4
+    host/out/x64/civ5host64.exe --mode new --fixture tiny_map.lua --out <new-directory>
+
+The output's parent must exist. The host copies both private databases from `host/work/` into the
+new run directory. `--db`, `--text` and `--dll` can select explicit inputs. No installed-game path or
+Firaxis library is used. R1 rejects load, turns, session and action options and stops at DoGameStarted
+or the first refusal. The unchanged first-argument `--db-read` / `--db-bind` controls use the statically
+linked native SQLite implementation; their required `--game` argument is ignored in this target.
+
+Unknown closed functions capture Windows x64 argument slots and terminate immediately with exit 78;
+exit 74 indicates journal I/O/capture failure. `calls.jsonl` is flushed before termination, including
+when refusal happens during DLL static initialization. Scalars retain their declared values/bits;
+opaque pointers are null/non-null for repetition, with raw ABI bits in `calls.jsonl.raw`. This is
+ordered call-prefix repeatability, not a state/gameplay determinism claim. The raw x86-style
+`result.json` can remain `init=running` on loader-time refusal; exit 78 plus the final journal event
+must be read together. No destructor/teardown is attempted after unsupported state.
+
+Current R1: PARTIAL, WorldBuilder constructor blocks DLL loading before the databases and ICv context.
+See [REPORT.md](REPORT.md) and [evidence](../stand/evidence/r1-x64-init.json). Remaining Database,
+Localization, stream/WorldBuilder services are explicit refusals. The complete x86 contract follows.
+
 One run = one process of `civ5host.exe` on private copies of its inputs, writing everything into `--out`.
 
 ## Command line
