@@ -332,6 +332,51 @@ class CombatRunner(unittest.TestCase):
             with self.assertRaises(run.Refused):
                 run.read_city_damage(self.directory)
 
+    def test_same_phase_city_health_retains_damage_and_maximum_except_policy_growth(self):
+        before, _ = self.city_turn()
+        after = copy.deepcopy(before)
+        run.check_city_health_phase(before, after)
+        after['diagnostics']['city_health']['cities'][0]['max_hp'] += 8
+        run.check_city_health_phase(before, after, policy_opened=True)
+        with self.assertRaises(run.Refused):
+            run.check_city_health_phase(before, after)
+        for mutate in (
+                lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=0),
+                lambda s: s['players'][0]['cities'][0].update(x=4),
+                lambda s: s['diagnostics']['city_health']['changes'].append(dict(
+                    seq=1, turn=0, player=0, id=42, old_damage=30, new_damage=20, observed_damage=30))):
+            after = copy.deepcopy(before)
+            mutate(after)
+            with self.assertRaises(run.Refused):
+                run.check_city_health_phase(before, after, policy_opened=True)
+        after = copy.deepcopy(before)
+        after['players'][0]['cities'].append(dict(id=43, x=6, y=3, pop=1))
+        after['diagnostics']['city_health']['cities'].append(dict(player=0, id=43, damage=0, max_hp=200))
+        run.check_city_health_phase(before, after)
+        after['diagnostics']['city_health']['cities'][1]['damage'] = 1
+        with self.assertRaisesRegex(run.Refused, 'initial damage'):
+            run.check_city_health_phase(before, after)
+
+    def test_every_same_turn_checkpoint_preserves_city_health_before_later_recovery(self):
+        for path in self.directory.glob('snap_*.json'):
+            state = snapdiff.load(path)
+            for player in state['players']:
+                player['cities'] = []
+            state['players'][0]['cities'] = [dict(id=42, x=3, y=3, pop=1)]
+            state['diagnostics']['city_health'] = dict(version=1, cities=[
+                dict(player=0, id=42, damage=30, max_hp=200)], changes=[])
+            state['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
+            write(path, state)
+        write_lines(self.directory / 'city_damage.jsonl', [])
+        self.effects()
+        for name, field, value in (('before_attack', 'damage', 0), ('after_attack', 'max_hp', 208)):
+            path = self.directory / f'snap_{name}.json'
+            original = snapdiff.load(path)
+            self.change(name, lambda s: s['diagnostics']['city_health']['cities'][0].update({field: value}))
+            with self.assertRaisesRegex(run.Refused, 'same-phase city health changed'):
+                self.effects()
+            write(path, original)
+
     def test_checkpoint_city_change_history_cannot_omit_a_journal_entry(self):
         for path in self.directory.glob('snap_*.json'):
             state = snapdiff.load(path)

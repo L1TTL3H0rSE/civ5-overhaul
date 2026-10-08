@@ -998,6 +998,37 @@ def check_combat_turn(before, after):
                 raise Refused('city combat lost an owned city or disagrees with its resolved health')
 
 
+def check_city_health_phase(before, after, *, policy_opened=False):
+    """Same-turn actions retain city HP; only a policy opening can change maximum HP."""
+    if not any('city_health' in state.get('diagnostics', {}) for state in (before, after)):
+        return
+    if before['turn'] != after['turn'] or before['active_player'] != after['active_player']:
+        raise Refused('same-phase city health requires matching turn/player')
+    old, new = (validate_city_health(state) for state in (before, after))
+    if new['changes'][:len(old['changes'])] != old['changes']:
+        raise Refused('same-phase city health rewrote its earlier damage callbacks')
+    player = before['active_player']
+    prior = {c['id']: c for c in old['cities'] if c['player'] == player}
+    current = {c['id']: c for c in new['cities'] if c['player'] == player}
+    old_roots, new_roots = (player_entities(state, player, 'cities') for state in (before, after))
+    for identity, city in prior.items():
+        retained = current.get(identity)
+        if (retained is None or retained['damage'] != city['damage']
+                or not policy_opened and retained['max_hp'] != city['max_hp']
+                or any(new_roots[identity][key] != old_roots[identity][key] for key in ('x', 'y'))):
+            raise Refused('same-phase city health changed retained damage, maximum HP or identity')
+    if any(c['damage'] != 0 for identity, c in current.items() if identity not in prior):
+        raise Refused('new own city has unexplained initial damage')
+    for change in new['changes'][len(old['changes']):]:
+        if change['turn'] != before['turn']:
+            raise Refused('same-phase city damage callback has the wrong turn')
+        if change['player'] == player:
+            city = current.get(change['id'])
+            if city is None or any(change[key] != city['damage']
+                                   for key in ('old_damage', 'new_damage', 'observed_damage')):
+                raise Refused('same-phase city damage callback changed the observed HP chain')
+
+
 def check_combat_effects(run_dir, exp, *, promotion_heal):
     """Match each declared attack to its callback and resolved state, then prove the earned promotion."""
     checkpoints = {c['params']['name']: c for c in exp['actions'] if c['type'] == 'checkpoint'}
@@ -1034,12 +1065,16 @@ def check_combat_effects(run_dir, exp, *, promotion_heal):
         previous_seq = seq
     if previous_seq != len(events):
         raise Refused('final combat event omits a journal entry')
-    previous = snapshots['initial']
+    previous, previous_seq = snapshots['initial'], 0
     for name in checkpoints:
         current = snapshots[name]
         if current['turn'] > previous['turn']:
             check_combat_turn(previous, current)
-        previous = current
+        else:
+            policy_opened = any(c['type'] == 'policy_branch'
+                                for c in exp['actions'][previous_seq:checkpoints[name]['seq']])
+            check_city_health_phase(previous, current, policy_opened=policy_opened)
+        previous, previous_seq = current, checkpoints[name]['seq']
     difference = snapdiff.first_diff(snapshots[next(reversed(checkpoints))], snapshots['final'])
     if difference:
         raise Refused('close changed the last combat checkpoint: ' + snapdiff.describe(difference))
