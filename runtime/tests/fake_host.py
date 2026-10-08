@@ -31,6 +31,7 @@ state['diagnostics']['work'] = {'version': 1,
                'pillaged': False, 'yields': [2, 0, 0], 'progress': 200 if fault == 'worker_instant' else 0,
                'build_time': [{'player': 0, 'value': 0 if fault == 'worker_zero_time' else 300}]}]}
 build_orders = {}
+unit_sequence = 2000
 phase = 'initial'
 combat_enabled = fault.startswith('combat_')
 if combat_enabled:
@@ -216,7 +217,7 @@ for request in sys.stdin:
         xy = (target['x'], target['y'])
         if fault != 'city_settler_survives': units.remove(target)
         if fault != 'city_no_found':
-            city = {'id': 8192, 'x': xy[0], 'y': xy[1]}
+            city = {'id': max([8191] + [c['id'] for c in state['players'][0]['cities']]) + 1, 'x': xy[0], 'y': xy[1]}
             if fault == 'city_wrong_tile': city['x'] += 1
             state['players'][0]['cities'].append(city)
             economy['cities'].append(dict(city, owner=0, built_buildings=[], production={
@@ -253,8 +254,8 @@ for request in sys.stdin:
         if policies['free'] > 0: policies['free'] -= 1
         else: policies['culture100'] -= policies['next_cost'] * 100
     elif kind == 'production':
-        assert int(unit) == 8192 and (int(x), int(y)) == (3, 4), 'client must resolve exact city identity'
         city = next(c for c in economy['cities'] if c['id'] == int(unit))
+        assert (city['x'], city['y']) == (int(x), int(y)), 'client must resolve exact city identity'
         city['production'] = {'kind': 'building', 'id': 1, 'type': checkpoint, 'progress100': 0, 'cost': 40}
         if fault == 'city_wrong_building': city['production']['type'] = 'BUILDING_SHRINE'
         if fault == 'city_wrong_kind': city['production']['kind'] = 'unit'
@@ -265,8 +266,8 @@ for request in sys.stdin:
         if fault == 'city_building_immediate': city['built_buildings'].append(checkpoint)
         if fault == 'city_production_identity': state['players'][0]['cities'][0]['id'] = 8193
     elif kind == 'train':
-        assert int(unit) == 8192 and (int(x), int(y)) == (3, 4), 'client must resolve exact training city'
         city = next(c for c in economy['cities'] if c['id'] == int(unit))
+        assert (city['x'], city['y']) == (int(x), int(y)), 'client must resolve exact training city'
         assert city['production']['kind'] == 'none'
         city['production'] = {'kind': 'unit', 'id': 1, 'type': checkpoint, 'progress100': 0, 'cost': 16}
     elif kind == 'build':
@@ -306,8 +307,17 @@ for request in sys.stdin:
                 if fault == 'city_lost_city': state['players'][0]['cities'] = []
                 if fault == 'city_owner_changed': city['owner'] = 1
                 if city['production']['kind'] == 'unit' and city['production']['progress100'] >= 1600:
-                    new_id = max([2000] + [u['id'] for u in units]) + 1
+                    unit_sequence = max([unit_sequence] + [u['id'] for u in units]) + 1
+                    new_id = unit_sequence
                     units.append({'id': new_id, 'type': city['production']['type'], 'x': 5, 'y': 4, 'moves': 120})
+                    city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
+        if fault in ('settler_cities', 'combat_settler_cities'):
+            if economy['research']['type'] is not None and economy['research']['progress100'] >= economy['research']['cost'] * 100:
+                economy['known_techs'].append(economy['research']['type'])
+                economy['research'] = {'id': -1, 'type': None, 'progress100': None, 'cost': None}
+            for city in economy['cities']:
+                if city['production']['kind'] == 'building' and city['production']['progress100'] >= city['production']['cost'] * 100:
+                    city['built_buildings'].append(city['production']['type'])
                     city['production'] = {'kind': 'none', 'id': -1, 'type': None, 'progress100': None, 'cost': None}
         for unit_id in list(build_orders):
             mission = next(u for u in state['diagnostics']['ai']['players'][0]['units'] if u['id'] == unit_id)['mission']

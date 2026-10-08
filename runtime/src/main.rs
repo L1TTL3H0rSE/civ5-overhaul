@@ -675,7 +675,7 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
 
 struct Training {
     city: i64, xy: (i64, i64), symbol: String, before_ids: BTreeSet<i64>,
-    progress: (i64, i64), completed: Option<i64>,
+    progress: (i64, i64), completed: Option<i64>, founded: Option<(i64, (i64, i64))>,
 }
 
 impl Training {
@@ -684,6 +684,11 @@ impl Training {
         let production = &economy_city(state, player_id, self.city, self.xy)?["production"];
         validate_selection(production, true)?;
         if let Some(id) = self.completed {
+            if let Some((city, xy)) = self.founded {
+                if units.contains_key(&id) { return Err("consumed trained settler reappeared".into()); }
+                economy_city(state, player_id, city, xy)?;
+                return Ok(());
+            }
             if dead.contains(&(player_id, id)) { return Ok(()); }
             if units.get(&id) != Some(&self.symbol) { return Err("trained unit completion lost identity/ownership".into()); }
             unit(state, player_id, id)?;
@@ -1097,6 +1102,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             let before = before.as_ref().unwrap();
             if xy != (integer(before, "x")?, integer(before, "y")?) { return Err("found city is not at unit tile".into()); }
             economy_city(&next, action.player, id, xy)?;
+            if let Some(item) = training.iter_mut().find(|item| item.completed == Some(action.unit)) {
+                if item.symbol != "UNIT_SETTLER" || before["type"] != "UNIT_SETTLER" || item.founded.is_some() {
+                    return Err("only an unconsumed trained Settler can become a founded city".into());
+                }
+                item.founded = Some((id, xy));
+            }
             moved.remove(&(action.player, action.unit));
         } else if let Some(before) = before {
             let after = unit(&next, action.player, action.unit)?;
@@ -1134,7 +1145,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             validate_selection(selected, true)?;
             if selected["kind"] != "unit" { return Err("training acknowledgment lacks unit selection".into()); }
             let mut item = Training { city: id, xy: (action.x, action.y), symbol: action.symbol.clone(),
-                before_ids: units.into_keys().collect(), progress: progress(selected, &action.symbol)?, completed: None };
+                before_ids: units.into_keys().collect(), progress: progress(selected, &action.symbol)?, completed: None, founded: None };
             item.check(&next, action.player, false, &dead)?;
             training.push(item);
         }

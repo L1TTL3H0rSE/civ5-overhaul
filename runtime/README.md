@@ -1,4 +1,4 @@
-# civ5-runtime (P2.4)
+# civ5-runtime (P2.5)
 
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
@@ -171,6 +171,16 @@ their effective damage remains the independently observed pre-hit value. An unre
 cannot explain a missing human unit. Unrelated AI unit upgrades, disbands and deaths do not
 erase human completion proofs or require a generic combat history interpreter.
 
+P2.5 retains completion when a trained `UNIT_SETTLER` founds another city. The exact accepted
+`found` acknowledgment must consume that produced unit and add exactly one owned city at
+its preceding coordinates, preserving existing cities. Only then does its training record
+retain the new city ID, owner and coordinates instead of requiring the Settler to remain.
+Every later acknowledgment and close must preserve that city, and the consumed unit ID
+cannot reappear. A missing unit or newly appearing city on any other action is insufficient;
+verified combat death remains a separate outcome. The original training city's identity
+also stays checked. Multiple cities use the existing exact coordinate selectors and keep
+independent production/completion records, while research retains every earlier completion.
+
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
@@ -204,6 +214,9 @@ changes versus no-ops, exact event/participant identity, unavailable/malformed d
 stale or replaced event evidence, stuck combat, retained ownership and trained-unit death.
 Ordered multi-hit checks reject omitted, reordered or altered intermediate callbacks,
 missing raw pre-hit values, unobserved inter-hit healing and incorrect counterpart HP.
+Settler checks cover founding after training/moving, retained city ownership/coordinates,
+unexplained disappearance and resurrection, two cities producing the same building,
+reordered city arrays, follow-up research and training in the new city.
 Existing protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
 

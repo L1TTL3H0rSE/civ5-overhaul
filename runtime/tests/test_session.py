@@ -69,6 +69,33 @@ COMBAT_ACTIONS = '''1 0 human_active 0 1002 move 3 5 -
 6 0 human_active 0 -1 end_turn -1 -1 -
 7 1 human_active 0 -1 checkpoint -1 -1 after_combat_turn
 '''
+SETTLER_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 train 3 4 UNIT_SETTLER
+3 0 human_active 0 -1 end_turn -1 -1 -
+4 1 human_active 0 -1 end_turn -1 -1 -
+5 2 human_active 0 -1 checkpoint -1 -1 trained_settler
+6 2 human_active 0 2001 move 6 4 -
+7 2 human_active 0 2001 found -1 -1 -
+8 2 human_active 0 -1 checkpoint -1 -1 second_city
+9 2 human_active 0 -1 research -1 -1 TECH_POTTERY
+10 2 human_active 0 -1 production 3 4 BUILDING_MONUMENT
+11 2 human_active 0 -1 production 6 4 BUILDING_MONUMENT
+12 2 human_active 0 -1 end_turn -1 -1 -
+13 3 human_active 0 -1 end_turn -1 -1 -
+14 4 human_active 0 -1 end_turn -1 -1 -
+15 5 human_active 0 -1 end_turn -1 -1 -
+16 6 human_active 0 -1 end_turn -1 -1 -
+17 7 human_active 0 -1 checkpoint -1 -1 both_monuments
+18 7 human_active 0 -1 research -1 -1 TECH_MINING
+19 7 human_active 0 -1 train 6 4 UNIT_WORKER
+20 7 human_active 0 -1 end_turn -1 -1 -
+21 8 human_active 0 -1 end_turn -1 -1 -
+22 9 human_active 0 -1 checkpoint -1 -1 second_city_worker
+23 9 human_active 0 -1 end_turn -1 -1 -
+24 10 human_active 0 -1 end_turn -1 -1 -
+25 11 human_active 0 -1 end_turn -1 -1 -
+26 12 human_active 0 -1 checkpoint -1 -1 two_city_completion
+'''
 
 
 def alive(pid):
@@ -122,6 +149,74 @@ class SessionTests(unittest.TestCase):
         completed = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': fault},
                                    capture_output=True, text=True, timeout=8)
         return out, completed, json.loads((out / 'session_result.json').read_text())
+
+    def test_trained_settler_becomes_retained_city_with_independent_choices(self):
+        for combat in (False, True):
+            actions = SETTLER_ACTIONS
+            if combat:
+                actions += '''27 12 human_active 0 1002 attack 4 4 63:1012
+28 12 human_active 0 1002 promote -1 -1 PROMOTION_SHOCK_1
+29 12 human_active 0 -1 checkpoint -1 -1 combat_and_cities_retained
+'''
+            with self.subTest(combat=combat):
+                out, result, record = self.invoke('combat_settler_cities' if combat else 'settler_cities', actions)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(record['status'], 'pass')
+                trained = json.loads((out / 'snap_step_5.json').read_text())
+                self.assertEqual(next(u['type'] for u in trained['players'][0]['units'] if u['id'] == 2001), 'UNIT_SETTLER')
+                final = json.loads((out / 'snap_final.json').read_text())
+                self.assertEqual([(c['id'],c['x'],c['y']) for c in final['players'][0]['cities']], [(8192,3,4),(8193,6,4)])
+                self.assertNotIn(2001, [u['id'] for u in final['players'][0]['units']])
+                self.assertEqual(next(u['type'] for u in final['players'][0]['units'] if u['id'] == 2002), 'UNIT_WORKER')
+                economy = final['diagnostics']['economy']['players'][0]
+                self.assertEqual(economy['known_techs'], ['TECH_POTTERY','TECH_MINING'])
+                self.assertTrue(all(c['built_buildings'] == ['BUILDING_MONUMENT'] for c in economy['cities']))
+                requests = [json.loads(s) for s in (out / 'received.jsonl').read_text().splitlines()]
+                self.assertEqual(requests[9], '1 10 2 human_active 0 8192 production 3 4 BUILDING_MONUMENT')
+                self.assertEqual(requests[10], '1 11 2 human_active 0 8193 production 6 4 BUILDING_MONUMENT')
+                self.assertEqual(requests[18], '1 19 7 human_active 0 8193 train 6 4 UNIT_WORKER')
+
+    def test_trained_settler_requires_exact_found_effect_then_retains_that_city(self):
+        cases = (
+            ('missing_before_found', 5, "data['players'][0]['units'].pop()"),
+            ('no_new_city', 7, "data['players'][0]['cities'].pop(); p['cities'].pop()"),
+            ('wrong_new_tile', 7, "data['players'][0]['cities'][1]['x']=7; p['cities'][1]['x']=7"),
+            ('settler_survived', 7, "data['players'][0]['units'].append(dict(id=2001,type='UNIT_SETTLER',x=6,y=4,moves=60))"),
+            ('missing_city', 8, "data['players'][0]['cities'].pop(); p['cities'].pop()"),
+            ('replaced_city', 8, "data['players'][0]['cities'][1]['id']=9000; p['cities'][1]['id']=9000"),
+            ('changed_coordinates', 8, "data['players'][0]['cities'][1]['x']=7; p['cities'][1]['x']=7"),
+            ('changed_owner', 8, "p['cities'][1]['owner']=1"),
+            ('settler_reappeared', 8, "data['players'][0]['units'].append(dict(id=2001,type='UNIT_SETTLER',x=6,y=4,moves=60))"),
+            ('settler_id_reused', 8, "data['players'][0]['units'].append(dict(id=2001,type='UNIT_WORKER',x=6,y=4,moves=60))"),
+            ('lost_city_at_close', 27, "data['players'][0]['cities'].pop(); p['cities'].pop()"),
+            ('replaced_city_at_close', 27, "data['players'][0]['cities'][1]['id']=9000; p['cities'][1]['id']=9000"),
+        )
+        for name, seq, mutation in cases:
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('settler_' + name, SETTLER_ACTIONS, f'seq == {seq}', mutation, 'settler_cities')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), seq)
+        out, result, record = self.invoke('settler_cities', SETTLER_ACTIONS.replace('UNIT_SETTLER', 'UNIT_WORKER'))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn('only an unconsumed trained Settler', record['error'])
+        self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 7)
+
+    def test_two_city_selectors_ignore_order_and_keep_every_completion(self):
+        out, result, _ = self.invoke_mutation('settler_reordered_cities', SETTLER_ACTIONS, 'seq >= 8',
+            "data['players'][0]['cities'].reverse(); p['cities'].reverse()", 'settler_cities')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name, mutation in (
+            ('capital_building', "p['cities'][0]['built_buildings']=[]"),
+            ('second_building', "p['cities'][1]['built_buildings']=[]"),
+            ('prior_research', "p['known_techs'].remove('TECH_POTTERY')"),
+            ('new_worker', "data['players'][0]['units']=[u for u in data['players'][0]['units'] if u['id'] != 2002]"),
+        ):
+            with self.subTest(name=name):
+                out, result, record = self.invoke_mutation('settler_lost_' + name, SETTLER_ACTIONS, 'seq == 27', mutation, 'settler_cities')
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(record['status'], 'fail')
+                self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 27)
 
     def test_combat_and_promotion_exact_effects(self):
         for fault in ('combat_pass', 'combat_defender_dies', 'combat_end_death'):
