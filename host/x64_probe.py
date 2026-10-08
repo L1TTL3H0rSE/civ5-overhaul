@@ -75,7 +75,7 @@ def main():
             candidate=build_reader(out)
             result=db_probe.run(out,args.read_db.resolve(),Path(args.game),Path(build.OUT)/'civ5host.exe',candidate)
             (out/'result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
-            print(result['status'],out/'result.json')
+            print(result.get('status','FAIL'),out/'result.json')
             return 0 if result.get('status')=='PASS' else 1
         except (OSError,RuntimeError,subprocess.SubprocessError) as error:
             (out/'result.json').write_text(json.dumps(dict(execution='FAIL',error=str(error)),indent=2)+'\n',encoding='utf-8')
