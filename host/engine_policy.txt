@@ -5,6 +5,7 @@
 #   assert-allow <substring of the assert message> <why the run may continue after it>
 #
 # Keep reasons concrete; "it is UI" is not a reason.
+noop engine.GameplayUnitDestroyedInCombat  destruction display after lethal damage: all seven CvUnitCombat callers are in confirmed-dead branches (384/415/1251/1669/2107/2139/4450); CvUnit::setDamage calls kill(true) at21618-21627 and VP owns delayed deletion; this void callback has no completion read-back (VP dcb33a6). Ordinary ranged defender death does not call it.
 
 noop engine.GetAudioTagIndex   returns an audio handle used only when a sound is played; the DLL stores the index and never branches on it
 noop engine.DoMapSetup         the exe builds its terrain/graphics world for the plot count; the DLL keeps its own CvMap and waits on nothing
@@ -49,7 +50,6 @@ noop engine.GameplayUnitActivate           unit action animation; CvUnit::foundC
 noop ui.AddCityMessage                     displayed city message handle; CvCity::init has already credited feature production and ignores the returned handle (all VP callers ignore it)
 noop engine.GameplayUnitSetDamage          model damage refresh; CvUnit::setDamage writes m_iDamage before the callback, and setupGraphical reads an existing damage value; neither waits for a response (VP dcb33a6)
 noop engine.GameplayUnitWork               worker animation only: CvUnit::setupGraphical replays current build; CvUnitMission starts/stops display with this void call, then continues its own build/progress and mission queue handling without read-back (VP dcb33a6: CvUnit.cpp1794, CvUnitMission.cpp251/831/1516/1839)
-noop engine.GameplayUnitDestroyedInCombat  destruction display after lethal damage: all seven CvUnitCombat callers are in confirmed-dead branches (384/415/1251/1669/2107/2139/4450); CvUnit::setDamage calls kill(true) at21618-21627 and VP owns delayed deletion; this void callback has no completion read-back (VP dcb33a6)
 noop ui.AddMessage                        displayed notification and parent animation handle; all VP callers ignore the returned handle, while combat, technology and other state changes execute in the DLL (VP dcb33a6)
 noop ui.AddPopupText                      floating map text (including damage); CvUnit::setDamage has already stored damage before this void callback, and no VP caller waits for text completion (VP dcb33a6)
 noop ui.AddPlotMessage                    plot message handle; four direct VP callers and the Lua plot-message wrapper ignore its return and apply game effects in the DLL (VP dcb33a6)

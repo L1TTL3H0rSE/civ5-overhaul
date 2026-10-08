@@ -38,6 +38,7 @@ static struct Run {
     int combatFinalAttacker, combatFinalDefender;
     std::string lastCombat;
     std::vector<std::string> combatEvents; // ponytail: bounded experiments; use a stream cursor if long games need less snapshot history
+    std::vector<std::pair<int, int> > lethalCombatUnits;
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
@@ -444,6 +445,12 @@ struct Engine : EngineStubs {
         if (fclose(f) || wrote < 0) { fail("combat event write failed"); return 0; }
         g.lastCombat = event;
         g.combatEvents.push_back(event);
+        for (int side = BATTLE_UNIT_ATTACKER; side <= BATTLE_UNIT_DEFENDER; ++side) {
+            ICvUnit1* unit = info->GetUnit((BattleUnitTypes)side);
+            if (unit && info->GetFinalDamage((BattleUnitTypes)side) >= unit->GetMaxHitPoints())
+                g.lethalCombatUnits.push_back(std::make_pair((int)unit->GetOwner(), unit->GetID()));
+            if (unit) unit->Destroy();
+        }
         return 0; // same unused animation/message-group handle as the preceding headless no-op
     }
 
@@ -754,6 +761,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
     int start = game->GetGameTurn();
+    size_t priorDeaths = g.lethalCombatUnits.size();
     bool aiSeen[MAX_PLAYERS] = {}, aiAlive[MAX_PLAYERS] = {};
     for (int p = 0; p < MAX_PLAYERS; ++p) { ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p); aiAlive[p] = pl->IsAlive() && !pl->IsHuman(); }
     DWORD t0 = GetTickCount();
@@ -798,8 +806,13 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
         if (aiAlive[p] && !aiSeen[p]) { err = "player " + num(p) + " (AI) was never turn-active during the turn"; return false; }
     if (g.movedUnit >= 0) {
         ICvUnit1* u = human->GetUnit(g.movedUnit);
-        if (!u) { err = "moved unit is gone after the turn"; return false; }
-        if (u->MovesLeft() <= g.movesAfterCommand) { err = "moves were not restored: " + num(u->MovesLeft()); return false; }
+        if (!u) {
+            std::pair<int, int> key((int)human->GetID(), g.movedUnit);
+            if (std::find(g.lethalCombatUnits.begin() + priorDeaths, g.lethalCombatUnits.end(), key) == g.lethalCombatUnits.end()) {
+                err = "moved unit is gone without observed lethal combat"; return false;
+            }
+            g.movedUnit = -1; g.movesAfterCommand = -1;
+        } else if (u->MovesLeft() <= g.movesAfterCommand) { err = "moves were not restored: " + num(u->MovesLeft()); return false; }
     }
     g.turn = game->GetGameTurn();
     return true;
