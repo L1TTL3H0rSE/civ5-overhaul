@@ -204,6 +204,88 @@ struct Response {
 
 struct State { data: Value, turn: i64, player: i64, phase: String }
 
+// The live host always supplies this projection, even when its combat journals are empty.
+// Optional, unobserved VP subsystems remain outside this minimum contract.
+fn snapshot_shape(data: &Value) -> Result<()> {
+    for key in ["version", "turn", "game_state", "active_player"] {
+        integer(data, key)?;
+    }
+    if !data["players"].is_array() { return Err("missing/invalid players array".into()); }
+    for key in ["map", "diagnostics", "diagnostics.rng", "diagnostics.rng.sync", "diagnostics.economy", "diagnostics.coverage",
+                "diagnostics.combat", "diagnostics.city_health"] {
+        let value = key.split('.').try_fold(data, |value, part| value.get(part));
+        if !value.is_some_and(Value::is_object) { return Err(format!("missing/invalid {key} object")); }
+    }
+    for key in ["w", "h", "land", "owned"] {
+        if integer(&data["map"], key).is_err() { return Err(format!("missing/invalid map.{key} integer")); }
+    }
+    if !data["map"]["plots_hash"].is_string() { return Err("missing/invalid map.plots_hash string".into()); }
+    let sync = &data["diagnostics"]["rng"]["sync"];
+    if !sync["seed"].as_str().is_some_and(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit()) && s.parse::<u64>().is_ok()) {
+        return Err("missing/invalid diagnostics.rng.sync.seed".into());
+    }
+    for key in ["call_count", "reset_count"] {
+        if !sync[key].as_i64().is_some_and(|n| n >= 0) { return Err(format!("missing/invalid diagnostics.rng.sync.{key}")); }
+    }
+    let economy = &data["diagnostics"]["economy"];
+    if economy["version"] != 1 || !economy["players"].as_array().is_some_and(|p| p.iter().all(Value::is_object)) {
+        return Err("missing/invalid diagnostics.economy version/players".into());
+    }
+    let coverage = &data["diagnostics"]["coverage"];
+    let observed = coverage["observed"].as_array().ok_or("missing/invalid diagnostics.coverage.observed")?;
+    let missing = coverage["missing"].as_object().ok_or("missing/invalid diagnostics.coverage.missing")?;
+    if observed.iter().any(|v| !v.as_str().is_some_and(|s| !s.is_empty()))
+        || missing.iter().any(|(p, why)| p.is_empty() || !why.as_str().is_some_and(|s| !s.is_empty())) {
+        return Err("invalid diagnostics.coverage entries".into());
+    }
+    for required in ["diagnostics.combat", "diagnostics.city_health", "diagnostics.rng.sync"] {
+        if missing.keys().any(|path| path == required || path.starts_with(&format!("{required}."))
+            || path.starts_with(&format!("{required}[")) || required.starts_with(&format!("{path}."))) {
+            return Err(format!("unavailable {required} coverage"));
+        }
+    }
+    // Unsupported project/process production can remain unobserved during movement-only sessions.
+    // The economy action verifier, not this minimum combat contract, requires those fields.
+    if missing.contains_key("diagnostics.economy") { return Err("unavailable diagnostics.economy coverage".into()); }
+    for required in ["diagnostics.combat", "diagnostics.city_health"] {
+        if !observed.iter().any(|path| path == required) { return Err(format!("missing {required} coverage observation")); }
+    }
+    Ok(())
+}
+
+fn first_difference(before: &Value, after: &Value, path: &str) -> Option<String> {
+    if before == after { return None; }
+    match (before, after) {
+        (Value::Object(a), Value::Object(b)) => {
+            for key in a.keys().chain(b.keys()).collect::<BTreeSet<_>>() {
+                let child = format!("{path}.{key}");
+                match (a.get(key), b.get(key)) {
+                    (Some(a), Some(b)) => if let Some(diff) = first_difference(a, b, &child) { return Some(diff); },
+                    _ => return Some(child),
+                }
+            }
+        }
+        (Value::Array(a), Value::Array(b)) => {
+            for (i, (a, b)) in a.iter().zip(b).enumerate() {
+                if let Some(diff) = first_difference(a, b, &format!("{path}[{i}]")) { return Some(diff); }
+            }
+            if a.len() != b.len() { return Some(format!("{path}[{}]", a.len().min(b.len()))); }
+        }
+        _ => return Some(path.into()),
+    }
+    None
+}
+
+fn unchanged_snapshot(before: &State, after: &State, operation: &str) -> Result<()> {
+    // Envelope metadata, raw serialization hashes and volatile bytes are not game values.
+    for key in ["version", "turn", "game_state", "active_player", "players", "map", "diagnostics"] {
+        let a = before.data.get(key).ok_or_else(|| format!("{operation}: missing previous {key}"))?;
+        let b = after.data.get(key).ok_or_else(|| format!("{operation}: missing {key}"))?;
+        if let Some(path) = first_difference(a, b, key) { return Err(format!("{operation}: snapshot changed at {path}")); }
+    }
+    Ok(())
+}
+
 fn player(state: &State, id: i64) -> Result<&Value> {
     let players = state.data["players"].as_array().ok_or("missing players")?;
     let mut matches = players.iter().filter(|p| p["id"].as_i64() == Some(id));
@@ -426,7 +508,7 @@ struct CityHealth { xy: (i64, i64), damage: i64, max_hp: i64 }
 
 struct Combat {
     types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value, events: Vec<Value>,
-    cities: Option<BTreeMap<UnitKey, CityHealth>>,
+    cities: BTreeMap<UnitKey, CityHealth>,
     city_changes: Vec<Value>,
 }
 
@@ -442,7 +524,7 @@ fn combat(state: &State) -> Result<Combat> {
     }
     let value = &state.data["diagnostics"]["combat"];
     if integer(value, "version")? != 1 { return Err("invalid combat version".into()); }
-    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(), cities: None, city_changes: Vec::new(),
+    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(), cities: BTreeMap::new(), city_changes: Vec::new(),
         event: value.get("last_event").ok_or("missing last combat event")?.clone(),
         events: value["events"].as_array().ok_or("missing ordered combat events")?.clone() };
     let mut ids = BTreeSet::new();
@@ -477,7 +559,8 @@ fn combat(state: &State) -> Result<Combat> {
             || result.units.insert(key, parsed).is_some() { return Err("invalid/duplicate/stuck combat unit".into()); }
     }
     if roots != result.units.keys().copied().collect() { return Err("combat/root living unit identities disagree".into()); }
-    if let Some(health) = state.data["diagnostics"].get("city_health") {
+    {
+        let health = state.data["diagnostics"].get("city_health").ok_or("missing diagnostics.city_health")?;
         if integer(health, "version")? != 1 || missing.keys().any(|path| path == "diagnostics.city_health"
             || path.starts_with("diagnostics.city_health.") || path.starts_with("diagnostics.city_health[")) {
             return Err("invalid/unavailable city health".into());
@@ -496,7 +579,7 @@ fn combat(state: &State) -> Result<Combat> {
             }
         }
         if roots.keys().ne(parsed.keys()) { return Err("city health/root living city identities disagree".into()); }
-        result.cities = Some(parsed);
+        result.cities = parsed;
         result.city_changes = health["changes"].as_array().ok_or("missing ordered city damage changes")?.clone();
         let mut last_turn = 0;
         for (index, change) in result.city_changes.iter().enumerate() {
@@ -649,6 +732,9 @@ fn turn_combat_effect(before: &Combat, after: &Combat, events: &[Value], player_
             if dead.contains(&key) {
                 if after.units.contains_key(&key) { return Err("lethal end-turn combat unit remains present".into()); }
             } else if combat_unit(after, key)?.damage != damage { return Err("end-turn combat damage does not match final unit state".into()); }
+        } else if key.0 == player_id {
+            let next = after.units.get(&key).ok_or_else(|| format!("end_turn: own unit {key:?} disappeared without combat event"))?;
+            if next.damage > prior.damage { return Err(format!("end_turn: own unit {key:?} damage increased without combat event")); }
         }
     }
     Ok(dead)
@@ -656,7 +742,6 @@ fn turn_combat_effect(before: &Combat, after: &Combat, events: &[Value], player_
 
 fn check_city_health(before: &Combat, after: &Combat, events: &[Value], player_id: i64, turn: i64, kind: &str) -> Result<()> {
     let end_turn = kind == "end_turn";
-    if before.cities.is_some() != after.cities.is_some() { return Err("city health availability changed".into()); }
     if !after.city_changes.starts_with(&before.city_changes) { return Err("city damage history was omitted/reordered/altered".into()); }
     let changes = &after.city_changes[before.city_changes.len()..];
     if changes.iter().any(|change| change["turn"].as_i64().is_none_or(|t| t < turn)) {
@@ -667,13 +752,13 @@ fn check_city_health(before: &Combat, after: &Combat, events: &[Value], player_i
             let participant = &event[side];
             if participant["kind"] == "city" && participant["player"].as_i64() == Some(player_id) {
                 let key = (player_id, integer(participant, "id")?);
-                if !before.cities.as_ref().is_some_and(|cities| cities.contains_key(&key)) {
+                if !before.cities.contains_key(&key) {
                     return Err("human city combat requires observed city health".into());
                 }
             }
         }
     }
-    let (Some(old), Some(new)) = (&before.cities, &after.cities) else { return Ok(()); };
+    let (old, new) = (&before.cities, &after.cities);
     for change in changes.iter().filter(|change| change["player"].as_i64() == Some(player_id)) {
         let key = (player_id, integer(change, "id")?);
         if !old.contains_key(&key) && (!new.contains_key(&key)
@@ -746,8 +831,8 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
             return Err("unexpected/stale combat event".into());
         }
         if kind == "attack" { dead.extend(combat_effect(before, after, action)?); }
-        else { dead.extend(turn_combat_effect(before, after, events, player_id)?); }
     }
+    if kind == "end_turn" { dead.extend(turn_combat_effect(before, after, events, player_id)?); }
     check_city_health(before, after, events, player_id, turn, kind)?;
     for (key, prior) in &before.units {
         // Other players can upgrade, disband or lose units during their own turns.
@@ -755,8 +840,10 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
         if let Some(next) = after.units.get(key) {
             if next.kind != prior.kind || next.max_hp != prior.max_hp { return Err("combat unit identity changed".into()); }
             let promotion_heal = action.is_some_and(|a| a.kind == "promote" && (a.player, a.unit) == *key);
-            if !matches!(kind, "attack" | "end_turn") && !promotion_heal && next.damage != prior.damage {
-                return Err("combat HP evidence changed without combat/healing action".into());
+            let attack_participant = action.is_some_and(|a| a.kind == "attack"
+                && (*key == (a.player, a.unit) || attack_target(&a.symbol).ok() == Some(*key)));
+            if kind != "end_turn" && !attack_participant && !promotion_heal && next.damage != prior.damage {
+                return Err(format!("{kind}: combat HP evidence changed without combat/healing action for unit {key:?}"));
             }
         } else if !dead.contains(key) && !action.is_some_and(|a| a.kind == "found" && (a.player, a.unit) == *key) {
             return Err("unit disappeared without verified combat death".into());
@@ -1037,6 +1124,7 @@ fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out:
     let path = out.join(&expected).canonicalize().map_err(|e| format!("snapshot {expected}: {e}"))?;
     if path.parent() != Some(out) { return Err("snapshot escapes the private run directory".into()); }
     let data = read_json(&path)?;
+    snapshot_shape(&data)?;
     if integer(&data, "version")? != 2 || integer(&data, "turn")? != r.turn
         || integer(&data, "active_player")? != r.active_player || r.turn < 0 || !(0..64).contains(&r.active_player) {
         return Err("snapshot version/turn/active_player disagrees with response".into());
@@ -1081,7 +1169,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
     }
     let pid = child.id();
-    let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")?;
+    let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")
+        .map_err(|e| format!("ready: {e}"))?;
     let mut observations = observation::load(out, "initial", observers, state.turn)?;
     let mut moved = BTreeMap::new();
     let mut research: BTreeSet<String> = BTreeSet::new();
@@ -1089,10 +1178,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut training: Vec<Training> = Vec::new();
     let mut building: Vec<Building> = Vec::new();
     let mut policy_tracking = false;
-    let mut combat_state = if actions.iter().any(|a| matches!(a.kind.as_str(), "attack" | "promote"))
-        || ["combat", "city_health"].iter().any(|key| state.data["diagnostics"].get(key).is_some()) {
-        Some(combat(&state)?)
-    } else { None };
+    let mut combat_state = combat(&state).map_err(|e| format!("ready diagnostics: {e}"))?;
     let mut dead = BTreeSet::new();
     let mut promoted = BTreeMap::new();
     for action in actions {
@@ -1108,7 +1194,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             return Err(format!("action {} does not match current turn/player/phase", action.id));
         }
         if action.phase == "human_active" { active_human(&state, action.player)?; }
-        if let Some(combat) = &combat_state {
+        {
+            let combat = &combat_state;
             if matches!(action.kind.as_str(), "attack" | "promote") {
                 let actor = combat_unit(combat, (action.player, action.unit))?;
                 if action.kind == "attack" {
@@ -1202,7 +1289,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 action.player, id, action.kind, action.x, action.y, action.symbol)
         } else { action.line.clone() };
         send(&mut input, log_file, &format!("1 {line}"), deadline)?;
-        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)?;
+        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)
+            .map_err(|e| format!("{} {}: {e}", action.kind, action.id))?;
+        if action.kind == "checkpoint" { unchanged_snapshot(&state, &next, "checkpoint")?; }
         let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn)?;
         if action.kind == "checkpoint" && next_observations != observations {
             return Err("checkpoint changed player observations".into());
@@ -1210,15 +1299,10 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
             return Err(format!("action {} produced wrong turn/player", action.id));
         }
-        if combat_state.is_none() && ["combat", "city_health"].iter().any(|key| next.data["diagnostics"].get(key).is_some()) {
-            return Err("combat diagnostics appeared without an initial observation".into());
-        }
-        if let Some(before) = &combat_state {
-            let after = combat(&next)?;
-            check_combat(before, &after, Some(action), state.turn, state.player, &mut dead, &mut promoted)?;
-            moved.retain(|key, _| !dead.contains(key));
-            combat_state = Some(after);
-        }
+        let after = combat(&next).map_err(|e| format!("{} diagnostics: {e}", action.kind))?;
+        check_combat(&combat_state, &after, Some(action), state.turn, state.player, &mut dead, &mut promoted)?;
+        moved.retain(|key, _| !dead.contains(key));
+        combat_state = after;
         if let Some(before_cities) = before_cities {
             let units = player(&next, action.player)?["units"].as_array().ok_or("missing units after found")?;
             for unit in units {
@@ -1316,14 +1400,13 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let close_id = actions.len() as u64 + 1;
     send(&mut input, log_file, &format!("1 {close_id} close"), deadline)?;
     drop(input);
-    let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
+    let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)
+        .map_err(|e| format!("close: {e}"))?;
+    unchanged_snapshot(&state, &closed, "close")?;
     if observation::load(out, "final", observers, closed.turn)? != observations {
         return Err("close changed player observations".into());
     }
-    if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
-    if let Some(before) = &combat_state {
-        check_combat(before, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
-    }
+    check_combat(&combat_state, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
     for symbol in research {
         check_progress(research_progress(&state, state.player, &symbol)?, research_progress(&closed, state.player, &symbol)?, false)?;
     }
