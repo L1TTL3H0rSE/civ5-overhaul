@@ -126,10 +126,23 @@
 ## Следующие задачи: конвейер
 
 Очередь — `stand/pipeline_queue.json` (пачка 1: P3.4 x64-инвентаризация, P3.5 остальные методы Database, P3.6
-Localization; полные разделы в `civ5-plan.md`). Запуск: `python stand/pipeline.py` (dry-run: `--dry-run`).
+Localization; полные разделы в `civ5-plan.md`). Запуск: `python -u stand/pipeline.py` (dry-run: `--dry-run`).
 Драйвер: Codex реализует на `codex/<id>` → независимый Codex-ревьюер в `../civ5-review-<id>` пишет
 `host/work/pipeline/<id>/review.md` с `VERDICT:` → при PASS драйвер делает ff-merge и push → следующая; стоп после
 3 слитых задач (ревью Fable) или по стоп-сигналу (см. план, «Конвейер»). Состояние — `host/work/pipeline/state.json`.
+
+**Состояние на 8 октября 21:05 (конвейер остановлен владельцем для правок плана).** `main` = `origin/main` —
+законченное состояние: P3.0–P3.3 слиты, конвейер и очередь на месте. P3.4 **не слита**: ветка
+`codex/P3.4` = `origin/codex/P3.4` = `01c37f4`. Что на ней: инвентаризация выполнена (x86 174/174 TU, 0 нерешённых;
+x64 172/174 TU, два падения на `min`/`max` с `size_t` — `CvEspionageClasses.cpp:7833`, `CvTacticalAI.cpp:9395`;
+**485 нерешённых символов**: Database 46 (18 покрыты `db_x64.cpp`), Localization 16, FireWorks 76, lua51 42, CRT 0,
+прочее 305; ICv 432 объявлено / 93 реализовано хостом / 204 вызываются без реализации). Три независимых ревью —
+`stand/evidence/reviews/P3.4-review-{1,2,3}.md`: (1) манифест входов не покрывал `.inc`/`.h` → исправлено
+(`6a50051`); (2) хеш `x64_inventory.py` в evidence не совпадал с коммитом → gate `source_provenance` + перегон из
+чистого checkout'а (`0399803`, `3b7d2bf`); (3) парсер lld молча терял `<root>`-символы (экспорты/startup) —
+исправление начато в `01c37f4` (код + тесты), **evidence/REPORT ещё не перевыпущены**, цикл прерван остановкой.
+Возобновление: убрать `P3.4` из `host/work/pipeline/state.json` (или удалить файл), `python -u stand/pipeline.py`
+— драйвер увидит ветку, пустит свежее ревью; при FAIL один цикл исправления.
 
 ## Правила, которые остаются в силе
 
