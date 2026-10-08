@@ -6,7 +6,25 @@ Reason CvWorldBuilderMapLoader.cpp hunk 2: retain open-source terrain/coast vali
 Reason CvWorldBuilderMapLoader.cpp hunk 3: exclude the remaining WorldBuilder operations and eager preview sg_kTempMap from x64.
 Reason CvWorldBuilderMapLoader.cpp hunk 4: close the x64 WorldBuilder exclusion; the x86 source path is unchanged.
 Reason CvGameCoreDLL.cpp hunk: omit optional closed PDB preloading in x64 DllMain; host-side diagnostics remain active and simulation has no read-back.
+Reason CvBuildingClasses.cpp hunk: the pinned Buildings table lacks the unused TradeRouteInvulnerable flag; x64 preserves its public constructor default false and reads real data if the column exists.
 
+diff --git a/CvGameCoreDLL_Expansion2/CvBuildingClasses.cpp b/CvGameCoreDLL_Expansion2/CvBuildingClasses.cpp
+index 5c685d6..ae6efb6 100644
+--- a/CvGameCoreDLL_Expansion2/CvBuildingClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvBuildingClasses.cpp
+@@ -866,7 +866,11 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
+ 	szTextVal = kResults.GetText("FreeBuildingThisCity");
+ 	m_iFreeBuildingThisCity = GC.getInfoTypeForString(szTextVal, true);
+ 
+-	m_bTradeRouteInvulnerable = kResults.GetBool("TradeRouteInvulnerable");
++#ifdef CIV5_HOST_X64
++	// Absent from the pinned DB and no getter callers; preserve the constructor's false default.
++	if (kResults.HasColumn("TradeRouteInvulnerable"))
++#endif
++		m_bTradeRouteInvulnerable = kResults.GetBool("TradeRouteInvulnerable");
+ 	m_iTRSpeedBoost = kResults.GetInt("TRSpeedBoost");
+ 	m_iTRVisionBoost = kResults.GetInt("TRVisionBoost");
+ 	m_iTRTurnModGlobal = kResults.GetInt("TRTurnModGlobal");
 diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
 index 691b0dc..ad5add3 100644
 --- a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp

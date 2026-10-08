@@ -74,5 +74,22 @@
     "data": "CitySpecializations.Subtype (INTEGER); values include 0, 1 and NULL",
     "resolution": "Fold ASCII column identifiers in the shared named getter/HasColumn cache. Localization tag VALUES remain BINARY and unchanged. Missing numeric columns still refuse.",
     "test": "SELECT 9 AS Subtype; GetInt(SubType)==9, HasColumn(SUBTYPE), GetText(subtype)==9"
+  },
+  "optional_building_flag": {
+    "column": "TradeRouteInvulnerable",
+    "table": "Buildings",
+    "columns": 294,
+    "rows": 284,
+    "column_present": false,
+    "source_references": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.h:155:\tbool IsTradeRouteInvulnerable() const;",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.h:752:\tbool m_bTradeRouteInvulnerable;",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.cpp:54:\tm_bTradeRouteInvulnerable(false),",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.cpp:873:\t\tm_bTradeRouteInvulnerable = kResults.GetBool(\"TradeRouteInvulnerable\");",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.cpp:2206:bool CvBuildingEntry::IsTradeRouteInvulnerable() const",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvBuildingClasses.cpp:2208:\treturn m_bTradeRouteInvulnerable;"
+    ],
+    "resolution": "x64-only HasColumn guard preserves the explicit constructor false default; reads real data if present. Getter has declaration/definition only, no core callers. Other missing numeric/bool columns still abort.",
+    "scope": "Pinned DB and VP 5.4.6; not a generic missing-column fallback."
   }
 }
