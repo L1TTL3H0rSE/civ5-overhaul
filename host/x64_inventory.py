@@ -93,7 +93,13 @@ def undecorate(symbol, name_only=False):
     return re.sub(r'@\d+$', '', symbol.removeprefix('_')) if symbol.startswith('_') else symbol
 
 
-def group_for(name, owners):
+def signature_key(demangled):
+    # x86/x64 calling convention and pointer annotations are not ownership.
+    value = re.sub(r'\b(__cdecl|__thiscall|__stdcall|__fastcall|__ptr64)\b', '', demangled)
+    return re.sub(r'\s+', '', value)
+
+
+def group_for(name, owners, demangled=None):
     if name.startswith('Database::'):
         return 'Database'
     if name.startswith('Localization::'):
@@ -103,7 +109,10 @@ def group_for(name, owners):
     if name.startswith('std::') or name in owners.get('CRT', set()):
         return 'CRT'
     if name in owners.get('FireWorks', set()):
-        return 'FireWorks'
+        # A qualified member belongs to its declaring class. Global overloaded
+        # operators need their full signature: VP defines its own stream operators.
+        if not name.startswith('operator') or signature_key(demangled or name) in owners.get('FireWorks_signatures', set()):
+            return 'FireWorks'
     return 'other'
 
 
@@ -116,7 +125,7 @@ def validate_symbols(rows, owners, path='$.symbols'):
             raise ValueError(f'{path}[{i}].symbol: duplicate {raw}')
         seen.add(raw)
         expected = dict(demangled=undecorate(raw), name=undecorate(raw, True))
-        expected['group'] = group_for(expected['name'], owners)
+        expected['group'] = group_for(expected['name'], owners, expected['demangled'])
         for key, value in expected.items():
             if row.get(key) != value:
                 raise ValueError(f'{path}[{i}].{key}: {row.get(key)!r} != {value!r}')
@@ -423,10 +432,12 @@ class Inventory:
         return sorted(set(re.findall(r'^(\S+) [A-Za-z?] (?:[0-9a-fA-F-]+)(?: .*)?$', log, re.M)))
 
     def owners(self):
-        owners = dict(FireWorks=set(), CRT=set())
+        owners = dict(FireWorks=set(), FireWorks_signatures=set(), CRT=set())
         for path in self.config['LIBS']:
             if path.startswith('FirePlace/'):
-                owners['FireWorks'].update(undecorate(s, True) for s in self.defined(self.vp / path, Path(path).stem + '-symbols'))
+                symbols = self.defined(self.vp / path, Path(path).stem + '-symbols')
+                owners['FireWorks'].update(undecorate(s, True) for s in symbols)
+                owners['FireWorks_signatures'].update(signature_key(undecorate(s)) for s in symbols)
         for name in ('msvcrt', 'msvcprt'):
             owners['CRT'].update(undecorate(s, True) for s in self.defined(self.vc / 'lib/amd64' / (name + '.lib'), name + '-symbols'))
         write_json(self.out / 'owners.json', {g: sorted(v) for g, v in owners.items()})
@@ -446,7 +457,7 @@ class Inventory:
         for symbol, display in zip(raw['unresolved'], human['unresolved']):
             full_name = undecorate(symbol, True)
             rows.append(dict(symbol=symbol, demangled=undecorate(symbol), name=full_name,
-                             lld_demangled=display, group=group_for(full_name, owners)))
+                             lld_demangled=display, group=group_for(full_name, owners, undecorate(symbol))))
         rows.sort(key=lambda row: row['symbol'])
         validate_symbols(rows, owners)
         return rows

@@ -49,6 +49,13 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual('CRT', inventory.group_for('malloc', owners))
         self.assertEqual('lua51', inventory.group_for('luaL_loadbuffer', owners))
 
+    def test_global_stream_operator_does_not_steal_missing_vp_definition(self):
+        library = 'FDataStream & __cdecl operator<<(FDataStream &, int)'
+        owners = {'FireWorks': {'operator<<'}, 'FireWorks_signatures': {inventory.signature_key(library)}}
+        self.assertEqual('FireWorks', inventory.group_for('operator<<', owners, library))
+        self.assertEqual('other', inventory.group_for('operator<<', owners,
+                         'FDataStream & __cdecl operator<<(FDataStream &, CvCityEspionage const &)'))
+
     def test_lld_list_beyond_default_twenty_errors(self):
         names = [f'?symbol{i}' for i in range(57)]
         log = '\n'.join(f'lld-link: error: undefined symbol: {s}\n>>> referenced by file.obj' for s in names)
