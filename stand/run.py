@@ -462,6 +462,58 @@ def validate_combat(snapshot):
     return combat
 
 
+def validate_city_damage(change):
+    exact_keys(change, 'seq turn player id old_damage new_damage observed_damage', 'city damage change')
+    if (any(type(change[k]) is not int or change[k] < 0 for k in change)
+            or change['seq'] == 0 or change['player'] >= 64):
+        raise Refused('city damage change requires a concrete sequence, context, identity and observed damage')
+
+
+def validate_city_health(snapshot):
+    """Read-only health feedback must cover every living city without invented default HP."""
+    health = snapdiff.get_path(snapshot, 'diagnostics.city_health')
+    exact_keys(health, 'version cities changes', 'diagnostics.city_health')
+    if type(health['version']) is not int or health['version'] != 1 or not isinstance(health['cities'], list):
+        raise Refused('city health requires version 1 and a city list')
+    cities = {}
+    for city in health['cities']:
+        exact_keys(city, 'player id damage max_hp', 'city health')
+        if (any(type(city[k]) is not int for k in ('player', 'id', 'damage', 'max_hp'))
+                or not 0 <= city['player'] < 64 or city['id'] < 0 or city['max_hp'] <= 0
+                or not 0 <= city['damage'] < city['max_hp'] or (city['player'], city['id']) in cities):
+            raise Refused('city health has missing, invalid or duplicate identity/HP')
+        cities[city['player'], city['id']] = city
+    players = snapshot.get('players')
+    if not isinstance(players, list):
+        raise Refused('city health requires root player/city lists')
+    roots, ids = set(), set()
+    for player in players:
+        if (not isinstance(player, dict) or type(player.get('id')) is not int or not 0 <= player['id'] < 64
+                or player['id'] in ids):
+            raise Refused('city health root players have invalid or duplicate identity')
+        ids.add(player['id'])
+        roots.update((player['id'], identity) for identity in player_entities(snapshot, player['id'], 'cities'))
+    if roots != cities.keys():
+        raise Refused('city health coverage does not match living root cities')
+    if not isinstance(health['changes'], list):
+        raise Refused('city health requires its complete damage change history')
+    turn = -1
+    for seq, change in enumerate(health['changes'], 1):
+        validate_city_damage(change)
+        if change['seq'] != seq or change['turn'] < turn:
+            raise Refused('city damage history omitted or reordered a callback')
+        turn = change['turn']
+    observed = snapdiff.get_path(snapshot, 'diagnostics.coverage.observed')
+    missing = snapdiff.get_path(snapshot, 'diagnostics.coverage.missing')
+    if (not isinstance(observed, list) or any(not isinstance(k, str) for k in observed)
+            or 'diagnostics.city_health' not in observed or not isinstance(missing, dict)
+            or any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in missing.items())):
+        raise Refused('city health requires explicit observed/missing coverage')
+    if any(k in ('diagnostics', 'diagnostics.city_health') or k.startswith('diagnostics.city_health.') for k in missing):
+        raise Refused('city health has a declared coverage gap')
+    return health
+
+
 def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     """Bounded city smoke: real state changes, not merely accepted commands or equal repeats."""
     checkpoints = {c['params']['name']: c['turn'] for c in exp['actions'] if c['type'] == 'checkpoint'}
@@ -835,8 +887,23 @@ def read_combat_events(run_dir):
     return events
 
 
+def read_city_damage(run_dir):
+    with open(os.path.join(run_dir, 'city_damage.jsonl'), encoding='utf-8') as f:
+        lines = list(f)
+    if any(not line.endswith('\n') for line in lines):
+        raise Refused('truncated city damage journal entry')
+    changes = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
+    turn = -1
+    for seq, change in enumerate(changes, 1):
+        validate_city_damage(change)
+        if change['seq'] != seq or change['turn'] < turn:
+            raise Refused('city damage journal omitted or reordered a callback')
+        turn = change['turn']
+    return changes
+
+
 def check_combat_turn(before, after):
-    """Reconcile human units across one turn's observed combat, including every hit before a death."""
+    """Reconcile human units/cities across one turn's observed combat, including every hit before a death."""
     old, new = validate_combat(before), validate_combat(after)
     if after['turn'] != before['turn'] + 1 or after['active_player'] != before['active_player']:
         raise Refused('combat turn requires consecutive boundaries for the same human player')
@@ -876,6 +943,59 @@ def check_combat_turn(before, after):
                 or root['type'] != before_roots[identity]['type']
                 or (root['damage'] != damage if hit else root['damage'] > damage)):
             raise Refused('combat turn lost a survivor or disagrees with its observed damage/experience')
+    if (any(event[side]['kind'] == 'city' and event[side]['player'] == player
+            for event in events for side in ('attacker', 'defender'))
+            or any('city_health' in state.get('diagnostics', {}) for state in (before, after))):
+        old_health, new_health = (validate_city_health(state) for state in (before, after))
+        if new_health['changes'][:len(old_health['changes'])] != old_health['changes']:
+            raise Refused('city combat turn rewrote its earlier damage callbacks')
+        changes = new_health['changes'][len(old_health['changes']):]
+        if any(not before['turn'] <= c['turn'] <= after['turn'] for c in changes):
+            raise Refused('city damage callback has the wrong turn boundary')
+        old_cities = {c['id']: c for c in old_health['cities'] if c['player'] == player}
+        new_cities = {c['id']: c for c in new_health['cities'] if c['player'] == player}
+        if any(c['player'] == player and c['id'] not in old_cities for c in changes):
+            raise Refused('city damage callback references an unobserved human city')
+        if any(event[side]['id'] not in old_cities for event in events for side in ('attacker', 'defender')
+               if event[side]['kind'] == 'city' and event[side]['player'] == player):
+            raise Refused('city combat references an unobserved human city')
+        for city in old_cities.values():
+            damage = city['damage']
+            city_changes = [c for c in changes if (c['player'], c['id']) == (player, city['id'])]
+            for change in city_changes:
+                if change['observed_damage'] != change['old_damage'] or change['old_damage'] != damage:
+                    raise Refused('city damage callback does not continue the observed HP chain')
+                damage = change['new_damage']
+            matched, next_change = set(), 0
+            for event in events:
+                for side, incoming in (('attacker', 'defender_inflicts'), ('defender', 'attacker_inflicts')):
+                    if event[side] != dict(kind='city', player=player, id=city['id']):
+                        continue
+                    observed = event[side + '_before_damage']
+                    if type(observed) is not int or event['turn'] != before['turn']:
+                        raise Refused('city combat lacks consistent observed damage before every hit')
+                    if side == 'attacker' and event['ranged']:
+                        if event['defender_inflicts'] != 0:
+                            raise Refused('ranged city combat unexpectedly retaliated')
+                        if observed not in [city['damage']] + [c['new_damage'] for c in city_changes]:
+                            raise Refused('ranged city attacker has unobserved starting damage')
+                        continue
+                    if observed + event[incoming] != event[side + '_final_damage']:
+                        raise Refused('city combat callback damage does not account for the observed hit')
+                    if event[incoming] == 0:
+                        continue
+                    found = next((i for i in range(next_change, len(city_changes))
+                                  if (city_changes[i]['turn'], city_changes[i]['old_damage'], city_changes[i]['new_damage'])
+                                  == (event['turn'], observed, event[side + '_final_damage'])), None)
+                    if found is None:
+                        raise Refused('city combat hit lacks its actual damage-change callback')
+                    matched.add(found)
+                    next_change = found + 1
+            if any(c['new_damage'] > c['old_damage'] and i not in matched for i, c in enumerate(city_changes)):
+                raise Refused('city damage increased without a matching combat callback')
+            retained = new_cities.get(city['id'])
+            if retained is None or retained['damage'] != damage:
+                raise Refused('city combat lost an owned city or disagrees with its resolved health')
 
 
 def check_combat_effects(run_dir, exp, *, promotion_heal):
@@ -884,6 +1004,19 @@ def check_combat_effects(run_dir, exp, *, promotion_heal):
     snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
                  for name in ('initial', *checkpoints, 'final')}
     combat = {name: validate_combat(snapshot) for name, snapshot in snapshots.items()}
+    if any('city_health' in snapshot.get('diagnostics', {}) for snapshot in snapshots.values()):
+        city_changes = read_city_damage(run_dir)
+        previous_count = 0
+        for name, snapshot in snapshots.items():
+            health = validate_city_health(snapshot)
+            count = len(health['changes'])
+            if (health['changes'] != city_changes[:count] or count < previous_count
+                    or count and city_changes[count - 1]['turn'] > snapshot['turn']
+                    or count < len(city_changes) and city_changes[count]['turn'] < snapshot['turn']):
+                raise Refused(f'{name}: city damage history disagrees with its chronological journal prefix')
+            previous_count = count
+        if previous_count != len(city_changes):
+            raise Refused('final city damage history omits a journal entry')
     metadata = combat['initial']['promotion_types']
     if any(value['promotion_types'] != metadata for value in combat.values()):
         raise Refused('combat promotion metadata changed')
@@ -1062,19 +1195,25 @@ def check_experiment_run(run_dir, exp):
         except (OSError, ValueError, AttributeError) as e:
             problems.append(f'{name}: {e}')
     if exp['name'] in ('tiny_map_city_five_turns', 'tiny_map_policy_completion',
-                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm', 'tiny_map_combat_promotion'):
+                       'tiny_map_policy_completion_plot_init', 'tiny_map_worker_farm', 'tiny_map_combat_promotion',
+                       'tiny_hill_two_city_fifty_turns'):
         try:
-            policy = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
-            fighting = exp['name'] == 'tiny_map_combat_promotion'
+            development = exp['name'] == 'tiny_hill_two_city_fifty_turns'
+            policy = development or exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
+            fighting = development or exp['name'] == 'tiny_map_combat_promotion'
             worker = fighting or exp['name'] == 'tiny_map_worker_farm'
-            check_city_effects(run_dir, exp, turns=30 if fighting else 29 if policy else 27 if worker else 5,
+            check_city_effects(run_dir, exp, turns=50 if development else 30 if fighting else 29 if policy else 27 if worker else 5,
                                require_completed=policy or worker)
+            if development:
+                if len([c for c in exp['actions'] if c['type'] == 'found']) != 2:
+                    raise Refused('P2.5 development fixture requires exactly two observed foundings')
+                validate_city_health(snapdiff.load(os.path.join(run_dir, 'snap_final.json')))
             if policy:
                 check_policy_effects(run_dir, exp)
             if worker:
                 check_worker_effects(run_dir, exp, yield_delta=(1, 0, 0))
             if fighting:
-                if len([c for c in exp['actions'] if c['type'] == 'promote']) != 1:
+                if not development and len([c for c in exp['actions'] if c['type'] == 'promote']) != 1:
                     raise Refused('P2.4 combat fixture requires exactly one earned promotion')
                 check_combat_effects(run_dir, exp, promotion_heal=10)
             if exp.get('intro_greeting', 'reject') != 'close':
@@ -1084,7 +1223,7 @@ def check_experiment_run(run_dir, exp):
             if any(not line.endswith('\n') for line in lines):
                 raise Refused('truncated greeting event')
             events = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
-            expected = [dict(seq=1, turn=2, phase='engine_callback', type='intro_greeting',
+            expected = [dict(seq=1, turn=3 if development else 2, phase='engine_callback', type='intro_greeting',
                              **{'from': 1}, state=0, animation=1, data=-1, action='close')]
             difference = snapdiff.first_diff(events, expected)
             if difference:
@@ -1423,23 +1562,28 @@ def compare_snapshots(run_dirs, expected_names=(), first_diffs=None, *, expected
 
 
 def compare_combat_journals(run_dirs, first_diffs=None):
-    """Compare every combat callback, including earlier AI events absent from final snapshots."""
-    problems, base = [], None
-    for directory in run_dirs:
-        try:
-            events = read_combat_events(directory)
-            if base is None:
-                base = events
-            else:
-                difference = snapdiff.first_diff(base, events)
-                if difference:
-                    problems.append(f'combat.jsonl run 1 vs {os.path.basename(directory)}: ' + snapdiff.describe(difference))
-                    for path in (run_dirs[0], directory):
-                        keep_first_diff(first_diffs, path, 'combat_repeatability', 'combat.jsonl', difference)
-        except (OSError, ValueError, Refused) as error:
-            problems.append(f'combat.jsonl in {directory}: {error}')
-            keep_first_diff(first_diffs, directory, 'combat_repeatability', 'combat.jsonl',
-                            ('<file>', 'missing or invalid journal', 'complete ordered combat journal'), str(error))
+    """Compare every combat and observed city damage callback, including earlier AI events."""
+    problems = []
+    journals = [('combat.jsonl', read_combat_events)]
+    if any(os.path.isfile(os.path.join(d, 'city_damage.jsonl')) for d in run_dirs):
+        journals.append(('city_damage.jsonl', read_city_damage))
+    for name, read in journals:
+        base = None
+        for directory in run_dirs:
+            try:
+                events = read(directory)
+                if base is None:
+                    base = events
+                else:
+                    difference = snapdiff.first_diff(base, events)
+                    if difference:
+                        problems.append(f'{name} run 1 vs {os.path.basename(directory)}: ' + snapdiff.describe(difference))
+                        for path in (run_dirs[0], directory):
+                            keep_first_diff(first_diffs, path, 'combat_repeatability', name, difference)
+            except (OSError, ValueError, Refused) as error:
+                problems.append(f'{name} in {directory}: {error}')
+                keep_first_diff(first_diffs, directory, 'combat_repeatability', name,
+                                ('<file>', 'missing or invalid journal', 'complete ordered journal'), str(error))
     return problems
 
 

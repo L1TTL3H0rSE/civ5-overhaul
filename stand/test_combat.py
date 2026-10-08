@@ -242,6 +242,115 @@ class CombatRunner(unittest.TestCase):
         with self.assertRaises(run.Refused):
             run.check_combat_turn(before, survivor)
 
+    def city_turn(self):
+        """Synthetic city: heal30->20, hits20->35->45, then observed healing45->36 and population growth."""
+        before = snapdiff.load(self.directory / 'snap_before_attack.json')
+        for player in before['players']:
+            player['cities'] = []
+        before['players'][0]['cities'] = [dict(id=42, x=3, y=3, pop=1)]
+        before['diagnostics']['city_health'] = dict(version=1, cities=[dict(player=0, id=42, damage=30, max_hp=200)], changes=[])
+        before['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
+        after = copy.deepcopy(before)
+        after['turn'] = 1
+        after['diagnostics']['city_health']['cities'][0].update(damage=36, max_hp=208)
+        after['diagnostics']['city_health']['changes'] = [
+            dict(seq=seq, turn=turn, player=0, id=42, old_damage=old, new_damage=new, observed_damage=old)
+            for seq, (turn, old, new) in enumerate([(0, 30, 20), (0, 20, 35), (0, 35, 45), (1, 45, 36)], 1)]
+        event = run.read_combat_events(self.directory)[0]
+        event.update(attacker=dict(kind='unit', player=63, id=1012), defender=dict(kind='city', player=0, id=42),
+                     plot=dict(x=3, y=3), attacker_before_damage=0, defender_before_damage=20,
+                     attacker_inflicts=15, defender_inflicts=0, attacker_final_damage=0, defender_final_damage=35,
+                     ranged=True, defender_retaliates=False)
+        second = dict(event, seq=2, defender_before_damage=35, attacker_inflicts=10, defender_final_damage=45)
+        after['diagnostics']['combat'].update(events=[event, second], last_event=second)
+        return before, after
+
+    def test_city_health_requires_all_living_cities_complete_hp_and_observed_coverage(self):
+        before, _ = self.city_turn()
+        run.validate_city_health(before)
+        changes = [lambda s: s['diagnostics'].pop('city_health'),
+                   lambda s: s['diagnostics']['city_health'].pop('changes'),
+                   lambda s: s['diagnostics']['city_health'].update(version=True),
+                   lambda s: s['diagnostics']['city_health'].update(cities=[]),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].pop('damage'),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=None),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=True),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=-1),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(max_hp=0),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(player=1),
+                   lambda s: s['diagnostics']['city_health']['cities'].append(dict(s['diagnostics']['city_health']['cities'][0])),
+                   lambda s: s['players'][0]['cities'].clear(),
+                   lambda s: s['diagnostics']['coverage']['observed'].remove('diagnostics.city_health'),
+                   lambda s: s['diagnostics']['coverage']['missing'].update({'diagnostics.city_health.cities': 'unavailable'})]
+        for mutate in changes:
+            state = copy.deepcopy(before)
+            mutate(state)
+            with self.assertRaises(run.Refused):
+                run.validate_city_health(state)
+
+    def test_human_city_turn_requires_actual_pre_hit_damage_full_chain_and_resolved_hp(self):
+        before, after = self.city_turn()
+        run.check_combat_turn(before, after)
+        changes = [lambda s: s['diagnostics'].pop('city_health'),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=0),
+                   lambda s: s['diagnostics']['city_health']['cities'][0].update(damage=30),
+                   lambda s: s['diagnostics']['city_health']['changes'].pop(),
+                   lambda s: s['diagnostics']['city_health']['changes'][1].update(observed_damage=0),
+                   lambda s: s['diagnostics']['city_health']['changes'][3].update(new_damage=35),
+                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_before_damage=None),
+                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_before_damage=31),
+                   lambda s: s['diagnostics']['combat']['events'][0].update(defender_final_damage=34),
+                   lambda s: s['diagnostics']['combat']['events'][1].update(defender_before_damage=34),
+                   lambda s: s['diagnostics']['combat']['events'][1]['defender'].update(id=43),
+                   lambda s: s['diagnostics']['combat'].update(events=[], last_event=None)]
+        for mutate in changes:
+            state = copy.deepcopy(after)
+            mutate(state)
+            with self.assertRaises(run.Refused):
+                run.check_combat_turn(before, state)
+        del before['diagnostics']['city_health']
+        with self.assertRaises(run.Refused):
+            run.check_combat_turn(before, after)
+
+    def test_city_damage_journal_is_complete_strict_and_part_of_repeatability(self):
+        _, after = self.city_turn()
+        changes = after['diagnostics']['city_health']['changes']
+        write_lines(self.directory / 'city_damage.jsonl', changes)
+        self.assertEqual(run.read_city_damage(self.directory), changes)
+        with tempfile.TemporaryDirectory(prefix='city-damage-other-') as other:
+            write_lines(Path(other, 'combat.jsonl'), run.read_combat_events(self.directory))
+            write_lines(Path(other, 'city_damage.jsonl'), changes)
+            self.assertEqual(run.compare_combat_journals([self.directory, other]), [])
+            write_lines(Path(other, 'city_damage.jsonl'), changes[:-1])
+            self.assertTrue(run.compare_combat_journals([self.directory, other]))
+            Path(other, 'city_damage.jsonl').unlink()
+            self.assertTrue(run.compare_combat_journals([self.directory, other]))
+        path = self.directory / 'city_damage.jsonl'
+        original = path.read_text()
+        for data in (original.rstrip('\n'), original + original):
+            path.write_text(data)
+            with self.assertRaises(run.Refused):
+                run.read_city_damage(self.directory)
+
+    def test_checkpoint_city_change_history_cannot_omit_a_journal_entry(self):
+        for path in self.directory.glob('snap_*.json'):
+            state = snapdiff.load(path)
+            for player in state['players']:
+                player['cities'] = []
+            state['diagnostics']['city_health'] = dict(version=1, cities=[], changes=[])
+            state['diagnostics']['coverage']['observed'].append('diagnostics.city_health')
+            write(path, state)
+        write_lines(self.directory / 'city_damage.jsonl', [])
+        self.effects()
+        change = dict(seq=1, turn=0, player=0, id=42, old_damage=10, new_damage=0, observed_damage=10)
+        write_lines(self.directory / 'city_damage.jsonl', [change])
+        with self.assertRaisesRegex(run.Refused, 'final city damage history omits'):
+            self.effects()
+        write_lines(self.directory / 'city_damage.jsonl', [])
+        self.change('after_promote', lambda s: s['diagnostics']['city_health'].update(changes=[change]))
+        with self.assertRaisesRegex(run.Refused, 'city damage history disagrees'):
+            self.effects()
+
     def test_attack_requires_its_own_melee_event_and_consistent_damage(self):
         cases = [lambda e: e['attacker'].update(id=1003), lambda e: e['defender'].update(id=1013),
                  lambda e: e['defender'].update(kind='city'), lambda e: e['plot'].update(x=4),

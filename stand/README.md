@@ -346,6 +346,46 @@ and preserve all earlier ownership at every checkpoint. The historical P2.2 fixt
 exactly one Tradition opening. Synthetic multi-branch checks run with
 `python -m unittest stand.test_policy.MultiplePolicyEffects -v`.
 
+## Fifty-turn development (P2.5)
+
+`tiny_hill_two_city_fifty_turns.json` pins a separate 16x10 map, with hills only at the two starting
+capital plots (3,3) and (12,6). Its SHA256 is
+`a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19`; the seed, database/localization
+pins and explicit plot-init DLL match the prior fixtures. Older flat-map scripts remain unchanged.
+The fixed 279-command sequence comes from a completed probe:
+
+- Capital Monument completes at turn 13; Worker 1020 appears at 29 and completes the Farm at 36.
+- Tradition opens at 26 and Honor at 41; all later research and production choices are explicit.
+- Settler 1030 appears at 43 and founds city 1032 at (7,3) on turn 45, then is consumed.
+- Warrior 1002 kills Barbarian 1017 on turn 45, wounds city-attacking Barbarian 1033 on turn 47,
+  and earns Shock I on turn 48. The second defensive hit is not reported as a kill.
+- Both cities persist at turn 50. The new city's selected Monument has progress100 625; the
+  capital's Granary and Bronze Working remain selected and progressing. The hills greeting occurs
+  on turn 3; the older flat-map fixtures retain their turn-2 greeting requirement.
+
+`diagnostics.city_health` version 1 covers every living city with `player`, `id`, `damage`, and
+`max_hp`, plus the complete ordered `changes` callback history. `city_damage.jsonl` contains the same
+records: `seq`, `turn`, `player`, `id`, `old_damage`, `new_damage`, and actual `observed_damage` at the
+callback. Human-city damage must follow this exact chain; each damaging change must match combat,
+and healing must have its own observed callback. No healing amount or absent HP is inferred.
+Maximum HP may change with population. In the verified trajectory, the new city takes 38 damage,
+then heals through 29, 20, 11 and 2. Every snapshot history must match its full journal prefix;
+both callback journals participate in repeatability and observer comparisons.
+
+```powershell
+python -m unittest stand.test_multi_city.MultipleCityRunner stand.test_combat.CombatRunner -v
+$env:CIV5_DEVELOPMENT_REAL = '1'
+$env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_multi_city.RealDevelopment -v
+```
+
+The three real methods cover three fresh batch runs plus three fresh sessions, a continued rejection
+session including second-city identity/routing, and full-versus-final-only observation. They reuse the
+existing `CIV5_SESSION_*` inputs and select this fixture's separately pinned map. The earlier probe
+`test-session-hill-development-extended.4` remains failed evidence: production in city 1032 regressed
+from 500 to 125 at turn 50. The later fixed defense avoids that regression; the checker was not relaxed.
+Original-client conformance remains `NOT_CHECKED` without original-client reference evidence.
+
 ## Artifacts
 
 The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize
