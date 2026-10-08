@@ -124,7 +124,7 @@ def main(argv=None):
         for name, objects, flags in [
             ('r1_sqlite', [out / 'sqlite3.obj'], ['/DLL', '/include:_DllMainCRTStartup']),
             ('CvGameCore_Expansion2', dll_objects, ['/DLL', '/include:_DllMainCRTStartup', '/DEF:' + str(vp / config['DEF_FILE'])]),
-            ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE'])]:
+            ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE', '/EXPORT:r1_record'])]:
             extension = '.dll' if '/DLL' in flags else '.exe'
             link = [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/DEBUG', '/OPT:REF', '/OPT:ICF',
                     '/NODEFAULTLIB:msvcrt.lib', '/NODEFAULTLIB:msvcprt.lib',

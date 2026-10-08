@@ -67,7 +67,7 @@ bool Connection::SelectAll(Results& results, const char* table) {
     if (!query) throw std::bad_alloc();
     bool ok = Execute(results, query);
     sqlite3_free(query);
-    return ok;
+    return ok && (!results.SingleQuery() || results.Step());
 }
 bool Connection::SelectAt(Results& results, const char* table, const char* column, const char* value) {
     R1_DB_CALL("Connection::SelectAt.text");
@@ -76,7 +76,7 @@ bool Connection::SelectAt(Results& results, const char* table, const char* colum
     if (!query) throw std::bad_alloc();
     bool ok = Execute(results, query) && results.Bind(1, value);
     sqlite3_free(query);
-    return ok;
+    return ok && (!results.SingleQuery() || results.Step());
 }
 bool Connection::SelectWhere(Results& results, const char* table, const char* condition) {
     R1_DB_CALL("Connection::SelectWhere");
@@ -85,7 +85,7 @@ bool Connection::SelectWhere(Results& results, const char* table, const char* co
     if (!query) throw std::bad_alloc();
     bool ok = Execute(results, query);
     sqlite3_free(query);
-    return ok;
+    return ok && (!results.SingleQuery() || results.Step());
 }
 bool Connection::Execute(const char* query, int length) const {
     R1_DB_CALL("Connection::Execute");
@@ -113,6 +113,11 @@ Results::~Results() { R1_DB_CALL("Results::~Results"); Release();
     free(const_cast<char*>(m_szColumns));
 #endif
 }
+#ifdef CIV5_HOST_X64
+SingleResult::SingleResult(const char* columns) : Results(columns) { R1_DB_CALL("SingleResult::SingleResult"); SingleQuery(true); }
+bool Results::SingleQuery() const { R1_DB_CALL("Results::SingleQuery.get"); return m_bSingleQuery; }
+void Results::SingleQuery(bool single) { R1_DB_CALL("Results::SingleQuery.set"); m_bSingleQuery = single; }
+#endif
 const char* Results::GetColumns() const { R1_DB_CALL("Results::GetColumns"); return m_szColumns ? m_szColumns : "*"; }
 bool Results::SetCommand(Command& command) { R1_DB_CALL("Results::SetCommand"); Release(); m_Command=command; return true; }
 bool Results::Step() { R1_DB_CALL("Results::Step"); return sqlite3_step(m_Command.stmt)==SQLITE_ROW; }

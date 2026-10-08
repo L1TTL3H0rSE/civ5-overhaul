@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "full_records": 348951,
+  "verified_prefix_entries": 347341,
+  "verified_summary_groups": 1509,
+  "tail_not_compared": 1610,
+  "full_sha256": "63edf6c5f6ed562f92904052dbe9752b3ea0d8c276cb43c858de9b809152faac",
+  "summary_sha256": "acf46faee6385de8a744bf0ff5212bddc25e3bcb7302b189bb4f9faa3b302349",
+  "contract": "Every nonsummarized record and every complete summarized batch matches the full prefix, including per-symbol counts and the ordered FNV-1a64 fingerprint. FNV is diagnostic, not cryptographic full-trace identity."
+}

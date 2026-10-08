@@ -1,5 +1,6 @@
 """R1 refusal tooling checks. Native probe is AMD64 only and never loads VP."""
 import json
+from collections import Counter
 from contextlib import closing
 import os
 import sqlite3
@@ -100,6 +101,12 @@ int main(int argc, char** argv) {
         if (!db.Execute(selected, "SELECT 9 AS Subtype") || !selected.Step() || selected.GetInt("SubType") != 9 || !selected.HasColumn("SUBTYPE") || strcmp(selected.GetText("subtype"), "9")) return 38;
         if (!db.SelectAt(selected, "Languages", "Type", "en_US' OR 1=1 --") || selected.Step()) return 30;
         if (!db.SelectWhere(selected, "Languages", "Type='en_US'") || !selected.Step() || strcmp(selected.GetText(0), "Language_en_US")) return 33;
+        Database::SingleResult count("count(*)");
+        if (!db.SelectAt(count, "Languages", "Type", "en_US") || count.GetInt(0) != 1) return 46;
+        if (!db.SelectAt(count, "Languages", "Type", "absent") || count.GetInt(0) != 0) return 47;
+        Database::SingleResult single("TableName");
+        if (!db.SelectAt(single, "Languages", "Type", "en_US") || strcmp(single.GetText(0), "Language_en_US")) return 48;
+        if (db.SelectAt(single, "Languages", "Type", "absent")) return 49;
         Database::Connection cache;
         if (!cache.Open((std::string(argv[2]) + ".cache").c_str(), Database::OPEN_READWRITE | Database::OPEN_CREATE | Database::OPEN_FULLMUTEX)) return 25;
         Database::Results create;
@@ -152,6 +159,27 @@ int main(int argc, char** argv) {
             records = [json.loads(line) for line in journal.read_text().splitlines()]
             self.assertEqual(records[-1]['event'], 'unsupported')
             self.assertEqual(records[-1]['args'], [-7, 'double-bits:4004000000000000', 'non-null pointer', True, -99, 'float-bits:3fa00000'])
+            compact_journal = work / 'summary.jsonl'
+            run = subprocess.run([exe], env=dict(env, CIV5_R1_JOURNAL=str(compact_journal), CIV5_R1_JOURNAL_SUMMARY='1'), capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 78, run.stderr)
+            offset, groups = 0, 0
+            for row in map(json.loads, compact_journal.read_text().splitlines()):
+                if row['event'] != 'summary':
+                    self.assertEqual(row, records[offset])
+                    offset += 1
+                    continue
+                groups += 1
+                batch = records[offset:offset + row['args']['calls']]
+                self.assertTrue(all(r['event'] == 'call' and r['args'] == [] for r in batch))
+                self.assertEqual(Counter(r['symbol'] for r in batch), row['args']['counts'])
+                order_hash = 14695981039346656037
+                for r in batch:
+                    for byte in r['symbol'].encode() + b'\0':
+                        order_hash = ((order_hash ^ byte) * 1099511628211) & ((1 << 64) - 1)
+                self.assertEqual(f'{order_hash:016x}', row['args']['ordered_fnv1a64'])
+                offset += len(batch)
+            self.assertGreater(groups, 0)
+            self.assertEqual(offset, len(records))
             journal = work / 'varargs.jsonl'
             run = subprocess.run([exe, 'varargs'], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 78, run.stderr)
