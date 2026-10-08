@@ -377,3 +377,54 @@ The measured defines are OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED, OMI
 OMIT_TCL_VARIABLE, TEMP_STORE=2 and THREADSAFE=1 (each prefixed SQLITE_ for compilation).
 Connection construction checks explicit sqlite3_initialize() before Open. `/Od /fp:precise` preserves
 the measured conversions; the amalgamation is not patched. Its PE static imports contain KERNEL32 only.
+
+## P3.4 compile-only x64 inventory
+
+```powershell
+python host/x64_inventory.py --out host/work/<new-inventory-directory>
+python -m unittest host.test_x64_inventory -v
+```
+
+The inventory never loads a DLL or starts the host/game. It reads the local VP release recipe,
+checks its TU list against `VoxPopuli.vcxproj`, and compiles all 173 project TUs plus the existing
+`toolchain/clang.cpp`. It uses LLVM19, the same release defines/options and ordinary unmodified PCH,
+switching only `-m32` to `-m64`. Compiler diagnostic limits are disabled. A failed PCH causes every
+remaining TU to be attempted with ordinary includes; source/header fixes are outside this task.
+`CIV5_VP_SRC` and `CIV5_TOOLCHAIN` work as in `build.py`. The existing local toolchain recipe, SDK/VC9,
+libclang, generated `host/stubs.h` and SQLite header used by `db_x64.cpp` must already be present.
+No dependency is downloaded or host stub regenerated.
+
+First, all x86 objects link with the supplied libraries and no forced-link flags; success requires
+zero unresolved symbols and an I386 PE. Removing only the Database import library must then fail
+on exactly the intersection of object requests and that library's definitions. This is measured
+before LTO: an optimized-out request need not appear among the successful DLL's PE imports.
+
+The AMD64 links omit every supplied Firaxis/Lua archive and use only the AMD64 CRT/SDK libraries.
+`/ERRORLIMIT:0` preserves the full lld undefined-symbol list. Raw and demangled diagnostics are paired
+only when their reference blocks agree. Stable rows retain exact mangled ABI identity, readable
+names, group, source-name occurrence count and whether the existing `db_x64.cpp` defines that exact
+AMD64 symbol (ignoring only the import prefix). The backend is compiled alone for symbol inspection;
+it is not linked into VP. FireWorks includes FLua support; WorldBuilderMap and GameCoreDLLUtil fall
+under `other`. A deliberately substituted readable name must fail at `$.symbols[0].demangled`.
+
+`frequencies.json` is literal method-name grep over tracked VP C/C++ sources and headers, with
+file/line receipts. Counts include declarations/comments and are shared by overloads; they are
+prioritization hints, not runtime call counts. `interfaces.json` instead uses LLVM's semantic index
+on every x86 TU and the host: it resolves virtual method owners/overloads and follows the host's
+override chain through existing stub classes. It counts the eight exe-side ICv interface classes;
+static helpers, destructors, shared `ICvUnknown` and DLL-owned interfaces are excluded. Policy noops
+are counted separately from explicit host implementations. Static call sites do not prove runtime
+reachability in the tested scenarios.
+
+Two fresh AMD64 compilations in independent directories must produce the same ordered symbol
+rows and compilation diagnostics. All recorded inputs must retain their SHA256. `result.json`
+contains the gates, per-TU errors/warnings, group counts, symbols, coverage and exact unmeasured TU
+list. Commands, response files, compiler/linker logs, objects, source/toolchain hashes and interface
+details remain beside it. Existing output directories are refused without overwriting evidence.
+
+Exit 0 means acceptance PASS: inventory `status=PASS` when every TU compiles, or `status=PARTIAL`
+when explicitly listed AMD64 TUs fail. Their dependencies remain `not_measured`; `other` can include
+definitions missing from those TUs. Neither status asserts x64 engine readiness or safe serialization.
+Any failed control, lost linker diagnostics, interface parse failure, mutated input or repeatability
+difference gives `status=BLOCKED` and exit 1. Compiler diagnostics are not a complete pointer-width
+or `sizeof` audit. No runtime host/stand/Rust regression is triggered by this compile-only task.
