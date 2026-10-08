@@ -1166,14 +1166,245 @@ def check_combat_effects(run_dir, exp, *, promotion_heal):
         raise Refused('combat smoke gained no observed attacker experience')
 
 
+def observation_name(snapshot_name, player):
+    return f'obs_{snapshot_name[5:-5]}_p{player}.json'
+
+
+def validate_observation_audit(audit, snapshot, viewers):
+    """Debug-only getter evidence. It is never passed to a player observation consumer."""
+    exact_keys(audit, 'version turn plots viewers', 'observation audit')
+    if (type(audit['version']) is not int or audit['version'] != 1
+            or type(audit['turn']) is not int or audit['turn'] != snapshot['turn']):
+        raise Refused('observation audit version/turn mismatch')
+    width, height = snapshot['map']['w'], snapshot['map']['h']
+    coordinates = [(x, y) for y in range(height) for x in range(width)]
+    if not isinstance(audit['plots'], list) or not isinstance(audit['viewers'], list):
+        raise Refused('observation audit requires plot/viewer arrays')
+    for plot in audit['plots']:
+        exact_keys(plot, 'x y plot_type terrain feature resource improvement_pillaged route_pillaged', 'audit plot')
+        if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('feature', 'resource') else 0)
+                for k in ('x', 'y', 'plot_type', 'terrain', 'feature', 'resource'))
+                or any(type(plot[k]) is not bool for k in ('improvement_pillaged', 'route_pillaged'))):
+            raise Refused('invalid audit plot state')
+    if [(p['x'], p['y']) for p in audit['plots']] != coordinates:
+        raise Refused('observation audit omitted/reordered/duplicated a map plot')
+    living = sorted((p['id'], u['id']) for p in snapshot['players'] for u in p['units'])
+    for viewer in audit['viewers']:
+        exact_keys(viewer, 'player team plots units', 'audit viewer')
+        if any(type(viewer[k]) is not int or not 0 <= viewer[k] < 64 for k in ('player', 'team')):
+            raise Refused('invalid audit viewer context')
+        if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
+            raise Refused('audit viewer requires plot/unit arrays')
+        for plot in viewer['plots']:
+            exact_keys(plot, 'x y revealed visible owner improvement route resource', 'audit viewer plot')
+            if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('owner', 'improvement', 'route', 'resource') else 0)
+                    for k in ('x', 'y', 'owner', 'improvement', 'route', 'resource'))
+                    or plot['owner'] >= 64 or any(type(plot[k]) is not bool for k in ('revealed', 'visible'))
+                    or plot['visible'] and not plot['revealed']):
+                raise Refused('invalid audit visibility/cached plot state')
+        if [(p['x'], p['y']) for p in viewer['plots']] != coordinates:
+            raise Refused('audit viewer omitted/reordered/duplicated a map plot')
+        for unit in viewer['units']:
+            exact_keys(unit, 'player id invisible', 'audit unit')
+            if (type(unit['player']) is not int or not 0 <= unit['player'] < 64
+                    or type(unit['id']) is not int or unit['id'] < 0 or type(unit['invisible']) is not bool):
+                raise Refused('invalid audit unit visibility')
+        if [(u['player'], u['id']) for u in viewer['units']] != living:
+            raise Refused('audit unit roster differs from living debug units')
+    if [v['player'] for v in audit['viewers']] != viewers:
+        raise Refused('audit viewers differ from requested ordered players')
+    return audit
+
+
+def validate_observation(value, snapshot, audit, viewer, promotion_types):
+    """Strict player DTO plus separate debug cross-checks; no foreign private fields are allowed."""
+    exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities', 'player observation')
+    exact_keys(value['viewer'], 'player team can_issue_commands', 'observation viewer')
+    exact_keys(value['map'], 'width height', 'observation map')
+    exact_keys(value['own'], 'units cities economy', 'observation own')
+    if (type(value['version']) is not int or value['version'] != 1
+            or type(value['turn']) is not int or value['turn'] != snapshot['turn']
+            or any(type(value['viewer'][k]) is not int for k in ('player', 'team'))
+            or type(value['viewer']['can_issue_commands']) is not bool
+            or any(type(value['map'][k]) is not int or value['map'][k] <= 0 for k in ('width', 'height'))
+            or value['map'] != dict(width=snapshot['map']['w'], height=snapshot['map']['h'])):
+        raise Refused('invalid observation version/context/map')
+    for values in (value['own']['units'], value['own']['cities'], value['contacts'], value['plots'],
+                   value['visible_units'], value['visible_cities']):
+        if not isinstance(values, list):
+            raise Refused('observation entities must be explicit arrays')
+    diagnostic = snapshot['diagnostics']
+    if diagnostic.get('debug_mode') is not False:
+        raise Refused('observation requires a non-debug game')
+    players = {p['id']: p for p in snapshot['players']}
+    ai = {p['id']: p for p in diagnostic['ai']['players']}
+    team = ai[viewer]['team']
+    if any(p['team'] == team and p['observer'] for p in ai.values()):
+        raise Refused('observation viewer team includes an observer')
+    own = players[viewer]
+    if own['alive'] is not True:
+        raise Refused('observation viewer is not alive')
+    can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
+    if value['viewer'] != dict(player=viewer, team=team, can_issue_commands=can_issue):
+        raise Refused('observation viewer or command capability disagrees with actual player')
+    facts = next(v for v in audit['viewers'] if v['player'] == viewer)
+    if facts['team'] != team:
+        raise Refused('audit viewer team disagrees with debug player')
+    teams = {t['id']: t for t in diagnostic['teams']}
+    observer_teams = {p['team'] for p in ai.values() if p['observer']}
+    contacts = [dict(player=p, team=a['team'], at_war=teams[team]['at_war'][a['team']])
+                for p, a in sorted(ai.items()) if p != viewer and a['team'] not in observer_teams
+                and teams[team]['met'][a['team']]]
+    for contact in value['contacts']:
+        exact_keys(contact, 'player team at_war', 'observation contact')
+        if any(type(contact[k]) is not int for k in ('player', 'team')) or type(contact['at_war']) is not bool:
+            raise Refused('invalid contact identity/war state')
+    if value['contacts'] != contacts:
+        raise Refused('observation contacts leak or omit actual met players')
+    known = {c['player'] for c in contacts} | {viewer, -1}
+    combat = {(u['player'], u['id']): u for u in validate_combat(snapshot)['units']}
+    health = {(c['player'], c['id']): c for c in validate_city_health(snapshot)['cities']}
+    for own_flag, kind, entries in ((True, 'unit', value['own']['units']), (False, 'unit', value['visible_units']),
+                                   (True, 'city', value['own']['cities']), (False, 'city', value['visible_cities'])):
+        fields = ('id type x y damage max_hp' + (' moves experience100 level promotion_ready promotions' if own_flag else ' owner')
+                  if kind == 'unit' else 'id x y name pop damage max_hp' + ('' if own_flag else ' owner'))
+        for entity in entries:
+            exact_keys(entity, fields, 'observation ' + kind)
+            numbers = ['id', 'x', 'y', 'damage', 'max_hp'] + (['moves', 'experience100', 'level'] if own_flag and kind == 'unit' else [])
+            if (any(type(entity[k]) is not int or entity[k] < 0 for k in numbers)
+                    or entity['max_hp'] <= 0 or entity['damage'] >= entity['max_hp']
+                    or not 0 <= entity['x'] < value['map']['width'] or not 0 <= entity['y'] < value['map']['height']
+                    or not own_flag and entity['owner'] is not None
+                    and (type(entity['owner']) is not int or not 0 <= entity['owner'] < 64)):
+                raise Refused('invalid observation entity identity/coordinates/HP')
+            if kind == 'city':
+                if not isinstance(entity['name'], str) or not entity['name'] or type(entity['pop']) is not int or entity['pop'] <= 0:
+                    raise Refused('invalid observation city name/population')
+            elif not isinstance(entity['type'], str) or not re.fullmatch(r'UNIT_[A-Z0-9_]+', entity['type']):
+                raise Refused('invalid observation unit type')
+            elif own_flag:
+                if (entity['level'] < 1 or type(entity['promotion_ready']) is not bool
+                        or not isinstance(entity['promotions'], list)
+                        or any(not isinstance(p, str) or not re.fullmatch(r'PROMOTION_[A-Z0-9_]+', p) for p in entity['promotions'])
+                        or len(set(entity['promotions'])) != len(entity['promotions'])):
+                    raise Refused('invalid own unit promotions/level/readiness')
+    expected_units, expected_cities = [], []
+    for unit in sorted(own['units'], key=lambda u: u['id']):
+        extra = combat[(viewer, unit['id'])]
+        expected_units.append(dict(unit, **{k: extra[k] for k in ('max_hp', 'experience100', 'level', 'promotion_ready')},
+                                   promotions=[promotion_types[p] for p in extra['promotions']]))
+    for city in sorted(own['cities'], key=lambda c: c['id']):
+        hp = health[(viewer, city['id'])]
+        expected_cities.append(dict(city, damage=hp['damage'], max_hp=hp['max_hp']))
+    if value['own']['units'] != expected_units or value['own']['cities'] != expected_cities:
+        raise Refused('own observation roster/state differs from debug evidence')
+    economy = value['own']['economy']
+    validate_economy({'diagnostics': {'economy': economy, 'coverage': {'missing': {}}}}, require_policies=True)
+    if len(economy['players']) != 1 or economy['players'][0]['id'] != viewer:
+        raise Refused('observation economy must contain exactly the viewer')
+    economic = economy['players'][0]
+    if (economic['research']['id'] != ai[viewer]['current_research']
+            or [(c['id'], c['x'], c['y']) for c in economic['cities']]
+            != [(c['id'], c['x'], c['y']) for c in expected_cities]):
+        raise Refused('own economy research/city identities disagree with debug evidence')
+    debug_economy = next((p for p in diagnostic['economy']['players'] if p['id'] == viewer), None)
+    if debug_economy is not None and economic != debug_economy:
+        raise Refused('own economy disagrees with the separately recorded debug economy')
+    for plot in value['plots']:
+        exact_keys(plot, 'x y visible owner improvement route current', 'observation plot')
+        if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('improvement', 'route') else 0)
+                for k in ('x', 'y', 'improvement', 'route')) or type(plot['visible']) is not bool
+                or plot['owner'] is not None and (type(plot['owner']) is not int or not -1 <= plot['owner'] < 64)):
+            raise Refused('invalid observed plot state')
+        if plot['current'] is not None:
+            exact_keys(plot['current'], 'plot_type terrain feature resource improvement_pillaged route_pillaged', 'visible plot current state')
+            if (any(type(plot['current'][k]) is not int for k in ('plot_type', 'terrain', 'feature', 'resource'))
+                    or any(type(plot['current'][k]) is not bool for k in ('improvement_pillaged', 'route_pillaged'))):
+                raise Refused('invalid visible plot current fields')
+    expected_plots = []
+    for raw, cached in zip(audit['plots'], facts['plots']):
+        if not cached['revealed']:
+            continue
+        current = {k: raw[k] for k in ('plot_type', 'terrain', 'feature', 'resource', 'improvement_pillaged', 'route_pillaged')}
+        current['resource'] = cached['resource']
+        expected_plots.append(dict(x=raw['x'], y=raw['y'], visible=cached['visible'],
+            owner=cached['owner'] if cached['owner'] in known else None, improvement=cached['improvement'], route=cached['route'],
+            current=current if cached['visible'] else None))
+    if value['plots'] != expected_plots:
+        raise Refused('observation revealed/visible/cached plots disagree with independent audit getters')
+    visible = {(p['x'], p['y']) for p in facts['plots'] if p['visible']}
+    invisible = {(u['player'], u['id']) for u in facts['units'] if u['invisible']}
+    expected_units, expected_cities = [], []
+    for player, root in sorted(players.items()):
+        if player == viewer:
+            continue
+        owner = player if player in known else None
+        for unit in sorted(root['units'], key=lambda u: u['id']):
+            if (unit['x'], unit['y']) in visible and (player, unit['id']) not in invisible:
+                expected_units.append(dict(owner=owner, **{k: unit[k] for k in ('id', 'type', 'x', 'y', 'damage')},
+                                           max_hp=combat[(player, unit['id'])]['max_hp']))
+        for city in sorted(root['cities'], key=lambda c: c['id']):
+            if (city['x'], city['y']) in visible:
+                hp = health[(player, city['id'])]
+                expected_cities.append(dict(city, owner=owner, damage=hp['damage'], max_hp=hp['max_hp']))
+    if value['visible_units'] != expected_units or value['visible_cities'] != expected_cities:
+        raise Refused('foreign observation roster leaks hidden/invisible objects or omits visible objects')
+
+
+def check_observation_run(run_dir, viewers, actions=None):
+    """Require one strict player view per saved boundary, with named/ack equality."""
+    try:
+        directory = pathlib.Path(run_dir)
+        names = sorted(p.name for p in directory.glob('snap_*.json'))
+        if not names:
+            raise Refused('no snapshots for player observations')
+        expected = {observation_name(name, player) for name in names for player in viewers}
+        if {p.name for p in directory.glob('obs_*.json')} != expected:
+            raise Refused('missing or unexpected player observation file')
+        if {p.name for p in directory.glob('observation_audit_*.json')} != {f'observation_audit_{name[5:]}' for name in names}:
+            raise Refused('missing or unexpected observation audit file')
+        with closing(sqlite3.connect((directory / 'gameplay.db').resolve().as_uri() + '?mode=ro', uri=True)) as db:
+            promotions = dict(db.execute('SELECT ID, Type FROM UnitPromotions'))
+        observations = {}
+        for name in names:
+            snapshot = snapdiff.load(directory / name)
+            with open(directory / f'observation_audit_{name[5:]}', encoding='utf-8') as f:
+                audit = validate_observation_audit(json.load(f, object_pairs_hook=unique_object), snapshot, viewers)
+            for viewer in viewers:
+                with open(directory / observation_name(name, viewer), encoding='utf-8') as f:
+                    value = json.load(f, object_pairs_hook=unique_object)
+                validate_observation(value, snapshot, audit, viewer, promotions)
+                observations[(name, viewer)] = value
+        for action in actions or []:
+            step = f'snap_step_{action["seq"]}.json'
+            if action['type'] == 'checkpoint' and step in names:
+                named = f'snap_{action["params"]["name"]}.json'
+                for viewer in viewers:
+                    if observations[(step, viewer)] != observations[(named, viewer)]:
+                        raise Refused('named player observation differs from its checkpoint acknowledgment')
+        return []
+    except (OSError, ValueError, Refused, KeyError, TypeError, StopIteration, sqlite3.Error) as error:
+        return [f'player observations: {error}']
+
+
+def compare_observations(run_dirs, viewers, first_diffs=None, *, snapshot_files=None):
+    names = snapshot_files if snapshot_files is not None else {p.name for d in run_dirs for p in pathlib.Path(d).glob('snap_*.json')}
+    expected = {observation_name(name, viewer) for name in names for viewer in viewers}
+    return compare_snapshots(run_dirs, expected, first_diffs, expected_only=True)[1]
+
+
 def prepare_experiment(a):
     a.experiment_data = None
     if a.session_client and not a.experiment:
         raise Refused('--session-client requires --experiment')
     if not a.experiment:
+        if a.observe_players and a.scenario != 'new':
+            raise Refused('--observe-players requires a new game')
         a.repeat = 1 if a.repeat is None else a.repeat
         return
     exp = read_experiment(a.experiment)
+    if a.observe_players and exp['mode'] != 'new':
+        raise Refused('--observe-players requires a new game')
     if a.diagnostics == 'final':
         raise Refused('--experiment requires its checkpoints; use --scenario for final-only observation controls')
     if a.turns is not None or a.command is not None or a.seed is not None or a.inject is not None:
@@ -1268,12 +1499,22 @@ def check_experiment_run(run_dir, exp):
     return problems
 
 
-def read_session_result(run_dir):
+def read_session_result(run_dir, observe_players=None):
     """Keep the host's outcome separate from its supervising client's exit code."""
     try:
         with open(os.path.join(run_dir, 'session_result.json'), encoding='utf-8') as f:
             result = json.load(f, object_pairs_hook=unique_object)
-        exact_keys(result, 'version status error host_exit_code host_pid', 'session_result.json')
+        observation_fields = ' observation_mode observe_players' if 'observation_mode' in result or 'observe_players' in result else ''
+        exact_keys(result, 'version status error host_exit_code host_pid' + observation_fields, 'session_result.json')
+        if observation_fields:
+            viewers = result['observe_players']
+            if (not isinstance(viewers, list) or any(type(p) is not int or not 0 <= p < 64 for p in viewers)
+                    or len(viewers) != len(set(viewers))
+                    or result['observation_mode'] != ('player_v1' if viewers else 'debug_control')):
+                raise Refused('session_result.json: invalid observation mode/viewers')
+        if (observe_players and not observation_fields
+                or observation_fields and observe_players is not None and result['observe_players'] != observe_players):
+            raise Refused('session_result.json: requested player observations were not used')
         if (type(result['version']) is not int or result['version'] != 1
                 or result['status'] not in ('pass', 'fail')
                 or (result['error'] is not None and not isinstance(result['error'], str))
@@ -1448,6 +1689,8 @@ def run_once(a, n, stamp, git, defines):
     for key in ('turns', 'command', 'inject', 'seed', 'post_load', 'diagnostics'):
         if getattr(a, key) is not None:
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
+    if a.observe_players:
+        cmd += ['--observe-players', ','.join(map(str, a.observe_players))]
     references = {}
     if exp:
         cmd += ['--intro-greeting', exp.get('intro_greeting', 'reject')]
@@ -1480,6 +1723,8 @@ def run_once(a, n, stamp, git, defines):
                 'timeout_s': a.timeout, 'command_line': cmd, 'runner_argv': sys.argv, 'git': git,
                 'host': dict(file_info(host), fake=is_fake(host), build_defines=None if is_fake(host) else defines),
                 'inputs': inputs, 'references': references,
+                'observation_mode': 'player_v1' if a.observe_players else 'debug_control',
+                'observe_players': a.observe_players,
                 'symbols': {'host': file_info(os.path.splitext(host)[0] + '.pdb'),
                             'dll': file_info(os.path.splitext(a.dll)[0] + '.pdb')},
                 'environment': {k: os.environ.get(k) for k in ('CIV5_P15_TRACE', 'CIV5_STATE_DUMP')}}
@@ -1506,7 +1751,7 @@ def run_once(a, n, stamp, git, defines):
 
     client_code, host_pid, session, session_problems = code, proc.pid, {}, []
     if a.session_client:
-        session, session_problems = read_session_result(run_dir)
+        session, session_problems = read_session_result(run_dir, a.observe_players)
         code, host_pid = session.get('host_exit_code'), session.get('host_pid')
         timed_out |= (session.get('error') or '').startswith('timeout:')
     result, bad_json = None, None
@@ -1533,6 +1778,10 @@ def run_once(a, n, stamp, git, defines):
         why += session_problems
     if exp and verdict == 'PASS':
         why += check_experiment_run(run_dir, exp)
+        if why:
+            verdict = 'INCONSISTENT'
+    if a.observe_players and verdict == 'PASS':
+        why += check_observation_run(run_dir, a.observe_players, exp['actions'] if exp else None)
         if why:
             verdict = 'INCONSISTENT'
     err = (result or {}).get('error') or None
@@ -1706,6 +1955,15 @@ def assess(a, records, repeat_problems, first_diffs=None):
     return summary
 
 
+def parse_observe_players(value):
+    if not re.fullmatch(r'(?:0|[1-9][0-9]*)(?:,(?:0|[1-9][0-9]*))*', value):
+        raise argparse.ArgumentTypeError('expected ordered comma-separated player IDs')
+    players = [int(p) for p in value.split(',')]
+    if any(p >= 64 for p in players) or len(set(players)) != len(players):
+        raise argparse.ArgumentTypeError('observation players must be unique IDs in 0..63')
+    return players
+
+
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     source = p.add_mutually_exclusive_group(required=True)
@@ -1722,6 +1980,7 @@ def parse(argv):
     p.add_argument('--seed', type=int)
     p.add_argument('--post-load', choices=['water', 'baseline'], help='water restores derived water flags after load (host default); baseline disables the fix for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
+    p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games only')
     p.add_argument('--command', choices=['move', 'none'])
     p.add_argument('--inject', help='host fault injection: assert, dllassert, unsupported, hang, crash, stuckturn')
     for key in ('db_source', 'text_source', 'dll', 'game', 'host', 'runs_dir'):
@@ -1773,6 +2032,11 @@ def main(argv=None):
             for p in combat_problems:
                 print(f'COMBAT DIFF {p}')
             problems += combat_problems
+        if a.observe_players:
+            observation_problems = compare_observations([r['run_dir'] for r in records], a.observe_players, first_diffs)
+            for p in observation_problems:
+                print(f'OBSERVATION DIFF {p}')
+            problems += observation_problems
         ok = ok and not problems
     summary = assess(a, records, problems, first_diffs)
     ok = ok and summary['conformance']['status'] != 'FAIL' and summary['trace_repeatability']['status'] != 'FAIL'

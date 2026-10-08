@@ -386,6 +386,49 @@ existing `CIV5_SESSION_*` inputs and select this fixture's separately pinned map
 from 500 to 125 at turn 50. The later fixed defense avoids that regression; the checker was not relaxed.
 Original-client conformance remains `NOT_CHECKED` without original-client reference evidence.
 
+## P2.6 player observations
+
+`--observe-players 0,1` adds ordered, unique player views to new games. The stand forwards the exact
+order to the batch host or through the existing session client and records it in the manifest.
+Each `snap_<suffix>.json` requires `obs_<suffix>_p0.json`, `obs_<suffix>_p1.json`, and the separate
+debug-only `observation_audit_<suffix>.json`. Player views use strict version 1 shapes: own units,
+cities and economy; met contacts; revealed plots with cached ownership/improvement/route; current
+plot fields only while visible; and visible, non-invisible foreign units/cities. Foreign private
+movement, promotions, experience, missions, research and production fields are rejected.
+
+The assessor compares projection fields with the separate audit's explicit-team Lua visibility,
+revelation, cached plot, resource and unit-invisibility getters, plus the ordinary debug snapshot.
+All requested sidecars, audit plots/units, and named/acknowledgment pairs must be complete. Own
+promotion symbols are checked against numeric debug IDs using the copied gameplay database.
+Human economy is compared with debug economy; AI economy has strict viewer/city/research checks
+and source getter evidence, but no separate full AI economic projection. The audit and projection
+still share VP's underlying getters; this is not independent original-client conformance.
+
+The real harness reuses the unchanged P2.5 fifty-turn script for three batch runs and three sessions.
+It requires each viewer to observe a foreign unit enter and exit while the exact unit stays alive
+in both debug states. A separate three-run control compares observer-absent with final-only diagnostics
+against full `0,1` and `1,0` observations, including world/RNG and both combat/city-damage journals.
+Forward/reverse order also compares every debug checkpoint and player sidecar. This is a
+final-only diagnostic control, not a mode that disables all diagnostics.
+
+Three further initial sessions use the distinct `host/fixtures/tiny_observation_resources.lua`,
+SHA256 `b6606de2cc10d4b81b5790927fca8eee7b8c31061078e29dd062c9d4f52fbe29`. Its visible Iron at
+`(4,3)` remains unknown before Bronze Working, visible Wheat at `(4,4)` is known with Agriculture,
+and unexplored Iron at `(14,7)` is omitted. Resource IDs and reveal technologies are checked against
+the copied database. This separate map changes no earlier fixture. Invisible/cargo masking has
+source and synthetic audit tests; it is not claimed as an exercised live invisible-unit scenario.
+
+```powershell
+python -m unittest stand.test_observation.ObservationRunner -v
+$env:CIV5_OBSERVATION_REAL = '1'
+$env:CIV5_SESSION_DLL = 'C:/path/to/plot-init/CvGameCore_Expansion2.dll'
+python -m unittest stand.test_observation.RealObservation -v
+```
+
+The session result records `observation_mode: "player_v1"` and the ordered `observe_players` list;
+without the option, the mode is `"debug_control"` and the list is empty. Original-client conformance
+remains `NOT_CHECKED` without original-client evidence.
+
 ## Artifacts
 
 The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize
