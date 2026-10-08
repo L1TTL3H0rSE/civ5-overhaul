@@ -1,4 +1,4 @@
-"""Fixed P3.2 database corpus. Only native Firaxis x86 output is the reference."""
+"""Fixed database corpus. Only native Firaxis x86 output is the reference."""
 from contextlib import closing
 import hashlib
 import json
@@ -19,6 +19,8 @@ DIAGNOSTICS = {'pointer_bits', 'module'}
 TOP_KEYS = DIAGNOSTICS | {'version', 'sqlite_version', 'status', 'stage', 'error_code', 'error_message',
                           'closed', 'file_reopened_exclusively', 'passes'}
 PASS_KEYS = {'columns', 'rows', 'terminal_code', 'statements_before_release', 'statements_after_release'}
+BIND_TOP_KEYS = TOP_KEYS - {'passes'} | {'steps'}
+STEP_KEYS = {'op', 'args', 'returned', 'error_code', 'error_message', 'statement_count', 'rows'}
 CELL_KEYS = {'type', 'type_name', 'int32', 'int64', 'float64_bits', 'bool', 'text'}
 TYPE_NAMES = {1: 'integer', 2: 'float', 3: 'text', 5: 'null', 6: 'boolean'}
 # Measured in the real Firaxis DLL; agreement on an unknown backend is insufficient.
@@ -61,6 +63,48 @@ CASES = [
     ('empty_sql', 'fixture', '', ('execute',), 0, 'empty'),
     ('comment_sql', 'fixture', '-- No SQL statement\n/* Still no statement */', ('execute',), 0, 'empty'),
 ]
+BIND_CASES = ('cached', 'ordered', 'borrowed', 'copied', 'borrowed_equal', 'copied_equal', 'short_length',
+              'reset_error', 'try_reset_error', 'indices', 'unprepared_bind', 'unprepared_reset',
+              'unprepared_try_reset', 'released_bind', 'released_reset', 'released_try_reset', 'close_pending')
+PREREQUISITE_SQL = ('select Technologies.ID from Technology_PrereqTechs inner join Technologies '
+                    'on Technologies.Type = PrereqTech where TechType = ?')
+# Literal controls run through the original db-read consumer on x86 only.
+LITERALS = {'agriculture': ('TECH_AGRICULTURE', 0), 'pottery': ('TECH_POTTERY', 1),
+            'future': ('TECH_FUTURE_TECH', 4), 'missing': ('TECH_NOT_IN_DB', 0), 'empty': ('', 0),
+            'sailing': ('TECH_SAILING', 1), 'short': ('TECH', 0), 'ordered_future': ('TECH_FUTURE_TECH', 4)}
+LITERAL_CASES = [('literal_' + name, 'modded', PREREQUISITE_SQL.replace('?', "'" + value + "'") +
+                  (' ORDER BY Technologies.ID' if name == 'ordered_future' else ''), ('complete',), 101, count)
+                 for name, (value, count) in LITERALS.items()]
+# Measured native operation traces. These are assertions, never commands sent to a process.
+BIND_OPERATIONS = {
+    'cached': sum((['Reset', 'BindTextLength'] + ['Step'] * (rows + 1) + ['Reset', 'Step']
+                   for rows in (0, 1, 4, 0, 0)), []),
+    'borrowed': ['BindTextLength', 'OverwriteBuffer', 'Step', 'Reset'],
+    'borrowed_equal': ['BindText', 'OverwriteBuffer', 'Step', 'Step', 'Reset'],
+    'short_length': ['BindTextLength', 'Step', 'Reset', 'BindTextLength', 'Step', 'Step'],
+    'reset_error': ['BindTextLength', 'Step', 'Reset', 'Reset'],
+    'try_reset_error': ['BindTextLength', 'Step', 'TryReset', 'Reset'],
+    'indices': ['BindTextLength', 'BindTextLength', 'BindTextLength', 'Step', 'Step'],
+    'close_pending': ['BindTextLength'],
+}
+BIND_OPERATIONS.update(ordered=BIND_OPERATIONS['cached'], copied=BIND_OPERATIONS['borrowed'],
+                       copied_equal=BIND_OPERATIONS['borrowed_equal'])
+BIND_ARGUMENTS = {
+    'cached': [[1, value, -1, False] for value in ('TECH_AGRICULTURE', 'TECH_POTTERY', 'TECH_FUTURE_TECH', 'TECH_NOT_IN_DB', '')],
+    'borrowed': [[1, 'TECH_AGRICULTURE', -1, False]], 'copied': [[1, 'TECH_AGRICULTURE', -1, True]],
+    'borrowed_equal': [[1, 'TECH_POTTERY', False]], 'copied_equal': [[1, 'TECH_POTTERY', True]],
+    'short_length': [[1, 'TECH_POTTERY', 4, False], [1, 'TECH_POTTERY', -1, False]],
+    'indices': [[index, 'TECH_POTTERY', -1, False] for index in (0, 2, 1)],
+    'reset_error': [[1, 'TECH_POTTERY', -1, True]], 'try_reset_error': [[1, 'TECH_POTTERY', -1, True]],
+    'close_pending': [[1, 'TECH_FUTURE_TECH', -1, False]],
+}
+BIND_ARGUMENTS['ordered'] = BIND_ARGUMENTS['cached']
+for _kind in ('unprepared', 'released'):
+    for _suffix, _op in [('bind', 'BindTextLength'), ('reset', 'Reset'), ('try_reset', 'TryReset')]:
+        BIND_OPERATIONS[_kind + '_' + _suffix] = (['Release'] if _kind == 'released' else []) + [_op]
+        BIND_ARGUMENTS[_kind + '_' + _suffix] = [[1, 'TECH_POTTERY', -1, False]] if _suffix == 'bind' else []
+BIND_NEGATIVE_CASES = ('indices', 'short_length', 'reset_error', 'try_reset_error',
+                       *(name for name in BIND_CASES if name.startswith(('unprepared_', 'released_'))))
 
 
 def require(condition, message):
@@ -105,6 +149,108 @@ def compare(a, b):
     return first_diff(semantic(a), semantic(b), '$')
 
 
+def validate_cell(cell, path):
+    require(type(cell) is dict and set(cell) == CELL_KEYS, f'{path}: invalid cell schema')
+    require(type(cell['type']) is int and cell['type'] in TYPE_NAMES, f'{path}: invalid cell type')
+    require(cell['type_name'] == TYPE_NAMES[cell['type']], f'{path}: invalid runtime type name')
+    for field, width in [('int32', 32), ('int64', 64)]:
+        require(type(cell[field]) is int and -(1 << (width-1)) <= cell[field] < (1 << (width-1)),
+                f'{path}: invalid {field}')
+    require(type(cell['float64_bits']) is str and re.fullmatch('[0-9a-f]{16}', cell['float64_bits']),
+            f'{path}: invalid float64 bits')
+    require(type(cell['bool']) is bool, f'{path}: invalid bool conversion')
+    require(cell['text'] is None or type(cell['text']) is str, f'{path}: invalid text conversion')
+
+
+def validate_bind(record, name, bits):
+    require(type(record) is dict and set(record) == BIND_TOP_KEYS, f'{name}: invalid bind top-level schema')
+    require(type(record['version']) is int and record['version'] == 1, f'{name}: unsupported version')
+    require(type(record['pointer_bits']) is int and record['pointer_bits'] == bits, f'{name}: pointer width')
+    for key in ('module', 'sqlite_version', 'stage'):
+        require(type(record[key]) is str and record[key], f'{name}: invalid {key}')
+    require(record['sqlite_version'] == SQLITE_VERSION, f'{name}: unknown backend version')
+    require(type(record['error_code']) is int and record['error_code'] == -1, f'{name}: invalid closed error_code')
+    require(record['error_message'] is None, f'{name}: invalid closed error_message')
+    require(record['closed'] is True and record['file_reopened_exclusively'] is True, f'{name}: database still held')
+    require(record['status'] == 'pass' and record['stage'] == 'complete', f'{name}: bind sequence did not complete')
+    steps = record['steps']
+    require(type(steps) is list and steps, f'{name}: missing bind steps')
+    operations = (['Open', 'NewResults'] + ([] if name.startswith('unprepared_') else ['Execute']) +
+                  BIND_OPERATIONS[name] + ([] if name == 'close_pending' else ['Release', 'DeleteResults']) +
+                  ['Close', 'ExclusiveReopen'])
+    require([step.get('op') if type(step) is dict else None for step in steps] == operations,
+            f'{name}: fixed operation sequence changed')
+    void_ops = {'NewResults', 'OverwriteBuffer', 'Release', 'DeleteResults', 'Close'}
+    statement_count = 0
+    for index, step in enumerate(steps):
+        path = f'{name}: $.steps[{index}]'
+        require(type(step) is dict and set(step) == STEP_KEYS, f'{path}: invalid step schema')
+        require(type(step['args']) is list, f'{path}.args: invalid arguments')
+        expected_args = {'Open': (str,), 'Execute': (str,), 'BindTextLength': (int, str, int, bool),
+                         'BindText': (int, str, bool), 'OverwriteBuffer': (str,)}.get(step['op'], ())
+        require(tuple(type(arg) for arg in step['args']) == expected_args, f'{path}.args: wrong operation arguments')
+        if step['op'] == 'Execute':
+            sql = PREREQUISITE_SQL + (' ORDER BY Technologies.ID' if name == 'ordered' else '')
+            if name in ('reset_error', 'try_reset_error'):
+                sql = 'UPDATE Technologies SET Type = ? WHERE ID = 0'
+            require(step['args'] == [sql] and step['returned'] is True, f'{path}: wrong prepared query')
+            statement_count = 1
+        if step['op'] == 'OverwriteBuffer':
+            require(step['args'] == ['TECH_SAILING' if name.endswith('_equal') else 'TECH_POTTERY'],
+                    f'{path}: wrong buffer mutation')
+        if step['op'] == 'Release':
+            statement_count = 0
+        require(step['returned'] is None if step['op'] in void_ops else type(step['returned']) is bool,
+                f'{path}.returned: invalid return value')
+        require(type(step['error_code']) is int, f'{path}.error_code: invalid error code')
+        after_close = step['op'] in ('Close', 'ExclusiveReopen')
+        require(step['error_message'] is None if after_close else type(step['error_message']) is str,
+                f'{path}.error_message: invalid error message')
+        require(step['statement_count'] is None if after_close else
+                type(step['statement_count']) is int and step['statement_count'] == statement_count,
+                f'{path}.statement_count: invalid statement count')
+        require(type(step['rows']) is list, f'{path}.rows: invalid rows')
+        require(len(step['rows']) == (1 if step['op'] == 'Step' and step['returned'] is True else 0),
+                f'{path}.rows: row/return mismatch')
+        if step['op'] == 'Step':
+            require(step['returned'] is (operations[index + 1] == 'Step'), f'{path}: missing row or terminal Step')
+        for row in step['rows']:
+            require(type(row) is list and len(row) == 1, f'{path}.rows: expected one prerequisite ID')
+            validate_cell(row[0], f'{path}.rows[0][0]')
+    require(steps[0]['returned'] is True and steps[-1]['returned'] is True, f'{name}: failed open/reopen')
+    require([step['args'] for step in steps if step['op'] in ('BindTextLength', 'BindText')] == BIND_ARGUMENTS[name],
+            f'{name}: fixed bind arguments changed')
+    if name == 'indices':
+        invalid = [step for step in steps if step['op'] == 'BindTextLength' and step['args'][0] in (0, 2)]
+        require([step['args'][0] for step in invalid] == [0, 2] and
+                all(step['returned'] is False and step['error_code'] == 25 for step in invalid),
+                f'{name}: missing measured SQLITE_RANGE outcomes')
+    if name.startswith(('unprepared_', 'released_')):
+        tested_op = 'TryReset' if name.endswith('_try_reset') else 'Reset' if name.endswith('_reset') else 'BindTextLength'
+        tested = [step for step in steps if step['op'] == tested_op]
+        require(len(tested) == 1 and tested[0]['returned'] is False and tested[0]['error_code'] == 0 and
+                tested[0]['statement_count'] == 0, f'{name}: unexpected empty Results outcome')
+    if name in ('reset_error', 'try_reset_error'):
+        errors = [step for step in steps if step['op'] in ('Step', 'Reset', 'TryReset')]
+        expected = [('Step', False, 8), ('Reset', False, 8), ('Reset', True, 8)] if name == 'reset_error' else [
+                    ('Step', False, 8), ('TryReset', True, 8), ('Reset', True, 8)]
+        require([(step['op'], step['returned'], step['error_code']) for step in errors] == expected,
+                f'{name}: missing measured read-only/reset outcomes')
+
+
+def bind_rows(record):
+    """One result set for each completed native Step loop, including empty sets."""
+    groups, rows = [], []
+    for step in record['steps']:
+        if step['op'] == 'Step':
+            rows.extend(step['rows'])
+            if step['returned'] is False:
+                groups.append(rows)
+                rows = []
+    require(not rows, 'bind: unterminated Step loop')
+    return groups
+
+
 def validate(record, case, bits):
     name, _, _, stages, code, rows = case
     require(type(record) is dict and set(record) == TOP_KEYS, f'{name}: invalid top-level schema')
@@ -137,16 +283,7 @@ def validate(record, case, bits):
         for row in result['rows']:
             require(type(row) is list and len(row) == len(result['columns']), f'{name}: row width mismatch')
             for cell in row:
-                require(type(cell) is dict and set(cell) == CELL_KEYS, f'{name}: invalid cell schema')
-                require(type(cell['type']) is int and cell['type'] in TYPE_NAMES, f'{name}: invalid cell type')
-                require(cell['type_name'] == TYPE_NAMES[cell['type']], f'{name}: invalid runtime type name')
-                for field, width in [('int32', 32), ('int64', 64)]:
-                    require(type(cell[field]) is int and -(1 << (width-1)) <= cell[field] < (1 << (width-1)),
-                            f'{name}: invalid {field}')
-                require(type(cell['float64_bits']) is str and re.fullmatch('[0-9a-f]{16}', cell['float64_bits']),
-                        f'{name}: invalid float64 bits')
-                require(type(cell['bool']) is bool, f'{name}: invalid bool conversion')
-                require(cell['text'] is None or type(cell['text']) is str, f'{name}: invalid text conversion')
+                validate_cell(cell, name)
     if success:
         require(first_diff(passes[0], passes[1], '$.passes') is None, f'{name}: Release/reuse changed the result')
     if name in IDENTITY_CASES:
@@ -217,11 +354,17 @@ def run(out, db, game, host, candidate):
     out.mkdir(exist_ok=False)
     result = {'version': 1, 'execution': 'RUNNING', 'repeatability': 'NOT_CHECKED',
               'database_conformance': 'NOT_CHECKED', 'backend_identity': 'NOT_CHECKED', 'negative_controls': 'NOT_CHECKED',
+              'bind_conformance': 'NOT_CHECKED', 'bind_literal_sentinel': 'NOT_CHECKED',
               'coverage': 'NOT_CHECKED', 'problems': [], 'runs': 0, 'first_diff': None}
     manifest = {'version': 1, 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 'sources': {}, 'binaries': {}, 'backends': {}, 'databases': {}, 'queries': {}, 'runs': [],
                 'excluded_diagnostics': sorted(DIAGNOSTICS), 'repetitions': 3}
-    observations, decoded = {}, {}
+    observations, decoded, processes = {}, {}, {}
+    corpus = list(CASES) + list(LITERAL_CASES) + [(name, 'modded', None, ('complete',), -1, None) for name in BIND_CASES]
+    expected_runs = [f'{case[0]}-{backend}-{repeat}' for case in corpus
+                     for backend in (('x86',) if case[0].startswith('literal_') else ('x86', 'x64'))
+                     for repeat in (1, 2, 3)]
+    manifest['bind_cases'] = list(BIND_CASES)
 
     def difference(kind, name, expected, actual, left, right):
         diff = compare(expected, actual)
@@ -250,12 +393,16 @@ def run(out, db, game, host, candidate):
         sources = {'modded': db, 'fixture': small, 'corrupt': corrupt, 'missing': out / 'missing.db'}
         manifest['fixture_constructor_sqlite_version'] = sqlite3.sqlite_version
         manifest['databases'] = {name: {'path': str(path), 'sha256_before': sha256(path)} for name, path in sources.items()}
-        for case in CASES:
+        for case in corpus:
             name, source, sql, _, code, _ = case
-            sql_path = out / (name + '.sql')
-            sql_path.write_text(sql if name in ('empty_sql', 'comment_sql') else sql + ';\n', encoding='utf-8')
-            manifest['queries'][name] = {'path': str(sql_path), 'sha256': sha256(sql_path), 'sql': sql}
+            binding = sql is None
+            if not binding:
+                sql_path = out / (name + '.sql')
+                sql_path.write_text(sql if name in ('empty_sql', 'comment_sql') else sql + ';\n', encoding='utf-8')
+                manifest['queries'][name] = {'path': str(sql_path), 'sha256': sha256(sql_path), 'sql': sql}
             for backend, binary, bits in [('x86', host, 32), ('x64', candidate, 64)]:
+                if name.startswith('literal_') and backend != 'x86':
+                    continue
                 for repeat in range(3):
                     key = f'{name}-{backend}-{repeat + 1}'
                     folder = out / key
@@ -265,17 +412,23 @@ def run(out, db, game, host, candidate):
                         shutil.copyfile(sources[source], private)
                     before = sha256(private)
                     output, log = folder / 'output.json', folder / 'process.log'
-                    command = [str(binary), '--db-read', str(sql_path), '--db', str(private), '--out', str(output), '--game', str(game)]
+                    command = [str(binary), '--db-bind' if binding else '--db-read', name if binding else str(sql_path),
+                               '--db', str(private), '--out', str(output), '--game', str(game)]
                     run_info = {'name': key, 'database': str(private), 'sha256_before': before}
                     manifest['runs'].append(run_info)
                     try:
                         run_info.update(execute(command, log))
+                        processes[key] = {'exit': run_info['exit']}
                         require(not run_info['timed_out'] and run_info['process_reaped'], f'{key}: process did not finish')
                         record = load_output(output)
                         if type(record) is dict:
                             decoded[key] = record
-                        require(run_info['exit'] == (0 if code == 101 else 2), f'{key}: unexpected process exit {run_info["exit"]}')
-                        validate(record, case, bits)
+                        require(run_info['exit'] == (0 if binding or code == 101 else 2),
+                                f'{key}: unexpected process exit {run_info["exit"]}')
+                        if binding:
+                            validate_bind(record, name, bits)
+                        else:
+                            validate(record, case, bits)
                         if name == 'typed':
                             typed_sentinels(record)
                         module = pe_file(Path(record['module']))
@@ -303,9 +456,9 @@ def run(out, db, game, host, candidate):
                             observations.pop(key, None)
                     result['runs'] += 1
         result['execution'] = 'FAIL' if result['problems'] else 'PASS'
-        repeat_diffs = conformance_diffs = identity_diffs = False
-        complete = len(observations) == len(CASES) * 6
-        for name, *_ in CASES:
+        repeat_diffs = conformance_diffs = identity_diffs = bind_diffs = False
+        complete = all(key in observations for key in expected_runs)
+        for name, *_ in corpus:
             for backend in ('x86', 'x64'):
                 left = f'{name}-{backend}-1'
                 for repeat in (2, 3):
@@ -314,18 +467,47 @@ def run(out, db, game, host, candidate):
                         changed = difference('repeatability', name, decoded[left], decoded[right], left, right)
                         repeat_diffs |= changed
                         identity_diffs |= changed and name in IDENTITY_CASES
+                    if left in processes and right in processes:
+                        repeat_diffs |= difference('repeatability', name, processes[left], processes[right], left, right)
             left, right = f'{name}-x86-1', f'{name}-x64-1'
             if left in decoded and right in decoded:
                 changed = difference('backend_identity' if name in IDENTITY_CASES else 'conformance',
                                      name, decoded[left], decoded[right], left, right)
                 conformance_diffs |= changed
                 identity_diffs |= changed and name in IDENTITY_CASES
+                bind_diffs |= changed and name in BIND_CASES
+            if left in processes and right in processes:
+                changed = difference('process_exit', name, processes[left], processes[right], left, right)
+                conformance_diffs |= changed
+                bind_diffs |= changed and name in BIND_CASES
         result['repeatability'] = 'PASS' if complete and not repeat_diffs else 'FAIL'
         result['database_conformance'] = 'PASS' if complete and not conformance_diffs else 'FAIL'
         result['backend_identity'] = 'PASS' if not identity_diffs and all(f'{name}-{backend}-{repeat}' in observations
             for name in IDENTITY_CASES for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
+        result['bind_conformance'] = 'PASS' if not bind_diffs and all(f'{name}-{backend}-{repeat}' in observations
+            for name in BIND_CASES for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
+        sentinel_cases = {
+            'cached': ['agriculture', 'empty', 'pottery', 'empty', 'future', 'empty', 'missing', 'empty', 'empty', 'empty'],
+            'ordered': ['agriculture', 'empty', 'pottery', 'empty', 'ordered_future', 'empty', 'missing', 'empty', 'empty', 'empty'],
+            'copied': ['agriculture'], 'borrowed_equal': ['sailing'], 'copied_equal': ['pottery'],
+            'short_length': ['short', 'pottery'], 'indices': ['pottery'],
+        }
+        sentinel_ok = True
+        for name, literals in sentinel_cases.items():
+            for repeat in (1, 2, 3):
+                bound = f'{name}-x86-{repeat}'
+                controls = [f'literal_{literal}-x86-{repeat}' for literal in literals]
+                if bound not in observations or any(key not in observations for key in controls):
+                    sentinel_ok = False
+                    continue
+                expected = {'groups': [observations[key]['passes'][0]['rows'] for key in controls]}
+                actual = {'groups': bind_rows(observations[bound])}
+                sentinel_ok &= not difference('bind_literal_sentinel', name, expected, actual, ','.join(controls), bound)
+        result['bind_literal_sentinel'] = 'PASS' if sentinel_ok else 'FAIL'
         result['negative_controls'] = 'PASS' if all(f'{case[0]}-{backend}-{repeat}' in observations
-            for case in CASES if case[4] != 101 for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
+            for case in CASES if case[4] != 101 for backend in ('x86', 'x64') for repeat in (1, 2, 3)) and all(
+            f'{name}-{backend}-{repeat}' in observations for name in BIND_NEGATIVE_CASES
+            for backend in ('x86', 'x64') for repeat in (1, 2, 3)) else 'FAIL'
         typed = observations.get('typed-x86-1', {}).get('passes', [])
         cells = [cell for row in typed[0]['rows'] for cell in row] if typed else []
         coverage = {'runtime_types': sorted({cell['type'] for cell in cells}),
@@ -334,7 +516,7 @@ def run(out, db, game, host, candidate):
                     'beyond_json_double': any(cell['int64'] == 9007199254740993 for cell in cells),
                     'null': any(cell['text'] is None for cell in cells), 'empty_text': any(cell['text'] == '' for cell in cells),
                     'utf8': any(cell['text'] and '\U0001f642' in cell['text'] for cell in cells),
-                    'not_covered': ['BLOB', 'binding', 'write APIs', 'full ABI/layout compatibility', 'engine initialization']}
+                    'not_covered': ['BLOB', 'non-UTF8-string binding', 'write APIs', 'full ABI/layout compatibility', 'engine initialization']}
         result['coverage_details'] = coverage
         result['coverage'] = 'PASS' if coverage['runtime_types'] == [1, 2, 3, 5, 6] and all(
             value for key, value in coverage.items() if key not in ('runtime_types', 'not_covered')) else 'FAIL'
@@ -348,7 +530,8 @@ def run(out, db, game, host, candidate):
                 result['problems'].append(f'source database changed: {item["path"]}')
                 result['execution'] = 'FAIL'
         result['status'] = 'PASS' if not result['problems'] and all(result[key] == 'PASS' for key in
-            ('execution', 'repeatability', 'database_conformance', 'backend_identity', 'negative_controls', 'coverage')) else 'FAIL'
+            ('execution', 'repeatability', 'database_conformance', 'backend_identity', 'negative_controls',
+             'bind_conformance', 'bind_literal_sentinel', 'coverage')) else 'FAIL'
         result['files'] = {name: str(out / filename) for name, filename in
                            [('manifest', 'manifest.json'), ('result', 'result.json'), ('first_diff', 'first-diff.json')]}
         write_json(out / 'manifest.json', manifest)

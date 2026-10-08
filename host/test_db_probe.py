@@ -1,4 +1,4 @@
-"""Independent P3.2 negative controls: python -m unittest host.test_db_probe -v."""
+"""Independent database negative controls: python -m unittest host.test_db_probe -v."""
 import copy
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ from host import db_probe as probe
 
 
 def case(name):
-    return next(item for item in probe.CASES if item[0] == name)
+    return next(item for item in probe.CASES + probe.LITERAL_CASES if item[0] == name)
 
 
 def output(name='typed'):
@@ -47,6 +47,80 @@ def output(name='typed'):
             'passes': [copy.deepcopy(result) for _ in range(2 if code == 101 else 1 if stage == 'step' else 0)]}
 
 
+def bind_output(name='cached'):
+    # Synthetic traces exercise Python validation; they are not native behavioral evidence.
+    value = output('empty')
+    value.pop('passes')
+    value.update(error_code=-1, error_message=None, steps=[])
+    statement_count = 0
+
+    def step(op, returned=None, rows=None, args=None, code=0):
+        nonlocal statement_count
+        if op == 'Execute':
+            statement_count = 1
+        if op == 'Release':
+            statement_count = 0
+        closed = op in ('Close', 'ExclusiveReopen')
+        value['steps'].append(dict(op=op, args=args or [], returned=returned, error_code=-1 if closed else code,
+                                  error_message=None if closed else 'not an error',
+                                  statement_count=None if closed else statement_count, rows=rows or []))
+
+    def drain(literal, code=101):
+        for row in output('literal_' + literal)['passes'][0]['rows']:
+            step('Step', True, rows=[row], code=100)
+        step('Step', False, code=code)
+
+    step('Open', True, args=['READONLY'])
+    step('NewResults')
+    if not name.startswith('unprepared_'):
+        sql = probe.PREREQUISITE_SQL + (' ORDER BY Technologies.ID' if name == 'ordered' else '')
+        if name in ('reset_error', 'try_reset_error'):
+            sql = 'UPDATE Technologies SET Type = ? WHERE ID = 0'
+        step('Execute', True, args=[sql])
+    if name.startswith(('unprepared_', 'released_')):
+        if name.startswith('released_'):
+            step('Release')
+        op = 'BindTextLength' if name.endswith('_bind') else 'TryReset' if name.endswith('_try_reset') else 'Reset'
+        step(op, False, args=[1, 'TECH_POTTERY', -1, False] if op == 'BindTextLength' else [])
+    elif name in ('cached', 'ordered'):
+        for literal in ('agriculture', 'pottery', 'ordered_future' if name == 'ordered' else 'future', 'missing', 'empty'):
+            step('Reset', True)
+            step('BindTextLength', True, args=[1, probe.LITERALS[literal][0], -1, False])
+            drain(literal)
+            step('Reset', True)
+            drain('empty')
+    elif name in ('borrowed', 'copied', 'borrowed_equal', 'copied_equal'):
+        equal, copied = name.endswith('_equal'), name.startswith('copied')
+        step('BindText' if equal else 'BindTextLength', True,
+             args=[1, 'TECH_POTTERY', copied] if equal else [1, 'TECH_AGRICULTURE', -1, copied])
+        step('OverwriteBuffer', args=['TECH_SAILING' if equal else 'TECH_POTTERY'])
+        drain(('pottery' if copied else 'sailing') if equal else 'agriculture')
+        step('Reset', True)
+    elif name == 'short_length':
+        step('BindTextLength', True, args=[1, 'TECH_POTTERY', 4, False])
+        drain('short')
+        step('Reset', True)
+        step('BindTextLength', True, args=[1, 'TECH_POTTERY', -1, False])
+        drain('pottery')
+    elif name == 'indices':
+        for index in (0, 2, 1):
+            step('BindTextLength', index == 1, args=[index, 'TECH_POTTERY', -1, False], code=0 if index == 1 else 25)
+        drain('pottery')
+    elif name in ('reset_error', 'try_reset_error'):
+        step('BindTextLength', True, args=[1, 'TECH_POTTERY', -1, True])
+        drain('empty', code=8)
+        step('Reset' if name == 'reset_error' else 'TryReset', name != 'reset_error', code=8)
+        step('Reset', True, code=8)
+    elif name == 'close_pending':
+        step('BindTextLength', True, args=[1, 'TECH_FUTURE_TECH', -1, False])
+    if name != 'close_pending':
+        step('Release')
+        step('DeleteResults')
+    step('Close')
+    step('ExclusiveReopen', True)
+    return value
+
+
 class DatabaseProbe(unittest.TestCase):
     def test_read_cli_returns_success_only_for_explicit_overall_pass(self):
         from host import build
@@ -70,6 +144,65 @@ class DatabaseProbe(unittest.TestCase):
         for current in probe.CASES:
             with self.subTest(case=current[0]):
                 probe.validate(output(current[0]), current, 32)
+
+    def test_bind_schema_and_fixed_native_sequences(self):
+        self.assertEqual(len(set(probe.BIND_CASES)), 17)
+        self.assertEqual(len(probe.LITERAL_CASES), 8)
+        for name in probe.BIND_CASES:
+            with self.subTest(case=name):
+                probe.validate_bind(bind_output(name), name, 32)
+        for name, operation in [('close_pending', 'Execute'), ('copied', 'OverwriteBuffer'), ('borrowed', 'Step')]:
+            value = bind_output(name)
+            value['steps'] = [step for step in value['steps'] if step['op'] != operation]
+            with self.subTest(deleted=operation), self.assertRaisesRegex(ValueError, 'fixed operation sequence'):
+                probe.validate_bind(value, name, 32)
+
+    def test_bind_mutations_report_exact_paths_and_require_diagnostics(self):
+        before = bind_output()
+        mutations = [
+            (lambda r: r['steps'][10]['rows'][0][0].update(int64=17), '$.steps[10].rows[0][0].int64'),
+            (lambda r: r['steps'][10].update(op='Reset'), '$.steps[10].op'),
+            (lambda r: r['steps'][10].update(returned=False), '$.steps[10].returned'),
+            (lambda r: r['steps'][10].pop('error_message'), '$.steps[10].error_message'),
+            (lambda r: r['steps'].pop(), '$.steps[36]'),
+        ]
+        for mutate, path in mutations:
+            value = copy.deepcopy(before)
+            mutate(value)
+            self.assertEqual(probe.compare(before, value)[0], path)
+        for field in ('module', 'pointer_bits', 'error_code', 'error_message', 'closed', 'file_reopened_exclusively'):
+            value = bind_output()
+            value.pop(field)
+            with self.subTest(top=field), self.assertRaises(ValueError):
+                probe.validate_bind(value, 'cached', 32)
+        for field in probe.STEP_KEYS:
+            value = bind_output()
+            value['steps'][10].pop(field)
+            with self.subTest(step=field), self.assertRaises(ValueError):
+                probe.validate_bind(value, 'cached', 32)
+        for mutate in [lambda r: r.update(status='running'), lambda r: r.update(closed=False),
+                       lambda r: r['steps'][10].update(returned=1),
+                       lambda r: r['steps'][9]['args'].__setitem__(0, True),
+                       lambda r: r['steps'][-4].update(statement_count=1),
+                       lambda r: r['steps'][-2].update(statement_count=0),
+                       lambda r: r['steps'][10]['rows'][0][0].update(bool=1)]:
+            value = bind_output()
+            mutate(value)
+            with self.assertRaises(ValueError):
+                probe.validate_bind(value, 'cached', 32)
+
+    def test_bind_negative_controls_reject_shared_wrong_outcomes(self):
+        for name, op, field, wrong in [('indices', 'BindTextLength', 'returned', True),
+                                       ('reset_error', 'Reset', 'returned', True),
+                                       ('try_reset_error', 'TryReset', 'error_code', 0),
+                                       ('unprepared_bind', 'BindTextLength', 'error_code', 25),
+                                       ('released_reset', 'Reset', 'returned', True),
+                                       ('short_length', 'BindTextLength', 'args', [1, 'TECH_POTTERY', -1, False])]:
+            value = bind_output(name)
+            next(step for step in value['steps'] if step['op'] == op)[field] = wrong
+            self.assertIsNone(probe.compare(value, value))
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                probe.validate_bind(value, name, 32)
 
     def test_cell_value_type_and_missing_row_report_exact_first_path(self):
         for field, value in [('int64', 9223372036854775806), ('type', 6), ('int64', '9223372036854775807'),
@@ -233,7 +366,8 @@ class DatabaseProbe(unittest.TestCase):
                     log.write_text('fake native process; test only', encoding='utf-8')
                     return {'argv': command, 'pid': 1, 'exit': 0, 'timed_out': False, 'process_reaped': True}
 
-                with patch.object(probe, 'CASES', [case('units')]), patch.object(probe, 'pe_file', side_effect=fake_pe), \
+                with patch.object(probe, 'CASES', [case('units')]), patch.object(probe, 'BIND_CASES', ()), \
+                     patch.object(probe, 'LITERAL_CASES', []), patch.object(probe, 'pe_file', side_effect=fake_pe), \
                      patch.object(probe, 'execute', side_effect=fake_execute):
                     result = probe.run(folder, source, folder, folder / 'x86.exe', folder / 'x64.exe')
                 self.assertEqual(result['status'], 'FAIL')
@@ -278,6 +412,13 @@ class DatabaseProbe(unittest.TestCase):
             ('version', 'FAIL', '$.sqlite_version'),
             ('wording', 'PASS', '$.error_message'),
             ('accepted_printf', 'PASS', '$.error_code'),
+            ('bind_id', 'PASS', '$.steps[10].rows[0][0].int64'),
+            ('bind_step', 'PASS', '$.steps[10].op'),
+            ('bind_return', 'PASS', '$.steps[10].returned'),
+            ('bind_missing_diagnostic', 'PASS', '$.steps[10].error_message'),
+            ('bind_process_exit', 'PASS', '$.exit'),
+            ('bind_shared_id', 'PASS', '$.groups[2][0][0].int64'),
+            ('bind_shared_negative', 'PASS', None),
         ]
         for mutation, identity, expected_path in mutations:
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
@@ -292,12 +433,13 @@ class DatabaseProbe(unittest.TestCase):
 
                 def fake_execute(command, log):
                     native = Path(command[0]).name == 'x64.exe'
-                    name = Path(command[command.index('--db-read') + 1]).stem
-                    value = output('empty' if native and mutation == 'accepted_printf' and name == 'printf' else name)
+                    binding = '--db-bind' in command
+                    name = command[command.index('--db-bind') + 1] if binding else Path(command[command.index('--db-read') + 1]).stem
+                    value = bind_output(name) if binding else output('empty' if native and mutation == 'accepted_printf' and name == 'printf' else name)
                     value.update(pointer_bits=64 if native else 32,
                                  module=str(folder / ('x64.exe' if native else 'CvGameDatabaseWin32Final Release.dll')))
-                    if native or mutation == 'shared_unknown_source':
-                        for result in value['passes']:
+                    if native or mutation == 'shared_unknown_source' or mutation.startswith('bind_shared_'):
+                        for result in value.get('passes', []):
                             if mutation == 'option' and name == 'backend_options':
                                 result['rows'][0][0]['text'] = 'OMIT_AUTHORIZATION_CHANGED'
                             if mutation in ('source', 'shared_unknown_source') and name == 'backend_identity':
@@ -310,9 +452,23 @@ class DatabaseProbe(unittest.TestCase):
                             value['sqlite_version'] = '3.51.1'
                         if mutation == 'wording' and name == 'invalid_sql':
                             value['error_message'] = 'different error wording'
+                        if binding and name == 'cached':
+                            if mutation in ('bind_id', 'bind_shared_id'):
+                                value['steps'][10]['rows'][0][0]['int64'] -= 1
+                            if mutation == 'bind_step':
+                                value['steps'][10]['op'] = 'Reset'
+                            if mutation == 'bind_return':
+                                value['steps'][10]['returned'] = False
+                            if mutation == 'bind_missing_diagnostic':
+                                value['steps'][10].pop('error_message')
+                        if name == 'indices' and mutation == 'bind_shared_negative':
+                            value['steps'][3]['returned'] = True
                     probe.write_json(Path(command[command.index('--out') + 1]), value)
                     log.write_text('synthetic process; test only', encoding='utf-8')
-                    return {'argv': command, 'pid': 1, 'exit': 0 if value['error_code'] == 101 else 2,
+                    exit_code = 0 if binding or value['error_code'] == 101 else 2
+                    if native and name == 'cached' and mutation == 'bind_process_exit':
+                        exit_code = 0xc0000005
+                    return {'argv': command, 'pid': 1, 'exit': exit_code,
                             'timed_out': False, 'process_reaped': True}
 
                 with patch.object(probe, 'pe_file', side_effect=fake_pe), patch.object(probe, 'execute', side_effect=fake_execute):
@@ -320,7 +476,7 @@ class DatabaseProbe(unittest.TestCase):
                 self.assertEqual(result['backend_identity'], identity)
                 self.assertEqual(result['status'], 'PASS' if mutation == 'none' else 'FAIL')
                 self.assertEqual(probe.sha256(source), before)
-                self.assertEqual(result['runs'], 156)
+                self.assertEqual(result['runs'], 282)
                 if expected_path:
                     self.assertEqual(result['first_diff']['path'], expected_path)
                 else:
@@ -328,10 +484,20 @@ class DatabaseProbe(unittest.TestCase):
                 if mutation in ('option', 'source', 'missing_identity'):
                     self.assertEqual(result['first_diff']['kind'], 'backend_identity')
                 if mutation == 'none':
+                    self.assertEqual(result['bind_conformance'], 'PASS')
+                    self.assertEqual(result['bind_literal_sentinel'], 'PASS')
+                    self.assertEqual(result['negative_controls'], 'PASS')
                     manifest = probe.load_output(Path(result['files']['manifest']))
                     self.assertEqual(manifest['excluded_diagnostics'], ['module', 'pointer_bits'])
                     self.assertEqual(Path(manifest['queries']['empty_sql']['path']).read_bytes(), b'')
                     self.assertEqual(Path(manifest['queries']['comment_sql']['path']).read_text(), case('comment_sql')[2])
+                    self.assertEqual(len([item for item in manifest['runs'] if '--db-bind' in item['argv']]), 102)
+                    self.assertTrue(all('-x86-' in item['name'] for item in manifest['runs'] if item['name'].startswith('literal_')))
+                if mutation == 'bind_shared_id':
+                    self.assertEqual(result['bind_conformance'], 'PASS')
+                    self.assertEqual(result['bind_literal_sentinel'], 'FAIL')
+                if mutation == 'bind_shared_negative':
+                    self.assertEqual(result['negative_controls'], 'FAIL')
 
     def test_changed_or_missing_amalgamation_refuses_build_before_compiler(self):
         from host import build
