@@ -102,8 +102,32 @@ def diagnostics(log):
             for m in re.finditer(r'^(.+?)\((\d+),(\d+)\): (fatal error|error|warning): (.*)$', log, re.M)]
 
 
+def link_diagnostics(log):
+    blocks, other_errors = [], []
+    for line in log.splitlines():
+        if 'lld-link: error:' in line:
+            match = re.fullmatch(r'lld-link: error: (<root>: )?undefined symbol: (\S.*)', line)
+            if match:
+                blocks.append(dict(symbol=match[2], root=bool(match[1]), references=[]))
+            else:
+                other_errors.append(line)
+        elif blocks:
+            blocks[-1]['references'].append(line)
+    return blocks, other_errors
+
+
 def undefined(log):
-    return re.findall(r'^lld-link: error: undefined symbol: (.+)$', log, re.M)
+    return [b['symbol'] for b in link_diagnostics(log)[0]]
+
+
+def reference_key(line, raw):
+    match = re.fullmatch(r'(>>> (?:referenced by | +).+?):\((.+)\)', line)
+    if not match:
+        return line
+    caller = undecorate(match[2]) if raw and match[2].startswith('?') else match[2]
+    # DbgHelp and lld differ in spacing and the redundant __ptr64 annotation.
+    tokens = tuple(t for t in re.findall(r'\w+|[^\w\s]', caller) if t != '__ptr64')
+    return match[1], tokens
 
 
 def undecorate(symbol, name_only=False):
@@ -480,8 +504,9 @@ class Inventory:
         rsp = directory / (name + '.rsp')
         rsp.write_text(subprocess.list2cmdline(args), encoding='utf-8')
         code, log = self.call(directory, name, [self.bin / 'lld-link.exe', '@' + str(rsp)])
-        return dict(exit=code, unresolved=undefined(log), log=f'{directory_name}/{name}.log',
-                    other_errors=[line for line in log.splitlines() if 'lld-link: error:' in line and 'undefined symbol:' not in line])
+        blocks, other_errors = link_diagnostics(log)
+        return dict(exit=code, unresolved=[b['symbol'] for b in blocks], log=f'{directory_name}/{name}.log',
+                    other_errors=other_errors)
 
     def defined(self, path, name):
         code, log = self.call(self.out, name, [self.bin / 'llvm-nm.exe', '--defined-only',
@@ -504,13 +529,16 @@ class Inventory:
 
     def symbols(self, arch, records, human, owners, directory_name=None, name='link-raw', omit=()):
         raw = self.link(arch, records, name, omit=omit, demangle=False, directory_name=directory_name)
-        if raw['other_errors'] or raw['exit'] != human['exit'] or len(raw['unresolved']) != len(human['unresolved']):
+        if human['other_errors'] or raw['other_errors'] or raw['exit'] != human['exit'] or len(raw['unresolved']) != len(human['unresolved']):
             raise RuntimeError('raw/demangled linker diagnostics differ: ' + raw['log'])
         # Same lld, same input order. Verify every reference block before pairing names.
-        def references(path):
+        def references(path, raw):
             log = (self.out / path).read_text(encoding='utf-8')
-            return [b.split('\n', 1)[1] for b in log.split('lld-link: error: undefined symbol: ')[1:]]
-        if references(raw['log']) != references(human['log']):
+            blocks, errors = link_diagnostics(log)
+            if errors:
+                raise RuntimeError('unaccounted linker errors: ' + path)
+            return [(b['root'], [reference_key(line, raw) for line in b['references']]) for b in blocks]
+        if references(raw['log'], True) != references(human['log'], False):
             raise RuntimeError('raw/demangled reference blocks differ')
         rows = []
         for symbol, display in zip(raw['unresolved'], human['unresolved']):
@@ -554,7 +582,8 @@ class Inventory:
             x86 = self.compile('x86')
             result['x86_compile'] = x86
             result['x86_link'] = self.link('x86', x86, 'link')
-            if any(r['exit'] for r in x86) or result['x86_link']['exit'] or result['x86_link']['unresolved']:
+            if (any(r['exit'] for r in x86) or result['x86_link']['exit'] or result['x86_link']['unresolved']
+                    or result['x86_link']['other_errors']):
                 raise RuntimeError('x86 positive control failed; see x86/compile.json and x86/link.log')
             result['gates']['x86_control'] = 'PASS'
             print('x86 control PASS: full DLL, zero unresolved symbols', flush=True)

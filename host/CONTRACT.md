@@ -400,8 +400,11 @@ on exactly the intersection of object requests and that library's definitions. T
 before LTO: an optimized-out request need not appear among the successful DLL's PE imports.
 
 The AMD64 links omit every supplied Firaxis/Lua archive and use only the AMD64 CRT/SDK libraries.
-`/ERRORLIMIT:0` preserves the full lld undefined-symbol list. Raw and demangled diagnostics are paired
-only when their reference blocks agree. Stable rows retain exact mangled ABI identity, readable
+  `/ERRORLIMIT:0` preserves the full lld undefined-symbol list, including `<root>` exports/startup.
+  Every unrecognized linker error blocks acceptance. Raw and demangled diagnostics are paired only
+  when root markers, reference locations/counts and full caller identities agree. Native COFF caller
+  names are demangled; only formatting whitespace and redundant `__ptr64` annotations are normalized,
+  preserving overloads, qualifiers and calling conventions. Stable rows retain exact mangled ABI identity, readable
 names, group, source-name occurrence count and whether the existing `db_x64.cpp` defines that exact
 AMD64 symbol (ignoring only the import prefix). The backend is compiled alone for symbol inspection;
 it is not linked into VP. FireWorks includes FLua support; WorldBuilderMap and GameCoreDLLUtil fall

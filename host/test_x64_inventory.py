@@ -62,6 +62,115 @@ class InventoryTests(unittest.TestCase):
         log = '\n'.join(f'lld-link: error: undefined symbol: {s}\n>>> referenced by file.obj' for s in names)
         self.assertEqual(names, inventory.undefined(log))
 
+    def test_root_diagnostics_and_unknown_errors_are_accounted_for(self):
+        log = ('lld-link: error: <root>: undefined symbol: Export\n'
+               'lld-link: error: undefined symbol: ordinary\n>>> referenced by file.obj\n'
+               'lld-link: error: <unknown>: undefined symbol: unparsed\n'
+               'lld-link: error: undefined symbol: \n'
+               'lld-link: error: unknown file type\n')
+        blocks, errors = inventory.link_diagnostics(log)
+        self.assertEqual(['Export', 'ordinary'], inventory.undefined(log))
+        self.assertEqual([True, False], [b['root'] for b in blocks])
+        self.assertEqual([[], ['>>> referenced by file.obj']], [b['references'] for b in blocks])
+        self.assertEqual(log.splitlines()[-3:], errors)
+        inv = inventory.Inventory.__new__(inventory.Inventory)
+        clean = dict(exit=1, unresolved=['Export', 'ordinary'], other_errors=[], log='raw.log')
+        for side in ('human', 'raw'):
+            with self.subTest(side=side):
+                human, raw = copy.deepcopy(clean), copy.deepcopy(clean)
+                (human if side == 'human' else raw)['other_errors'] = errors
+                with patch.object(inv, 'link', return_value=raw):
+                    with self.assertRaisesRegex(RuntimeError, 'linker diagnostics differ'):
+                        inv.symbols('x64', [], human, {})
+
+    def compile_link_fixture(self, root, arch, text, flags=()):
+        root.mkdir()
+        (root / arch).mkdir()
+        inv = inventory.Inventory.__new__(inventory.Inventory)
+        inv.out = inv.vp = inv.vc = inv.sdk = root
+        inv.bin = Path(inventory.build.TC) / 'llvm19/bin'
+        inv.env = dict(os.environ)
+        for name in ('LIB', 'CL', '_CL_', 'LINK'):
+            inv.env.pop(name, None)
+        # Synthetic DLLs have no CRT startup; unresolved requests still fail the link.
+        inv.config = dict(DEF_FILE='probe.def', LIBS=[], DEFAULT_LIBS=['/NOENTRY'])
+        (root / 'probe.def').write_text('EXPORTS\nReviewEntry\n')
+        source = root / 'probe.cpp'
+        source.write_text(text)
+        code, log = inv.call(root, 'compile', [inv.bin / 'clang-cl.exe', '-m32' if arch == 'x86' else '-m64',
+                            '/c', '/Zl', '/GS-', '/Od', *flags, source, '/Fo' + str(root / arch / 'probe.obj')])
+        self.assertEqual(0, code, log)
+        return inv, [dict(exit=0, object='probe.obj')]
+
+    def test_real_x86_clean_x64_missing_export_and_startup(self):
+        source = ('extern "C" int lua_review_dependency();\n'
+                  'extern "C" int ReviewEntry(){return lua_review_dependency();}\n'
+                  '#ifndef _WIN64\n'
+                  'extern "C" int ReviewExport(){return 42;}\n'
+                  'extern "C" int ReviewStartup(){return 0;}\n'
+                  'extern "C" int lua_review_dependency(){return 7;}\n#endif\n')
+        with tempfile.TemporaryDirectory(prefix='inventory roots ') as tmp:
+            for arch in ('x86', 'x64'):
+                inv, records = self.compile_link_fixture(Path(tmp) / arch, arch, source, ['-flto'])
+                (inv.vp / 'probe.def').write_text('EXPORTS\nReviewEntry\nReviewExport\n')
+                for startup in (False, True):
+                    with self.subTest(arch=arch, startup=startup):
+                        inv.config['DEFAULT_LIBS'] = ['/ENTRY:ReviewStartup'] if startup else ['/NOENTRY']
+                        human = inv.link(arch, records, 'human')
+                        rows = inv.symbols(arch, records, human, {})
+                        self.assertEqual([], human['other_errors'])
+                        expected = {'ReviewExport': 'other', 'lua_review_dependency': 'lua51'}
+                        if startup:
+                            expected['ReviewStartup'] = 'other'
+                        self.assertEqual(expected if arch == 'x64' else {}, {r['name']: r['group'] for r in rows})
+                        self.assertEqual(1 if arch == 'x64' else 0, human['exit'])
+
+    def test_real_native_callers_pair_without_losing_identity_or_location(self):
+        source = ('extern "C" int lua_review_missing();\n'
+                  'namespace FLua { struct Reviewer { int Call(int*) const; int Call(float*) const; };\n'
+                  'int Reviewer::Call(int*) const {return lua_review_missing();}\n'
+                  'int Reviewer::Call(float*) const {return lua_review_missing();} }\n'
+                  'extern "C" int ReviewEntry(){FLua::Reviewer r; return r.Call((int*)0)+r.Call((float*)0);}\n')
+        with tempfile.TemporaryDirectory(prefix='inventory native ') as tmp:
+            for arch in ('x86', 'x64'):
+                with self.subTest(arch=arch):
+                    inv, records = self.compile_link_fixture(Path(tmp) / arch, arch, source)
+                    human = inv.link(arch, records, 'human')
+                    rows = inv.symbols(arch, records, human, {})
+                    self.assertEqual(1, human['exit'])
+                    self.assertEqual(['lua_review_missing'], [r['name'] for r in rows])
+                    path = inv.out / human['log']
+                    original = path.read_text()
+                    self.assertIn('FLua::Reviewer::Call(int *) const', original)
+                    self.assertIn('FLua::Reviewer::Call(float *) const', original)
+                    for old, new in (('Call(int *)', 'Call(float *)'), (' const)', ')'),
+                                     ('probe.obj', 'different.obj'), ('__thiscall', '__cdecl') if arch == 'x86'
+                                     else ('__cdecl', '__stdcall')):
+                        with self.subTest(old=old):
+                            self.assertIn(old, original)
+                            path.write_text(original.replace(old, new))
+                            with self.assertRaisesRegex(RuntimeError, 'reference blocks differ'):
+                                inv.symbols(arch, records, human, {})
+                    path.write_text(original)
+
+    def test_root_and_lto_reference_changes_reject_pairing(self):
+        inv = inventory.Inventory.__new__(inventory.Inventory)
+        with tempfile.TemporaryDirectory() as tmp:
+            inv.out = Path(tmp)
+            log = ('lld-link: error: <root>: undefined symbol: Export\n'
+                   'lld-link: error: undefined symbol: ordinary\n'
+                   '>>> referenced by source.cpp:42\n>>>               library.lib(member.obj)\n'
+                   '>>> referenced 3 more times\n')
+            (inv.out / 'raw.log').write_text(log)
+            raw = dict(exit=1, unresolved=['Export', 'ordinary'], other_errors=[], log='raw.log')
+            human = dict(raw, log='human.log')
+            for old, new in (('<root>: ', ''), ('source.cpp:42', 'source.cpp:43'),
+                             ('member.obj', 'different.obj'), ('3 more', '4 more')):
+                with self.subTest(old=old), patch.object(inv, 'link', return_value=raw):
+                    (inv.out / 'human.log').write_text(log.replace(old, new))
+                    with self.assertRaisesRegex(RuntimeError, 'reference blocks differ'):
+                        inv.symbols('x64', [], human, {})
+
     def test_imports_select_exact_dll_not_adjacent_descriptor(self):
         log = ('Import {\n Name: other.dll\n Symbol: wrong (0)\n}\n'
                'Import {\n Name: CvGameDatabaseWin32Final Release.dll\n Symbol: ?two (2)\n Symbol: ?one (1)\n}\n')
