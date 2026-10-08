@@ -1,3 +1,42 @@
+# Independent review of codex/p31-database-slice, 2026-10-08
+
+Reproduced at `d537816`: `python host/x64_probe.py --read-db host/work/modded.db --out host/work/p31-review-fable`
+→ PASS, 78 processes (36 exit 0, 42 exit 2), first diff null, same backend hashes/versions as the evidence
+(Firaxis DLL `f9563739…` SQLite 3.7.17 / `winsqlite3.dll` `35693293…` 3.51.1); the manifest's `db_read.cpp`,
+`db_x64.cpp`, `build.py` hashes equal the committed files (the two Python files differ only by the later CLI
+commits, as stated). `host.test_db_probe` 13/13 OK. The AMD64 executable imports KERNEL32 only. The x86 host's
+hash differs from the evidence only by its PE link timestamp.
+
+Reviewer probes outside the fixed corpus (20 queries, both binaries, private copies; outputs in the ignored
+`host/work/p31-review-probes*/`). Matched x86 byte for byte: GetBool on TEXT `true`/`TRUE`/`tru` → true and
+`yes`/`1`/` true`/`0` → false; declared `Boolean`, `bool`, `BOOLEAN NOT NULL` and `CAST(.. AS boolean)` stay
+INTEGER; declared lowercase `boolean` holding TEXT/REAL keeps the runtime type; BLOB gives type 4 with a NULL type
+name on both (the corpus validator rejects it instead of accepting it silently); expression columns; `SELECT a;
+SELECT b` silently runs only the first statement on both; `PRAGMA user_version=5`, `CREATE TABLE`, `ATTACH` fail at
+step with 8/8/14 on both and leave the copies unchanged.
+
+Divergences, all from the backend version, not from the wrapper:
+
+1. Positive double→int64 overflow: `GetInt64` on REAL ≥ 2^63 (`1e21`, `1e300`, `sum()` of large REAL,
+   `9223372036854775807 + 1`) and on TEXT `'9223372036854775808'` returns INT64_MIN (int32 0) in SQLite 3.7.17
+   but INT64_MAX (int32 −1) in 3.51.1. Negative overflow agrees (INT64_MIN).
+2. 3.51.1 prepares SQL that 3.7.17 rejects: `printf()` → x86 prepare error 1, x64 PASS. The candidate is more
+   permissive than the oracle; in a mod-compatibility setting that direction is invisible to the x64 side.
+3. Empty or comment-only SQL: Firaxis `Execute` returns false with `ErrorCode()==0` ("not an error") and `Close`
+   proceeds; the x64 slice throws "empty SQL is outside P3.1 query contract", so the probe output has
+   `closed=false`. An explicit refusal, not a stub; `return false` on a NULL statement would match Firaxis.
+
+Conclusion: the slice is accepted for its stated scope (fixed corpus, conformance to the real x86 DLL, no stubs,
+sources unchanged, exits and gates fail closed). Using the system `winsqlite3.dll` inherits every SQLite version
+difference, so before any engine integration (P3.2 and later) the backend should be the public-domain SQLite
+3.7.17 amalgamation compiled for AMD64 (the version Firaxis ships), or each divergence above becomes a corpus case
+with an explicit expected-difference record. Regression with the host rebuilt from this branch:
+`stand.test_real` 2/2 methods OK in 727 s, all 16 `run.main` groups execution/pins/repeatability PASS (Austria
+trace_repeatability/conformance PASS, the others NOT_CHECKED as before); the stock raw-map defect did not surface
+in this run.
+
+---
+
 # P3.1 native database read slice, 2026-10-08
 
 Baseline `main@f58f3a1bcb2e92edda830ff0b148958dac5c0321`; local branch `codex/p31-database-slice`.

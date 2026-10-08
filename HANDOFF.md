@@ -6,6 +6,8 @@
   Database-срез `e93437d`. 78 отдельных DB-only процессов прошли сравнение x86 Firaxis / AMD64
   system SQLite; 13 независимых тестов проверяющего PASS. Код ещё не merged/pushed.
   Сборка, точные хеши и границы — верх REPORT и `stand/evidence/p31-database.json`.
+  Ревью Fable 8 октября (верх REPORT): прогон воспроизведён, 20 проб вне корпуса; срез принят в заявленных
+  границах, найдены расхождения версий SQLite (находка 7 ниже).
 - Регрессия P3.1: Rust fake 49+7+10 PASS; `stand.test_real` 2/2 без SKIP (62 headless-процесса).
   Execution/pins PASS; stock city batch снова даёт известный repeatability FAIL только по raw map.
   Австрия: 3 batch + 3 Rust conformance PASS; 3 обратных контроля baseline правильно дают FAIL/exit 1.
@@ -92,14 +94,21 @@
    это ещё не x64-симуляция и не замена полного ABI. `host/x64_probe.py --read-db host/work/modded.db --out <новый каталог>`.
 6. Мелочи: `ICv*` обёртки в error-путях `checkAction` не освобождаются; `test_session.RealSession.
    test_fixed_batch_and_session_share_existing_checkpoints` дублирует `test_real` для `tiny_map_move_turn`.
+7. **P3.1 backend = system `winsqlite3.dll` 3.51.1, у Firaxis — SQLite 3.7.17.** Пробы ревью вне корпуса (верх
+   REPORT): переполнение double→int64 вверх (`1e21`, `sum()` больших REAL, текст `'9223372036854775808'`) даёт
+   INT64_MIN на x86 и INT64_MAX на x64; 3.51 принимает SQL, который 3.7.17 отвергает (`printf()`); пустой/
+   комментарий-только SQL у Firaxis — `Execute=false, ErrorCode=0`, у среза — исключение. Это не ошибки обёртки,
+   а версия backend; в корпусе таких случаев нет, поэтому conformance PASS честен только для корпуса.
 
 ## Следующая задача (одна)
 
-Предлагается P3.2: добавить к тому же DB-only срезу Bind UTF-8 + Reset/rebind для реального запроса
-`CvTechEntry::CacheResults` к Technology_PrereqTechs (CvTechClasses.cpp:202–213). Сначала измерить на x86
-время жизни аргумента, очистку привязок и ошибки, затем сравнить x64 на тех же копиях. Неправильный индекс,
-устаревшая привязка и повторный запрос должны иметь отрицательные контроли. Не подключать backend к VP
-и не начинать полный CacheResults/ABI-порт. Это предложение следующей задачи, ещё не разрешение выполнять её.
+Сначала закрыть находку 7: собрать public-domain amalgamation SQLite 3.7.17 (версия Firaxis) под AMD64 тем же
+toolchain и подставить его в `host/db_x64.cpp` вместо system `winsqlite3.dll`; добавить в корпус случаи
+переполнения и `printf()` — они должны стать PASS без исключений. Затем P3.2: Bind UTF-8 + Reset/rebind для
+реального запроса `CvTechEntry::CacheResults` к Technology_PrereqTechs (CvTechClasses.cpp:202–213). Сначала
+измерить на x86 время жизни аргумента, очистку привязок и ошибки, затем сравнить x64 на тех же копиях.
+Неправильный индекс, устаревшая привязка и повторный запрос должны иметь отрицательные контроли. Не подключать
+backend к VP и не начинать полный CacheResults/ABI-порт. Это предложение, ещё не разрешение выполнять.
 
 ## Правила, которые остаются в силе
 
