@@ -103,6 +103,23 @@ at the actual AI decision can observe them without causing extra evaluation in t
 
 ## Comparison boundary and checks
 
+P2.4 adds `diagnostics.combat` version 1: the two supported promotion type/ID pairs, all living
+units ordered by player/ID (`max_hp`, `experience100`, `level`, `promotion_ready`, `in_combat`,
+owned promotion IDs), ordered `events` since process start, and nullable `last_event`. Root unit fields still supply position, movement
+and accumulated damage. Lua bindings forward to existing getters; `IsPromotionReady` reads the
+stored flag (`CvUnit.cpp:25514`), `IsInCombat` checks fighting/attacking (`16108`). Observation
+never calls `CanPromote`, tests readiness, changes damage or draws RNG.
+
+`last_event` contains sequence, turn, callback phase, attacker/defender kind/player/ID, plot,
+ranged/advancement/retaliation flags, inflicted and computed final damage. `CvDllCombatInfo`
+forwards reads from the actual combat calculation before resolution. `combat.jsonl` preserves
+all events, identical to the snapshot history; last_event alone cannot describe multiple combats in an AI turn. Actual
+post-command unit state proves the result. The supported attack is a melee attack against a
+visible combat defender, including ranged defenders. Death callback is presentation-only after
+VP has committed lethal damage; delayed deletion remains VP-owned. Promotion readiness additionally
+requires remaining attack availability (`CvUnit::testPromotionReady`,25568); the normal promotion
+path can heal damage (`CvUnit::promote`,13757). Neither XP threshold nor unchanged HP is assumed.
+
 P2.3 adds `diagnostics.work` version 1 for `BUILD_FARM`: exact build/improvement metadata and plots
 owned by living human players or occupied by their units, ordered by index. Each plot has index/x/y,
 owner, nullable improvement type and ID, pillage state, cached food/production/gold yields, current

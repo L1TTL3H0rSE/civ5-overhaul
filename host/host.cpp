@@ -34,8 +34,14 @@ static struct Run {
     std::vector<std::string> asserts, snapshots;
     std::map<std::string, int> calls, unsupported;
     int turn, alive, movedUnit, movesAfterCommand;
+    int combatSequence, combatAttackerPlayer, combatAttackerUnit, combatDefenderPlayer, combatDefenderUnit;
+    int combatFinalAttacker, combatFinalDefender;
+    std::string lastCombat;
+    std::vector<std::string> combatEvents; // bounded experiments; stream a cursor if long games need less snapshot history
     DWORD t0;
-    Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), t0(GetTickCount()) {}
+    Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
+        combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
+        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), t0(GetTickCount()) {}
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -402,6 +408,42 @@ struct Engine : EngineStubs {
     const char* GetCacheFolderPath() override { return cache.c_str(); }
     void InitGlobals() override { ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { ++g.calls["engine.UninitGlobals"]; }
+
+    static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID) {
+        player = -1; unitID = -1;
+        ICvUnit1* unit = info->GetUnit(side);
+        if (unit) {
+            player = unit->GetOwner(); unitID = unit->GetID(); unit->Destroy();
+            return "{\"kind\":\"unit\",\"player\":" + num(player) + ",\"id\":" + num(unitID) + "}";
+        }
+        ICvCity1* city = info->GetCity(side);
+        if (!city) return "null";
+        player = city->GetOwner(); int id = city->GetID(); city->Destroy();
+        return "{\"kind\":\"city\",\"player\":" + num(player) + ",\"id\":" + num(id) + "}";
+    }
+    uint GameplayUnitCombat(ICvCombatInfo1* info) override {
+        // This callback precedes ResolveCombat. Record computed inputs, never resolve damage here.
+        ++g.calls["engine.GameplayUnitCombat"];
+        if (!info) { fail("combat info unavailable"); return 0; }
+        std::string attacker = combatParticipant(info, BATTLE_UNIT_ATTACKER, g.combatAttackerPlayer, g.combatAttackerUnit);
+        std::string defender = combatParticipant(info, BATTLE_UNIT_DEFENDER, g.combatDefenderPlayer, g.combatDefenderUnit);
+        ICvPlot1* plot = info->GetPlot(); int x = -1, y = -1;
+        if (plot) { plot->GetPosition(x, y); plot->Destroy(); }
+        g.combatFinalAttacker = info->GetFinalDamage(BATTLE_UNIT_ATTACKER);
+        g.combatFinalDefender = info->GetFinalDamage(BATTLE_UNIT_DEFENDER);
+        std::string event = "{\"seq\":" + num(++g.combatSequence) + ",\"turn\":" + num(ctx->GetGame()->GetGameTurn()) + ",\"phase\":\"engine_callback\",\"type\":\"combat\",\"attacker\":" + attacker + ",\"defender\":" + defender;
+        event += ",\"plot\":{\"x\":" + num(x) + ",\"y\":" + num(y) + "},\"ranged\":" + (info->GetAttackIsRanged() ? "true" : "false");
+        event += ",\"attacker_advances\":" + std::string(info->GetAttackerAdvances() ? "true" : "false") + ",\"defender_retaliates\":" + (info->GetDefenderRetaliates() ? "true" : "false");
+        event += ",\"attacker_inflicts\":" + num(info->GetDamageInflicted(BATTLE_UNIT_ATTACKER)) + ",\"defender_inflicts\":" + num(info->GetDamageInflicted(BATTLE_UNIT_DEFENDER));
+        event += ",\"attacker_final_damage\":" + num(g.combatFinalAttacker) + ",\"defender_final_damage\":" + num(g.combatFinalDefender) + "}";
+        FILE* f = fopen((std::string(g.arg("out")) + "\\combat.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write combat event"); return 0; }
+        int wrote = fprintf(f, "%s\n", event.c_str());
+        if (fclose(f) || wrote < 0) { fail("combat event write failed"); return 0; }
+        g.lastCombat = event;
+        g.combatEvents.push_back(event);
+        return 0; // same unused animation/message-group handle as the preceding headless no-op
+    }
 
     // Turn flow of a single-player game: the exe hands the DLL one Update per frame; the local human ends the turn
     // with a TurnComplete message to itself; the exe clears its per-turn flags when the DLL starts a new turn.

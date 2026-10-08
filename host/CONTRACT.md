@@ -105,6 +105,20 @@ This avoids reimplementing SQLite backup, fixture hashes or conformance comparis
 
 ## Fixed actions and post-load lifecycle (P1.5)
 
+P2.4 adds `attack x y targetPlayer:targetUnit` for an adjacent, visible, non-city combat defender
+already at war with the human's melee attacker. Target invisibility, multiple combat defenders,
+wrong IDs/coordinates, ranged attackers and unavailable attacks reject before dispatch.
+The handler is `ResponsePushMission(MISSION_MOVE_TO, ..., MOVEFLAG_ATTACK)`; damage is never assigned
+by the host. `promote -1 -1 PROMOTION_SHOCK_1|PROMOTION_DRILL_1` uses VP's `CanPromote` and
+`ResponseDoCommand(COMMAND_PROMOTION, id, -1, false)`. Experience alone does not imply availability.
+Canonical parameters are `{x,y,target_player,target_unit}` and `{promotion}` respectively.
+
+`combat.jsonl` records every observed `GameplayUnitCombat` callback in order, including AI combat.
+The callback precedes resolution: its computed final damage is checked against the resulting living
+unit or actual disappearance, not presented as an already-applied state. `attacker_advances` permits
+advancement after defeating the defender; it does not mean every attack moves. Snapshot
+`diagnostics.combat` is full-world debug information and must not be given to a player as observation.
+
 P2.1 adds `found` (settler unit, empty parameters), `research` (`TECH_*`, no unit), and
 `production` (`BUILDING_*`, exact city coordinates). All require `human_active`.
 The nine-token file uses `unit=-1 x y BUILDING_*`; live stdio supplies the acknowledged city ID

@@ -1,6 +1,6 @@
 // Fixed stand actions; all mutations go through the same VP handlers as legacy P1.
 struct Action {
-    int seq, turn, player, unit, x, y;
+    int seq, turn, player, unit, x, y, targetPlayer, targetUnit;
     std::string phase, type, checkpoint;
 };
 
@@ -12,6 +12,7 @@ static bool actionTypeKey(const std::string& key, const char* prefix) {
 static bool parseAction(const std::string& line, int next, bool humanPhase,
                         const std::vector<Action>& history, Action& a, std::string& err) {
     std::string extra;
+    a.targetPlayer = -1; a.targetUnit = -1;
     std::istringstream in(line);
     if (!(in >> a.seq >> a.turn >> a.phase >> a.player >> a.unit >> a.type >> a.x >> a.y >> a.checkpoint) || (in >> extra)) {
         err = "action must have exactly 9 fields"; return false;
@@ -20,7 +21,7 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build")) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
@@ -29,6 +30,19 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     else if (a.type == "production") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "BUILDING_");
     else if (a.type == "train") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "UNIT_");
     else if (a.type == "build") parameters = a.unit >= 0 && a.x >= 0 && a.y >= 0 && a.checkpoint == "BUILD_FARM";
+    else if (a.type == "promote") parameters = a.unit >= 0 && a.x == -1 && a.y == -1 &&
+        (a.checkpoint == "PROMOTION_SHOCK_1" || a.checkpoint == "PROMOTION_DRILL_1");
+    else if (a.type == "attack") {
+        size_t split = a.checkpoint.find(':');
+        if (split != std::string::npos && split > 0 && split + 1 < a.checkpoint.size() &&
+            a.checkpoint.find(':', split + 1) == std::string::npos) {
+            std::string p = a.checkpoint.substr(0, split), u = a.checkpoint.substr(split + 1);
+            std::istringstream pi(p), ui(u);
+            parameters = p.find_first_not_of("0123456789") == std::string::npos && u.find_first_not_of("0123456789") == std::string::npos &&
+                (pi >> a.targetPlayer) && (ui >> a.targetUnit) && a.targetPlayer < MAX_PLAYERS && a.targetPlayer != a.player &&
+                a.targetUnit >= 0 && a.unit >= 0 && a.x >= 0 && a.y >= 0;
+        }
+    }
     else parameters = (a.type == "move" || (a.x == -1 && a.y == -1)) &&
         ((a.type == "checkpoint" || a.type == "end_turn") ? a.unit == -1 : a.unit >= 0) &&
         (a.type == "checkpoint" ? (!a.checkpoint.empty() && a.checkpoint.size() <= 48 && a.checkpoint.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_") == std::string::npos) : a.checkpoint == "-");
@@ -61,6 +75,10 @@ static int actionInfo(ICvGameContext1* ctx, const Action& a, Database::Connectio
     if (a.type == "research") {
         if (id >= ctx->GetNumTechInfos()) return -1;
         ICvTechInfo1* info = ctx->GetTechInfo((TechTypes)id);
+        if (info) { type = info->GetType(); info->Destroy(); }
+    } else if (a.type == "promote") {
+        if (id >= ctx->GetNumPromotionInfos()) return -1;
+        ICvPromotionInfo1* info = ctx->GetPromotionInfo((PromotionTypes)id);
         if (info) { type = info->GetType(); info->Destroy(); }
     } else if (a.type == "train") {
         if (id >= ctx->GetNumUnitInfos()) return -1;
@@ -135,9 +153,41 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
         if (!allowed) { err = "research/production/policy branch command not applicable"; return false; }
     }
-    if (a.type == "move" || a.type == "skip" || a.type == "found" || a.type == "build") {
+    if (a.type == "promote") {
+        ICvUnit1* u = pl->GetUnit(a.unit); int id = actionInfo(ctx, a, engine.db), allowed = 0;
+        if (!u || u->IsBusy() || id < 0 || !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanPromote(" + num(id) + ",-1)", allowed) || !allowed) {
+            err = "promotion not applicable to the owned unit"; return false;
+        }
+    }
+    if (a.type == "move" || a.type == "skip" || a.type == "found" || a.type == "build" || a.type == "attack") {
         ICvUnit1* u = pl->GetUnit(a.unit);
         if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
+        if (a.type == "attack") {
+            ICvPlayer1* enemy = game->GetPlayer((PlayerTypes)a.targetPlayer);
+            ICvUnit1* target = enemy ? enemy->GetUnit(a.targetUnit) : NULL;
+            ICvTeam1* team = ctx->GetTeam(pl->GetTeam());
+            bool hostile = target && team->IsAtWar(target->GetTeam()); team->Destroy();
+            if (!target || !target->IsCombatUnit() || !hostile || target->GetX() != a.x || target->GetY() != a.y) {
+                err = "attack target missing, noncombat, not at war, or coordinates mismatch"; return false;
+            }
+            ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
+            ICvPlot1* to = ctx->GetMap()->GetPlot(a.x, a.y);
+            int allowed = 0;
+            std::string lu = lp + ":GetUnitByID(" + num(a.unit) + ")";
+            if (!to || to->IsCity() || !to->IsVisible(pl->GetTeam(), false) || target->IsInvisible(pl->GetTeam(), false) || !from->IsAdjacent(to) ||
+                !readOnlyScalar(engine.script.state(), lu + ":IsCanAttackWithMoveNow() and not " + lu + ":IsCanAttackRanged() and " + lu + ":CanMoveOrAttackInto(Map.GetPlot(" + num(a.x) + "," + num(a.y) + "),0,1)", allowed) || !allowed) {
+                err = "attack requires an adjacent visible applicable melee destination"; return false;
+            }
+            // One enemy combat unit, so the mission cannot silently choose a different defender.
+            int defenders = 0;
+            for (int i = 0; i < to->GetNumUnits(); ++i) {
+                ICvUnit1* other = to->GetUnitByIndex(i);
+                if (other && other->IsCombatUnit()) ++defenders;
+                if (other) other->Destroy();
+            }
+            if (defenders != 1) { err = "attack requires exactly one combat unit on target"; return false; }
+            from->Destroy(); to->Destroy(); target->Destroy(); enemy->Destroy();
+        }
         if (a.type == "build") {
             int id = actionInfo(ctx, a, engine.db), allowed = 0;
             if (id < 0 || u->GetUnitType() != infoType(ctx, "UNIT_WORKER") || u->GetX() != a.x || u->GetY() != a.y ||
@@ -206,6 +256,34 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         std::string lp = "Players[" + num(a.player) + "]";
         std::string getter = a.type == "research" ? lp + ":GetCurrentResearch()" : lp + ":GetCityByID(" + num(a.unit) + ")" + (a.type == "train" ? ":GetProductionUnit()" : ":GetProductionBuilding()");
         if (!readOnlyScalar(engine.script.state(), getter, selected) || selected != id) { err = "choice was not applied by VP"; return false; }
+    } else if (a.type == "promote") {
+        int id = actionInfo(ctx, a, engine.db), applied = 0;
+        if (!journal(ctx, a.phase.c_str(), a.player, a.unit, "promote", "{\"promotion\":" + jstr(a.checkpoint) + "}")) return false;
+        ctx->GetNetMessageHandler()->ResponseDoCommand((PlayerTypes)a.player, a.unit, COMMAND_PROMOTION, id, -1, false);
+        engine.update(game);
+        if (!readOnlyScalar(engine.script.state(), "Players[" + num(a.player) + "]:GetUnitByID(" + num(a.unit) + "):IsHasPromotion(" + num(id) + ")", applied) || !applied) {
+            err = "promotion ownership was not applied"; return false;
+        }
+    } else if (a.type == "attack") {
+        ICvPlayer1* enemy = game->GetPlayer((PlayerTypes)a.targetPlayer);
+        ICvUnit1* attacker = pl->GetUnit(a.unit); ICvUnit1* defender = enemy->GetUnit(a.targetUnit);
+        int seq = g.combatSequence, damageA = attacker->GetDamage(), damageD = defender->GetDamage(), maxA = 0, maxD = 0;
+        if (!readOnlyScalar(engine.script.state(), "Players[" + num(a.player) + "]:GetUnitByID(" + num(a.unit) + "):GetMaxHitPoints()", maxA) ||
+            !readOnlyScalar(engine.script.state(), "Players[" + num(a.targetPlayer) + "]:GetUnitByID(" + num(a.targetUnit) + "):GetMaxHitPoints()", maxD)) { err = "combat hit points unavailable"; return false; }
+        attacker->Destroy(); defender->Destroy();
+        std::string params = "{\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"target_player\":" + num(a.targetPlayer) + ",\"target_unit\":" + num(a.targetUnit) + "}";
+        if (!journal(ctx, a.phase.c_str(), a.player, a.unit, "attack", params)) return false;
+        ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player, a.unit, (MissionTypes)infoType(ctx, "MISSION_MOVE_TO"), a.x, a.y, CvUnit::MOVEFLAG_ATTACK, false);
+        engine.update(game);
+        for (int i = 0; i < 200 && pl->GetUnit(a.unit) && pl->GetUnit(a.unit)->IsBusy(); ++i) engine.update(game);
+        attacker = pl->GetUnit(a.unit); defender = enemy->GetUnit(a.targetUnit);
+        bool actualA = attacker ? !attacker->IsBusy() && attacker->GetDamage() == g.combatFinalAttacker : g.combatFinalAttacker >= maxA;
+        bool actualD = defender ? !defender->IsBusy() && defender->GetDamage() == g.combatFinalDefender : g.combatFinalDefender >= maxD;
+        if (g.combatSequence != seq + 1 || g.combatAttackerPlayer != a.player || g.combatAttackerUnit != a.unit ||
+            g.combatDefenderPlayer != a.targetPlayer || g.combatDefenderUnit != a.targetUnit || !actualA || !actualD ||
+            (g.combatFinalAttacker <= damageA && g.combatFinalDefender <= damageD)) { err = "attack did not resolve the requested combat and damage"; return false; }
+        if (attacker) attacker->Destroy(); if (defender) defender->Destroy(); enemy->Destroy();
+        if (g.movedUnit == a.unit) { g.movedUnit = -1; g.movesAfterCommand = -1; }
     } else if (a.type == "build") {
         int id = actionInfo(ctx, a, engine.db), before = -1, progress = -1, finished = 0;
         std::string plot = "Map.GetPlot(" + num(a.x) + "," + num(a.y) + ")";

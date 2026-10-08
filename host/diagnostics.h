@@ -286,6 +286,40 @@ static std::string diagnosticWork(ICvGameContext1* ctx, lua_State* L, Diagnostic
     return out + "]}";
 }
 
+static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+    std::string out = "{\"version\":1,\"promotion_types\":[";
+    const char* types[] = {"PROMOTION_SHOCK_1", "PROMOTION_DRILL_1"};
+    for (int i = 0; i < 2; ++i) {
+        int id = ctx->GetInfoTypeForString(types[i], true);
+        if (id < 0) return coverage.absent("diagnostics.combat", "supported promotion metadata unavailable");
+        out += std::string(i ? "," : "") + "{\"id\":" + num(id) + ",\"type\":" + jstr(types[i]) + "}";
+    }
+    out += "],\"units\":["; bool first = true;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        if (!player) continue;
+        int it = 0; std::vector<ICvUnit1*> units;
+        if (player->IsAlive()) for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units.push_back(u);
+        std::sort(units.begin(), units.end(), ById());
+        for (size_t index = 0; index < units.size(); ++index) {
+            int id = units[index]->GetID(); units[index]->Destroy();
+            std::string lu = "Players[" + num(p) + "]:GetUnitByID(" + num(id) + ")", base = "diagnostics.combat.units[player=" + num(p) + ",id=" + num(id) + "]";
+            out += std::string(first ? "" : ",") + "{\"player\":" + num(p) + ",\"id\":" + num(id);
+            const char* names[] = {"max_hp", "experience100", "level", "promotion_ready", "in_combat"};
+            const char* methods[] = {"GetMaxHitPoints", "GetExperienceTimes100", "GetLevel", "IsPromotionReady", "IsInCombat"};
+            for (int k = 0; k < 5; ++k) out += "," + jstr(names[k]) + ":" + diagnosticLua(L, lu + ":" + methods[k] + "()", base + "." + names[k], coverage);
+            std::string owned = "(function() local u=" + lu + " local t={} for i=0," + num(ctx->GetNumPromotionInfos() - 1) + " do if u:IsHasPromotion(i) then t[#t+1]=i end end return t end)()";
+            out += ",\"promotions\":" + diagnosticLua(L, owned, base + ".promotions", coverage) + "}";
+            first = false;
+        }
+        player->Destroy();
+    }
+    coverage.seen("diagnostics.combat", "");
+    out += "],\"events\":[";
+    for (size_t i = 0; i < g.combatEvents.size(); ++i) out += std::string(i ? "," : "") + g.combatEvents[i];
+    return out + "],\"last_event\":" + g.lastCombat + "}";
+}
+
 static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Connection* db) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame();
@@ -367,6 +401,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
     out += ", \"economy\": " + diagnosticEconomy(ctx, L, db, coverage);
     out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
+    out += ", \"combat\": " + diagnosticCombat(ctx, L, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");
