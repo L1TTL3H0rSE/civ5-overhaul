@@ -6,7 +6,7 @@ One run = one process of `civ5host.exe` on private copies of its inputs, writing
 
     civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>]
                  [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject <fault>]
-                 [--actions <file> | --session stdio] [--post-load water|baseline] [--diagnostics full|final]
+                 [--actions <file> | --session stdio] [--post-load landmasses|water|baseline] [--diagnostics full|final]
 
 - `--db`, `--text`: SQLite copies the run may write to (the DLL writes computed defines). Never the game's live files.
 - `--mode init`: stops after the database is cached. `load`: `--save` is read through the DLL's own Read
@@ -177,11 +177,14 @@ no implicit skips. Mutations use `ResponsePushMission` or `Game.DoControl(CONTRO
 simulation thread. `commands.jsonl` records ordered commands before dispatch; a journal write failure
 stops dispatch. Checkpoints are diagnostic reads, not saved games.
 
-After `loadSave`, the host records `loaded`, calls `DoGameStarted`, restores derived plot water flags,
-then records `post_load` and validates. `CvPlot::Read` does not serialize these four flags. Restore uses
-the public `Plot:IsFreshWater(false)` binding to `updateWaterFlags`, water plots before land because land
-freshwater reads adjacent lake caches. It changes no landmass IDs, yields, rules or RNG. `--post-load water`
-is the default; `--post-load baseline` disables just this fix for regression proof. `new` is unaffected.
+After `loadSave`, the host records `loaded`, calls `DoGameStarted`, then `ICvMap1::RecalculateLandmasses()`
+(`--post-load landmasses`, the default), then records `post_load` and validates. `CvPlot::Read` does not
+serialize the four derived water flags; the landmass rebuild refreshes them for every plot and resets
+`CvLandmass::m_cContinentType`, and its output equals the original client's post-load map block byte for byte
+(`state_hash.map` a57a040aa2861e7a at turn 0 and 9167842727ada85c at turn 1, `stand/runs/p15-reference-bundle`).
+`--post-load water` keeps the earlier narrower restore (`Plot:IsFreshWater(false)` per plot, water before land),
+which matches the settler decision but leaves the saved continent types (4-byte map residual, REPORT.md).
+`--post-load baseline` disables both for regression proof. `new` is unaffected.
 
 `--diagnostics full|final` defaults to full. Final mode skips all earlier observation calls, including
 serialization, to test observer effects; fixed experiments require their full checkpoints in the runner.

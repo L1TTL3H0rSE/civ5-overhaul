@@ -111,8 +111,9 @@ Each run saves `first_diff.json`: `null` when no comparison failed, otherwise th
 repeatability uses run 1/compared run. Missing files or invalid data retain a reason. The manifest's `symbols`
 records adjacent `<host-stem>.pdb` and `<dll-stem>.pdb` hashes, or explicitly marks missing symbol files.
 
-For controlled load investigation, `--post-load water|baseline` selects the water-flag restoration (host
-default) or disables it for regression proof. `--diagnostics full|final` controls snapshots; fixed experiments
+For controlled load investigation, `--post-load landmasses|water|baseline` selects the post-load map refresh:
+`landmasses` (host default) calls `ICvMap1::RecalculateLandmasses`, whose map block equals the original client's
+(see CONTRACT.md); `water` is the earlier water-flag-only restore; `baseline` disables both for regression proof. `--diagnostics full|final` controls snapshots; fixed experiments
 require all declared checkpoints and reject `final`. `CIV5_P15_TRACE` and `CIV5_STATE_DUMP` are recorded in the
 manifest alongside the exact arguments. The legacy `--scenario` interface remains available.
 

@@ -1979,7 +1979,7 @@ def parse(argv):
     p.add_argument('--map')
     p.add_argument('--turns', type=int)
     p.add_argument('--seed', type=int)
-    p.add_argument('--post-load', choices=['water', 'baseline'], help='water restores derived water flags after load (host default); baseline disables the fix for regression proof')
+    p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
     p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games only')
     p.add_argument('--command', choices=['move', 'none'])

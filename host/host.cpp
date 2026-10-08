@@ -896,8 +896,8 @@ static int runHost(int argc, char** argv) {
     std::vector<Action> actions; std::string actionError;
     if (*g.arg("actions") && (mode == "init" || command != "none" || turns || !readActions(g.arg("actions"), actions, actionError)))
         return usage(actionError.empty() ? "actions require new/load, --command none and --turns 0" : actionError.c_str());
-    std::string post = g.arg("post-load", "water"), diag = g.arg("diagnostics", "full");
-    if (post != "baseline" && post != "water") return usage("invalid post-load setting (water or baseline)");
+    std::string post = g.arg("post-load", "landmasses"), diag = g.arg("diagnostics", "full");
+    if (post != "baseline" && post != "water" && post != "landmasses") return usage("invalid post-load setting (water, landmasses or baseline)");
     if (diag != "full" && diag != "final") return usage("invalid diagnostics setting");
     if (strcmp(g.arg("intro-greeting", "reject"), "reject") && strcmp(g.arg("intro-greeting"), "close")) return usage("invalid intro-greeting policy");
     if (g.args.count("session") && (strcmp(g.arg("session"), "stdio") || mode == "init" || command != "none" ||
@@ -980,6 +980,10 @@ static int runHost(int argc, char** argv) {
             const char* restore = "for _,water in ipairs({true,false}) do for i=0,Map.GetNumPlots()-1 do local p=Map.GetPlotByIndex(i) if p:IsWater()==water then p:IsFreshWater(false) end end end";
             if (luaL_dostring(engine.script.state(), restore)) { err = lua_tostring(engine.script.state(), -1); lua_pop(engine.script.state(), 1); go = false; }
         }
+        // Default. The original client's map block after a load (its turn-0 and turn-1 saves, p15-reference-bundle)
+        // equals this call's output byte for byte: it refreshes the same water flags and rebuilds the landmasses, which
+        // zeroes CvLandmass::m_cContinentType. "water" alone kept the saved continent types (4-byte residual, REPORT.md).
+        if (go && post == "landmasses") ctx->GetMap()->RecalculateLandmasses();
         if (go && diag == "full") go = snapshot(ctx, "post_load");
         go = stageEnd(go, err);
     }
