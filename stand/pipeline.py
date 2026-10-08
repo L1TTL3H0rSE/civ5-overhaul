@@ -222,7 +222,10 @@ def main():
         if git('status', '--porcelain') and not args.dry_run:
             print('working tree not clean; refusing to start')
             return 2
-        git('fetch', 'origin')
+        # SSH/DNS to github flaps on this machine; refuse only after several attempts.
+        if not any(sh(['git', 'fetch', 'origin'], check=False).returncode == 0 or time.sleep(15) for _ in range(6)):
+            print('git fetch origin failed repeatedly; refusing to start')
+            return 2
         if git('rev-parse', 'main') != git('rev-parse', 'origin/main'):
             print('main differs from origin/main; refusing to start')
             return 2
