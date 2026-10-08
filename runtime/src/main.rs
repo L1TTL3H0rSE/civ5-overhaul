@@ -421,8 +421,12 @@ struct CombatUnit {
     experience100: i64, level: i64, ready: bool, promotions: BTreeSet<i64>,
 }
 
+struct CityHealth { xy: (i64, i64), damage: i64, max_hp: i64 }
+
 struct Combat {
     types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value, events: Vec<Value>,
+    cities: Option<BTreeMap<UnitKey, CityHealth>>,
+    city_changes: Vec<Value>,
 }
 
 fn combat(state: &State) -> Result<Combat> {
@@ -437,7 +441,7 @@ fn combat(state: &State) -> Result<Combat> {
     }
     let value = &state.data["diagnostics"]["combat"];
     if integer(value, "version")? != 1 { return Err("invalid combat version".into()); }
-    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(),
+    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(), cities: None, city_changes: Vec::new(),
         event: value.get("last_event").ok_or("missing last combat event")?.clone(),
         events: value["events"].as_array().ok_or("missing ordered combat events")?.clone() };
     let mut ids = BTreeSet::new();
@@ -472,6 +476,40 @@ fn combat(state: &State) -> Result<Combat> {
             || result.units.insert(key, parsed).is_some() { return Err("invalid/duplicate/stuck combat unit".into()); }
     }
     if roots != result.units.keys().copied().collect() { return Err("combat/root living unit identities disagree".into()); }
+    if let Some(health) = state.data["diagnostics"].get("city_health") {
+        if integer(health, "version")? != 1 || missing.keys().any(|path| path == "diagnostics.city_health"
+            || path.starts_with("diagnostics.city_health.") || path.starts_with("diagnostics.city_health[")) {
+            return Err("invalid/unavailable city health".into());
+        }
+        let mut roots = BTreeMap::new();
+        for player in players {
+            for (id, xy) in cities(state, player)? { roots.insert((player, id), xy); }
+        }
+        let mut parsed = BTreeMap::new();
+        for item in health["cities"].as_array().ok_or("missing city health cities")? {
+            let key = (integer(item, "player")?, integer(item, "id")?);
+            let city = CityHealth { xy: *roots.get(&key).ok_or("city health/root identity mismatch")?,
+                damage: integer(item, "damage")?, max_hp: integer(item, "max_hp")? };
+            if city.max_hp <= 0 || city.damage < 0 || city.damage > city.max_hp || parsed.insert(key, city).is_some() {
+                return Err("invalid/duplicate city health".into());
+            }
+        }
+        if roots.keys().ne(parsed.keys()) { return Err("city health/root living city identities disagree".into()); }
+        result.cities = Some(parsed);
+        result.city_changes = health["changes"].as_array().ok_or("missing ordered city damage changes")?.clone();
+        let mut last_turn = 0;
+        for (index, change) in result.city_changes.iter().enumerate() {
+            if integer(change, "seq")? != index as i64 + 1 || integer(change, "turn")? < last_turn
+                || integer(change, "turn")? > state.turn || !(0..64).contains(&integer(change, "player")?)
+                || integer(change, "id")? < 0 {
+                return Err("invalid city damage change identity/turn".into());
+            }
+            last_turn = integer(change, "turn")?;
+            for field in ["old_damage", "new_damage", "observed_damage"] {
+                if integer(change, field)? < 0 { return Err("invalid city damage change value".into()); }
+            }
+        }
+    }
     if result.events.last().unwrap_or(&Value::Null) != &result.event { return Err("last combat event disagrees with event history".into()); }
     let mut last_turn = 0;
     for (index, e) in result.events.iter().enumerate() {
@@ -485,7 +523,7 @@ fn combat(state: &State) -> Result<Combat> {
             if !matches!(p["kind"].as_str(), Some("unit" | "city")) || !(0..64).contains(&integer(p, "player")?)
                 || integer(p, "id")? < 0 { return Err("invalid combat participant".into()); }
             let before = e.get(format!("{who}_before_damage")).ok_or("missing callback before damage")?;
-            if (p["kind"] == "unit" && !before.as_i64().is_some_and(|n| n >= 0)) || (p["kind"] == "city" && !before.is_null()) {
+            if !before.as_i64().is_some_and(|n| n >= 0) && !(p["kind"] == "city" && before.is_null()) {
                 return Err("invalid callback before damage".into());
             }
         }
@@ -615,6 +653,79 @@ fn turn_combat_effect(before: &Combat, after: &Combat, events: &[Value], player_
     Ok(dead)
 }
 
+fn check_city_health(before: &Combat, after: &Combat, events: &[Value], player_id: i64, turn: i64, kind: &str) -> Result<()> {
+    let end_turn = kind == "end_turn";
+    if before.cities.is_some() != after.cities.is_some() { return Err("city health availability changed".into()); }
+    if !after.city_changes.starts_with(&before.city_changes) { return Err("city damage history was omitted/reordered/altered".into()); }
+    let changes = &after.city_changes[before.city_changes.len()..];
+    if changes.iter().any(|change| change["turn"].as_i64().is_none_or(|t| t < turn)) {
+        return Err("stale city damage change".into());
+    }
+    for event in events {
+        for side in ["attacker", "defender"] {
+            let participant = &event[side];
+            if participant["kind"] == "city" && participant["player"].as_i64() == Some(player_id) {
+                let key = (player_id, integer(participant, "id")?);
+                if !before.cities.as_ref().is_some_and(|cities| cities.contains_key(&key)) {
+                    return Err("human city combat requires observed city health".into());
+                }
+            }
+        }
+    }
+    let (Some(old), Some(new)) = (&before.cities, &after.cities) else { return Ok(()); };
+    for change in changes.iter().filter(|change| change["player"].as_i64() == Some(player_id)) {
+        let key = (player_id, integer(change, "id")?);
+        if !old.contains_key(&key) && (!new.contains_key(&key)
+            || ["old_damage", "new_damage", "observed_damage"].iter().any(|field| change[*field].as_i64() != Some(0))) {
+            return Err("city damage callback lacks a matching retained or undamaged new city".into());
+        }
+    }
+    for (key, prior) in old.iter().filter(|(key, _)| key.0 == player_id) {
+        let next = new.get(key).ok_or("human city disappeared during combat tracking")?;
+        // Population/buildings change maximum HP; opening Tradition can add population immediately.
+        if next.xy != prior.xy || (!matches!(kind, "end_turn" | "policy_branch") && next.max_hp != prior.max_hp) {
+            return Err("city health identity changed".into());
+        }
+        let mut hits = Vec::new();
+        for event in events {
+            let side = ["attacker", "defender"].into_iter().find(|side| event[*side]["kind"] == "city"
+                && event[*side]["player"].as_i64() == Some(key.0) && event[*side]["id"].as_i64() == Some(key.1));
+            let Some(side) = side else { continue; };
+            let actual_before = integer(event, &format!("{side}_before_damage"))?;
+            if side != "defender" { return Err("human city attacks are outside bounded combat".into()); }
+            if (integer(&event["plot"], "x")?, integer(&event["plot"], "y")?) != prior.xy {
+                return Err("city combat target plot changed".into());
+            }
+            let damage = event_damage(event, side)?;
+            if damage <= actual_before || damage >= prior.max_hp { return Err("city hit lacks bounded nonlethal damage".into()); }
+            hits.push((actual_before, damage, integer(event, "turn")?));
+        }
+        let mut damage = prior.damage;
+        let mut hit = 0;
+        for change in changes.iter().filter(|change| change["player"].as_i64() == Some(key.0) && change["id"].as_i64() == Some(key.1)) {
+            let old_damage = integer(change, "old_damage")?;
+            let new_damage = integer(change, "new_damage")?;
+            if old_damage != damage || integer(change, "observed_damage")? != old_damage || (!end_turn && new_damage != damage) {
+                return Err("city damage callback chain disagrees with observed state".into());
+            }
+            if new_damage > old_damage {
+                if hits.get(hit) != Some(&(old_damage, new_damage, integer(change, "turn")?)) {
+                    return Err("city damage increase lacks the exact combat callback".into());
+                }
+                hit += 1;
+            }
+            damage = new_damage;
+        }
+        if hit != hits.len() || next.damage != damage {
+            return Err("city health disagrees with complete combat/healing callbacks".into());
+        }
+    }
+    if new.iter().any(|(key, city)| key.0 == player_id && !old.contains_key(key) && city.damage != 0) {
+        return Err("new own city has unexplained damage".into());
+    }
+    Ok(())
+}
+
 struct PromotionProof { kind: String, max_hp: i64, level: i64, owned: BTreeSet<i64> }
 
 fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: i64, player_id: i64,
@@ -636,6 +747,7 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
         if kind == "attack" { dead.extend(combat_effect(before, after, action)?); }
         else { dead.extend(turn_combat_effect(before, after, events, player_id)?); }
     }
+    check_city_health(before, after, events, player_id, turn, kind)?;
     for (key, prior) in &before.units {
         // Other players can upgrade, disband or lose units during their own turns.
         if key.0 != player_id && kind == "end_turn" { continue; }
@@ -975,7 +1087,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut training: Vec<Training> = Vec::new();
     let mut building: Vec<Building> = Vec::new();
     let mut policy_tracking = false;
-    let mut combat_state = if actions.iter().any(|a| matches!(a.kind.as_str(), "attack" | "promote")) {
+    let mut combat_state = if actions.iter().any(|a| matches!(a.kind.as_str(), "attack" | "promote"))
+        || ["combat", "city_health"].iter().any(|key| state.data["diagnostics"].get(key).is_some()) {
         Some(combat(&state)?)
     } else { None };
     let mut dead = BTreeSet::new();
@@ -1082,6 +1195,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
             return Err(format!("action {} produced wrong turn/player", action.id));
         }
+        if combat_state.is_none() && ["combat", "city_health"].iter().any(|key| next.data["diagnostics"].get(key).is_some()) {
+            return Err("combat diagnostics appeared without an initial observation".into());
+        }
         if let Some(before) = &combat_state {
             let after = combat(&next)?;
             check_combat(before, &after, Some(action), state.turn, state.player, &mut dead, &mut promoted)?;
@@ -1119,8 +1235,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 return Err("build acknowledgment did not spend movement".into());
             }
         }
+        // Authority's opener grants science for a kill (VP Authority.sql / CvPlayer::doInstantYield).
+        let kill_science = !research.is_empty() && action.kind == "attack"
+            && dead.contains(&attack_target(&action.symbol)?) && policies(&state, action.player)?.owned.contains("POLICY_HONOR");
         for (symbol, before) in before_research {
-            check_progress(before, research_progress(&next, action.player, &symbol)?, action.kind == "end_turn")?;
+            let after = research_progress(&next, action.player, &symbol)?;
+            check_progress(before, after, action.kind == "end_turn" || (kill_science && before != after))?;
         }
         if action.kind == "research" {
             if research_progress(&next, action.player, &action.symbol)?.is_none() {

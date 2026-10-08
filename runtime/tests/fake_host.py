@@ -22,6 +22,7 @@ economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free'
     'owned': [], 'branches': [
         {'id': 0, 'type': 'POLICY_BRANCH_TRADITION', 'opener': 'POLICY_TRADITION', 'unlocked': False},
         {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
+if fault.startswith('combat_honor'): economy['policies']['owned'] = ['POLICY_HONOR']
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
 state['diagnostics']['coverage'] = {'observed': [], 'missing': {}}
 state['diagnostics']['ai'] = {'players': [{'id': 0, 'units': []}]}
@@ -42,6 +43,8 @@ if combat_enabled:
         'units': [], 'last_event': None, 'events': []}
     if fault.startswith('combat_multi_'):
         state['players'][1]['units'] += [dict(id=i,type='UNIT_BARBARIAN_ARCHER',x=6,y=4,moves=120) for i in (1013,1014)]
+    if fault.startswith('combat_city'):
+        state['diagnostics']['city_health'] = dict(version=1, cities=[], changes=[])
 
 
 def combat_units():
@@ -89,6 +92,28 @@ def fight(attacker_player, attacker_id, defender_player, defender_id, kills_atta
         a_player['units'].remove(attacker)
 
 
+def city_damage(city, value):
+    changes = state['diagnostics']['city_health']['changes']
+    changes.append(dict(seq=len(changes)+1, turn=state['turn'], player=city['player'], id=city['id'],
+                        old_damage=city['damage'], new_damage=value, observed_damage=city['damage']))
+    city['damage'] = value
+
+
+def fight_city(city, amount):
+    combat = state['diagnostics']['combat']
+    attacker = next(u for u in state['players'][1]['units'] if u['id'] == 1012)
+    before = attacker['damage']
+    attacker['damage'] += 9
+    combat['last_event'] = dict(seq=len(combat['events'])+1, turn=state['turn'], phase='engine_callback', type='combat',
+        attacker=dict(kind='unit', player=63, id=1012), defender=dict(kind='city', player=0, id=city['id']),
+        plot=dict(x=3, y=4), ranged=False, attacker_advances=False, defender_retaliates=True,
+        attacker_inflicts=amount, defender_inflicts=9, attacker_before_damage=before,
+        defender_before_damage=city['damage'], attacker_final_damage=attacker['damage'],
+        defender_final_damage=city['damage']+amount)
+    combat['events'].append(combat['last_event'])
+    city_damage(city, city['damage']+amount)
+
+
 def advance_build(unit_id):
     xy = build_orders[unit_id]
     plot = next(p for p in state['diagnostics']['work']['plots'] if (p['x'], p['y']) == xy)
@@ -102,6 +127,11 @@ def advance_build(unit_id):
 
 def emit(seq, status, name, error=None):
     if combat_enabled: combat_units()
+    if 'city_health' in state.get('diagnostics', {}):
+        health = state['diagnostics']['city_health']
+        old = {(c['player'], c['id']): c for c in health['cities']}
+        health['cities'] = [old.get((p['id'], c['id']), dict(player=p['id'], id=c['id'], damage=0, max_hp=258))
+                            for p in state['players'] for c in p['cities']]
     data = copy.deepcopy(state)
     if fault == 'snapshot_version':
         data['version'] = 1
@@ -200,7 +230,13 @@ for request in sys.stdin:
     elif kind == 'attack':
         defender_player, defender_id = map(int, checkpoint.split(':'))
         fight(int(player), int(unit), defender_player, defender_id,
-              kills_attacker=fault == 'combat_attacker_dies', kills_defender=fault == 'combat_defender_dies')
+              kills_attacker=fault == 'combat_attacker_dies', kills_defender=fault in (
+                  'combat_defender_dies', 'combat_honor_kill', 'combat_honor_complete', 'combat_bonus_no_policy'))
+        if fault.startswith('combat_honor') or fault == 'combat_bonus_no_policy':
+            economy['research']['progress100'] += 300
+            if fault == 'combat_honor_complete':
+                economy['known_techs'].append(economy['research']['type'])
+                economy['research'] = dict(id=-1, type=None, progress100=None, cost=None)
     elif kind == 'promote':
         combat = state['diagnostics']['combat']
         target = next(u for u in units if u['id'] == int(unit))
@@ -229,6 +265,8 @@ for request in sys.stdin:
     elif kind == 'research':
         economy['research'] = {'id': 0 if checkpoint == 'TECH_POTTERY' else 1,
                                'type': checkpoint, 'progress100': 0, 'cost': 30}
+        if fault == 'combat_honor_complete': economy['research']['progress100'] = 2700
+        elif fault.startswith('combat_honor'): economy['research']['progress100'] = 100
         if fault == 'city_wrong_research': economy['research']['type'] = 'TECH_MINING'
         if fault == 'city_research_missing_progress': del economy['research']['progress100']
         if fault == 'city_research_null_progress': economy['research']['progress100'] = None
@@ -293,6 +331,14 @@ for request in sys.stdin:
             fight(63, 1014, 0, 1002, ranged=True, attack_damage=100 if fault == 'combat_multi_ranged_death' else 12)
             if fault != 'combat_multi_ranged_death':
                 fight(63, 1012, 0, 1002, kills_defender=fault == 'combat_multi_death')
+        if fault.startswith('combat_city'):
+            city = state['diagnostics']['city_health']['cities'][0]
+            if state['turn'] in (1, 3):
+                if city['damage']: city_damage(city, max(0, city['damage']-5))
+                fight_city(city, 17)
+                fight_city(city, 21)
+            city_damage(city, max(0, city['damage']-9))
+            city['max_hp'] += 8  # A growing city's maximum HP is not a constant identity field.
         if economy['research']['type'] is not None:
             if fault != 'city_no_research_progress': economy['research']['progress100'] += 600
             if fault == 'city_research_changed': economy['research']['type'] = 'TECH_MINING'

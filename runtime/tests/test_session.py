@@ -69,6 +69,11 @@ COMBAT_ACTIONS = '''1 0 human_active 0 1002 move 3 5 -
 6 0 human_active 0 -1 end_turn -1 -1 -
 7 1 human_active 0 -1 checkpoint -1 -1 after_combat_turn
 '''
+CITY_COMBAT_ACTIONS = COMBAT_ACTIONS.replace('1002 move 3 5 -', '1001 found -1 -1 -') + '''8 1 human_active 0 -1 end_turn -1 -1 -
+9 2 human_active 0 -1 checkpoint -1 -1 healed_city
+10 2 human_active 0 -1 end_turn -1 -1 -
+11 3 human_active 0 -1 checkpoint -1 -1 repeated_city_hits
+'''
 SETTLER_ACTIONS = '''1 0 human_active 0 1001 found -1 -1 -
 2 0 human_active 0 -1 train 3 4 UNIT_SETTLER
 3 0 human_active 0 -1 end_turn -1 -1 -
@@ -149,6 +154,127 @@ class SessionTests(unittest.TestCase):
         completed = subprocess.run(cmd, env={**os.environ, 'SESSION_FAULT': fault},
                                    capture_output=True, text=True, timeout=8)
         return out, completed, json.loads((out / 'session_result.json').read_text())
+
+    def test_city_combat_requires_actual_hit_and_healing_callbacks_and_accepts_hp_growth(self):
+        out, result, record = self.invoke('combat_city_pass', CITY_COMBAT_ACTIONS)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        for seq, damage, hp in ((6, 29, 266), (8, 20, 274), (10, 44, 282)):
+            health = json.loads((out / f'snap_step_{seq}.json').read_text())['diagnostics']['city_health']
+            self.assertEqual(health['cities'][0], dict(player=0, id=8192, damage=damage, max_hp=hp))
+        changes = json.loads((out / 'snap_final.json').read_text())['diagnostics']['city_health']['changes']
+        self.assertEqual([(c['old_damage'], c['new_damage']) for c in changes],
+                         [(0,17),(17,38),(38,29),(29,20),(20,15),(15,32),(32,53),(53,44)])
+        # City attacks can arrive without any player-issued combat action.
+        peaceful = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 end_turn -1 -1 -
+3 1 human_active 0 -1 checkpoint -1 -1 city_attacked
+'''
+        _, result, record = self.invoke_mutation('city_without_attack', peaceful, 'False', 'pass', 'combat_city_pass')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record['status'], 'pass')
+        for name, condition, mutation in (
+                ('no_health', 'True', "del data['diagnostics']['city_health']"),
+                ('no_initial', 'seq == 0', "del data['diagnostics']['city_health']; del data['diagnostics']['combat']")):
+            _, result, record = self.invoke_mutation('city_without_attack_' + name, peaceful, condition, mutation, 'combat_city_pass')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(record['status'], 'fail')
+
+    def test_city_health_schema_and_coverage_cannot_be_missing_or_malformed(self):
+        mutations = {
+            'absent': "del data['diagnostics']['city_health']",
+            'null': "data['diagnostics']['city_health'] = None",
+            'version': "data['diagnostics']['city_health']['version'] = 2",
+            'cities_absent': "del data['diagnostics']['city_health']['cities']",
+            'missing_city': "data['diagnostics']['city_health']['cities'] = []",
+            'duplicate': "data['diagnostics']['city_health']['cities'] *= 2",
+            'owner': "data['diagnostics']['city_health']['cities'][0]['player'] = 1",
+            'identity': "data['diagnostics']['city_health']['cities'][0]['id'] = 7",
+            'damage_null': "data['diagnostics']['city_health']['cities'][0]['damage'] = None",
+            'damage_negative': "data['diagnostics']['city_health']['cities'][0]['damage'] = -1",
+            'damage_excess': "data['diagnostics']['city_health']['cities'][0]['damage'] = 999",
+            'hp': "data['diagnostics']['city_health']['cities'][0]['max_hp'] = 0",
+            'new_damage': "data['diagnostics']['city_health']['cities'][0]['damage'] = 1",
+            'changes_absent': "del data['diagnostics']['city_health']['changes']",
+            'changes_null': "data['diagnostics']['city_health']['changes'] = None",
+            'coverage': "data['diagnostics']['coverage']['missing']['diagnostics.city_health.cities'] = 'unavailable'",
+            'ancestor': "data['diagnostics']['coverage']['missing']['diagnostics'] = 'unavailable'",
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(name=name):
+                _, result, record = self.invoke_mutation('city_health_' + name, CITY_COMBAT_ACTIONS,
+                                                        'seq == 1', mutation, 'combat_city_pass')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(record['status'], 'fail')
+
+    def test_authority_kill_science_retains_identity_and_completed_research(self):
+        actions = '''1 0 human_active 0 1001 found -1 -1 -
+2 0 human_active 0 -1 research -1 -1 TECH_POTTERY
+3 0 human_active 0 1002 attack 4 4 63:1012
+4 0 human_active 0 -1 checkpoint -1 -1 after_kill
+'''
+        for fault in ('combat_honor_kill', 'combat_honor_complete'):
+            out, result, record = self.invoke(fault, actions)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(record['status'], 'pass')
+            economy = json.loads((out / 'snap_final.json').read_text())['diagnostics']['economy']['players'][0]
+            self.assertEqual(economy['known_techs'], ['TECH_POTTERY'] if fault.endswith('complete') else [])
+        for fault in ('combat_honor_survivor_bonus', 'combat_bonus_no_policy'):
+            _, result, record = self.invoke(fault, actions)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(record['status'], 'fail')
+        for index, (seq, mutation, fault) in enumerate((
+                (3, "p['research']['progress100'] = 50", 'combat_honor_kill'),
+                (3, "p['research']['id'] += 1", 'combat_honor_kill'),
+                (4, "p['research']['progress100'] += 100", 'combat_honor_kill'),
+                (4, "p['known_techs'] = []", 'combat_honor_complete'))):
+            _, result, record = self.invoke_mutation('kill_science_' + str(index), actions, f'seq == {seq}', mutation, fault)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(record['status'], 'fail')
+
+    def test_city_hits_and_healing_require_complete_ordered_matching_evidence(self):
+        mutations = {
+            'hp_mismatch': "data['diagnostics']['city_health']['cities'][0]['damage'] += 1",
+            'city_moved': "data['players'][0]['cities'][0]['x'] += 1",
+            'raw_before_null': "data['diagnostics']['combat']['last_event']['defender_before_damage'] = None",
+            'raw_before_missing': "del data['diagnostics']['combat']['last_event']['defender_before_damage']",
+            'raw_before_changed': "data['diagnostics']['combat']['last_event']['defender_before_damage'] += 1",
+            'event_owner': "data['diagnostics']['combat']['last_event']['defender']['player'] = 1",
+            'event_city': "data['diagnostics']['combat']['last_event']['defender']['id'] = 5",
+            'event_xy': "data['diagnostics']['combat']['last_event']['plot']['x'] += 1",
+            'no_changes': "data['diagnostics']['city_health']['changes'] = []",
+            'healing_omitted': "data['diagnostics']['city_health']['changes'].pop()",
+            'hit_omitted': "data['diagnostics']['city_health']['changes'].pop(0); [c.update(seq=i+1) for i,c in enumerate(data['diagnostics']['city_health']['changes'])]",
+            'reordered': "data['diagnostics']['city_health']['changes'].reverse(); [c.update(seq=i+1) for i,c in enumerate(data['diagnostics']['city_health']['changes'])]",
+            'seq_gap': "data['diagnostics']['city_health']['changes'][1]['seq'] += 1",
+            'future_turn': "data['diagnostics']['city_health']['changes'][1]['turn'] = 99",
+            'wrong_turn': "data['diagnostics']['city_health']['changes'][0]['turn'] = 0",
+            'old_damage': "data['diagnostics']['city_health']['changes'][1]['old_damage'] += 1",
+            'observed_damage': "data['diagnostics']['city_health']['changes'][1]['observed_damage'] += 1",
+            'new_damage': "data['diagnostics']['city_health']['changes'][1]['new_damage'] += 1",
+            'missing_observed': "del data['diagnostics']['city_health']['changes'][1]['observed_damage']",
+            'null_observed': "data['diagnostics']['city_health']['changes'][1]['observed_damage'] = None",
+            'unrelated_city': "data['diagnostics']['city_health']['changes'].append(dict(seq=4,turn=1,player=0,id=999,old_damage=0,new_damage=0,observed_damage=0))",
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(name=name):
+                _, result, record = self.invoke_mutation('city_hit_' + name, CITY_COMBAT_ACTIONS,
+                                                        'seq == 6', mutation, 'combat_city_pass')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(record['status'], 'fail')
+        for index, (seq, mutation) in enumerate(((7, "data['diagnostics']['city_health']['changes'][0]['new_damage'] += 1"),
+                              (8, "data['diagnostics']['city_health']['changes'].pop()"),
+                              (11, "data['diagnostics']['city_health']['cities'][0]['damage'] -= 1"),
+                              (12, "data['diagnostics']['city_health']['cities'][0]['max_hp'] += 8"),
+                              (12, "del data['diagnostics']['city_health']"))):
+            _, result, record = self.invoke_mutation('city_retained_' + str(index), CITY_COMBAT_ACTIONS,
+                                                    f'seq == {seq}', mutation, 'combat_city_pass')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(record['status'], 'fail')
+        _, result, record = self.invoke_mutation('city_never_observed', CITY_COMBAT_ACTIONS,
+            'True', "del data['diagnostics']['city_health']", 'combat_city_pass')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('city health', record['error'])
 
     def test_trained_settler_becomes_retained_city_with_independent_choices(self):
         for combat in (False, True):

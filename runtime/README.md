@@ -139,13 +139,15 @@ explicit valid coverage. Its two promotion descriptors have unique numeric IDs, 
 living unit identities must exactly match root `players[].units`. Root damage, positions
 and movement are combined with maximum HP, experience, level, readiness, owned promotion
 IDs and the combat flag. Missing, malformed, duplicate, unavailable or stuck combat state
-fails. Earlier scenarios do not require combat diagnostics.
+fails. Present combat diagnostics are always checked; earlier scenarios without either
+combat or city-health diagnostics do not require them.
 
 Combat feedback includes the complete ordered `events` array observed in this process;
 its contiguous sequence starts at one and its last item must equal `last_event` (or both
 are empty/null). Previously observed event prefixes cannot be omitted, reordered or altered.
 Each callback records `attacker_before_damage` and `defender_before_damage` directly from
-the unit getters before resolution; city participants use null for these fields.
+the participant getters before resolution. Legacy city entries may contain null, but a new
+human-city hit requires an actual integer and matching city-health evidence.
 
 Attack requires exactly one new event naming the exact actor, target, plot and turn,
 with the engine callback phase and unit melee flags. The callback runs before combat is
@@ -180,6 +182,26 @@ cannot reappear. A missing unit or newly appearing city on any other action is i
 verified combat death remains a separate outcome. The original training city's identity
 also stays checked. Multiple cities use the existing exact coordinate selectors and keep
 independent production/completion records, while research retains every earlier completion.
+
+When present, additive `diagnostics.city_health` version 1 enables combat checks even without
+an explicit player attack. Its `cities:[{player,id,damage,max_hp}]` must cover exactly the root
+living cities. Its ordered `changes:[{seq,turn,player,id,old_damage,new_damage,observed_damage}]`
+records every city damage display callback; existing prefixes are immutable. For a retained
+own city, the callback's observed getter must equal its old damage and the preceding proven
+health value. Every increase must match the next exact city-defender combat callback, and
+the complete hit/healing chain must end at actual snapshot health. Missing callbacks, hidden
+intermediate changes, altered identities and unexplained damage fail. Healing after a hit
+uses recorded setter evidence, not a formula. Maximum HP may change on end_turn or policy
+opening because population/buildings can change (including Tradition's immediate population
+bonus); checkpoints and close retain it. City capture/destruction and player city attacks
+remain outside this bounded scenario. Rendering-only setup/kill callbacks are not assumed
+to prove a gameplay state write.
+
+An exact verified defender death on a requested attack can advance or complete research
+when `POLICY_HONOR` is already owned: Authority's opener supplies science from kills
+(`Authority.sql` and `CvPlayer::doInstantYield`). The runtime retains research identity and
+every completion, rejects regression, and grants no non-turn progress exception for surviving
+targets or ordinary checkpoints. Production regression remains a failure.
 
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
 `session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
