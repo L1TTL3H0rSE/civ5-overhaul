@@ -34,6 +34,32 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_source_provenance(manifest, repositories):
+    recorded = {Path(name).resolve(): digest for name, digest in manifest.items()}
+    checks = []
+    for root, revision in repositories.items():
+        git = ['git', '-C', str(root)]
+        committed = subprocess.check_output(git + ['ls-tree', '-r', '--name-only', '-z', revision]).decode().split('\0')
+        indexed = subprocess.check_output(git + ['ls-files', '-z']).decode().split('\0')
+        counts = dict(blob=0, crlf=0)
+        for name in sorted(set(committed + indexed) - {''}):
+            path = (Path(root) / name).resolve()
+            if path not in recorded:
+                continue
+            blob = subprocess.check_output(git + ['show', revision + ':' + name])
+            expected = hashlib.sha256(blob).hexdigest()
+            crlf = hashlib.sha256(blob.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')).hexdigest()
+            if recorded[path] == expected:
+                counts['blob'] += 1
+            elif recorded[path] == crlf:
+                counts['crlf'] += 1
+            else:
+                raise RuntimeError(f'source provenance mismatch: {path}: manifest={recorded[path]}; '
+                                   f'commit={revision}; blob={expected}; crlf={crlf}')
+        checks.append(dict(repository=str(root), commit=revision, tracked=sum(counts.values()), **counts))
+    return checks
+
+
 def recipe(tc, vp):
     """Read data, never import the build script (importing it runs a build)."""
     tree = ast.parse((tc / 'build_vp_clang_local.py').read_text(encoding='utf-8'))
@@ -522,6 +548,9 @@ class Inventory:
                 vp_head=subprocess.check_output(['git', '-C', str(self.vp), 'rev-parse', 'HEAD'], text=True).strip(),
                 compiler=subprocess.check_output([str(self.bin / 'clang-cl.exe'), '--version'], text=True).strip(),
                 inputs_sha256=sha256(self.out / 'inputs.json'))
+            result['source_provenance'] = check_source_provenance(before, {
+                ROOT: result['provenance']['repository_head'], self.vp: result['provenance']['vp_head']})
+            result['gates']['source_provenance'] = 'PASS'
             x86 = self.compile('x86')
             result['x86_compile'] = x86
             result['x86_link'] = self.link('x86', x86, 'link')

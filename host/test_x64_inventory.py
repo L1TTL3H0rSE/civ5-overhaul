@@ -114,6 +114,43 @@ class InventoryTests(unittest.TestCase):
             self.assertIn('already exists', process.stdout)
             self.assertEqual('original evidence', result.read_text())
 
+    def test_source_provenance_accepts_only_committed_blob_or_crlf(self):
+        with tempfile.TemporaryDirectory(prefix='inventory provenance ') as tmp:
+            repositories, manifest, sources = {}, {}, []
+            for name in ('host', 'vp'):
+                root = Path(tmp) / name
+                subprocess.run(['git', 'init', '-q', str(root)], check=True)
+                source = root / 'source with spaces.py'
+                source.write_bytes(b'first\nsecond\n')
+                subprocess.run(['git', '-C', str(root), '-c', 'core.autocrlf=false', 'add', '.'], check=True)
+                subprocess.run(['git', '-C', str(root), '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                                'commit', '-qm', 'fixture'], check=True)
+                repositories[root] = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+                sources.append(source)
+                manifest[str(source)] = inventory.sha256(source)
+            sources[1].write_bytes(b'first\r\nsecond\r\n')
+            manifest[str(sources[1])] = inventory.sha256(sources[1])
+            checks = inventory.check_source_provenance(manifest, repositories)
+            self.assertEqual([(1, 1, 0), (1, 0, 1)], [(c['tracked'], c['blob'], c['crlf']) for c in checks])
+            for source in sources:
+                for content in (b'first\r\nsecond\n', b'changed\nsecond\n'):
+                    with self.subTest(source=source, content=content):
+                        changed = dict(manifest)
+                        source.write_bytes(content)
+                        changed[str(source)] = inventory.sha256(source)
+                        with self.assertRaisesRegex(RuntimeError, 'source provenance mismatch:') as error:
+                            inventory.check_source_provenance(changed, repositories)
+                        self.assertIn(str(source), str(error.exception))
+            sources[0].write_bytes(b'first\nsecond\n')
+            forged = dict(manifest, **{str(sources[0]): '0' * 64})
+            with self.assertRaisesRegex(RuntimeError, 'source provenance mismatch:'):
+                inventory.check_source_provenance(forged, repositories)
+            new = sources[0].parent / 'new.py'
+            new.write_bytes(b'not committed\n')
+            subprocess.run(['git', '-C', str(new.parent), 'add', 'new.py'], check=True)
+            with self.assertRaises(subprocess.CalledProcessError):
+                inventory.check_source_provenance({str(new): inventory.sha256(new)}, repositories)
+
     def test_consumed_generated_and_host_headers_are_hashed_and_mutations_rejected(self):
         with tempfile.TemporaryDirectory(prefix='inventory inputs ') as tmp:
             root = Path(tmp)
