@@ -1,3 +1,44 @@
+# B1 deterministic bench — PARTIAL, 2026-10-09
+
+Implementation `1848955` on `codex/B1` adds `stand/bench/agent.py`, a strict input guard and
+`run_episode.py` boundary qualification using the existing stand/Rust session. **The 30-turn
+observe → agent → act acceptance is not achieved.** Rust requires a complete `--actions` file
+before spawning its host and exposes no external incremental action input. Research/production
+candidate lists and an explicit defeat reason are also absent from `player_v1`. Requests
+R-B1-01/02/03 are recorded in [bench notes](../stand/bench/README.md) and
+[evidence](../stand/evidence/b1-bench.json); no host/VP/Rust guard was modified or bypassed.
+
+The literal B1 prohibition on foreign IDs conflicts with the valid initial observation's barbarian
+contact (player/team 63). Pending owner clarification, the guard stops **before agent spawn**;
+no filtering or hidden-data fallback occurs. This is not an observed leak of hidden entities.
+
+| Final episodes `stand/bench/b1-1`, `b1-2` | Result |
+|---|---|
+| Configured limits / observers | N=30, K=12; player 0, observe 0,1 |
+| End reason / completed turns | Both `stuck`, turn 0; episode exit 2 |
+| Real agent decisions / dispatched commands / host refusals | 0 / 0 / 0 in each episode |
+| Bootstrap | 3 fresh checkpoint-only Rust sessions per episode, all host/client exits 0 and stand PASS |
+| Observation and bootstrap repeatability | Both viewers and debug snapshots agree within each triple |
+| Final step journals / result files | Byte-identical across the pair; journal SHA256 `e83ef2f2c2d901cbabe9f31aab75ca2d96522109a9e584000b7727703f8bfcf8` |
+| Automated checks | 17 B1 + 13 existing session/observation tests PASS; no engine in unit tests |
+
+The matching journal proves reproducible blockage only. Real latency stays in a separate per-step
+file. The earlier `b1-a` attempt is retained: bootstrap passed, but its initial logger classified
+the same input-contract stop as an error. No live refusal/defeat or research/production selection
+has been demonstrated. Refusal policy is fail-stop; K/N and mandatory choices have pure tests.
+
+x86 host built with `python host/build.py` and the requested read-only toolchain/VP overrides:
+SHA256 `0826da1c5f97fd68cba873d5d52ebf0175832937f0287d47105622ee4525804f`.
+Copied Rust executable SHA256 `67046efcfa317f214487ba22d12930da9281c8b8239d37094a2c6d93de55da70`;
+private plot-init DLL `eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8`.
+Full DB/localization/fixture/source hashes, process IDs and checks are in the evidence and episode
+manifests. Each of the nine total x86 bootstrap runs had a fresh tasklist check with no game or
+other x86 session; the separate `civ5host64.exe` was permitted by the owner's 9 October decision.
+No downloads, game launch, installed-file edits, scenario-pin changes, push or merge.
+Combined scope/Ponytail self-review only; independent review remains pending.
+
+---
+
 # R1 final check by Fable, 2026-10-09 (reviewer run, before merge)
 
 With the owner's game closed, the final `codex/R1` binaries (after the `Bind(int,int)` implementation) ran twice on
