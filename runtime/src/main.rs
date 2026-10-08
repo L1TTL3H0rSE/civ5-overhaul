@@ -1,5 +1,6 @@
 use serde::Deserialize;
 use serde_json::{Value, json};
+mod observation;
 use std::{
     collections::{BTreeMap, BTreeSet},
     env, fs,
@@ -1068,7 +1069,7 @@ fn send(input: &mut impl Write, log_file: &mut fs::File, line: &str, deadline: I
 }
 
 fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
-         log_file: &mut fs::File) -> Result<()> {
+         log_file: &mut fs::File, observers: &[i64]) -> Result<()> {
     let rx = stdout_reader(child.stdout.take().ok_or("host stdout missing")?);
     let mut input = child.stdin.take().ok_or("host stdin missing")?;
     #[cfg(windows)] {
@@ -1081,6 +1082,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     }
     let pid = child.id();
     let mut state = response(&rx, log_file, out, deadline, pid, 0, "ready", "initial")?;
+    let mut observations = observation::load(out, "initial", observers, state.turn)?;
     let mut moved = BTreeMap::new();
     let mut research: BTreeSet<String> = BTreeSet::new();
     let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
@@ -1095,6 +1097,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut promoted = BTreeMap::new();
     for action in actions {
         check_deadline(deadline)?;
+        // Player decisions have no debug-State input. The remaining State checks verify
+        // identity/effects; they cannot supply an omitted observed actor or city selector.
+        let observed_city = if observers.is_empty() { None } else {
+            observations.iter().find(|o| o.player() == action.player)
+                .ok_or("action player observation is missing")?.resolve(action)?
+        };
         if action.turn != state.turn || action.player != state.player
             || (action.phase == "initial" && state.phase != "initial") {
             return Err(format!("action {} does not match current turn/player/phase", action.id));
@@ -1126,10 +1134,13 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             return Err("research is already known".into());
         }
         let city_id = if ["production", "train"].contains(&action.kind.as_str()) {
-            let owned = cities(&state, action.player)?;
-            let mut matches = owned.iter().filter(|(_, xy)| **xy == (action.x, action.y));
-            let (&id, _) = matches.next().ok_or("production city selector has no match")?;
-            if matches.next().is_some() { return Err("ambiguous production city selector".into()); }
+            let id = if observers.is_empty() {
+                let owned = cities(&state, action.player)?;
+                let mut matches = owned.iter().filter(|(_, xy)| **xy == (action.x, action.y));
+                let (&id, _) = matches.next().ok_or("production city selector has no match")?;
+                if matches.next().is_some() { return Err("ambiguous production city selector".into()); }
+                id
+            } else { observed_city.ok_or("observation did not resolve production city")? };
             let city = economy_city(&state, action.player, id, (action.x, action.y))?;
             if action.kind == "production" && contains_symbol(city, "built_buildings", &action.symbol)? {
                 return Err("building is already built".into());
@@ -1192,6 +1203,10 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         } else { action.line.clone() };
         send(&mut input, log_file, &format!("1 {line}"), deadline)?;
         let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase)?;
+        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn)?;
+        if action.kind == "checkpoint" && next_observations != observations {
+            return Err("checkpoint changed player observations".into());
+        }
         if next.turn != state.turn + i64::from(action.kind == "end_turn") || next.player != action.player {
             return Err(format!("action {} produced wrong turn/player", action.id));
         }
@@ -1296,11 +1311,15 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             moved.clear();
         }
         state = next;
+        observations = next_observations;
     }
     let close_id = actions.len() as u64 + 1;
     send(&mut input, log_file, &format!("1 {close_id} close"), deadline)?;
     drop(input);
     let closed = response(&rx, log_file, out, deadline, pid, close_id, "closed", &state.phase)?;
+    if observation::load(out, "final", observers, closed.turn)? != observations {
+        return Err("close changed player observations".into());
+    }
     if closed.turn != state.turn || closed.player != state.player { return Err("close mutated turn/player".into()); }
     if let Some(before) = &combat_state {
         check_combat(before, &combat(&closed)?, None, state.turn, state.player, &mut dead, &mut promoted)?;
@@ -1354,7 +1373,9 @@ fn session(args: &[String]) -> Result<i32> {
     fs::create_dir_all(&out).map_err(|e| format!("run directory: {e}"))?;
     let out = out.canonicalize().map_err(|e| e.to_string())?;
     let result_path = out.join("session_result.json");
-    let mut record = json!({"version":1,"status":"running","error":null,"host_exit_code":null,"host_pid":null});
+    let observation_mode = if host_args.iter().any(|a| a.starts_with("--observe-players")) { "player_v1" } else { "debug_control" };
+    let mut record = json!({"version":1,"status":"running","error":null,"host_exit_code":null,"host_pid":null,
+        "observation_mode":observation_mode,"observe_players":[]});
     let mut result_file = fs::File::options().write(true).create_new(true).open(&result_path)
         .map_err(|e| format!("{}: {e}", result_path.display()))?;
     writeln!(result_file, "{record}").map_err(|e| e.to_string())?;
@@ -1364,6 +1385,11 @@ fn session(args: &[String]) -> Result<i32> {
         if timeout == 0 { return Err("--timeout-ms must be positive".into()); }
         let deadline = Instant::now().checked_add(Duration::from_millis(timeout)).ok_or("timeout is too large")?;
         let actions = read_actions(Path::new(&opts["--actions"]))?;
+        let observers = observation::players(&host_args)?;
+        record["observe_players"] = json!(observers);
+        if !observers.is_empty() && actions.iter().any(|a| !observers.contains(&a.player)) {
+            return Err("every action player requires a requested observation".into());
+        }
         if host_args.iter().any(|a| ["--actions", "--turns", "--session"].contains(&a.as_str()))
             || host_args.windows(2).filter(|w| w[0] == "--command" && w[1] == "none").count() != 1
             || host_args.iter().filter(|a| a.as_str() == "--command").count() != 1 {
@@ -1371,6 +1397,10 @@ fn session(args: &[String]) -> Result<i32> {
         }
         let mut names = vec!["result.json".to_string(), "snap_initial.json".into(), "snap_final.json".into()];
         names.extend(actions.iter().map(|a| format!("snap_step_{}.json", a.id)));
+        for &player in &observers {
+            names.extend([observation::filename("initial", player), observation::filename("final", player)]);
+            names.extend(actions.iter().map(|a| observation::filename(&format!("step_{}", a.id), player)));
+        }
         if names.iter().any(|n| out.join(n).exists()) { return Err("run directory contains stale host artifacts".into()); }
         let mut log_file = fs::File::options().write(true).create_new(true).open(out.join("protocol.jsonl"))
             .map_err(|e| format!("protocol log: {e}"))?;
@@ -1387,7 +1417,7 @@ fn session(args: &[String]) -> Result<i32> {
         let owned = child.as_mut().unwrap();
         record["host_pid"] = json!(owned.0.id());
         fs::write(&result_path, format!("{record}\n")).map_err(|e| e.to_string())?;
-        drive(&mut owned.0, &actions, &out, deadline, &mut log_file)
+        drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers)
     })();
     if let Some(owned) = child.as_mut() {
         if outcome.is_err() { let _ = owned.0.kill(); }

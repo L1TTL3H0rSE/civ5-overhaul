@@ -12,6 +12,8 @@ args = dict(zip(sys.argv[1::2], sys.argv[2::2]))
 out = Path(args['--out'])
 fault = os.environ.get('SESSION_FAULT', 'pass')
 assert args['--session'] == 'stdio' and args['--command'] == 'none'
+if '--observe-players' in args:
+    (out / 'received_observe_players.txt').write_text(args['--observe-players'], encoding='ascii')
 state = {'version': 2, 'turn': 0, 'active_player': 0, 'players': [
     {'id': 0, 'human': True, 'alive': True, 'turn_active': True, 'units': [
         {'id': 1001, 'type': 'UNIT_SETTLER', 'x': 3, 'y': 4, 'moves': 120},
@@ -125,6 +127,44 @@ def advance_build(unit_id):
         next(u for u in state['diagnostics']['ai']['players'][0]['units'] if u['id'] == unit_id)['mission'] = []
 
 
+def observation(data, viewer):
+    """Synthetic player views only; this fixture makes no engine visibility claim."""
+    econ = copy.deepcopy(economy)
+    econ['id'] = viewer
+    own_units, own_cities = [], []
+    if viewer == 0:
+        for u in data['players'][0]['units']:
+            stats = next((v for v in data['diagnostics'].get('combat', {}).get('units', [])
+                          if (v['player'], v['id']) == (viewer, u['id'])), {})
+            names = {10: 'PROMOTION_SHOCK_1', 20: 'PROMOTION_DRILL_1'}
+            own_units.append(dict(id=u['id'], type=u['type'], x=u['x'], y=u['y'], moves=u['moves'],
+                damage=u.get('damage', 0), max_hp=100, experience100=stats.get('experience100', 0),
+                level=stats.get('level', 1), promotion_ready=stats.get('promotion_ready', False),
+                promotions=[names.get(i, f'PROMOTION_FAKE_{i}') for i in stats.get('promotions', [])]))
+        own_cities = [dict(id=c['id'], x=c['x'], y=c['y'], name='Fake City', pop=1, damage=0, max_hp=258)
+                      for c in data['players'][0]['cities']]
+        coordinates = [(3, 4), (3, 5), (4, 4), (6, 4), (8, 4)]
+    else:
+        econ['cities'] = []
+        econ['research'] = dict(id=-1, type=None, progress100=None, cost=None)
+        own_units = [dict(id=3001, type='UNIT_SCOUT', x=8, y=8, moves=120, damage=0,
+                         max_hp=100, experience100=0, level=1, promotion_ready=False, promotions=[])]
+        coordinates = [(8, 8)]
+    plots = [dict(x=x, y=y, visible=True, owner=viewer, improvement=-1, route=-1,
+                  current=dict(plot_type=0, terrain=0, feature=-1, resource=-1,
+                               improvement_pillaged=False, route_pillaged=False)) for x, y in coordinates]
+    plots.append(dict(x=0, y=0, visible=False, owner=None, improvement=-1, route=-1, current=None))
+    visible_units = [dict(owner=p['id'], id=u['id'], type=u['type'], x=u['x'], y=u['y'],
+                          damage=u.get('damage', 0), max_hp=100)
+                     for p in data['players'][1:] for u in p['units']
+                     if viewer == 0 and (u['x'], u['y']) in coordinates]
+    return dict(version=1, turn=data['turn'], viewer=dict(player=viewer, team=viewer, can_issue_commands=viewer == 0),
+                map=dict(width=16, height=16), own=dict(units=own_units, cities=own_cities,
+                economy=dict(version=1, players=[econ])),
+                contacts=[dict(player=63, team=63, at_war=True)] if viewer == 0 and combat_enabled else [],
+                plots=plots, visible_units=visible_units, visible_cities=[])
+
+
 def emit(seq, status, name, error=None):
     if combat_enabled: combat_units()
     if 'city_health' in state.get('diagnostics', {}):
@@ -141,6 +181,11 @@ def emit(seq, status, name, error=None):
         data['active_player'] = 1
     if fault != 'missing_snapshot':
         (out / name).write_text(json.dumps(data), encoding='utf-8')
+    if '--observe-players' in args:
+        for viewer in map(int, args['--observe-players'].split(',')):
+            obs = observation(data, viewer)
+            # Observation mutation point for tests; private debug state remains unchanged.
+            (out / f'obs_{name[5:-5]}_p{viewer}.json').write_text(json.dumps(obs), encoding='utf-8')
     response = dict(version=1, id=seq, status=status, pid=os.getpid(), turn=state['turn'],
                     active_player=0, phase=phase, snapshot=name, error=error)
     if fault == 'wrong_id': response['id'] += 1

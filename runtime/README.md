@@ -204,10 +204,40 @@ every completion, rejects regression, and grants no non-turn progress exception 
 targets or ordinary checkpoints. Production regression remains a failure.
 
 Artifacts are `protocol.jsonl` (`direction` plus raw `line` in wire order) and
-`session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`). Exit 0
+`session_result.json` (`version`, `status`, `error`, `host_exit_code`, `host_pid`,
+`observation_mode`, `observe_players`). Exit 0
 means session success; failure is exit 2. Deadline errors start with `timeout:`. During
 execution the result says `running`, so an externally killed client cannot leave a PASS.
 Existing session logs/results or host snapshots are refused to avoid accepting stale files.
+
+## Explicit player observations
+
+Pass `--observe-players 0,1` in the forwarded host arguments, together with `--mode new`.
+The ordered, unique, canonical decimal player IDs (0..63) are forwarded unchanged. Every
+action player must be included. The session result records `observation_mode: "player_v1"`
+and that ordered list. Without the flag, existing fixtures and saved-game controls keep
+`observation_mode: "debug_control"` and an empty list.
+
+For each ready/action/close acknowledgment, the driver requires all requested
+`obs_initial_pN.json`, `obs_step_<seq>_pN.json`, or `obs_final_pN.json` sidecars in the run
+directory. Missing, stale, escaped, wrongly typed, unknown, duplicate, or mismatched fields
+fail before another command. Nullable fields must be present; `null` never means zero.
+Checkpoints and close must preserve every requested observation.
+
+`src/observation.rs` owns the version-1 DTO and decision boundary. Its resolver receives only
+an `Observation` and the explicit action, never the private debug `State`. Own-unit commands,
+research/policy prerequisites, production-city resolution, visible identified attack targets,
+war status and promotion readiness use that DTO. Remaining engine legality stays with the
+host. The private state still verifies identity, progress, completion and exact action effects;
+it cannot supply a missing observed actor, target or city selector.
+
+The DTO contains explicit viewer/team/command capability, map dimensions, own units/cities
+and the viewer's economy, contacts, revealed plots, and currently visible foreign units/cities.
+Foreign units omit movement, experience and promotions. A plot's cached owner/improvement/
+route remain available under fog; `current` is null there. An owner of -1 means known unowned,
+while null means unidentified. No RNG, events, full-world diagnostics or observation audit
+fields are accepted. The separate stand audit checks the host's visibility projection against
+source-backed getter evidence; schema validation alone does not prove visibility correctness.
 
 The session joins a kill-on-close Windows Job before spawning the host. Its handle is retained
 until process exit, so children inherit containment without a spawn/assignment race. Ctrl+C /
@@ -220,6 +250,7 @@ limited to 64 KiB and input/snapshot files to 32 MiB. Windows is required for th
 
 ```powershell
 python runtime/tests/test_session.py runtime/target/debug/civ5-runtime.exe
+python runtime/tests/test_observation.py runtime/target/debug/civ5-runtime.exe
 ```
 
 The suite runs no game code. It covers acknowledgment ordering, a five-turn city session,
@@ -241,6 +272,9 @@ unexplained disappearance and resurrection, two cities producing the same buildi
 reordered city arrays, follow-up research and training in the new city.
 Existing protocol/state faults, stand argument forwarding, stalled reads and writes, console
 cancellation, forced parent death and an unrelated surviving process remain covered.
+The observation suite uses synthetic views and verifies both viewers, exact argument order,
+strict nullable/schema boundaries, missing sidecars, hidden or unidentified attack targets,
+duplicate foreign identities, and refusal to recover missing player evidence from debug data.
 
 ## Local portable toolchain used for validation
 

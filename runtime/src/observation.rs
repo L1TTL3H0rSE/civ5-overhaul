@@ -1,0 +1,301 @@
+//! The player-facing decision boundary. This module never receives the private debug State.
+use serde::{Deserialize, Deserializer};
+use std::{collections::BTreeSet, path::Path};
+use crate::{Action, Result, attack_target, read_file, supported_promotion, valid_symbol};
+
+// Nullable fields remain mandatory: absent knowledge must not silently become a default.
+fn nullable<'de, D: Deserializer<'de>, T: Deserialize<'de>>(d: D) -> std::result::Result<Option<T>, D::Error> {
+    Option::<T>::deserialize(d)
+}
+
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct Observation {
+    version: i64, turn: i64, viewer: Viewer, map: Map, own: Own,
+    contacts: Vec<Contact>, plots: Vec<Plot>, visible_units: Vec<VisibleUnit>, visible_cities: Vec<VisibleCity>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Viewer { player: i64, team: i64, can_issue_commands: bool }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Map { width: i64, height: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Own { units: Vec<OwnUnit>, cities: Vec<OwnCity>, economy: Economy }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct OwnUnit {
+    id: i64, #[serde(rename = "type")] kind: String, x: i64, y: i64, moves: i64,
+    damage: i64, max_hp: i64, experience100: i64, level: i64, promotion_ready: bool, promotions: Vec<String>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct OwnCity { id: i64, x: i64, y: i64, name: String, pop: i64, damage: i64, max_hp: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Economy { version: i64, players: Vec<EconomyPlayer> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct EconomyPlayer {
+    id: i64, blocking_type: i64, policies: Policies, research: Research, known_techs: Vec<String>, cities: Vec<EconomyCity>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Policies { version: i64, culture100: i64, next_cost: i64, free: i64, owned: Vec<String>, branches: Vec<Branch> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Branch {
+    id: i64, #[serde(rename = "type")] kind: String,
+    #[serde(deserialize_with = "nullable")] opener: Option<String>, unlocked: bool,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Research {
+    id: i64, #[serde(rename = "type", deserialize_with = "nullable")] kind: Option<String>,
+    #[serde(deserialize_with = "nullable")] progress100: Option<i64>,
+    #[serde(deserialize_with = "nullable")] cost: Option<i64>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Production {
+    id: i64, kind: String, #[serde(rename = "type", deserialize_with = "nullable")] symbol: Option<String>,
+    #[serde(deserialize_with = "nullable")] progress100: Option<i64>,
+    #[serde(deserialize_with = "nullable")] cost: Option<i64>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct EconomyCity { id: i64, owner: i64, x: i64, y: i64, production: Production, built_buildings: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Contact { player: i64, team: i64, at_war: bool }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Plot {
+    x: i64, y: i64, visible: bool, #[serde(deserialize_with = "nullable")] owner: Option<i64>,
+    improvement: i64, route: i64, #[serde(deserialize_with = "nullable")] current: Option<CurrentPlot>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CurrentPlot { plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct VisibleUnit {
+    #[serde(deserialize_with = "nullable")] owner: Option<i64>, id: i64,
+    #[serde(rename = "type")] kind: String, x: i64, y: i64, damage: i64, max_hp: i64,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct VisibleCity {
+    #[serde(deserialize_with = "nullable")] owner: Option<i64>, id: i64, x: i64, y: i64,
+    name: String, pop: i64, damage: i64, max_hp: i64,
+}
+
+fn symbols(values: &[String], prefix: &str) -> bool {
+    values.iter().all(|v| valid_symbol(v, prefix)) && values.iter().collect::<BTreeSet<_>>().len() == values.len()
+}
+
+fn selection(id: i64, symbol: &Option<String>, progress: Option<i64>, cost: Option<i64>, prefix: &str) -> bool {
+    if id == -1 { return symbol.is_none() && progress.is_none() && cost.is_none(); }
+    id >= 0 && symbol.as_ref().is_some_and(|s| valid_symbol(s, prefix))
+        && progress.is_some_and(|n| n >= 0) && cost.is_some_and(|n| n > 0)
+}
+
+impl Observation {
+    pub fn player(&self) -> i64 { self.viewer.player }
+    fn xy(&self, x: i64, y: i64) -> bool { (0..self.map.width).contains(&x) && (0..self.map.height).contains(&y) }
+    fn known_owner(&self, owner: Option<i64>) -> bool {
+        owner.is_none_or(|p| p == -1 || p == self.viewer.player || self.contacts.iter().any(|c| c.player == p))
+    }
+    fn visible(&self, x: i64, y: i64) -> bool { self.plots.iter().any(|p| p.x == x && p.y == y && p.visible) }
+
+    fn validate(&self, player: i64, turn: i64) -> Result<()> {
+        if self.version != 1 || self.turn != turn || self.viewer.player != player || !(0..64).contains(&self.viewer.team)
+            || self.map.width <= 0 || self.map.height <= 0 {
+            return Err("observation version/viewer/turn/map mismatch".into());
+        }
+        let mut contacts = BTreeSet::new();
+        for c in &self.contacts {
+            if !(0..64).contains(&c.player) || !(0..64).contains(&c.team) || c.player == player
+                || !contacts.insert(c.player) || (c.team == self.viewer.team && c.at_war) {
+                return Err("invalid/duplicate observation contact".into());
+            }
+        }
+        let mut unit_ids = BTreeSet::new();
+        for u in &self.own.units {
+            if u.id < 0 || !unit_ids.insert(u.id) || !valid_symbol(&u.kind, "UNIT_") || !self.xy(u.x, u.y)
+                || u.moves < 0 || u.max_hp <= 0 || u.damage < 0 || u.damage >= u.max_hp || u.experience100 < 0
+                || u.level < 1 || !symbols(&u.promotions, "PROMOTION_") {
+                return Err("invalid/duplicate own observed unit".into());
+            }
+        }
+        let mut city_ids = BTreeSet::new();
+        let mut city_plots = BTreeSet::new();
+        for c in &self.own.cities {
+            if c.id < 0 || !city_ids.insert(c.id) || !city_plots.insert((c.x, c.y)) || !self.xy(c.x, c.y)
+                || c.name.is_empty() || c.pop < 1 || c.max_hp <= 0 || c.damage < 0 || c.damage > c.max_hp {
+                return Err("invalid/duplicate own observed city".into());
+            }
+        }
+        if self.own.economy.version != 1 || self.own.economy.players.len() != 1 || self.own.economy.players[0].id != player {
+            return Err("observation economy must contain exactly its viewer".into());
+        }
+        let economy = &self.own.economy.players[0];
+        let r = &economy.research;
+        let policies = &economy.policies;
+        if !selection(r.id, &r.kind, r.progress100, r.cost, "TECH_") || !symbols(&economy.known_techs, "TECH_")
+            || policies.version != 1 || policies.culture100 < 0 || policies.next_cost < 0 || policies.free < 0
+            || !symbols(&policies.owned, "POLICY_") {
+            return Err("invalid observed research/policy economy".into());
+        }
+        let mut branch_ids = BTreeSet::new();
+        let mut branch_types = BTreeSet::new();
+        for b in &policies.branches {
+            if b.id < 0 || !branch_ids.insert(b.id) || !branch_types.insert(&b.kind) || !valid_symbol(&b.kind, "POLICY_BRANCH_")
+                || b.opener.as_ref().is_some_and(|s| !valid_symbol(s, "POLICY_")) {
+                return Err("invalid/duplicate observed policy branch".into());
+            }
+        }
+        let mut economy_ids = BTreeSet::new();
+        for c in &economy.cities {
+            let p = &c.production;
+            let prefix = match p.kind.as_str() { "none" | "building" => "BUILDING_", "unit" => "UNIT_", _ => "" };
+            if c.owner != player || !economy_ids.insert(c.id)
+                || !self.own.cities.iter().any(|own| (own.id, own.x, own.y) == (c.id, c.x, c.y))
+                || prefix.is_empty() || (p.kind == "none") != (p.id == -1)
+                || !selection(p.id, &p.symbol, p.progress100, p.cost, prefix) || !symbols(&c.built_buildings, "BUILDING_") {
+                return Err("observed city economy identity/production mismatch".into());
+            }
+        }
+        if economy_ids != city_ids { return Err("observation economy omits an own city".into()); }
+        let mut plots = BTreeSet::new();
+        for p in &self.plots {
+            if !self.xy(p.x, p.y) || !plots.insert((p.x, p.y)) || !self.known_owner(p.owner)
+                || p.improvement < -1 || p.route < -1 || p.visible != p.current.is_some() {
+                return Err("invalid observed plot/visibility/owner".into());
+            }
+            if let Some(c) = &p.current {
+                if c.plot_type < 0 || c.terrain < 0 || c.feature < -1 || c.resource < -1
+                    || (p.improvement == -1 && c.improvement_pillaged) || (p.route == -1 && c.route_pillaged) {
+                    return Err("invalid currently visible plot".into());
+                }
+            }
+        }
+        let mut visible_units = BTreeSet::new();
+        for u in &self.visible_units {
+            if u.id < 0 || u.owner == Some(-1) || u.owner == Some(player) || !self.known_owner(u.owner)
+                || !visible_units.insert((u.owner, u.id)) || !self.visible(u.x, u.y)
+                || !valid_symbol(&u.kind, "UNIT_") || u.max_hp <= 0 || u.damage < 0 || u.damage >= u.max_hp {
+                return Err("invalid/hidden/duplicate visible foreign unit".into());
+            }
+        }
+        let mut visible_cities = BTreeSet::new();
+        let mut visible_city_plots = BTreeSet::new();
+        for c in &self.visible_cities {
+            if c.id < 0 || c.owner == Some(-1) || c.owner == Some(player) || !self.known_owner(c.owner)
+                || !visible_cities.insert((c.owner, c.id)) || !visible_city_plots.insert((c.x, c.y)) || !self.visible(c.x, c.y)
+                || c.name.is_empty() || c.pop < 1 || c.max_hp <= 0 || c.damage < 0 || c.damage > c.max_hp {
+                return Err("invalid/hidden/duplicate visible foreign city".into());
+            }
+        }
+        Ok(())
+    }
+
+    /// Resolve and reject known prerequisites using only this player's observation.
+    /// Remaining engine legality and all effect verification belong to the private verifier/host.
+    pub fn resolve(&self, action: &Action) -> Result<Option<i64>> {
+        if action.player != self.viewer.player || action.turn != self.turn
+            || (!self.viewer.can_issue_commands && (action.kind != "checkpoint" || action.phase != "initial")) {
+            return Err("observation does not authorize this player/turn command".into());
+        }
+        if matches!(action.kind.as_str(), "move" | "production" | "train" | "build" | "attack") && !self.xy(action.x, action.y) {
+            return Err("observed action target is outside the map".into());
+        }
+        let economy = &self.own.economy.players[0];
+        if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || economy.research.id >= 0) {
+            return Err("observed research is already known or unfinished".into());
+        }
+        if action.kind == "policy_branch" {
+            let p = &economy.policies;
+            let b = p.branches.iter().find(|b| b.kind == action.symbol).ok_or("observed policy branch is missing")?;
+            if b.unlocked || b.opener.as_ref().is_some_and(|s| p.owned.contains(s)) || (p.free == 0 && p.culture100 / 100 < p.next_cost) {
+                return Err("observed policy branch is owned or unaffordable".into());
+            }
+        }
+        if matches!(action.kind.as_str(), "production" | "train") {
+            let city = self.own.cities.iter().find(|c| (c.x, c.y) == (action.x, action.y)).ok_or("observed production city has no match")?;
+            let economy = economy.cities.iter().find(|c| c.id == city.id).ok_or("observed city economy missing")?;
+            if economy.production.kind != "none" || (action.kind == "production" && economy.built_buildings.contains(&action.symbol)) {
+                return Err("observed production is unfinished or already built".into());
+            }
+            return Ok(Some(city.id));
+        }
+        if matches!(action.kind.as_str(), "move" | "skip" | "found" | "build" | "attack" | "promote") {
+            let unit = self.own.units.iter().find(|u| u.id == action.unit).ok_or("observed own unit is missing")?;
+            if matches!(action.kind.as_str(), "move" | "found" | "build" | "attack") && unit.moves <= 0 {
+                return Err("observed unit has no movement".into());
+            }
+            match action.kind.as_str() {
+                "move" if (unit.x, unit.y) == (action.x, action.y) => return Err("observed move has no position effect".into()),
+                "found" if unit.kind != "UNIT_SETTLER" => return Err("observed founding unit is not a Settler".into()),
+                "build" => {
+                    if unit.kind != "UNIT_WORKER" || (unit.x, unit.y) != (action.x, action.y)
+                        || !self.plots.iter().any(|p| (p.x, p.y) == (action.x, action.y) && p.visible && p.owner == Some(action.player)) {
+                        return Err("observed Worker must occupy a visible owned target".into());
+                    }
+                }
+                "attack" => {
+                    let (player, id) = attack_target(&action.symbol)?;
+                    let mut targets = self.visible_units.iter().filter(|u| u.owner == Some(player) && u.id == id);
+                    let target = targets.next().ok_or("attack target is not an identified visible unit")?;
+                    if targets.next().is_some() || (target.x, target.y) != (action.x, action.y) || (unit.x, unit.y) == (target.x, target.y)
+                        || !self.contacts.iter().any(|c| c.player == player && c.at_war) {
+                        return Err("observed attack target/war is invalid or ambiguous".into());
+                    }
+                }
+                "promote" if !supported_promotion(&action.symbol) || !unit.promotion_ready || unit.promotions.contains(&action.symbol) => {
+                    return Err("observed promotion is unavailable or already owned".into());
+                }
+                _ => (),
+            }
+        }
+        Ok(None)
+    }
+}
+
+pub fn players(args: &[String]) -> Result<Vec<i64>> {
+    let flags: Vec<_> = args.iter().enumerate().filter(|(_, s)| s.starts_with("--observe-players")).collect();
+    if flags.is_empty() { return Ok(Vec::new()); }
+    if flags.len() != 1 || flags[0].1 != "--observe-players" { return Err("duplicate/invalid --observe-players option".into()); }
+    if args.windows(2).filter(|w| w[0] == "--mode" && w[1] == "new").count() != 1
+        || args.iter().filter(|a| *a == "--mode").count() != 1 {
+        return Err("player observations require --mode new".into());
+    }
+    let list = args.get(flags[0].0 + 1).ok_or("missing --observe-players value")?;
+    let mut result = Vec::new();
+    for item in list.split(',') {
+        if item.is_empty() || !item.bytes().all(|b| b.is_ascii_digit()) { return Err("invalid observation player list".into()); }
+        let id = item.parse::<i64>().map_err(|_| "invalid observation player ID")?;
+        if !(0..64).contains(&id) || item != id.to_string() || result.contains(&id) {
+            return Err("invalid/noncanonical/duplicate observation player ID".into());
+        }
+        result.push(id);
+    }
+    Ok(result)
+}
+
+pub fn filename(suffix: &str, player: i64) -> String { format!("obs_{suffix}_p{player}.json") }
+
+pub fn load(out: &Path, suffix: &str, players: &[i64], turn: i64) -> Result<Vec<Observation>> {
+    let mut observations = Vec::new();
+    for &player in players {
+        let name = filename(suffix, player);
+        let path = out.join(&name).canonicalize().map_err(|e| format!("observation {name}: {e}"))?;
+        if path.parent() != Some(out) { return Err("observation escapes private run directory".into()); }
+        let observation: Observation = serde_json::from_slice(&read_file(&path)?)
+            .map_err(|e| format!("invalid observation {name}: {e}"))?;
+        observation.validate(player, turn)?;
+        observations.push(observation);
+    }
+    Ok(observations)
+}
