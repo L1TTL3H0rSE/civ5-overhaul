@@ -88,6 +88,29 @@ class ChoiceTests(unittest.TestCase):
             with self.assertRaisesRegex(run.Refused, 'terminal'):
                 self.check(data)
 
+    def test_never_alive_observer_has_no_private_history_or_foreign_view(self):
+        data = views_v2()
+        state, audit, observations, _ = data
+        # A setup observer has no IsEverAlive row; the audit still reads its engine terminal facts.
+        obs = observations[1]
+        obs['terminal'].update(state='observer', reason=dict(alive=False, observer=True, game_state=0, winner_team=-1, victory=None))
+        for key in ('contacts', 'plots', 'visible_units', 'visible_cities'): obs[key] = []
+        obs['own']['units'] = []
+        obs['own']['cities'] = []
+        obs['own']['economy']['players'][0]['cities'] = []
+        obs['choices']['production'] = []
+        obs['mandatory'].update(production=[], research=False)
+        audit['viewers'][1].update(terminal=copy.deepcopy(obs['terminal']), mandatory=copy.deepcopy(obs['mandatory']))
+        audit['viewers'][1]['choices']['production'] = []
+        state['players'] = [p for p in state['players'] if p['id'] != 1]
+        state['diagnostics']['ai']['players'] = [p for p in state['diagnostics']['ai']['players'] if p['id'] != 1]
+        state['diagnostics']['combat']['units'] = [u for u in state['diagnostics']['combat']['units'] if u['player'] != 1]
+        state['diagnostics']['city_health']['cities'] = [c for c in state['diagnostics']['city_health']['cities'] if c['player'] != 1]
+        for view in audit['viewers']: view['units'] = [u for u in view['units'] if u['player'] != 1]
+        self.check(data)
+        obs['terminal']['reason']['alive'] = True
+        with self.assertRaises(run.Refused): self.check(data)
+
 
 if __name__ == '__main__':
     unittest.main()

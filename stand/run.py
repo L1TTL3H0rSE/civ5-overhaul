@@ -569,8 +569,10 @@ def validate_observation_audit(audit, snapshot, viewers):
             raise Refused('audit unit roster differs from living debug units')
         if extended:
             validate_terminal(viewer['terminal'], viewer['team'])
-            own = next(p for p in snapshot['players'] if p['id'] == viewer['player'])
-            validate_choices(viewer['choices'], viewer['mandatory'], {c['id'] for c in own['cities']}, audit=True)
+            own = [p for p in snapshot['players'] if p['id'] == viewer['player']]
+            if not own and (viewer['terminal']['state'] != 'observer' or viewer['terminal']['reason']['alive']):
+                raise Refused('only a never-alive observer may be absent from private player history')
+            validate_choices(viewer['choices'], viewer['mandatory'], {c['id'] for p in own for c in p['cities']}, audit=True)
     if [v['player'] for v in audit['viewers']] != viewers:
         raise Refused('audit viewers differ from requested ordered players')
     return audit
@@ -600,24 +602,34 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
         raise Refused('observation requires a non-debug game')
     players = {p['id']: p for p in snapshot['players']}
     ai = {p['id']: p for p in diagnostic['ai']['players']}
-    team = ai[viewer]['team']
-    observer = any(p['team'] == team and p['observer'] for p in ai.values())
+    facts = next(v for v in audit['viewers'] if v['player'] == viewer)
+    own = players.get(viewer)
+    if own is None:
+        # Closed setup slots are observers and never enter the IsEverAlive debug roster.
+        if (not extended or value['terminal']['state'] != 'observer' or value['terminal']['reason']['alive']
+                or viewer in ai or value['own']['units'] or value['own']['cities']):
+            raise Refused('absent private viewer must be an empty never-alive observer')
+        team, observer, can_issue = facts['team'], True, False
+        own_units, own_cities = [], []
+    else:
+        team = ai[viewer]['team']
+        observer = any(p['team'] == team and p['observer'] for p in ai.values())
+        own_units, own_cities = own['units'], own['cities']
+        can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
     if observer and not extended:
         raise Refused('observation viewer team includes an observer')
-    own = players[viewer]
-    if own['alive'] is not True and not extended:
+    if own is not None and own['alive'] is not True and not extended:
         raise Refused('observation viewer is not alive')
-    can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
     restricted = False
     if extended:
         restricted = validate_terminal(value['terminal'], team)
         can_issue = can_issue and value['terminal']['state'] == 'alive'
         reason = value['terminal']['reason']
-        if reason['alive'] != own['alive'] or reason['observer'] != observer or reason['game_state'] != snapshot['game_state']:
+        if ((own is not None and reason['alive'] != own['alive']) or reason['observer'] != observer
+                or reason['game_state'] != snapshot['game_state']):
             raise Refused('terminal reason disagrees with private engine evidence')
     if value['viewer'] != dict(player=viewer, team=team, can_issue_commands=can_issue):
         raise Refused('observation viewer or command capability disagrees with actual player')
-    facts = next(v for v in audit['viewers'] if v['player'] == viewer)
     if facts['team'] != team:
         raise Refused('audit viewer team disagrees with debug player')
     if extended and value['terminal'] != facts['terminal']:
@@ -661,11 +673,11 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
                         or len(set(entity['promotions'])) != len(entity['promotions'])):
                     raise Refused('invalid own unit promotions/level/readiness')
     expected_units, expected_cities = [], []
-    for unit in sorted(own['units'], key=lambda u: u['id']):
+    for unit in sorted(own_units, key=lambda u: u['id']):
         extra = combat[(viewer, unit['id'])]
         expected_units.append(dict(unit, **{k: extra[k] for k in ('max_hp', 'experience100', 'level', 'promotion_ready')},
                                    promotions=[promotion_types[p] for p in extra['promotions']]))
-    for city in sorted(own['cities'], key=lambda c: c['id']):
+    for city in sorted(own_cities, key=lambda c: c['id']):
         hp = health[(viewer, city['id'])]
         expected_cities.append(dict(city, damage=hp['damage'], max_hp=hp['max_hp']))
     if value['own']['units'] != expected_units or value['own']['cities'] != expected_cities:
@@ -675,7 +687,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     if len(economy['players']) != 1 or economy['players'][0]['id'] != viewer:
         raise Refused('observation economy must contain exactly the viewer')
     economic = economy['players'][0]
-    if (economic['research']['id'] != ai[viewer]['current_research']
+    if ((viewer in ai and economic['research']['id'] != ai[viewer]['current_research'])
             or [(c['id'], c['x'], c['y']) for c in economic['cities']]
             != [(c['id'], c['x'], c['y']) for c in expected_cities]):
         raise Refused('own economy research/city identities disagree with debug evidence')
@@ -683,7 +695,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     if debug_economy is not None and economic != debug_economy:
         raise Refused('own economy disagrees with the separately recorded debug economy')
     if extended:
-        city_ids = {c['id'] for c in own['cities']}
+        city_ids = {c['id'] for c in own_cities}
         validate_choices(value['choices'], value['mandatory'], city_ids)
         expected = validate_choices(facts['choices'], facts['mandatory'], city_ids, audit=True)
         if (value['choices'] != expected or value['mandatory'] != facts['mandatory']
