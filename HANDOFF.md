@@ -1,10 +1,11 @@
-# Handoff, 2026-10-08 (Rust state validation)
+# Handoff, 2026-10-08 (после Rust state validation и его ревью)
 
 ## Состояние
 
-- Baseline этого запуска: чистый `main@0ea0b35a75e252e4f3604d03ca6305a3e5df7b13`, уже включает P3.0 и ревью.
-  Локальная ветка `codex/runtime-state-validation`: тесты `b4fcb68`, исправление `5124606`.
-  Push/merge не выполнялись; ветки, worktrees и старые доказательства сохранены.
+- `main` = `0ea0b35` (P3.0 + ревью + пины) + Codex `codex/runtime-state-validation` (тесты `b4fcb68`, guard `5124606`,
+  docs `62c4a39`) + коммит ревью (фикстуры `-text`, перепин хеша `tiny_hill_capitals.lua`). Ветки `codex/*`, `work/*`,
+  `review/*` и worktrees (`civ5-p15-*`, `civ5-p2*-*`, `.codex\worktrees\*`, `host/work/runtime-state-validation/real-checkout`)
+  больше не нужны — удалять по желанию владельца (`git worktree remove`, `git branch -d`).
 - Установленная игра не менялась: DLL `MODS\(1) Community Patch\CvGameCore_Expansion2.dll` = наша сборка VP 5.4.6
   (`23fb48dd…`, 2026-10-07 13:24), `config.ini` без AILogging, 10 сейвов в `ModdedSaves\single` целы.
 - Полный отчёт ревью и находки — верх `host/REPORT.md`; план — `civ5-plan.md` (таблица P0–P4, «Ближайшие шаги»).
@@ -19,14 +20,14 @@
 | эталон оригинального клиента (Австрия) | `stand/runs/p15-reference-bundle/` (`provenance.json` kind `independent-original-client`, `decision.log`) | см. REPORT.md P1.5 |
 | fixture-сейв Австрии | `stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save` | `664f4120…` |
 | Rust 1.99 portable | `C:\Dev\_Personal\_Mods\civ5-p2-rust\runtime\toolchain\rust` (`cargo` не в PATH; сборка — `runtime/README.md`) | — |
-| проверенный новый клиент | `host/work/runtime-state-validation/candidate-r2/debug/civ5-runtime.exe` | `c2c938ea…` (полный хеш в evidence) |
+| собранный клиент (из текущего `main`) | `runtime/target/debug/civ5-runtime.exe` (сборка: `runtime/README.md`, portable cargo) | — |
 | базы | `host/work/modded.db`, `host/work/localization.db` | `91a08161…`, `38fcd7bb…` |
 
-`stand/runs/` и `host/work/runtime-state-validation/` содержат локальные доказательства; не удалять без команды владельца.
-У `tiny_hill_capitals.lua` в основном checkout CRLF, а закреплённый артефакт имеет один CRLF при остальных LF.
-Для реальных тестов использована неизменённая архивная копия из
-`stand/runs/20261008-010225-tiny_hill_two_city_fifty_turns-1/` с SHA256 `a11b92d5…`, только в частном
-`host/work/runtime-state-validation/real-checkout/`; исходную карту и pin не переписывали. Команды — верх REPORT.
+`stand/runs/` (~900 каталогов, несколько ГБ) и `host/work/*-baseline/`, `host/work/runtime-state-validation/` — локальные
+доказательства; `p15-*` под `stand/runs/` нужны для Австрии, остальное можно чистить.
+Фикстуры `host/fixtures/*.lua` теперь `-text` в `.gitattributes`: байты в checkout = байты в git, и пины сценариев
+хешируют именно их (раньше `tiny_hill_capitals.lua` после `git checkout` переставал совпадать со своим пином, и Codex
+обходил это частной копией).
 
 ## Команды
 
@@ -67,7 +68,11 @@
    HP стороннего юнита при атаке и необъяснённый урон/исчезновение своего юнита на ходе отвергаются по новому
    суффиксу событий. Before/after: 60 прежних ложных PASS стали отказами, 40 прежних отказов и 16 законных
    контролей сохранены на одинаковых входах. Подробности текущих fake/real прогонов — верх REPORT и
-   `stand/evidence/runtime-state-validation.json`; сырые хеши и stand-пины не ослаблены.
+   `stand/evidence/runtime-state-validation.json`; сырые хеши и stand-пины не ослаблены. Ревью подтвердило: все
+   пять проб (сдвиг юнита на checkpoint, +40 урона на end_turn, +50 стороннему при атаке, пропавший юнит с
+   отключёнными/включёнными боевыми секциями) дают `fail` с конкретным путём; fake 49+7+10 и `test_real` на
+   свежесобранном клиенте зелёные. Известный предел guard: урон своего юнита без события боя от не-боевых источников
+   (fallout, атриция) будет отвергнут — таких фикстур сейчас нет.
 3. `stand/decision_trace.py:40-43` молча выбрасывает `P15 rng` строки между решениями (README обещает обратное); на
    текущих логах эффекта нет.
 4. P1.5 conformance Австрии: после `--post-load landmasses` блоки map и support совпадают с клиентом байт в байт на ходах
@@ -80,9 +85,11 @@
 
 ## Следующая задача (одна)
 
-Отдельно согласовать P3.1: минимальный read-only x64-срез Database (open, Execute/Step, typed reads, close)
-на одинаковых частных копиях базы с сравнением x86. Эта задача исправляет только проверки наблюдаемых
-переходов; P3.1 и стенд моделей здесь не начинались.
+P3.1: минимальный read-only x64-срез Database (open, Execute/Step, typed reads, close) на одинаковых частных копиях
+базы, сравнение построчно с настоящей x86-библиотекой через существующий хост. Выбрать границу по `host/x64_probe.py`
+(реальный заголовок `CvGameDatabase.h`, импорт `Database::Connection::Execute`); не начинать перенос VP, клиент и
+сеть. Приёмка: одна команда, три свежих процесса, одинаковые типизированные строки на `host/work/modded.db` (копия)
+для фиксированного набора запросов, отрицательный контроль (повреждённая копия → ошибка, не пустой результат).
 
 ## Правила, которые остаются в силе
 

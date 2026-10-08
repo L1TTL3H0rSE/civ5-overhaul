@@ -332,7 +332,7 @@ per scenario (P2.5). Pure multiple-city journal checks run with `python -m unitt
 
 `tiny_hill_two_city_fifty_turns.json` pins a separate 16x10 map, with hills only at the two starting
 capital plots (3,3) and (12,6). Its SHA256 is
-`a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19`; the seed, database/localization
+`bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af`; the seed, database/localization
 pins and explicit plot-init DLL match the prior fixtures. Older flat-map scripts remain unchanged.
 The fixed 279-command sequence comes from a completed probe:
 

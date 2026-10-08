@@ -86325,7 +86325,7 @@
   "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
   "dll_sha256": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
   "experiment": "tiny_hill_two_city_fifty_turns",
-  "fixture_sha256": "a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19",
+  "fixture_sha256": "bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af",
   "generated_utc": "2026-10-08T08:44:53+00:00",
   "git": {
    "dirty": true,

@@ -123,7 +123,7 @@ class MultipleCityRunner(unittest.TestCase):
     def test_fifty_turn_fixture_is_separate_and_contains_only_observed_explicit_choices(self):
         development = run.read_experiment(DEVELOPMENT_EXPERIMENT)
         old = run.read_experiment(EXPERIMENT)
-        self.assertEqual(development['fixture']['sha256'], 'a11b92d51a83a1894e01c8400f4fea216a8b35a19cb74c5e0a138b587f9dfd19')
+        self.assertEqual(development['fixture']['sha256'], 'bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af')
         self.assertNotEqual(development['fixture'], old['fixture'])
         self.assertEqual((development['seed'], development['repeat'], len(development['actions'])), (12345, 3, 279))
         self.assertEqual(development['environment']['dll_sha256'], 'eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8')

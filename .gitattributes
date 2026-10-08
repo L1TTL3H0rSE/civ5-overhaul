@@ -1,1 +1,1 @@
-host/fixtures/tiny_map.lua text eol=lf
+host/fixtures/*.lua -text
