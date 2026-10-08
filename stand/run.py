@@ -460,6 +460,24 @@ def observation_name(snapshot_name, player):
     return f'obs_{snapshot_name[5:-5]}_p{player}.json'
 
 
+def validate_terminal(terminal, team):
+    exact_keys(terminal, 'state reason', 'terminal')
+    r = terminal['reason']
+    exact_keys(r, 'alive observer game_state winner_team victory', 'terminal reason')
+    if (type(r['alive']) is not bool or type(r['observer']) is not bool
+            or type(r['game_state']) is not int or r['game_state'] not in (0, 1, 2)
+            or type(r['winner_team']) is not int or not -1 <= r['winner_team'] < 64
+            or (r['winner_team'] == -1) != (r['victory'] is None)
+            or r['victory'] is not None and (not isinstance(r['victory'], str)
+                or not re.fullmatch('VICTORY_[A-Z0-9_]+', r['victory']))):
+        raise Refused('invalid engine terminal reason')
+    expected = ('observer' if r['observer'] else 'defeated' if not r['alive'] else
+                'victory' if r['winner_team'] == team else 'defeated' if r['winner_team'] >= 0 else 'alive')
+    if terminal['state'] != expected:
+        raise Refused('terminal state disagrees with engine reason')
+    return r['observer'] or not r['alive']
+
+
 def validate_choices(choices, mandatory, city_ids, *, audit=False):
     exact_keys(choices, 'research production policy_branches policies', 'choices')
     exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
@@ -528,7 +546,7 @@ def validate_observation_audit(audit, snapshot, viewers):
     living = sorted((p['id'], u['id']) for p in snapshot['players'] for u in p['units'])
     for viewer in audit['viewers']:
         extended = 'choices' in viewer
-        exact_keys(viewer, 'player team plots units' + (' choices mandatory' if extended else ''), 'audit viewer')
+        exact_keys(viewer, 'player team plots units' + (' choices mandatory terminal' if extended else ''), 'audit viewer')
         if any(type(viewer[k]) is not int or not 0 <= viewer[k] < 64 for k in ('player', 'team')):
             raise Refused('invalid audit viewer context')
         if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
@@ -550,6 +568,7 @@ def validate_observation_audit(audit, snapshot, viewers):
         if [(u['player'], u['id']) for u in viewer['units']] != living:
             raise Refused('audit unit roster differs from living debug units')
         if extended:
+            validate_terminal(viewer['terminal'], viewer['team'])
             own = next(p for p in snapshot['players'] if p['id'] == viewer['player'])
             validate_choices(viewer['choices'], viewer['mandatory'], {c['id'] for c in own['cities']}, audit=True)
     if [v['player'] for v in audit['viewers']] != viewers:
@@ -561,7 +580,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     """Strict player DTO plus separate debug cross-checks; no foreign private fields are allowed."""
     extended = value.get('version') == 2
     exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities'
-               + (' choices mandatory' if extended else ''), 'player observation')
+               + (' choices mandatory terminal' if extended else ''), 'player observation')
     exact_keys(value['viewer'], 'player team can_issue_commands', 'observation viewer')
     exact_keys(value['map'], 'width height', 'observation map')
     exact_keys(value['own'], 'units cities economy', 'observation own')
@@ -582,21 +601,31 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     players = {p['id']: p for p in snapshot['players']}
     ai = {p['id']: p for p in diagnostic['ai']['players']}
     team = ai[viewer]['team']
-    if any(p['team'] == team and p['observer'] for p in ai.values()):
+    observer = any(p['team'] == team and p['observer'] for p in ai.values())
+    if observer and not extended:
         raise Refused('observation viewer team includes an observer')
     own = players[viewer]
-    if own['alive'] is not True:
+    if own['alive'] is not True and not extended:
         raise Refused('observation viewer is not alive')
     can_issue = own['alive'] and own['human'] and own['turn_active'] and snapshot['active_player'] == viewer
+    restricted = False
+    if extended:
+        restricted = validate_terminal(value['terminal'], team)
+        can_issue = can_issue and value['terminal']['state'] == 'alive'
+        reason = value['terminal']['reason']
+        if reason['alive'] != own['alive'] or reason['observer'] != observer or reason['game_state'] != snapshot['game_state']:
+            raise Refused('terminal reason disagrees with private engine evidence')
     if value['viewer'] != dict(player=viewer, team=team, can_issue_commands=can_issue):
         raise Refused('observation viewer or command capability disagrees with actual player')
     facts = next(v for v in audit['viewers'] if v['player'] == viewer)
     if facts['team'] != team:
         raise Refused('audit viewer team disagrees with debug player')
+    if extended and value['terminal'] != facts['terminal']:
+        raise Refused('terminal reason disagrees with engine getters')
     teams = {t['id']: t for t in diagnostic['teams']}
     observer_teams = {p['team'] for p in ai.values() if p['observer']}
     contacts = [dict(player=p, team=a['team'], at_war=teams[team]['at_war'][a['team']])
-                for p, a in sorted(ai.items()) if p != viewer and a['team'] not in observer_teams
+                for p, a in sorted(ai.items()) if not restricted and p != viewer and a['team'] not in observer_teams
                 and teams[team]['met'][a['team']]]
     for contact in value['contacts']:
         exact_keys(contact, 'player team at_war', 'observation contact')
@@ -673,7 +702,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
                 raise Refused('invalid visible plot current fields')
     expected_plots = []
     for raw, cached in zip(audit['plots'], facts['plots']):
-        if not cached['revealed']:
+        if restricted or not cached['revealed']:
             continue
         current = {k: raw[k] for k in ('plot_type', 'terrain', 'feature', 'resource', 'improvement_pillaged', 'route_pillaged')}
         current['resource'] = cached['resource']
@@ -686,7 +715,7 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     invisible = {(u['player'], u['id']) for u in facts['units'] if u['invisible']}
     expected_units, expected_cities = [], []
     for player, root in sorted(players.items()):
-        if player == viewer:
+        if player == viewer or restricted:
             continue
         owner = player if player in known else None
         for unit in sorted(root['units'], key=lambda u: u['id']):

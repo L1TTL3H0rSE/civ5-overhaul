@@ -212,6 +212,13 @@ database fallback or debug-snapshot projection is performed. The audit repeats t
 getter reads and records all candidate eligibility flags; it is independent filtering evidence,
 not an independent engine implementation. Fake tests cover malformed, hidden and forged fields.
 
+R-B1-03 adds `terminal`: native `ICvPlayer1::IsAlive`, every same-team member's `IsObserver`,
+native `ICvGame1::GetGameState`, and Lua `Game.GetWinner/GetVictory` (direct `CvGame` getters).
+The victory symbol is resolved through `ICvVictoryInfo1`. These engine facts are the explicit
+reason; no defeat is inferred from capability, roster or economy. The terminal audit repeats
+the reads and checks alive/observer/game state against private evidence. Nonliving and observer
+v2 views suppress all map/contact/foreign projections; no team observer bypass reaches the client.
+
 ## Player observation v1 (P2.6)
 
 `host/observation.h` writes a separate allowlisted projection for each explicitly requested viewer.

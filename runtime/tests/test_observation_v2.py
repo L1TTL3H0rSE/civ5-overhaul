@@ -34,6 +34,25 @@ class ObservationV2Tests(unittest.TestCase):
         self.refused(self.invoke(flags=self.flags, condition='seq == 1 and viewer == 1',
                                 mutation="obs['choices']['research'] = []"), 1)
 
+    def test_explicit_terminal_states_and_engine_reasons(self):
+        for status, reason in (
+            ('alive', "dict(alive=True,observer=False,game_state=0,winner_team=-1,victory=None)"),
+            ('defeated', "dict(alive=False,observer=False,game_state=0,winner_team=-1,victory=None)"),
+            ('victory', "dict(alive=True,observer=False,game_state=1,winner_team=0,victory='VICTORY_DOMINATION')"),
+            ('observer', "dict(alive=True,observer=True,game_state=0,winner_team=-1,victory=None)")):
+            mutation = (f"obs['terminal'] = dict(state='{status}',reason={reason}); "
+                        "obs['viewer']['can_issue_commands'] = False; obs['plots'] = []; "
+                        "obs['contacts'] = []; obs['visible_units'] = []; obs['visible_cities'] = []")
+            with self.subTest(status=status):
+                self.passed(self.invoke('1 0 initial 0 -1 checkpoint -1 -1 check\n', flags=self.flags,
+                                       mutation=mutation, condition='viewer == 0'))
+        for mutation in ("del obs['terminal']", "obs['terminal']['state'] = 'defeated'",
+                         "obs['terminal']['reason']['alive'] = None", "obs['terminal']['reason']['rng'] = 42",
+                         "del obs['terminal']['reason']['victory']",
+                         "obs['terminal']['state']='observer'; obs['terminal']['reason']['observer']=True; obs['viewer']['can_issue_commands']=False"):
+            with self.subTest(mutation=mutation):
+                self.refused(self.invoke(flags=self.flags, mutation=mutation))
+
 
 if __name__ == '__main__':
     unittest.main()

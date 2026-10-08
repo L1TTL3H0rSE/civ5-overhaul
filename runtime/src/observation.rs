@@ -15,6 +15,16 @@ pub struct Observation {
     contacts: Vec<Contact>, plots: Vec<Plot>, visible_units: Vec<VisibleUnit>, visible_cities: Vec<VisibleCity>,
     #[serde(default)] choices: Option<Choices>,
     #[serde(default)] mandatory: Option<Mandatory>,
+    #[serde(default)] terminal: Option<Terminal>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Terminal { state: String, reason: TerminalReason }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct TerminalReason {
+    alive: bool, observer: bool, game_state: i64, winner_team: i64,
+    #[serde(deserialize_with = "nullable")] victory: Option<String>,
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
@@ -180,6 +190,18 @@ impl Observation {
         }
         if economy_ids != city_ids { return Err("observation economy omits an own city".into()); }
         if self.version == 2 {
+            let terminal = self.terminal.as_ref().ok_or("v2 observation requires terminal")?;
+            let r = &terminal.reason;
+            let expected = if r.observer { "observer" } else if !r.alive { "defeated" }
+                else if r.winner_team == self.viewer.team { "victory" } else if r.winner_team >= 0 { "defeated" } else { "alive" };
+            if terminal.state != expected || !(-1..64).contains(&r.winner_team) || !(0..=2).contains(&r.game_state)
+                || r.victory.as_ref().is_some_and(|v| !valid_symbol(v, "VICTORY_"))
+                || (r.winner_team == -1) != r.victory.is_none()
+                || (expected != "alive" && self.viewer.can_issue_commands)
+                || ((r.observer || !r.alive) && (!self.contacts.is_empty() || !self.plots.is_empty()
+                    || !self.visible_units.is_empty() || !self.visible_cities.is_empty())) {
+                return Err("invalid terminal state/reason or restricted viewer disclosure".into());
+            }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
             let mandatory = self.mandatory.as_ref().ok_or("v2 observation requires mandatory")?;
             if !symbols(&choices.research, "TECH_") || !symbols(&choices.policy_branches, "POLICY_BRANCH_")
@@ -336,7 +358,7 @@ pub fn load(out: &Path, suffix: &str, players: &[i64], turn: i64, version: i64) 
         if path.parent() != Some(out) { return Err("observation escapes private run directory".into()); }
         let bytes = read_file(&path)?;
         let raw: serde_json::Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
-        if raw["version"] != version || (version == 1 && (raw.get("choices").is_some() || raw.get("mandatory").is_some())) {
+        if raw["version"] != version || (version == 1 && ["choices", "mandatory", "terminal"].iter().any(|k| raw.get(k).is_some())) {
             return Err("unexpected observation version/extension".into());
         }
         let observation: Observation = serde_json::from_slice(&bytes)

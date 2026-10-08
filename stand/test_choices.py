@@ -6,12 +6,16 @@ from stand.test_observation import fake_observations, run
 
 def views_v2():
     state, audit, observations, promotions = fake_observations()
+    state['game_state'] = 0
     for viewer, obs in observations.items():
         obs.update(version=2, choices=dict(research=['TECH_POTTERY'], policy_branches=[], policies=[],
             production=[dict(city=42 + viewer, buildings=['BUILDING_MONUMENT'], units=[], projects=[], processes=[])]),
             mandatory=dict(research=True, production=[42 + viewer], policy=False, blocking_type=-1))
+        obs['terminal'] = dict(state='alive', reason=dict(alive=True, observer=False,
+            game_state=0, winner_team=-1, victory=None))
         facts = audit['viewers'][viewer]
         facts.update(mandatory=copy.deepcopy(obs['mandatory']), choices=copy.deepcopy(obs['choices']))
+        facts['terminal'] = copy.deepcopy(obs['terminal'])
         for key in ('research', 'policy_branches', 'policies'):
             facts['choices'][key] = [dict(type=s, allowed=True) for s in obs['choices'][key]]
         facts['choices']['research'].append(dict(type='TECH_WRITING', allowed=False))
@@ -54,6 +58,34 @@ class ChoiceTests(unittest.TestCase):
             data = views_v2()
             data[2][0]['mandatory'][key] = value
             with self.subTest(key=key), self.assertRaises(run.Refused):
+                self.check(data)
+
+    def test_terminal_reasons_and_observer_fog_remain_separate_from_capability(self):
+        for status in ('defeated', 'victory', 'observer'):
+            data = views_v2()
+            state, audit, observations, _ = data
+            obs = observations[0]
+            obs['viewer']['can_issue_commands'] = False
+            obs['terminal']['state'] = status
+            if status == 'defeated':
+                state['players'][0]['alive'] = False
+                obs['terminal']['reason']['alive'] = False
+            elif status == 'observer':
+                state['diagnostics']['ai']['players'][0]['observer'] = True
+                obs['terminal']['reason']['observer'] = True
+                # The other viewer must also omit this observer contact.
+                observations[1]['contacts'] = [c for c in observations[1]['contacts'] if c['player'] != 0]
+                for u in observations[1]['visible_units'] + observations[1]['visible_cities']:
+                    if u['owner'] == 0: u['owner'] = None
+            else:
+                obs['terminal']['reason'].update(winner_team=0, victory='VICTORY_DOMINATION')
+            if status != 'victory':
+                for key in ('contacts', 'plots', 'visible_units', 'visible_cities'):
+                    obs[key] = []
+            audit['viewers'][0]['terminal'] = copy.deepcopy(obs['terminal'])
+            self.check(data)
+            obs['terminal']['state'] = 'alive'
+            with self.assertRaisesRegex(run.Refused, 'terminal'):
                 self.check(data)
 
 

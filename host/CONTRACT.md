@@ -303,6 +303,14 @@ does not add an action for it to the bounded runtime. `mandatory` contains `rese
 (own city IDs), `policy`, and the raw `blocking_type`; other blockers remain explicit unsupported
 decisions rather than an automatic selection. The separate audit retains both true and false
 eligibility getter results; the stand checks complete filtering and ownership of every new field.
+`terminal` is `{state,reason:{alive,observer,game_state,winner_team,victory}}`. State is `observer`
+for an observer team, `defeated` for a nonliving player or another team's announced victory,
+`victory` for the winning team, otherwise `alive`. Reason values come directly from engine
+getters; null victory and winner -1 mean no winner. An inactive living AI is still `alive`.
+Observer/nonliving viewers receive no contacts, plots or foreign entities, avoiding the engine's
+observer visibility bypass. Version 1 retains its previous alive/non-observer restriction.
+This adds terminal reporting, not support for previously unsupported city capture or lost proof
+paths: the existing state/effect guards still report those errors explicitly.
 Every emitted `snap_<name>.json` then has separate `obs_<name>_pN.json` version1 files and a
 full-world `observation_audit_<name>.json` for the verifier. The session response format stays
 version1; a requested missing observation is an error, never a fallback to debug data.

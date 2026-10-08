@@ -203,6 +203,8 @@ def emit(seq, status, name, error=None):
                     mandatory=dict(research=bool(obs['own']['cities']) and econ['research']['id'] == -1,
                     production=[c['id'] for c in econ['cities'] if c['production']['kind'] == 'none'],
                     policy=econ['blocking_type'] in (0, 11), blocking_type=econ['blocking_type']))
+                obs['terminal'] = dict(state='alive', reason=dict(alive=True, observer=False,
+                    game_state=data['game_state'], winner_team=-1, victory=None))
             # Observation mutation point for tests; private debug state remains unchanged.
             (out / f'obs_{name[5:-5]}_p{viewer}.json').write_text(json.dumps(obs), encoding='utf-8')
     response = dict(version=1, id=seq, status=status, pid=os.getpid(), turn=state['turn'],
