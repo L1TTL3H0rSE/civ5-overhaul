@@ -1,8 +1,21 @@
-# Handoff, 2026-10-08 (после P3.2, ревью и слияния)
+# Handoff, 2026-10-08 (после P3.3, локальная реализация)
 
 ## Состояние
 
-- `main` = `origin/main` = `051dd2a` (+ коммит ревью/задачи P3.3 сверху): P3.2 `codex/p32-sqlite-parity` от `main@f6483c8`,
+- P3.3: локальная `codex/p33-bind-reset` от чистого `main@07937f4`; production `49f1079`,
+  корпус/тесты `0fcc2a4`. Push/merge не выполнялись. Реальный prerequisite-кэш VP проходит через UTF-8
+  Bind обеих перегрузок, Reset/TryReset и heap Results на x86 Firaxis и статическом x64 SQLite 3.7.17.
+  Однокомандная DB-приёмка: 282 процесса, все 8 gates PASS, first diff null; независимые тесты 19/19 PASS.
+  До реализации тот же потребитель явно не линковался на четырёх новых методах. Наблюдения оригинальной
+  DLL (включая Reset=false/code8 против TryReset=true/code8 и Close, финализирующий statements) — верх REPORT.
+  Исправлено несовпадение STL-настроек DB-потребителя с VP PCH. Заголовки, SQLite, Rust и пины неизменны.
+  Helper A: корпус/отрицательные тесты; B: read-only ревью и проверка артефактов, блокеров нет.
+  Реальная регрессия: `stand.test_real` 2/2 без SKIP/BLOCKED, 62 процесса, execution/pins/repeatability PASS;
+  Австрия 3 batch +3 Rust conformance PASS к сохранённому эталону. Stock-дефект в этом прогоне не проявился,
+  но остаётся открытым. Rust не менялся, его fake-наборы повторно не запускались.
+  Доказательства: `stand/evidence/p33-database.json`, `host/work/p33/`; измерения и границы — верх REPORT.
+  Следующая отдельная задача после согласования — P3.4; x64 backend ещё не подключён к движку.
+- Предыдущий этап: `main` = `origin/main` = `051dd2a` (+ ревью `07937f4` сверху): P3.2 `codex/p32-sqlite-parity` от `main@f6483c8`,
   код `f4a7180`, тесты `673424e`. Ревью Fable: прогон воспроизведён (156 PASS), 16 тестов, 20 проб вне корпуса без
   расхождений, `stand.test_real` 16/16 (stock FAIL только по `state_hash.map`, как ожидается).
   SQLite 3.7.17 статически собрана в AMD64 без патча исходника; 156 DB-only запусков PASS, включая

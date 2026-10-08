@@ -299,7 +299,7 @@ the result explicitly reports `x64_link: BLOCKED`. Unexpected compile/link behav
 failure. Existing output directories are refused rather than overwritten.
 
 `python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>` adds the
-P3.2 database-only comparison. It builds the existing x86 host and a native AMD64 executable.
+P3.3 database-only comparison. It builds the existing x86 host and a native AMD64 executable.
 The host's first-argument `--db-read <sql-file> --db <private-copy> --out <new-json> --game <dir>`
 dispatches before game/session initialization and calls the installed Firaxis database DLL.
 The AMD64 executable implements selected declarations from the unchanged public headers,
@@ -308,10 +308,11 @@ Neither path starts VP. The Python SQLite module only constructs the small synth
 
 Supported slice: Connection Open(READONLY), Execute(Results&, SQL), ErrorCode/ErrorMessage,
 StatementCount, Close; default Results, GetColumns, Step, Release/reuse, ColumnCount/Name/Type/
-TypeName and indexed GetInt/GetInt64/GetDouble/GetBool/GetText. Logger ownership and allocation
+TypeName and indexed GetInt/GetInt64/GetDouble/GetBool/GetText; UTF-8 Bind(index,text,length,copy)
+and Bind(index,text,copy), Reset/TryReset, heap Results new/delete. Logger ownership and allocation
 helpers support those calls. Other overloads/methods are not implemented; non-default Results
 columns and non-read-only Open flags are explicitly rejected. This is a fixed-query diagnostic,
-not a drop-in ABI replacement or the game's database provider. Binding/Reset, named getters,
+not a drop-in ABI replacement or the game's database provider. Other Bind overloads, named getters,
 UTF-16, BLOB/embedded-NUL text, write APIs and engine initialization are outside the tested slice.
 
 Twenty-six cases run in three fresh processes per architecture (156 total), on private byte copies.
@@ -325,11 +326,36 @@ Empty/comment-only SQL returns Execute=false, code 0, status error, exit 2 and c
 it is an expected no-statement refusal, distinct from a successful empty result set.
 The runner requires the expected exit, unchanged input hashes, released processes and every gate.
 
+P3.3 also dispatches first-argument `--db-bind <case> --db <private-copy> --out <new-json> --game <dir>`.
+Seventeen fixed C++ sequences share the real CvTechClasses prerequisite SQL between x86 and x64:
+cached/ordered, borrowed/copied (different-length and equal-length controls), short_length, indices,
+reset_error/try_reset_error, unprepared/released Bind/Reset/TryReset, and close_pending. This is not
+a script interpreter. Each of three fresh processes records ordered steps with op, args, returned,
+error_code, error_message, statement_count and typed rows; `steps` replaces the read mode's `passes`.
+The valid JSON prefix is flushed before each call (`status=running`, `stage` is the next operation),
+so a crash cannot become a successful empty result. A completed sequence has status=pass/exit0 even
+when individual calls deliberately return false; their exact measured outcomes are mandatory.
+
+Reset clears bindings only after successful sqlite3_reset; TryReset also clears them after an
+execution error. Neither finalizes the statement. Bind(copy=false) borrows the bytes and retains
+their original length; the caller keeps the buffer alive through Reset. Close finalizes outstanding
+statements: those Results must never be used or destroyed afterward. The isolated close_pending
+process leaves that invalidated heap object untouched and reclaims its heap on exit; other cases
+prove normal Release/delete. After Close ErrorCode=-1/ErrorMessage=null are observable, while
+StatementCount is unsafe in the original DLL and recorded as null, never fabricated as zero.
+Exclusive file reopen is checked after Close. Both native translation units use the VP PCH's
+_SECURE_SCL=0/_HAS_ITERATOR_DEBUGGING=0, avoiding conflicting STL layouts in the x86 host.
+
+Eight literal prerequisite controls run through x86 `--db-read`, three times each. The independent
+bind_literal_sentinel compares bound rows with these literal-query rows, including empty Reset,
+short-length and buffer lifetime controls. Together with the unchanged 156 legacy runs and 102 bind
+runs this totals 282 processes. There is no Python SQLite query oracle or replacement gameplay pin.
+
 `db-build.json` records native build commands, compiler/linker, public headers and CRT hashes;
 `db-read/manifest.json` records source commit/hashes, PE machines, executable/backend hashes,
 SQLite versions, SQL, database copies, exact argv/PIDs/exits. The static backend's module is the candidate executable.
-`result.json` separates execution, repeatability, database_conformance, backend_identity, negative_controls and
-coverage; overall PASS requires all six. Identity requires the measured source ID and ordered compile options
+`result.json` separates execution, repeatability, database_conformance, backend_identity, negative_controls,
+bind_conformance, bind_literal_sentinel and coverage; overall PASS requires all eight. Identity requires the measured source ID and ordered compile options
 in all three repetitions on both architectures; agreement on a shared unknown backend does not suffice.
 A required omission or difference returns nonzero,
 with `first-diff.json` pointing to the first structural mismatch. Only pointer width and module path

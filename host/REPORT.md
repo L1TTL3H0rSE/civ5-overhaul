@@ -1,3 +1,71 @@
+# P3.3 UTF-8 Bind and Reset, 2026-10-08
+
+Started from clean `main@07937f4` on local `codex/p33-bind-reset`. Production `49f1079`,
+corpus/tests `0fcc2a4`. No push/merge. Evidence: [p33-database.json](../stand/evidence/p33-database.json).
+The x64 slice now executes the actual CvTechClasses prerequisite-cache pattern: heap Results,
+one prepare, Reset/Bind/Step for successive technologies, Release/delete and Close. Both string
+Bind overloads and Reset/TryReset call pinned SQLite 3.7.17; other overloads remain absent.
+The shared consumer has 17 fixed native sequences, not a script parser.
+
+Measured x86 first, then implemented x64. All three repetitions per architecture agree, including
+operation order, arguments, return values, errors, statement counts and typed rows. Eight literal
+controls independently compare the bound x86 rows with the original `--db-read` route. The formal
+single-command run is PASS: **282 processes**, 222 exit0 and 60 expected exit2; all eight gates PASS,
+first diff null. Individual negative Bind/Reset calls are successful *experiments*, not successful
+database operations. All 276 existing private database files stayed byte-identical, six deliberately
+missing paths stayed absent, every process was reaped. The 156 P3.2 cases remain in the corpus.
+
+| Probe | Measured original x86; matched by x64 |
+|---|---|
+| Agriculture / Pottery / Future prerequisites | `[]` / `[0]` / `[78,76,77,75]`; separate ordered Future `[75,76,77,78]` |
+| Missing type / empty string / explicit length4 (`TECH`) | Empty rows; length=-1 Pottery recovers `[0]` |
+| Reset after EOF | true/code0, one statement remains; Step without rebind gives false/code101 and no rows |
+| Read-only UPDATE then Reset / TryReset | Reset false/code8; TryReset true/code8; subsequent Reset true still has code8 |
+| Bind indices0 and2 | false/code25; valid index1 afterward returns its real rows |
+| Bind/Reset/TryReset on unprepared or released Results | false; connection ErrorCode remains0; no statement and no crash |
+| Borrowed Agriculture→Pottery versus copied | Both empty: shortening retains the original byte length in the borrowed value; this pair alone cannot prove copying |
+| Equal-length Pottery→Sailing, borrowed versus copied | `[1]` versus `[0]`; the short overload's buffer ownership is observable |
+| Close with an outstanding statement | Finalizes it, closes DB, ErrorCode=-1/ErrorMessage=null, exclusive file reopen succeeds |
+
+Close behavior required replacing the old x64 outstanding-statement exception with actual Firaxis
+finalization. Results becomes invalid after that Close: the isolated `close_pending` case deliberately
+leaves its heap object untouched until process exit. Other cases test exported new/Release/delete.
+StatementCount after Close is unsafe in the original DLL and recorded as unavailable (`null`), not0.
+The persisted JSON prefix identifies the next call even if a DLL crashes; no measured case crashed.
+
+The new const-map use also exposed inconsistent STL settings between db_read.cpp and the VP PCH.
+Both native DB translation units now use `_SECURE_SCL=0` and `_HAS_ITERATOR_DEBUGGING=0`; independent
+disassembly/CodeView checks confirm x86 Results size64 and member offsets match the Firaxis DLL.
+No public header, amalgamation, installed DLL or engine rule was changed.
+
+Before implementation, the same aligned consumer fails x64 linking on exactly the four new methods.
+Objects, source copies, input hashes and linker output are preserved in `host/work/p33/before-bind-aligned/`.
+After: `host/work/p33/final-native/`, x86 SHA256 `6e9a570c3914327ca9b4d68af4a0778472453c88177a60aae21728a6456e1aae`,
+x64 `a6cc6de14fb4b931a14afc4aed6c4bfac53be1c509d5ecc2e33f38e216c6fe2e`.
+The x86 binary is also preserved beside the x64 binary. Backend identity remains mandatory;
+only module/pointer_bits are excluded. All eight public headers and pinned SQLite bytes are unchanged.
+
+Lead reran `python -m unittest host.test_db_probe -v`: **19 PASS**. Independent helper A owns the
+Python corpus/tests; helper B reviewed DLL semantics, layout, traces, validator and final artifacts.
+Review found three shared-consumer omissions that could previously pass (missing Execute, buffer
+overwrite or empty Step); fixed sequences now reject them. ID/op/returned/diagnostic/exit mutations
+fail at exact paths, and a shared wrong ID fails the independent literal sentinel. No remaining
+review blocker. Lead owns C++, integration and all native/game runs; no parallel VP processes.
+
+Lead reran `python -m unittest stand.test_real -v` on the rebuilt x86 host: **2/2 PASS in 753s,
+no SKIP/BLOCKED**, 62 sequential host processes (24 batch, 24 Rust, 14 full/final diagnostics).
+Execution, pins and repeatability PASS; Austria 3 batch +3 Rust matches the preserved original-client
+reference. Other scenarios have no independent original-client conformance claim. Stock raw-map
+FAIL did not surface this time; the historical `m_iFreeMoveAcross` defect remains open, and the
+existing narrow full/final stock-map exclusion is unchanged. Rust SHA256 is still
+`6fbe0902fb082988b4b5d8407cee5d7df23f49eb153603f1d452f31538cf05ef`; its fake suites were not rerun
+(Rust was untouched). Logs and all 62 run directories: `host/work/p33/real.log`, `real-summary.json`.
+
+Boundary: fixed public-method DB behavior, not full ABI or an x64 game engine. Rust, state guards,
+game fixtures, pins and original reference are unchanged. P3.4 and Vox Deorum were not started.
+
+---
+
 # Independent review of codex/p32-sqlite-parity, 2026-10-08
 
 Reproduced at `051dd2a`: `python host/x64_probe.py --read-db host/work/modded.db --out host/work/p32-review-fable`

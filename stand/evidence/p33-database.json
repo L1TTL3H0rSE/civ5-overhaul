@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "milestone": "P3.3",
+  "date_local": "2026-10-08",
+  "baseline": "07937f426877bc3ecd998da4f0b2fd560f466b9d",
+  "production_commit": "49f1079fd0be467b7106dbde6e12ff9c6bcfa965",
+  "tested_code_sha": "0fcc2a4685122ca656f66eda9000a91d0a55e832",
+  "reproduce": "python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>",
+  "sources": {
+    "host/db_probe.py": "ee24e8b9ecb1151a8c6e8a5d3bc1dc28824378e29b5f284def2faebcf423e403",
+    "host/test_db_probe.py": "95eaea3fbc357eb0fd2f8053dedda62073095429dfa80220bed4154c17d7c3b4",
+    "host/db_read.cpp": "f4b0798156dff5bce909bf175ae7ac84b869dfce82871793730a3a076d8e09d9",
+    "host/db_x64.cpp": "c11c500dea4a0c284958ef6ca58c1fbc48b81b2a8b08383ebfa52f7b7a389244",
+    "host/x64_probe.py": "3806055c278b7da84cbaa3d32c5339471a12f23fda1639ec5ffdfc1206a3b054",
+    "host/build.py": "faddf5dc21a605f7550f27a3a93350420ced40acf590fc13c952cc03fc778ac0"
+  },
+  "before": {
+    "outcome": "EXPECTED_LINK_FAILURE",
+    "link_exit": 1,
+    "missing_methods": [
+      "Bind(int,const char*,bool)",
+      "Bind(int,const char*,int,bool)",
+      "Reset()",
+      "TryReset()"
+    ],
+    "executable_created": false,
+    "consumer_sha256": "f4b0798156dff5bce909bf175ae7ac84b869dfce82871793730a3a076d8e09d9",
+    "scope": "Same aligned shared consumer with P3.2 x64 implementation; no success-shaped empty output."
+  },
+  "after": {
+    "status": "PASS",
+    "execution": "PASS",
+    "repeatability": "PASS",
+    "database_conformance": "PASS",
+    "backend_identity": "PASS",
+    "negative_controls": "PASS",
+    "bind_conformance": "PASS",
+    "bind_literal_sentinel": "PASS",
+    "coverage": "PASS",
+    "runs": 282,
+    "first_diff": null
+  },
+  "process_counts": {
+    "legacy_reads": 156,
+    "bind_sequences": 102,
+    "x86_literal_controls": 24,
+    "exit_0": 222,
+    "expected_exit_2": 60,
+    "all_processes_reaped": true,
+    "all_sources_and_copies_unchanged": true
+  },
+  "binaries": {
+    "x86": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\out\\civ5host.exe",
+      "sha256": "6e9a570c3914327ca9b4d68af4a0778472453c88177a60aae21728a6456e1aae",
+      "machine": "I386"
+    },
+    "x64": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p33\\final-native\\db-read-x64.exe",
+      "sha256": "a6cc6de14fb4b931a14afc4aed6c4bfac53be1c509d5ecc2e33f38e216c6fe2e",
+      "machine": "AMD64"
+    }
+  },
+  "backends": {
+    "x86": {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+      "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+      "machine": "I386",
+      "sqlite_version": "3.7.17"
+    },
+    "x64": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p33\\final-native\\db-read-x64.exe",
+      "sha256": "a6cc6de14fb4b931a14afc4aed6c4bfac53be1c509d5ecc2e33f38e216c6fe2e",
+      "machine": "AMD64",
+      "sqlite_version": "3.7.17"
+    }
+  },
+  "preserved_x86_binary": "host/work/p33/final-native/civ5host.exe",
+  "source_database": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+    "sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+  },
+  "excluded_fields": [
+    "module",
+    "pointer_bits"
+  ],
+  "public_headers_unchanged": 8,
+  "sqlite": {
+    "url": "https://www.sqlite.org/2013/sqlite-amalgamation-3071700.zip",
+    "sha256": {
+      "sqlite-amalgamation-3071700.zip": "022ef41bd83a1333faf40dc8f1f8469205f4a18c30dc5e137889ba7ea924ef30",
+      "sqlite3.c": "38286d912279110582e1eb2dcc3758e8eec504c613dee1c739d77bd3b84c110b",
+      "sqlite3.h": "d00d21c50f6a13582182106be5cc35f563b6ed392c9da7b567e3f5fdeda07ee6"
+    },
+    "defines": [
+      "SQLITE_OMIT_AUTHORIZATION",
+      "SQLITE_OMIT_AUTOINIT",
+      "SQLITE_OMIT_DEPRECATED",
+      "SQLITE_OMIT_PROGRESS_CALLBACK",
+      "SQLITE_OMIT_TCL_VARIABLE",
+      "SQLITE_TEMP_STORE=2",
+      "SQLITE_THREADSAFE=1"
+    ],
+    "linkage": "static"
+  },
+  "x86_measurements": {
+    "prerequisites": {
+      "TECH_AGRICULTURE": [],
+      "TECH_POTTERY": [
+        0
+      ],
+      "TECH_FUTURE_TECH": [
+        78,
+        76,
+        77,
+        75
+      ],
+      "TECH_NOT_IN_DB": [],
+      "": [],
+      "ordered_future": [
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    "short_length_4": [],
+    "reset_unbound_step": [],
+    "statement_count_after_reset": 1,
+    "readonly_reset": {
+      "returned": false,
+      "error_code": 8
+    },
+    "readonly_try_reset": {
+      "returned": true,
+      "error_code": 8
+    },
+    "second_reset_after_error": {
+      "returned": true,
+      "error_code": 8
+    },
+    "bad_indices_0_2": {
+      "returned": false,
+      "error_code": 25
+    },
+    "unprepared_and_released_bind_reset_try_reset": {
+      "returned": false,
+      "connection_error_code": 0
+    },
+    "borrowed_agriculture_to_pottery": [],
+    "copied_agriculture_to_pottery": [],
+    "borrowed_pottery_to_sailing": [
+      1
+    ],
+    "copied_pottery_to_sailing": [
+      0
+    ],
+    "close_outstanding": {
+      "error_code": -1,
+      "error_message": null,
+      "statement_count": "NOT_OBSERVED: unsafe on original closed connection",
+      "exclusive_file_reopen": true
+    }
+  },
+  "independent_tests": {
+    "command": "python -m unittest host.test_db_probe -v",
+    "passed": 19,
+    "negative_paths": [
+      "$.steps[10].rows[0][0].int64",
+      "$.steps[10].op",
+      "$.steps[10].returned",
+      "$.steps[10].error_message",
+      "$.exit",
+      "$.groups[2][0][0].int64"
+    ],
+    "shared_missing_operations_rejected": [
+      "close_pending Execute",
+      "copied OverwriteBuffer",
+      "borrowed Step"
+    ]
+  },
+  "review": {
+    "agent_A": "p33_tests: Python corpus/negative tests in separate worktree; no native runs",
+    "agent_B": "p33_review: independent DLL disassembly, STL layout, traces, validator and artifacts; read-only",
+    "fixed_findings": 3,
+    "remaining_blockers": 0
+  },
+  "game_regression": {
+    "command": "python -m unittest stand.test_real -v",
+    "test_status": "PASS",
+    "methods": 2,
+    "skipped": 0,
+    "blocked": 0,
+    "process_counts": {
+      "batch": 24,
+      "rust": 24,
+      "diagnostics-full-final": 14
+    },
+    "execution": "PASS",
+    "pins": "PASS",
+    "repeatability": "PASS",
+    "stock_failures": [],
+    "full_final_diagnostics": "PASS with unchanged existing narrow stock-map exclusion",
+    "original_conformance": {
+      "austria": "PASS: 3 batch + 3 Rust against preserved reference",
+      "other_scenarios": "NOT_CHECKED",
+      "new_original_client_runs": 0
+    },
+    "runtime_executable": "host/work/p31/runtime/debug/civ5-runtime.exe",
+    "runtime_sha256": "6fbe0902fb082988b4b5d8407cee5d7df23f49eb153603f1d452f31538cf05ef",
+    "runtime_changed": false,
+    "runtime_fake_suites": "NOT_RERUN: outside P3.3 scope"
+  },
+  "artifacts": {
+    "host/work/p33/database-tests.log": "210be63b3613603206d593e041553a7d49c3295f6396bfbf174b866ff8f96f89",
+    "host/work/p33/final-native.log": "1257fa7f26950d76680bfb2e7e9cf2156bf80039d7ba288f5f92194abaac1a37",
+    "host/work/p33/before-bind-aligned/db-build.json": "e54a5eca47592147a7b9b8b26fc80ef664d8029047057029d4b2f54d7cb5a04b",
+    "host/work/p33/before-bind-aligned/db-link.log": "1474c2d82060dd41829e13ae49c7d70c2f508ae636037e5c9d5dc115dc643565",
+    "host/work/p33/before-bind-aligned/db_read.cpp": "f4b0798156dff5bce909bf175ae7ac84b869dfce82871793730a3a076d8e09d9",
+    "host/work/p33/before-bind-aligned/db_x64.cpp": "83a8e651e0a94d7e4bd75e65321f1ff9b6f0ec633ada1d920185839773cd7891",
+    "host/work/p33/final-native/db-build.json": "5d477369f6451cc1aa73d173e1494c33b0677e58088248fb53aacd205b05eecf",
+    "host/work/p33/final-native/db-read/manifest.json": "a444f581bd88d97f6a6cf4b865de53b388387c15e4b497b0b6d54f034930a358",
+    "host/work/p33/final-native/db-read/result.json": "994b637375dab1e97a682c0a5b96e3be1bc00e90225b1da5ffbed3ca9b3e7292",
+    "host/work/p33/final-native/db-read/first-diff.json": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+    "host/work/p33/final-native/imports.log": "2517b39c952ff3d0be3f9a135b991a0a827e536d59e7239114358dec4bf539eb",
+    "host/work/p33/x86-measured-aligned/measurements.json": "0154c64f3881ce97d09e3b342178e7b560ac61c62bc10b18806e01187eb46cc0",
+    "host/work/p33/real.log": "e89127edf5021d87cc811bfb2598fd74e6547fad8c0b88b9aa850e3945869994",
+    "host/work/p33/real-summary.json": "4aa76d4a1dfc6f527cd3928e57a9cdc97be144648b6f9b412d8a2a691adb0ea6",
+    "host/work/p33/real.ps1": "b63d2bbaffee182bdbbaefaa34828894aa3a878a4c801510acda92a5f257f907"
+  },
+  "limits": [
+    "Fixed UTF-8 bind/reset public-method corpus; full ABI, arbitrary SQL and x64 game execution unproven.",
+    "Shared serializer; literal sentinel and independent step checks reduce, not eliminate common-mode error.",
+    "Close invalidates outstanding Results; isolated close_pending intentionally does not delete the dangling object.",
+    "Other Bind overloads, named getters, UTF-16, writes and engine integration remain unsupported.",
+    "Historical stock m_iFreeMoveAcross FAIL remains open. No installed game, VP headers, amalgamation, pins or Rust changes."
+  ]
+}
