@@ -8,10 +8,6 @@ import json
 import sys
 
 
-class BoundaryBlocked(ValueError):
-    """Valid player_v1 data cannot cross the narrower B1 input contract."""
-
-
 COMMANDS = [
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
@@ -19,6 +15,8 @@ COMMANDS = [
     {"type": "research", "unit": -1, "params": {"tech": "TECH_*"}},
     {"type": "production", "unit": -1,
      "params": {"x": "integer", "y": "integer", "building": "BUILDING_*"}},
+    {"type": "train", "unit": -1,
+     "params": {"x": "integer", "y": "integer", "unit_type": "UNIT_*"}},
     {"type": "policy_branch", "unit": -1, "params": {"branch": "POLICY_BRANCH_*"}},
     {"type": "end_turn", "unit": -1, "params": {}},
 ]
@@ -46,6 +44,12 @@ SHAPE = dict(
     visible_units=[dict(UNIT, owner=(int, type(None)))],
     visible_cities=[dict(CITY, owner=(int, type(None)))],
 )
+SHAPE_V2 = dict(SHAPE,
+    choices=dict(research=[str], policy_branches=[str], policies=[str], production=[dict(
+        city=int, buildings=[str], units=[str], projects=[str], processes=[str])]),
+    mandatory=dict(research=bool, production=[int], policy=bool, blocking_type=int),
+    terminal=dict(state=str, reason=dict(alive=bool, observer=bool, game_state=int,
+                                       winner_team=int, victory=(str, type(None)))))
 
 
 def unique_object(pairs):
@@ -77,10 +81,10 @@ def check_shape(value, shape, path='observation'):
 
 
 def validate_observation(obs):
-    check_shape(obs, SHAPE)
+    check_shape(obs, SHAPE_V2 if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
-    if obs['version'] != 1 or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
+    if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
         raise ValueError('B1 requires player_v1 for player 0')
     if len(economy['players']) != 1 or economy['players'][0]['id'] != player:
         raise ValueError('foreign economy')
@@ -88,6 +92,14 @@ def validate_observation(obs):
     rows = economy['players'][0]['cities']
     if any(c['owner'] != player for c in rows) or cities != {(c['id'], c['x'], c['y']) for c in rows}:
         raise ValueError('foreign or mismatched city economy')
+    if obs['version'] == 2:
+        ids = {c['id'] for c in obs['own']['cities']}
+        choices = obs['choices']['production']
+        if (len(choices) != len(ids) or {c['city'] for c in choices} != ids
+                or not set(obs['mandatory']['production']) <= ids):
+            raise ValueError('foreign or missing city choices')
+        if obs['terminal']['state'] not in ('alive', 'defeated', 'victory', 'observer'):
+            raise ValueError('unknown terminal state')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     for plot in obs['plots']:
@@ -103,9 +115,6 @@ def validate_observation(obs):
 def request_bytes(obs):
     """Called before spawning the agent, never with a snapshot or an audit."""
     validate_observation(obs)
-    if obs['contacts'] or obs['visible_units'] or obs['visible_cities'] or any(
-            p['owner'] not in (None, -1, 0) for p in obs['plots']):
-        raise BoundaryBlocked('foreign identities: full player_v1 visibility allowance needs clarification')
     return (json.dumps(dict(observation=obs, allowed_commands=COMMANDS), sort_keys=True) + '\n').encode()
 
 
@@ -113,6 +122,14 @@ def mandatory(obs):
     """Reasons that prohibit end_turn; never substitute a made-up choice."""
     economy = obs['own']['economy']['players'][0]
     reasons = []
+    if obs['version'] == 2:
+        required = obs['mandatory']
+        if required['research']: reasons.append('research required')
+        if required['production']: reasons.append('production required')
+        if required['policy']: reasons.append('policy required')
+        if required['blocking_type'] != -1:
+            reasons.append(f"end_turn blocking_type={required['blocking_type']}")
+        return reasons
     if obs['own']['cities'] and economy['research']['id'] == -1:
         reasons.append('R-B1-02: research choices absent from player_v1')
     if any(c['production']['kind'] == 'none' for c in economy['cities']):
@@ -134,6 +151,8 @@ def decide(obs):
     def command(kind, unit=-1, **params):
         return dict(command=dict(type=kind, unit=unit, params=params), reason=None)
 
+    if obs['version'] == 2 and obs['terminal']['state'] != 'alive':
+        return dict(command=None, reason='terminal: ' + obs['terminal']['state'])
     if not obs['viewer']['can_issue_commands']:
         return dict(command=None, reason='R-B1-03: inactive or defeated; player_v1 has no terminal status')
     units = sorted(obs['own']['units'], key=lambda u: u['id'])
@@ -143,7 +162,20 @@ def decide(obs):
                 return command('found', unit['id'])
     economy = obs['own']['economy']['players'][0]
     policy = economy['policies']
-    if economy['blocking_type'] == 0:
+    if obs['version'] == 2:
+        choices, required = obs['choices'], obs['mandatory']
+        if required['research'] and choices['research']:
+            return command('research', tech=min(choices['research']))
+        for city_id in sorted(required['production']):
+            city = next(c for c in obs['own']['cities'] if c['id'] == city_id)
+            options = next(c for c in choices['production'] if c['city'] == city_id)
+            if options['buildings']:
+                return command('production', x=city['x'], y=city['y'], building=min(options['buildings']))
+            if options['units']:
+                return command('train', x=city['x'], y=city['y'], unit_type=min(options['units']))
+        if required['policy'] and choices['policy_branches']:
+            return command('policy_branch', branch=min(choices['policy_branches']))
+    if obs['version'] == 1 and economy['blocking_type'] == 0:
         branches = [b['type'] for b in policy['branches'] if not b['unlocked'] and b['opener']
                     and b['opener'] not in policy['owned']]
         if branches and (policy['free'] > 0 or policy['culture100'] // 100 >= policy['next_cost']):

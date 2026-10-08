@@ -1189,16 +1189,22 @@ impl ClientRequest {
 fn client_reply(out: &Path, suffix: &str, player: i64, id: u64, status: &str, error: Option<&str>, deadline: Instant) -> Result<()> {
     let observation = read_json(&out.join(observation::filename(suffix, player)))?;
     let reply = json!({"version":1,"step":{"id":id,"status":status,"error":error},"observation":observation});
+    #[cfg(not(windows))]
     let mut stdout = io::stdout().lock();
     #[cfg(windows)] {
-        use std::os::windows::io::AsRawHandle;
+        use std::os::windows::io::{AsHandle, AsRawHandle};
         use windows_sys::Win32::System::Pipes::{PIPE_NOWAIT, SetNamedPipeHandleState};
+        // A File avoids Stdout's line buffer calling blocking write_all during flush.
+        let mut stdout = fs::File::from(io::stdout().as_handle().try_clone_to_owned().map_err(|e| e.to_string())?);
         if unsafe { SetNamedPipeHandleState(stdout.as_raw_handle(), &PIPE_NOWAIT, std::ptr::null(), std::ptr::null()) } == 0 {
             return Err(format!("interactive stdout requires a pipe: {}", io::Error::last_os_error()));
         }
+        return write_bounded(&mut stdout, format!("{reply}\n").as_bytes(), deadline);
     }
-    write_bounded(&mut stdout, format!("{reply}\n").as_bytes(), deadline)?;
-    stdout.flush().map_err(|e| format!("client output: {e}"))
+    #[cfg(not(windows))] {
+        write_bounded(&mut stdout, format!("{reply}\n").as_bytes(), deadline)?;
+        stdout.flush().map_err(|e| format!("client output: {e}"))
+    }
 }
 
 fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
@@ -1245,7 +1251,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 ClientRequest::Close { .. } => break,
                 ClientRequest::Action { turn, phase, unit, kind, x, y, symbol, .. } => {
                     let line = format!("{id} {turn} {phase} {player} {unit} {kind} {x} {y} {symbol}");
-                    owned_action = parse_action(&line, id, state.phase == "human_active", &mut checkpoint_names)?;
+                    owned_action = parse_action(&line, id, state.phase == "human_active", &mut checkpoint_names.clone())?;
                     &owned_action
                 }
             }
@@ -1375,6 +1381,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             continue;
         }
         if action.kind == "checkpoint" { unchanged_snapshot(&state, &next, "checkpoint")?; }
+        if interactive && action.kind == "checkpoint" { checkpoint_names.insert(action.symbol.clone()); }
         if action.kind == "move" {
             moved.entry((action.player, action.unit)).or_insert(integer(before.as_ref().unwrap(), "moves")?);
         }
@@ -1580,6 +1587,15 @@ fn session(args: &[String]) -> Result<i32> {
             names.extend(actions.iter().map(|a| observation::filename(&format!("step_{}", a.id), player)));
         }
         if names.iter().any(|n| out.join(n).exists()) { return Err("run directory contains stale host artifacts".into()); }
+        if interactive {
+            for entry in fs::read_dir(&out).map_err(|e| e.to_string())? {
+                let name = entry.map_err(|e| e.to_string())?.file_name().to_string_lossy().into_owned();
+                if ["snap_", "obs_", "observation_audit_"].iter().any(|p| name.starts_with(p))
+                    || ["commands.jsonl", "city_damage.jsonl", "combat_events.jsonl"].contains(&name.as_str()) {
+                    return Err("run directory contains stale host artifacts".into());
+                }
+            }
+        }
         let mut log_file = fs::File::options().write(true).create_new(true).open(out.join("protocol.jsonl"))
             .map_err(|e| format!("protocol log: {e}"))?;
         contain_process()?;

@@ -1009,7 +1009,8 @@ def kill_tree(proc):
         proc.wait()
 
 
-def run_once(a, n, stamp, git, defines):
+def prepare_run(a, n, stamp, git, defines, *, interactive=False):
+    """Private inputs and provenance shared by fixed scenarios and the B1 interactive caller."""
     exp = a.experiment_data
     run_dir = make_run_dir(a.runs_dir, f'{stamp}-{exp["name"] if exp else a.scenario}-{n}')
     db, text = os.path.join(run_dir, 'gameplay.db'), os.path.join(run_dir, 'localization.db')
@@ -1046,11 +1047,13 @@ def run_once(a, n, stamp, git, defines):
         cmd += ['--intro-greeting', exp.get('intro_greeting', 'reject')]
         with open(os.path.join(run_dir, 'experiment.json'), 'w', encoding='utf-8') as f:
             json.dump(exp, f, indent=2)
-        actions = os.path.join(run_dir, 'actions.txt')
-        pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
-        cmd += (['--actions', actions] if not a.session_client else []) + ['--command', 'none']
+        if not interactive:
+            actions = os.path.join(run_dir, 'actions.txt')
+            pathlib.Path(actions).write_text(action_text(exp['actions']), encoding='ascii')
+            cmd += ['--actions', actions] if not a.session_client else []
+            inputs['actions'] = file_info(actions)
+        cmd += ['--command', 'none']
         inputs['experiment'] = file_info(os.path.abspath(a.experiment))
-        inputs['actions'] = file_info(actions)
         if a.reference_dir:
             os.mkdir(os.path.join(run_dir, 'reference'))
             for checkpoint in exp['conformance']['checkpoints']:
@@ -1066,7 +1069,7 @@ def run_once(a, n, stamp, git, defines):
             shutil.copy2(src, dst)
         references['trace'] = {'source': file_info(src), 'copy': file_info(dst)}
     if a.session_client:
-        cmd = [a.session_client, 'session', '--host', host, '--actions', actions, '--out', run_dir,
+        cmd = [a.session_client, 'session', '--host', host] + (['--interactive'] if interactive else ['--actions', actions]) + ['--out', run_dir,
                '--timeout-ms', str(max(1, int(a.timeout * 1000))), '--'] + cmd[2 if host.endswith('.py') else 1:]
     started = datetime.datetime.now(datetime.timezone.utc)
     manifest = {'scenario': a.scenario, 'repetition': n, 'repeat': a.repeat, 'started_utc': started.isoformat(),
@@ -1082,6 +1085,12 @@ def run_once(a, n, stamp, git, defines):
         manifest.update(transport='session-stdio-v1', session_client=file_info(a.session_client))
     with open(os.path.join(run_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1)
+    return run_dir, cmd
+
+
+def run_once(a, n, stamp, git, defines):
+    exp, host = a.experiment_data, os.path.abspath(a.host)
+    run_dir, cmd = prepare_run(a, n, stamp, git, defines)
 
     timed_out = False
     with open(os.path.join(run_dir, 'host.log'), 'wb') as log:

@@ -24,11 +24,14 @@ class InteractiveTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.count = 0
 
-    def start(self, *, mutation='', fault='pass', timeout=4000, flags=None):
+    def start(self, *, mutation='', fault='pass', timeout=4000, flags=None, large=False, read_output=True):
         self.count += 1
         out = self.root / str(self.count)
         out.mkdir()
         source = (session.HERE / 'fake_host.py').read_text()
+        if large:
+            source = source.replace('            # Observation mutation point for tests; private debug state remains unchanged.',
+                "            obs['plots'] = [dict(x=x,y=y,visible=False,owner=None,improvement=-1,route=-1,current=None) for y in range(16) for x in range(16)]")
         if mutation:
             source = source.replace('    data = copy.deepcopy(state)\n',
                                     '    data = copy.deepcopy(state)\n' + mutation + '\n')
@@ -48,7 +51,8 @@ class InteractiveTests(unittest.TestCase):
             for line in proc.stdout:
                 lines.put(line)
             lines.put(b'')
-        threading.Thread(target=read, daemon=True).start()
+        if read_output:
+            threading.Thread(target=read, daemon=True).start()
         return out, proc, lines
 
     def reply(self, run):
@@ -108,6 +112,15 @@ class InteractiveTests(unittest.TestCase):
         self.send(run, action(1))
         self.assertIn('rejection', self.finish(run, 2)['error'])
 
+    def test_refused_checkpoint_does_not_reserve_accepted_checkpoint_name(self):
+        run = self.start(fault='rejected')
+        self.reply(run)
+        self.send(run, action(1))
+        self.assertEqual(self.reply(run)['step']['status'], 'rejected')
+        self.send(run, action(2))
+        self.assertEqual(self.reply(run)['step']['status'], 'ok')
+        self.close(run, 3)
+
     def test_checkpoint_and_damage_guards_remain_active(self):
         for kind, phase, mutation, reason in (
             ('checkpoint', 'initial', "data['players'][0]['units'][0]['x'] += 1", 'checkpoint'),
@@ -145,6 +158,13 @@ class InteractiveTests(unittest.TestCase):
         self.assertIn('EOF', self.finish(run, 2)['error'])
         run = self.start(timeout=700)
         self.reply(run)
+        self.assertIn('timeout', self.finish(run, 2)['error'])
+
+    def test_large_observations_and_output_backpressure(self):
+        run = self.start(large=True)
+        self.assertGreater(len(json.dumps(self.reply(run))), 16000)
+        self.close(run, 1)
+        run = self.start(large=True, timeout=700, read_output=False)
         self.assertIn('timeout', self.finish(run, 2)['error'])
 
 

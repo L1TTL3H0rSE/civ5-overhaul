@@ -18,8 +18,10 @@ static std::string observationTerminal(ICvGameContext1* ctx, lua_State* L, int v
         if (member) member->Destroy();
     }
     if (!readOnlyScalar(L, "Game.GetWinner()", winner) || !readOnlyScalar(L, "Game.GetVictory()", victory)
-        || winner < -1 || winner >= MAX_TEAMS || victory < -1 || victory >= ctx->GetNumVictoryInfos())
-        coverage.absent("terminal.reason", "winner/victory getter unavailable");
+        || winner < -1 || winner >= MAX_TEAMS || victory < -1 || victory >= ctx->GetNumVictoryInfos()) {
+        player->Destroy(); game->Destroy();
+        return coverage.absent("terminal.reason", "winner/victory getter unavailable");
+    }
     bool alive = player->IsAlive();
     std::string state = observer ? "observer" : !alive ? "defeated" : winner == team ? "victory" : winner >= 0 ? "defeated" : "alive";
     restricted = observer || !alive; active = state == "alive";
