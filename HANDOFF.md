@@ -45,11 +45,11 @@
 | базы | `host/work/modded.db`, `host/work/localization.db` | `91a08161…`, `38fcd7bb…` |
 | SQLite 3.7.17 amalgamation (архив, sqlite3.c, sqlite3.h) | `toolchain/sqlite-3071700/` | `022ef41b…`, `38286d91…`, `d00d21c5…`; полные пины и URL в `host/x64_probe.py`, команда загрузки в CONTRACT |
 
-`stand/runs/` (~900 каталогов, несколько ГБ) и `host/work/*-baseline/`, `host/work/runtime-state-validation/` — локальные
-доказательства; `p15-*` под `stand/runs/` нужны для Австрии, остальное можно чистить.
-Фикстуры `host/fixtures/*.lua` теперь `-text` в `.gitattributes`: байты в checkout = байты в git, и пины сценариев
-хешируют именно их (раньше `tiny_hill_capitals.lua` после `git checkout` переставал совпадать со своим пином, и Codex
-обходил это частной копией).
+`stand/runs/` — с 9 октября junction на `D:\civ5-runs` (на C: было 100 ГБ за два дня: каждый прогон копирует обе базы).
+Чистка 9 октября: удалены 1473 каталога без ссылок; оставлены 126 — `p15-*` (эталон Австрии), fixture-сейв
+`20261007-162151-load-1`, каталоги из provenance пинов и всё, на что ссылаются evidence/ревью/HANDOFF (список —
+`host/work/runs-keep.json`). `host/work/`: удалены мои `*-review-fable*`/`*-review-probes*` и `runtime-state-validation/`
+(старый checkout; воспроизводимо из git); `p3x/final-native`, `p34-*`, `r1/` сохранены.
 
 ## Команды
 
