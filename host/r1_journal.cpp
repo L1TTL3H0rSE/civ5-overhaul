@@ -4,6 +4,18 @@
 #include <cstring>
 #include "r1_journal.h"
 
+std::string r1_quote(const char* text) {
+    if (!text) return "null";
+    std::string out = "\"";
+    for (size_t i = 0; text[i] && i < 4095; ++i) {
+        unsigned char c = text[i];
+        if (c == '"' || c == '\\') { out += '\\'; out += c; }
+        else if (c < 32) { char hex[7]; sprintf(hex, "\\u%04x", c); out += hex; }
+        else out += c;
+    }
+    return out + "\"";
+}
+
 static void record(const char* event, const char* symbol, const char* args) {
     char path[32768];
     DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);

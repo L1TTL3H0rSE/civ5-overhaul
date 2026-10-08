@@ -1,6 +1,8 @@
 """R1 refusal tooling checks. Native probe is AMD64 only and never loads VP."""
 import json
+from contextlib import closing
 import os
+import sqlite3
 from pathlib import Path
 import subprocess
 import tempfile
@@ -40,7 +42,8 @@ class RefusalTools(unittest.TestCase):
         tc = Path(os.environ['CIV5_TOOLCHAIN'])
         vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
         sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
-        env = dict(os.environ, INCLUDE=str(sdk / 'Include') + ';' + str(vc / 'include'))
+        env = dict(os.environ, INCLUDE=str(sdk / 'Include') + ';' + str(vc / 'include'),
+                   PATH=str(out) + os.pathsep + os.environ['PATH'])
         with tempfile.TemporaryDirectory(dir=root / 'host/work/r1') as temporary:
             work = Path(temporary)
             source = work / 'probe.cpp'
@@ -49,10 +52,52 @@ class RefusalTools(unittest.TestCase):
 #include <FireWorks/FString.h>
 #include <FireWorks/FTimer.h>
 #include <lua.hpp>
+#include "CvWorldBuilderMapLoader.h"
+#include "CvStringUtils.h"
+#include <FireWorks/FAutoArchiveClassContainer.h>
+struct NativeArchiveOwner {
+    std::string debugDump(const FAutoVariableBase&) const { return "test"; }
+    std::string stackTraceRemark(const FAutoVariableBase&) const { return "test"; }
+};
 namespace Database { void R1Probe(int,double,void*,bool,int,float); }
 namespace FLua { namespace Details { void Error(const char*, ...); } }
-int main(int argc, char**) {
+int main(int argc, char** argv) {
+    if (argc > 2 && !strcmp(argv[1], "database")) {
+        Database::Connection db;
+        if (!db.Open(argv[2], Database::OPEN_READWRITE)) return 20;
+        if (Localization::Initialize(NULL, db, "Languages", "en_US", false)) return 21;
+        db.BeginTransaction();
+        Database::Results update;
+        if (!db.Execute(update, "UPDATE Languages SET TableName='Language_en_US'")) return 22;
+        if (!update.Execute()) return 23;
+        update.Release();
+        db.EndTransaction();
+        if (!Localization::Initialize(NULL, db, "Languages", "en_US", false)) return 24;
+        Database::Results selected("TableName");
+        if (!db.SelectAt(selected, "Languages", "Type", "en_US") || !selected.Step() || strcmp(selected.GetText("TableName"), "Language_en_US")) return 28;
+        if (!db.Execute(selected, "SELECT 'other' AS Other, 7 AS TableName") || !selected.Step() || selected.GetInt("TableName") != 7) return 29;
+        if (!selected.HasColumn("Other") || selected.HasColumn("Missing")) return 31;
+        if (selected.GetText("Missing") != NULL) return 34;
+        if (!db.Execute(selected, "SELECT 3.5 AS Value") || !selected.Step() || selected.GetFloat(0) != 3.5f || selected.GetFloat("Value") != 3.5f) return 32;
+        if (!db.Execute(selected, "SELECT ? AS Value") || !selected.Bind(1, -7) || !selected.Step() || selected.GetInt("Value") != -7) return 35;
+        if (!db.SelectAt(selected, "Languages", "Type", "en_US' OR 1=1 --") || selected.Step()) return 30;
+        if (!db.SelectWhere(selected, "Languages", "Type='en_US'") || !selected.Step() || strcmp(selected.GetText(0), "Language_en_US")) return 33;
+        Database::Connection cache;
+        if (!cache.Open((std::string(argv[2]) + ".cache").c_str(), Database::OPEN_READWRITE | Database::OPEN_CREATE | Database::OPEN_FULLMUTEX)) return 25;
+        Database::Results create;
+        if (!cache.Execute("CREATE TABLE Probe(Value INTEGER)")) return 26;
+        if (!cache.Execute("INSERT INTO Probe VALUES(42)") || !cache.SelectAll(create, "Probe") || !create.Step() || create.GetInt(0) != 42 || create.Step()) return 27;
+        return 0;
+    }
+    if (argc > 2) CvWorldBuilderMapLoader::Preload(L"unsupported.civ5map", false);
     if (argc > 1) FLua::Details::Error("id=%d label=%s", -7, "quoted text");
+    { Localization::String empty; }
+    { NativeArchiveOwner owner; FAutoArchiveClassContainer<NativeArchiveOwner> archive(owner); archive.reset(); archive.clearDelta(); }
+    if (CvStringUtils::FromUTF8ToUTF16("A\\xD0\\x96\\xF0\\x9F\\x98\\x80") != L"A\\x0416\\xD83D\\xDE00") return 18;
+    if (CvStringUtils::FromUTF8ToUTF16(std::string("A\\0B", 3)) != std::wstring(L"A\\0B", 3)) return 19;
+    FILogFile* log = FILogFileMgr::GetInstance().GetLog("native.log", FILogFile::kDontTimeStamp);
+    log->Msg("value=%d text=%s", 7, "written");
+    log->Close();
     if (g_CRC32.Calc("123456789",9) != 0x340bc6d9UL) return 11;
     if (g_CRC32.Calc("56789",5,g_CRC32.Calc("1234",4)) != 0x340bc6d9UL) return 12;
     { FCriticalSection lock; lock.Enter(); if (!lock.Try()) return 13; lock.Leave(); lock.Leave(); }
@@ -80,10 +125,12 @@ int main(int argc, char**) {
                 '/NODEFAULTLIB:msvcrt.lib', '/NODEFAULTLIB:msvcprt.lib', '/LIBPATH:' + str(vc / 'lib/amd64'),
                 '/LIBPATH:' + str(sdk / 'Lib/x64'), 'libcmt.lib', 'libcpmt.lib', 'kernel32.lib',
                 work / 'probe.obj', work / 'stub.obj', out / 'fireworks.obj', out / 'r1_journal.obj', out / 'db_x64.obj',
-                out / 'sqlite3.obj', out / 'r1_varargs.obj', *sorted(out.glob('lua-*.obj'))], check=True, capture_output=True)
+                out / 'r1_sqlite.lib', out / 'r1_varargs.obj', out / 'r1_closed_data.obj', out / 'CvGameCore_Expansion2-abort.obj',
+                *sorted(out.glob('lua-*.obj'))], check=True, capture_output=True)
             journal = work / 'calls.jsonl'
             run = subprocess.run([exe], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 78, run.stderr)
+            self.assertEqual((work / 'native.log').read_bytes(), b'value=7 text=written\n')
             records = [json.loads(line) for line in journal.read_text().splitlines()]
             self.assertEqual(records[-1]['event'], 'unsupported')
             self.assertEqual(records[-1]['args'], [-7, 'double-bits:4004000000000000', 'non-null pointer', True, -99, 'float-bits:3fa00000'])
@@ -92,6 +139,26 @@ int main(int argc, char**) {
             self.assertEqual(run.returncode, 78, run.stderr)
             record = json.loads(journal.read_text().splitlines()[-1])
             self.assertEqual(record['args'], dict(format='id=%d label=%s', formatted_arguments='id=-7 label=quoted text', truncated=False))
+            journal = work / 'worldbuilder.jsonl'
+            run = subprocess.run([exe, 'worldbuilder', 'preload'], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 78, run.stderr)
+            record = json.loads(journal.read_text().splitlines()[-1])
+            self.assertEqual(record['event'], 'unsupported')
+            self.assertEqual(record['symbol'], '?Preload@CvWorldBuilderMapLoader@@SA_NPEB_W_N@Z')
+            self.assertEqual(record['args'], ['non-null pointer', False])
+            database = work / 'text.db'
+            with closing(sqlite3.connect(database)) as connection:
+                connection.executescript("CREATE TABLE Languages(Type TEXT, TableName TEXT);"
+                    "INSERT INTO Languages VALUES('en_US','wrong_table');"
+                    "CREATE TABLE Language_en_US(Tag TEXT, Text TEXT);"
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_PROBE','Actual text');")
+            journal = work / 'database.jsonl'
+            run = subprocess.run([exe, 'database', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            with closing(sqlite3.connect(database)) as connection:
+                self.assertEqual(connection.execute('SELECT TableName FROM Languages').fetchone(), ('Language_en_US',))
+            with closing(sqlite3.connect(str(database) + '.cache')) as connection:
+                self.assertEqual(connection.execute("SELECT name FROM sqlite_master WHERE name='Probe'").fetchone(), ('Probe',))
 
 
 if __name__ == '__main__':

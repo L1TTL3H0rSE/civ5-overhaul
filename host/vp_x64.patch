@@ -1,6 +1,11 @@
 R1: isolated AMD64 VP tree over dcb33a654cd9e8efb038a0733b4025e19cbcd8ba.
 Reason CvEspionageClasses.cpp hunk: match vector::size size_t without narrowing the container length.
 Reason CvTacticalAI.cpp hunk: evaluate the branch bound as size_t so max has equal-width operands.
+Reason CvWorldBuilderMapLoader.cpp hunk 1: exclude WorldBuilder operations and eager sg_kSave/sg_kMapTypeDesc from x64; unresolved entry points abort with symbols.
+Reason CvWorldBuilderMapLoader.cpp hunk 2: retain open-source terrain/coast validation also used by script-generated maps.
+Reason CvWorldBuilderMapLoader.cpp hunk 3: exclude the remaining WorldBuilder operations and eager preview sg_kTempMap from x64.
+Reason CvWorldBuilderMapLoader.cpp hunk 4: close the x64 WorldBuilder exclusion; the x86 source path is unchanged.
+Reason CvGameCoreDLL.cpp hunk: omit optional closed PDB preloading in x64 DllMain; host-side diagnostics remain active and simulation has no read-back.
 
 diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
 index 691b0dc..ad5add3 100644
@@ -15,6 +20,21 @@ index 691b0dc..ad5add3 100644
  	{
  		CvCity* pCity = aCityScores[i].m_pCity;
  		if (!pCity)
+diff --git a/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp b/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
+index 4be396d..83ed2f5 100644
+--- a/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
+@@ -30,7 +30,10 @@ BOOL APIENTRY DllMain(HANDLE hModule,
+ 	{
+ 		// The DLL is being loaded into the virtual address space of the current process as a result of the process starting up
+ 		OutputDebugString("DLL_PROCESS_ATTACH\n");
++#ifndef CIV5_HOST_X64
++		// R1 uses host-side diagnostics; this optional PDB preload has no simulation read-back.
+ 		FDebugHelper::GetInstance().LoadSymbols((HMODULE)hModule);
++#endif
+ 		// set timer precision
+ 		MMRESULT iTimeSet = timeBeginPeriod(1);		// set timeGetTime and sleep resolution to 1 ms, otherwise it's 10-16ms
+ 		DEBUG_VARIABLE(iTimeSet);
 diff --git a/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp b/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp
 index 724ea98..89c5b12 100644
 --- a/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp
@@ -28,3 +48,38 @@ index 724ea98..89c5b12 100644
  	const size_t nChoices = gOverAllChoices.size();
  
  	for (size_t iI = 0; iI < min(nChoices, iMaxCandidates); iI++)
+diff --git a/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp b/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp
+index 21e2e22..b47688b 100644
+--- a/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp
++++ b/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp
+@@ -18,6 +18,8 @@
+ 
+ #include "LintFree.h"
+ 
++#ifndef CIV5_HOST_X64
++// R1 excludes WorldBuilder; unresolved entry points become logged abort-only thunks.
+ // I know it looks weird to have these as static non-members.
+ // The reason it's set up this was is to avoid an h file dependency
+ // on CvWorldBuilderMap.
+@@ -1736,6 +1738,7 @@ int CvWorldBuilderMapLoader::RunPostProcessScript(lua_State* L)
+ }
+ 
+ 
++#endif // !CIV5_HOST_X64: these validators also serve script-generated maps.
+ void CvWorldBuilderMapLoader::ValidateTerrain()
+ {
+ 	CvMap& kMap = GC.getMap();
+@@ -1811,6 +1814,8 @@ void CvWorldBuilderMapLoader::ValidateCoast()
+ 	//OutputDebugString(sMsg);
+ }
+ 
++#ifndef CIV5_HOST_X64
++// Keep the remaining WorldBuilder operations and preview globals out of DLL initialization.
+ void CvWorldBuilderMapLoader::ClearResources()
+ {
+ 	const uint uiPlotCount = sg_kSave.GetPlotCount();
+@@ -2254,3 +2259,4 @@ int CvWorldBuilderMapLoader::ScatterGoodies(lua_State* L)
+ 
+ 	return 0;
+ }
++#endif // !CIV5_HOST_X64

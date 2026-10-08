@@ -19,6 +19,9 @@
 #include <sstream>
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
+#define R1_ICV(name) r1_call(name);
+#else
+#define R1_ICV(name)
 #endif
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
@@ -234,17 +237,17 @@ struct Args : ICvEngineScriptSystemArgs1 {
     struct V { ArgType t; bool b; int i; float f; std::string s; };
     std::vector<V> v;
     unsigned push(ArgType t, bool b = false, int i = 0, float f = 0, const std::string& s = "") { V x = { t, b, i, f, s }; v.push_back(x); return v.size(); }
-    unsigned int Push(bool b) override { return push(ARGTYPE_BOOL, b); }
-    unsigned int Push(const char* s, size_t n) override { return push(ARGTYPE_STRING, false, 0, 0, std::string(s, n)); }
-    unsigned int Push(int i) override { return push(ARGTYPE_INT, false, i); }
-    unsigned int Push(float f) override { return push(ARGTYPE_FLOAT, false, 0, f); }
-    unsigned int PushNULL() override { return push(ARGTYPE_NULL); }
-    unsigned int Count() override { return v.size(); }
-    ArgType GetType(unsigned i) override { return i < v.size() ? v[i].t : ARGTYPE_NONE; }
-    bool GetBool(unsigned i, bool& b) override { if (i >= v.size() || v[i].t != ARGTYPE_BOOL) return false; b = v[i].b; return true; }
-    bool GetFloat(unsigned i, float& f) override { if (i >= v.size() || v[i].t != ARGTYPE_FLOAT) return false; f = v[i].f; return true; }
-    bool GetInt(unsigned i, int& x) override { if (i >= v.size() || v[i].t != ARGTYPE_INT) return false; x = v[i].i; return true; }
-    bool GetString(unsigned i, char*& s) override { if (i >= v.size() || v[i].t != ARGTYPE_STRING) return false; s = &v[i].s[0]; return true; }
+    unsigned int Push(bool b) override { R1_ICV("args.Push") return push(ARGTYPE_BOOL, b); }
+    unsigned int Push(const char* s, size_t n) override { R1_ICV("args.Push") return push(ARGTYPE_STRING, false, 0, 0, std::string(s, n)); }
+    unsigned int Push(int i) override { R1_ICV("args.Push") return push(ARGTYPE_INT, false, i); }
+    unsigned int Push(float f) override { R1_ICV("args.Push") return push(ARGTYPE_FLOAT, false, 0, f); }
+    unsigned int PushNULL() override { R1_ICV("args.PushNULL") return push(ARGTYPE_NULL); }
+    unsigned int Count() override { R1_ICV("args.Count") return v.size(); }
+    ArgType GetType(unsigned i) override { R1_ICV("args.GetType") return i < v.size() ? v[i].t : ARGTYPE_NONE; }
+    bool GetBool(unsigned i, bool& b) override { R1_ICV("args.GetBool") if (i >= v.size() || v[i].t != ARGTYPE_BOOL) return false; b = v[i].b; return true; }
+    bool GetFloat(unsigned i, float& f) override { R1_ICV("args.GetFloat") if (i >= v.size() || v[i].t != ARGTYPE_FLOAT) return false; f = v[i].f; return true; }
+    bool GetInt(unsigned i, int& x) override { R1_ICV("args.GetInt") if (i >= v.size() || v[i].t != ARGTYPE_INT) return false; x = v[i].i; return true; }
+    bool GetString(unsigned i, char*& s) override { R1_ICV("args.GetString") if (i >= v.size() || v[i].t != ARGTYPE_STRING) return false; s = &v[i].s[0]; return true; }
     void pushAll(lua_State* L) {
         for (size_t i = 0; i < v.size(); ++i) switch (v[i].t) {
             case ARGTYPE_BOOL: lua_pushboolean(L, v[i].b); break;
@@ -283,9 +286,9 @@ struct ScriptSystem : ScriptSystemStubs {
         }
         return L;
     }
-    ICvEngineScriptSystemArgs1* CreateArgs() override { return new Args; }
-    ICvEngineScriptSystemArgs1* CreateArgs(uint) override { return new Args; }
-    void DestroyArgs(ICvEngineScriptSystemArgs1* a) override { delete (Args*)a; }
+    ICvEngineScriptSystemArgs1* CreateArgs() override { R1_ICV("script.CreateArgs") return new Args; }
+    ICvEngineScriptSystemArgs1* CreateArgs(uint) override { R1_ICV("script.CreateArgs") return new Args; }
+    void DestroyArgs(ICvEngineScriptSystemArgs1* a) override { R1_ICV("script.DestroyArgs") delete (Args*)a; }
     // GameEvents[name].<how>(args...) -> handled, value
     bool hook(const char* name, const char* how, ICvEngineScriptSystemArgs1* args, int& handled) {
         lua_State* T = state();
@@ -297,28 +300,28 @@ struct ScriptSystem : ScriptSystemStubs {
         handled = lua_toboolean(T, -2);
         return true;                                    // caller reads the value at -1, then restores top
     }
-    bool CallHook(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "Call", a, value); }
-    bool CallTestAll(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "TestAll", a, value); }
-    bool CallTestAny(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { return test(name, "TestAny", a, value); }
+    bool CallHook(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { R1_ICV("script.CallHook") return test(name, "Call", a, value); }
+    bool CallTestAll(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { R1_ICV("script.CallTestAll") return test(name, "TestAll", a, value); }
+    bool CallTestAny(const char* name, ICvEngineScriptSystemArgs1* a, bool& value) override { R1_ICV("script.CallTestAny") return test(name, "TestAny", a, value); }
     bool test(const char* name, const char* how, ICvEngineScriptSystemArgs1* a, bool& value) {
         int handled = 0, top = lua_gettop(state());
         if (hook(name, how, a, handled) && handled) value = lua_toboolean(L, -1);
         lua_settop(L, top);
         return handled != 0;
     }
-    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, int& value) override {
+    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, int& value) override { R1_ICV("script.CallAccumulator")
         int handled = 0, top = lua_gettop(state());
         if (hook(name, "Accumulate", a, handled) && handled) value = (int)lua_tointeger(L, -1);
         lua_settop(L, top);
         return handled != 0;
     }
-    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, float& value) override {
+    bool CallAccumulator(const char* name, ICvEngineScriptSystemArgs1* a, float& value) override { R1_ICV("script.CallAccumulator")
         int handled = 0, top = lua_gettop(state());
         if (hook(name, "Accumulate", a, handled) && handled) value = (float)lua_tonumber(L, -1);
         lua_settop(L, top);
         return handled != 0;
     }
-    lua_State* CreateLuaThread(const char* name) override {
+    lua_State* CreateLuaThread(const char* name) override { R1_ICV("script.CreateLuaThread")
         lua_State* T = lua_newthread(state());
         luaL_ref(L, LUA_REGISTRYINDEX);                 // ponytail: threads are never freed; FreeLuaThread when one leaks
         lua_newtable(T);                                // the thread's own globals...
@@ -330,8 +333,8 @@ struct ScriptSystem : ScriptSystemStubs {
         printf("lua thread: %s\n", name);
         return T;
     }
-    void FreeLuaThread(lua_State*) override { ++g.calls["script.FreeLuaThread"]; }     // see CreateLuaThread
-    bool LoadFile(lua_State* T, const char* file) override {
+    void FreeLuaThread(lua_State*) override { R1_ICV("script.FreeLuaThread") ++g.calls["script.FreeLuaThread"]; }     // see CreateLuaThread
+    bool LoadFile(lua_State* T, const char* file) override { R1_ICV("script.LoadFile")
         if (luaL_loadfile(T, file) || lua_pcall(T, 0, 0, 0)) {
             luaError(file, lua_tostring(T, -1));
             lua_pop(T, 1);
@@ -339,7 +342,7 @@ struct ScriptSystem : ScriptSystemStubs {
         }
         return true;
     }
-    bool CallFunction(lua_State* T, unsigned int nArgs, unsigned int nRet) override {
+    bool CallFunction(lua_State* T, unsigned int nArgs, unsigned int nRet) override { R1_ICV("script.CallFunction")
         if (lua_pcall(T, nArgs, nRet, 0)) {
             luaError("CallFunction", lua_tostring(T, -1));
             lua_pop(T, 1);
@@ -347,7 +350,7 @@ struct ScriptSystem : ScriptSystemStubs {
         }
         return true;
     }
-    bool CallCFunction(lua_State* T, lua_CFunction func, void* args) override {
+    bool CallCFunction(lua_State* T, lua_CFunction func, void* args) override { R1_ICV("script.CallCFunction")
         if (lua_cpcall(T, func, args) == 0) return true;
         luaError("CallCFunction", lua_tostring(T, -1));
         lua_pop(T, 1);
@@ -364,43 +367,44 @@ struct UserInterface : UserInterfaceStubs {
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
     UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
     // User-invoked CvNotifications::Dismiss sets this; CvPlayerPolicies resets it after adopting a policy.
-    bool IsPolicyNotificationSeen() const override { return policyNotificationSeen; }
-    void SetPolicyNotificationSeen(bool value) override { policyNotificationSeen = value; }
+    bool IsPolicyNotificationSeen() const override { R1_ICV("ui.IsPolicyNotificationSeen") return policyNotificationSeen; }
+    void SetPolicyNotificationSeen(bool value) override { R1_ICV("ui.SetPolicyNotificationSeen") policyNotificationSeen = value; }
     // CvUnit sets and clears camera focus around synchronous combat resolution.
-    bool isCombatFocus() override { return combatFocus; }
-    void setCombatFocus(bool value) override { combatFocus = value; }
-    bool isFocused() override { return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
-    bool isFocusedWidget() override { return false; }
-    InterfaceModeTypes getInterfaceMode() override { return mode; }
-    void setInterfaceMode(InterfaceModeTypes m) override { mode = m; }
-    bool isHasMovedUnit() override { return movedUnit; }
-    void setHasMovedUnit(bool b) override { movedUnit = b; }
-    bool IsDontShowPopups() const override { return noPopups; }
-    void SetDontShowPopups(bool b) override { noPopups = b; }
-    bool IsUnitSelected(PlayerTypes, int) override { return false; }   // nothing is ever selected
-    ICvPlot1* getSelectionPlot() override { return NULL; }
-    bool isCitySelected(ICvCity1*) override { return false; }
-    bool RemoveFromSelectionList(ICvUnit1*) override { return false; }   // nothing is ever selected
-    void setNoSelectionListCycle(bool b) override { noCycle = b; }
-    bool IsOptionNoRewardPopups() override { return false; }   // user option at its default
-    int getCycleSelectionCounter() override { return cycle; }
-    void setCycleSelectionCounter(int v) override { cycle = v; }
-    void changeCycleSelectionCounter(int d) override { cycle += d; }
-    int GetLengthSelectionList() override { return 0; }    // nothing is ever selected (see GetHeadSelectedUnit)
-    void* DLLCALL QueryInterface(GUID g) override {
+    bool isCombatFocus() override { R1_ICV("ui.isCombatFocus") return combatFocus; }
+    void setCombatFocus(bool value) override { R1_ICV("ui.setCombatFocus") combatFocus = value; }
+    bool isFocused() override { R1_ICV("ui.isFocused") return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
+    bool isFocusedWidget() override { R1_ICV("ui.isFocusedWidget") return false; }
+    InterfaceModeTypes getInterfaceMode() override { R1_ICV("ui.getInterfaceMode") return mode; }
+    void setInterfaceMode(InterfaceModeTypes m) override { R1_ICV("ui.setInterfaceMode") mode = m; }
+    bool isHasMovedUnit() override { R1_ICV("ui.isHasMovedUnit") return movedUnit; }
+    void setHasMovedUnit(bool b) override { R1_ICV("ui.setHasMovedUnit") movedUnit = b; }
+    bool IsDontShowPopups() const override { R1_ICV("ui.IsDontShowPopups") return noPopups; }
+    void SetDontShowPopups(bool b) override { R1_ICV("ui.SetDontShowPopups") noPopups = b; }
+    bool IsUnitSelected(PlayerTypes, int) override { R1_ICV("ui.IsUnitSelected") return false; }   // nothing is ever selected
+    ICvPlot1* getSelectionPlot() override { R1_ICV("ui.getSelectionPlot") return NULL; }
+    bool isCitySelected(ICvCity1*) override { R1_ICV("ui.isCitySelected") return false; }
+    bool RemoveFromSelectionList(ICvUnit1*) override { R1_ICV("ui.RemoveFromSelectionList") return false; }   // nothing is ever selected
+    void setNoSelectionListCycle(bool b) override { R1_ICV("ui.setNoSelectionListCycle") noCycle = b; }
+    bool IsOptionNoRewardPopups() override { R1_ICV("ui.IsOptionNoRewardPopups") return false; }   // user option at its default
+    int getCycleSelectionCounter() override { R1_ICV("ui.getCycleSelectionCounter") return cycle; }
+    void setCycleSelectionCounter(int v) override { R1_ICV("ui.setCycleSelectionCounter") cycle = v; }
+    void changeCycleSelectionCounter(int d) override { R1_ICV("ui.changeCycleSelectionCounter") cycle += d; }
+    int GetLengthSelectionList() override { R1_ICV("ui.GetLengthSelectionList") return 0; }    // nothing is ever selected (see GetHeadSelectedUnit)
+    void* DLLCALL QueryInterface(GUID g) override { R1_ICV("ui.QueryInterface")
         return same(g, guidICvUnknown) || same(g, guidICvUserInterface1) || same(g, guidICvUserInterface2) ? this : NULL;
     }
-    void DLLCALL Destroy() override {}
-    bool isDiploActive() override { return diploActive; }
-    bool isPopupUp() override { return false; }
-    bool isCityScreenUp() override { return false; }
-    ICvUnit1* GetHeadSelectedUnit() override { return NULL; }   // nothing is ever selected
-    bool canEndTurn() const override { return endTurn; }
-    void setCanEndTurn(bool b) override { endTurn = b; }
-    bool isDirty(InterfaceDirtyBits e) override { return dirty[e]; }
-    void setDirty(InterfaceDirtyBits e, bool b) override { dirty[e] = b; }
-    bool IsMPAutoEndTurnEnabled() override { return false; }
-    bool IsSPAutoEndTurnEnabled() override { return false; }   // the turn ends only on the scripted End Turn press
+    void DLLCALL Destroy() override { R1_ICV("ui.Destroy")}
+    bool isDiploActive() override { R1_ICV("ui.isDiploActive") return diploActive; }
+    bool isPopupUp() override { R1_ICV("ui.isPopupUp") return false; }
+    bool isCityScreenUp() override { R1_ICV("ui.isCityScreenUp") return false; }
+    ICvUnit1* GetHeadSelectedUnit() override { R1_ICV("ui.GetHeadSelectedUnit") return NULL; }   // nothing is ever selected
+    bool canEndTurn() const override { R1_ICV("ui.canEndTurn") return endTurn; }
+    void setCanEndTurn(bool b) override { R1_ICV("ui.setCanEndTurn") endTurn = b; }
+    bool isDirty(InterfaceDirtyBits e) override { R1_ICV("ui.isDirty") return dirty[e]; }
+    void setDirty(InterfaceDirtyBits e, bool b) override { R1_ICV("ui.setDirty") dirty[e] = b; }
+    bool IsMPAutoEndTurnEnabled() override { R1_ICV("ui.IsMPAutoEndTurnEnabled") return false; }
+    bool IsSPAutoEndTurnEnabled() override { R1_ICV("ui.IsSPAutoEndTurnEnabled") return false; }   // the turn ends only on the scripted End Turn press
+
 };
 
 struct Engine : EngineStubs {
@@ -415,22 +419,22 @@ struct Engine : EngineStubs {
     CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
     DWORD owner; int depth;
     Engine() : db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
-    void GetGameCoreLock() override { EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
-    bool TryGameCoreLock() override { if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
-    void ReleaseGameCoreLock() override { if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
-    bool HasGameCoreLock() override { return depth > 0 && owner == GetCurrentThreadId(); }
-    void* DLLCALL QueryInterface(GUID g) override {
+    void GetGameCoreLock() override { R1_ICV("engine.GetGameCoreLock") EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
+    bool TryGameCoreLock() override { R1_ICV("engine.TryGameCoreLock") if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
+    void ReleaseGameCoreLock() override { R1_ICV("engine.ReleaseGameCoreLock") if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
+    bool HasGameCoreLock() override { R1_ICV("engine.HasGameCoreLock") return depth > 0 && owner == GetCurrentThreadId(); }
+    void* DLLCALL QueryInterface(GUID g) override { R1_ICV("engine.QueryInterface")
         return same(g, guidICvUnknown) || same(g, guidICvEngineUtility1) || same(g, guidICvEngineUtility2)
             || same(g, guidICvEngineUtility3) || same(g, guidICvEngineUtility4) ? this : NULL;
     }
-    void DLLCALL Destroy() override {}
-    ICvEngineScriptSystem1* GetScriptSystem() override { return &script; }
-    Database::Connection* GetModsDatabase() override { return db; }     // ponytail: the game database stands in for the mods one until something reads it
-    bool IsHost() const override { return true; }
-    bool ShouldValidateGameDatabase() const override { return false; }
-    const char* GetCacheFolderPath() override { return cache.c_str(); }
-    void InitGlobals() override { ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
-    void UninitGlobals() override { ++g.calls["engine.UninitGlobals"]; }
+    void DLLCALL Destroy() override { R1_ICV("engine.Destroy")}
+    ICvEngineScriptSystem1* GetScriptSystem() override { R1_ICV("engine.GetScriptSystem") return &script; }
+    Database::Connection* GetModsDatabase() override { R1_ICV("engine.GetModsDatabase") return db; }     // ponytail: the game database stands in for the mods one until something reads it
+    bool IsHost() const override { R1_ICV("engine.IsHost") return true; }
+    bool ShouldValidateGameDatabase() const override { R1_ICV("engine.ShouldValidateGameDatabase") return false; }
+    const char* GetCacheFolderPath() override { R1_ICV("engine.GetCacheFolderPath") return cache.c_str(); }
+    void InitGlobals() override { R1_ICV("engine.InitGlobals") ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
+    void UninitGlobals() override { R1_ICV("engine.UninitGlobals") ++g.calls["engine.UninitGlobals"]; }
 
     static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage, lua_State* L) {
         player = -1; unitID = -1; damage = -1;
@@ -445,9 +449,9 @@ struct Engine : EngineStubs {
         if (!readOnlyScalar(L, "Players[" + num(player) + "]:GetCityByID(" + num(id) + "):GetDamage()", damage)) fail("city combat damage getter unavailable");
         return "{\"kind\":\"city\",\"player\":" + num(player) + ",\"id\":" + num(id) + "}";
     }
-    uint GameplayUnitCombat(ICvCombatInfo1* info) override { return recordCombat(info, "engine.GameplayUnitCombat"); }
-    uint GameplayCityCombat(ICvCombatInfo1* info) override { return recordCombat(info, "engine.GameplayCityCombat"); }
-    void GameplayCitySetDamage(ICvCity1* city, int damage, int oldDamage) override {
+    uint GameplayUnitCombat(ICvCombatInfo1* info) override { R1_ICV("engine.GameplayUnitCombat") return recordCombat(info, "engine.GameplayUnitCombat"); }
+    uint GameplayCityCombat(ICvCombatInfo1* info) override { R1_ICV("engine.GameplayCityCombat") return recordCombat(info, "engine.GameplayCityCombat"); }
+    void GameplayCitySetDamage(ICvCity1* city, int damage, int oldDamage) override { R1_ICV("engine.GameplayCitySetDamage")
         ++g.calls["engine.GameplayCitySetDamage"];
         if (!city) { fail("city damage callback has no city"); return; }
         int player = city->GetOwner(), id = city->GetID(), observed = -1;
@@ -500,9 +504,9 @@ struct Engine : EngineStubs {
     // Turn flow of a single-player game: the exe hands the DLL one Update per frame; the local human ends the turn
     // with a TurnComplete message to itself; the exe clears its per-turn flags when the DLL starts a new turn.
     PlayerTypes active() { return ctx->GetGame()->GetActivePlayer(); }
-    void sendTurnComplete() override { turnComplete[active()] = true; }
-    bool sendTurnUnready() override { turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
-    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override {
+    void sendTurnComplete() override { R1_ICV("engine.sendTurnComplete") turnComplete[active()] = true; }
+    bool sendTurnUnready() override { R1_ICV("engine.sendTurnUnready") turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override { R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
         if (strcmp(g.arg("intro-greeting", "reject"), "close") || state != DIPLO_UI_STATE_DEFAULT_ROOT ||
             animation != LEADERHEAD_ANIM_INTRO || data != -1 || greetingPlayer != -1) {
@@ -524,39 +528,40 @@ struct Engine : EngineStubs {
         human->ActiveDiplomacyRequestComplete(); human->Destroy();
         greetingPlayer = -1; ui.diploActive = false;
     }
-    bool HasSentTurnComplete() override { return turnComplete[active()]; }
-    bool HasReceivedTurnComplete(PlayerTypes p) override { return p >= 0 && p < MAX_PLAYERS && turnComplete[p]; }
-    void DoTurn() override { memset(turnComplete, 0, sizeof turnComplete); }
-    bool CanAdvanceTurn() override { return true; }
-    bool allAICivsProcessedThisTurn() const override { return true; }   // every AI runs in this process
-    bool allAIProcessedThisTurn() const override { return true; }
-    bool GetAutorun() override { return false; }
+    bool HasSentTurnComplete() override { R1_ICV("engine.HasSentTurnComplete") return turnComplete[active()]; }
+    bool HasReceivedTurnComplete(PlayerTypes p) override { R1_ICV("engine.HasReceivedTurnComplete") return p >= 0 && p < MAX_PLAYERS && turnComplete[p]; }
+    void DoTurn() override { R1_ICV("engine.DoTurn") memset(turnComplete, 0, sizeof turnComplete); }
+    bool CanAdvanceTurn() override { R1_ICV("engine.CanAdvanceTurn") return true; }
+    bool allAICivsProcessedThisTurn() const override { R1_ICV("engine.allAICivsProcessedThisTurn") return true; }   // every AI runs in this process
+    bool allAIProcessedThisTurn() const override { R1_ICV("engine.allAIProcessedThisTurn") return true; }
+    bool GetAutorun() override { R1_ICV("engine.GetAutorun") return false; }
     // the exe's stored user options: defaults, except "Wait at end of turn" so the turn ends only on the scripted End Turn
-    bool getPlayerOption(PlayerOptionTypes e) override { return e == PLAYEROPTION_WAIT_END_TURN_HASH; }   // asked by type hash
-    void netMessageDebugLog(const std::string& m) const override { printf("net: %s\n", m.c_str()); }
+    bool getPlayerOption(PlayerOptionTypes e) override { R1_ICV("engine.getPlayerOption") return e == PLAYEROPTION_WAIT_END_TURN_HASH; }   // asked by type hash
+    void netMessageDebugLog(const std::string& m) const override { R1_ICV("engine.netMessageDebugLog") printf("net: %s\n", m.c_str()); }
     // player-entered names are sanitised by the exe; text markup brackets and control characters go (keys and plain names pass unchanged)
-    void stripSpecialCharacters(CvString& name) override {
+    void stripSpecialCharacters(CvString& name) override { R1_ICV("engine.stripSpecialCharacters")
         std::string o;
         for (size_t i = 0; i < name.size(); ++i) if ((unsigned char)name[i] >= 32 && name[i] != '[' && name[i] != ']') o += name[i];
         name = o.c_str();
     }
-    bool IsGameCoreThread() override { return true; }  // one thread runs the game core and the "engine"
-    bool GetAdvisorBadAttackInterrupt() override { return false; }     // the advisor option "warn before a bad attack" is off
-    bool GetAdvisorCityAttackInterrupt() override { return false; }
-    bool GetDone() override { return g.current == "teardown"; }        // "the application is shutting down" (unit entities are then left to die with the process)
-    bool IsPlayerConnected(PlayerTypes p) override { return ctx->GetGame()->GetPlayer(p)->IsHuman(); }    // the one human is this process
+    bool IsGameCoreThread() override { R1_ICV("engine.IsGameCoreThread") return true; }  // one thread runs the game core and the "engine"
+    bool GetAdvisorBadAttackInterrupt() override { R1_ICV("engine.GetAdvisorBadAttackInterrupt") return false; }     // the advisor option "warn before a bad attack" is off
+    bool GetAdvisorCityAttackInterrupt() override { R1_ICV("engine.GetAdvisorCityAttackInterrupt") return false; }
+    bool GetDone() override { R1_ICV("engine.GetDone") return g.current == "teardown"; }        // "the application is shutting down" (unit entities are then left to die with the process)
+    bool IsPlayerConnected(PlayerTypes p) override { R1_ICV("engine.IsPlayerConnected") return ctx->GetGame()->GetPlayer(p)->IsHuman(); }    // the one human is this process
     // the exe's network id of a player's connection after a load: the local human is this process (0), AIs have none;
     // the DLL only swaps these in CvGame::setActivePlayer for hot seat / PBEM
-    int getAssignedNetworkID(int p) override { return ctx->GetGame()->GetPlayer((PlayerTypes)p)->IsHuman() ? 0 : -1; }
+    int getAssignedNetworkID(int p) override { R1_ICV("engine.getAssignedNetworkID") return ctx->GetGame()->GetPlayer((PlayerTypes)p)->IsHuman() ? 0 : -1; }
     // net sends of a single-player game are delivered to the local handler, as the exe does
-    void sendPlayerOption(PlayerOptionTypes e, bool b) override {           // sent by type hash, stored by index (CvPlayer::isOption)
+    void sendPlayerOption(PlayerOptionTypes e, bool b) override { R1_ICV("engine.sendPlayerOption")           // sent by type hash, stored by index (CvPlayer::isOption)
         int i = ctx->GetInfoTypeForHash((uint)e, true);
         if (i < 0) { fail("player option hash " + num((int)e) + " has no PlayerOptions row"); return; }
         ctx->GetNetMessageHandler()->ResponsePlayerOption(active(), (PlayerOptionTypes)i, b);
     }
-    void sendPushMission(int unit, MissionTypes m, int d1, int d2, int flags, bool shift) override { ctx->GetNetMessageHandler()->ResponsePushMission(active(), unit, m, d1, d2, flags, shift); }
-    void PublishNewGameTurn(int turn) override { g.turn = turn; }
-    void GameplayTurnChanged(int turn) override { g.turn = turn; }
+    void sendPushMission(int unit, MissionTypes m, int d1, int d2, int flags, bool shift) override { R1_ICV("engine.sendPushMission") ctx->GetNetMessageHandler()->ResponsePushMission(active(), unit, m, d1, d2, flags, shift); }
+    void PublishNewGameTurn(int turn) override { R1_ICV("engine.PublishNewGameTurn") g.turn = turn; }
+    void GameplayTurnChanged(int turn) override { R1_ICV("engine.GameplayTurnChanged") g.turn = turn; }
+
 };
 
 // ---- scenario: new game, one command, one turn, snapshots -----------------------------------------------------
@@ -967,19 +972,38 @@ static int runHost(int argc, char** argv) {
 #endif
     HMODULE h = LoadLibraryA(dll.c_str());
     if (!h) { fail("cannot load " + dll + ": error " + num(GetLastError())); return 4; }
+#ifdef CIV5_HOST_X64
+    r1_call("host.LoadLibrary.completed");
+#endif
     if (!redirectImport(h, "USER32.dll", "MessageBoxA", (void*)quietMessageBox)) { fail("the DLL's MessageBoxA import was not found: an assert would block on a dialog"); return 4; }
     if (!redirectImport(h, "ole32.dll", "CoCreateGuid", (void*)sequentialGuid)) printf("note: CoCreateGuid not imported by the DLL; the game id stays random\n");
     GetContext get = (GetContext)GetProcAddress(h, "DllGetGameContext");
     ICvGameContext1* ctx = get ? get() : NULL;
     if (!ctx) { fail("no DllGetGameContext"); return 4; }
+#ifdef CIV5_HOST_X64
+    r1_call("host.DllGetGameContext.completed");
+#endif
     printf("DLL %s\n", ctx->GetDLLVersion());
 
     Database::Connection db;                            // read-write: the DLL writes computed defines into it
     if (!db.Open(g.arg("db"), Database::OPEN_READWRITE)) { stageEnd(false, std::string("cannot open ") + g.arg("db")); return 2; }
+#ifdef CIV5_HOST_X64
+    r1_call("host.gameplay_database.opened");
+#endif
     Database::Connection text;                          // the DLL looks text up through the localization library
     if (!text.Open(g.arg("text"), Database::OPEN_READWRITE)) { stageEnd(false, std::string("cannot open ") + g.arg("text")); return 2; }
+#ifdef CIV5_HOST_X64
+    r1_call("host.localization_database.opened");
+#endif
+#ifdef CIV5_HOST_X64
+    typedef bool (*InitializeText)(const wchar_t*, Database::Connection&, const char*, const char*, bool);
+    InitializeText initializeText = (InitializeText)GetProcAddress(h, "?Initialize@Localization@@YA_NPEB_WAEAVConnection@Database@@PEBD2_N@Z");
+    if (!initializeText || !initializeText(NULL, text, "Languages", "en_US", false)) { stageEnd(false, "Localization dictionary initialization failed"); return 2; }
+    r1_call("host.Localization.Initialize.completed");
+#else
     std::wstring icu = std::wstring(game.begin(), game.end()) + L"\\Locale\\icudt44l.dat";
     if (!Localization::Initialize(icu.c_str(), text, "Languages", "en_US", false)) { stageEnd(false, "Localization::Initialize failed"); return 2; }
+#endif
     // CvGame::GetDiploResponse joins gameplay Diplomacy_Responses with Language_en_US tags.
     // Both inputs are private run copies. ATTACH exposes the real localization view without copying/editing rows.
     {
@@ -1001,6 +1025,9 @@ static int runHost(int argc, char** argv) {
     ICvGameContext2* ctx2 = ctx->QueryInterface<ICvGameContext2>();
     if (ctx2) ctx2->SetEngineUserInterface(&engine.ui);
     ctx->Init();
+#ifdef CIV5_HOST_X64
+    r1_call("host.CvGlobals.Init.completed");
+#endif
     if (getenv("CIV5_P15_TRACE")) { ctx->SetLogging(true); ctx->SetAILogging(true); ctx->SetRandLogging(13); }
     ICvDLLDatabaseUtility1* util = ctx->GetDatabaseLoadUtility();
     bool ok = util && util->CacheGameDatabaseData();

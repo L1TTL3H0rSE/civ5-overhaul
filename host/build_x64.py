@@ -94,7 +94,8 @@ def main(argv=None):
         lua_objects = [out / ('lua-' + p.stem + '.obj') for p in lua_sources]
         host_sources = ['host.cpp', 'fireworks.cpp', 'save.cpp', 'db_read.cpp']
         common_sources = ['db_x64.cpp', 'r1_journal.cpp', 'r1_varargs.cpp']
-        common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'sqlite3.obj'] + lua_objects
+        # Connections cross the host/VP boundary, so SQLite must have one allocator/global state.
+        common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'r1_sqlite.lib'] + lua_objects
         host_objects = [out / (Path(s).stem + '.obj') for s in host_sources]
         if not args.link_only:
             stub_env = dict(env, CIV5_VP_SRC=str(vp))
@@ -112,7 +113,7 @@ def main(argv=None):
             for source in host_sources + common_sources:
                 compile_source(here / source, Path(source).stem, ['/I' + str(sqlite)])
             compile_source(here / 'r1_closed_data.cpp', 'r1_closed_data')
-            compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/D' + d for d in SQLITE_DEFINES])
+            compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/DSQLITE_API=__declspec(dllexport)', *('/D' + d for d in SQLITE_DEFINES)])
             for source in lua_sources:
                 compile_source(source, 'lua-' + source.stem)
         # FireWorks implementations are shared source, but linked separately in each module.
@@ -121,6 +122,7 @@ def main(argv=None):
         libs = ['libcmt.lib', 'libcpmt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
                 'shell32.lib', 'ole32.lib', 'psapi.lib']
         for name, objects, flags in [
+            ('r1_sqlite', [out / 'sqlite3.obj'], ['/DLL', '/include:_DllMainCRTStartup']),
             ('CvGameCore_Expansion2', dll_objects, ['/DLL', '/include:_DllMainCRTStartup', '/DEF:' + str(vp / config['DEF_FILE'])]),
             ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE'])]:
             extension = '.dll' if '/DLL' in flags else '.exe'
