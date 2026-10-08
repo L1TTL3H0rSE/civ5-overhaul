@@ -1024,6 +1024,10 @@ static int runHost(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
+    if (argc > 1 && !strcmp(argv[1], "--db-read")) {
+        extern int databaseReadMain(int, char**);
+        return databaseReadMain(argc, argv); // isolated read-only database probe; no VP/game initialisation
+    }
     // Reserve the inherited stdout pipe before any host/DLL progress output.
     bool session = false;
     for (int i = 1; i < argc; ++i) if (!strcmp(argv[i], "--session")) session = true;
