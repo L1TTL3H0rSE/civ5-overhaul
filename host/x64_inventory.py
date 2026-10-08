@@ -187,6 +187,7 @@ class InterfaceIndex:
         self.dll = ctypes.CDLL(str(inventory.bin / 'libclang.dll'))
         p, u, c = ctypes.c_void_p, ctypes.c_uint, ctypes.c_char_p
         self.callback_type = ctypes.CFUNCTYPE(u, CXCursor, CXCursor, p)
+        self.inclusion_callback_type = ctypes.CFUNCTYPE(None, p, ctypes.POINTER(CXLocation), u, p)
         def bind(name, result, args):
             f = getattr(self.dll, 'clang_' + name)
             f.restype, f.argtypes = result, args
@@ -209,6 +210,7 @@ class InterfaceIndex:
         bind('getCursorLocation', CXLocation, [CXCursor])
         bind('getExpansionLocation', None, [CXLocation, ctypes.POINTER(p), ctypes.POINTER(u), ctypes.POINTER(u), ctypes.POINTER(u)])
         bind('getFileName', CXString, [p])
+        bind('getInclusions', None, [p, self.inclusion_callback_type, p])
         bind('getOverriddenCursors', None, [CXCursor, ctypes.POINTER(ctypes.POINTER(CXCursor)), ctypes.POINTER(u)])
         bind('disposeOverriddenCursors', None, [ctypes.POINTER(CXCursor)])
         bind('getNumDiagnostics', u, [p])
@@ -261,11 +263,19 @@ class InterfaceIndex:
 
     def parse(self, source, command, host=False):
         # libclang invokes the same clang-cl driver and consumes the ordinary PCH.
-        args = ['--driver-mode=cl'] + [a for a in command[1:] if a != str(source) and not a.startswith('/Fo')]
+        args = ['--driver-mode=cl'] + [a for a in command[1:] if a not in (str(source), '/showIncludes') and not a.startswith('/Fo')]
         encoded = [a.encode() for a in args]
         argv = (ctypes.c_char_p * len(encoded))(*encoded)
         index, tu = self.createIndex(1, 0), ctypes.c_void_p()
         callback_errors = []
+        includes = {source.resolve()}
+        @self.inclusion_callback_type
+        def include(file, stack, depth, data):
+            try:
+                path = Path(self.string(self.getFileName(file)))
+                includes.add((path if path.is_absolute() else self.inv.vp / path).resolve())
+            except Exception as error:
+                callback_errors.append(str(error))
         @self.callback_type
         def visit(cursor, parent, data):
             try:
@@ -285,6 +295,8 @@ class InterfaceIndex:
             code = self.parseTranslationUnit2(index, str(source).encode(), argv, len(argv), None, 0, 0, ctypes.byref(tu))
             if code or not tu:
                 raise RuntimeError(f'libclang parse failed ({code}): {source}')
+            self.getInclusions(tu, include, None)
+            self.inv.dependencies['interfaces/' + str(source)] = sorted(map(str, includes))
             errors = []
             for i in range(self.getNumDiagnostics(tu)):
                 diagnostic = self.getDiagnostic(tu, i)
@@ -355,6 +367,7 @@ class Inventory:
         self.env = dict(os.environ, INCLUDE=f'{self.sdk}/Include;{self.vc}/include')
         # Never inherit a developer shell's architecture-dependent library search path.
         self.env.pop('LIB', None)
+        self.dependencies = {}
 
     def call(self, directory, name, argv):
         argv = [str(a) for a in argv]
@@ -365,13 +378,32 @@ class Inventory:
         write_json(directory / (name + '.command.json'), dict(argv=argv, exit=completed.returncode))
         return completed.returncode, log
 
+    def record_includes(self, consumer, source, log):
+        paths = {source.resolve()}
+        for name in re.findall(r'^Note: including file:\s*(.+?)\s*$', log, re.M):
+            path = Path(name)
+            paths.add((path if path.is_absolute() else self.vp / path).resolve())
+        self.dependencies[consumer] = sorted(map(str, paths))
+
+    def check_inputs(self, before):
+        write_json(self.out / 'dependencies.json', dict(sorted(self.dependencies.items())))
+        consumed = {Path(p) for paths in self.dependencies.values() for p in paths}
+        missing = consumed - {Path(p) for p in before}
+        if missing:
+            raise RuntimeError('consumed inputs absent from initial manifest: ' + ', '.join(map(str, sorted(missing))))
+        for name, digest in before.items():
+            if sha256(Path(name)) != digest:
+                raise RuntimeError('inputs changed during inventory: ' + name)
+        return dict(recorded=len(before), consumed=len(consumed), consumers=len(self.dependencies),
+                    dependencies='dependencies.json', dependencies_sha256=sha256(self.out / 'dependencies.json'))
+
     def compile(self, arch, directory_name=None):
         directory_name = directory_name or arch
         directory = self.out / directory_name
         directory.mkdir()
         c = self.config
         flags = [('-m64' if arch == 'x64' else '-m32') if f == '-m32' else f for f in c['flags']]
-        command = [self.bin / 'clang-cl.exe', *flags, '-ferror-limit=0',
+        command = [self.bin / 'clang-cl.exe', *flags, '-ferror-limit=0', '/showIncludes',
                    *('/D' + d for d in c['RELEASE_PREDEFS']),
                    *('/I' + str(self.vp / d) for d in c['INCLUDE_DIRS']),
                    *('-Wno-' + d for d in c['CL_SUPPRESS'])]
@@ -386,6 +418,7 @@ class Inventory:
                 extra = [('/Yc' if create_pch else '/Yu') + c['PCH_H'], '/Fp' + str(pch)]
             path = self.tc / 'clang.cpp' if source == 'toolchain/clang.cpp' else self.vp / source
             code, log = self.call(directory, name, [*command, path, '/Fo' + str(obj), *extra])
+            self.record_includes(f'{directory_name}/{name}.log', path, log)
             return dict(source=source, exit=code, object=obj.name if code == 0 else None,
                         symbol_status='measured' if code == 0 else 'not_measured',
                         diagnostics=diagnostics(log), log=f'{directory_name}/{name}.log')
@@ -464,12 +497,13 @@ class Inventory:
 
     def database_coverage(self):
         obj = self.out / 'db_x64.obj'
-        command = [self.bin / 'clang-cl.exe', '-m64', '/c', '/MT', '/Od', '/fp:precise', '/EHsc',
+        command = [self.bin / 'clang-cl.exe', '-m64', '/c', '/MT', '/Od', '/fp:precise', '/EHsc', '/showIncludes',
                    '/GS-', '/GR-', '/Zl', '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-',
                    '/D_CRT_SECURE_NO_WARNINGS', '/DCIV5_DB_X64', '/DCvGameDatabaseAPI=',
                    '/I' + str(self.tc / 'sqlite-3071700'), '/I' + str(self.vp / 'CvGameDatabase/include'),
                    ROOT / 'host/db_x64.cpp', '/Fo' + str(obj)]
-        code, _ = self.call(self.out, 'db_x64-build', command)
+        code, log = self.call(self.out, 'db_x64-build', command)
+        self.record_includes('db_x64-build.log', ROOT / 'host/db_x64.cpp', log)
         if code:
             raise RuntimeError('existing db_x64.cpp does not compile; see db_x64-build.log')
         return [dict(symbol=s, demangled=undecorate(s), name=undecorate(s, True))
@@ -573,8 +607,7 @@ class Inventory:
             result['repeatability'] = dict(status='PASS', fresh_compilations=2, stable_order=True,
                                             symbols_sha256=hashlib.sha256(json.dumps(first, sort_keys=True).encode()).hexdigest())
             result['gates']['repeatability'] = 'PASS'
-            if before != {str(p): sha256(p) for p in inputs}:
-                raise RuntimeError('inputs changed during inventory')
+            result['input_integrity'] = self.check_inputs(before)
             result['gates']['input_integrity'] = 'PASS'
             result['status'] = 'PARTIAL' if result['not_measured_tus'] else 'PASS'
             result['acceptance'] = 'PASS'
@@ -600,12 +633,16 @@ class Inventory:
         paths.update(self.tc / p for p in ('clang.cpp', 'build_vp_clang_local.py', 'sqlite-3071700/sqlite3.h'))
         paths.update(self.bin / p for p in ('clang-cl.exe', 'lld-link.exe', 'llvm-nm.exe', 'llvm-readobj.exe', 'libclang.dll'))
         paths.update(ROOT / 'host' / p for p in ('x64_inventory.py', 'build.py', 'host.cpp', 'stubs.h', 'engine_policy.txt', 'db_x64.cpp'))
-        for base in (self.vc / 'include', self.sdk / 'Include'):
+        paths.update(self.vp.glob('*.inc'))
+        paths.update((ROOT / 'host').glob('*.h'))
+        # Generated/untracked headers and arbitrary include suffixes are compiler inputs too.
+        for base in (*(self.vp / p for p in self.config['INCLUDE_DIRS']), self.vc / 'include',
+                     self.sdk / 'Include', self.tc / 'llvm19/lib/clang/19/include'):
             paths.update(p for p in base.rglob('*') if p.is_file())
         # Both architecture CRTs and SDK import libraries are input, never output.
         for base in (self.vc / 'lib', self.sdk / 'Lib'):
             paths.update(p for p in base.rglob('*.lib') if p.is_file())
-        return sorted(paths)
+        return sorted({p.resolve() for p in paths})
 
 
 def main():

@@ -1,5 +1,6 @@
 """Regression checks for the compile-only P3.4 measurement and its rejection paths."""
 import copy
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -113,6 +114,86 @@ class InventoryTests(unittest.TestCase):
             self.assertIn('already exists', process.stdout)
             self.assertEqual('original evidence', result.read_text())
 
+    def test_consumed_generated_and_host_headers_are_hashed_and_mutations_rejected(self):
+        with tempfile.TemporaryDirectory(prefix='inventory inputs ') as tmp:
+            root = Path(tmp)
+            vp, host = root / 'vp', root / 'host'
+            (vp / 'include').mkdir(parents=True)
+            host.mkdir()
+            source = vp / 'probe.cpp'
+            source.write_text('#include "commit_id.inc"\n#include "../host/actions.h"\n'
+                              '#include "include/extensionless"\n'
+                              'namespace Database { int INC(); int HOST(); }\n'
+                              'extern "C" __declspec(dllexport) int probe() { return Database::INC()+Database::HOST(); }\n')
+            inc, action = vp / 'commit_id.inc', host / 'actions.h'
+            inc.write_text('#define INC Before\n')
+            action.write_text('#define HOST HostBefore\n')
+            (vp / 'include/extensionless').write_text('#include "nested.payload"\n')
+            (vp / 'include/nested.payload').write_text('// generated transitive dependency\n')
+            for name in ('x64_inventory.py', 'build.py', 'host.cpp', 'stubs.h', 'engine_policy.txt', 'db_x64.cpp',
+                         'diagnostics.h', 'observation.h', 'session.h'):
+                (host / name).write_text('// fixture\n')
+            subprocess.run(['git', 'init', '-q', str(vp)], check=True)
+            subprocess.run(['git', '-C', str(vp), 'add', 'probe.cpp'], check=True)
+            inv = inventory.Inventory.__new__(inventory.Inventory)
+            inv.vp, inv.out = vp, root
+            inv.tc = Path(inventory.build.TC).resolve()
+            inv.bin = inv.tc / 'llvm19/bin'
+            inv.vc, inv.sdk = Path(inventory.build.VC), Path(inventory.build.SDK)
+            inv.config = dict(LIBS=[], INCLUDE_DIRS=['include'])
+            inv.env, inv.dependencies = dict(os.environ), {}
+            with patch.object(inventory, 'ROOT', root):
+                inputs = inv.input_files()
+            required = [inc, *(host / name for name in ('actions.h', 'diagnostics.h', 'observation.h', 'session.h')),
+                        vp / 'include/extensionless', vp / 'include/nested.payload']
+            self.assertTrue(set(required) <= set(inputs))
+            before = {str(p): inventory.sha256(p) for p in inputs}
+            original = {p: p.read_bytes() for p in (inc, action)}
+            for arch, flag in (('x86', '-m32'), ('x64', '-m64')):
+                for p, content in original.items():
+                    p.write_bytes(content)
+                baseline = None
+                for variant, changed, content in (('before', None, None), ('inc', inc, '#define INC After\n'),
+                                                   ('host', action, '#define HOST HostAfter\n')):
+                    with self.subTest(arch=arch, variant=variant):
+                        for p, value in original.items():
+                            p.write_bytes(value)
+                        if changed:
+                            changed.write_text(content)
+                        obj = root / f'{arch}-{variant}.obj'
+                        code, log = inv.call(root, obj.stem, [inv.bin / 'clang-cl.exe', flag, '/c', '/Zl', '/GS-',
+                                                            '/showIncludes', source, '/Fo' + str(obj)])
+                        self.assertEqual(0, code, log)
+                        inv.record_includes(obj.stem, source, log)
+                        self.assertTrue({str(inc), str(action), str(vp / 'include/nested.payload')} <=
+                                        set(inv.dependencies[obj.stem]))
+                        code, log = inv.call(root, obj.stem + '-link', [inv.bin / 'lld-link.exe', '/MACHINE:' + arch,
+                            '/DLL', '/NOENTRY', '/NODEFAULTLIB', '/ERRORLIMIT:0', '/demangle:no', obj,
+                            '/OUT:' + str(obj.with_suffix('.dll'))])
+                        self.assertEqual(1, code, log)
+                        symbols = inventory.undefined(log)
+                        self.assertEqual(2, len(symbols), log)
+                        if changed:
+                            self.assertNotEqual(baseline, symbols)
+                            with self.assertRaises(RuntimeError) as error:
+                                inv.check_inputs(before)
+                            self.assertEqual('inputs changed during inventory: ' + str(changed), str(error.exception))
+                        else:
+                            inv.check_inputs(before)
+                        baseline = symbols
+            for p, content in original.items():
+                p.write_bytes(content)
+            inv.check_inputs(before)
+            for p in (inc, action, vp / 'include/nested.payload'):
+                with self.subTest(omitted=p):
+                    omitted = dict(before)
+                    del omitted[str(p)]
+                    with self.assertRaisesRegex(RuntimeError, 'consumed inputs absent from initial manifest:'):
+                        inv.check_inputs(omitted)
+            action.unlink()
+            with self.assertRaises(FileNotFoundError):
+                inv.check_inputs(before)
+
     def test_semantic_index_distinguishes_overloads_static_and_unrelated_methods(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -124,12 +205,15 @@ class InventoryTests(unittest.TestCase):
             source = vp / 'probe.cpp'
             source.write_text(header + 'int use(ICvEngineUtility1* e, Other* x) { return e->Foo(1)+x->Foo(1); }\n')
             implementation = host / 'host.cpp'
-            implementation.write_text(header + 'struct Engine : ICvEngineUtility1 { int Foo(int) override { return 1; } };\n')
-            inv = SimpleNamespace(vp=vp, bin=Path(inventory.build.TC) / 'llvm19/bin')
+            included = host / 'implementation.h'
+            included.write_text(header)
+            implementation.write_text('#include "implementation.h"\nstruct Engine : ICvEngineUtility1 { int Foo(int) override { return 1; } };\n')
+            inv = SimpleNamespace(vp=vp, bin=Path(inventory.build.TC) / 'llvm19/bin', dependencies={})
             index = inventory.InterfaceIndex(inv)
             with patch.object(inventory, 'ROOT', root):
                 for path, is_host in ((source, False), (implementation, True)):
                     index.parse(path, [str(inv.bin / 'clang-cl.exe'), '-m32', '/c', str(path)], host=is_host)
+            self.assertIn(str(included), inv.dependencies['interfaces/' + str(implementation)])
             self.assertEqual(2, len(index.methods))
             self.assertEqual(1, len(index.calls))
             self.assertEqual(set(index.calls), index.implemented)

@@ -417,7 +417,16 @@ are counted separately from explicit host implementations. Static call sites do 
 reachability in the tested scenarios.
 
 Two fresh AMD64 compilations in independent directories must produce the same ordered symbol
-rows and compilation diagnostics. All recorded inputs must retain their SHA256. `result.json`
+rows and compilation diagnostics. The initial SHA256 manifest includes generated VP `.inc` files,
+all files in the recipe's include directories regardless of extension/tracking, local host headers,
+and LLVM/VC/SDK headers. `/showIncludes` records actual dependencies of every compile (including
+the PCH, failed TUs and standalone Database object); libclang records inclusions for the semantic
+passes, including the host. `dependencies.json` retains these per-consumer receipts. Every consumed
+file must be in the initial manifest, and every recorded input must retain its SHA256; a missing
+entry, changed file or deleted file blocks acceptance. PCH headers are covered by its creation pass
+and the semantic parse of its source without PCH. This is a before/after stability guard, not an
+immutable filesystem snapshot: a transient edit restored before the final check is not detected.
+`result.json`
 contains the gates, per-TU errors/warnings, group counts, symbols, coverage and exact unmeasured TU
 list. Commands, response files, compiler/linker logs, objects, source/toolchain hashes and interface
 details remain beside it. Existing output directories are refused without overwriting evidence.
