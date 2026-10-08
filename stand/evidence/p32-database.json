@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "milestone": "P3.2",
+  "date_local": "2026-10-08",
+  "baseline": "f6483c8523a4952ec5bcb7d4aef4ef55dbe8c5c1",
+  "code_sha": "f4a718010dbdf6a9c43fdb8b2af57b560d8e4612",
+  "test_commit": "673424e",
+  "reproduce": "python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>",
+  "sqlite": {
+    "url": "https://www.sqlite.org/2013/sqlite-amalgamation-3071700.zip",
+    "sha256": {
+      "sqlite-amalgamation-3071700.zip": "022ef41bd83a1333faf40dc8f1f8469205f4a18c30dc5e137889ba7ea924ef30",
+      "sqlite3.c": "38286d912279110582e1eb2dcc3758e8eec504c613dee1c739d77bd3b84c110b",
+      "sqlite3.h": "d00d21c50f6a13582182106be5cc35f563b6ed392c9da7b567e3f5fdeda07ee6"
+    },
+    "defines": [
+      "SQLITE_OMIT_AUTHORIZATION",
+      "SQLITE_OMIT_AUTOINIT",
+      "SQLITE_OMIT_DEPRECATED",
+      "SQLITE_OMIT_PROGRESS_CALLBACK",
+      "SQLITE_OMIT_TCL_VARIABLE",
+      "SQLITE_TEMP_STORE=2",
+      "SQLITE_THREADSAFE=1"
+    ],
+    "linkage": "static"
+  },
+  "backend_version": "3.7.17",
+  "backend_source_id": "2013-05-20 00:56:22 118a3b35693b134d56ebd780123b7fd6f1497668",
+  "backend_compile_options": [
+    "OMIT_AUTHORIZATION",
+    "OMIT_AUTOINIT",
+    "OMIT_DEPRECATED",
+    "OMIT_PROGRESS_CALLBACK",
+    "OMIT_TCL_VARIABLE",
+    "TEMP_STORE=2",
+    "THREADSAFE=1"
+  ],
+  "excluded_comparison_fields": [
+    "module",
+    "pointer_bits"
+  ],
+  "before": {
+    "runs": 156,
+    "status": "FAIL",
+    "database_conformance": "FAIL",
+    "backend_identity": "FAIL",
+    "comparison_exit": 1,
+    "first_diff": {
+      "kind": "conformance",
+      "case": "units",
+      "reference_run": "units-x86-1",
+      "actual_run": "units-x64-1",
+      "path": "$.error_message",
+      "reference": "unknown error",
+      "actual": "no more rows available"
+    },
+    "binaries": {
+      "x86": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p32\\before\\civ5host-before.exe",
+        "sha256": "5cd04a444d360c5bbfd7ef650e43502055fa085528194b5bddcc7b216504f510",
+        "machine": "I386"
+      },
+      "x64": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p32\\before\\db-read-x64.exe",
+        "sha256": "111d95ec60ab7120f1f8942aab7521a3543c2c74530c87238a84e9fc88186d68",
+        "machine": "AMD64"
+      }
+    },
+    "system_backend": {
+      "path": "C:\\WINDOWS\\system32\\winsqlite3.dll",
+      "sha256": "35693293036935d8c459850f3a43c7382b81f81b20322d78423e8ec94fb78754",
+      "sqlite_version": "3.51.1"
+    },
+    "scope": "Negative control: preserved system backend tested under new strict corpus/gates, not a regression in x86.",
+    "build_source": "f6483c8 system wrapper + shared consumer allowing true empty file; new harness source f4a7180",
+    "build_manifest": "host/work/p32/before/db-build.json"
+  },
+  "after": {
+    "runs": 156,
+    "status": "PASS",
+    "execution": "PASS",
+    "repeatability": "PASS",
+    "database_conformance": "PASS",
+    "backend_identity": "PASS",
+    "negative_controls": "PASS",
+    "coverage": "PASS",
+    "first_diff": null
+  },
+  "after_process_counts": {
+    "successful_queries": 96,
+    "expected_refusals": 60
+  },
+  "binaries": {
+    "x86": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\out\\civ5host.exe",
+      "sha256": "2d3404e96ba694578c0cf9d282ee21a5b6a4853d8954462e9bd4d1f1e86b71f0",
+      "machine": "I386"
+    },
+    "x64": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p32\\final-native\\db-read-x64.exe",
+      "sha256": "c5b4859bcbcd0babf64a27689e74e9e8c86c4285894e133bccd5731d772b797d",
+      "machine": "AMD64"
+    }
+  },
+  "backend_static_imports": [
+    "KERNEL32.dll"
+  ],
+  "paired_inputs": {
+    "baseline_x86_cases": 13,
+    "identical_raw_records": 39,
+    "paired_sql_hashes_equal": true,
+    "paired_db_hashes_equal": true,
+    "true_empty_file_bytes": 0,
+    "all312database_paths_unchanged_and_processes_reaped": true,
+    "existing_private_files": 300,
+    "intentionally_absent_paths": 12
+  },
+  "key_before_after": {
+    "upward_real_add_sum_text": {
+      "reference": -9223372036854775808,
+      "before": 9223372036854775807,
+      "after": -9223372036854775808
+    },
+    "downward_real_add_sum_text": "INT64_MIN on all three paths; retained control, not a new mismatch",
+    "printf": {
+      "reference": "execute/1/exit2",
+      "before": "complete/101/exit0",
+      "after": "execute/1/exit2"
+    },
+    "empty_and_comment_sql": {
+      "reference": "Execute=false, execute/0, closed=true, exit2",
+      "before": "exception/-1, closed=false, exit2",
+      "after": "Execute=false, execute/0, closed=true, exit2"
+    },
+    "EOF_error_wording": {
+      "reference": "unknown error",
+      "before": "no more rows available",
+      "after": "unknown error"
+    }
+  },
+  "pure_tests": {
+    "count": 16,
+    "status": "PASS",
+    "command": "python -m unittest host.test_db_probe -v",
+    "covers": "identity option/source mutation exact paths; shared unknown/missing identity; system backend; hash mismatch/missing c/h/archive; error wording; printf unexpectedly succeeds; retained P3.1 guards"
+  },
+  "physical_hash_negative": {
+    "test": "PASS",
+    "build": "REFUSED",
+    "error": "SQLite SHA256 mismatch: C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\p32\\hash-negative\\sqlite-3071700\\sqlite3.c: 18541ced294134ec66e4f459a9a09f491947de96bbac51bbb0aba72af6a32a2d != 38286d912279110582e1eb2dcc3758e8eec504c613dee1c739d77bd3b84c110b",
+    "objects_created": false
+  },
+  "rust_fake_suites": {
+    "status": "NOT_RERUN",
+    "reason": "P3.2 plan excludes rerun when Rust unchanged; runtime diff against baseline empty. Previous P3.1 evidence retains 49+7+10 PASS."
+  },
+  "independent_review": {
+    "agent": "p32_review",
+    "commits": [
+      "f4a7180",
+      "673424e"
+    ],
+    "blocking_findings": 0,
+    "mode": "read-only source and existing output inspection; no native processes",
+    "raw_checks": "All156 final records/identity/repeats, all312 output hashes/reaping, paired input/query hashes, and39 legacy x86 records rechecked read-only."
+  },
+  "artifacts": {
+    "host/work/p32/database-tests.log": "f5bfdb9b26a63443b7fd35e87bc33bfb81dae22cb9bd1f7811e2365165e52c63",
+    "host/work/p32/before-corpus.log": "5d15d1e62bafedbbb961858a759d417c620ccccd2d8f07f91b1a1d6744a55e40",
+    "host/work/p32/final-native.log": "ba73a3805962c87501ead724f13b93b50fe10555aa1ded36781925fc7ba09f07",
+    "host/work/p32/paired-summary.json": "e2bf2c44db8b9d3ea32846e3e89e0d1827e00a4d90585d7b0ba54192447fb067",
+    "host/work/p32/hash-negative/result.json": "1e644c0e3a87e2f4803ca629076596d00d9675b81c491e5b022cea1bcf930dbe",
+    "host/work/p32/before/db-read/manifest.json": "0514a519c9dc73b342940f64e0cdfeef7d0b3199f09f6525e53569bcc060b2db",
+    "host/work/p32/before/db-read/result.json": "26c03949861013148bcf63d3ef3a58ee84e44b66cdaf5d8b98e322f9aef22ecc",
+    "host/work/p32/before/db-read/first-diff.json": "86d79a8925536d97c059945aea63e15ce8437bb4b83a9d68997cf49d9c9884f6",
+    "host/work/p32/final-native/db-build.json": "61f991b13a8b703b3e639d594ce38a82f2300f9c398da35f5f2ff1bfe43d9555",
+    "host/work/p32/final-native/db-read/manifest.json": "02cc616dea6f639811d99ab918bf29b93bccc3a7a998e5d19246c347a9f99271",
+    "host/work/p32/final-native/db-read/result.json": "859df06866a8ac89606c77ce645071456b83082b73ea307ad835f8287f731150",
+    "host/work/p32/final-native/imports.log": "c3ef44b74b250ee51883545547c5a2c266566e02c1cb3a7dd8104cffb642c17f",
+    "host/work/p32/before/db-build.json": "79ce86d127d5693cafcfc10df5faf65431eb60dc52ab45d36e382d20eb0eb95b"
+  },
+  "limits": [
+    "Fixed corpus and supported public-method behavior only; full ABI, arbitrary SQL and x64 game compatibility unproven.",
+    "Same shared serializer as P3.1; independent fixed input sentinels retained.",
+    "Bind/Reset, game backend integration and installed game remain outside scope. Historical stock m_iFreeMoveAcross defect is not fixed."
+  ],
+  "public_headers_unchanged": 8,
+  "game_regression": {
+    "command": "python -m unittest stand.test_real -v",
+    "test_status": "PASS",
+    "methods": 2,
+    "skipped": 0,
+    "blocked": 0,
+    "counts": {
+      "batch": 24,
+      "rust": 24,
+      "diagnostics-full-final": 14
+    },
+    "execution": "PASS",
+    "pins": "PASS",
+    "repeatability": "PASS",
+    "full_final_diagnostics": "PASS (existing narrow stock-map exclusion unchanged)",
+    "original_conformance": {
+      "austria": "PASS, 3 batch +3 Rust against preserved reference",
+      "other_scenarios": "NOT_CHECKED",
+      "new_original_client_runs": 0
+    },
+    "runtime_executable": "host/work/p31/runtime/debug/civ5-runtime.exe",
+    "runtime_sha256": "6fbe0902fb082988b4b5d8407cee5d7df23f49eb153603f1d452f31538cf05ef",
+    "stock_defect": "Did not surface this run; historical m_iFreeMoveAcross FAIL remains open.",
+    "run_index": "host/work/p32/real-summary.json",
+    "run_index_sha256": "87fedd28cc7acfbb8e714caf4a4c2517f979bdd0cdc0e1c2e3f79f42fc0c5e2b",
+    "log": "host/work/p32/real.log",
+    "log_sha256": "6e0c79bdb167f2b5eb1b5ec0011520f9624efca1e85fe381aa7b16836caab2f1"
+  }
+}

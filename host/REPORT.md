@@ -1,3 +1,82 @@
+# P3.2 pinned SQLite backend, 2026-10-08
+
+Started from clean `main@f6483c8` on local `codex/p32-sqlite-parity`; corpus/tests `673424e`,
+production `f4a7180`. No push/merge. [p32-database.json](../stand/evidence/p32-database.json)
+records exact source/binary/input hashes, paired results and artifacts.
+
+P3.1 used system SQLite 3.51.1 against Firaxis SQLite 3.7.17. The version difference changed
+numeric overflow, accepted SQL and error wording. The x64 executable now statically links the
+unmodified official 3.7.17 amalgamation, built with clang-cl AMD64, `/Od /fp:precise` and the seven
+options measured on the real x86 DLL. OMIT_AUTOINIT is preserved: Connection checks explicit
+sqlite3_initialize before Open. Dynamic system-backend loading was removed. Empty/comment-only
+SQL now matches the wrapper's actual Execute=false/code0 behavior, closes and returns query exit2;
+it is not silently promoted to successful EOF. No public Firaxis header or amalgamation was patched.
+
+The single authorized archive download is kept outside git in `toolchain/sqlite-3071700/`.
+The archive, sqlite3.c and sqlite3.h hashes are pinned in `x64_probe.py`; missing/mutated input
+refuses compilation. A physical private-copy mutation of sqlite3.c was refused before any object
+was produced. Source ID is `2013-05-20 00:56:22 118a3b35693b134d56ebd780123b7fd6f1497668`;
+ordered compile options exactly match OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED,
+OMIT_PROGRESS_CALLBACK, OMIT_TCL_VARIABLE, TEMP_STORE=2, THREADSAFE=1. Only KERNEL32 is statically
+imported. This is native AMD64 execution, with the executable itself recorded as the backend module.
+
+Formal before/after used identical SQL and private source bytes: 26 cases × 3 fresh processes ×
+2 architectures in each run. Before uses the P3.1 wrapper/backend with only the shared consumer's
+zero-length-file rejection removed, so empty SQL reaches both real implementations. Its separate
+build manifest records those input hashes; `f4a7180` identifies the new comparison harness, not the
+old native binary. Preserved system-backend run: overall/database_conformance/backend_identity
+FAIL and comparison exit1; the first diff is `$.error_message` on units (old wording vs new).
+Static run: all six gates PASS in 156 processes, first diff null; 96 successful queries and 60
+expected refusals. All 300 private database files remained unchanged, the 12 intentionally missing
+database paths stayed absent, and all 312 processes were reaped.
+
+| Probe | Real x86 | Before: system SQLite | After: static 3.7.17 |
+|---|---|---|---|
+| Positive REAL/add/sum/text overflow, including exactly +2^63 | INT64_MIN | INT64_MAX | INT64_MIN |
+| Negative overflow (control) | INT64_MIN | INT64_MIN | INT64_MIN |
+| printf() | prepare error1 | accepted | prepare error1 |
+| Empty/comment-only SQL | false/code0/closed | exception/code-1/not closed | false/code0/closed |
+| EOF ErrorMessage | unknown error | no more rows available | unknown error |
+
+All 39 x86 outputs for the original 13 cases equal the preserved P3.1 raw JSON. Their query
+definitions and fixture constructor are unchanged. Empty SQL is a zero-byte file, not an inserted
+semicolon. Identity is an independent mandatory gate across all repetitions; a shared unknown
+source ID does not count as parity. Only pointer_bits/module remain excluded from equality;
+sqlite_version and error_message are now compared exactly. No value correction/normalization added.
+
+Agent A (`p32_tests`, separate worktree) supplied independent corpus/mutation tests. Lead repeated
+16/16 PASS: mutated option/source ID, absent/shared-unknown identity, system backend, damaged/missing
+archive/c/h, error wording and unexpectedly accepted printf all fail with the appropriate gate/path.
+Agent B (`p32_review`) reviewed source and recorded x86/static results read-only, including the
+compiler-sensitive +2^63 conversion; no blockers. Lead owns implementation and every native/game run.
+The reviewer then independently revalidated all 156 final raw records, both run manifests/output
+hashes and the 39 legacy x86 records; the only report correction was distinguishing missing paths
+from existing database copies.
+
+Final serial game regression with the rebuilt x86 host: `stand.test_real` 2/2 methods PASS,
+713 seconds, no SKIP/BLOCKED. Its 24 batch + 24 Rust sessions across eight scenarios pass execution,
+pins and repeatability; 14 further full/final diagnostics runs also pass the existing comparison.
+Austria passes the preserved original-client reference in 3 batch + 3 Rust sessions; other scenarios'
+original conformance stays NOT_CHECKED. No new original-client runs or reverse-control runs here.
+The historical stock m_iFreeMoveAcross FAIL did not recur in this series and remains open.
+Rust/source fixtures/pins/reference are unchanged; as specified for P3.2, the Rust fake 49+7+10
+suites were not rerun. The same verified P3.1 Rust binary was used for the real sessions.
+All game processes finished; log/index are `host/work/p32/real.log` and `real-summary.json`.
+
+```powershell
+python host/x64_probe.py --read-db host/work/modded.db --out host/work/p32-new
+python -m unittest host.test_db_probe -v
+```
+
+Build commands and input hashes: `host/work/p32/final-native/db-build.json`; before/after outputs:
+`host/work/p32/{before,final-native}/db-read/`; compact paired checks: `host/work/p32/paired-summary.json`.
+One-time archive setup is documented in CONTRACT; builds never download implicitly.
+No Bind/Reset, named getters, UTF-16/BLOB, writes, engine integration or installed-file changes.
+Matching this corpus/source identity does not prove the whole SQLite/Firaxis ABI or a working x64
+game. P3.3 remains the proposed UTF-8 Bind/Reset slice, not work started here.
+
+---
+
 # Independent review of codex/p31-database-slice, 2026-10-08
 
 Reproduced at `d537816`: `python host/x64_probe.py --read-db host/work/modded.db --out host/work/p31-review-fable`

@@ -1,8 +1,16 @@
-# Handoff, 2026-10-08 (после P3.1)
+# Handoff, 2026-10-08 (после P3.2)
 
 ## Состояние
 
-- `main` = `origin/main` = `58b8096`: P3.1 (`codex/p31-database-slice`: тесты `a24981c`, нативный Database-срез
+- P3.2: локальная `codex/p32-sqlite-parity` от чистого `main@f6483c8`. Код `f4a7180`, тесты `673424e`.
+  SQLite 3.7.17 статически собрана в AMD64 без патча исходника; 156 DB-only запусков PASS, включая
+  backend_identity и точные сообщения ошибок. 16 независимых тестов PASS; старый system backend на тех же
+  входах даёт FAIL. Из исключений остались pointer_bits/module. Push/merge не выполнялись.
+  Итог текущей регрессии и доказательства — верх REPORT, `stand/evidence/p32-database.json`.
+  Реальная регрессия P3.2: `stand.test_real` 2/2 без SKIP, 62 процесса; execution/pins/repeatability PASS,
+  Австрия 3 batch + 3 Rust conformance PASS к прежнему эталону. Stock FAIL не проявился, но не закрыт.
+  Rust не менялся; fake-наборы в этом запуске не повторялись по границе задачи.
+- При завершении ревью P3.1 `main` = `origin/main` = `58b8096`: P3.1 (`codex/p31-database-slice`: тесты `a24981c`, нативный Database-срез
   `e93437d`, CLI `46cb5c3`/`e391abc`, evidence `d537816`) + ревью Fable `58b8096`. 78 DB-only процессов x86 Firaxis /
   AMD64 system SQLite, 13 тестов; сборка, хеши и границы — верх REPORT и `stand/evidence/p31-database.json`.
   Ревью (верх REPORT): прогон воспроизведён, `stand.test_real` 16/16 PASS на пересобранном хосте, 20 проб вне
@@ -32,6 +40,7 @@
 | Rust 1.99 portable | `C:\Dev\_Personal\_Mods\civ5-p2-rust\runtime\toolchain\rust` (`cargo` не в PATH; сборка — `runtime/README.md`) | — |
 | собранный клиент (из текущего `main`) | `runtime/target/debug/civ5-runtime.exe` (сборка: `runtime/README.md`, portable cargo) | — |
 | базы | `host/work/modded.db`, `host/work/localization.db` | `91a08161…`, `38fcd7bb…` |
+| SQLite 3.7.17 amalgamation (архив, sqlite3.c, sqlite3.h) | `toolchain/sqlite-3071700/` | `022ef41b…`, `38286d91…`, `d00d21c5…`; полные пины и URL в `host/x64_probe.py`, команда загрузки в CONTRACT |
 
 `stand/runs/` (~900 каталогов, несколько ГБ) и `host/work/*-baseline/`, `host/work/runtime-state-validation/` — локальные
 доказательства; `p15-*` под `stand/runs/` нужны для Австрии, остальное можно чистить.
@@ -93,21 +102,19 @@
    это ещё не x64-симуляция и не замена полного ABI. `host/x64_probe.py --read-db host/work/modded.db --out <новый каталог>`.
 6. Мелочи: `ICv*` обёртки в error-путях `checkAction` не освобождаются; `test_session.RealSession.
    test_fixed_batch_and_session_share_existing_checkpoints` дублирует `test_real` для `tiny_map_move_turn`.
-7. **P3.1 backend = system `winsqlite3.dll` 3.51.1, у Firaxis — SQLite 3.7.17.** Пробы ревью вне корпуса (верх
-   REPORT): переполнение double→int64 вверх (`1e21`, `sum()` больших REAL, текст `'9223372036854775808'`) даёт
-   INT64_MIN на x86 и INT64_MAX на x64; 3.51 принимает SQL, который 3.7.17 отвергает (`printf()`); пустой/
-   комментарий-только SQL у Firaxis — `Execute=false, ErrorCode=0`, у среза — исключение. Это не ошибки обёртки,
-   а версия backend; в корпусе таких случаев нет, поэтому conformance PASS честен только для корпуса.
+7. **Закрыто в P3.2 (`f4a7180`) в расширенном корпусе:** вместо system SQLite 3.51.1 статически используется
+   неизменённая 3.7.17 с семью измеренными опциями; +2^63, большие REAL/sum/text дают тот же INT64_MIN,
+   printf отвергается на prepare/1. Пустой/comment-only SQL теперь возвращает false/0 с закрытым соединением.
+   Source ID, опции, версия и формулировки ошибок сравниваются без исключений. Совпадение произвольного SQL
+   или полного ABI этим не доказано; Bind/Reset остаётся вне среза.
 
 ## Следующая задача (одна)
 
-P3.2 — «тот же SQLite, что у Firaxis, под x64»: полный текст с приёмкой и границами — `civ5-plan.md`, раздел
-«Задача P3.2». Суть: статически собрать public-domain amalgamation SQLite 3.7.17 (единственная загрузка задачи,
-хеш пинится, исходники вне git) с измеренными на x86 опциями `OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED,
-OMIT_PROGRESS_CALLBACK, OMIT_TCL_VARIABLE, TEMP_STORE=2, THREADSAFE=1` вместо системного `winsqlite3.dll`;
-новый gate `backend_identity` (`sqlite_source_id()` + `PRAGMA compile_options` совпадают); расхождения находки 7
-становятся случаями корпуса с PASS; из исключений остаются только `pointer_bits` и `module`. Bind/Reset для
-`CvTechEntry::CacheResults` — следующая после неё (P3.3). Это предложение, ещё не разрешение выполнять.
+P3.3 — Bind UTF-8 + Reset/rebind в том же DB-only стенде для реального запроса prerequisites из
+`CvTechEntry::CacheResults` (CvTechClasses.cpp:202–213). Сначала измерить на x86 очистку привязок,
+время жизни аргумента и ошибки, затем повторить на x64 с закреплённой 3.7.17. Нужны отрицательные
+контроли неверного индекса и устаревшей привязки; backend к VP пока не подключать. Это предложение,
+ещё не разрешение выполнять.
 
 ## Правила, которые остаются в силе
 

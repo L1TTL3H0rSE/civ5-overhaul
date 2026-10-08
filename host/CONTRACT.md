@@ -299,11 +299,11 @@ the result explicitly reports `x64_link: BLOCKED`. Unexpected compile/link behav
 failure. Existing output directories are refused rather than overwritten.
 
 `python host/x64_probe.py --read-db host/work/modded.db --out <new-directory>` adds the
-P3.1 database-only comparison. It builds the existing x86 host and a native AMD64 executable.
+P3.2 database-only comparison. It builds the existing x86 host and a native AMD64 executable.
 The host's first-argument `--db-read <sql-file> --db <private-copy> --out <new-json> --game <dir>`
 dispatches before game/session initialization and calls the installed Firaxis database DLL.
 The AMD64 executable implements selected declarations from the unchanged public headers,
-using the system `winsqlite3.dll`; it does not link or delegate to an x86 library/process.
+statically linking pinned, unmodified SQLite 3.7.17; it does not delegate to an x86 library/process.
 Neither path starts VP. The Python SQLite module only constructs the small synthetic input.
 
 Supported slice: Connection Open(READONLY), Execute(Results&, SQL), ErrorCode/ErrorMessage,
@@ -314,19 +314,40 @@ columns and non-read-only Open flags are explicitly rejected. This is a fixed-qu
 not a drop-in ABI replacement or the game's database provider. Binding/Reset, named getters,
 UTF-16, BLOB/embedded-NUL text, write APIs and engine initialization are outside the tested slice.
 
-Thirteen cases run in three fresh processes per architecture (78 total), on private byte copies.
+Twenty-six cases run in three fresh processes per architecture (156 total), on private byte copies.
 They include ordered Units/Buildings/Technologies/prerequisite rows, typed sentinels, empty EOF
-and seven error cases. Step=false is successful EOF only with error code 101, read before Release;
+and the original seven error cases. P3.2 adds backend identity/options, eight overflow cases,
+rejected printf(), and truly empty/comment-only SQL. Step=false is successful EOF only with error code 101, read before Release;
 prepare/open/step errors retain their stage and numeric code. Each successful query is repeated
 after Release, requires zero remaining statements, then Close and an exclusive file reopen.
 Exit 0/2/3 means query success / database-operation error / invalid invocation or output failure.
+Empty/comment-only SQL returns Execute=false, code 0, status error, exit 2 and closed=true;
+it is an expected no-statement refusal, distinct from a successful empty result set.
 The runner requires the expected exit, unchanged input hashes, released processes and every gate.
 
 `db-build.json` records native build commands, compiler/linker, public headers and CRT hashes;
 `db-read/manifest.json` records source commit/hashes, PE machines, executable/backend hashes,
-SQLite versions, SQL, database copies, exact argv/PIDs/exits. Raw outputs remain available.
-`result.json` separates execution, repeatability, database_conformance, negative_controls and
-coverage; overall PASS requires all five. A required omission or difference returns nonzero,
-with `first-diff.json` pointing to the first structural mismatch. Only pointer width, module path,
-SQLite version and human-readable error wording are excluded from cross-backend comparison;
-they remain recorded/validated. No gameplay snapshot normalizer or pin is changed.
+SQLite versions, SQL, database copies, exact argv/PIDs/exits. The static backend's module is the candidate executable.
+`result.json` separates execution, repeatability, database_conformance, backend_identity, negative_controls and
+coverage; overall PASS requires all six. Identity requires the measured source ID and ordered compile options
+in all three repetitions on both architectures; agreement on a shared unknown backend does not suffice.
+A required omission or difference returns nonzero,
+with `first-diff.json` pointing to the first structural mismatch. Only pointer width and module path
+are excluded from cross-backend equality; they remain separately validated. SQLite version and
+error wording now compare exactly. No gameplay snapshot normalizer or pin is changed.
+
+The one-time toolchain input is the public-domain archive at
+`https://www.sqlite.org/2013/sqlite-amalgamation-3071700.zip`. The build never downloads it implicitly.
+Keep that archive and its extracted sqlite3.c/sqlite3.h in ignored `toolchain/sqlite-3071700/`:
+
+```powershell
+New-Item -ItemType Directory toolchain/sqlite-3071700
+Invoke-WebRequest https://www.sqlite.org/2013/sqlite-amalgamation-3071700.zip -OutFile toolchain/sqlite-3071700/sqlite-amalgamation-3071700.zip
+python -c "from pathlib import Path; from zipfile import ZipFile; p=Path('toolchain/sqlite-3071700'); z=ZipFile(p/'sqlite-amalgamation-3071700.zip'); [(p/n).write_bytes(z.read('sqlite-amalgamation-3071700/'+n)) for n in ('sqlite3.c','sqlite3.h')]"
+```
+
+`x64_probe.py` pins all three SHA256 values and refuses missing/mutated input before native compilation.
+The measured defines are OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED, OMIT_PROGRESS_CALLBACK,
+OMIT_TCL_VARIABLE, TEMP_STORE=2 and THREADSAFE=1 (each prefixed SQLITE_ for compilation).
+Connection construction checks explicit sqlite3_initialize() before Open. `/Od /fp:precise` preserves
+the measured conversions; the amalgamation is not patched. Its PE static imports contain KERNEL32 only.
