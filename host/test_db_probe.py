@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -30,6 +31,24 @@ def output(name='typed'):
 
 
 class DatabaseProbe(unittest.TestCase):
+    def test_read_cli_returns_success_only_for_explicit_overall_pass(self):
+        from host import build
+        with patch.dict(sys.modules, {'build': build, 'db_probe': probe}):
+            from host import x64_probe
+            for payload, expected in [({'status': 'PASS'}, 0), ({'status': 'FAIL'}, 1), ({}, 1)]:
+                with self.subTest(result=payload), tempfile.TemporaryDirectory() as directory:
+                    folder = Path(directory)
+                    out, source, game, candidate = (folder / name for name in ('out', 'source.db', 'game', 'candidate.exe'))
+                    argv = ['x64_probe.py', '--read-db', str(source), '--out', str(out), '--game', str(game)]
+                    with patch.object(sys, 'argv', argv), patch.object(x64_probe.build, 'build') as build_host, \
+                         patch.object(x64_probe, 'build_reader', return_value=candidate) as build_reader, \
+                         patch.object(probe, 'run', return_value=payload) as run, patch('builtins.print'):
+                        self.assertEqual(x64_probe.main(), expected)
+                    build_host.assert_called_once_with()
+                    build_reader.assert_called_once_with(out.resolve())
+                    run.assert_called_once_with(out.resolve(), source.resolve(), game, Path(x64_probe.build.OUT) / 'civ5host.exe', candidate)
+                    self.assertEqual(json.loads((out / 'result.json').read_text(encoding='utf-8')), payload)
+
     def test_observed_success_and_each_expected_error_shape(self):
         for current in probe.CASES:
             with self.subTest(case=current[0]):
