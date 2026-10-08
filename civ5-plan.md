@@ -185,19 +185,81 @@ Civ V / Vox Populi с перспективой Rust-runtime, 64-битной с�
 
 ## Ближайшие шаги
 
-Состояние после ревью Fable, 8 октября: локальные `main` и `origin/main` указывают на `f58f3a1`.
-Включены P1.5–P2.6, P3.0, landmasses после загрузки, пины вместо оракула правил и исправления Rust state guard.
-Fable подтвердил guard и закрепил байты `host/fixtures/*.lua` через `-text`; хеш hill-карты теперь соответствует git.
+Состояние после ревью Fable, 8 октября (вечер): `main` = `origin/main` = `58b8096` — P1.5–P2.6, P3.0, landmasses
+после загрузки, пины вместо оракула правил, Rust state guard и P3.1 (нативный read-only Database-срез в x64).
 Удаление старых веток/worktrees — только по отдельному указанию владельца. Пути к private DLL, эталону, командам прогонов и
 список открытых находок — `HANDOFF.md`. Репозиторий https://github.com/L1TTL3H0rSE/civ5-overhaul приватный;
 тулчейн, `vp-src`, сейвы и скриншоты не публикуются.
-1. P3.1 реализована локально: нативный read-only x64-срез Database::Connection/Results против настоящей x86 DLL,
-   78 запусков и 13 тестов проверяющего; доказательства — `stand/evidence/p31-database.json`.
-   Следующее предложение — P3.2: Bind UTF-8 + Reset/rebind на запросе prerequisites из CvTechEntry::CacheResults,
-   с измерением ошибок/жизни аргумента на x86. Подключение к VP и полный ABI остаются за пределами.
+1. P3.1 слита: 78 запусков x86/x64, 13 тестов, ревью воспроизвело прогон и нашло расхождения версий SQLite
+   (`host/REPORT.md`, HANDOFF находка 7). Следующая задача — P3.2 ниже: тот же SQLite 3.7.17, что у Firaxis,
+   вместо системного; Bind/Reset для CacheResults — после неё (P3.3).
 2. Отправить upstream в VP однострочный фикс `host/vp_plot_init.patch` (`m_iFreeMoveAcross` не инициализируется).
 3. Vox Deorum ведёт другой агент; интеграция не входит в P2 и не блокирует runtime (`stand/vox-boundary.md`).
 4. Ты: партия на 43 цивилизации (лаунчер сам пишет память в `civ5_uiscale.log`) и одна сетевая сессия с логами.
+
+## Задача P3.2: тот же SQLite, что у Firaxis, под x64
+
+**Предложение Fable, 8 октября 2026. Ещё не согласовано владельцем; начинать только после «Делай 3.2».**
+Baseline — `main@58b8096`; перед началом проверить actual HEAD. Источники: `HANDOFF.md` (находка 7),
+верх `host/REPORT.md` (пробы ревью), `host/db_x64.cpp`, `host/db_read.cpp`, `host/db_probe.py`,
+`host/x64_probe.py`, `host/test_db_probe.py`, `stand/evidence/p31-database.json`.
+
+**Почему.** P3.1 читает через системный `winsqlite3.dll` 3.51.1, а Firaxis DLL несёт SQLite 3.7.17. Пробы
+ревью показали, что разница версий просачивается в результаты (`GetInt64` при переполнении double→int64:
+INT64_MIN против INT64_MAX; `printf()` принимается 3.51 и отвергается 3.7.17 на prepare; формулировки
+ошибок). Ловить такие случаи по одному — бесконечная работа; взять ту же версию — одна.
+
+**Результат.** `db-read-x64.exe` статически содержит public-domain amalgamation SQLite 3.7.17
+(`sqlite-amalgamation-3071700.zip`, https://www.sqlite.org/2013/), собранный тем же clang-cl под AMD64
+с опциями, измеренными на x86 через существующий `--db-read` (`PRAGMA compile_options` у Firaxis:
+`OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED, OMIT_PROGRESS_CALLBACK, OMIT_TCL_VARIABLE,
+TEMP_STORE=2, THREADSAFE=1`; `sqlite_source_id()` = `2013-05-20 00:56:22 118a3b35…`). Все расхождения
+из находки 7 становятся обычными случаями корпуса с conformance PASS без исключений.
+
+1. **Загрузка — одна и явная.** Архив amalgamation — единственная внешняя загрузка задачи; согласие
+   владельца на задачу = согласие на неё. Положить в игнорируемый `toolchain/sqlite-3071700/`
+   (`sqlite3.c`, `sqlite3.h`), sha256 архива и обоих файлов записать в `host/x64_probe.py`; сборка
+   отказывается при несовпадении хеша. В git — только хеши, URL и команда; сами исходники не коммитить
+   (как и остальной toolchain).
+2. **Сборка.** `build_reader` компилирует `sqlite3.c` с `-m64` и ровно теми `SQLITE_*`-дефайнами, что
+   дают измеренный список `compile_options` (OMIT_AUTOINIT означает явный `sqlite3_initialize()` до
+   первого Open — сделать как у Firaxis, не убирать опцию ради удобства). `db_x64.cpp` зовёт функции
+   напрямую, таблица `GetProcAddress`/`LoadLibrary` удаляется; импорт остаётся только KERNEL32.
+   `db-build.json` записывает хеши amalgamation, дефайны и команду.
+3. **Паритет backend — новый gate.** Случай корпуса `backend_identity`: `SELECT sqlite_version(),
+   sqlite_source_id()` и `PRAGMA compile_options` (упорядоченно) должны совпасть между x86 и x64.
+   `sqlite_version` и `error_message` выходят из списка исключений `DIAGNOSTICS`; остаются только
+   `pointer_bits` и `module`. Формулировки ошибок теперь сравниваются.
+4. **Расхождения находки 7 — в корпус.** Случаи: переполнение double→int64 вверх/вниз (`1e21`,
+   `9223372036854775807 + 1`, `sum()` больших REAL, текст `'9223372036854775808'`), `printf()`
+   (ожидаемая ошибка prepare/1 на обоих), пустой и комментарий-только SQL (у Firaxis `Execute=false`,
+   `ErrorCode=0`, `closed=true` — срез делает так же: `return false` на NULL statement вместо исключения;
+   `db_read.cpp`/`validate` принимают этот исход как отдельный ожидаемый случай, не как успех). До
+   смены backend эти случаи обязаны давать FAIL conformance (зафиксировать прогон «до» в evidence),
+   после — PASS.
+5. **Отрицательные контроли.** Подменённый хеш amalgamation → сборка отказана; мутация одной опции в
+   списке `compile_options` x64 → FAIL `backend_identity` с точным путём; возврат `winsqlite3.dll`
+   (или любой другой `sqlite_source_id`) → FAIL. Проверить, что ни один существующий случай корпуса не
+   изменил x86-эталон (тот же `host/work/modded.db`, те же sentinels).
+6. **Повторяемость и регрессии.** Как в P3.1: три свежих процесса на путь, приватные копии, хеши до/после,
+   освобождённые statement/процессы. `host.test_db_probe` расширить на новые случаи/исключения.
+   x86-хост пересобирается (в него вкомпилирован `db_read.cpp`), поэтому в конце один прогон
+   `stand.test_real` с реальными входами; fake 49+7+10 не трогаются, если Rust не менялся.
+
+**Приёмка одной командой:** `python host/x64_probe.py --read-db host/work/modded.db --out <новый каталог>`
+→ PASS только при `backend_identity` PASS, пустом `first_diff` и двух оставшихся исключениях.
+Обновить `host/CONTRACT.md` (срез, исключения, загрузка), верх `host/REPORT.md`, `HANDOFF.md`
+(находку 7 закрыть, таблицу «вне git» дополнить amalgamation), `stand/evidence/p32-database.json`.
+
+**Границы:** не подключать backend к VP/игре; не трогать Bind/Reset, именованные геттеры, UTF-16, BLOB,
+write-API, Lua, Localization, клиент, сеть, установленную игру, fixture/pins/reference, state guard.
+Не менять публичные заголовки Firaxis. Не патчить amalgamation — если без патча паритет недостижим,
+записать точный символ/поведение и BLOCKED, без заглушек. Локальные коммиты разрешены; push/merge —
+отдельное указание. Ведущий делает сборку и прогоны; помощник A (если нужен) — независимые тесты
+корпуса, B — read-only ревью; максимум два, без вложенных, реальные прогоны последовательно.
+
+**После неё (P3.3, не начинать):** Bind UTF-8 + Reset/rebind на запросе prerequisites из
+`CvTechEntry::CacheResults` (CvTechClasses.cpp:202–213), измеренный сначала на x86.
 
 ## Задача P3.1: рабочее чтение Database в x64
 

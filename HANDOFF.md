@@ -2,17 +2,16 @@
 
 ## Состояние
 
-- P3.1 на локальной `codex/p31-database-slice`, от `main@f58f3a1`: тесты `a24981c`, нативный
-  Database-срез `e93437d`. 78 отдельных DB-only процессов прошли сравнение x86 Firaxis / AMD64
-  system SQLite; 13 независимых тестов проверяющего PASS. Код ещё не merged/pushed.
-  Сборка, точные хеши и границы — верх REPORT и `stand/evidence/p31-database.json`.
-  Ревью Fable 8 октября (верх REPORT): прогон воспроизведён, 20 проб вне корпуса; срез принят в заявленных
-  границах, найдены расхождения версий SQLite (находка 7 ниже).
+- `main` = `origin/main` = `58b8096`: P3.1 (`codex/p31-database-slice`: тесты `a24981c`, нативный Database-срез
+  `e93437d`, CLI `46cb5c3`/`e391abc`, evidence `d537816`) + ревью Fable `58b8096`. 78 DB-only процессов x86 Firaxis /
+  AMD64 system SQLite, 13 тестов; сборка, хеши и границы — верх REPORT и `stand/evidence/p31-database.json`.
+  Ревью (верх REPORT): прогон воспроизведён, `stand.test_real` 16/16 PASS на пересобранном хосте, 20 проб вне
+  корпуса; срез принят в заявленных границах, найдены расхождения версий SQLite (находка 7 ниже).
 - Регрессия P3.1: Rust fake 49+7+10 PASS; `stand.test_real` 2/2 без SKIP (62 headless-процесса).
   Execution/pins PASS; stock city batch снова даёт известный repeatability FAIL только по raw map.
   Австрия: 3 batch + 3 Rust conformance PASS; 3 обратных контроля baseline правильно дают FAIL/exit 1.
   Новых прогонов оригинала нет; журнал — `host/work/p31/real.log`, подробности — верх REPORT.
-- `main` = `0ea0b35` (P3.0 + ревью + пины) + Codex `codex/runtime-state-validation` (тесты `b4fcb68`, guard `5124606`,
+- До P3.1 `main` = `f58f3a1`: `0ea0b35` (P3.0 + ревью + пины) + Codex `codex/runtime-state-validation` (тесты `b4fcb68`, guard `5124606`,
   docs `62c4a39`) + коммит ревью (фикстуры `-text`, перепин хеша `tiny_hill_capitals.lua`). Ветки `codex/*`, `work/*`,
   `review/*` и worktrees (`civ5-p15-*`, `civ5-p2*-*`, `.codex\worktrees\*`, `host/work/runtime-state-validation/real-checkout`)
   относятся к прежним этапам; их удаление — только по отдельному запросу владельца. Активная ветка P3.1
@@ -102,13 +101,13 @@
 
 ## Следующая задача (одна)
 
-Сначала закрыть находку 7: собрать public-domain amalgamation SQLite 3.7.17 (версия Firaxis) под AMD64 тем же
-toolchain и подставить его в `host/db_x64.cpp` вместо system `winsqlite3.dll`; добавить в корпус случаи
-переполнения и `printf()` — они должны стать PASS без исключений. Затем P3.2: Bind UTF-8 + Reset/rebind для
-реального запроса `CvTechEntry::CacheResults` к Technology_PrereqTechs (CvTechClasses.cpp:202–213). Сначала
-измерить на x86 время жизни аргумента, очистку привязок и ошибки, затем сравнить x64 на тех же копиях.
-Неправильный индекс, устаревшая привязка и повторный запрос должны иметь отрицательные контроли. Не подключать
-backend к VP и не начинать полный CacheResults/ABI-порт. Это предложение, ещё не разрешение выполнять.
+P3.2 — «тот же SQLite, что у Firaxis, под x64»: полный текст с приёмкой и границами — `civ5-plan.md`, раздел
+«Задача P3.2». Суть: статически собрать public-domain amalgamation SQLite 3.7.17 (единственная загрузка задачи,
+хеш пинится, исходники вне git) с измеренными на x86 опциями `OMIT_AUTHORIZATION, OMIT_AUTOINIT, OMIT_DEPRECATED,
+OMIT_PROGRESS_CALLBACK, OMIT_TCL_VARIABLE, TEMP_STORE=2, THREADSAFE=1` вместо системного `winsqlite3.dll`;
+новый gate `backend_identity` (`sqlite_source_id()` + `PRAGMA compile_options` совпадают); расхождения находки 7
+становятся случаями корпуса с PASS; из исключений остаются только `pointer_bits` и `module`. Bind/Reset для
+`CvTechEntry::CacheResults` — следующая после неё (P3.3). Это предложение, ещё не разрешение выполнять.
 
 ## Правила, которые остаются в силе
 
