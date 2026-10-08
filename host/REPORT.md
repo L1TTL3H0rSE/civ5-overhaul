@@ -1,3 +1,77 @@
+# V1: serialized-state initialization audit, 2026-10-09 — DONE
+
+Ten missing initializations are fixed in an isolated x86 VP 5.4.6 DLL. All eight scenarios
+passed in three fresh processes each with unchanged semantic pins and raw-map repeatability.
+The required historical `python -m unittest stand.test_real -v` also passed: two methods,
+no skips, 48 batch/Rust runs plus 14 full/final diagnostic runs. Exact commands, environment,
+individual verdicts and hashes are in [V1 evidence](../stand/evidence/v1-state-init.json).
+The historical stock city batch needed its existing raw-map exception; the fixed DLL did not.
+
+- Branch `codex/V1`, base `a851c767`; private VP tree `C:/Dev/_Personal/_Mods/civ5-vp-v1`,
+  source base `dcb33a654cd9e8efb038a0733b4025e19cbcd8ba` (Release-5.4.6), source commit
+  `8bf6999f52a4db344a80ec024a78ab077e3e3d50`. Implementation commit `4e4341f`.
+- [vp_state_audit.py](vp_state_audit.py): 3,065 serialized-member references in 141 classes.
+  The requested classes have 80/389/369/669/92/106/19/27 references
+  (Plot/Unit/City/Player/Team/Game/Map/Area). Reviewed 149 candidates: 115 missing lexical
+  initializers, 18 partially initialized array tails and 16 nonserialized compiler findings.
+  Ten category-3 fixes, 135 category-4 exclusions with reasons, four category-5 open findings.
+- [vp_state_init.patch](vp_state_init.patch): ten insertion-only hunks in five files, one
+  reason per member. Includes `vp_plot_init.patch`; apply with `git apply --unidiff-zero`.
+  Fixes `CvPlot::m_iFreeMoveAcross`, `CvPlayer::m_iTotalArtsyAid`, three tile-yield trait
+  flags, three initial public-opinion fields, and two cleared notification-slot fields.
+  No field layout, serializer order, balance formula or AI algorithm was changed.
+- LLVM19 `clang-tidy` `cppcoreguidelines-pro-type-member-init`: 172/172 TUs completed;
+  109 unique constructor diagnostic locations retained. The first `CvGame` invocation
+  needed the private tree's generated `commit_id.inc`; its retry passed. The checker does
+  not follow reset/init helpers, and the lexical inventory is not whole-program dataflow
+  proof. Seven pure audit/build/process-gate tests passed.
+- **Before:** one stock series, three affected scenarios × three fresh processes:
+  execution/pins/raw-map repeatability PASS. The historical intermittent map failure was
+  **NOT_REPRODUCED**, without retries. Raw players hashes did differ in all three triples.
+- **After:** all eight scenarios × three fresh processes: execution/pins/raw-map
+  repeatability PASS. All three stock scenarios passed without `STOCK_MAP_DEFECT` handling;
+  that unchanged exclusion is unnecessary for this fixed DLL. Raw players hashes also
+  agree at every checkpoint of all eight triples. This proves the combined patch over
+  this corpus; individual fields were not isolated with poisoned-memory DLL variants.
+- Build: unchanged reference LLVM19 clang-cl Release x86/43-civ flags and defines;
+  compilation and LTO capped at four jobs. [vp_state_build.py](vp_state_build.py) recreates
+  the bounded recipe. DLL: `host/out/v1/CvGameCore_Expansion2.dll`, I386, SHA256
+  `08310d6397e54d9ecc6fa26866cdd55a0a3b29213abea5c8dd8bc1253ccf4014`.
+  Build marker is `Release-5.4.6-0-gdcb33a65 Dirty`, generated before the local source commit.
+
+The historical suite used stock/plot-init/P15 hashes from the original experiments;
+`CIV5_DLLS` also contained V1 and `CIV5_SESSION_DLL` pointed to V1, but `test_real` selects
+the historical DLL by scenario SHA. Fixed-DLL qualification is therefore the separate
+24-run series from [vp_state_regression.py](vp_state_regression.py), using copied experiment
+and pin metadata with candidate DLL provenance and identical checkpoint/journal expectations.
+Austria's fixed-DLL snapshots matched the original reference; P15 batch/Rust also retained
+trace conformance. Original scenarios, pins, `test_real.py` and the Austria reference are unchanged.
+The historical suite reproduced the stock defect in `tiny_map_city_five_turns` batch:
+all three records report repeatability FAIL solely at `state_hash.map`, while execution
+and pins PASS. Initial map hashes included `b009cac8f4ed92ba` versus `34bf842abf0c323a`;
+the unchanged `STOCK_MAP_DEFECT` accepted this one triple. The other 45 records passed
+repeatability. All seven full/final pairs also had equal raw maps before any exclusion.
+
+Four category-5 fields remain unchanged: `CvDllNetInitInfo::{m_bStatReporting,m_iNumVictories,
+m_iPitbossTurnTime}` and `CvReplayInfo::m_eGameType`. Missing constructor writes are visible,
+but correct network/replay producer values need the separate consumer probes listed in the
+evidence; they are not ACCEPTED_DIVERGENCE. Eighteen `CvTeam` arrays serialize physical capacity
+80 after initializing 64 legal IDs; unused indices 64..79 are category 4, unchanged. Raw teams
+remain volatile; raw game also retains the known nested-vector/pointer serialization issue.
+V1 does not promise whole-game byte determinism or repair garbage already stored in old saves.
+
+[Audit archive](../stand/evidence/v1-state-audit.zip) preserves before/after cross-references,
+all candidate decisions, compiler logs, build recipe, process gates and validation logs.
+[Upstream PR text](../mods/upstream/vp_state_init.md) is drafted; no PR was opened.
+Combined code/Ponytail self-review completed; this is not an independent review.
+
+No game was launched. Every x86 launch used the machine-wide slot and a fresh tasklist gate,
+waiting for game/other x86 processes; x64 hosts were allowed. No installed data, original saves,
+fixtures, pins, policy, reference VP/x64 tree was changed. No downloads/push/merge; local commits
+only. The sole authorized main write is `host/work/pipeline/V1/impl-status.md`.
+
+---
+
 # B1 deterministic bench — PARTIAL, 2026-10-09
 
 Implementation `1848955` on `codex/B1` adds `stand/bench/agent.py`, a strict input guard and

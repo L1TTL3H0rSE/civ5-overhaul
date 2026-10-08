@@ -1,5 +1,26 @@
 # Handoff, 2026-10-09 (R1 слита: инициализация x64 до CacheResults, PARTIAL)
 
+**V1, 9 октября — DONE, `codex/V1`.** Разобраны 149 кандидатов: 115 без явной инициализации,
+18 хвостов массивов, 16 несериализуемых предупреждений; 10 исправлены, 135 категория 4,
+четыре сетевых/replay-поля категория 5 с отдельными следующими пробами. Аудит: 141 класс,
+3 065 ссылок сериализации; LLVM19 clang-tidy 172 TU, семь pure-тестов PASS. Патч
+`host/vp_state_init.patch` — десять присваиваний с причинами, включает plot-init; source commit
+`8bf6999f` в `C:/Dev/_Personal/_Mods/civ5-vp-v1` (`codex/V1`), реализация `4e4341f`.
+DLL `host/out/v1/CvGameCore_Expansion2.dll` (I386, ≤4 jobs), SHA256
+`08310d6397e54d9ecc6fa26866cdd55a0a3b29213abea5c8dd8bc1253ccf4014`.
+Before: три stock-сценария ×3 PASS; исторический map FAIL не воспроизвёлся в единственной серии,
+raw players расходился. After: все восемь ×3 PASS execution/исходные pins/raw map; raw players
+тоже совпал во всех checkpoints. Исключение STOCK_MAP_DEFECT для fixed DLL не требуется и оставлено
+без изменений. Полный `python -m unittest stand.test_real -v`: два метода PASS без skips,
+62 процесса (48 batch/Rust +14 full/final) на исторических stock/plot-init/P15; V1 отдельно
+проверена через копии метаданных с её SHA, без изменения семантических ожиданий. Австрийский эталон
+не менялся. В полном suite stock city batch воспроизвёл raw-map FAIL (одна тройка); тест
+принял его через прежний STOCK_MAP_DEFECT. У V1 все 24 повтора строгие PASS.
+Факты/команды/ограничения — `stand/evidence/v1-state-init.json`, исходный аудит и логи —
+`stand/evidence/v1-state-audit.zip`, upstream-текст — `mods/upstream/vp_state_init.md` (PR не открыт).
+Старые сохранения не очищаются; побайтовая стабильность всего game/teams не заявлена. Игра не
+запускалась; process gate соблюдён, защищённые входы не менялись, push/merge не выполнялись.
+
 **B1, 9 октября — PARTIAL, ветка `codex/B1`, реализация `1848955`.** Добавлены детерминированный Python-агент,
 проверка точных ключей/типов до передачи входа процессу и `stand/bench/run_episode.py`, использующий существующий
 stand/Rust для bootstrap. 30 тестов PASS (17 новых + 13 session/observation). Эпизоды `stand/bench/b1-1` и `b1-2`
