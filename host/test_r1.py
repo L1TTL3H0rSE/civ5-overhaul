@@ -62,6 +62,21 @@ struct NativeArchiveOwner {
 namespace Database { void R1Probe(int,double,void*,bool,int,float); }
 namespace FLua { namespace Details { void Error(const char*, ...); } }
 int main(int argc, char** argv) {
+    if (argc > 2 && !strcmp(argv[1], "localization")) {
+        Database::Connection db;
+        if (!db.Open(argv[2], Database::OPEN_READONLY) || !Localization::Initialize(NULL, db, "Languages", "en_US", false)) return 40;
+        if (argc > 3) { return strcmp(Localization::Lookup(argv[3]).toUTF8(), argv[3]) ? 41 : 0; }
+        Localization::String value = Localization::Lookup("TXT_KEY_PROBE");
+        size_t bytes = 0;
+        if (strcmp(value.toUTF8(bytes), "Actual text") || bytes != 11 || value.IsEmpty()) return 42;
+        Localization::String copy(value), assigned;
+        assigned = value;
+        value = "Changed";
+        if (strcmp(copy.toUTF8(), "Actual text") || strcmp(assigned.toUTF8(), "Actual text")) return 43;
+        if (!Localization::Lookup("TXT_KEY_EMPTY").IsEmpty()) return 44;
+        if (strcmp(Localization::Lookup("TXT_KEY_UNICODE").toUTF8(), "A\\xD0\\x96\\xF0\\x9F\\x98\\x80")) return 45;
+        return 0;
+    }
     if (argc > 2 && !strcmp(argv[1], "database")) {
         Database::Connection db;
         if (!db.Open(argv[2], Database::OPEN_READWRITE)) return 20;
@@ -80,6 +95,8 @@ int main(int argc, char** argv) {
         if (selected.GetText("Missing") != NULL) return 34;
         if (!db.Execute(selected, "SELECT 3.5 AS Value") || !selected.Step() || selected.GetFloat(0) != 3.5f || selected.GetFloat("Value") != 3.5f) return 32;
         if (!db.Execute(selected, "SELECT ? AS Value") || !selected.Bind(1, -7) || !selected.Step() || selected.GetInt("Value") != -7) return 35;
+        if (!selected.GetBool("Value")) return 36;
+        if (!db.Execute(selected, "SELECT 0 AS Disabled, 'true' AS Enabled") || !selected.Step() || selected.GetBool("Disabled") || !selected.GetBool("Enabled")) return 37;
         if (!db.SelectAt(selected, "Languages", "Type", "en_US' OR 1=1 --") || selected.Step()) return 30;
         if (!db.SelectWhere(selected, "Languages", "Type='en_US'") || !selected.Step() || strcmp(selected.GetText(0), "Language_en_US")) return 33;
         Database::Connection cache;
@@ -151,7 +168,8 @@ int main(int argc, char** argv) {
                 connection.executescript("CREATE TABLE Languages(Type TEXT, TableName TEXT);"
                     "INSERT INTO Languages VALUES('en_US','wrong_table');"
                     "CREATE TABLE Language_en_US(Tag TEXT, Text TEXT);"
-                    "INSERT INTO Language_en_US VALUES('TXT_KEY_PROBE','Actual text');")
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_PROBE','Actual text');"
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_EMPTY',''),('TXT_KEY_NULL',NULL),('TXT_KEY_UNICODE','AЖ😀');")
             journal = work / 'database.jsonl'
             run = subprocess.run([exe, 'database', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 0, run.stderr)
@@ -159,6 +177,17 @@ int main(int argc, char** argv) {
                 self.assertEqual(connection.execute('SELECT TableName FROM Languages').fetchone(), ('Language_en_US',))
             with closing(sqlite3.connect(str(database) + '.cache')) as connection:
                 self.assertEqual(connection.execute("SELECT name FROM sqlite_master WHERE name='Probe'").fetchone(), ('Probe',))
+            journal = work / 'localization.jsonl'
+            run = subprocess.run([exe, 'localization', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
+            self.assertIn(['TXT_KEY_EMPTY', ''], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.resolved'])
+            for key in ['txt_key_probe', "' OR 1=1 --", 'TXT_KEY_NULL']:
+                run = subprocess.run([exe, 'localization', database, key], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+                self.assertEqual(run.returncode, 78 if key == 'TXT_KEY_NULL' else 0, run.stderr)
+                records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
+                reason = 'null_text' if key == 'TXT_KEY_NULL' else 'missing_key_fallback'
+                self.assertIn([key], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.' + reason])
 
 
 if __name__ == '__main__':

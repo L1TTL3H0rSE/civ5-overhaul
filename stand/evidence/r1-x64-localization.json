@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "database": {
+    "path": "host/work/localization.db",
+    "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+  },
+  "language": {
+    "ID": 0,
+    "Type": "en_US",
+    "Name": "English",
+    "TableName": "Language_en_US",
+    "TagColumnName": "Tag",
+    "TextColumnName": "Text",
+    "PluralityColumnName": "Plurality",
+    "GenderColumnName": "Gender",
+    "PluralRule": 2,
+    "UseExtendedFont": 0,
+    "FontName": "MS PGothic",
+    "FontWidthScale": 0.4,
+    "FontHeightScale": 0.8
+  },
+  "schema_sql": {
+    "Languages": "CREATE TABLE Languages(\t\"ID\" INTEGER PRIMARY KEY AUTOINCREMENT,\r\n\t\t\t\t\t\t\"Type\" TEXT NOT NULL UNIQUE,\r\n\t\t\t\t\t\t\"Name\" TEXT NOT NULL,\r\n\t\t\t\t\t\t\"TableName\" TEXT NOT NULL,\r\n\t\t\t\t\t\t\"TagColumnName\" TEXT DEFAULT \"Tag\",\t\t\t\t\t-- This column has been deprecated.  Always use \"Tag\".\r\n\t\t\t\t\t\t\"TextColumnName\" TEXT DEFAULT \"Text\",\t\t\t\t-- This column has been deprecated.  Always use \"Text\".\r\n\t\t\t\t\t\t\"PluralityColumnName\" TEXT DEFAULT \"Plurality\",\t\t-- This column has been deprecated.  Always use \"Plurality\".\r\n\t\t\t\t\t\t\"GenderColumnName\" TEXT DEFAULT \"Gender\",\t\t\t-- This column has been deprecated.  Always use \"Gender\".\r\n\t\t\t\t\t\t\"PluralRule\" INTEGER DEFAULT 1,\r\n\t\t\t\t\t\t\"UseExtendedFont\" INTEGER DEFAULT 0,\r\n\t\t\t\t\t\t\"FontName\" TEXT DEFAULT \"MS PGothic\",\r\n\t\t\t\t\t\t\"FontWidthScale\" FLOAT DEFAULT 0.4,\r\n\t\t\t\t\t\t\"FontHeightScale\" FLOAT DEFAULT 0.8)",
+    "LocalizedText": "CREATE TABLE LocalizedText(\"Language\" TEXT,\r\n\t\t\t\t\t\t   \"Tag\" TEXT,\r\n\t\t\t\t\t\t   \"Text\" TEXT,\t\t\t\t\t\t\r\n\t\t\t\t\t\t   \"Gender\" TEXT,\r\n\t\t\t\t\t\t   \"Plurality\" TEXT,\r\n\t\t\t\t\t\t   PRIMARY KEY(Language, Tag))",
+    "Language_en_US": "CREATE VIEW Language_en_US AS SELECT Tag, Text, Gender, Plurality from LocalizedText where Language = 'en_US'"
+  },
+  "counts": {
+    "rows": 33433,
+    "null_tags": 0,
+    "null_text": 251,
+    "empty_text": 234,
+    "distinct_binary": 33433,
+    "distinct_nocase": 33433
+  },
+  "case_probe": {
+    "SQL": "SELECT Text FROM Language_en_US WHERE Tag = ? COLLATE BINARY",
+    "upper": [],
+    "lower": []
+  },
+  "contract": {
+    "table": "Languages en_US -> Language_en_US view -> LocalizedText",
+    "case": "SQLite BINARY per declared schema; no input uppercasing or COLLATE NOCASE",
+    "missing": "Return the input key as a real String, with a Lookup.missing_key_fallback journal entry. This matches the public GetLocalizedText consumer fallback, without claiming Firaxis Lookup internals.",
+    "null_text": "Logged unsupported, exit 78; SQL NULL distinguished from actual empty text.",
+    "empty_text": "Valid stored empty string, logged with key and resolved text.",
+    "unmeasured_format": "Logged unsupported until a real core request demonstrates the needed form.",
+    "scope": "Own en_US adapter; not Firaxis legacy conformance"
+  },
+  "public_header": {
+    "path": "CvLocalization/include/CvLocalization.h",
+    "sha256": "504fa77703e7dbf70dc8bf20c4a4908c86077a896f6bfd67c137ffb44e54334a",
+    "evidence": "SharedString is shared immutable raw text; String owns base/composed strings and arguments; toUTF8 returns composed UTF-8. Lookup fallback and tag case normalization are not specified."
+  },
+  "consumer_fallback": {
+    "path": "CvGameCoreDLL_Expansion2/CvGameCoreUtils.h:316-330",
+    "behaviour": "GetLocalizedText returns szString when composed text is empty; this provides evidence for a visible key fallback if a missing key is observed."
+  },
+  "first_request": {
+    "key": "TXT_KEY_INTERFACEMODE_DEBUG",
+    "text": "Debug Mode",
+    "run": "host/work/r1/localization-01/calls.jsonl"
+  },
+  "missing_key_observation": {
+    "key": "TXT_KEY_INTERFACEMODE_PURCHASE_PLOT",
+    "consumer": "CvBaseInfo::CacheResults, InterfaceModes row ID 20",
+    "database_binary_matches": 0,
+    "database_nocase_matches": 0,
+    "first_run": "host/work/r1/localization-02/calls.jsonl",
+    "first_run_disposition": "Logged refusal, then resolved from open consumer fallback"
+  }
+}

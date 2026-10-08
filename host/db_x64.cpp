@@ -169,6 +169,7 @@ const char* Results::GetText(const char* name) {
     return HasColumn(name) ? GetText(ColumnPosition(name)) : NULL;
 }
 int Results::GetInt(const char* name) { R1_DB_CALL("Results::GetInt.name"); return GetInt(ColumnPosition(name)); }
+bool Results::GetBool(const char* name) { R1_DB_CALL("Results::GetBool.name"); return GetBool(ColumnPosition(name)); }
 float Results::GetFloat(const char* name) { R1_DB_CALL("Results::GetFloat.name"); return GetFloat(ColumnPosition(name)); }
 #endif
 int Results::ColumnCount() const { R1_DB_CALL("Results::ColumnCount"); return sqlite3_column_count(m_Command.stmt); }
