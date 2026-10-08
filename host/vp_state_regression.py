@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from stand.test_stand import run, pins, snapdiff
+from stand.test_stand import run, pins
 from stand.bench.run_episode import x86_slot
 
 ROOT = Path(__file__).resolve().parents[1]

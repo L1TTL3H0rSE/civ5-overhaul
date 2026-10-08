@@ -69,6 +69,23 @@ def writes(body, member, constructor=False):
                 or constructor and re.search(r'\b' + name + r'\s*\(', body))
 
 
+def array_tail_sites(header, methods):
+    """Flag reserved Firaxis array capacity initialized only up to the active ID bound."""
+    found = []
+    for match in re.finditer(r'Firaxis::Array\s*<[^,;]+,\s*(REALLY_MAX_(?:TEAMS|PLAYERS))\s*>\s*(m_\w+)', header):
+        capacity, member = match.groups()
+        for method in methods:
+            body = method['body']
+            for loop in re.finditer(r'for\s*\([^;]+;\s*\w+\s*<\s*(MAX_TEAMS|MAX_PLAYERS)\s*;[^)]+\)\s*\{', body):
+                opening = body.index('{', loop.start())
+                end = closing(body, opening, '{', '}')
+                if writes(body[opening:end], member):
+                    found.append(dict(member=member, capacity=capacity, initialized_bound=loop[1],
+                                      method=method['name'], file=method['file'],
+                                      line=method['line'] + body.count('\n', 0, loop.start())))
+    return found
+
+
 def audit(source, tidy_dir=None):
     core = source / 'CvGameCoreDLL_Expansion2'
     methods, source_hashes = defaultdict(list), {}
@@ -115,6 +132,13 @@ def audit(source, tidy_dir=None):
                 key = (rel, int(line))
                 diagnostics[key] = dict(file=rel, line=int(line), owners=owners, fields=fields.split(', '))
     serialized = {(r['owner'], r['member']) for r in inventory}
+    tails = []
+    for owner in classes:
+        header = core / (owner + '.h')
+        if header.exists():
+            startup = [f for f in methods[owner] if f['name'] == owner or f['name'].lower() in STARTUP]
+            tails.extend(dict(site, owner=owner) for site in array_tail_sites(scrub(header.read_text(encoding='utf-8-sig', errors='replace')), startup)
+                         if (owner, site['member']) in serialized)
     extra = {}
     for diagnostic in diagnostics.values():
         for owner in diagnostic['owners']:
@@ -127,10 +151,12 @@ def audit(source, tidy_dir=None):
     return dict(version=1, source=str(source.resolve()), method='lexical cross-reference; no control-flow or preprocessor proof',
                 limits=['Inline functions in anonymous structs and macro-generated code need manual/tidy review.',
                         'A startup write is evidence of a site, not proof it runs before every read.',
+                        'Partial-array detection covers Firaxis REALLY_MAX_TEAMS/PLAYERS loops; other bounds require review.',
                         'Default-constructed containers, indirect setters, inherited members and non-m_ stream fields need review.'],
                 source_sha256=source_hashes, classes=classes, inventory=inventory,
                 member_init_diagnostics=list(diagnostics.values()),
                 nonserialized_candidates=list(extra.values()),
+                partial_array_candidates=tails,
                 candidates=[dict(owner=r['owner'], member=r['member']) for r in inventory if r['candidate']])
 
 
@@ -165,9 +191,14 @@ def main():
     report = audit(a.source, a.tidy_dir)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print(f'{len(report["classes"])} classes, {len(report["inventory"])} serialized member references, {len(report["candidates"])} candidates')
+    print(f'{len(report["classes"])} classes, {len(report["inventory"])} serialized member references, '
+          f'{len(report["candidates"])} missing-initializer candidates, '
+          f'{len(report["partial_array_candidates"])} reserved-array tails')
     for candidate in report['candidates']:
         print(candidate['owner'] + '::' + candidate['member'])
+    for candidate in report['partial_array_candidates']:
+        print(candidate['owner'] + '::' + candidate['member'] + ' [partial: ' +
+              candidate['initialized_bound'] + ' < ' + candidate['capacity'] + ']')
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@ Target: LoneGazebo/Community-Patch-DLL, Release-5.4.6 (`dcb33a654cd9e8efb038a073
 Draft only; no PR has been opened.
 
 Fresh objects can serialize fields which their initialization paths never write. The
-most visible example is `CvPlot::m_iFreeMoveAcross`: a positive garbage byte grants
+most visible example is `CvPlot::m_iFreeMoveAcross`: a positive garbage value grants
 free movement into an owned destination (`CvUnitMovement.cpp:35`). Initialize ten
 members at their existing initialization sites, without changing layout, serializer
 order, formulas, AI decisions or balance rules.
@@ -41,8 +41,8 @@ including all eight requested core classes. It flags 115 members for review; ten
 fixed, 101 have an existing initializer/default constructor or a producer which writes
 them before use. The same LLVM19 recipe's 172 translation units were checked with
 `cppcoreguidelines-pro-type-member-init`; warnings are retained, not called a clean
-dataflow proof. Six pure regression checks cover the audit's negative control, parser,
-build job cap and process gate.
+dataflow proof. Seven pure regression checks cover the audit's negative control, parser,
+build job cap, reserved-array coverage and process gate.
 
 The one stock baseline series ran the three affected scenarios in three fresh
 processes each. Execution, semantic pins and raw-map repeatability all passed in
@@ -58,6 +58,30 @@ no guessed sentinel was added. Sixteen further nonserialized constructor warning
 were traced to initialization helpers, scratch-buffer producers, first/next iterators,
 executable-hook setup or unused declarations. All individual decisions are in the evidence.
 
-Validation status: fixed-DLL engine regression is pending an idle x86 slot. The
-owner's game must remain closed for each x86 run. No universal whole-game determinism,
-old-save repair, multiplayer handshake or installed-game qualification is claimed.
+The fixed I386 DLL (`08310d6397e54d9ecc6fa26866cdd55a0a3b29213abea5c8dd8bc1253ccf4014`)
+passed all eight scenarios in three fresh processes each: execution, unchanged semantic
+pins and raw-map repeatability PASS. The three stock scenarios need no raw-map exclusion.
+The raw players hash, which varied across each stock baseline triple, also matches at
+all checkpoints of all eight fixed-DLL triples. This is evidence for the combined patch;
+individual fields were not isolated with separate poisoned-memory builds.
+
+The audit also identifies 18 `CvTeam` array tails: physical `REALLY_MAX_TEAMS/PLAYERS`
+capacity is 80, reset loops initialize the 64 legal IDs, and `Firaxis::Array` serialization
+writes all 80. Reserved indices 64..79 have no legal gameplay reader in this profile.
+They are left as category 4 unused capacity; raw teams hashes remain outside the stand's
+repeatability projection. Raw game bytes also retain the existing nested-vector/pointer
+serialization issue. No serializer layout or save compatibility change is included.
+
+The full historical `python -m unittest stand.test_real -v` run passed both methods
+without skips: 48 batch/Rust processes and 14 full/final diagnostic processes. Original
+scenario hashes selected stock, plot-init and P15 DLLs. V1 was supplied in `CIV5_DLLS`
+and `CIV5_SESSION_DLL` and qualified separately through the 24 candidate runs above;
+the historical suite does not silently substitute a DLL with a different SHA. Austria
+retained snapshot conformance; historical P15 also retained decision-trace conformance.
+The stock city batch reproduced the raw-map defect in this later mandatory suite:
+one triple has raw-map-only repeatability FAIL, accepted by the existing
+`STOCK_MAP_DEFECT` exception. All 48 historical executions and pins passed; the other
+45 repeatability records passed. The V1 series passed every raw-map comparison
+without invoking that exception. The initial stock baseline verdicts are retained.
+No universal whole-game determinism, old-save repair, multiplayer handshake or
+installed-game qualification is claimed.

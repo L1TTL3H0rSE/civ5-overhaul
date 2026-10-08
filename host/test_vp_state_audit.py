@@ -46,6 +46,14 @@ flags = ['-m32', '/DMOD_GLOBAL_MAX_MAJOR_CIVS=43', '-flto']
         with self.assertRaises(ValueError):
             build.bounded_recipe('changed recipe')
 
+    def test_reserved_array_tail_is_not_mistaken_for_full_initialization(self):
+        header = 'Firaxis::Array<bool, REALLY_MAX_TEAMS> m_peace;'
+        method = dict(name='reset', file='Test.cpp', line=1,
+                      body='void reset() { for(int i = 0; i < MAX_TEAMS; i++) { m_peace[i] = false; } }')
+        self.assertEqual(audit.array_tail_sites(header, [method])[0]['member'], 'm_peace')
+        method['body'] = method['body'].replace('< MAX_TEAMS;', '< REALLY_MAX_TEAMS;')
+        self.assertEqual(audit.array_tail_sites(header, [method]), [])
+
     def guard(self, inventories):
         calls = []
         def original(self, args, *pos, **kw):
