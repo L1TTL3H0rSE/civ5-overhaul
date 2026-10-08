@@ -290,6 +290,6 @@ int databaseReadMain(int argc, char** argv) {
     return !out ? 3 : success ? 0 : 2;
 }
 
-#ifdef CIV5_DB_X64
+#if defined(CIV5_DB_X64) && !defined(CIV5_HOST_X64)
 int main(int argc, char** argv) { return databaseReadMain(argc,argv); }
 #endif

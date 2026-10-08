@@ -1,0 +1,30 @@
+R1: isolated AMD64 VP tree over dcb33a654cd9e8efb038a0733b4025e19cbcd8ba.
+Reason CvEspionageClasses.cpp hunk: match vector::size size_t without narrowing the container length.
+Reason CvTacticalAI.cpp hunk: evaluate the branch bound as size_t so max has equal-width operands.
+
+diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
+index 691b0dc..ad5add3 100644
+--- a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
+@@ -7830,7 +7830,7 @@ void CvEspionageAI::DoTurn()
+ 	std::stable_sort(aCityScores.begin(), aCityScores.end(), ScoreCityEntryHighEval());
+ 
+ 	// first pass: process only those spies that are already in the cities with the highest scores
+-	for (uint i = 0; i < min((uint)pEspionage->GetNumAliveSpies(), aCityScores.size()); i++)
++	for (uint i = 0; i < min(size_t(pEspionage->GetNumAliveSpies()), aCityScores.size()); i++)
+ 	{
+ 		CvCity* pCity = aCityScores[i].m_pCity;
+ 		if (!pCity)
+diff --git a/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp b/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp
+index 724ea98..89c5b12 100644
+--- a/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp
+@@ -9392,7 +9392,7 @@ bool CvTacticalPosition::makeNextAssignments(int iMaxBranches, int iMaxChoicesPe
+ 
+ 	//sometimes we want to do combo moves, ie swaps should have the combined score of two moves
+ 	//be generous when checking the candidates, so 5x the number of children we want in the end
+-	const size_t iMaxCandidates = max(iMaxBranches * 5u, gOverAllChoices.size() / 2);
++	const size_t iMaxCandidates = max(size_t(iMaxBranches) * 5u, gOverAllChoices.size() / 2);
+ 	const size_t nChoices = gOverAllChoices.size();
+ 
+ 	for (size_t iI = 0; iI < min(nChoices, iMaxCandidates); iI++)

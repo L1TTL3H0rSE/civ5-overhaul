@@ -1,0 +1,151 @@
+"""Manual R1 AMD64 build. No game, x86 build, inventory run or engine execution.
+
+Use --vp for the isolated, patched source tree; CIV5_VP_SRC remains read-only.
+"""
+import argparse
+import ast
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tarfile
+import urllib.request
+
+import build
+import r1_stubs
+from x64_probe import verify_sqlite, SQLITE_DEFINES
+
+LUA_URL = 'https://www.lua.org/ftp/lua-5.1.5.tar.gz'
+LUA_SHA256 = '2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333'
+
+
+def recipe(tc):
+    # Read the existing TU list without importing its executable build script.
+    wanted = {'CPP', 'PCH_CPP', 'PCH_H', 'INCLUDE_DIRS', 'SHARED_PREDEFS', 'CL_SUPPRESS', 'DEF_FILE'}
+    result = {}
+    for node in ast.parse((tc / 'build_vp_clang_local.py').read_text()).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id in wanted:
+            result[node.targets[0].id] = ast.literal_eval(node.value)
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--vp', required=True, type=Path)
+    parser.add_argument('--jobs', type=int, choices=range(1, 5), default=4)
+    parser.add_argument('--link-only', action='store_true')
+    parser.add_argument('--reuse-vp', action='store_true', help='development only: reuse already compiled VP objects')
+    args = parser.parse_args(argv)
+    vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
+    if vp == reference or reference in vp.parents:
+        parser.error('--vp must be separate from the read-only reference')
+    here = Path(build.HERE)
+    out = here / 'out/x64'
+    out.mkdir(parents=True, exist_ok=True)
+    config = recipe(tc)
+    env = dict(os.environ, INCLUDE=str(Path(build.SDK) / 'Include') + ';' + str(Path(build.VC) / 'include'))
+    commands = []
+    sqlite_hashes = {}
+
+    def call(name, command, required=True):
+        command = [str(x) for x in command]
+        p = subprocess.run(command, env=env, capture_output=True, text=True)
+        log = p.stdout + p.stderr
+        (out / (name + '.log')).write_text(log, encoding='utf-8')
+        commands.append(dict(name=name, argv=command, exit=p.returncode))
+        if p.returncode and required:
+            raise RuntimeError(name + ' failed: ' + log[-4000:])
+        return p.returncode, log
+
+    cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MT', '/EHsc', '/O1', '/Ob2', '/Zi',
+          '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/fp:precise',
+          '/DCIV5_HOST_X64', '/DCIV5_DB_X64', '/DCvGameDatabaseAPI=', '/DCvLocalizationAPI=',
+          '/DMOD_GLOBAL_MAX_MAJOR_CIVS=43', '/D_SECURE_SCL=0', '/D_HAS_ITERATOR_DEBUGGING=0',
+          '/D_CRT_SECURE_NO_WARNINGS', '/DNDEBUG', '/DSTRONG_ASSUMPTIONS', '/DVPRELEASE_ERRORMSG',
+          *('/D' + d for d in config['SHARED_PREDEFS']),
+          *('/I' + str(vp / d) for d in config['INCLUDE_DIRS']), '/I' + str(here),
+          *('-Wno-' + d for d in config['CL_SUPPRESS']), '-Wno-overloaded-virtual']
+    pch = out / 'vp.pch'
+
+    def compile_source(source, name, extra=(), pch_mode=None):
+        obj = out / (name + '.obj')
+        flags = [('/Y' + pch_mode + config['PCH_H']), '/Fp' + str(pch)] if pch_mode else []
+        call(name, [*cl, *extra, *flags, source, '/Fo' + str(obj)])
+        return obj
+
+    try:
+        sqlite = tc / 'sqlite-3071700'
+        sqlite_hashes = verify_sqlite(sqlite)
+        lua = here / 'work/r1/lua-5.1.5'
+        archive = lua.parent / 'lua-5.1.5.tar.gz'
+        if not archive.exists():
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            archive.write_bytes(urllib.request.urlopen(LUA_URL, timeout=60).read())
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != LUA_SHA256:
+            raise RuntimeError('Lua source checksum mismatch')
+        if not lua.exists():
+            with tarfile.open(archive) as package:
+                package.extractall(lua.parent, filter='data')
+        vp_sources = [config['PCH_CPP'], *config['CPP']]
+        vp_objects = [out / ('vp-' + Path(s.replace('\\', '/')).stem + '.obj') for s in vp_sources]
+        lua_sources = sorted(p for p in (lua / 'src').glob('*.c') if p.name not in ('lua.c', 'luac.c', 'print.c'))
+        lua_objects = [out / ('lua-' + p.stem + '.obj') for p in lua_sources]
+        host_sources = ['host.cpp', 'fireworks.cpp', 'save.cpp', 'db_read.cpp']
+        common_sources = ['db_x64.cpp', 'r1_journal.cpp', 'r1_varargs.cpp']
+        common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'sqlite3.obj'] + lua_objects
+        host_objects = [out / (Path(s).stem + '.obj') for s in host_sources]
+        if not args.link_only:
+            stub_env = dict(env, CIV5_VP_SRC=str(vp))
+            subprocess.run([os.sys.executable, str(here / 'gen_stubs.py')], env=stub_env, check=True)
+            if not args.reuse_vp:
+                compile_source(vp / config['PCH_CPP'], vp_objects[0].stem, pch_mode='c')
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                tasks = list(zip(vp_sources[1:], vp_objects[1:]))
+                def job(pair):
+                    source, obj = pair
+                    return compile_source(vp / source, obj.stem, pch_mode='u')
+                for i, _ in enumerate(pool.map(job, [] if args.reuse_vp else tasks), 1):
+                    if i % 20 == 0 or i == len(tasks):
+                        print(f'AMD64 VP: {i + 1}/{len(vp_sources)} TU compiled', flush=True)
+            for source in host_sources + common_sources:
+                compile_source(here / source, Path(source).stem, ['/I' + str(sqlite)])
+            compile_source(here / 'r1_closed_data.cpp', 'r1_closed_data')
+            compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/D' + d for d in SQLITE_DEFINES])
+            for source in lua_sources:
+                compile_source(source, 'lua-' + source.stem)
+        # FireWorks implementations are shared source, but linked separately in each module.
+        dll_objects = vp_objects + common_objects + [out / 'fireworks.obj', out / 'r1_closed_data.obj']
+        libpaths = ['/LIBPATH:' + str(Path(build.VC) / 'lib/amd64'), '/LIBPATH:' + str(Path(build.SDK) / 'Lib/x64')]
+        libs = ['libcmt.lib', 'libcpmt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
+                'shell32.lib', 'ole32.lib', 'psapi.lib']
+        for name, objects, flags in [
+            ('CvGameCore_Expansion2', dll_objects, ['/DLL', '/include:_DllMainCRTStartup', '/DEF:' + str(vp / config['DEF_FILE'])]),
+            ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE'])]:
+            extension = '.dll' if '/DLL' in flags else '.exe'
+            link = [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/DEBUG', '/OPT:REF', '/OPT:ICF',
+                    '/NODEFAULTLIB:msvcrt.lib', '/NODEFAULTLIB:msvcprt.lib',
+                    '/INCREMENTAL:NO', '/ERRORLIMIT:0', '/demangle:no', '/OUT:' + str(out / (name + extension)),
+                    *flags, *libpaths, *libs, *objects]
+            rsp = out / (name + '.rsp')
+            rsp.write_text(subprocess.list2cmdline([str(x) for x in link[1:]]))
+            code, log = call(name + '-link', [link[0], '@' + str(rsp)], required=False)
+            if code:
+                assembly = out / (name + '-abort.s')
+                rows = r1_stubs.generate(r1_stubs.unresolved(log), assembly)
+                (out / (name + '-abort.json')).write_text(json.dumps(rows, indent=2) + '\n')
+                obj = out / (name + '-abort.obj')
+                call(name + '-abort', [tc / 'llvm19/bin/clang.exe', '-target', 'x86_64-pc-windows-msvc', '-c', assembly, '-o', obj])
+                call(name + '-link-final', [link[0], '@' + str(rsp), obj])
+        print('built AMD64 VP DLL and civ5host64.exe', flush=True)
+        return 0
+    finally:
+        (out / 'build.json').write_text(json.dumps(dict(commands=sorted(commands, key=lambda c: c['name']),
+            vp=str(vp), reference=str(reference), jobs=args.jobs,
+            sqlite=dict(sha256=sqlite_hashes, defines=SQLITE_DEFINES),
+            lua=dict(url=LUA_URL, sha256=LUA_SHA256)), indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

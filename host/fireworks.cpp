@@ -1,6 +1,9 @@
 /*  The FireWorks services the game exe exports and the DLL's copy of FireWorks resolves by name with
     GetProcAddress(GetModuleHandle(NULL), ...) during its static initialisation. Thirteen names are asked for
     (checked against the strings in the DLL); the rest of the exe's exports are not. */
+#ifdef CIV5_HOST_X64
+#include "fireworks_x64.h"
+#else
 #include "CvGameCoreDLLPCH.h"
 #include <FireWorks/FTempHeap.h>
 #include <FireWorks/FIFile.h>
@@ -183,3 +186,4 @@ struct FileSystem : FIFileSystem {
 };
 static FileSystem g_files;
 EXPORT FIFileSystem* GetFileSystemMgr() { return &g_files; }
+#endif

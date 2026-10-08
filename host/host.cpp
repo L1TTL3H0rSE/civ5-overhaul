@@ -17,6 +17,9 @@
 #include <algorithm>
 #include <fstream>
 #include <sstream>
+#ifdef CIV5_HOST_X64
+#include "r1_journal.h"
+#endif
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
@@ -64,6 +67,14 @@ static std::string jstr(const std::string& s) {
 }
 
 static std::string num(int v) { char b[16]; sprintf(b, "%d", v); return b; }       // VC9's STL has no to_string
+
+#ifdef CIV5_HOST_X64
+bool CvAssertDlg(const char* expr, const char* file, unsigned line, bool& ignore, const char* message) {
+    std::string args = "[" + jstr(expr ? expr : "") + "," + jstr(file ? file : "") + "," + num(line)
+        + "," + (ignore ? "true" : "false") + "," + jstr(message ? message : "") + "]";
+    r1_unsupported("host.CvAssertDlg", args.c_str());
+}
+#endif
 
 static std::string jmap(const std::map<std::string, int>& m) {
     std::string o = "{";
@@ -141,7 +152,12 @@ static bool stageEnd(bool ok, const std::string& err = "") {
     return good;
 }
 
-void engineNoop(const char* name) { ++g.calls[name]; }
+void engineNoop(const char* name) {
+#ifdef CIV5_HOST_X64
+    r1_call(name);
+#endif
+    ++g.calls[name];
+}
 
 static void luaError(const char* where, const char* msg) {     // a Lua error anywhere is a failed stage: the DLL itself ignores most of them
     ++g.calls["lua.error"];
@@ -149,6 +165,9 @@ static void luaError(const char* where, const char* msg) {     // a Lua error an
 }
 
 void engineUnsupported(const char* name) {
+#ifdef CIV5_HOST_X64
+    r1_unsupported(name);
+#endif
     ++g.calls[name];
     if (++g.unsupported[name] == 1) fail(std::string("unsupported engine call ") + name);
 }
@@ -858,10 +877,40 @@ static int runHost(int argc, char** argv) {
         const std::string key = argv[i] + 2;
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players" };
         bool known = false;
+#ifdef CIV5_HOST_X64
+        known = key == "fixture";
+#endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
         g.args[argv[i] + 2] = argv[i + 1];
     }
+#ifdef CIV5_HOST_X64
+    // R1 stops at DoGameStarted. Reject R2/session/installed-game paths at the boundary.
+    if (strcmp(g.arg("mode"), "new") || strcmp(g.arg("fixture"), "tiny_map.lua"))
+        return usage("R1 requires --mode new --fixture tiny_map.lua");
+    const char* deferred[] = {"game", "save", "map", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players"};
+    for (size_t i = 0; i < sizeof deferred / sizeof *deferred; ++i)
+        if (g.args.count(deferred[i])) return usage("option is outside R1 initialization");
+    char executable[MAX_PATH];
+    DWORD pathLength = GetModuleFileNameA(NULL, executable, MAX_PATH);
+    if (!pathLength || pathLength >= MAX_PATH) return 3;
+    std::string binary(executable), root = binary.substr(0, binary.find_last_of("\\/")) + "\\..\\..\\..";
+    if (!g.args.count("out")) g.args["out"] = root + "\\host\\work\\r1\\manual";
+    if (!CreateDirectoryA(g.arg("out"), NULL)) return usage("R1 output directory must be new and its parent must exist");
+    const char* databases[] = {"db", "text"};
+    const char* filenames[] = {"modded.db", "localization.db"};
+    for (int i = 0; i < 2; ++i) {
+        std::string source = g.arg(databases[i], (root + "\\host\\work\\" + filenames[i]).c_str());
+        std::string target = std::string(g.arg("out")) + "\\" + filenames[i];
+        if (!CopyFileA(source.c_str(), target.c_str(), TRUE)) return usage("cannot copy R1 private database");
+        g.args[databases[i]] = target;
+    }
+    g.args["map"] = root + "\\host\\fixtures\\tiny_map.lua";
+    if (!g.args.count("dll")) g.args["dll"] = binary.substr(0, binary.find_last_of("\\/")) + "\\CvGameCore_Expansion2.dll";
+    std::string callJournal = std::string(g.arg("out")) + "\\calls.jsonl";
+    if (!SetEnvironmentVariableA("CIV5_R1_JOURNAL", callJournal.c_str())) return 3;
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+#endif
     std::string mode = g.arg("mode"), out = g.arg("out");
     if (mode != "init" && mode != "new" && mode != "load") return usage("--mode must be init, new or load");
     if (out.empty() || !*g.arg("db") || !*g.arg("text")) return usage("--out, --db and --text are required");
@@ -910,7 +959,12 @@ static int runHost(int argc, char** argv) {
     FILE* cityDamageLog = fopen((out + "\\city_damage.jsonl").c_str(), "wb");
     if (!cityDamageLog) { stageEnd(false, "cannot create city damage journal"); return 2; }
     if (fclose(cityDamageLog)) { stageEnd(false, "cannot close city damage journal"); return 2; }
+#ifdef CIV5_HOST_X64
+    SetDllDirectoryA("");
+    r1_call("host.LoadLibrary", "[\"CvGameCore_Expansion2.dll\"]");
+#else
     SetDllDirectoryA(game.c_str());                     // CvGameDatabase, CvLocalization, lua51 live next to the exe
+#endif
     HMODULE h = LoadLibraryA(dll.c_str());
     if (!h) { fail("cannot load " + dll + ": error " + num(GetLastError())); return 4; }
     if (!redirectImport(h, "USER32.dll", "MessageBoxA", (void*)quietMessageBox)) { fail("the DLL's MessageBoxA import was not found: an assert would block on a dialog"); return 4; }
@@ -988,6 +1042,14 @@ static int runHost(int argc, char** argv) {
         go = stageEnd(go, err);
     }
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
+#ifdef CIV5_HOST_X64
+    if (go) r1_call("host.DoGameStarted.completed");
+    // Do not enter R2 validation, snapshots, turns or shutdown services after the R1 boundary.
+    g.status = go ? "pass" : "fail";
+    writeResult();
+    TerminateProcess(GetCurrentProcess(), go ? 0 : 2);
+    __assume(0);
+#endif
     // Publish current readiness before the first action/snapshot. The exe refreshes this per frame;
     // snapshots and rejected requests must only read it. Auto-end-turn is disabled by this host.
     if (go && mode != "init") ctx->GetGame()->UpdateTestEndTurn();

@@ -53,6 +53,9 @@ def build(llvm='llvm19'):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    if args[:2] == ['--target', 'AMD64']:
+        import build_x64
+        sys.exit(build_x64.main(args[2:]))
     llvm = args.pop(args.index('--llvm') + 1) if '--llvm' in args else 'llvm19'
     args = [a for a in args if a != '--llvm']
     build(llvm)
