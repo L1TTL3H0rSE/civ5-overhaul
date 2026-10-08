@@ -67,5 +67,12 @@
     "database_nocase_matches": 0,
     "first_run": "host/work/r1/localization-02/calls.jsonl",
     "first_run_disposition": "Logged refusal, then resolved from open consumer fallback"
+  },
+  "database_column_names": {
+    "observed_refusal": "Database::Results::ColumnPosition.missing [SubType]",
+    "core": "CvCitySpecializationAI.cpp:50 reads GetInt(\"SubType\")",
+    "data": "CitySpecializations.Subtype (INTEGER); values include 0, 1 and NULL",
+    "resolution": "Fold ASCII column identifiers in the shared named getter/HasColumn cache. Localization tag VALUES remain BINARY and unchanged. Missing numeric columns still refuse.",
+    "test": "SELECT 9 AS Subtype; GetInt(SubType)==9, HasColumn(SUBTYPE), GetText(subtype)==9"
   }
 }

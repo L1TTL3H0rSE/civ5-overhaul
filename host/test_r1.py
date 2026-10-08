@@ -97,6 +97,7 @@ int main(int argc, char** argv) {
         if (!db.Execute(selected, "SELECT ? AS Value") || !selected.Bind(1, -7) || !selected.Step() || selected.GetInt("Value") != -7) return 35;
         if (!selected.GetBool("Value")) return 36;
         if (!db.Execute(selected, "SELECT 0 AS Disabled, 'true' AS Enabled") || !selected.Step() || selected.GetBool("Disabled") || !selected.GetBool("Enabled")) return 37;
+        if (!db.Execute(selected, "SELECT 9 AS Subtype") || !selected.Step() || selected.GetInt("SubType") != 9 || !selected.HasColumn("SUBTYPE") || strcmp(selected.GetText("subtype"), "9")) return 38;
         if (!db.SelectAt(selected, "Languages", "Type", "en_US' OR 1=1 --") || selected.Step()) return 30;
         if (!db.SelectWhere(selected, "Languages", "Type='en_US'") || !selected.Step() || strcmp(selected.GetText(0), "Language_en_US")) return 33;
         Database::Connection cache;

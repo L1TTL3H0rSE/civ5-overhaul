@@ -144,16 +144,23 @@ void Results::Release() { R1_DB_CALL("Results::Release");
 }
 #ifdef CIV5_HOST_X64
 float Results::GetFloat(int index) { R1_DB_CALL("Results::GetFloat"); return static_cast<float>(sqlite3_column_double(m_Command.stmt, index)); }
+// CvCitySpecialization asks for SubType; the real SQLite column is Subtype.
+static std::string columnKey(const char* name) {
+    std::string key(name);
+    for (size_t i = 0; i < key.size(); ++i)
+        if (key[i] >= 'A' && key[i] <= 'Z') key[i] += 'a' - 'A';
+    return key;
+}
 void Results::HashColumnPositions() {
     R1_DB_CALL("Results::HashColumnPositions");
     m_hshColumnPositions.clear();
-    for (int i = 0; i < ColumnCount(); ++i) m_hshColumnPositions[ColumnName(i)] = i;
+    for (int i = 0; i < ColumnCount(); ++i) m_hshColumnPositions[columnKey(ColumnName(i))] = i;
 }
 int Results::ColumnPosition(const char* name) {
     R1_DB_CALL("Results::ColumnPosition");
     if (!name) r1_unsupported("Database::Results::ColumnPosition.null");
     if (m_hshColumnPositions.empty()) HashColumnPositions();
-    stdext::hash_map<std::string, int>::const_iterator found = m_hshColumnPositions.find(name);
+    stdext::hash_map<std::string, int>::const_iterator found = m_hshColumnPositions.find(columnKey(name));
     if (found == m_hshColumnPositions.end()) r1_unsupported("Database::Results::ColumnPosition.missing", ("[" + r1_quote(name) + "]").c_str());
     return found->second;
 }
@@ -161,7 +168,7 @@ bool Results::HasColumn(const char* name) {
     R1_DB_CALL("Results::HasColumn");
     if (!name) r1_unsupported("Database::Results::HasColumn.null");
     if (m_hshColumnPositions.empty()) HashColumnPositions();
-    return m_hshColumnPositions.find(name) != m_hshColumnPositions.end();
+    return m_hshColumnPositions.find(columnKey(name)) != m_hshColumnPositions.end();
 }
 const char* Results::GetText(const char* name) {
     R1_DB_CALL("Results::GetText.name");
