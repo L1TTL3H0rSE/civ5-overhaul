@@ -428,7 +428,7 @@ and the semantic parse of its source without PCH. This is a before/after stabili
 immutable filesystem snapshot: a transient edit restored before the final check is not detected.
 Before compilation, the `source_provenance` gate compares each tracked manifest input in this
 repository and the VP checkout against its pinned commit's blob or exact ordinary CRLF conversion.
-Mixed line endings, changed content and tracked inputs absent from the commit block acceptance;
+Any other bytes, or tracked inputs absent from the commit, block acceptance;
 the result records both commit IDs and the number of blob/CRLF matches per repository.
 `result.json`
 contains the gates, per-TU errors/warnings, group counts, symbols, coverage and exact unmeasured TU

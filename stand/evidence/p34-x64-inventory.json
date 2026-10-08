@@ -3,7 +3,7 @@
   "milestone": "P3.4",
   "date_local": "2026-10-08",
   "baseline": "30970b9a64531a2d7632211929050c1ed7b427c2",
-  "code_sha": "6a50051f28a2e281de75fde6b73423a9f80633cb",
+  "code_sha": "039980331d9ceef2229460b82580e584db79fc53",
   "acceptance": "PASS",
   "status": "PARTIAL",
   "compiled_only": true,
@@ -17,6 +17,7 @@
     "other": 305
   },
   "gates": {
+    "source_provenance": "PASS",
     "x86_control": "PASS",
     "remove_database": "PASS",
     "link_inventory": "PASS",
@@ -5107,37 +5108,38 @@
       "interfaces",
       "frequencies",
       "input hashes",
-      "consumed dependency receipts"
+      "consumed dependency receipts",
+      "committed source provenance"
     ],
     "total_fresh_x64_compilations": 4
   },
   "runs": [
     {
-      "directory": "host/work/p34-fix-final",
-      "command": "python host/x64_inventory.py --out host/work/p34-fix-final",
+      "directory": "host/work/p34-prov-final",
+      "command": "python host/x64_inventory.py --out host/work/p34-prov-final",
       "exit": 0,
       "acceptance": "PASS",
       "status": "PARTIAL",
       "artifacts": {
-        "result.json": "09d1a7f8fb7162fad7510b8ae57db7e86f23075ba8e67821916a87d246e03f93",
-        "inputs.json": "320dbbba60ad52b37795ad7dd82c7e130093c7646eb170dcbaf46e1b3ef23f5f",
+        "result.json": "8d699c866e2f2314f616291425e15a12d7b05e5f7e29f1a503b0f1e70e820fbc",
+        "inputs.json": "1fe00327eb58ad81bc262821a84b89d7654a9edeeea9774f9537b160f98bbc54",
         "frequencies.json": "ceccf95ea62d44c511efe74337de9de2547074ab49780aa074096cbe095d0694",
         "interfaces.json": "7753f691cc10a0aa5e043176fd2ab7f60711a7b043e4b6049a30798a80457d04",
         "owners.json": "218efa6ad018a5d6bc90f603e5469ab20a172eae4e40f76233530aa0df0b434d",
         "x86/compile.json": "06b240cb599d6e639d582b38d4346882a3b82c453384480329c028a167125455",
         "x86/link.log": "c04f440e38edf89620f65d967e7c449fcbc88b0a812d6b8c6059469e151330e6",
-        "x86/link.rsp": "a92c067c03f78bdde9c21415c73ee4ec8e912fb706b0dcc4c4e0a83abae0acfe",
-        "x86/link.dll": "e89f9b06d48d930457966b24a78dab57a7098daf8a4e3898e010f6917fec9916",
-        "x86/without-database-raw.log": "fc5ebd1cafa0f51f6d4093f279a8fa5f4e37e0e49c117f18f7552a84b124941d",
-        "x86-object-requests.log": "06f03471a9f08a0b11780b6db97b1759a09cdaf9871d2d60512333bf5591c1e4",
+        "x86/link.rsp": "0e90f7031d8ed474449118e34782c6ebc8da9d95c8725ca30776117ef8c812f1",
+        "x86/link.dll": "ec812a24f9052f3f56c0ba9b8b280ee39d1b1a60d9c7eff58e9eb27c18b054c7",
+        "x86/without-database-raw.log": "5a35a23963e54f41fd2ccf3f0f20e704395156f37ac0322e446364fbb57cf59d",
+        "x86-object-requests.log": "d8011af5740e3758799762ecee0512a5580c719ef60fab6bc513ce5bcf11a8e2",
         "database-library-symbols.log": "9111dc6df26aeeeb74e9da4a30d196ebd07e86c434d702375afbd9f04467af21",
-        "x86-imports.log": "b8d475931f363606075d9026bb559ebae96628e10bd2304d9701b29da4b2586d",
+        "x86-imports.log": "4e1d76b3e4c3603dfa77727a4efa0bc1e3d30114d98f56c9ada57da1fc49981b",
         "x64/compile.json": "c5c334d72ad5682e0abe50988bfaa34c2160be56b2e9011e1bc45f11f9c8bbda",
-        "x64/link.log": "339355b7274c002b6d78ef21070580a374466334cda2037ad141fdb9eebfc113",
-        "x64/link-raw.log": "9b149d7da44f12c36fbb364871c1c42d8e0fc0bf75c5303797fc9d176dd99a6d",
-        "x64/link.rsp": "1b9bdb9a4f4c4d3800eaae65ea31916207364697319ca5390e5ca1a27e5d6c82",
+        "x64/link.log": "baf653acac3f6fdca7cdc065899b4348b4eb99bb79649b6aaac91f31b0a5ba18",
+        "x64/link-raw.log": "5bfb0b5ddf16aa7a5ede12cbba399c03b302e107ceeb0c3ff5aa3886fe6c25d7",
+        "x64/link.rsp": "2a1c793e27433b150edae44be9774a40dc643e873618a339bb548c1b026c9d68",
         "x64-repeat/compile.json": "a4213d8538525d2a35afd17dcc19b401ba9bc03da430eb5054c0baea2c8229c1",
-        "x64-repeat/link-raw.log": "6cdd2df40db4779b8c2b9a0b9dfd7747df62e6b6494d4069edd8bdd8e7957bf3",
+        "x64-repeat/link-raw.log": "229f81afad67efd6c250622ee2e79dffe70752844f2aaaf2531eaefc33ce15aa",
         "db_x64-symbols.log": "b93331e41db76128cf8c436d206109196c9250c3a3e0345a012a4b6a89aef7c4",
         "dependencies.json": "820ecc54a419fdde08ebd4d8ba14565c64f872c7e45ba0eefa35277db7f321b9",
         "db_x64-build.log": "2805130213a07f0fe9d2cc1f5f42a9163c7818bb2083111e147123243cd1070e",
@@ -5145,36 +5147,44 @@
         "x64/CvGameCoreDLL_Expansion2___precompile.log": "5645bcc4c382fd82691944f853870cbbbb894bd87b039897ec4f8de6985fa8da"
       },
       "stdout": {
-        "path": "host/work/p34-fix-final.log",
-        "sha256": "30232e89d8a8a8451214f4fa52263c596e6efc5ba40a0abbe712d2e189be514b"
+        "path": "host/work/p34-prov-final.log",
+        "sha256": "3222bf64ebd0f55012eaf617d635280b5fba36af91773a52a02f330ee0ab85f1"
+      },
+      "exit_receipt": {
+        "path": "host/work/p34-prov-final.exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "clean_checkout": {
+        "path": "host/work/p34-prov-final.preflight.json",
+        "sha256": "9b6d9a894b610170938d21be20ae942547a368d8f19b559d42eb30530f18e23d"
       }
     },
     {
-      "directory": "host/work/p34-fix-repeat",
-      "command": "python host/x64_inventory.py --out host/work/p34-fix-repeat",
+      "directory": "host/work/p34-prov-repeat",
+      "command": "python host/x64_inventory.py --out host/work/p34-prov-repeat",
       "exit": 0,
       "acceptance": "PASS",
       "status": "PARTIAL",
       "artifacts": {
-        "result.json": "09d1a7f8fb7162fad7510b8ae57db7e86f23075ba8e67821916a87d246e03f93",
-        "inputs.json": "320dbbba60ad52b37795ad7dd82c7e130093c7646eb170dcbaf46e1b3ef23f5f",
+        "result.json": "8d699c866e2f2314f616291425e15a12d7b05e5f7e29f1a503b0f1e70e820fbc",
+        "inputs.json": "1fe00327eb58ad81bc262821a84b89d7654a9edeeea9774f9537b160f98bbc54",
         "frequencies.json": "ceccf95ea62d44c511efe74337de9de2547074ab49780aa074096cbe095d0694",
         "interfaces.json": "7753f691cc10a0aa5e043176fd2ab7f60711a7b043e4b6049a30798a80457d04",
         "owners.json": "218efa6ad018a5d6bc90f603e5469ab20a172eae4e40f76233530aa0df0b434d",
         "x86/compile.json": "06b240cb599d6e639d582b38d4346882a3b82c453384480329c028a167125455",
         "x86/link.log": "c04f440e38edf89620f65d967e7c449fcbc88b0a812d6b8c6059469e151330e6",
-        "x86/link.rsp": "b7b22b722c92a74569ec2615b1caef04f198c48bebb132fbc9cf1189d7b7fca1",
-        "x86/link.dll": "c77f592a2af4b608c5f0fee159896e26738adf798e50cc07d1e9e20e71f98dff",
-        "x86/without-database-raw.log": "58dd0f1dbed12c5149d035d853c223edf953c9a9189daed0d6825350e6fd0cb7",
-        "x86-object-requests.log": "b0fa68d3413b6203e429965c7ec3c72af9b47cc1b867344edfc0c05e3d380b4f",
+        "x86/link.rsp": "c3cd130a510dce0b629a073050410a0f4b8cab002d2cf12d336ea8375423b680",
+        "x86/link.dll": "71bfd5ee16b429bbe72adb91b22f4ac0bd2844c10d0aeb3fc155344b1d3db3c6",
+        "x86/without-database-raw.log": "80d7a95155ad751cfe44795703112f5e1a352f04cd94d3e6be1dcc7cd94676f1",
+        "x86-object-requests.log": "5f7cbe3905b951ee6bb6899a31766a1d302ec0be7b3c7685c0abe3c0e40712c8",
         "database-library-symbols.log": "9111dc6df26aeeeb74e9da4a30d196ebd07e86c434d702375afbd9f04467af21",
-        "x86-imports.log": "c92d6ada3cfd42bd3c5c1424e3be619a1ccb4236097b8414aa70db0471aa4c50",
+        "x86-imports.log": "e507812530bdb379055ac8725f77e708bfba547f91130dbbc95ffb72c71622d1",
         "x64/compile.json": "c5c334d72ad5682e0abe50988bfaa34c2160be56b2e9011e1bc45f11f9c8bbda",
-        "x64/link.log": "60d8652193ee6f9803e2affa87566b7be7441586056e9c04e9ddc31db84351d0",
-        "x64/link-raw.log": "b5c685889e2704c9fef1526d26cd3759e201c01682f851235b38a66e5577b5a6",
-        "x64/link.rsp": "01e2c1952fa685b8bfa76fd5cb4d3b080d8473e3176c55f098d19a3c06730d9c",
+        "x64/link.log": "3e25f076309fe3a6cd36292a4019f2f421333d09064ed0b6bcf28d35472a452a",
+        "x64/link-raw.log": "fb2f73784b62ae5b28ad7e872a3bfa13df90ef6246f125649c7270ec1715e130",
+        "x64/link.rsp": "bd0cb47a9c0d799103d0d901505aea01acc320ed052329bc81d5a1327b38e610",
         "x64-repeat/compile.json": "a4213d8538525d2a35afd17dcc19b401ba9bc03da430eb5054c0baea2c8229c1",
-        "x64-repeat/link-raw.log": "71a152128365f3019afe296b08284264ba3728ad64e7e2ca695c6191047b731a",
+        "x64-repeat/link-raw.log": "49edf9aa298dc3031f1004a26acfb9a4a9d0fa589da6b2488d3c2f4aa2f61130",
         "db_x64-symbols.log": "b93331e41db76128cf8c436d206109196c9250c3a3e0345a012a4b6a89aef7c4",
         "dependencies.json": "820ecc54a419fdde08ebd4d8ba14565c64f872c7e45ba0eefa35277db7f321b9",
         "db_x64-build.log": "2805130213a07f0fe9d2cc1f5f42a9163c7818bb2083111e147123243cd1070e",
@@ -5182,17 +5192,25 @@
         "x64/CvGameCoreDLL_Expansion2___precompile.log": "5645bcc4c382fd82691944f853870cbbbb894bd87b039897ec4f8de6985fa8da"
       },
       "stdout": {
-        "path": "host/work/p34-fix-repeat.log",
-        "sha256": "c4bc5360a31ee0f29f555c7e75fb65f8b7d927dadacb2afd4a1838dd35e66110"
+        "path": "host/work/p34-prov-repeat.log",
+        "sha256": "f0831572d4c818c8ed0f2cf4d0c78f55a0810a636e0eadb2d9978e77fb59c891"
+      },
+      "exit_receipt": {
+        "path": "host/work/p34-prov-repeat.exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "clean_checkout": {
+        "path": "host/work/p34-prov-repeat.preflight.json",
+        "sha256": "cf55767753d556cee361aa29497cb565a11add33953e34349bff5c294dc3b2d7"
       }
     }
   ],
   "regression": {
     "command": "python -m unittest host.test_x64_inventory -v",
-    "passed": 14,
+    "passed": 15,
     "failed": 0,
-    "log": "host/work/p34-fix-unit-tests.log",
-    "sha256": "65dc7a088a30a4671fbd0c7a6f1af0524bca1c1f2d3b2eb9caab2a024a9de0a2"
+    "log": "host/work/p34-prov-unit-tests.log",
+    "sha256": "c252a76694ae2ee27633d06fef7bba0f2f7e72711be72ef22eb7ddce3606d026"
   },
   "limits": [
     "Not a port or x64 simulation; outputs are never loaded.",
@@ -5224,89 +5242,59 @@
     "dependencies_sha256": "820ecc54a419fdde08ebd4d8ba14565c64f872c7e45ba0eefa35277db7f321b9"
   },
   "review_fix": {
-    "finding": "P2: consumed includes absent from input-integrity manifest",
-    "review": "host/work/pipeline/P3.4/review.md",
-    "review_sha256": "660586879c217e0279ee25f440b07e574f235fe87776de20f5580a476cf8880c",
+    "finding": "P2: historical inventory-script hash matches neither committed blob nor ordinary CRLF checkout",
+    "review": {
+      "path": "host/work/pipeline/P3.4/review.md",
+      "sha256": "4510b8329a608600dc3fab8ee13355902b2db9e70660ba2273f1be1f1c7dcf64"
+    },
+    "reviewed_evidence": {
+      "path": "host/work/p34-prov-reviewed-evidence.json",
+      "sha256": "f5bbf9948a0465aa1a9b716890056607602a14a3fb5eda9bf93d645c2f0940a9"
+    },
+    "reviewed_commit": "86bc497eaf9edbb32211e39813bdeb08acb26c20",
     "previous_runs_superseded": [
-      "host/work/p34-final",
-      "host/work/p34-repeat"
+      "host/work/p34-fix-final",
+      "host/work/p34-fix-repeat"
     ],
-    "dependency_audits": [
-      {
-        "directory": "host/work/p34-fix-final",
-        "recorded": 3848,
-        "consumed": 687,
-        "consumers": 697,
-        "raw_compiler_headers": 494,
-        "missing": [],
-        "changed": [],
-        "previously_unrecorded_consumed": [
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\actions.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\diagnostics.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\observation.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\session.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg___gnuc_va_list.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg___va_copy.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_header_macro.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_arg.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_copy.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_list.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_header_macro.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_max_align_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_null.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_nullptr_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_offsetof.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_ptrdiff_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_size_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_wchar_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\float.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\limits.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\stdarg.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\stddef.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\vadefs.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src\\commit_id.inc"
-        ]
-      },
-      {
-        "directory": "host/work/p34-fix-repeat",
-        "recorded": 3848,
-        "consumed": 687,
-        "consumers": 697,
-        "raw_compiler_headers": 494,
-        "missing": [],
-        "changed": [],
-        "previously_unrecorded_consumed": [
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\actions.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\diagnostics.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\observation.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\session.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg___gnuc_va_list.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg___va_copy.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_header_macro.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_arg.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_copy.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stdarg_va_list.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_header_macro.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_max_align_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_null.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_nullptr_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_offsetof.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_ptrdiff_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_size_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\__stddef_wchar_t.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\float.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\limits.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\stdarg.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\stddef.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\lib\\clang\\19\\include\\vadefs.h",
-          "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src\\commit_id.inc"
-        ]
-      }
-    ],
-    "regression": "Real clang/lld x86/x64 header mutations change symbol requests and are rejected; missing manifest entries and deleted inputs are rejected.",
+    "historical_unverified_script_sha256": "8ed0d984160efe569d26c7493b751e47f46b701bd2b31ba235ad8af953fc357a",
+    "historical_digest_relabelled": false,
+    "historical_rejection": {
+      "path": "host/work/p34-prov-historical-rejection.log",
+      "sha256": "30d8ea2f3430a11447ed2924f5f0abbd2d340b42de20fd5f97e61cebeca55aa4"
+    },
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\x64_inventory.py",
+      "commit": "039980331d9ceef2229460b82580e584db79fc53",
+      "manifest_sha256": "ddfb003b170552af51e5bca7749807fa8ce95cb4c4b18410c85ffbed64330a94",
+      "blob_sha256": "ee819da17f7fd864c17c9cf6e72ebfbeb70e179855535c7b32827df74374356e",
+      "crlf_sha256": "ddfb003b170552af51e5bca7749807fa8ce95cb4c4b18410c85ffbed64330a94",
+      "match": "crlf"
+    },
     "audit": {
-      "path": "host/work/p34-fix-audit.json",
-      "sha256": "00a79344ce44e87911391b6be3743b5e7c26d7cdea43bde1d323ed5324a56deb"
+      "path": "host/work/p34-prov-audit.json",
+      "sha256": "99129ba15be505fdb5e1c8e17a8438b6135363f0ff5b173f50ce999d705147dc"
+    },
+    "audit_script": {
+      "path": "host/work/p34-prov-audit.py",
+      "sha256": "dee0a2f841b17613be4c0a8b0f876b6bcead7fa50886f2c68feca336ce00a333"
+    },
+    "regression": "Real Git repositories: exact blob and CRLF pass; mixed endings, changed source, forged manifest digest and staged uncommitted source reject.",
+    "known_limit": "P3: symbols() safely rejects valid raw/readable reference blocks when caller function names are demangled differently (x86 Lua-removal probe); pairing helper unchanged."
+  },
+  "source_provenance": [
+    {
+      "repository": "C:\\Dev\\_Personal\\_Mods\\civ5",
+      "commit": "039980331d9ceef2229460b82580e584db79fc53",
+      "tracked": 10,
+      "blob": 1,
+      "crlf": 9
+    },
+    {
+      "repository": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src",
+      "commit": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+      "tracked": 493,
+      "blob": 9,
+      "crlf": 484
     }
-  }
+  ]
 }

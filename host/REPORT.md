@@ -1,15 +1,23 @@
 # P3.4 VP AMD64 inventory, 2026-10-08
 
 Acceptance **PASS**, inventory **PARTIAL** as permitted by P3.4. Local `codex/P3.4` from
-`main@30970b9`; implementation `9e8542d` + `f5ca700`, input-integrity review fix `6a50051`. Two fresh invocations of
-`python host/x64_inventory.py --out <new-directory>` exited 0 with all seven gates PASS:
-`host/work/p34-fix-final` and `host/work/p34-fix-repeat`. They contain four fresh AMD64 compilations;
+`main@30970b9`; input-integrity fix `6a50051`, source-provenance fix `0399803`.
+Both invocations below ran from clean committed checkout `039980331d9ceef2229460b82580e584db79fc53`:
+`git status --porcelain=v1 --untracked-files=no` was empty before each run; the preflight
+receipts retain the branch, commit and unchanged main ref. Both exited 0 with all eight gates PASS.
+`host/work/p34-prov-final` and `host/work/p34-prov-repeat` contain four fresh AMD64 compilations;
 ordered symbol rows (including frequencies/coverage), compile diagnostics, semantic interface
-index, input hashes and consumed dependency receipts agree. The measurements also match the reviewed
-inventory. Evidence: [p34-x64-inventory.json](../stand/evidence/p34-x64-inventory.json).
-`host/work/p34-final`, `p34-repeat` and earlier development runs are retained as historical evidence;
-their incomplete input manifests are superseded by the two `p34-fix-*` runs. The independent FAIL
-report remains unchanged; this repair awaits independent re-review.
+index, input hashes and consumed dependency receipts agree. All measurements equal both reviewed
+`p34-fix-*` runs. Evidence: [p34-x64-inventory.json](../stand/evidence/p34-x64-inventory.json).
+The earlier `p34-final` / `p34-repeat` and `p34-fix-final` / `p34-fix-repeat` artifacts are retained.
+The script digest recorded by the latter two, `8ed0d984160efe569d26c7493b751e47f46b701bd2b31ba235ad8af953fc357a`,
+remains historically unverified; it was not relabelled. The fresh runs supersede their acceptance
+evidence. The independent FAIL report remains unchanged; this repair awaits independent re-review.
+
+| Fresh run | result.json SHA256 | inputs.json SHA256 |
+|---|---|---|
+| `host/work/p34-prov-final` | `8d699c866e2f2314f616291425e15a12d7b05e5f7e29f1a503b0f1e70e820fbc` | `1fe00327eb58ad81bc262821a84b89d7654a9edeeea9774f9537b160f98bbc54` |
+| `host/work/p34-prov-repeat` | `8d699c866e2f2314f616291425e15a12d7b05e5f7e29f1a503b0f1e70e820fbc` | `1fe00327eb58ad81bc262821a84b89d7654a9edeeea9774f9537b160f98bbc54` |
 
 The recipe/project manifests agree on **173 VP TUs**, plus the existing clang compatibility TU.
 The x86 control compiles 174/174 and links a real I386 DLL with zero unresolved symbols, without
@@ -50,6 +58,15 @@ alone are not a valid pre-LTO oracle. Changing a readable symbol name fails at
 `$.symbols[0].demangled`; the regression also rejects a same-namespace substitution and a wrong
 group. Raw/readable lld diagnostics are paired only if their reference blocks agree.
 
+Known limit from the second review (P3): `symbols()` requires byte-identical raw/readable
+reference blocks. Valid diagnostics are safely rejected when `/demangle:no` also changes a
+reference-site caller name, as in native FLua COFF objects during the x86 Lua-removal probe
+(`FLua::StackValue::Reference` versus its decorated name). The raw requests remain valid:
+x86 has 58 Lua requests and x64 has 42; the 16 extra x86 requests come from retained FLua.
+This does not invalidate the required Database-removal control or this inventory. The helper
+is unchanged; extending such controls needs stable object/source locations and consistently
+demangled caller identities. The review retains the failed logs rather than claiming a pass.
+
 The semantic LLVM index covers all x86 TUs (including inline header calls) and the actual host
 override chains. Across **eight exe-side interface classes** it finds **432 virtual methods**,
 **93 implemented** in host.cpp, **280 statically called** by VP, and **204 called without a host
@@ -58,7 +75,7 @@ ICvUnknown, destructors, static helpers and DLL-owned interfaces are excluded; t
 23-interface count is not this exe-callback surface. This does not claim those 156 methods are
 reached by existing scenarios. Full declarations, signatures and call locations: `interfaces.json`.
 
-Review finding 1 (P2, incomplete input-integrity manifest) is fixed in `6a50051`. The old
+The first review finding (P2, incomplete input-integrity manifest) is fixed in `6a50051`. The old
 tracked-file suffix filter and host whitelist omitted generated/includes and LLVM resource
 headers. The initial manifest now covers generated VP `.inc`, all files in recipe include
 directories regardless of suffix/tracking, local host headers and LLVM/VC/SDK headers. Actual
@@ -75,12 +92,23 @@ manifest found **24 previously omitted consumed inputs**: `vp-src/commit_id.inc`
 The guard remains a before/after hash comparison, not an immutable snapshot: a transient mutation
 restored before the final check is outside its guarantee.
 
-`python host/work/p34-fix-audit.py` passed: both manifests rehashed without mismatches, all raw
-compiler include logs covered by their receipts, all 697 consumers present, all consumed paths in
-the initial manifest, PCH and semantic host inclusions checked, and both runs' ordered measurements
-and dependency receipts equal. Audit/log: `host/work/p34-fix-audit.json`, `p34-fix-audit.log`.
+The second review's P2 source-provenance finding is fixed by an additional gate before compilation.
+Every tracked input from the host repository and VP checkout must match its pinned Git blob or
+the exact ordinary CRLF conversion. It compares the manifest digest itself, not just normalized
+working-file text. Both runs verify **503 tracked inputs each**; all other inputs remain covered
+by the before/after integrity guard. The result records commit IDs and blob/CRLF match counts.
+The inventory script SHA256 is `ddfb003b170552af51e5bca7749807fa8ce95cb4c4b18410c85ffbed64330a94` (CRLF checkout), exactly the CRLF
+conversion of committed blob SHA256 `ee819da17f7fd864c17c9cf6e72ebfbeb70e179855535c7b32827df74374356e`. Uncommitted mixed endings, source changes,
+forged manifest hashes and newly staged sources absent from the commit are rejected by regression.
 
-Regression: `python -m unittest host.test_x64_inventory -v` — **14/14 PASS** (`host/work/p34-fix-unit-tests.log`). It covers exact
+`python host/work/p34-prov-audit.py` passed: all 3848 inputs per run rehashed, all **1006 tracked
+source comparisons** independently matched their committed bytes or CRLF conversion, raw compiler
+include logs matched receipts, all 697 consumers and PCH/host inclusions were checked, and complete
+measurement data matched the reviewed runs. Audit/log: `host/work/p34-prov-audit.json`,
+`p34-prov-audit.log`. Both historical manifests also fail the new gate against their recorded
+`6a50051` commit at the exact script path (`host/work/p34-prov-historical-rejection.log`).
+
+Regression: `python -m unittest host.test_x64_inventory -v` — **15/15 PASS** (`host/work/p34-prov-unit-tests.log`). It covers exact
 failure paths, omitted TUs, output overwrite refusal, diagnostics beyond lld's default limit,
 operator ownership and a compiler-backed fixture distinguishing overloads/static/unrelated calls.
 The new fixture runs real clang/lld for x86 and x64: mutating an untracked `.inc` or host header
