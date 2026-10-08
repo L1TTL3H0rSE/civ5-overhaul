@@ -906,6 +906,10 @@ static int runHost(int argc, char** argv) {
 
     // ---- init
     stageBegin("init");
+    // Empty observed history is an artifact too; absence must not stand in for zero callbacks.
+    FILE* cityDamageLog = fopen((out + "\\city_damage.jsonl").c_str(), "wb");
+    if (!cityDamageLog) { stageEnd(false, "cannot create city damage journal"); return 2; }
+    if (fclose(cityDamageLog)) { stageEnd(false, "cannot close city damage journal"); return 2; }
     SetDllDirectoryA(game.c_str());                     // CvGameDatabase, CvLocalization, lua51 live next to the exe
     HMODULE h = LoadLibraryA(dll.c_str());
     if (!h) { fail("cannot load " + dll + ": error " + num(GetLastError())); return 4; }
