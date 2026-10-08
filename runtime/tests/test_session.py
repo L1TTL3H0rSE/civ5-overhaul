@@ -274,7 +274,7 @@ class SessionTests(unittest.TestCase):
         _, result, record = self.invoke_mutation('city_never_observed', CITY_COMBAT_ACTIONS,
             'True', "del data['diagnostics']['city_health']", 'combat_city_pass')
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('city health', record['error'])
+        self.assertIn('city_health', record['error'])
 
     def test_trained_settler_becomes_retained_city_with_independent_choices(self):
         for combat in (False, True):
@@ -329,7 +329,8 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len((out / 'received.jsonl').read_text().splitlines()), 7)
 
     def test_two_city_selectors_ignore_order_and_keep_every_completion(self):
-        out, result, _ = self.invoke_mutation('settler_reordered_cities', SETTLER_ACTIONS, 'seq >= 8',
+        # Keep this ordering across every acknowledgment; checkpoints cannot introduce a reorder.
+        out, result, _ = self.invoke_mutation('settler_reordered_cities', SETTLER_ACTIONS, 'True',
             "data['players'][0]['cities'].reverse(); p['cities'].reverse()", 'settler_cities')
         self.assertEqual(result.returncode, 0, result.stderr)
         for name, mutation in (
@@ -990,10 +991,13 @@ class SessionTests(unittest.TestCase):
                     city = next(c for c in economy['cities'] if c['id'] == 8192)
                     self.assertEqual(city['production']['progress100'], 4000)
 
-    def test_legacy_without_economy(self):
-        _, result, record = self.invoke('legacy_no_economy')
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(record['status'], 'pass')
+    def test_legacy_without_diagnostics_fails_before_dispatch(self):
+        out, result, record = self.invoke('legacy_no_economy')
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(record['status'], 'fail')
+        self.assertIn('diagnostics', record['error'])
+        self.assertFalse((out / 'received.jsonl').exists())
+        self.assertFalse(alive(record['host_pid']))
 
     def test_completed_selection_requires_observed_nullable_state(self):
         source = (HERE / 'fake_host.py').read_text()
@@ -1048,26 +1052,27 @@ class SessionTests(unittest.TestCase):
             'city_settler_survives': (1, 'consume'), 'city_no_found': (1, 'exactly one'),
             'city_two_founded': (1, 'exactly one'), 'city_wrong_tile': (1, 'unit tile'),
             'city_missing_units': (1, 'missing units'), 'city_found_identity': (1, 'identity mismatch'),
-            'city_missing_economy': (1, 'version'),
+            'city_missing_economy': (1, 'diagnostics.economy'),
             'city_wrong_research': (3, 'selection'), 'city_research_missing_progress': (3, 'progress100'),
             'city_research_null_progress': (3, 'progress100'), 'city_research_negative_progress': (3, 'progress/cost'),
             'city_research_missing_cost': (3, 'cost'), 'city_research_missing_known': (3, 'known_techs'),
             'city_research_immediate': (3, 'immediate completion'),
-            'city_selector_absent': (3, 'no match'), 'city_selector_ambiguous': (3, 'ambiguous'),
+            'city_selector_absent': (3, 'human city disappeared'), 'city_selector_ambiguous': (3, 'ambiguous'),
             'city_duplicate_id': (3, 'duplicate city'), 'city_selector_owner': (3, 'identity mismatch'),
             'city_selector_coords': (3, 'identity mismatch'), 'city_selector_identity': (3, 'missing city economy'),
             'city_selector_duplicate': (3, 'identity mismatch'), 'city_building_already_built': (3, 'already built'),
             'city_wrong_building': (4, 'selection'), 'city_wrong_kind': (4, 'building production'),
             'city_building_missing_progress': (4, 'progress100'), 'city_building_null_progress': (4, 'progress100'),
             'city_building_missing_cost': (4, 'cost'), 'city_building_missing_built': (4, 'built_buildings'),
-            'city_building_immediate': (4, 'immediate completion'), 'city_production_identity': (4, 'identity changed'),
-            'city_checkpoint_research_change': (5, 'selection'), 'city_checkpoint_progress': (5, 'failed to advance'),
-            'city_checkpoint_building_change': (5, 'selection'),
+            'city_building_immediate': (4, 'immediate completion'), 'city_production_identity': (4, 'human city disappeared'),
+            'city_checkpoint_research_change': (5, 'diagnostics.economy.players[0].research.type'),
+            'city_checkpoint_progress': (5, 'diagnostics.economy.players[0].research.progress100'),
+            'city_checkpoint_building_change': (5, 'diagnostics.economy.players[0].cities[0].production.type'),
             'city_no_research_progress': (7, 'failed to advance'), 'city_no_building_progress': (7, 'failed to advance'),
             'city_research_changed': (7, 'selection'), 'city_research_id_changed': (7, 'changed identity'),
             'city_progress_missing_on_turn': (7, 'progress100'), 'city_regression': (7, 'progress/cost'),
             'city_building_changed': (7, 'selection'), 'city_building_id_changed': (7, 'changed identity'),
-            'city_lost_city': (7, 'identity changed'), 'city_owner_changed': (7, 'identity mismatch'),
+            'city_lost_city': (7, 'human city disappeared'), 'city_owner_changed': (7, 'identity mismatch'),
             'city_lost_completion': (13, 'selection'),
         }
         for fault, (last_request, error) in faults.items():
@@ -1125,7 +1130,8 @@ class SessionTests(unittest.TestCase):
                 with self.subTest(fault=fault):
                     out, result, record = self.invoke(fault, timeout=800)
                     self.assertEqual(result.returncode, 2, result.stderr)
-                    self.assertTrue(record['error'].startswith('timeout:'), record)
+                    stage = 'ready' if fault == 'hang' else 'checkpoint 1'
+                    self.assertEqual(record['error'], stage + ': timeout: session deadline exceeded')
                     self.assertFalse(alive(record['host_pid']))
                     if (out / 'fake_pids.json').exists():
                         self.assertTrue(all(not alive(pid) for pid in json.loads((out / 'fake_pids.json').read_text())))
@@ -1169,7 +1175,7 @@ k.FreeConsole()
             _, stderr = driver.communicate(timeout=5)
             self.assertEqual(driver.returncode, 2, stderr)
             record = json.loads((out / 'session_result.json').read_text())
-            self.assertEqual(record['error'], 'cancelled')
+            self.assertEqual(record['error'], 'ready: cancelled')
             self.assertTrue(all(not alive(pid) for pid in json.loads((out / 'fake_pids.json').read_text())))
         finally:
             if driver.poll() is None:

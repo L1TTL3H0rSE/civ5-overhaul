@@ -14,7 +14,10 @@ fault = os.environ.get('SESSION_FAULT', 'pass')
 assert args['--session'] == 'stdio' and args['--command'] == 'none'
 if '--observe-players' in args:
     (out / 'received_observe_players.txt').write_text(args['--observe-players'], encoding='ascii')
-state = {'version': 2, 'turn': 0, 'active_player': 0, 'players': [
+state = {'version': 2, 'turn': 0, 'game_state': 0, 'active_player': 0,
+    'map': {'w': 16, 'h': 16, 'land': 256, 'owned': 0, 'plots_hash': '0000000000000000'},
+    'state_hash': {'map': 'fake-map', 'support': 'fake-support', 'bytes': 1},
+    'volatile': {'state_hash_game': 'fake-game'}, 'excluded': [], 'players': [
     {'id': 0, 'human': True, 'alive': True, 'turn_active': True, 'units': [
         {'id': 1001, 'type': 'UNIT_SETTLER', 'x': 3, 'y': 4, 'moves': 120},
         {'id': 1002, 'type': 'UNIT_WARRIOR', 'x': 3, 'y': 4, 'moves': 120}], 'cities': []}]}
@@ -26,7 +29,9 @@ economy['policies'] = {'version': 1, 'culture100': 2500, 'next_cost': 25, 'free'
         {'id': 1, 'type': 'POLICY_BRANCH_LIBERTY', 'opener': 'POLICY_LIBERTY', 'unlocked': False}]}
 if fault.startswith('combat_honor'): economy['policies']['owned'] = ['POLICY_HONOR']
 state['diagnostics'] = {'economy': {'version': 1, 'players': [economy]}}
-state['diagnostics']['coverage'] = {'observed': [], 'missing': {}}
+state['diagnostics']['rng'] = {'sync': {'seed': '123', 'call_count': 0, 'reset_count': 0}}
+state['diagnostics']['coverage'] = {'observed': ['diagnostics.combat', 'diagnostics.city_health',
+    'diagnostics.rng.sync.seed', 'diagnostics.rng.sync.call_count', 'diagnostics.rng.sync.reset_count'], 'missing': {}}
 state['diagnostics']['ai'] = {'players': [{'id': 0, 'units': []}]}
 state['diagnostics']['work'] = {'version': 1,
     'build': {'id': 2, 'type': 'BUILD_FARM', 'improvement_id': 3, 'improvement_type': 'IMPROVEMENT_FARM'},
@@ -37,16 +42,15 @@ build_orders = {}
 unit_sequence = 2000
 phase = 'initial'
 combat_enabled = fault.startswith('combat_')
+state['diagnostics']['combat'] = {'version': 1,
+    'promotion_types': [{'id': 10, 'type': 'PROMOTION_SHOCK_1'}, {'id': 20, 'type': 'PROMOTION_DRILL_1'}],
+    'units': [], 'last_event': None, 'events': []}
+state['diagnostics']['city_health'] = dict(version=1, cities=[], changes=[])
 if combat_enabled:
     state['players'].append({'id': 63, 'human': False, 'alive': True, 'turn_active': False,
         'cities': [], 'units': [{'id': 1012, 'type': 'UNIT_BARBARIAN_WARRIOR', 'x': 4, 'y': 4, 'moves': 120}]})
-    state['diagnostics']['combat'] = {'version': 1,
-        'promotion_types': [{'id': 10, 'type': 'PROMOTION_SHOCK_1'}, {'id': 20, 'type': 'PROMOTION_DRILL_1'}],
-        'units': [], 'last_event': None, 'events': []}
     if fault.startswith('combat_multi_'):
         state['players'][1]['units'] += [dict(id=i,type='UNIT_BARBARIAN_ARCHER',x=6,y=4,moves=120) for i in (1013,1014)]
-    if fault.startswith('combat_city'):
-        state['diagnostics']['city_health'] = dict(version=1, cities=[], changes=[])
 
 
 def combat_units():
@@ -54,7 +58,7 @@ def combat_units():
     previous = {(u['player'], u['id']): u for u in combat['units']}
     combat['units'] = []
     for player in state['players']:
-        for unit in player['units']:
+        for unit in player.get('units', []):
             unit.setdefault('damage', 0)
             combat['units'].append(previous.get((player['id'], unit['id']), dict(
                 player=player['id'], id=unit['id'], max_hp=100, experience100=0,
@@ -166,7 +170,14 @@ def observation(data, viewer):
 
 
 def emit(seq, status, name, error=None):
-    if combat_enabled: combat_units()
+    if 'combat' in state.get('diagnostics', {}): combat_units()
+    for player in state['players']:
+        player.setdefault('civ', 'CIVILIZATION_FAKE')
+        player.setdefault('gold', 0)
+        player['num_cities'] = len(player['cities'])
+        for city in player['cities']:
+            city.setdefault('name', 'Fake City')
+            city.setdefault('pop', 1)
     if 'city_health' in state.get('diagnostics', {}):
         health = state['diagnostics']['city_health']
         old = {(c['player'], c['id']): c for c in health['cities']}
