@@ -12,8 +12,8 @@ Manual build, with a separate source tree containing `host/vp_x64.patch`:
 The output's parent must exist. The host copies both private databases from `host/work/` into the
 new run directory. `--db`, `--text` and `--dll` can select explicit inputs. No installed-game path or
 Firaxis library is used. R1 rejects load, turns, session and action options and stops at DoGameStarted
-or the first refusal. The unchanged first-argument `--db-read` / `--db-bind` controls use the statically
-linked native SQLite implementation; their required `--game` argument is ignored in this target.
+or the first refusal. The unchanged first-argument `--db-read` / `--db-bind` controls use the same source-built
+r1_sqlite.dll shared by the host and VP; their required `--game` argument is ignored in this target.
 
 Unknown closed functions capture Windows x64 argument slots and terminate immediately with exit 78;
 exit 74 indicates journal I/O/capture failure. `calls.jsonl` is flushed before termination, including
@@ -23,9 +23,15 @@ ordered call-prefix repeatability, not a state/gameplay determinism claim. The r
 `result.json` can remain `init=running` on loader-time refusal; exit 78 plus the final journal event
 must be read together. No destructor/teardown is attempted after unsupported state.
 
-Current R1: PARTIAL, WorldBuilder constructor blocks DLL loading before the databases and ICv context.
-See [REPORT.md](REPORT.md) and [evidence](../stand/evidence/r1-x64-init.json). Remaining Database,
-Localization, stream/WorldBuilder services are explicit refusals. The complete x86 contract follows.
+Current R1: PARTIAL. The observed prefix passes DLL loading, both databases, the narrow en_US
+Localization bootstrap and CvGlobals::Init, then refuses at Bind(int) during CacheResults. Bind(int)
+is now implemented/native-tested; the current build has not had a further VP run or the required
+pair of equal fresh-process journals because mandate §0.3 forbids runs during the owner's game.
+The next unsupported symbol is therefore NOT_OBSERVED, not the already implemented Bind symbol.
+WorldBuilder globals are excluded, and actual ICvWorldBuilderMapLoader::Preload for .civ5map reaches
+an explicit logged exit-78 thunk. Lookup/composition/ICU, streams and archive registration/serialization
+remain unsupported. See [REPORT.md](REPORT.md) and [evidence](../stand/evidence/r1-x64-init.json), which
+separate the last runtime binary hashes from the current build. The complete x86 contract follows.
 
 One run = one process of `civ5host.exe` on private copies of its inputs, writing everything into `--out`.
 

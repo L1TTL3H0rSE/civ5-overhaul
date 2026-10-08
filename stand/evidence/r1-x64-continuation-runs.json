@@ -1,0 +1,803 @@
+[
+  {
+    "pid": 39456,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-1"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-1/calls.jsonl",
+    "records": 63,
+    "sha256": "f3ddb4464cbc1ea22b88ce3b413a48d720be299b59245c52afb3fdc3279c9d85",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "??0String@Localization@@QEAA@XZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "36774684b69e9fd2209837be85f0ad9606cce8301fc5341c9e38f6a72d1ee741",
+      "CvGameCore_Expansion2.dll": "31589e81cd026a2bb6f72abe18b6aa132688c2543fe5469adc201a9a07ba73e5"
+    },
+    "attempt": 1,
+    "resolution": "Construct the real empty Localization members declared by CvLocalization.h; composition remains unsupported.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 38628,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-2"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-2/calls.jsonl",
+    "records": 66,
+    "sha256": "7ea56e7411518cd8562cc8ecbc1eec90a0e0c3cb4d9775e92ca2c6f5263c5f08",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetInstance@FDebugHelper@@SAAEAV1@XZ",
+      "args": []
+    },
+    "binaries": {
+      "civ5host64.exe": "a3a47172679609a76284844c7872fb9f16d7924130a0cd5e5fc47261470ce943",
+      "CvGameCore_Expansion2.dll": "a82ec6d3b35a0da493052280314494f4a330094e4751cbb1f91bb11ba2bfa079"
+    },
+    "attempt": 2,
+    "resolution": "Tracked VP guard omits optional closed PDB preloading in x64 DllMain; no simulation read-back.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 26448,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-3"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-3/calls.jsonl",
+    "records": 66,
+    "sha256": "f57651afb0d560018d5721b9ef045d7f669913cd356fccba4b1666639878fc02",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetInstance@FILogFileMgr@@SAAEAV1@XZ",
+      "args": []
+    },
+    "binaries": {
+      "civ5host64.exe": "8592cfdb76432d04622cc2e6b637490a8f6a5fae9c4e6641b84e2de42758e3c4",
+      "CvGameCore_Expansion2.dll": "a7110a42e76ab996e875de4a0b7355ec74ff9b52bac9d6f90320fce2c12c45c6"
+    },
+    "attempt": 3,
+    "resolution": "Implement real file-backed FILogFile/FILogFileMgr operations used by initialization; remaining operations abort.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 26172,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-4"
+    ],
+    "exit": 3,
+    "journal": "host/work/r1/continuation-4/calls.jsonl",
+    "records": 139,
+    "sha256": "1bef4ff5ae01d5eb486f260659c2e7be7be3028d829a462b019aa05b787c4eb5",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "41168c66350778547499f9fb390ea7708433112b5139f191401d0c9ec57eb764",
+      "CvGameCore_Expansion2.dll": "77681752bdf861ff04c30b656bf05a8fa31dd2829ea3e43e1d4c6689910f2912"
+    },
+    "attempt": 4,
+    "resolution": "R1 Connection::Open accepts real SQLite OPEN_READWRITE on private copies; previous READONLY guard threw exit 3.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 23024,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-5"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-5/calls.jsonl",
+    "records": 87,
+    "sha256": "a7ad70081ccfd037d39e1ec8ec1b5cf90bb7f1a6dff208a5c6ccb5fd0c17fbbd",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Initialize@Localization@@YA_NPEB_WAEAVConnection@Database@@PEBD2_N@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        false
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "689bd18da48dc7914bf77af100dd692cc2eeda46af1ac63521c77fcd74bd1b7c",
+      "CvGameCore_Expansion2.dll": "716453ccf5f6832d1f98ec243606999bfe3673beb01d3ef54e7f1abcb01f0d34"
+    },
+    "attempt": 5,
+    "resolution": "Narrow en_US dictionary bootstrap validates Languages/Language_en_US and retains the database; no ICU or formatter claim.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 34076,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-6"
+    ],
+    "exit": 3221225477,
+    "journal": "host/work/r1/continuation-6/calls.jsonl",
+    "records": 89,
+    "sha256": "6acb74864d59d800e63bc8a6936cc74e7c25e7e3fbfba16c23055a48be47d8de",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "2562f37d31343e9d8182cff412435f5b2a5447c051bb646431bd2d7f8af05bca",
+      "CvGameCore_Expansion2.dll": "cb6372462b23e4a2e10877fb36c2ce92cab46a35f129be6768bc2683dab7841b"
+    },
+    "attempt": 6,
+    "resolution": "Fix cross-module SQLite state: host and VP share one source-built r1_sqlite.dll instead of two static SQLite instances.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 10324,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-7"
+    ],
+    "exit": 3221225477,
+    "journal": "host/work/r1/continuation-7/calls.jsonl",
+    "records": 89,
+    "sha256": "6acb74864d59d800e63bc8a6936cc74e7c25e7e3fbfba16c23055a48be47d8de",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "2562f37d31343e9d8182cff412435f5b2a5447c051bb646431bd2d7f8af05bca",
+      "CvGameCore_Expansion2.dll": "cb6372462b23e4a2e10877fb36c2ce92cab46a35f129be6768bc2683dab7841b"
+    },
+    "attempt": 7,
+    "resolution": "Same old binaries reran after a failed link; this crash is not evidence that the shared-SQLite fix failed.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 39548,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-8"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-8/calls.jsonl",
+    "records": 109,
+    "sha256": "efa42062f12729fc21bedbba224d688139d614b8eefdabfd4129233fb631d8b6",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Execute@Results@Database@@QEAA_NXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "c94dad3b6cf43cb4833f903cdcbd190f9ac51fcdc552485059af0f23882450aa",
+      "CvGameCore_Expansion2.dll": "73da323cc38e57b119558cf06401e449896b4d31bf8d535b891dd4b784e65daf"
+    },
+    "attempt": 8,
+    "resolution": "Results::Execute calls sqlite3_step and requires SQLITE_DONE.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 3924,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-9"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-9/calls.jsonl",
+    "records": 120,
+    "sha256": "90f13eb5e438175dad02f2af3dd6748d71f382a3e587ecdfe1389c6269746900",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?FromUTF8ToUTF16@CvStringUtils@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "d5b2cc87e3f172bd9978a109a006dd8a5a43af7119c5b0fbf183b26497d54f5c",
+      "CvGameCore_Expansion2.dll": "39a26ed9bf1f35d36e156c9a9ec5d2f453b08d06c68f0dd353dd80cbb1252ae1"
+    },
+    "attempt": 9,
+    "resolution": "Convert UTF-8 to UTF-16 with Windows MultiByteToWideChar, rejecting invalid input.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 14992,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-10"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-10/calls.jsonl",
+    "records": 123,
+    "sha256": "56b55359cd9d549e32c9c339c559f18e7a5d6171737a4393efed09ab1af07c8d",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "Database::Connection::Open.flags",
+      "args": [
+        65542
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "1b2c61b7b0ec3d76d8563ef8c4becdc32fc2068be2d5c32cb1d90c7e01128a99",
+      "CvGameCore_Expansion2.dll": "41fdf99e64e3f6974b0f77d577852d4269afbd4a306a6a1760e156cc04aaf655"
+    },
+    "attempt": 10,
+    "resolution": "Allow observed READWRITE|CREATE|FULLMUTEX flags 65542 for the private cache database.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 36148,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-11"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-11/calls.jsonl",
+    "records": 124,
+    "sha256": "425d88b70725882c019c5b143b4231d06cfe6b8bea72602fee8d2bc585b7e21b",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Execute@Connection@Database@@QEBA_NPEBDH@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        -1
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "ef237f01af4ae5e9debe9f86417d1eddd108675b81c1dbbb464a483056120856",
+      "CvGameCore_Expansion2.dll": "9b075a7e4453073133aa43c7dc7dfa4c8953e6a4cf6666985e270a957d9b3d8e"
+    },
+    "attempt": 11,
+    "resolution": "Connection::Execute(query) executes a real non-row Results statement.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 28056,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-12"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-12/calls.jsonl",
+    "records": 139,
+    "sha256": "549409303826746c4e1fa56319d43f70307880335acb8c5161dfcad220e92df3",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?reset@FAutoArchive@@QEAAXXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "ee7a133424e87ff1eb4721989409d2fadabed9829661e151a9deda89d5c6ccad",
+      "CvGameCore_Expansion2.dll": "f4c01fb30dcd7836974c856b74de8062a62d2d5eb171749d0b433a7f3dc72d90"
+    },
+    "attempt": 12,
+    "resolution": "FAutoArchive::reset calls registered variables reset and clears dirty state, from public archive/variable headers.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 27576,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-13"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-13/calls.jsonl",
+    "records": 140,
+    "sha256": "5ec91c20d26a455d8c8b45c6459f51bcb32ba33e3ffd8d60d5046ce8a8970f96",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?clearDelta@FAutoArchive@@QEAAXXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "e0edde9292c94cb4925342c84cd302104ee06f69f96f9e0bc0523d1767aa1432",
+      "CvGameCore_Expansion2.dll": "5f3caa1981f2f61901bd4ee3437cb97e5b3e9736181a904ed5bec684716b0ab2"
+    },
+    "attempt": 13,
+    "resolution": "FAutoArchive::clearDelta calls dirty variables clearDelta and clears the dirty set.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 36084,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-14"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-14/calls.jsonl",
+    "records": 527,
+    "sha256": "25068cf57cd0d88fe30de1db86a819dd70226890de318a7827290a5a59f5f1fd",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?BeginTransaction@Connection@Database@@QEAAXXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "f1c012333a618d3ddec397bd2831b2be7c2911aaad4ecbba6e19e4d688fc37b7",
+      "CvGameCore_Expansion2.dll": "d1ce5567c499e4474696e4e49e21e0f44617a22c9dda12cc1b95df5a9d41b278"
+    },
+    "attempt": 14,
+    "resolution": "BeginTransaction executes BEGIN; failure aborts.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 6096,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-15"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-15/calls.jsonl",
+    "records": 541,
+    "sha256": "37ba88aaf5694263754ce01a0f605d2f015c90362ac77d6eac252399d784fd35",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?SelectAll@Connection@Database@@QEAA_NAEAVResults@2@PEBD@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "e2e9cf91b83caad8d3ce0b200c20e3cc025293a144cbf4d698af57632fe5aaab",
+      "CvGameCore_Expansion2.dll": "5a53e285f42fa3bca5a9aafaa5a86b72ca5d6a25df2b63d877a03829e7410325"
+    },
+    "attempt": 15,
+    "resolution": "SelectAll executes a quoted-table SELECT using the declared Results projection.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 26260,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-16"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-16/calls.jsonl",
+    "records": 547,
+    "sha256": "fb8d2fbe1dc017123dd6526fd979b9b29aba067f7a73e6abae3baee69f9bbe07",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?EndTransaction@Connection@Database@@QEAAXXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "176842710fee877345d7135dc79c22a993c0ddf2c9b3319dbc53321568b4ef75",
+      "CvGameCore_Expansion2.dll": "c2383b15d65b5478ef9e0b898b0601b5ad3ddaf3a16f087c6e874aae7d4627d1"
+    },
+    "attempt": 16,
+    "resolution": "EndTransaction executes COMMIT; failure aborts.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 26924,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-17"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-17/calls.jsonl",
+    "records": 567,
+    "sha256": "5a4af711d523448532d15d93afd66b8456993228259945235c5645a5631185cf",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetText@Results@Database@@QEAAPEBDPEBD@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "078a3e603f6a879a405e19db9c33c480644b8131ef58d307ad2ac062d233230d",
+      "CvGameCore_Expansion2.dll": "108b5804f2a1483dc7e276a5ae81ccb5717da04ea04f82e7ceab8be316172221"
+    },
+    "attempt": 17,
+    "resolution": "Named GetText resolves actual SQLite column names and delegates to the existing typed getter.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 2952,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-18"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-18/calls.jsonl",
+    "records": 580,
+    "sha256": "8fc08da1ef8973d429e5b95a45c18947b44f5c0c319eca1848cf0fcfaa1b174e",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetInt@Results@Database@@QEAAHPEBD@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "cd87a3f971bed062235e443a114ff3ade66dc937e2164d0e89dd32ab7bcbea27",
+      "CvGameCore_Expansion2.dll": "8d394d2df075c8c362be1ece4c6bffcfd543f09573e0e8dfaacb28ba9dbbe322"
+    },
+    "attempt": 18,
+    "resolution": "Named GetInt resolves actual SQLite column names and delegates to the existing typed getter.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 28456,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-19"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-19/calls.jsonl",
+    "records": 4415,
+    "sha256": "5b382e5545ca8313f71506c254e3a1cbef0ef5baea09acd22fb1907c218939b1",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "Database::Results::Results.columns",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "bec78d54744237259b8562e76ba6697da18d429de8e896330cf9fa45f99ae0f8",
+      "CvGameCore_Expansion2.dll": "0c46b9a335eb786249dc69795dbd31bef4dc19e247115b93a40487d747c99e2a"
+    },
+    "attempt": 19,
+    "resolution": "Results owns the optional projection string declared by DatabaseResults.h.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 10032,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-20"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-20/calls.jsonl",
+    "records": 4415,
+    "sha256": "a6a066afd7875356426d92943ec9a7186c4ced9ad50aa0fb4a5c7b7635023208",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD11@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "9cd2b5d765ba9e32393040c0d0079c1b3a9c1912f3264cc7331abccfe5ddddd7",
+      "CvGameCore_Expansion2.dll": "2b336a9e4b067c16aeb9ff380365ec0e835def11dc5f40fad870829a77aad431"
+    },
+    "attempt": 20,
+    "resolution": "SelectAt(text) executes a quoted-table/column SELECT with a bound value, retaining all matching rows.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 22132,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-21"
+    ],
+    "exit": 78,
+    "journal": "host/work/r1/continuation-21/calls.jsonl",
+    "records": 4431,
+    "sha256": "a6bef98c330e0d0de9bd5529aa8181241672e1f4a63edb898661b90a355324d5",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?HasColumn@Results@Database@@QEAA_NPEBD@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "f1f9f7ca40f379bff0cd051c10309a0493e58c6173f90fe60cfd8f904966420f",
+      "CvGameCore_Expansion2.dll": "9b1c6171860e7bca2c619ab7625607beef9e21e65ddf7feb04e8093337924b05"
+    },
+    "attempt": 21,
+    "resolution": "HasColumn queries the actual prepared-statement column map.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": null,
+    "exit": null,
+    "timed_out": true,
+    "timeout_seconds": 120,
+    "journal": "host/work/r1/continuation-22/calls.jsonl",
+    "records": 68464,
+    "sha256": "726618615403cbb795e4afbcbf573f85e6ddc3d4fb5006f4383715ea82ee2656",
+    "first_unsupported": null,
+    "note": "Runner killed a still-progressing process at its old 120-second timeout; PID/exit/stdout were not preserved by that runner version.",
+    "attempt": 22,
+    "resolution": "Runner timeout at 120 seconds interrupted progressing initialization; no unsupported event. Later limit 1800 seconds.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 36528,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-23"
+    ],
+    "exit": 78,
+    "timed_out": false,
+    "journal": "host/work/r1/continuation-23/calls.jsonl",
+    "records": 84702,
+    "sha256": "19f17e4b0005cc714be13d96c374dd2ac2afa8dc644a5fb7e2708357c0dd83b5",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetFloat@Results@Database@@QEAAMH@Z",
+      "args": [
+        "non-null pointer",
+        0
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "fca05296beb933f6b3e07b0c49d909dcaae236dfc891113725f8dc560aa19c19",
+      "CvGameCore_Expansion2.dll": "175fa3153ef16ba673294d61469b445ee62aa04c3d6b6f94805e82dded643163"
+    },
+    "attempt": 23,
+    "resolution": "GetFloat(index) converts the real sqlite3_column_double value to the public float result.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 18244,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-24"
+    ],
+    "exit": 78,
+    "timed_out": false,
+    "journal": "host/work/r1/continuation-24/calls.jsonl",
+    "records": 85340,
+    "sha256": "20497df6270b3c8573d106161075b35b99a41653eb61b3203f9ceb227745b0ec",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?SelectWhere@Connection@Database@@QEAA_NAEAVResults@2@PEBD1@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "af2b08025c49d42e22f99b01b9d313e3a793e7e1634db2b8a00a60682ef3525c",
+      "CvGameCore_Expansion2.dll": "efe284691bdb055a38d534567e6c047432aaf898fb3320317527bf6837fef90e"
+    },
+    "attempt": 24,
+    "resolution": "SelectWhere executes the caller SQL predicate against a quoted table and declared projection.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 35184,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-25"
+    ],
+    "exit": 78,
+    "timed_out": false,
+    "journal": "host/work/r1/continuation-25/calls.jsonl",
+    "records": 85371,
+    "sha256": "dda6465ad63699452337ed1665adc73e6c11bb5594a04a3225017e09fc86db6b",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "Database::Results::ColumnPosition.missing",
+      "args": [
+        "Text"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "f7fd20867e6babd8f67f5f2bbc623ed634697f71d25d0fe524c916718a839db8",
+      "CvGameCore_Expansion2.dll": "f9cf6f23e85f6eef097eed28568eafb4c602e0b81ffd33c8db1c42d67c29f9ff"
+    },
+    "attempt": 25,
+    "resolution": "Missing optional text returns NULL: CvBaseInfo reads optional columns and CvString assignment explicitly clears on NULL. Missing numeric columns still abort.",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 29272,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-26"
+    ],
+    "exit": 78,
+    "timed_out": false,
+    "journal": "host/work/r1/continuation-26/calls.jsonl",
+    "records": 90805,
+    "sha256": "d041ef137ded643f971c0f7383fb8366fe3f579209908f6aea70b5636d99e894",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?GetFloat@Results@Database@@QEAAMPEBD@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "b832e04ebaa27ee1e21648244c18293e286a658e03186e6c7ea8800348abc453",
+      "CvGameCore_Expansion2.dll": "94983d40cacc873e871f4372cbf969a51173388dac3b48936ed2d2c1522bd6ea"
+    },
+    "attempt": 26,
+    "resolution": "GetFloat(name) resolves the actual column and delegates to GetFloat(index).",
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 25716,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\continuation-27"
+    ],
+    "exit": 78,
+    "timed_out": false,
+    "journal": "host/work/r1/continuation-27/calls.jsonl",
+    "records": 99375,
+    "sha256": "7df908c58c07df61a7db2a0a3aa522eda4f5723f985286087525479747d0d002",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Bind@Results@Database@@QEAA_NHH@Z",
+      "args": [
+        "non-null pointer",
+        1,
+        0
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "0bb7c3f2776fb78386d145353f26e102428b55f27df5c1d30c90cfba85515e4d",
+      "CvGameCore_Expansion2.dll": "6793085796497b7f161ff68d1a39933a6ac4b940d4b817ff94a6a691ba6692e9",
+      "r1_sqlite.dll": "ea2562ac58069a3bf900c51993b8cf972555b05484516731e16e2558ee85c4dd"
+    },
+    "attempt": 27,
+    "resolution": "Bind(int,int) delegates to sqlite3_bind_int; compiled and native-tested, not yet exercised in VP after this refusal.",
+    "journal_sha256_verified": true
+  }
+]

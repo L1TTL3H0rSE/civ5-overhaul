@@ -1,16 +1,11 @@
 [
   {
-    "pid": 20696,
-    "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
+    "pid": 25716,
+    "symbol": "?Bind@Results@Database@@QEAA_NHH@Z",
     "abi_slots": [
-      "00007ffea476ab90"
-    ]
-  },
-  {
-    "pid": 6360,
-    "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
-    "abi_slots": [
-      "00007ffea476ab90"
+      "000001f36c550080",
+      "0000000000000001",
+      "0000000000000000"
     ]
   }
 ]

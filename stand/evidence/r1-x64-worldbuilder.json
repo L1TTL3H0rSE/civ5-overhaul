@@ -1,0 +1,410 @@
+{
+  "status": "PASS",
+  "pid": 38220,
+  "exit": 78,
+  "entry": "ICvGameContext1::GetWorldBuilderMapLoader()->Preload(L\"unsupported.civ5map\", false)",
+  "last_event": {
+    "event": "unsupported",
+    "symbol": "?Preload@CvWorldBuilderMapLoader@@SA_NPEB_W_N@Z",
+    "args": [
+      "non-null pointer",
+      false
+    ]
+  },
+  "records": 76,
+  "journal": "host/work/r1/worldbuilder-icv/calls.jsonl",
+  "sha256": "6b9e0f6258b375d8ecaf04e6d6624cda32c1b0d0d02b711b2c51b68e2b1484cb",
+  "structure": {
+    "status": "PASS",
+    "no_worldbuilder_globals": true,
+    "script_map_validators_retained": true,
+    "patch_reverse_check": "PASS",
+    "patch_sha256": "8a9f5556d4f3173ab5f8fdefb6070a1be8dc7bf9d454cbc42ab4028e674be1bd"
+  },
+  "build_scope": "Actual VP DLL before final Bind(int) addition and full rebuild; WorldBuilder source unchanged. Not a final-binary rerun.",
+  "calls": [
+    {
+      "event": "call",
+      "symbol": "Database::Results::Results",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FAutoArchive::FAutoArchive",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FCRC::FCRC",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "Localization::SharedString::SharedString",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "Localization::SharedString::SharedString",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "Localization::String::String",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetInstance",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetLog",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFile::Open",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFile::Msg",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetInstance",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetLog",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFile::Msg",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetInstance",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFileMgr::GetLog",
+      "args": []
+    },
+    {
+      "event": "call",
+      "symbol": "FILogFile::Msg",
+      "args": []
+    },
+    {
+      "event": "unsupported",
+      "symbol": "?Preload@CvWorldBuilderMapLoader@@SA_NPEB_W_N@Z",
+      "args": [
+        "non-null pointer",
+        false
+      ]
+    }
+  ]
+}

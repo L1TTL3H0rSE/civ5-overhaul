@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "code_commit": "eeb6a7e4ffad2fbfa9d613f0fd93481e254dd40d",
+  "code_commit": "60d3dd4acb0ac95b15ddd7166e97215133052a69",
   "exit_code": 78,
   "modules": {
     "civ5host64": [
@@ -47,12 +47,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Execute@Results@Database@@QEAA_NXZ",
-        "signature": "public: bool __cdecl Database::Results::Execute(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?FastFwd@FMemoryStream@@UEAAXXZ",
         "signature": "public: virtual void __cdecl FMemoryStream::FastFwd(void)",
         "argument_kinds": "p",
@@ -92,12 +86,6 @@
         "symbol": "?Init@FMemoryStream@@UEAAXHPEBX_N@Z",
         "signature": "public: virtual void __cdecl FMemoryStream::Init(int,void const *,bool)",
         "argument_kinds": "pipb",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Initialize@Localization@@YA_NPEB_WAEAVConnection@Database@@PEBD2_N@Z",
-        "signature": "bool __cdecl Localization::Initialize(wchar_t const *,class Database::Connection &,char const *,char const *,bool)",
-        "argument_kinds": "ppppb",
         "disposition": "abort: exit 78"
       },
       {
@@ -151,18 +139,6 @@
     ],
     "CvGameCore_Expansion2": [
       {
-        "symbol": "??0CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::CvWorldBuilderMap(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0CvWorldBuilderMapTypeDesc@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMapTypeDesc::CvWorldBuilderMapTypeDesc(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "??0FAutoVariableBase@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVFAutoArchive@@@Z",
         "signature": "public: __cdecl FAutoVariableBase::FAutoVariableBase(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &,class FAutoArchive &)",
         "argument_kinds": "ppp",
@@ -171,24 +147,6 @@
       {
         "symbol": "??0FMemoryStream@@QEAA@XZ",
         "signature": "public: __cdecl FMemoryStream::FMemoryStream(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0Player@CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::Player::Player(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0PlotMapData@CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::PlotMapData::PlotMapData(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0PlotScenarioData@CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::PlotScenarioData::PlotScenarioData(void)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -211,18 +169,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??0String@Localization@@QEAA@XZ",
-        "signature": "public: __cdecl Localization::String::String(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0Team@CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::Team::Team(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "??0Value@FLua@@QEAA@PEAUlua_State@@H@Z",
         "signature": "public: __cdecl FLua::Value::Value(struct lua_State *,int)",
         "argument_kinds": "ppi",
@@ -235,12 +181,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??1CvWorldBuilderMap@@QEAA@XZ",
-        "signature": "public: __cdecl CvWorldBuilderMap::~CvWorldBuilderMap(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "??1FAutoVariableBase@@UEAA@XZ",
         "signature": "public: virtual __cdecl FAutoVariableBase::~FAutoVariableBase(void)",
         "argument_kinds": "p",
@@ -249,12 +189,6 @@
       {
         "symbol": "??1FMemoryStream@@UEAA@XZ",
         "signature": "public: virtual __cdecl FMemoryStream::~FMemoryStream(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??1String@Localization@@UEAA@XZ",
-        "signature": "public: virtual __cdecl Localization::String::~String(void)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -1015,27 +949,15 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Add@TypeMap@CvWorldBuilderMapTypeDesc@@QEAAIPEBD@Z",
-        "signature": "public: unsigned int __cdecl CvWorldBuilderMapTypeDesc::TypeMap::Add(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?AddRandomItems@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::AddRandomItems(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
         "symbol": "?Analyze@Connection@Database@@QEBAXXZ",
         "signature": "public: void __cdecl Database::Connection::Analyze(void)const",
         "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?BeginTransaction@Connection@Database@@QEAAXXZ",
-        "signature": "public: void __cdecl Database::Connection::BeginTransaction(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Bind@Results@Database@@QEAA_NHH@Z",
-        "signature": "public: bool __cdecl Database::Results::Bind(int,int)",
-        "argument_kinds": "pii",
         "disposition": "abort: exit 78"
       },
       {
@@ -1075,45 +997,21 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?ClearScenarioData@CvWorldBuilderMap@@QEAAX_N@Z",
-        "signature": "public: void __cdecl CvWorldBuilderMap::ClearScenarioData(bool)",
-        "argument_kinds": "pb",
+        "symbol": "?ClearGoodies@CvWorldBuilderMapLoader@@SAXXZ",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::ClearGoodies(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?ColumnPosition@Results@Database@@QEAAHPEBD@Z",
-        "signature": "public: int __cdecl Database::Results::ColumnPosition(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?ClearResources@CvWorldBuilderMapLoader@@SAXXZ",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::ClearResources(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
         "symbol": "?CommitTransaction@Connection@Database@@QEAAXXZ",
         "signature": "public: void __cdecl Database::Connection::CommitTransaction(void)",
         "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Contains@CvWorldBuilderMapTypeGroup@@QEBA_NPEBD@Z",
-        "signature": "public: bool __cdecl CvWorldBuilderMapTypeGroup::Contains(char const *)const",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Copy@FStringA@@QEAAXHPEBDH@Z",
-        "signature": "public: void __cdecl FStringA::Copy(int,char const *,int)",
-        "argument_kinds": "pipi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Copy@FStringW@@QEAAXHPEB_WH@Z",
-        "signature": "public: void __cdecl FStringW::Copy(int,wchar_t const *,int)",
-        "argument_kinds": "pipi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?CopyToUTF8@FStringW@@QEBAXPEAVFStringA@@@Z",
-        "signature": "public: void __cdecl FStringW::CopyToUTF8(class FStringA *)const",
-        "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
       {
@@ -1129,30 +1027,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?EndTransaction@Connection@Database@@QEAAXXZ",
-        "signature": "public: void __cdecl Database::Connection::EndTransaction(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Execute@Connection@Database@@QEBA_NPEBDH@Z",
-        "signature": "public: bool __cdecl Database::Connection::Execute(char const *,int)const",
-        "argument_kinds": "ppi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Execute@Results@Database@@QEAA_NXZ",
-        "signature": "public: bool __cdecl Database::Results::Execute(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?ExtractFileTitle@FStringW@@QEBAXAEAV1@_W@Z",
-        "signature": "public: void __cdecl FStringW::ExtractFileTitle(class FStringW &,wchar_t)const",
-        "argument_kinds": "ppH",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?FireFreeAlignedNoTracking@@YAXPEAX@Z",
         "signature": "void __cdecl FireFreeAlignedNoTracking(void *)",
         "argument_kinds": "p",
@@ -1165,104 +1039,20 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?FromUTF8ToUTF16@CvStringUtils@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z",
-        "signature": "class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> > __cdecl CvStringUtils::FromUTF8ToUTF16(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?GetBool@Results@Database@@QEAA_NPEBD@Z",
         "signature": "public: bool __cdecl Database::Results::GetBool(char const *)",
         "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetFieldAsBool@ModDataEntry@@QEBA_NI@Z",
-        "signature": "public: bool __cdecl ModDataEntry::GetFieldAsBool(unsigned int)const",
-        "argument_kinds": "pu",
+        "symbol": "?GetCurrentMapInfo@CvWorldBuilderMapLoader@@SAAEBUCvWorldBuilderMapLoaderMapInfo@@XZ",
+        "signature": "public: static struct CvWorldBuilderMapLoaderMapInfo const & __cdecl CvWorldBuilderMapLoader::GetCurrentMapInfo(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetFieldAsFloat@ModDataEntry@@QEBAMI@Z",
-        "signature": "public: float __cdecl ModDataEntry::GetFieldAsFloat(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldAsInt@ModDataEntry@@QEBAHI@Z",
-        "signature": "public: int __cdecl ModDataEntry::GetFieldAsInt(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldAsString@ModDataEntry@@QEBAPEBDI@Z",
-        "signature": "public: char const * __cdecl ModDataEntry::GetFieldAsString(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldCount@ModType@@QEBAIXZ",
-        "signature": "public: unsigned int __cdecl ModType::GetFieldCount(void)const",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldDefaultAsBool@ModType@@QEBA_NI@Z",
-        "signature": "public: bool __cdecl ModType::GetFieldDefaultAsBool(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldDefaultAsFloat@ModType@@QEBAMI@Z",
-        "signature": "public: float __cdecl ModType::GetFieldDefaultAsFloat(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldDefaultAsInt@ModType@@QEBAHI@Z",
-        "signature": "public: int __cdecl ModType::GetFieldDefaultAsInt(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldDefaultAsString@ModType@@QEBAPEBDI@Z",
-        "signature": "public: char const * __cdecl ModType::GetFieldDefaultAsString(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldEnumType@ModType@@QEBAPEBVModEnum@@I@Z",
-        "signature": "public: class ModEnum const * __cdecl ModType::GetFieldEnumType(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldName@ModType@@QEBAPEBDI@Z",
-        "signature": "public: char const * __cdecl ModType::GetFieldName(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFieldType@ModType@@QEBA?AW4FieldType@1@I@Z",
-        "signature": "public: enum ModType::FieldType __cdecl ModType::GetFieldType(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFloat@Results@Database@@QEAAMH@Z",
-        "signature": "public: float __cdecl Database::Results::GetFloat(int)",
-        "argument_kinds": "pi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetFloat@Results@Database@@QEAAMPEBD@Z",
-        "signature": "public: float __cdecl Database::Results::GetFloat(char const *)",
-        "argument_kinds": "pp",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetInstance@FDebugHelper@@SAAEAV1@XZ",
-        "signature": "public: static class FDebugHelper & __cdecl FDebugHelper::GetInstance(void)",
+        "symbol": "?GetCurrentWorldSizeType@CvWorldBuilderMapLoader@@SA?AW4WorldSizeTypes@@XZ",
+        "signature": "public: static enum WorldSizeTypes __cdecl CvWorldBuilderMapLoader::GetCurrentWorldSizeType(void)",
         "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
@@ -1273,39 +1063,27 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetInstance@FILogFileMgr@@SAAEAV1@XZ",
-        "signature": "public: static class FILogFileMgr & __cdecl FILogFileMgr::GetInstance(void)",
+        "symbol": "?GetMapPlayerCount@CvWorldBuilderMapLoader@@SAHXZ",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::GetMapPlayerCount(void)",
         "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetInt@Results@Database@@QEAAHPEBD@Z",
-        "signature": "public: int __cdecl Database::Results::GetInt(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?GetMapPlayerSlot@CvWorldBuilderMapLoader@@SA?AW4PlayerTypes@@I@Z",
+        "signature": "public: static enum PlayerTypes __cdecl CvWorldBuilderMapLoader::GetMapPlayerSlot(unsigned int)",
+        "argument_kinds": "u",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetMapDataEntry@CvWorldBuilderMapModData@@QEAA?AVModDataEntry@@XZ",
-        "signature": "public: class ModDataEntry __cdecl CvWorldBuilderMapModData::GetMapDataEntry(void)",
-        "argument_kinds": "pp",
+        "symbol": "?GetMapPlayers@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::GetMapPlayers(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetMember@ModEnum@@QEBAPEBDI@Z",
-        "signature": "public: char const * __cdecl ModEnum::GetMember(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetPlotDataEntry@CvWorldBuilderMapModData@@QEAA?AVModDataEntry@@I@Z",
-        "signature": "public: class ModDataEntry __cdecl CvWorldBuilderMapModData::GetPlotDataEntry(unsigned int)",
-        "argument_kinds": "ppu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?GetText@Results@Database@@QEAAPEBDPEBD@Z",
-        "signature": "public: char const * __cdecl Database::Results::GetText(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?GetMapPreview@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::GetMapPreview(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
@@ -1315,9 +1093,9 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?HasColumn@Results@Database@@QEAA_NPEBD@Z",
-        "signature": "public: bool __cdecl Database::Results::HasColumn(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?InitMap@CvWorldBuilderMapLoader@@SA_NXZ",
+        "signature": "public: static bool __cdecl CvWorldBuilderMapLoader::InitMap(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
@@ -1327,21 +1105,9 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?IsFieldDefaultValue@ModDataEntry@@QEBA_NI@Z",
-        "signature": "public: bool __cdecl ModDataEntry::IsFieldDefaultValue(unsigned int)const",
-        "argument_kinds": "pu",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Load@CvWorldBuilderMap@@QEAA_NPEB_WAEBVCvWorldBuilderMapTypeDesc@@_N@Z",
-        "signature": "public: bool __cdecl CvWorldBuilderMap::Load(wchar_t const *,class CvWorldBuilderMapTypeDesc const &,bool)",
-        "argument_kinds": "pppb",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?LoadSymbols@FDebugHelper@@QEAA_NPEAUHINSTANCE__@@@Z",
-        "signature": "public: bool __cdecl FDebugHelper::LoadSymbols(struct HINSTANCE__ *)",
-        "argument_kinds": "pp",
+        "symbol": "?LoadModData@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::LoadModData(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
@@ -1351,8 +1117,20 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?PreviewPlayableCivCount@CvWorldBuilderMap@@SAIPEB_W@Z",
-        "signature": "public: static unsigned int __cdecl CvWorldBuilderMap::PreviewPlayableCivCount(wchar_t const *)",
+        "symbol": "?MapPlayerToSlot@CvWorldBuilderMapLoader@@SAXIW4PlayerTypes@@@Z",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::MapPlayerToSlot(unsigned int,enum PlayerTypes)",
+        "argument_kinds": "ui",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?Preload@CvWorldBuilderMapLoader@@SA_NPEB_W_N@Z",
+        "signature": "public: static bool __cdecl CvWorldBuilderMapLoader::Preload(wchar_t const *,bool)",
+        "argument_kinds": "pb",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?PreviewPlayableCivCount@CvWorldBuilderMapLoader@@SAIPEB_W@Z",
+        "signature": "public: static unsigned int __cdecl CvWorldBuilderMapLoader::PreviewPlayableCivCount(wchar_t const *)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -1483,27 +1261,33 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Resize@CvWorldBuilderMap@@QEAAXII@Z",
-        "signature": "public: void __cdecl CvWorldBuilderMap::Resize(unsigned int,unsigned int)",
-        "argument_kinds": "puu",
+        "symbol": "?ResetPlayerSlots@CvWorldBuilderMapLoader@@SAXXZ",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::ResetPlayerSlots(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Save@CvWorldBuilderMap@@QEBA_NPEB_WAEBVCvWorldBuilderMapTypeDesc@@_N@Z",
-        "signature": "public: bool __cdecl CvWorldBuilderMap::Save(wchar_t const *,class CvWorldBuilderMapTypeDesc const &,bool)const",
-        "argument_kinds": "pppb",
+        "symbol": "?RunPostProcessScript@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::RunPostProcessScript(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?SelectAll@Connection@Database@@QEAA_NAEAVResults@2@PEBD@Z",
-        "signature": "public: bool __cdecl Database::Connection::SelectAll(class Database::Results &,char const *)",
-        "argument_kinds": "ppp",
+        "symbol": "?Save@CvWorldBuilderMapLoader@@SA_NPEB_WPEBD@Z",
+        "signature": "public: static bool __cdecl CvWorldBuilderMapLoader::Save(wchar_t const *,char const *)",
+        "argument_kinds": "pp",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD11@Z",
-        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,char const *,char const *)",
-        "argument_kinds": "ppppp",
+        "symbol": "?ScatterGoodies@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::ScatterGoodies(struct lua_State *)",
+        "argument_kinds": "p",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?ScatterResources@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
+        "signature": "public: static int __cdecl CvWorldBuilderMapLoader::ScatterResources(struct lua_State *)",
+        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
@@ -1519,27 +1303,27 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?SelectWhere@Connection@Database@@QEAA_NAEAVResults@2@PEBD1@Z",
-        "signature": "public: bool __cdecl Database::Connection::SelectWhere(class Database::Results &,char const *,char const *)",
-        "argument_kinds": "pppp",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?Set@Value@FLua@@QEAAXPEAUlua_State@@H@Z",
         "signature": "public: void __cdecl FLua::Value::Set(struct lua_State *,int)",
         "argument_kinds": "ppi",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?SetWorldType@CvWorldBuilderMap@@QEAAXPEBD@Z",
-        "signature": "public: void __cdecl CvWorldBuilderMap::SetWorldType(char const *)",
-        "argument_kinds": "pp",
+        "symbol": "?SetInitialItems@CvWorldBuilderMapLoader@@SAX_N@Z",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::SetInitialItems(bool)",
+        "argument_kinds": "b",
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?SwapPlayers@CvWorldBuilderMap@@QEAAXEE@Z",
-        "signature": "public: void __cdecl CvWorldBuilderMap::SwapPlayers(unsigned char,unsigned char)",
-        "argument_kinds": "pBB",
+        "symbol": "?SetupGameOptions@CvWorldBuilderMapLoader@@SAXXZ",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::SetupGameOptions(void)",
+        "argument_kinds": "",
+        "disposition": "abort: exit 78"
+      },
+      {
+        "symbol": "?SetupPlayers@CvWorldBuilderMapLoader@@SAXXZ",
+        "signature": "public: static void __cdecl CvWorldBuilderMapLoader::SetupPlayers(void)",
+        "argument_kinds": "",
         "disposition": "abort: exit 78"
       },
       {
@@ -1627,12 +1411,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?clearDelta@FAutoArchive@@QEAAXXZ",
-        "signature": "public: void __cdecl FAutoArchive::clearDelta(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?debugDump@FAutoVariableBase@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@3@@Z",
         "signature": "public: virtual class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl FAutoVariableBase::debugDump(class std::vector<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > const &)const",
         "argument_kinds": "ppp",
@@ -1641,12 +1419,6 @@
       {
         "symbol": "?hasDeltas@FAutoArchive@@QEBA_NXZ",
         "signature": "public: bool __cdecl FAutoArchive::hasDeltas(void)const",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?reset@FAutoArchive@@QEAAXXZ",
-        "signature": "public: void __cdecl FAutoArchive::reset(void)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -1712,10 +1484,201 @@
       }
     ]
   },
-  "explicit_variadic_refusal": "FLua::Details::Error(const char*,...) captures printf arguments before exit 78",
-  "data_globals": "Typed declarations in host/r1_closed_data.cpp invoke abort-only constructors; no fabricated usable data objects.",
+  "manual_guards": [
+    {
+      "symbol": "host.CvAssertDlg",
+      "source": "host/host.cpp:78",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::Open.flags",
+      "source": "host/db_x64.cpp:31",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::BeginTransaction.failed",
+      "source": "host/db_x64.cpp:57",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::EndTransaction.failed",
+      "source": "host/db_x64.cpp:61",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::SelectAll.arguments",
+      "source": "host/db_x64.cpp:65",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::SelectAt.arguments",
+      "source": "host/db_x64.cpp:74",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Connection::SelectWhere.arguments",
+      "source": "host/db_x64.cpp:83",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Results::ColumnPosition.null",
+      "source": "host/db_x64.cpp:154",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Results::ColumnPosition.missing",
+      "source": "host/db_x64.cpp:157",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Database::Results::HasColumn.null",
+      "source": "host/db_x64.cpp:162",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "CvStringUtils::FromUTF8ToUTF16.length",
+      "source": "host/fireworks_x64.h:17",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "CvStringUtils::FromUTF8ToUTF16.invalid_utf8",
+      "source": "host/fireworks_x64.h:19",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "CvStringUtils::FromUTF8ToUTF16.convert",
+      "source": "host/fireworks_x64.h:22",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Msg.closed",
+      "source": "host/fireworks_x64.h:35",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Msg.flags",
+      "source": "host/fireworks_x64.h:36",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Msg.timestamp",
+      "source": "host/fireworks_x64.h:40",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Msg.write",
+      "source": "host/fireworks_x64.h:43",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::DebugMsg",
+      "source": "host/fireworks_x64.h:46",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::WarningMsg",
+      "source": "host/fireworks_x64.h:47",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::ErrorMsg",
+      "source": "host/fireworks_x64.h:48",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::SetBufSize",
+      "source": "host/fireworks_x64.h:51",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Close.io",
+      "source": "host/fireworks_x64.h:55",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Open.path",
+      "source": "host/fireworks_x64.h:64",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Open.directory",
+      "source": "host/fireworks_x64.h:67",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Open.io",
+      "source": "host/fireworks_x64.h:70",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFile::Archive",
+      "source": "host/fireworks_x64.h:72",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::EnableLogging",
+      "source": "host/fireworks_x64.h:76",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::DisableLogging",
+      "source": "host/fireworks_x64.h:77",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::GetLog.arguments",
+      "source": "host/fireworks_x64.h:80",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::GetLog.filename",
+      "source": "host/fireworks_x64.h:88",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::DeleteLog",
+      "source": "host/fireworks_x64.h:91",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::DeleteLog",
+      "source": "host/fireworks_x64.h:92",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FILogFileMgr::IsLoggingEnabled",
+      "source": "host/fireworks_x64.h:93",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FTimer::Read.QueryPerformanceCounter",
+      "source": "host/fireworks_x64.h:126",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "FCRC::Calc.invalid_buffer",
+      "source": "host/fireworks_x64.h:158",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "Localization::Initialize.profile",
+      "source": "host/r1_closed_data.cpp:12",
+      "disposition": "logged abort: exit 78"
+    },
+    {
+      "symbol": "?Error@Details@FLua@@YAXPEBDZZ",
+      "source": "host/r1_varargs.cpp:16",
+      "disposition": "logged abort: exit 78"
+    }
+  ],
+  "dynamic_refusals": [
+    "host unsupported(name): logged ICv method name, exit 78",
+    "FLua::Details::Error(const char*,...): captured printf arguments, exit 78"
+  ],
+  "data_globals": "WorldBuilder globals and error sentinels are absent in AMD64; Localization::String::Empty owns real empty header-declared members.",
   "capture": {
-    "pointers": "presence only in the repeatable journal; exact bits retained in calls.jsonl.raw",
-    "scalars": "declared widths; floating-point bits; Windows x64 register and stack locations"
-  }
+    "pointers": "presence in canonical journal; exact ABI slots in raw diagnostics",
+    "scalars": "declared widths and floating-point bits, Windows x64 registers and stack"
+  },
+  "success_stubs": 0
 }
