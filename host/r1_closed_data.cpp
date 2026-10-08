@@ -74,14 +74,41 @@ const char* Localization::String::GetBaseString(size_t& bytes) const {
     r1_call("Localization::String::GetBaseString");
     return m_BaseString.GetString(bytes);
 }
+static std::string composeReferences(const char* text, unsigned depth) {
+    if (depth == 32) r1_unsupported("Localization::String::toUTF8.reference_depth");
+    std::string composed;
+    for (const char* p = text; *p;) {
+        if (*p == '}') r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
+        if (*p != '{') { composed += *p++; continue; }
+        const char* end = strchr(p + 1, '}');
+        if (!end || end == p + 1 || (p[1] >= '0' && p[1] <= '9'))
+            r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
+        std::string key(p + 1, end);
+        if (key.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
+            r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
+        Localization::String nested = Localization::Lookup(key.c_str());
+        size_t bytes;
+        composed += composeReferences(nested.GetBaseString(bytes), depth + 1);
+        if (composed.size() > 1024 * 1024) r1_unsupported("Localization::String::toUTF8.reference_size");
+        p = end + 1;
+    }
+    if (composed.size() > 1024 * 1024) r1_unsupported("Localization::String::toUTF8.reference_size");
+    return composed;
+}
 const char* Localization::String::toUTF8() { size_t bytes; return toUTF8(bytes); }
 const char* Localization::String::toUTF8(size_t& bytes, int form) {
     r1_call("Localization::String::toUTF8");
     const char* text = m_BaseString.GetString(bytes);
-    // shortcut: plain form-1 text only; extend when a core request demonstrates a placeholder.
-    if (form != 1 || strchr(text, '{') || strchr(text, '}'))
+    // shortcut: measured form-1 named references only (32 levels/1 MiB); other syntax awaits a core consumer and measurement.
+    if (form != 1 || !m_arguments.empty())
         r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
-    return text;
+    if (!strchr(text, '{') && !strchr(text, '}')) return text;
+    const char* cached = m_ComposedNullTerminated.GetString(bytes);
+    if (bytes) return cached;
+    std::string composed = composeReferences(text, 0);
+    m_ComposedNullTerminated = SharedString(composed.c_str(), composed.size());
+    r1_call("Localization::String::toUTF8.composed", ("[" + r1_quote(text) + "," + r1_quote(composed.c_str()) + "]").c_str());
+    return m_ComposedNullTerminated.GetString(bytes);
 }
 Localization::String::~String() { r1_call("Localization::String::~String"); }
 Localization::String Localization::String::Empty;

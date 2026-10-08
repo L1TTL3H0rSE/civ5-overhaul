@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from contextlib import closing
 import os
+import shutil
 import sqlite3
 from pathlib import Path
 import subprocess
@@ -13,6 +14,31 @@ from host import r1_stubs
 
 
 class RefusalTools(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
+    def test_native_database_sequences(self):
+        root = Path(__file__).resolve().parent.parent
+        for case, evidence in [('named_columns', 'r1-db-named-columns.json'), ('count_rows', 'r1-db-count.json')]:
+            reference = json.loads((root / 'stand/evidence' / evidence).read_text())['reference_trace']
+            with self.subTest(case=case), tempfile.TemporaryDirectory(dir=root / 'host/work/r1') as temporary:
+                work = Path(temporary)
+                shutil.copyfile(root / 'host/work/modded.db', work / 'modded.db')
+                run = subprocess.run([root / 'host/out/x64/civ5host64.exe', '--db-bind', case,
+                    '--db', work / 'modded.db', '--out', work / 'trace.json', '--game', '.'],
+                    capture_output=True, timeout=30, env=dict(os.environ, CIV5_R1_JOURNAL=str(work / 'calls.jsonl'), CIV5_R1_JOURNAL_SUMMARY='1'))
+                self.assertEqual(run.returncode, 0, run.stderr)
+                actual = json.loads((work / 'trace.json').read_text())
+                for data in [reference, actual]:
+                    for key in ['pointer_bits', 'module']:
+                        data.pop(key)
+                self.assertEqual(actual, reference)
+                if case == 'named_columns':
+                    missing = [r for r in actual['steps'] if r['op'] == 'GetInt.name' and r['args'] == ['RouteBuilderCostMod']]
+                    self.assertEqual([(r['returned'], r['error_code']) for r in missing], [(0, 25), (0, 25)])
+                    calls = [json.loads(s) for s in (work / 'calls.jsonl').read_text().splitlines()]
+                    names = [r['args'][0] for r in calls if r['symbol'] == 'Database::Results::ColumnPosition.missing']
+                    self.assertIn('RouteBuilderCostMod', names)
+                    self.assertIn('id', names)
+
     def test_link_errors_are_not_lost(self):
         self.assertEqual(r1_stubs.unresolved('lld-link: error: <root>: undefined symbol: ?f@@YAXXZ\n'), ['?f@@YAXXZ'])
         with self.assertRaises(ValueError):
@@ -76,6 +102,8 @@ int main(int argc, char** argv) {
         if (strcmp(copy.toUTF8(), "Actual text") || strcmp(assigned.toUTF8(), "Actual text")) return 43;
         if (!Localization::Lookup("TXT_KEY_EMPTY").IsEmpty()) return 44;
         if (strcmp(Localization::Lookup("TXT_KEY_UNICODE").toUTF8(), "A\\xD0\\x96\\xF0\\x9F\\x98\\x80")) return 45;
+        Localization::String reference = Localization::Lookup("TXT_KEY_REFERENCE");
+        if (strcmp(reference.toUTF8(bytes), "Nested Actual text") || bytes != 18 || strcmp(reference.toUTF8(), "Nested Actual text")) return 50;
         return 0;
     }
     if (argc > 2 && !strcmp(argv[1], "database")) {
@@ -98,7 +126,7 @@ int main(int argc, char** argv) {
         if (!db.Execute(selected, "SELECT ? AS Value") || !selected.Bind(1, -7) || !selected.Step() || selected.GetInt("Value") != -7) return 35;
         if (!selected.GetBool("Value")) return 36;
         if (!db.Execute(selected, "SELECT 0 AS Disabled, 'true' AS Enabled") || !selected.Step() || selected.GetBool("Disabled") || !selected.GetBool("Enabled")) return 37;
-        if (!db.Execute(selected, "SELECT 9 AS Subtype") || !selected.Step() || selected.GetInt("SubType") != 9 || !selected.HasColumn("SUBTYPE") || strcmp(selected.GetText("subtype"), "9")) return 38;
+        if (!db.Execute(selected, "SELECT 9 AS Subtype") || !selected.Step() || selected.GetInt("Subtype") != 9 || selected.HasColumn("SUBTYPE") || selected.GetInt("SubType") != 0 || db.ErrorCode() != 25) return 38;
         if (!db.SelectAt(selected, "Languages", "Type", "en_US' OR 1=1 --") || selected.Step()) return 30;
         if (!db.SelectWhere(selected, "Languages", "Type='en_US'") || !selected.Step() || strcmp(selected.GetText(0), "Language_en_US")) return 33;
         Database::SingleResult count("count(*)");
@@ -112,6 +140,10 @@ int main(int argc, char** argv) {
         Database::Results create;
         if (!cache.Execute("CREATE TABLE Probe(Value INTEGER)")) return 26;
         if (!cache.Execute("INSERT INTO Probe VALUES(42)") || !cache.SelectAll(create, "Probe") || !create.Step() || create.GetInt(0) != 42 || create.Step()) return 27;
+        cache.Analyze();
+        if (!cache.Execute(create, "SELECT stat FROM sqlite_stat1 WHERE tbl='Probe'") || !create.Step() || strcmp(create.GetText(0), "1")) return 51;
+        __int64 total = 0; int cacheBytes = 0, statementBytes = 0;
+        if (sscanf(cache.CalculateMemoryStats(), "SQLite memory bytes: total=%I64d cache=%d statements=%d", &total, &cacheBytes, &statementBytes) != 3 || total <= 0 || cacheBytes <= 0 || statementBytes <= 0) return 52;
         return 0;
     }
     if (argc > 2) CvWorldBuilderMapLoader::Preload(L"unsupported.civ5map", false);
@@ -198,7 +230,9 @@ int main(int argc, char** argv) {
                     "INSERT INTO Languages VALUES('en_US','wrong_table');"
                     "CREATE TABLE Language_en_US(Tag TEXT, Text TEXT);"
                     "INSERT INTO Language_en_US VALUES('TXT_KEY_PROBE','Actual text');"
-                    "INSERT INTO Language_en_US VALUES('TXT_KEY_EMPTY',''),('TXT_KEY_NULL',NULL),('TXT_KEY_UNICODE','AЖ😀');")
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_EMPTY',''),('TXT_KEY_NULL',NULL),('TXT_KEY_UNICODE','AЖ😀');"
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_REFERENCE','Nested {TXT_KEY_PROBE}'),"
+                    "('TXT_KEY_UNSUPPORTED','{1_Num:number}'),('TXT_KEY_CYCLE','{TXT_KEY_CYCLE}');")
             journal = work / 'database.jsonl'
             run = subprocess.run([exe, 'database', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 0, run.stderr)
@@ -217,6 +251,11 @@ int main(int argc, char** argv) {
                 records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
                 reason = 'null_text' if key == 'TXT_KEY_NULL' else 'missing_key_fallback'
                 self.assertIn([key], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.' + reason])
+            for key, reason in [('TXT_KEY_UNSUPPORTED', 'composition'), ('TXT_KEY_CYCLE', 'reference_depth')]:
+                run = subprocess.run([exe, 'localization', database, key], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
+                self.assertEqual(run.returncode, 78, run.stderr)
+                records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
+                self.assertEqual(records[-1]['symbol'], 'Localization::String::toUTF8.' + reason)
 
 
 if __name__ == '__main__':

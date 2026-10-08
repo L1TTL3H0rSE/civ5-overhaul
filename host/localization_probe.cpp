@@ -1,0 +1,59 @@
+// Fixed R1 library-only measurements: no VP DLL or engine entry point.
+#define _SECURE_SCL 0
+#define _HAS_ITERATOR_DEBUGGING 0
+#include <windows.h>
+#include "CvGameDatabase.h"
+#include "CvLocalization.h"
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+
+static std::string quote(const char* value) {
+    if (!value) return "null";
+    std::string result="\"";
+    for (const unsigned char* p=(const unsigned char*)value;*p;++p) {
+        if (*p=='"' || *p=='\\') { result+='\\'; result+=*p; }
+        else if (*p<32) { char b[7]; sprintf(b,"\\u%04x",*p); result+=b; }
+        else result+=*p;
+    }
+    return result+'"';
+}
+
+int main(int argc, char** argv) {
+    if (argc!=4 || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    SetDllDirectoryA(argv[1]);
+    Database::Connection db;
+    if (!db.Open(argv[2],Database::OPEN_READONLY)) return 2;
+    std::string game(argv[1]);
+    std::wstring icu=std::wstring(game.begin(),game.end())+L"\\Locale\\icudt44l.dat";
+#ifdef CIV5_HOST_X64
+    const wchar_t* data=NULL;
+#else
+    const wchar_t* data=icu.c_str();
+#endif
+    if (!Localization::Initialize(data,db,"Languages","en_US",false)) return 2;
+    if (GetModuleHandleA("CvGameCore_Expansion2.dll")) return 4;
+    std::ofstream out(argv[3],std::ios::binary);
+    const char* keys[]={"TXT_KEY_BUILD_TERRACE_FARM","TXT_KEY_IMPROVEMENT_TERRACE_FARM",
+        "R1_UNDEFINED_KEY"};
+    const char* literals[]={"before {TXT_KEY_IMPROVEMENT_TERRACE_FARM} after",
+        "{TXT_KEY_IMPROVEMENT_TERRACE_FARM}/{TXT_KEY_IMPROVEMENT_TERRACE_FARM}",
+        "nested {TXT_KEY_BUILD_TERRACE_FARM}","missing {R1_UNDEFINED_KEY}","plain text"};
+    for (int i=0;i<8;++i) {
+        const char* input=i<3 ? keys[i] : literals[i-3];
+        Localization::String text=i<3 ? Localization::Lookup(input) : Localization::String(input);
+        size_t baseBytes=0, bytes=0;
+        std::string base=text.GetBaseString(baseBytes);
+        out << "{\"input\":" << quote(input) << ",\"base\":" << quote(base.c_str()) << ",\"base_bytes\":" << baseBytes;
+        out.flush();
+        const char* result=text.toUTF8(bytes);
+        out << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << ",\"repeat\":" << quote(text.toUTF8()) << "}\n";
+        out.flush();
+        if (!out) return 3;
+    }
+#ifndef CIV5_HOST_X64
+    if (!Localization::Shutdown()) return 2;
+#endif
+    return 0;
+}
