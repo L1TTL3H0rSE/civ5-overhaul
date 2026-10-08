@@ -672,45 +672,60 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
 
 
 def check_policy_effects(run_dir, exp):
-    """One mandatory, paid branch opening with persisted ownership and exact budget effects."""
-    choice, = [c for c in exp['actions'] if c['type'] == 'policy_branch']
-    index = exp['actions'].index(choice)
-    for neighbor, name in ((index - 1, 'before_policy'), (index + 1, 'after_policy')):
-        if not 0 <= neighbor < len(exp['actions']):
-            raise Refused('policy choice requires adjacent before_policy/after_policy checkpoints')
-        checkpoint = exp['actions'][neighbor]
-        if (checkpoint['type'] != 'checkpoint' or checkpoint['params']['name'] != name
-                or checkpoint['turn'] != choice['turn'] or checkpoint['player'] != choice['player']):
-            raise Refused('policy choice requires adjacent before_policy/after_policy checkpoints')
-    path = f'diagnostics.economy.players[id={choice["player"]}]'
+    """Each declared paid branch opening must preserve earlier ownership and spend its observed budget."""
+    choices = [c for c in exp['actions'] if c['type'] == 'policy_branch']
+    if not choices or len({c['player'] for c in choices}) != 1:
+        raise Refused('policy smoke requires explicit choices for one observed player')
+    old_fixture = exp['name'] in ('tiny_map_policy_completion', 'tiny_map_policy_completion_plot_init')
+    if old_fixture and (len(choices) != 1 or choices[0]['params']['branch'] != 'POLICY_BRANCH_TRADITION'):
+        raise Refused('P2.2 policy smoke requires exactly one Tradition branch opening')
+    path = f'diagnostics.economy.players[id={choices[0]["player"]}]'
+    checkpoints = [('initial', 0)] + [(c['params']['name'], c['seq']) for c in exp['actions'] if c['type'] == 'checkpoint']
+    checkpoints.append(('final', len(exp['actions']) + 1))
     snapshots = {name: snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-                 for name in ('before_policy', 'after_policy')}
-    before, after = (snapdiff.get_path(snapshots[name], path) for name in snapshots)
-    old, new = before['policies'], after['policies']
-    branch, = [b for b in old['branches'] if b['type'] == choice['params']['branch']]
-    if choice['params']['branch'] != 'POLICY_BRANCH_TRADITION' or branch['opener'] != 'POLICY_TRADITION':
-        raise Refused('policy smoke requires the Tradition branch and its observed opener')
-    if before['blocking_type'] != 0 or after['blocking_type'] in (0, 11):
-        raise Refused('policy choice must clear the mandatory policy blocker')
-    if branch['unlocked'] or branch['opener'] in old['owned']:
-        raise Refused('before_policy: branch/opener already owned')
-    if old['free'] != 0 or old['next_cost'] <= 0 or old['culture100'] < old['next_cost'] * 100:
-        raise Refused('before_policy: mandatory paid choice lacks its culture budget')
-    if new['free'] != 0 or new['culture100'] != old['culture100'] - old['next_cost'] * 100:
-        raise Refused('after_policy: culture/free budget does not match exactly one paid choice')
-    if new['next_cost'] <= old['next_cost']:
-        raise Refused('after_policy: next policy cost did not increase')
-    expected_branches = [dict(b, unlocked=True) if b['id'] == branch['id'] else b for b in old['branches']]
-    expected_owned = set(old['owned']) | {branch['opener']}
-    if new['branches'] != expected_branches or set(new['owned']) != expected_owned:
-        raise Refused('after_policy: expected exactly the chosen branch and opener ownership effect')
-    checkpoints = [('initial', False)] + [(c['params']['name'], c['seq'] > choice['seq'])
-                   for c in exp['actions'] if c['type'] == 'checkpoint'] + [('final', True)]
-    for name, selected in checkpoints:
-        state = snapdiff.load(os.path.join(run_dir, f'snap_{name}.json'))
-        policies = snapdiff.get_path(state, path + '.policies')
-        if (policies['branches'] != (expected_branches if selected else old['branches'])
-                or set(policies['owned']) != (expected_owned if selected else set(old['owned']))):
+                 for name, _ in checkpoints}
+    for snapshot in snapshots.values():
+        validate_economy(snapshot, require_policies=True)
+    initial = snapdiff.get_path(snapshots['initial'], path + '.policies')
+    transitions = [(0, initial['branches'], set(initial['owned']))]
+    for choice in choices:
+        index = exp['actions'].index(choice)
+        adjacent = exp['actions'][index - 1:index] + exp['actions'][index + 1:index + 2]
+        if (index < 1 or len(adjacent) != 2 or any(c['type'] != 'checkpoint' or c['turn'] != choice['turn']
+                or c['player'] != choice['player'] for c in adjacent)):
+            raise Refused('policy choice requires adjacent same-turn before/after checkpoints')
+        names = [c['params']['name'] for c in adjacent]
+        if len(set(names)) != 2 or old_fixture and names != ['before_policy', 'after_policy']:
+            raise Refused('policy choice requires unique adjacent before_policy/after_policy checkpoints')
+        if any(snapshots[name]['turn'] != choice['turn'] or snapshots[name]['active_player'] != choice['player'] for name in names):
+            raise Refused('policy checkpoints disagree with the declared turn/player')
+        before, after = (snapdiff.get_path(snapshots[name], path) for name in names)
+        old, new = before['policies'], after['policies']
+        matching = [b for b in old['branches'] if b['type'] == choice['params']['branch']]
+        if len(matching) != 1 or matching[0]['opener'] is None:
+            raise Refused('policy choice requires its observed branch and concrete opener')
+        branch, = matching
+        if old_fixture and branch['opener'] != 'POLICY_TRADITION':
+            raise Refused('policy smoke requires the Tradition branch and its observed opener')
+        if before['blocking_type'] != 0 or after['blocking_type'] in (0, 11):
+            raise Refused('policy choice must clear the mandatory policy blocker')
+        if branch['unlocked'] or branch['opener'] in old['owned']:
+            raise Refused(f'{names[0]}: branch/opener already owned')
+        if old['free'] != 0 or old['next_cost'] <= 0 or old['culture100'] < old['next_cost'] * 100:
+            raise Refused(f'{names[0]}: mandatory paid choice lacks its culture budget')
+        if new['free'] != 0 or new['culture100'] != old['culture100'] - old['next_cost'] * 100:
+            raise Refused(f'{names[1]}: culture/free budget does not match exactly one paid choice')
+        if new['next_cost'] <= old['next_cost']:
+            raise Refused(f'{names[1]}: next policy cost did not increase')
+        expected_branches = [dict(b, unlocked=True) if b['id'] == branch['id'] else b for b in old['branches']]
+        expected_owned = set(old['owned']) | {branch['opener']}
+        if new['branches'] != expected_branches or set(new['owned']) != expected_owned:
+            raise Refused(f'{names[1]}: expected exactly the chosen branch and opener ownership effect')
+        transitions.append((choice['seq'], expected_branches, expected_owned))
+    for name, seq in checkpoints:
+        _, branches, owned = next(state for state in reversed(transitions) if state[0] < seq or state[0] == seq == 0)
+        policies = snapdiff.get_path(snapshots[name], path + '.policies')
+        if policies['branches'] != branches or set(policies['owned']) != owned:
             raise Refused(f'{name}: branch/opener ownership changed outside the declared choice')
 
 

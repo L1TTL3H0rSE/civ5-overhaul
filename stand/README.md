@@ -340,6 +340,11 @@ city at its coordinates, and retained existing cities. The consumed Settler rema
 completed training; unexplained disappearance does not. Every founded city must receive an explicit
 production choice with real progress. Its last item may still be unfinished at the final boundary.
 Pure multiple-city checks run with `python -m unittest stand.test_multi_city -v`.
+Multiple declared policy branches use distinct adjacent checkpoints. Each opening must clear its
+mandatory blocker, spend exactly its own observed culture cost, open only its chosen branch/opener,
+and preserve all earlier ownership at every checkpoint. The historical P2.2 fixtures still require
+exactly one Tradition opening. Synthetic multi-branch checks run with
+`python -m unittest stand.test_policy.MultiplePolicyEffects -v`.
 
 ## Artifacts
 

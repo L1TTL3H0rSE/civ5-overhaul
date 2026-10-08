@@ -227,6 +227,111 @@ class PolicySchema(unittest.TestCase):
             run.validate_economy(base, require_policies=True)
 
 
+class MultiplePolicyEffects(unittest.TestCase):
+    """[PURE] Synthetic independent budgets for two bracketed, cumulative branch choices."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix='policies-fake-')
+        self.addCleanup(self.tmp.cleanup)
+        self.directory = Path(self.tmp.name)
+        self.exp = run.read_experiment(CITY_EXPERIMENT)
+        self.exp['name'] = 'synthetic_multiple_policies'
+        declarations = [(1, 'checkpoint', dict(name='before_tradition')),
+                        (1, 'policy_branch', dict(branch='POLICY_BRANCH_TRADITION')),
+                        (1, 'checkpoint', dict(name='after_tradition')),
+                        (1, 'end_turn', {}),
+                        (2, 'checkpoint', dict(name='before_honor')),
+                        (2, 'policy_branch', dict(branch='POLICY_BRANCH_HONOR')),
+                        (2, 'checkpoint', dict(name='after_honor')),
+                        (2, 'checkpoint', dict(name='retained'))]
+        self.exp['actions'] = [dict(seq=seq, turn=turn, type=kind, params=params, phase='human_active', player=0, unit=-1)
+                               for seq, (turn, kind, params) in enumerate(declarations, 1)]
+        self.exp['conformance']['checkpoints'] = [c['params']['name'] for c in self.exp['actions'] if c['type'] == 'checkpoint']
+        idle = dict(id=-1, type=None, progress100=None, cost=None)
+        self.states = {}
+        for name, turn, count, culture in [('initial', 0, 0, 0), ('before_tradition', 1, 0, 2500),
+                                          ('after_tradition', 1, 1, 0), ('before_honor', 2, 1, 4500),
+                                          ('after_honor', 2, 2, 0), ('retained', 2, 2, 0), ('final', 2, 2, 0)]:
+            budget = policies()
+            budget['branches'][1].update(type='POLICY_BRANCH_HONOR', opener='POLICY_HONOR')
+            budget.update(culture100=culture, next_cost=[25, 45, 70][count], owned=['POLICY_TRADITION', 'POLICY_HONOR'][:count])
+            for branch in budget['branches'][:count]:
+                branch['unlocked'] = True
+            self.states[name] = dict(version=2, turn=turn, active_player=0, diagnostics=dict(
+                economy=dict(version=1, players=[dict(id=0, blocking_type=0 if name.startswith('before_') else -1,
+                    known_techs=[], research=dict(idle), cities=[], policies=budget)]),
+                coverage=dict(observed=['diagnostics.economy'], missing={})))
+        self.write_states()
+
+    def write_states(self):
+        for name, state in self.states.items():
+            write(self.directory / f'snap_{name}.json', state)
+
+    def effects(self):
+        run.check_policy_effects(self.directory, self.exp)
+
+    def change(self, name, mutate):
+        state = copy.deepcopy(self.states[name])
+        mutate(state['diagnostics']['economy']['players'][0])
+        write(self.directory / f'snap_{name}.json', state)
+
+    def test_each_choice_spends_its_own_budget_and_preserves_both_openers(self):
+        write(self.directory / 'experiment.json', self.exp)
+        run.read_experiment(self.directory / 'experiment.json')
+        self.effects()
+
+    def test_second_choice_rejects_wrong_budget_blocker_identity_and_extra_effects(self):
+        cases = [('before_honor', lambda p: p['policies'].update(culture100=4499)),
+                 ('before_honor', lambda p: p['policies'].update(next_cost=25)),
+                 ('before_honor', lambda p: p.update(blocking_type=-1)),
+                 ('after_honor', lambda p: p.update(blocking_type=0)),
+                 ('after_honor', lambda p: p['policies'].update(culture100=1)),
+                 ('after_honor', lambda p: p['policies'].update(next_cost=45)),
+                 ('after_honor', lambda p: p['policies'].update(free=1)),
+                 ('after_honor', lambda p: p['policies']['branches'][1].update(id=99)),
+                 ('after_honor', lambda p: p['policies']['branches'][2].update(unlocked=True)),
+                 ('after_honor', lambda p: p['policies'].update(owned=['POLICY_TRADITION']))]
+        for name, mutate in cases:
+            with self.subTest(name=name, index=cases.index((name, mutate))):
+                self.write_states()
+                self.change(name, mutate)
+                with self.assertRaises(run.Refused):
+                    self.effects()
+
+    def test_first_effect_cannot_disappear_or_be_recovered_only_at_a_later_checkpoint(self):
+        for name in ('after_tradition', 'before_honor', 'after_honor', 'retained', 'final'):
+            self.write_states()
+            self.change(name, lambda p: p['policies']['owned'].remove('POLICY_TRADITION'))
+            with self.assertRaises(run.Refused):
+                self.effects()
+        self.write_states()
+        def drop_tradition(player):
+            player['policies']['owned'].remove('POLICY_TRADITION')
+            player['policies']['branches'][0].update(unlocked=False)
+        for name in ('before_honor', 'after_honor', 'retained', 'final'):
+            self.change(name, drop_tradition)
+        with self.assertRaisesRegex(run.Refused, 'outside the declared choice'):
+            self.effects()
+
+    def test_second_choice_needs_adjacent_context_and_a_new_branch_with_an_opener(self):
+        baseline = copy.deepcopy(self.exp)
+        for key, value in [('type', 'skip'), ('turn', 3), ('player', 1)]:
+            self.exp = copy.deepcopy(baseline)
+            self.exp['actions'][4][key] = value
+            with self.assertRaises(run.Refused):
+                self.effects()
+        for branch in ('POLICY_BRANCH_TRADITION', 'POLICY_BRANCH_FREEDOM', 'POLICY_BRANCH_UNKNOWN'):
+            self.exp = copy.deepcopy(baseline)
+            self.exp['actions'][5]['params']['branch'] = branch
+            with self.assertRaises(run.Refused):
+                self.effects()
+
+    def test_historical_policy_fixture_cannot_expand_to_a_second_choice(self):
+        self.exp['name'] = 'tiny_map_policy_completion'
+        with self.assertRaisesRegex(run.Refused, 'exactly one Tradition'):
+            self.effects()
+
+
 class PolicyEffects(unittest.TestCase):
     """[FAKE] Deliberately synthetic seven-turn timeline tests evidence validation only."""
 
