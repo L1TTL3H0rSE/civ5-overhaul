@@ -334,6 +334,13 @@ Commands for the dead unit must be rejected without changing accepted state, aft
 checkpoint and clean close must still work. Every combat event remains in repeatability comparisons,
 including earlier AI callbacks. Original-client conformance remains `NOT_CHECKED` without a reference.
 
+The extended city assessor keeps each city's production queue separate from shared player research.
+Every later founding needs adjacent checkpoints, an observed trained Settler, exactly one new owned
+city at its coordinates, and retained existing cities. The consumed Settler remains evidence of
+completed training; unexplained disappearance does not. Every founded city must receive an explicit
+production choice with real progress. Its last item may still be unfinished at the final boundary.
+Pure multiple-city checks run with `python -m unittest stand.test_multi_city -v`.
+
 ## Artifacts
 
 The stock P2.2 DLL has intermittent map-hash failures: `CvPlot::reset` does not initialize

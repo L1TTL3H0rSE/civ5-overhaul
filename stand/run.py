@@ -476,7 +476,10 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
     difference = snapdiff.first_diff(snapshots[last], snapshots['final'])
     if difference:
         raise Refused(f'final changed state after {last}: ' + snapdiff.describe(difference))
-    founding, = [c for c in exp['actions'] if c['type'] == 'found']
+    foundings = [c for c in exp['actions'] if c['type'] == 'found']
+    if not foundings:
+        raise Refused('city smoke requires an explicit founding')
+    founding = foundings[0]
     if (any(checkpoints[name] != founding['turn'] for name in ('after_found', 'after_choices'))
             or any(checkpoints[f'turn_{n}'] != founding['turn'] + n for n in range(1, turns + 1))):
         raise Refused('city smoke checkpoint turns do not match the declared advances')
@@ -503,13 +506,43 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
                    for id, c in initial_cities.items())):
         raise Refused('after_found: expected exactly one new own city and unchanged existing city identities')
     economy_path = f'diagnostics.economy.{player_path}'
+    # Every additional city must consume its concrete Settler at an observed before/after boundary.
+    founded, consumed = {founding['seq']: (city_id, production['params']['x'], production['params']['y'])}, {founding['unit']: founding['seq']}
+    for action in foundings[1:]:
+        index = action['seq'] - 1
+        adjacent = exp['actions'][index - 1:index] + exp['actions'][index + 1:index + 2]
+        if (index < 1 or len(adjacent) != 2 or action['player'] != founding['player']
+                or action['unit'] in consumed or any(c['type'] != 'checkpoint' or c['turn'] != action['turn']
+                or c['player'] != action['player'] for c in adjacent)):
+            raise Refused('later founding requires a unique Settler and adjacent same-turn checkpoints')
+        before, after = (snapshots[c['params']['name']] for c in adjacent)
+        settler = player_entities(before, action['player'], 'units').get(action['unit'])
+        before_cities, after_cities = (player_entities(s, action['player'], 'cities') for s in (before, after))
+        added = set(after_cities) - set(before_cities)
+        if (not settler or settler.get('type') != 'UNIT_SETTLER' or len(added) != 1
+                or set(after_cities) != set(before_cities) | added
+                or action['unit'] in player_entities(after, action['player'], 'units')
+                or any((c['x'], c['y']) != (after_cities[i]['x'], after_cities[i]['y']) for i, c in before_cities.items())):
+            raise Refused('later founding requires exactly one new own city and the consumed observed Settler')
+        identity, = added
+        coordinates = (settler.get('x'), settler.get('y'))
+        economic = snapdiff.get_path(after, economy_path + f'.cities[id={identity}]')
+        if ((after_cities[identity]['x'], after_cities[identity]['y']) != coordinates
+                or not isinstance(economic, dict)
+                or (economic['owner'], economic['x'], economic['y']) != (action['player'], *coordinates)):
+            raise Refused('later founding lacks matching new-city ownership and Settler coordinates')
+        founded[action['seq']] = (identity, *coordinates)
+        consumed[action['unit']] = action['seq']
     choices, declared = {}, {}
     for action in exp['actions']:
         if action['type'] in ('research', 'production', 'train'):
-            declared['production' if action['type'] == 'train' else action['type']] = action
+            key = 'research' if action['type'] == 'research' else ('production', action['params']['x'], action['params']['y'])
+            declared[key] = action
         elif action['type'] == 'checkpoint':
             choices[action['params']['name']] = dict(declared)
     choices['final'] = dict(declared)
+    if any(('production', x, y) not in declared for _, x, y in founded.values()):
+        raise Refused('every founded city requires an explicit production choice')
     train_before, born = {}, {}
     for choice in [c for c in productions if c['type'] == 'train']:
         before = exp['actions'][choice['seq'] - 2] if choice['seq'] > 1 else {}
@@ -524,10 +557,12 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
         if (before['type'] != 'checkpoint' or after['type'] != 'checkpoint'
                 or any(c['turn'] != choice['turn'] or c['player'] != choice['player'] for c in (before, after))):
             raise Refused('follow-up choice requires adjacent effect checkpoints')
-    previous = {'research': None, 'production': None}
-    selected = {'research': None, 'production': None}
-    completed = {'research': set(), 'production': set()}
-    progressed = {'research': False, 'production': False}
+    previous = {key: None for key in declared}
+    selected = dict(previous)
+    completed = {key: set() for key in declared}
+    progressed = {key: False for key in declared}
+    checkpoint_seq = {c['params']['name']: c['seq'] for c in exp['actions'] if c['type'] == 'checkpoint'}
+    checkpoint_seq['final'] = len(exp['actions']) + 1
     for name in (*checkpoints, 'final'):
         snapshot = snapshots[name]
         turn = founding['turn'] + turns if name == 'final' else checkpoints[name]
@@ -537,7 +572,21 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
             raise Refused(f'{name}: expected active founding player')
         if production_city(snapshot, production) != city_id:
             raise Refused(f'{name}: founded city ID changed')
-        if founding['unit'] in player_entities(snapshot, founding['player'], 'units'):
+        own_cities = player_entities(snapshot, founding['player'], 'cities')
+        expected_cities = dict(initial_cities)
+        for seq, (identity, x, y) in founded.items():
+            if seq < checkpoint_seq[name]:
+                expected_cities[identity] = dict(x=x, y=y)
+        if (set(own_cities) != set(expected_cities) or any((own_cities[i]['x'], own_cities[i]['y']) != (c['x'], c['y'])
+                for i, c in expected_cities.items())):
+            raise Refused(f'{name}: founded city identities disappeared, moved or changed outside a founding')
+        for identity, coordinates in expected_cities.items():
+            economic = snapdiff.get_path(snapshot, economy_path + f'.cities[id={identity}]')
+            if (not isinstance(economic, dict)
+                    or (economic['owner'], economic['x'], economic['y']) != (founding['player'], coordinates['x'], coordinates['y'])):
+                raise Refused(f'{name}: founded city economy ownership/coordinates missing or changed')
+        if any(seq < checkpoint_seq[name] and identity in player_entities(snapshot, founding['player'], 'units')
+               for identity, seq in consumed.items()):
             raise Refused(f'{name}: founding settler was not consumed')
         player = snapdiff.get_path(snapshot, economy_path)
         city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={city_id}]')
@@ -548,54 +597,65 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
             if research['params']['tech'] in player['known_techs'] or production['params'].get('building') in city['built_buildings']:
                 raise Refused('after_found: selected technology/building already completed')
             continue
-        trained = []
-        for training in [c for c in productions if c['type'] == 'train' and c['turn'] <= turn]:
+        trained = {}
+        for training in [c for c in productions if c['type'] == 'train' and c['seq'] < checkpoint_seq[name]]:
             unit = trained_unit(train_before[training['seq']], snapshot, training)
             identity = born.get(training['seq'])
-            if identity is not None and (unit is None or unit['id'] != identity):
+            settled = (identity is not None and training['params']['unit_type'] == 'UNIT_SETTLER'
+                       and identity in consumed and consumed[identity] < checkpoint_seq[name])
+            if identity is not None and (unit is None and not settled or unit is not None and unit['id'] != identity):
                 raise Refused(f'{name}: trained unit identity disappeared or changed')
+            production_key = ('production', training['params']['x'], training['params']['y'])
+            training_city_id = production_city(snapshot, training)
+            training_city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={training_city_id}]')
             if unit is not None:
-                if (city['production']['kind'] == 'unit'
-                        and city['production']['type'] == training['params']['unit_type']
-                        and choices[name].get('production') == training):
+                if (training_city['production']['kind'] == 'unit'
+                        and training_city['production']['type'] == training['params']['unit_type']
+                        and choices[name].get(production_key) == training):
                     raise Refused(f'{name}: trained unit appeared before its production completed')
                 born[training['seq']] = unit['id']
-                trained.append(training['params']['unit_type'])
-        for label, state, key, finished in (
-                ('research', player['research'], 'tech', player['known_techs']),
-                ('production', city['production'], 'building', city['built_buildings'] + trained)):
-            if label not in choices[name]:
-                continue
-            choice = choices[name][label]
+            if unit is not None or settled:
+                trained.setdefault(training_city_id, []).append(training['params']['unit_type'])
+        for label, choice in choices[name].items():
+            is_production = label != 'research'
+            label_name = 'production' if is_production else 'research'
+            if is_production:
+                selected_city_id = production_city(snapshot, choice)
+                selected_city = snapdiff.get_path(snapshot, economy_path + f'.cities[id={selected_city_id}]')
+                if (not isinstance(selected_city, dict)
+                        or (selected_city['owner'], selected_city['x'], selected_city['y']) != (choice['player'], *label[1:])):
+                    raise Refused(f'{name}: selected city ownership/coordinates missing or changed')
+                state, key = selected_city['production'], 'building'
+                finished = selected_city['built_buildings'] + trained.get(selected_city_id, [])
+            else:
+                state, key, finished = player['research'], 'tech', player['known_techs']
             is_training = choice['type'] == 'train'
             if is_training:
                 key = 'unit_type'
             target = choice['params'][key]
             done = target in finished
             if not completed[label] <= set(finished):
-                raise Refused(f'{name}: completed {label} disappeared')
+                raise Refused(f'{name}: completed {label_name} disappeared')
             if choice != selected[label]:
                 prior = selected[label]
-                prior_key = 'unit_type' if prior and prior['type'] == 'train' else 'tech' if label == 'research' else 'building'
+                prior_key = 'unit_type' if prior and prior['type'] == 'train' else 'building' if is_production else 'tech'
                 if prior and prior['params'][prior_key] not in completed[label]:
-                    raise Refused(f'{name}: previous {label} has not completed before replacement')
+                    raise Refused(f'{name}: previous {label_name} has not completed before replacement')
                 if done or state['type'] != target:
-                    raise Refused(f'{name}: explicit {label} choice was not applied')
-                if label == 'production' and production_city(snapshot, choice) != city_id:
-                    raise Refused(f'{name}: follow-up production changed city identity')
+                    raise Refused(f'{name}: explicit {label_name} choice was not applied')
                 selected[label], previous[label] = choice, None
             if not done:
-                if state['type'] != target or (label == 'production' and state['kind'] != ('unit' if is_training else 'building')):
-                    raise Refused(f'{name}: {label} selection changed before completion')
+                if state['type'] != target or (is_production and state['kind'] != ('unit' if is_training else 'building')):
+                    raise Refused(f'{name}: {label_name} selection changed before completion')
                 progress = state['progress100']
                 if previous[label] is not None:
                     identity, amount = previous[label]
                     if state['id'] != identity:
-                        raise Refused(f'{name}: {label} identity changed before completion')
+                        raise Refused(f'{name}: {label_name} identity changed before completion')
                     if progress < amount:
-                        raise Refused(f'{name}: {label} progress regressed')
+                        raise Refused(f'{name}: {label_name} progress regressed')
                     if name.startswith('turn_') and progress == amount:
-                        raise Refused(f'{name}: no {label} progress or completion during end_turn')
+                        raise Refused(f'{name}: no {label_name} progress or completion during end_turn')
                     progressed[label] |= progress > amount
                 previous[label] = (state['id'], progress)
             if done:
@@ -604,8 +664,11 @@ def check_city_effects(run_dir, exp, *, turns=5, require_completed=False):
         if not (progressed[label] or completed[label]):
             raise Refused(f'{turns} turns produced no {label} progress or completion')
         original = research['params']['tech'] if label == 'research' else production['params'].get('building', production['params'].get('unit_type'))
-        if require_completed and original not in completed[label]:
+        if (require_completed and label in ('research', ('production', production['params']['x'], production['params']['y']))
+                and original not in completed[label]):
             raise Refused(f'{turns} turns did not complete selected {label}')
+    if any(action['unit'] not in born.values() for action in foundings[1:]):
+        raise Refused('later founding did not consume an observed trained Settler')
 
 
 def check_policy_effects(run_dir, exp):
@@ -653,7 +716,7 @@ def check_policy_effects(run_dir, exp):
 
 def check_worker_effects(run_dir, exp, *, yield_delta):
     """One observed Worker birth followed by real, unpillaged Farm completion and yields."""
-    training, = [c for c in exp['actions'] if c['type'] == 'train']
+    training, = [c for c in exp['actions'] if c['type'] == 'train' and c['params']['unit_type'] == 'UNIT_WORKER']
     building, = [c for c in exp['actions'] if c['type'] == 'build']
     if training['params']['unit_type'] != 'UNIT_WORKER' or building['params']['build'] != 'BUILD_FARM':
         raise Refused('worker smoke requires UNIT_WORKER and BUILD_FARM')
@@ -833,9 +896,8 @@ def check_combat_effects(run_dir, exp, *, promotion_heal):
     if difference:
         raise Refused('close changed the last combat checkpoint: ' + snapdiff.describe(difference))
     attacks = [c for c in exp['actions'] if c['type'] == 'attack']
-    promotions = [c for c in exp['actions'] if c['type'] == 'promote']
-    if not attacks or len(promotions) != 1:
-        raise Refused('combat smoke requires explicit attacks and exactly one earned promotion')
+    if not attacks:
+        raise Refused('combat smoke requires an explicit attack')
     xp_gained = False
     for action in [c for c in exp['actions'] if c['type'] in ('attack', 'promote')]:
         index = action['seq'] - 1
@@ -959,14 +1021,17 @@ def check_experiment_run(run_dir, exp):
             raise Refused('truncated command journal entry')
         journal = [json.loads(line, object_pairs_hook=unique_object) for line in lines]
         expected = []
+        checkpoint = 'initial'
         for action in exp['actions']:
+            if action['type'] == 'checkpoint':
+                checkpoint = action['params']['name']
             if action['type'] in ('production', 'train'):
-                founded = snapdiff.load(os.path.join(run_dir, 'snap_after_found.json'))
-                city = production_city(founded, action)
-                economic_city = snapdiff.get_path(founded, f'diagnostics.economy.players[id={action["player"]}].cities[id={city}]')
+                before = snapdiff.load(os.path.join(run_dir, f'snap_{checkpoint}.json'))
+                city = production_city(before, action)
+                economic_city = snapdiff.get_path(before, f'diagnostics.economy.players[id={action["player"]}].cities[id={city}]')
                 if not isinstance(economic_city, dict) or any(type(economic_city.get(k)) is not int or economic_city[k] != v
                         for k, v in dict(owner=action['player'], x=action['params']['x'], y=action['params']['y']).items()):
-                    raise Refused(f'{action["type"]}: after_found economy city ownership/coordinates do not match')
+                    raise Refused(f'{action["type"]}: prior checkpoint economy city ownership/coordinates do not match')
                 action = dict(action, params=dict(action['params'], city=city))
             expected.append(action)
         diff = snapdiff.first_diff(expected, journal)
@@ -994,6 +1059,8 @@ def check_experiment_run(run_dir, exp):
             if worker:
                 check_worker_effects(run_dir, exp, yield_delta=(1, 0, 0))
             if fighting:
+                if len([c for c in exp['actions'] if c['type'] == 'promote']) != 1:
+                    raise Refused('P2.4 combat fixture requires exactly one earned promotion')
                 check_combat_effects(run_dir, exp, promotion_heal=10)
             if exp.get('intro_greeting', 'reject') != 'close':
                 raise Refused('city smoke requires an explicitly declared intro_greeting close policy')

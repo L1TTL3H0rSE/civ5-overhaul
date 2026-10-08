@@ -136,6 +136,11 @@ class CombatRunner(unittest.TestCase):
         self.assertEqual(run.check_experiment_run(self.directory, self.exp), [])
         self.assertEqual(run.check_session_run(self.directory, self.exp['actions'], 1234), [])
 
+    def test_generic_combat_checks_only_promotions_declared_by_the_scenario(self):
+        self.exp['actions'] = self.exp['actions'][:3]
+        write(self.directory / 'snap_final.json', snapdiff.load(self.directory / 'snap_after_attack.json'))
+        self.effects()
+
     def test_fixed_fixture_retains_observed_worker_prefix_and_explicit_combat_choices(self):
         exp, worker = run.read_experiment(EXPERIMENT), run.read_experiment(WORK_EXPERIMENT)
         self.assertEqual(exp['actions'][:126], worker['actions'])
