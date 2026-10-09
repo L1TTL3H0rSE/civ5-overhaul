@@ -1,0 +1,124 @@
+"""Human commands resolved strictly against the current player observation."""
+from stand.bench import agent
+from stand.play.view import selected_entity, production_choices, policy_choices
+
+HELP = '''next / n                   select next own unit (all units, ID order)
+select UNIT_ID / city ID    center on an own unit or city
+move X Y / move e|w|ne|nw|se|sw   one adjacent hex; east/west and diagonals
+skip / found               act with selected unit
+research NUMBER|TECH_*      select a listed choice when research is idle
+production CITY_ID NUMBER|SYMBOL  listed building/unit when city is idle
+policy NUMBER|POLICY_BRANCH_*     listed branch (individual policies unsupported)
+attack PLAYER:UNIT_ID       melee against an adjacent visible enemy at war
+promote shock|drill         supported first-level promotion; host decides legality
+end / end_turn             end turn after mandatory choices and unit orders
+save                       save v1 and close (x64); reload awaits R-H1-01
+quit / q                   clean close; x64 also retains a recovery save
+help / ?                   controls; look refreshes the same observation'''
+
+
+def parse(line, obs, selection):
+    words = line.strip().split()
+    if not words:
+        return 'look', None
+    op, *args = words
+    op = {'n': 'next', 'q': 'quit', '?': 'help', 'end': 'end_turn'}.get(op.lower(), op.lower())
+    if op in ('next', 'quit', 'save', 'help', 'look'):
+        if args:
+            raise ValueError(f'{op} takes no arguments')
+        return op, None
+    if op in ('select', 'city') and len(args) == 1:
+        kind = 'units' if op == 'select' else 'cities'
+        target = (kind, int(args[0]))
+        if selected_entity(obs, target) is None:
+            raise ValueError('select an observed own identity')
+        return 'select', target
+    if not obs['viewer']['can_issue_commands'] or obs['terminal']['state'] != 'alive':
+        raise ValueError('player is inactive or terminal; save/quit remain available')
+
+    def command(kind, unit=-1, **params):
+        return 'action', dict(command=dict(type=kind, unit=unit, params=params), reason=None)
+
+    def choice(token, values):
+        if token.isdecimal():
+            index = int(token) - 1
+            if index < 0 or index >= len(values):
+                raise ValueError('choice number is outside the displayed list')
+            return values[index]
+        if token not in values:
+            raise ValueError('symbol is not in the current legal choices')
+        return token
+
+    economy = obs['own']['economy']['players'][0]
+    if op == 'research' and len(args) == 1:
+        symbol = choice(args[0], sorted(obs['choices']['research']))
+        if economy['research']['id'] != -1:
+            raise ValueError('R-H1-03: runtime cannot replace unfinished research; wait for completion')
+        return command('research', tech=symbol)
+    if op == 'production' and len(args) == 2:
+        city = selected_entity(obs, ('cities', int(args[0])))
+        if city is None:
+            raise ValueError('production requires an observed own city ID')
+        symbol = choice(args[1], production_choices(obs, city['id']))
+        row = next(c for c in economy['cities'] if c['id'] == city['id'])
+        if row['production']['kind'] != 'none':
+            raise ValueError('R-H1-03: runtime cannot replace unfinished production; wait for completion')
+        if symbol.startswith('BUILDING_'):
+            return command('production', x=city['x'], y=city['y'], building=symbol)
+        if symbol.startswith('UNIT_'):
+            return command('train', x=city['x'], y=city['y'], unit_type=symbol)
+        raise ValueError('R-H1-04: listed projects/processes have no runtime action')
+    if op == 'policy' and len(args) == 1:
+        symbol = choice(args[0], policy_choices(obs))
+        if not symbol.startswith('POLICY_BRANCH_'):
+            raise ValueError('R-H1-04: individual policies have no runtime action')
+        return command('policy_branch', branch=symbol)
+    if op == 'end_turn' and not args:
+        reasons = agent.mandatory(obs)
+        if reasons:
+            raise ValueError('mandatory: ' + '; '.join(reasons))
+        return command('end_turn')
+    if op not in ('move', 'skip', 'found', 'attack', 'promote'):
+        raise ValueError('unknown command/arguments; type help')
+    unit = selected_entity(obs, selection) if selection[0] == 'units' else None
+    if unit is None:
+        raise ValueError('select an own unit first')
+    if op in ('move', 'found', 'attack') and unit['moves'] <= 0:
+        raise ValueError('selected unit has no movement')
+    if op in ('skip', 'found') and not args:
+        if op == 'found' and unit['type'] != 'UNIT_SETTLER':
+            raise ValueError('found requires a Settler')
+        return command(op, unit['id'])
+    if op == 'move':
+        odd = unit['y'] % 2
+        directions = dict(e=(1, 0), w=(-1, 0), ne=(odd, 1), nw=(odd-1, 1),
+                          se=(odd, -1), sw=(odd-1, -1))
+        if len(args) == 1 and args[0].lower() in directions:
+            dx, dy = directions[args[0].lower()]
+            x, y = unit['x'] + dx, unit['y'] + dy
+        elif len(args) == 2:
+            x, y = map(int, args)
+        else:
+            raise ValueError('move X Y or move e|w|ne|nw|se|sw')
+        if not (0 <= x < obs['map']['width'] and 0 <= y < obs['map']['height']):
+            raise ValueError('target is outside the map (wrapping is unsupported)')
+        if not agent.adjacent(unit, dict(x=x, y=y)):
+            raise ValueError('runtime supports only one adjacent hex')
+        # shortcut: occupied destinations are refused, remove after R-H1-05 provides nonfatal legality feedback.
+        if any((u['x'], u['y']) == (x, y) for u in obs['own']['units'] + obs['visible_units'] + obs['visible_cities']):
+            raise ValueError('R-H1-05: occupied destinations can terminate the host; choose a free tile or explicit attack')
+        return command('move', unit['id'], x=x, y=y)
+    if op == 'attack' and len(args) == 1:
+        player, identity = map(int, args[0].split(':'))
+        target = next((u for u in obs['visible_units'] if (u['owner'], u['id']) == (player, identity)), None)
+        if target is None or not any(c['player'] == player and c['at_war'] for c in obs['contacts']):
+            raise ValueError('attack requires an identified visible enemy at war')
+        if not agent.adjacent(unit, target):
+            raise ValueError('melee target must be adjacent')
+        return command('attack', unit['id'], x=target['x'], y=target['y'], target_player=player, target_unit=identity)
+    if op == 'promote' and len(args) == 1:
+        symbol = {'shock': 'PROMOTION_SHOCK_1', 'drill': 'PROMOTION_DRILL_1'}.get(args[0], args[0])
+        if symbol not in ('PROMOTION_SHOCK_1', 'PROMOTION_DRILL_1') or not unit['promotion_ready'] or symbol in unit['promotions']:
+            raise ValueError('promotion is not supported, not ready, or already owned')
+        return command('promote', unit['id'], promotion=symbol)
+    raise ValueError('wrong arguments; type help')

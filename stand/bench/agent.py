@@ -18,6 +18,9 @@ COMMANDS = [
     {"type": "train", "unit": -1,
      "params": {"x": "integer", "y": "integer", "unit_type": "UNIT_*"}},
     {"type": "policy_branch", "unit": -1, "params": {"branch": "POLICY_BRANCH_*"}},
+    {"type": "attack", "unit": "own_unit_id", "params": {
+        "x": "integer", "y": "integer", "target_player": "visible_enemy_player", "target_unit": "visible_enemy_unit_id"}},
+    {"type": "promote", "unit": "own_unit_id", "params": {"promotion": "PROMOTION_SHOCK_1|PROMOTION_DRILL_1"}},
     {"type": "end_turn", "unit": -1, "params": {}},
 ]
 

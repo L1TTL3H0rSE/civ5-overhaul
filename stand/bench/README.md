@@ -5,6 +5,12 @@ The existing deterministic B1 agent now uses `civ5-runtime session --interactive
 previous acknowledged observation has passed Rust's guards and the stand's separate fog audit.
 The host/DLL run on the same guarded x86 path; no direct Python-to-host transport is used.
 
+H1 reuses `Transport`, `dispatch`, `wire_command` and the journal format from `run_episode.py`.
+The shared schema also describes existing attack/promote actions; B1's decision rules are unchanged.
+`stand/play/check_scripted.py` supplies an explicit x64 profile to this runner for the ten-turn
+reference, then compares the human client's scripted stdin journal byte for byte. The human client
+checks only the Rust player reply/sidecar; the bench retains its separate full-state audit.
+
 ```
 python -m unittest stand.bench.test_bench stand.test_choices -v
 python stand/bench/run_episode.py r3-1 --turns 30 --commands-per-turn 12

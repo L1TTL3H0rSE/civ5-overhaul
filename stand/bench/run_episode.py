@@ -1,6 +1,6 @@
 """B1 observation-only agent driven through the guarded Rust interactive session."""
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import csv
 import ctypes
 import hashlib
@@ -12,6 +12,7 @@ import re
 import queue
 import threading
 import subprocess
+import struct
 import sys
 import tempfile
 import time
@@ -32,20 +33,21 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
 
-def process_blockers(rows):
+def process_blockers(rows, all_hosts=False):
     result = []
     for row in rows:
         if len(row) < 2:
             continue
         name = row[0].lower()
         if (name.startswith('civilizationv') and name.endswith('.exe')
-                or name in ('civ5-runtime.exe', 'civ5host.exe')):
+                or name in ('civ5-runtime.exe', 'civ5host.exe')
+                or all_hosts and name == 'civ5host64.exe'):
             result.append(row[:2])
     return result
 
 
 @contextmanager
-def x86_slot(log_path):
+def x86_slot(log_path, all_hosts=False):
     """Serialize B1 invocations and wait for the game/other x86 sessions, never stop them."""
     if os.name != 'nt':
         raise RuntimeError('real B1 qualification requires Windows')
@@ -69,7 +71,7 @@ def x86_slot(log_path):
             rows = list(csv.reader(io.StringIO(listing.stdout)))
             if not rows or not any(len(row) >= 2 and row[1].isdigit() for row in rows):
                 raise RuntimeError('tasklist returned no parseable process inventory')
-            blockers = process_blockers(rows)
+            blockers = process_blockers(rows, all_hosts)
             with log_path.open('a', encoding='utf-8') as log:
                 log.write(json.dumps(dict(utc=time.time(), blockers=blockers,
                     engines=[r[:2] for r in rows if r and r[0].lower().startswith(('civ5', 'civilizationv'))])) + '\n')
@@ -138,7 +140,8 @@ def wire_command(command, seq, obs):
                 x=int(fields[6]), y=int(fields[7]), symbol=fields[8])
 
 
-def audit_reply(directory, reply, seq, status=None):
+def observation_reply(directory, reply, seq, status=None):
+    """Check only the player sidecar; private state guards belong to Rust/the bench audit."""
     stand.exact_keys(reply, 'version step observation', 'interactive reply')
     stand.exact_keys(reply['step'], 'id status error', 'interactive step')
     step = reply['step']
@@ -149,6 +152,19 @@ def audit_reply(directory, reply, seq, status=None):
             or step['status'] != 'rejected' and step['error'] is not None):
         raise ValueError('interactive response identity/status/error mismatch')
     suffix = 'initial' if step['status'] == 'ready' else 'final' if step['status'] == 'closed' else f'step_{seq}'
+    agent.validate_observation(reply['observation'])
+    path = directory / f'obs_{suffix}_p0.json'
+    if path.resolve().parent != directory.resolve():
+        raise ValueError('observation escapes session directory')
+    obs = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=agent.unique_object)
+    if reply['observation'] != obs:
+        raise ValueError('interactive observation differs from player file')
+    return path
+
+
+def audit_reply(directory, reply, seq, status=None):
+    path = observation_reply(directory, reply, seq, status)
+    suffix = path.stem.removeprefix('obs_').removesuffix('_p0')
     def read(name):
         return json.loads((directory / name).read_text(encoding='utf-8'), object_pairs_hook=agent.unique_object)
     snapshot = read(f'snap_{suffix}.json')
@@ -164,7 +180,84 @@ def audit_reply(directory, reply, seq, status=None):
     return directory / f'obs_{suffix}_p0.json'
 
 
-def run_episode(name, n=30, k=12):
+class Transport:
+    """The bench's bounded newline transport, also used by the human client."""
+    def __init__(self, proc, timeout):
+        self.proc, self.timeout = proc, timeout
+        self.replies = queue.Queue()
+        self.reader = threading.Thread(target=self.read_replies, daemon=True)
+        self.reader.start()
+
+    def read_replies(self):
+        while True:
+            line = self.proc.stdout.readline(32 * 1024 * 1024 + 1)
+            self.replies.put(line)
+            if not line or len(line) > 32 * 1024 * 1024:
+                return
+
+    def receive(self):
+        line = self.replies.get(timeout=self.timeout + 5)
+        if not line or not line.endswith(b'\n') or len(line) > 32 * 1024 * 1024:
+            raise RuntimeError('missing/truncated/oversized runtime reply; see session_result.json')
+        return json.loads(line, object_pairs_hook=agent.unique_object)
+
+    def send(self, request):
+        self.proc.stdin.write((json.dumps(request) + '\n').encode())
+        self.proc.stdin.flush()
+
+    def finish(self, directory, players):
+        self.proc.stdin.close()
+        code = self.proc.wait(timeout=10)
+        self.reader.join(timeout=2)
+        if self.replies.get(timeout=2):
+            raise RuntimeError('extra runtime response after close')
+        self.proc.stdout.close()
+        session, errors = stand.read_session_result(directory, players)
+        if code != 0 or session.get('status') != 'pass' or errors:
+            raise RuntimeError(f'Rust session failed: {session}, {errors}')
+        return session
+
+
+def dispatch(transport, out, directory, obs, obs_path, response, payload, seq, seconds, verify):
+    """One journal format for recorded human commands and deterministic agent replay."""
+    (out / 'agent-inputs' / f'{seq}.json').write_bytes(payload)
+    request = wire_command(response['command'], seq, obs)
+    started = time.perf_counter()
+    row = dict(step=seq, turn=obs['turn'], observation=dict(path=obs_path.relative_to(out).as_posix(),
+        sha256=stand.sha256(obs_path)), agent_input_sha256=hashlib.sha256(payload).hexdigest(),
+        agent_response=response, command=request, host_result=None, next_observation=None,
+        latency=f'latency.jsonl#{seq}')
+    try:
+        transport.send(request)
+        ack = transport.receive()
+        next_path = verify(directory, ack, seq)
+        row.update(host_result=ack['step'], next_observation=dict(
+            path=next_path.relative_to(out).as_posix(), sha256=stand.sha256(next_path)))
+        return ack, next_path
+    except Exception as error:
+        row['host_result'] = dict(status='error', error=str(error))
+        raise
+    finally:
+        with (out / 'steps.jsonl').open('a', encoding='utf-8') as journal:
+            journal.write(json.dumps(row, sort_keys=True) + '\n')
+        with (out / 'latency.jsonl').open('a', encoding='utf-8') as timing:
+            timing.write(json.dumps(dict(step=seq, boundary_and_agent_seconds=seconds,
+                action_seconds=time.perf_counter() - started)) + '\n')
+
+
+def is_x64(host):
+    with Path(host).open('rb') as binary:
+        if binary.read(2) != b'MZ':
+            raise ValueError('host must be a Windows PE executable')
+        binary.seek(0x3c)
+        binary.seek(struct.unpack('<I', binary.read(4))[0])
+        signature, machine = struct.unpack('<4sH', binary.read(6))
+    if signature != b'PE\0\0' or machine not in (0x14c, 0x8664):
+        raise ValueError('unsupported host PE architecture')
+    return machine == 0x8664
+
+
+def run_episode(name, n=30, k=12, overrides=()):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
     out = HERE / name
@@ -183,8 +276,19 @@ def run_episode(name, n=30, k=12):
         args = stand.parse(['--experiment', str(source), '--dll', str(DLL),
             '--session-client', str(ROOT / 'runtime/target/debug/civ5-runtime.exe'),
             '--runs-dir', str(out / 'sessions'), '--observe-players', '0,1', '--observation-version', '2',
-            '--timeout', '600'])
-        stand.prepare_experiment(args)
+            '--timeout', '600', *overrides])
+        if overrides:
+            # Preserve the pinned setup; architecture-specific DLL identity is recorded below.
+            exp = stand.read_experiment(str(source))
+            args.experiment_data = exp
+            args.scenario, args.seed, args.repeat = 'new', exp['seed'], 1
+            args.map = str((source.parent / exp['fixture']['path']).resolve())
+            for path, sha in ((args.map, exp['fixture']['sha256']), (args.db_source, exp['environment']['db_sha256']),
+                              (args.text_source, exp['environment']['text_sha256'])):
+                if stand.sha256(path) != sha:
+                    raise ValueError(f'pinned input changed: {path}')
+        else:
+            stand.prepare_experiment(args)
         args.experiment_data = dict(args.experiment_data, name='interactive', actions=[])
         versions = {key: stand.file_info(path) for key, path in dict(host=args.host, dll=args.dll,
             db=args.db_source, localization=args.text_source, fixture=args.map, rust=args.session_client,
@@ -197,26 +301,11 @@ def run_episode(name, n=30, k=12):
         result['environment'] = 'environment.json'
         directory, cmd = stand.prepare_run(args, 1, 'episode', environment['git'], stand.build_defines(), interactive=True)
         directory = Path(directory)
-        replies = queue.Queue()
-        with x86_slot(out / 'process-gate.jsonl'), (directory / 'host.log').open('wb') as log:
+        gate = nullcontext() if overrides and is_x64(args.host) else x86_slot(out / 'process-gate.jsonl')
+        with gate, (directory / 'host.log').open('wb') as log:
             proc = subprocess.Popen(cmd, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
-            def read_replies():
-                while True:
-                    line = proc.stdout.readline(32 * 1024 * 1024 + 1)
-                    replies.put(line)
-                    if not line or len(line) > 32 * 1024 * 1024:
-                        return
-            reader = threading.Thread(target=read_replies, daemon=True)
-            reader.start()
-            def receive():
-                line = replies.get(timeout=args.timeout + 5)
-                if not line or not line.endswith(b'\n') or len(line) > 32 * 1024 * 1024:
-                    raise RuntimeError('missing/truncated/oversized runtime reply; see session_result.json')
-                return json.loads(line, object_pairs_hook=agent.unique_object)
-            def send(request):
-                proc.stdin.write((json.dumps(request) + '\n').encode())
-                proc.stdin.flush()
-            reply = receive()
+            transport = Transport(proc, args.timeout)
+            reply = transport.receive()
             obs_path = audit_reply(directory, reply, 0, 'ready')
             obs = reply['observation']
             initial_turn, commands, seq = obs['turn'], 0, 0
@@ -240,29 +329,9 @@ def run_episode(name, n=30, k=12):
                     result.update(end_reason=reason, detail=detail)
                     break
                 seq += 1
-                (out / 'agent-inputs' / f'{seq}.json').write_bytes(payload)
-                request = wire_command(response['command'], seq, obs)
-                started = time.perf_counter()
-                send(request)
                 result['agent_commands_dispatched'] += 1
-                row = dict(step=seq, turn=obs['turn'], observation=dict(path=obs_path.relative_to(out).as_posix(),
-                    sha256=stand.sha256(obs_path)), agent_input_sha256=hashlib.sha256(payload).hexdigest(),
-                    agent_response=response, command=request, host_result=None, next_observation=None,
-                    latency=f'latency.jsonl#{seq}')
-                try:
-                    ack = receive()
-                    next_path = audit_reply(directory, ack, seq)
-                    row.update(host_result=ack['step'], next_observation=dict(
-                        path=next_path.relative_to(out).as_posix(), sha256=stand.sha256(next_path)))
-                except Exception as error:
-                    row['host_result'] = dict(status='error', error=str(error))
-                    raise
-                finally:
-                    with (out / 'steps.jsonl').open('a', encoding='utf-8') as journal:
-                        journal.write(json.dumps(row, sort_keys=True) + '\n')
-                    with (out / 'latency.jsonl').open('a', encoding='utf-8') as timing:
-                        timing.write(json.dumps(dict(step=seq, boundary_and_agent_seconds=agent_seconds,
-                            action_seconds=time.perf_counter() - started)) + '\n')
+                ack, next_path = dispatch(transport, out, directory, obs, obs_path, response, payload,
+                                          seq, agent_seconds, audit_reply)
                 if ack['step']['status'] == 'rejected':
                     refused.append((hashlib.sha256(json.dumps(obs, sort_keys=True).encode()).hexdigest(),
                                     json.dumps(response['command'], sort_keys=True)))
@@ -270,18 +339,9 @@ def run_episode(name, n=30, k=12):
                     break
                 commands = 0 if ack['observation']['turn'] != obs['turn'] else commands + 1
                 obs, obs_path = ack['observation'], next_path
-            send(dict(op='close', version=1, id=seq + 1, player=0))
-            audit_reply(directory, receive(), seq + 1, 'closed')
-            proc.stdin.close()
-            code = proc.wait(timeout=10)
-            reader.join(timeout=2)
-            if receive_eof := replies.get(timeout=2):
-                raise RuntimeError(f'extra runtime response after close: {receive_eof[:100]}')
-            proc.stdout.close()
-            session, errors = stand.read_session_result(directory, [0, 1])
-            if code != 0 or session.get('status') != 'pass' or errors:
-                raise RuntimeError(f'Rust session failed: {session}, {errors}')
-            result['session'] = session
+            transport.send(dict(op='close', version=1, id=seq + 1, player=0))
+            audit_reply(directory, transport.receive(), seq + 1, 'closed')
+            result['session'] = transport.finish(directory, [0, 1])
         problems = stand.check_observation_run(directory, [0, 1])
         if problems:
             raise RuntimeError(f'final observation audit: {problems}')

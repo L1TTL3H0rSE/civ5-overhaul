@@ -1,0 +1,596 @@
+{
+  "base_commit": "d2282456a4623362869eb30cae13012646dbf9ad",
+  "boundary_requests": [
+    {
+      "evidence": [
+        "host/host.cpp:936",
+        "runtime/src/observation.rs:325"
+      ],
+      "id": "R-H1-01",
+      "request": "Audit and support player_v1 v2 after Austria/v1 load; qualify save/reload continuation.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [
+        "stand/bench/agent.py:SHAPE_V2",
+        "runtime/src/observation.rs"
+      ],
+      "id": "R-H1-02",
+      "request": "Versioned own orders, city food/growth, treasury/income/yields/happiness and safe plot symbol metadata.",
+      "status": "MISSING"
+    },
+    {
+      "evidence": [
+        "runtime/src/observation.rs:269",
+        "runtime/src/observation.rs:282"
+      ],
+      "id": "R-H1-03",
+      "request": "Verified replacement of unfinished research and production, retaining completion/state guards.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [
+        "runtime/README.md",
+        "stand/bench/README.md"
+      ],
+      "id": "R-H1-04",
+      "request": "Actions for observed legal individual policies/projects/processes; no automatic substitution.",
+      "status": "MISSING"
+    },
+    {
+      "evidence": [
+        "host/actions.h:209",
+        "host/actions.h:322",
+        "host/work/h1/refusal/result.json"
+      ],
+      "id": "R-H1-05",
+      "request": "Reject inapplicable occupied moves before mission dispatch, preserving unchanged-state/effect guards.",
+      "status": "BLOCKED"
+    }
+  ],
+  "branch": "codex/H1",
+  "build": {
+    "binaries": {
+      "CvGameCore_Expansion2.dll": {
+        "mtime_utc": "2026-10-09T07:16:41.941208+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\CvGameCore_Expansion2.dll",
+        "sha256": "e23d9b078ee626604b2559c438264a4f5cf4c46951fa73399747e4aced4df653",
+        "size": 17255424
+      },
+      "civ5host64.exe": {
+        "mtime_utc": "2026-10-09T07:16:43.047584+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\civ5host64.exe",
+        "sha256": "6c2156b1d7177caa89bbb0f1f7d5c50f02902c031590dd450c37cf38638e5ee0",
+        "size": 723456
+      },
+      "r1_lua.dll": {
+        "mtime_utc": "2026-10-09T07:16:40.704561+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\r1_lua.dll",
+        "sha256": "3cc5a4f0cb75ce49dfcbab16f2b443d134b77f1e23c7fd88949ffaadb2573081",
+        "size": 126464
+      },
+      "r1_sqlite.dll": {
+        "mtime_utc": "2026-10-09T07:16:40.418397+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\r1_sqlite.dll",
+        "sha256": "ed2a8b717573b3915c4b8c9ac3d93d3c7d0dc8e98bf7b91a3f8730d9909483d6",
+        "size": 477184
+      },
+      "zlib1.dll": {
+        "mtime_utc": "2025-08-19T05:52:04+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\zlib1.dll",
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "size": 120814
+      }
+    },
+    "command": "CIV5_TOOLCHAIN=C:/Dev/_Personal/_Mods/civ5/toolchain CIV5_VP_SRC=C:/Dev/_Personal/_Mods/civ5/vp-src python host/build_x64.py --vp host/work/h1/vp --jobs 2",
+    "log": {
+      "mtime_utc": "2026-10-09T07:16:43.085755+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\build.log",
+      "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+      "size": 314
+    },
+    "manifest": {
+      "mtime_utc": "2026-10-09T07:16:43.089327+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\build.json",
+      "sha256": "327badafcc91eea98969f32316e48d85a2783e3d930db85662fab9da0ba92cd8",
+      "size": 498719
+    },
+    "patches": {
+      "vp_team_flags.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.634726+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_team_flags.patch",
+        "sha256": "edcd509398c97a7e3dbe5a2b9ed6b07edfe753ce0439210eabbb69894218ec3b",
+        "size": 2565
+      },
+      "vp_trace.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.635727+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_trace.patch",
+        "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "size": 2934
+      },
+      "vp_trait_yield_flags.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.636725+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_trait_yield_flags.patch",
+        "sha256": "c4d9e528346302cb45b36241c0a3e6b9273cfcdbbd3f60add0217951c52e81e0",
+        "size": 2532
+      },
+      "vp_x64.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.637461+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_x64.patch",
+        "sha256": "01be534ada5249f20676ea2143e3a61df3b3d084e6b2c601a6a2f212875c6a9b",
+        "size": 5523
+      },
+      "vp_x64_localization.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.637461+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_x64_localization.patch",
+        "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "size": 458
+      },
+      "vp_x64_save_counts.patch": {
+        "mtime_utc": "2026-10-09T07:05:27.638430+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\vp_x64_save_counts.patch",
+        "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "size": 7491
+      }
+    },
+    "setup_failures": [
+      "isolated git archive omitted generated commit_id.inc; copied read-only reference include",
+      "initial patch set omitted existing R2 localization/team/trait patches; applied and fully rebuilt"
+    ],
+    "status": "PASS",
+    "vp_base": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba"
+  },
+  "constraints": {
+    "game_launched": false,
+    "host_and_rust_guards_changed": false,
+    "installed_game_changed": false,
+    "main_write_exception": "only requested host/work/pipeline/H1/impl-status.md",
+    "merge": false,
+    "pins_changed": false,
+    "protected_tracked_diff": "empty",
+    "push": false,
+    "vp_reference_changed": false,
+    "x86_engine_launched": false
+  },
+  "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-h1",
+  "downloads": [
+    {
+      "artifact": {
+        "mtime_utc": "2026-10-09T07:07:48.983267+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\r1\\lua-5.1.5.tar.gz",
+        "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333",
+        "size": 221213
+      },
+      "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    }
+  ],
+  "earlier_qualification": {
+    "before_occupied_mitigation": {
+      "commands": 63,
+      "end_reason": "save",
+      "journal_sha256": "a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048",
+      "last_observed_turn": 10,
+      "owner_playtest": "NOT_ASSESSED",
+      "refused_commands": 0,
+      "save": {
+        "mtime_utc": "2026-10-09T07:28:39.788460+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\scripted-final\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "885620897ffb0a8b7d1c637510aacc2cf638ff6ba3befca0d5de5897e80083e3",
+        "size": 156131
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 9404,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PASS",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 10,
+      "version": 1
+    },
+    "first": {
+      "mtime_utc": "2026-10-09T07:22:20.112881+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\first-qualification.json",
+      "sha256": "9ef96a28c9c2b8af573e246b5acc3739ebd2dd3f4122fbbc001af54ef3c6be90",
+      "size": 3507
+    }
+  },
+  "full_acceptance": "PARTIAL: load/reload and missing boundary capabilities remain; no owner feedback supplied",
+  "live_refusal": {
+    "continuation": "skip accepted, clean close and v1 save",
+    "input": {
+      "mtime_utc": "2026-10-09T07:30:01.804828+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\water-refusal-stdin.txt",
+      "sha256": "2018100192f0706ee7ead4363073d2d69cdad86321695ebbc27b8241e8d1d396",
+      "size": 50
+    },
+    "reason": "move destination not applicable",
+    "repeated_refusal": "not sent",
+    "result": {
+      "commands": 3,
+      "end_reason": "quit",
+      "journal_sha256": "dd7d58c3a6d9016f7bf52abb5de13d073cc848b4a5a93ffbe2f8c5721fb20c50",
+      "last_observed_turn": 0,
+      "owner_playtest": "NOT_ASSESSED",
+      "refused_commands": 1,
+      "save": {
+        "mtime_utc": "2026-10-09T07:30:33.109406+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\water-refusal\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "0dac348fdcbe7e46ae00c35352177b68c8a5aad57dbb286886298bbab7734649",
+        "size": 155126
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 5736,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PASS",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 0,
+      "version": 1
+    },
+    "status": "PASS",
+    "steps": {
+      "mtime_utc": "2026-10-09T07:30:28.462296+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\water-refusal\\steps.jsonl",
+      "sha256": "dd7d58c3a6d9016f7bf52abb5de13d073cc848b4a5a93ffbe2f8c5721fb20c50",
+      "size": 2385
+    },
+    "transcript": {
+      "mtime_utc": "2026-10-09T07:30:33.310655+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\water-refusal.log",
+      "sha256": "59a1ab3c499e1da6069d172a6034821f3cbfb0b4a945789ec1bbbb7485b5b432",
+      "size": 11732
+    }
+  },
+  "not_run": [
+    "owner playtest",
+    "Austria/v1 observation load",
+    "x86 engine",
+    "live attack/promotion",
+    "full stand.test_real"
+  ],
+  "occupied_move_failure": {
+    "input": {
+      "mtime_utc": "2026-10-09T07:26:35.114593+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\refusal-stdin.txt",
+      "sha256": "ce9c914efa4923b24b18ee8b10d44de288e13f4c2fac07493634752b67bd2fa5",
+      "size": 62
+    },
+    "journal": {
+      "mtime_utc": "2026-10-09T07:27:00.103499+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\refusal\\steps.jsonl",
+      "sha256": "6aa69ee6d69ade6db9d312621d1f523b36ef0fbc0c69c602b6923018e4582a53",
+      "size": 1498
+    },
+    "mitigation": "client refuses observed occupied unit/foreign-city targets; regression test PASS",
+    "request": "R-H1-05",
+    "result": {
+      "commands": 2,
+      "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+      "end_reason": "error",
+      "journal_sha256": "6aa69ee6d69ade6db9d312621d1f523b36ef0fbc0c69c602b6923018e4582a53",
+      "last_observed_turn": 0,
+      "owner_playtest": "NOT_ASSESSED",
+      "refused_commands": 0,
+      "session": {
+        "error": "move 2: host error: move did not reach requested plot and spend moves",
+        "host_exit_code": 2,
+        "host_pid": 31284,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PARTIAL",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 0,
+      "version": 1
+    },
+    "status": "FAIL_PRESERVED"
+  },
+  "owner_playtest": "NOT_ASSESSED: owner plays himself; blank PLAYTEST.md copied into every session",
+  "recorded_utc": "2026-10-09T07:34:00.151562+00:00",
+  "rust": {
+    "binary": {
+      "mtime_utc": "2026-10-08T23:15:09.671455+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\runtime\\target\\debug\\civ5-runtime.exe",
+      "sha256": "08ea580a2d4593085725aa8af95140272a863a5fb257d969af114953cd53b595",
+      "size": 24029412
+    },
+    "source": "read-only byte copy from C:/Dev/_Personal/_Mods/civ5/runtime/target/debug/civ5-runtime.exe; not rebuilt",
+    "source_tree_equal_to_reference": true
+  },
+  "save_check": {
+    "fields": {
+      "checkpoint": "final",
+      "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\scripted-accepted\\sessions\\episode-interactive-1\\commands.jsonl",
+      "commands_sha256": "4d8980e525103253477d364b8592c32870c589f1b50a60353a5a44ccee7c15dd",
+      "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+      "dll_sha256": "e23d9b078ee626604b2559c438264a4f5cf4c46951fa73399747e4aced4df653",
+      "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+      "host_sha256": "6c2156b1d7177caa89bbb0f1f7d5c50f02902c031590dd450c37cf38638e5ee0",
+      "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+      "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rules": "VP-5.4.6-43;dll-sha256=e23d9b078ee626604b2559c438264a4f5cf4c46951fa73399747e4aced4df653",
+      "runtime_sha256": "f5a48d73cd3552c667d418219e60a83ac3898ab30b7a455699a9e1ca6002de19",
+      "runtime_version": "civ5-x64-save-v1",
+      "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+    },
+    "numbers": [
+      10,
+      0,
+      12801,
+      11840492,
+      163203
+    ],
+    "scope": "v1 checksum, complete zlib, turn/player and binary/journal identity; NO reload",
+    "status": "PASS"
+  },
+  "scripted": {
+    "bench": "stand\\bench\\h1-reference-final",
+    "bench_result": {
+      "acceptance_30_turns": false,
+      "agent_commands_dispatched": 63,
+      "agent_decisions": 63,
+      "detail": "N reached",
+      "end_reason": "turn_limit",
+      "environment": "environment.json",
+      "journal_sha256": "a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048",
+      "last_observed_turn": 10,
+      "limits": {
+        "commands_per_turn": 12,
+        "turns": 10
+      },
+      "observation_audit": "PASS",
+      "refused_by_reason": {},
+      "refused_commands": 0,
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 33432,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PASS",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 10,
+      "version": 2
+    },
+    "client": "host/work/h1/scripted-accepted",
+    "client_result": {
+      "commands": 63,
+      "end_reason": "save",
+      "journal_sha256": "a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048",
+      "last_observed_turn": 10,
+      "owner_playtest": "NOT_ASSESSED",
+      "refused_commands": 0,
+      "save": {
+        "mtime_utc": "2026-10-09T07:32:17.590999+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\scripted-accepted\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "da550a59ab06e6a382340082f31574e2b9b2cdbc1c68a3c78c37b3d8d80e1f81",
+        "size": 164389
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 29028,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PASS",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 10,
+      "version": 1
+    },
+    "commands": {
+      "end_turn": 10,
+      "found": 1,
+      "move": 50,
+      "production": 1,
+      "research": 1
+    },
+    "exact_journal_equal": true,
+    "journal_sha256": "a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048",
+    "rendering": {
+      "mtime_utc": "2026-10-09T07:32:17.775356+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\scripted-accepted.log",
+      "sha256": "54a4ece44e83a523a7eff44c95bccb65d153c2f1ff54edefc22ee0d4b73e793d",
+      "size": 233049
+    },
+    "status": "PASS",
+    "stdin": {
+      "mtime_utc": "2026-10-09T07:25:58.646345+00:00",
+      "path": "host\\work\\h1\\scripted-final-stdin.txt",
+      "sha256": "aa9929f8e05e1cc9cf874b5c04b1a2719a253f56bee5e48f888b002796dd7f54",
+      "size": 1343
+    }
+  },
+  "self_review": "Ponytail/source/boundary review; not independent acceptance",
+  "source_files": {
+    "stand/bench/agent.py": {
+      "mtime_utc": "2026-10-09T07:22:59.012889+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\bench\\agent.py",
+      "sha256": "d8c030a6fdb5a051b57274db204acc48e2766b6321ebce3b4fcc053c6cabe4a2",
+      "size": 12047
+    },
+    "stand/bench/run_episode.py": {
+      "mtime_utc": "2026-10-09T07:09:07.695316+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\bench\\run_episode.py",
+      "sha256": "5dd1c7ba59a7d86ac09b9259370e7bdb2e7dfe486d3b0eeed7b8c3ae6ab616ab",
+      "size": 19361
+    },
+    "stand/evidence/h1-observations.json": {
+      "mtime_utc": "2026-10-09T07:28:40.042705+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\evidence\\h1-observations.json",
+      "sha256": "f19591289b94ae177fcc60ec63e51d646e0c1657aeff211519d3628b83169355",
+      "size": 55303
+    },
+    "stand/play/PLAYTEST.md": {
+      "mtime_utc": "2026-10-09T07:13:15.300372+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\PLAYTEST.md",
+      "sha256": "83f6bfd42e042204a49a7b8f0b9e7c6e7a2ac6b7c6fb4a74fc7ad0f81c3e50a3",
+      "size": 669
+    },
+    "stand/play/README.md": {
+      "mtime_utc": "2026-10-09T07:29:37.383628+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\README.md",
+      "sha256": "cb7d9b325233cea9093eff41fd8a4a3c07b3121ab3e19732310f556e7f595f3a",
+      "size": 9474
+    },
+    "stand/play/check_scripted.py": {
+      "mtime_utc": "2026-10-09T07:29:37.384629+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\check_scripted.py",
+      "sha256": "90460f4941585a53cdd2c2b91c83bb0dfbe57ba18210676165d4b087d26c6817",
+      "size": 5413
+    },
+    "stand/play/commands.py": {
+      "mtime_utc": "2026-10-09T07:29:37.382627+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\commands.py",
+      "sha256": "346e3cc66d2755d9e51ef45f6b0fddd8423f13c5396b4e9f4f0a93ccdac79483",
+      "size": 7086
+    },
+    "stand/play/play.py": {
+      "mtime_utc": "2026-10-09T07:25:00.493116+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\play.py",
+      "sha256": "a1c97d4df9c00a1ddbf093e04e7bb40c694b625ce877073d0764e09d3953e756",
+      "size": 11714
+    },
+    "stand/play/test_play.py": {
+      "mtime_utc": "2026-10-09T07:29:37.383628+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\test_play.py",
+      "sha256": "09e5dfb8b3d3d12752a5a3bcaf1bcd93671c63996282b6ec11d9a88a469250cc",
+      "size": 9192
+    },
+    "stand/play/view.py": {
+      "mtime_utc": "2026-10-09T07:22:09.918738+00:00",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\stand\\play\\view.py",
+      "sha256": "7b3eea36bd8f178bbcfac8406a1db488728e30ae5166d59d85bbe344dab49719",
+      "size": 7537
+    }
+  },
+  "start_command": "python stand/play/play.py --host host/out/x64-final-trace/civ5host64.exe --fixture tiny_map.lua --player 0",
+  "status": "PARTIAL",
+  "task": "H1",
+  "tests": {
+    "load_boundary": {
+      "result": {
+        "commands": 0,
+        "detail": "ValueError: R-H1-01: host and Rust player observations require --mode new; Austria and v1 reload need track R observation support. No engine started.",
+        "end_reason": "error",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "status": "PARTIAL",
+        "turns_completed": 0,
+        "version": 1
+      },
+      "status": "EXPECTED_REFUSAL_NO_ENGINE"
+    },
+    "pure": {
+      "count": 36,
+      "log": {
+        "mtime_utc": "2026-10-09T07:29:39.047333+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\unit-tests.log",
+        "sha256": "746f0fbbe11ccfb3046d2945e783829650c809eed02969edc825bec1bc270325",
+        "size": 5578
+      },
+      "status": "PASS"
+    },
+    "rust_interactive_fake": {
+      "count": 9,
+      "log": {
+        "mtime_utc": "2026-10-09T07:27:36.793889+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\work\\h1\\interactive-tests.log",
+        "sha256": "d3c9d5a5ca8087b3909bbf29ea353ca11536157512f6e600fad7bbdcc407e836",
+        "size": 112
+      },
+      "status": "PASS"
+    }
+  },
+  "version": 1,
+  "zlib_source": {
+    "mtime_utc": "2025-08-19T05:52:04+00:00",
+    "path": "C:\\Program Files\\Git\\mingw64\\bin\\zlib1.dll",
+    "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+    "size": 120814
+  }
+}
