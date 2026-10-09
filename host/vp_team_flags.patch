@@ -1,0 +1,73 @@
+--- a/CvGameCoreDLL_Expansion2/CvTeam.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTeam.cpp
+@@ -13,6 +13,7 @@
+ #include "CvInternalGameCoreUtils.h"
+ #include "CvGlobals.h"
+ #include "CvTeam.h"
++#include "CvTeamFlagsSerialization.h"
+ #include "CvPlayerAI.h"
+ #include "CvEspionageClasses.h"
+ #include "CvMap.h"
+@@ -9233,17 +9234,17 @@
+ 	visitor(team.m_paiTurnMadePeaceTreatyWithTeam);
+ 	visitor(team.m_aiIgnoreWarningCount);
+ 
+-	visitor(team.m_abHasMet);
+-	visitor(team.m_abHasFoundPlayersTerritory);
+-	visitor(team.m_abAtWar);
+-	visitor(team.m_abAggressorPacifier);
+-	visitor(team.m_abPermanentWarPeace);
+-	visitor(team.m_abEmbassy);
+-	visitor(team.m_abOpenBorders);
+-	visitor(team.m_abDefensivePact);
+-	visitor(team.m_abResearchAgreement);
+-	visitor(team.m_abForcePeace);
+-	visitor(team.m_abWonLatestWar);
++	SerializeTeamFlags(team.m_abHasMet, visitor);
++	SerializeTeamFlags(team.m_abHasFoundPlayersTerritory, visitor);
++	SerializeTeamFlags(team.m_abAtWar, visitor);
++	SerializeTeamFlags(team.m_abAggressorPacifier, visitor);
++	SerializeTeamFlags(team.m_abPermanentWarPeace, visitor);
++	SerializeTeamFlags(team.m_abEmbassy, visitor);
++	SerializeTeamFlags(team.m_abOpenBorders, visitor);
++	SerializeTeamFlags(team.m_abDefensivePact, visitor);
++	SerializeTeamFlags(team.m_abResearchAgreement, visitor);
++	SerializeTeamFlags(team.m_abForcePeace, visitor);
++	SerializeTeamFlags(team.m_abWonLatestWar, visitor);
+ 
+ 	visitor(MakeConstSpan(team.m_abCanLaunch, GC.getNumVictoryInfos()));
+ 	visitor(MakeConstSpan(team.m_abVictoryAchieved, GC.getNumVictoryInfos()));
+@@ -9302,8 +9303,8 @@
+ 	visitor(team.m_aiVassalTax);
+ 	visitor(team.m_iCorporationsEnabledCount);
+ 
+-	visitor(team.m_abAtWar);
+-	visitor(team.m_abAggressorPacifier);
++	SerializeTeamFlags(team.m_abAtWar, visitor);
++	SerializeTeamFlags(team.m_abAggressorPacifier, visitor);
+ 	visitor(team.m_bCanBuildOceanCrossingUnit);
+ }
+ 
+--- /dev/null
++++ b/CvGameCoreDLL_Expansion2/CvTeamFlagsSerialization.h
+@@ -0,0 +1,20 @@
++#pragma once
++
++// Legacy saves contain uninitialized bytes in the 16 slots beyond the supported teams.
++template<typename Flags, typename Visitor>
++void SerializeTeamFlags(Flags& flags, Visitor& visitor)
++{
++	static_assert(MAX_PLAYERS == MAX_TEAMS, "team/player flag limits differ");
++	for (unsigned i = 0; i < flags.size(); ++i)
++	{
++		if (i < MAX_TEAMS)
++			visitor(flags[i]);
++		else
++		{
++			unsigned char padding = 0;
++			visitor(padding);
++			if (visitor.isLoading())
++				const_cast<bool&>(flags[i]) = false;
++		}
++	}
++}

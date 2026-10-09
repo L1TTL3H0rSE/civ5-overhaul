@@ -14,6 +14,8 @@ SOURCE = r'''
 #include "r2_stream.h"
 #include "r2_file.h"
 #include <FireWorks/FStlContainerSerialization.h>
+#include "CvTeamFlagsSerialization.h"
+#include "CvTraitYieldFlags.h"
 std::string g_logDir;
 extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
 struct CaptureStream : FDataStream {
@@ -46,6 +48,34 @@ int main(int argc, char** argv) {
         if (!input) return 19;
         size_t bytesRead=fread(actual,1,sizeof actual,input); fclose(input);
         return bytesRead!=sizeof content || memcmp(content,actual,sizeof content) ? 20 : 0;
+    }
+    if (!strcmp(mode, "trait_flags")) {
+        const unsigned char saved[] = {116,0,255}; bytes.assign(saved,saved+3);
+        bool bomb=false, earn=true, buy=false; CvStreamLoadVisitor load(stream);
+        load.as<unsigned char>(bomb); load.as<unsigned char>(earn); load.as<unsigned char>(buy);
+        if (!stream.AtEnd() || !bomb || earn || !buy) return 24;
+        std::vector<Firaxis::Array<int,NUM_YIELD_TYPES> > yields;
+        if (HasPositiveTileYield(yields)) return 25;
+        yields.resize(2);
+        for (unsigned t=0;t<yields.size();++t) for(int y=0;y<NUM_YIELD_TYPES;++y) yields[t][y]=0;
+        if (HasPositiveTileYield(yields)) return 26;
+        yields[0][0]=-1; if (HasPositiveTileYield(yields)) return 27;
+        yields[1][NUM_YIELD_TYPES-1]=1; if (!HasPositiveTileYield(yields)) return 28;
+        yields[1][NUM_YIELD_TYPES-1]=0; return HasPositiveTileYield(yields) ? 29 : 0;
+    }
+    if (!strcmp(mode, "team_flags") || !strcmp(mode, "team_live_bool")) {
+        bytes.assign(REALLY_MAX_TEAMS, 0); bytes[0] = 1; bytes[MAX_TEAMS-1] = 1;
+        for (unsigned i=MAX_TEAMS;i<REALLY_MAX_TEAMS;++i) bytes[i] = (unsigned char)(55+i);
+        if (!strcmp(mode,"team_live_bool")) bytes[MAX_TEAMS-1] = 55;
+        Firaxis::Array<bool,REALLY_MAX_TEAMS> flags; CvStreamLoadVisitor load(stream);
+        SerializeTeamFlags(flags,load);
+        if (!stream.AtEnd() || !flags[0] || !flags[MAX_TEAMS-1]) return 21;
+        for (unsigned i=MAX_TEAMS;i<REALLY_MAX_TEAMS;++i) if(flags[i]) return 22;
+        CaptureStream written; CvStreamSaveVisitor save(written);
+        const Firaxis::Array<bool,REALLY_MAX_TEAMS>& frozen = flags;
+        SerializeTeamFlags(frozen,save);
+        for (unsigned i=MAX_TEAMS;i<REALLY_MAX_TEAMS;++i) bytes[i] = 0;
+        return written.bytes!=bytes ? 23 : 0;
     }
     if (!strcmp(mode, "enum_widths")) {
         const unsigned char saved[] = {0xff,3,1,0,0,0}; bytes.assign(saved,saved+sizeof saved);
@@ -125,10 +155,10 @@ def main():
             r1_stubs.generate(r1_stubs.unresolved(result.stdout+result.stderr),assembly)
             subprocess.run([tc/'llvm19/bin/clang.exe','-target','x86_64-pc-windows-msvc','-c',assembly,'-o',work/'abort.obj'],capture_output=True,check=True)
             subprocess.run(link+[work/'abort.obj'],env=env,capture_output=True,check=True)
-        for mode in ('valid','container32','enum_widths','cache_valid','cache_escape','cache_mode','cache_closed','short','length','endian','bool','seek','skip','write'):
+        for mode in ('valid','container32','enum_widths','team_flags','trait_flags','cache_valid','cache_escape','cache_mode','cache_closed','team_live_bool','short','length','endian','bool','seek','skip','write'):
             journal=work/(mode+'.jsonl')
             result=subprocess.run([work/'probe.exe',mode],env=dict(env,CIV5_R1_JOURNAL=str(journal)),capture_output=True,timeout=20)
-            expected=0 if mode in ('valid','container32','enum_widths','cache_valid') else 78
+            expected=0 if mode in ('valid','container32','enum_widths','team_flags','trait_flags','cache_valid') else 78
             records=[json.loads(s) for s in journal.read_text().splitlines()]
             assert result.returncode==expected,(mode,result.returncode,result.stderr)
             if expected: assert records[-1]['event']=='unsupported',records[-1]

@@ -49,7 +49,10 @@ R2_STREAM_READ(GUID)
 #undef R2_STREAM_READ
 void FDataStream::Read(bool& value) {
     unsigned char byte; Read(byte);
-    if (byte > 1) r1_unsupported("FDataStream::Read.invalid_bool");
+    if (byte > 1) {
+        char args[96]; sprintf(args, "[%u,%u]", GetPosition() - 1, (unsigned)byte);
+        r1_unsupported("FDataStream::Read.invalid_bool", args);
+    }
     value = byte != 0;
 }
 void FDataStream::Read(std::string& value) {

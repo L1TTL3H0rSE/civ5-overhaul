@@ -1,0 +1,62 @@
+--- a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
+@@ -16,6 +16,7 @@
+ 
+ #include "LintFree.h"
+ #include "CvTraitClasses.h"
++#include "CvTraitYieldFlags.h"
+ 
+ //======================================================================================================
+ //					CvTraitEntry
+@@ -5310,6 +5311,9 @@
+ void CvPlayerTraits::Reset()
+ {
+ 	Uninit();
++	m_bHasYieldFromTileCultureBomb = false;
++	m_bHasYieldFromTileEarn = false;
++	m_bHasYieldFromTilePurchase = false;
+ 
+ 	m_vLeaderHasTrait = std::vector<bool>( GC.getNumTraitInfos(), false );
+ 	m_vPotentiallyActiveLeaderTraits.clear();
+@@ -7782,9 +7786,9 @@
+ 	visitor(playerTraits.m_ppiYieldFromTileSettle);
+ 	visitor(playerTraits.m_ppaaiYieldChangePerImprovementBuilt);
+ 	visitor(playerTraits.m_pbiYieldFromBarbarianCampClear);
+-	visitor(playerTraits.m_bHasYieldFromTileCultureBomb);
+-	visitor(playerTraits.m_bHasYieldFromTileEarn);
+-	visitor(playerTraits.m_bHasYieldFromTilePurchase);
++	visitor.template as<unsigned char>(playerTraits.m_bHasYieldFromTileCultureBomb);
++	visitor.template as<unsigned char>(playerTraits.m_bHasYieldFromTileEarn);
++	visitor.template as<unsigned char>(playerTraits.m_bHasYieldFromTilePurchase);
+ 	visitor(playerTraits.m_aiGoldenAgeYieldModifier);
+ 	visitor(playerTraits.m_aibUnitCombatProductionCostModifier);
+ 	visitor(playerTraits.m_iNonSpecialistFoodChange);
+@@ -7882,6 +7886,16 @@
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
+ 
++	// These cached booleans were never reset in old saves; rebuild from the serialized yields.
++	m_bHasYieldFromTileCultureBomb = HasPositiveTileYield(m_ppiYieldFromTileCultureBomb);
++	m_bHasYieldFromTileEarn = HasPositiveTileYield(m_ppiYieldFromTileEarnTerrainType);
++	m_bHasYieldFromTilePurchase = HasPositiveTileYield(m_ppiYieldFromTilePurchaseTerrainType);
++	for (int i = 0; i < NUM_YIELD_TYPES; ++i)
++	{
++		m_bHasYieldFromTileEarn |= m_iYieldFromTileEarn[i] > 0;
++		m_bHasYieldFromTilePurchase |= m_iYieldFromTilePurchase[i] > 0;
++	}
++
+ 	UpdateYieldChangeImprovementTypes();
+ }
+ 
+--- /dev/null
++++ b/CvGameCoreDLL_Expansion2/CvTraitYieldFlags.h
+@@ -0,0 +1,9 @@
++#pragma once
++
++inline bool HasPositiveTileYield(const std::vector<Firaxis::Array<int, NUM_YIELD_TYPES> >& values)
++{
++	for (size_t terrain = 0; terrain < values.size(); ++terrain)
++		for (int yield = 0; yield < NUM_YIELD_TYPES; ++yield)
++			if (values[terrain][yield] > 0) return true;
++	return false;
++}
