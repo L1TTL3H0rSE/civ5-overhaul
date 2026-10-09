@@ -32,7 +32,6 @@
     "bounded_recipe_sha256": "1033a9b851a77de1d3e820a29c12fdb1ac59f8b59d029c72c90df075c0b28bc4"
   },
   "exit_code": 0,
-  "translation_units": 172,
   "source": {
     "base": "fc377593db65e1ca8a12a0d5ca1202a706cd762b",
     "candidate": "8b854145820fb2317dd708da78350f06d9eb37dd",
@@ -67,5 +66,10 @@
     "v2_sha256": "a8e618c2e5b9832c0858b5a3a008d98a547991839a9d2a637b1876cec32444ad",
     "note": "Generated commit/version identity changes with the VP commit; not a gameplay source change."
   },
-  "unchanged_inputs_after_build": true
+  "unchanged_inputs_after_build": true,
+  "v2_toolchain_inputs_compared": 4100,
+  "v2_toolchain_inputs_changed": [],
+  "ordinary_vp_cpp_units": 172,
+  "vp_pch_units": 1,
+  "clang_shim_units": 1
 }
