@@ -3,6 +3,8 @@
 Метрики ниже описательные, не оценка: число ходов, городов и технологий говорит, куда партия дошла, а не какая модель лучше.
 Каждый отказ отнесён либо к модели (сама нарушила правило, которое видела), либо к границе (наш runtime/обвязка не дали законного пути).
 
+**Дефект обвязки, найденный раундом:** рендер показывал `promotion choices: (none)` для всех юнитов, кроме выделенного, а у модели выделения нет — Sonnet и Opus при обязательном повышении (`blocking_type=9`) не видели законного списка и упёрлись в отказы. Исправлено в `stand/play/view.py` после раунда; все отказы по повышениям ниже отнесены к границе. Sonnet дополнительно остановил дефект хоста R-H1-07 (выход 2 на ходе без эффекта).
+
 ## Haiku 5.5 medium, потолок $1 — `b2r2-haiku`
 
 Конец: **turn_limit** (N reached). Ходов 30, шагов 123, invalid 3, отказов хоста 0, $0.15, 6.3 с/шаг. Итог: {'cities': 1, 'known_techs': 4, 'own_units': 4, 'total_pop': 3, 'turn': 30}.
@@ -56,9 +58,9 @@
 - 7× `command must contain exactly type, unit, params` — модель
 - 2× `promotion not applicable to the owned unit` — граница
 - 1× `unit missing or command not applicable` — модель
-- 1× `no JSON object in the response` — граница
+- 1× `no JSON object in the response` — модель
 - 1× `unknown command type or non-integer unit` — модель
-- 1× `promotion outside that unit's legal list` — модель
+- 1× `promotion outside that unit's legal list` — граница
 - 1× `runtime action failed; see session_result.json` — граница
 
 **Ход за ходом (команда → результат; "why" модели в кавычках):**
@@ -85,7 +87,7 @@
 - 4× `promotion not applicable to the owned unit` — граница
 - 1× `session move requires an adjacent destination` — модель
 - 1× `wrong parameter type: target_player` — модель
-- 1× `mandatory: end_turn blocking_type=9` — модель
+- 1× `mandatory: end_turn blocking_type=9` — граница
 - 1× `unit missing or command not applicable` — модель
 
 **Ход за ходом (команда → результат; "why" модели в кавычках):**

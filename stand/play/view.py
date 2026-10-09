@@ -146,10 +146,14 @@ def render(obs, selection, names):
     for c in obs['choices']['production']:
         choices(f"production {c['city']} choices", production_choices(obs, c['city']))
     choices('policy choices' if 'promotions' in obs['choices'] else 'policy choices (individual policies unsupported)', policy_choices(obs))
-    if 'promotions' in obs['choices'] and selection and selection[0] == 'units':
-        row = next((r for r in obs['choices']['promotions'] if r['unit'] == selection[1]), None)
-        if row is not None:
-            choices('promotion choices', sorted(row['promotions']))
+    if 'promotions' in obs['choices']:
+        # Every unit with a legal list, not only the selected one: the bench model has no selection
+        # and round 2 showed "(none)" to Sonnet/Opus while blocking_type=9 demanded a promotion.
+        rows = [r for r in obs['choices']['promotions'] if r['promotions']]
+        for row in rows:
+            choices(f"promotion choices unit {row['unit']}", sorted(row['promotions']))
+        if not rows:
+            lines.append('promotion choices: (none)')
     lines.append('Met players: ' + (', '.join(f"{c['player']} team={c['team']} {'WAR' if c['at_war'] else 'peace'}"
         for c in obs['contacts']) or 'none'))
     lines.append('Visible foreign units: ' + ('; '.join(f"{u['owner']}:{u['id']} {names(u['type'])} "
