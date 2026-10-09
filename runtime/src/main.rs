@@ -471,7 +471,48 @@ fn research_progress(state: &State, player_id: i64, symbol: &str) -> Result<Opti
         validate_selection(&economy["research"], false)?;
         return Ok(None);
     }
+    if economy["research"]["type"].as_str() != Some(symbol) && economy.get("research_bank").is_some() {
+        return stored_progress(&economy["research_bank"], symbol).map(Some);
+    }
     progress(&economy["research"], symbol).map(Some)
+}
+
+fn stored_progress(bank: &Value, symbol: &str) -> Result<(i64, i64)> {
+    let rows = bank.as_array().ok_or("missing retained progress bank")?;
+    let mut types = BTreeSet::new();
+    let mut found = None;
+    for row in rows {
+        let name = row["type"].as_str().ok_or("invalid retained progress symbol")?;
+        let value = (integer(row, "id")?, integer(row, "progress100")?);
+        if value.0 < 0 || value.1 < 0 || !types.insert(name) { return Err("invalid/duplicate retained progress".into()); }
+        if name == symbol { found = Some(value); }
+    }
+    found.ok_or_else(|| format!("retained progress missing for {symbol}"))
+}
+
+#[cfg(test)]
+mod replacement_tests {
+    use super::*;
+
+    #[test]
+    fn retained_progress_keeps_exact_hundredths_and_identity() {
+        let bank = json!([{"id":1,"type":"TECH_POTTERY","progress100":1268},
+                          {"id":4,"type":"TECH_MINING","progress100":634}]);
+        let prior = stored_progress(&bank, "TECH_POTTERY").unwrap();
+        assert_eq!(prior, (1,1268));
+        assert!(check_progress(Some(prior), Some((1,1268)), false).is_ok());
+        assert!(check_progress(Some(prior), Some((1,1267)), false).is_err());
+        assert!(check_progress(Some(prior), Some((4,1268)), false).is_err());
+        assert!(stored_progress(&bank, "TECH_UNKNOWN").is_err());
+    }
+
+    #[test]
+    fn missing_duplicate_or_negative_retained_progress_is_not_zero() {
+        for bank in [json!(null), json!([]), json!([{"id":1,"type":"TECH_POTTERY","progress100":-1}]),
+            json!([{"id":1,"type":"TECH_POTTERY","progress100":1268},{"id":1,"type":"TECH_POTTERY","progress100":1268}])] {
+            assert!(stored_progress(&bank, "TECH_POTTERY").is_err());
+        }
+    }
 }
 
 fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), symbol: &str)
@@ -480,6 +521,9 @@ fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), sym
     if contains_symbol(city, "built_buildings", symbol)? {
         validate_selection(&city["production"], true)?;
         return Ok(None);
+    }
+    if city["production"]["type"].as_str() != Some(symbol) && city.get("production_bank").is_some() {
+        return stored_progress(&city["production_bank"], symbol).map(Some);
     }
     if city["production"]["kind"] != "building" { return Err("selected building production missing".into()); }
     progress(&city["production"], symbol).map(Some)
@@ -909,6 +953,12 @@ impl Training {
             check_progress(Some(self.progress), Some(next), end_turn)?;
             self.progress = next;
         } else {
+            if let Some(bank) = economy_city(state, player_id, self.city, self.xy)?.get("production_bank") {
+                if created.is_empty() {
+                    check_progress(Some(self.progress), Some(stored_progress(bank, &self.symbol)?), false)?;
+                    return Ok(());
+                }
+            }
             if !end_turn || created.len() != 1 { return Err("training completion requires exactly one new owned unit and a finished queue".into()); }
             unit(state, player_id, *created[0].0)?;
             self.completed = Some(*created[0].0);
@@ -1228,6 +1278,22 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
     let mut training: Vec<Training> = Vec::new();
     let mut building: Vec<Building> = Vec::new();
+    if state.data["diagnostics"]["economy"]["players"].as_array().is_some_and(|players|
+        players.iter().any(|p| p["id"].as_i64() == Some(state.player) && p.get("research_bank").is_some())) {
+        let initial_economy = economy(&state, state.player)?;
+        if let Some(symbol) = initial_economy["research"]["type"].as_str() { research.insert(symbol.into()); }
+        for city in initial_economy["cities"].as_array().ok_or("missing initial economy cities")? {
+            let id = integer(city, "id")?;
+            let xy = (integer(city, "x")?, integer(city, "y")?);
+            if let Some(symbol) = city["production"]["type"].as_str() {
+                if city["production"]["kind"] == "building" { production.insert((id, symbol.into()), xy); }
+                if city["production"]["kind"] == "unit" {
+                    training.push(Training { city: id, xy, symbol: symbol.into(), before_ids: unit_types(&state, state.player)?.into_keys().collect(),
+                        progress: progress(&city["production"], symbol)?, completed: None, founded: None });
+                }
+            }
+        }
+    }
     let mut policy_tracking = false;
     let mut combat_state = combat(&state).map_err(|e| format!("ready diagnostics: {e}"))?;
     let mut dead = BTreeSet::new();
@@ -1315,14 +1381,15 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             if action.kind == "train" {
                 validate_selection(&city["production"], true)?;
-                if city["production"]["kind"] != "none" { return Err("training requires an empty production queue".into()); }
+                if city["production"]["kind"] != "none" && city.get("production_bank").is_none() { return Err("training requires an empty production queue".into()); }
             }
             Some(id)
         } else { None };
-        if training.iter().any(|t| Some(t.city) == city_id && t.completed.is_none()) {
+        if training.iter().any(|t| Some(t.city) == city_id && t.completed.is_none())
+            && city_id.is_some_and(|id| economy_city(&state, action.player, id, (action.x, action.y)).is_ok_and(|c| c.get("production_bank").is_none())) {
             return Err("previous training has not completed".into());
         }
-        let training_units = if action.kind == "train" { Some(unit_types(&state, action.player)?) } else { None };
+        let training_units = if action.kind == "train" && !training.iter().any(|t| Some(t.city) == city_id && t.symbol == action.symbol && t.completed.is_none()) { Some(unit_types(&state, action.player)?) } else { None };
         let new_build = if action.kind == "build" {
             let current_unit = before.as_ref().unwrap();
             if (integer(current_unit, "x")?, integer(current_unit, "y")?) != (action.x, action.y)
@@ -1340,7 +1407,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         let mut before_research = BTreeMap::new();
         for symbol in &research {
             let progress = research_progress(&state, action.player, symbol)?;
-            if action.kind == "research" && progress.is_some() {
+            if action.kind == "research" && progress.is_some() && economy(&state, action.player)?.get("research_bank").is_none() {
                 return Err("previous research has not completed".into());
             }
             before_research.insert(symbol.clone(), progress);
@@ -1348,7 +1415,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         let mut before_production = BTreeMap::new();
         for ((id, symbol), xy) in &production {
             let progress = building_progress(&state, action.player, *id, *xy, symbol)?;
-            if Some(*id) == city_id && progress.is_some() {
+            if Some(*id) == city_id && progress.is_some() && economy_city(&state, action.player, *id, *xy)?.get("production_bank").is_none() {
                 return Err("previous building has not completed".into());
             }
             before_production.insert((*id, symbol.clone()), progress);
@@ -1381,6 +1448,20 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             continue;
         }
         if action.kind == "checkpoint" { unchanged_snapshot(&state, &next, "checkpoint")?; }
+        if matches!(action.kind.as_str(), "research" | "production" | "train") {
+            let prior = economy(&state, action.player)?;
+            let after = economy(&next, action.player)?;
+            if let Some(bank) = prior.get("research_bank") {
+                if after.get("research_bank") != Some(bank) { return Err("replacement changed retained research progress".into()); }
+                for city in prior["cities"].as_array().ok_or("missing replacement cities")? {
+                    let id = integer(city, "id")?;
+                    let xy = (integer(city, "x")?, integer(city, "y")?);
+                    if city.get("production_bank") != economy_city(&next, action.player, id, xy)?.get("production_bank") {
+                        return Err("replacement changed retained production progress".into());
+                    }
+                }
+            }
+        }
         if interactive && action.kind == "checkpoint" { checkpoint_names.insert(action.symbol.clone()); }
         if action.kind == "move" {
             moved.entry((action.player, action.unit)).or_insert(integer(before.as_ref().unwrap(), "moves")?);
@@ -1431,7 +1512,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             && dead.contains(&attack_target(&action.symbol)?) && policies(&state, action.player)?.owned.contains("POLICY_HONOR");
         for (symbol, before) in before_research {
             let after = research_progress(&next, action.player, &symbol)?;
-            check_progress(before, after, action.kind == "end_turn" || (kill_science && before != after))?;
+            let active = economy(&state, action.player)?["research"]["type"].as_str() == Some(&symbol);
+            check_progress(before, after, (action.kind == "end_turn" && active) || (kill_science && before != after))?;
         }
         if action.kind == "research" {
             if research_progress(&next, action.player, &action.symbol)?.is_none() {
@@ -1441,7 +1523,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
         for (key, xy) in &production {
             check_progress(before_production[key], building_progress(&next, action.player, key.0, *xy, &key.1)?,
-                action.kind == "end_turn")?;
+                action.kind == "end_turn" && economy_city(&state, action.player, key.0, *xy)?["production"]["type"].as_str() == Some(&key.1))?;
         }
         if let Some(id) = city_id.filter(|_| action.kind == "production") {
             if building_progress(&next, action.player, id, (action.x, action.y), &action.symbol)?.is_none() {

@@ -125,3 +125,48 @@ index 552fce5..846ffa5 100644
  		// Nuclear Mission
  		if(kInfo.getAttackIsNuclear())
  		{
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp
+index 75b66ac..08d8819 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp
+@@ -119,6 +119,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
+ 	Method(IsUnitFoodProduction);
+ 	Method(GetProduction);
+ 	Method(GetProductionTimes100);
++	Method(GetOrderProductionTimes100);
+ 	Method(GetProductionNeeded);
+ 	Method(GetUnitProductionNeeded);
+ 	Method(GetBuildingProductionNeeded);
+@@ -1949,6 +1950,20 @@ int CvLuaCity::lGetProductionTimes100(lua_State* L)
+ {
+ 	return BasicLuaMethod(L, &CvCity::getProductionTimes100);
+ }
++// Read the engine's retained per-order progress without changing the active queue.
++int CvLuaCity::lGetOrderProductionTimes100(lua_State* L)
++{
++	CvCity* city = GetInstance(L);
++	const int order = luaL_checkint(L, 2), id = luaL_checkint(L, 3);
++	if (order == ORDER_TRAIN && id >= 0 && id < GC.getNumUnitInfos())
++		lua_pushinteger(L, city->getUnitProductionTimes100((UnitTypes)id));
++	else if (order == ORDER_CONSTRUCT && id >= 0 && id < GC.getNumBuildingInfos())
++		lua_pushinteger(L, city->GetCityBuildings()->GetBuildingProductionTimes100((BuildingTypes)id));
++	else if (order == ORDER_CREATE && id >= 0 && id < GC.getNumProjectInfos())
++		lua_pushinteger(L, city->getProjectProductionTimes100((ProjectTypes)id));
++	else return luaL_error(L, "invalid production order or type");
++	return 1;
++}
+ //------------------------------------------------------------------------------
+ //int getProductionNeeded();
+ int CvLuaCity::lGetProductionNeeded(lua_State* L)
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h
+index b83eec3..98a1acf 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h
+@@ -114,6 +114,7 @@ protected:
+ 	static int lIsUnitFoodProduction(lua_State* L);
+ 	static int lGetProduction(lua_State* L);
+ 	static int lGetProductionTimes100(lua_State* L);
++	static int lGetOrderProductionTimes100(lua_State* L);
+ 	static int lGetProductionNeeded(lua_State* L);
+ 	static int lGetUnitProductionNeeded(lua_State* L);
+ 	static int lGetBuildingProductionNeeded(lua_State* L);

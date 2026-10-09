@@ -53,7 +53,7 @@ def parse(line, obs, selection):
     economy = obs['own']['economy']['players'][0]
     if op == 'research' and len(args) == 1:
         symbol = choice(args[0], sorted(obs['choices']['research']))
-        if economy['research']['id'] != -1:
+        if economy['research']['id'] != -1 and 'research_bank' not in economy:
             raise ValueError('R-H1-03: runtime cannot replace unfinished research; wait for completion')
         return command('research', tech=symbol)
     if op == 'production' and len(args) == 2:
@@ -62,7 +62,7 @@ def parse(line, obs, selection):
             raise ValueError('production requires an observed own city ID')
         symbol = choice(args[1], production_choices(obs, city['id']))
         row = next(c for c in economy['cities'] if c['id'] == city['id'])
-        if row['production']['kind'] != 'none':
+        if row['production']['kind'] != 'none' and 'production_bank' not in row:
             raise ValueError('R-H1-03: runtime cannot replace unfinished production; wait for completion')
         if symbol.startswith('BUILDING_'):
             return command('production', x=city['x'], y=city['y'], building=symbol)

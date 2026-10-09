@@ -248,12 +248,14 @@ def validate_economy(snapshot, *, require_policies=False):
         raise Refused('economy requires version 1 and players list')
     ids = set()
     for player in economy['players']:
-        exact_keys(player, 'id blocking_type known_techs research cities' +
+        exact_keys(player, 'id blocking_type known_techs research cities' + (' research_bank' if 'research_bank' in player else '') +
                    (' policies' if require_policies or isinstance(player, dict) and 'policies' in player else ''), 'economy player')
         if (type(player['id']) is not int or player['id'] in ids or not 0 <= player['id'] < 64
                 or type(player['blocking_type']) is not int or not isinstance(player['cities'], list)):
             raise Refused('economy player: invalid or duplicate ID, blocking_type or cities')
         ids.add(player['id'])
+        if 'research_bank' in player:
+            validate_progress_bank(player['research_bank'], ('TECH_',), player['research'])
         collections = [('known_techs', player['known_techs'], 'TECH_')]
         if 'policies' in player:
             policies = player['policies']
@@ -277,7 +279,9 @@ def validate_economy(snapshot, *, require_policies=False):
         selections = [('research', player['research'], 'TECH_')]
         city_ids = set()
         for city in player['cities']:
-            exact_keys(city, 'id owner x y production built_buildings', 'economy city')
+            exact_keys(city, 'id owner x y production built_buildings' + (' production_bank' if 'research_bank' in player else ''), 'economy city')
+            if 'research_bank' in player:
+                validate_progress_bank(city['production_bank'], ('BUILDING_', 'UNIT_', 'PROJECT_'), city['production'])
             if (any(type(city[k]) is not int or city[k] < 0 for k in ('id', 'owner', 'x', 'y'))
                     or city['id'] in city_ids or city['owner'] != player['id']):
                 raise Refused('economy city: invalid or duplicate ID, ownership or coordinates')
@@ -308,6 +312,23 @@ def validate_economy(snapshot, *, require_policies=False):
         raise Refused('economy requires explicit coverage.missing')
     if any(k in ('diagnostics', 'diagnostics.economy') or k.startswith('diagnostics.economy.') for k in missing):
         raise Refused('economy has a declared coverage gap')
+
+
+def validate_progress_bank(rows, prefixes, selection):
+    if not isinstance(rows, list):
+        raise Refused('retained progress requires an array')
+    symbols = set()
+    for row in rows:
+        exact_keys(row, 'id type progress100', 'retained progress')
+        if (any(type(row[k]) is not int or row[k] < 0 for k in ('id', 'progress100'))
+                or not isinstance(row['type'], str) or row['type'] in symbols
+                or not any(re.fullmatch(prefix + r'[A-Z0-9_]+', row['type']) for prefix in prefixes)):
+            raise Refused('invalid/duplicate retained progress')
+        symbols.add(row['type'])
+    if selection['type'] is not None:
+        expected = {k: selection[k] for k in ('id', 'type', 'progress100')}
+        if expected not in rows:
+            raise Refused('selected and retained progress disagree')
 
 
 def validate_combat_event(event):

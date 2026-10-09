@@ -63,6 +63,10 @@ DETAILS = dict(version=int, player=int,
 PLOT_SYMBOLS = dict(terrain=str, feature=(str, type(None)), resource=(str, type(None)), improvement=(str, type(None)))
 SHAPE_V2 = dict(SHAPE_V2_LEGACY, own=dict(SHAPE['own'], details=DETAILS),
     plots=[dict(SHAPE['plots'][0], current=(dict(SHAPE['plots'][0]['current'][0], symbols=PLOT_SYMBOLS), type(None)))])
+STORED_PROGRESS = dict(id=int, type=str, progress100=int)
+ECONOMY_RETAINED = dict(SHAPE['own']['economy']['players'][0], research_bank=[STORED_PROGRESS],
+    cities=[dict(SHAPE['own']['economy']['players'][0]['cities'][0], production_bank=[STORED_PROGRESS])])
+SHAPE_V2_RETAINED = dict(SHAPE_V2, own=dict(SHAPE_V2['own'], economy=dict(version=int, players=[ECONOMY_RETAINED])))
 
 
 def unique_object(pairs):
@@ -94,7 +98,8 @@ def check_shape(value, shape, path='observation'):
 
 
 def validate_observation(obs):
-    check_shape(obs, (SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
+    check_shape(obs, (SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:

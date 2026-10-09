@@ -270,7 +270,18 @@ Combat resolution stays inside VP: its animation callback returns only a message
 callbacks are individually documented in engine_policy.txt; camera combat focus retains its bool state.
 No original-client equivalence is claimed for this new scenario.
 
-P2.3 adds `train UNIT_*` to an idle owned city's queue via `ResponseCityPushOrder(...,ORDER_TRAIN,...)`.
+R5 v2 allows research and building/unit production replacement after the engine's legality preflight.
+`ResponseResearch(...,0,false)` clears/replaces the research queue; `ResponseCityPushOrder(...,false,true,true)`
+uses `CvCity::pushOrder` with `bPop=true`. Measured on x64 after normal turns: Pottery 1268 and Mining 634
+hundredths both survive repeated replacement; Monument 800 and Warrior 400 hundredths both survive.
+No replacement resets progress. The v2 economy adds `research_bank` and city `production_bank`, arrays
+of `{id,type,progress100}` for the real type registry. Research uses `GetResearchProgressTimes100(tech)`;
+the read-only VP binding `GetOrderProductionTimes100(order,id)` reads the exact native unit/building/project
+stores. Banks must remain equal during replacement; suspended goals retain exact identity/progress and
+resumed work still requires advancement or proven completion. Legacy observations without banks cannot
+prove replacement and retain their prior rejection. Native evidence: `stand/evidence/r5-loaded-play.json`.
+
+P2.3 adds `train UNIT_*` to an owned city's queue via `ResponseCityPushOrder(...,ORDER_TRAIN,...)`.
 Like production, batch uses `unit=-1` plus exact coordinates, while the session supplies the real city ID;
 the canonical journal has `unit=-1` and `{city,x,y,unit_type}`. Availability is checked before dispatch
 because VP's queue operation can pop the previous entry before checking a replacement. Training completion

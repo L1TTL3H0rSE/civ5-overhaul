@@ -36,14 +36,79 @@
       "remaining": "Nonzero unhappiness and mission flags not yet exercised; all emitted fields compared to engine getters."
     },
     "R-H1-03": {
-      "status": "NOT RUN",
-      "implementation": "NOT IMPLEMENTED",
+      "status": "PASS",
+      "implementation": "Real engine legality and ResponseResearch/ResponseCityPushOrder; v2 exact retained banks; runtime checks preservation and continued progress.",
       "measured_engine_rule": "NOT RUN",
       "source_findings": [
         "CvDllNetMessageHandler::ResponseResearch calls pushResearch(eTech,!bShift)",
         "CvPlayer::clearResearchQueue clears queue and researching flags",
         "CvCity::pushOrder clears queue before checking a replacement; must preflight and prove retained progress"
-      ]
+      ],
+      "engine_rules": {
+        "source_paths": [
+          "CvDllNetMessageHandler::ResponseResearch -> clearResearchQueue/pushResearch",
+          "CvDllNetMessageHandler::ResponseCityPushOrder(false,true,true) -> CvCity::pushOrder(bPop=true)"
+        ],
+        "measurements": [
+          {
+            "step": 0,
+            "pottery100": 1268,
+            "mining100": 0,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 0,
+            "active_building": 25,
+            "active_unit": -1
+          },
+          {
+            "step": 1,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 4,
+            "production100": 400,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": -1,
+            "active_unit": 83
+          },
+          {
+            "step": 2,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": 25,
+            "active_unit": -1
+          },
+          {
+            "step": 3,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 4,
+            "production100": 400,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": -1,
+            "active_unit": 83
+          },
+          {
+            "step": 4,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": 25,
+            "active_unit": -1
+          }
+        ],
+        "rule": "Replacement changes the selected queue and retains exact accumulated progress separately per tech and per unit/building. Measured after natural turns, both directions.",
+        "vp_getter_commit": "82b1b2a"
+      }
     },
     "R-H1-04": {
       "status": "NOT RUN",
@@ -1551,6 +1616,120 @@
         "cities/yields/YIELD_JFD_SOVEREIGNTY"
       ],
       "remaining": "All native comparisons pass; unhappiness and mission flags have only zero samples. Some unused/mod yield types also remain zero."
+    },
+    "step4": {
+      "status": "PASS",
+      "measured": {
+        "source_paths": [
+          "CvDllNetMessageHandler::ResponseResearch -> clearResearchQueue/pushResearch",
+          "CvDllNetMessageHandler::ResponseCityPushOrder(false,true,true) -> CvCity::pushOrder(bPop=true)"
+        ],
+        "measurements": [
+          {
+            "step": 0,
+            "pottery100": 1268,
+            "mining100": 0,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 0,
+            "active_building": 25,
+            "active_unit": -1
+          },
+          {
+            "step": 1,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 4,
+            "production100": 400,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": -1,
+            "active_unit": 83
+          },
+          {
+            "step": 2,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": 25,
+            "active_unit": -1
+          },
+          {
+            "step": 3,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 4,
+            "production100": 400,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": -1,
+            "active_unit": 83
+          },
+          {
+            "step": 4,
+            "pottery100": 1268,
+            "mining100": 634,
+            "active_tech": 1,
+            "production100": 800,
+            "monument": 8,
+            "warrior": 4,
+            "active_building": 25,
+            "active_unit": -1
+          }
+        ],
+        "rule": "Replacement changes the selected queue and retains exact accumulated progress separately per tech and per unit/building. Measured after natural turns, both directions.",
+        "vp_getter_commit": "82b1b2a"
+      },
+      "play": {
+        "commands": 20,
+        "end_reason": "save",
+        "journal_sha256": "1cf11659389e39fd5144de496203004776361bbd65c08ccecc677d26fcfa9d2c",
+        "last_observed_turn": 3,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T10:42:42.079245+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\replacement-play-1\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "2437eaab119331108e14acb8fbd74211bf78e03fe6f826bd9788efa000d6f0e3",
+          "size": 160766
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 38608,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 3,
+        "version": 1
+      },
+      "command": "python stand/play/play.py --host host/out/x64-step3/civ5host64.exe --out host/work/r5/replacement-play-1 --timeout 3600",
+      "stdin": "host/work/r5/replacement-stdin.txt",
+      "guard": "All retained banks must remain byte-value-equal on replacement; inactive tracked goals retain identity and exact hundredths; active work retains existing advancement/completion guards.",
+      "unit_tests": 2,
+      "python_tests": 14
     }
   }
 }

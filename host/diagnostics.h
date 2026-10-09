@@ -107,7 +107,26 @@ template<class T> static std::string diagnosticType(T* info) {
 }
 
 // Additive, versioned economy projection. Only living human players; not a player-safe observation API.
+static std::string diagnosticProgressBank(lua_State* L, Database::Connection* db, const std::string& object, bool research, const std::string& path, DiagnosticCoverage& coverage) {
+    const char* tables[] = { "Technologies", "Units", "Buildings", "Projects" };
+    std::string out = "["; bool first = true;
+    for (int k = research ? 0 : 1; k < (research ? 1 : 4); ++k) {
+        Database::Results rows;
+        std::string sql = std::string("SELECT ID,Type FROM ") + tables[k] + " ORDER BY ID";
+        if (!db || !db->Execute(rows, sql.c_str())) return coverage.absent(path, "progress registry unavailable");
+        while (rows.Step()) {
+            int id = rows.GetInt(0), value = 0;
+            std::string getter = object + (research ? ":GetResearchProgressTimes100(" : ":GetOrderProductionTimes100(" + num(k - 1) + ",") + num(id) + ")";
+            if (!readOnlyScalar(L, getter, value)) return coverage.absent(path, "retained progress getter unavailable");
+            out += std::string(first ? "" : ",") + "{\"id\":" + num(id) + ",\"type\":" + jstr(rows.GetText(1)) + ",\"progress100\":" + num(value) + "}";
+            first = false;
+        }
+    }
+    return coverage.seen(path, out + "]");
+}
+
 static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage, int viewer = -1, bool includeInactive = false) {
+    bool retained = !strcmp(g.arg("observation-version", "1"), "2");
     std::string out = "{\"version\":1,\"players\":["; bool first = true;
     ICvGame1* game = ctx->GetGame();
     coverage.seen("diagnostics.economy.version", "");
@@ -152,6 +171,7 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
             out += ",\"cost\":" + (tech < 0 ? "null" : diagnosticLua(L, lp + ":GetResearchCost(" + num(tech) + ")", base + ".research.cost", coverage)) + "}";
             coverage.seen(base + ".research.id", ""); coverage.seen(base + ".research.type", "");
         }
+        if (retained) out += ",\"research_bank\":" + diagnosticProgressBank(L, db, lp, true, base + ".research_bank", coverage);
         ICvTeam1* team = ctx->GetTeam(player->GetTeam());
         std::vector<TechTypes> techs(ctx->GetNumTechInfos());
         int count = techs.empty() ? 0 : team->GetTechs(&techs[0], (unsigned)techs.size());
@@ -184,7 +204,9 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
                 if (!readOnlyScalar(L, lc + ":GetNumBuilding(" + num(b) + ")", amount)) { allKnown = false; break; }
                 if (amount > 0) { buildings += std::string(firstBuilding ? "" : ",") + diagnosticType(ctx->GetBuildingInfo((BuildingTypes)b)); firstBuilding = false; }
             }
-            out += ",\"built_buildings\":" + (allKnown ? coverage.seen(path + ".built_buildings", buildings + "]") : coverage.absent(path + ".built_buildings", "GetNumBuilding unavailable")) + "}";
+            out += ",\"built_buildings\":" + (allKnown ? coverage.seen(path + ".built_buildings", buildings + "]") : coverage.absent(path + ".built_buildings", "GetNumBuilding unavailable"));
+            if (retained) out += ",\"production_bank\":" + diagnosticProgressBank(L, db, lc, false, path + ".production_bank", coverage);
+            out += "}";
             coverage.seen(path + ".id", ""); coverage.seen(path + ".owner", ""); coverage.seen(path + ".x", ""); coverage.seen(path + ".y", "");
             city->Destroy();
         }

@@ -85,7 +85,11 @@ struct Economy { version: i64, players: Vec<EconomyPlayer> }
 #[serde(deny_unknown_fields)]
 struct EconomyPlayer {
     id: i64, blocking_type: i64, policies: Policies, research: Research, known_techs: Vec<String>, cities: Vec<EconomyCity>,
+    #[serde(default)] research_bank: Option<Vec<StoredProgress>>,
 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct StoredProgress { id: i64, #[serde(rename = "type")] symbol: String, progress100: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct Policies { version: i64, culture100: i64, next_cost: i64, free: i64, owned: Vec<String>, branches: Vec<Branch> }
@@ -111,7 +115,8 @@ struct Production {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct EconomyCity { id: i64, owner: i64, x: i64, y: i64, production: Production, built_buildings: Vec<String> }
+struct EconomyCity { id: i64, owner: i64, x: i64, y: i64, production: Production, built_buildings: Vec<String>,
+    #[serde(default)] production_bank: Option<Vec<StoredProgress>> }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct Contact { player: i64, team: i64, at_war: bool }
@@ -150,6 +155,26 @@ struct VisibleCity {
 
 fn symbols(values: &[String], prefix: &str) -> bool {
     values.iter().all(|v| valid_symbol(v, prefix)) && values.iter().collect::<BTreeSet<_>>().len() == values.len()
+}
+
+fn validate_bank(bank: &[StoredProgress], prefixes: &[&str]) -> Result<()> {
+    let mut types = BTreeSet::new();
+    for row in bank {
+        if row.id < 0 || row.progress100 < 0 || !types.insert(&row.symbol)
+            || !prefixes.iter().any(|prefix| valid_symbol(&row.symbol, prefix)) {
+            return Err("invalid or duplicate retained progress".into());
+        }
+    }
+    Ok(())
+}
+
+fn bank_selection(bank: &[StoredProgress], id: i64, symbol: &Option<String>, amount: Option<i64>) -> Result<()> {
+    if let Some(symbol) = symbol {
+        if !bank.iter().any(|row| row.id == id && &row.symbol == symbol && Some(row.progress100) == amount) {
+            return Err("selected and retained progress disagree".into());
+        }
+    }
+    Ok(())
 }
 
 fn selection(id: i64, symbol: &Option<String>, progress: Option<i64>, cost: Option<i64>, prefix: &str) -> bool {
@@ -199,6 +224,11 @@ impl Observation {
         }
         let economy = &self.own.economy.players[0];
         let r = &economy.research;
+        if let Some(bank) = &economy.research_bank {
+            if self.version != 2 { return Err("retained progress requires v2".into()); }
+            validate_bank(bank, &["TECH_"])?;
+            bank_selection(bank, r.id, &r.kind, r.progress100)?;
+        }
         let policies = &economy.policies;
         if !selection(r.id, &r.kind, r.progress100, r.cost, "TECH_") || !symbols(&economy.known_techs, "TECH_")
             || policies.version != 1 || policies.culture100 < 0 || policies.next_cost < 0 || policies.free < 0
@@ -215,6 +245,11 @@ impl Observation {
         }
         let mut economy_ids = BTreeSet::new();
         for c in &economy.cities {
+            if c.production_bank.is_some() != economy.research_bank.is_some() { return Err("incomplete retained progress".into()); }
+            if let Some(bank) = &c.production_bank {
+                validate_bank(bank, &["BUILDING_", "UNIT_", "PROJECT_"])?;
+                bank_selection(bank, c.production.id, &c.production.symbol, c.production.progress100)?;
+            }
             let p = &c.production;
             let prefix = match p.kind.as_str() { "none" | "building" => "BUILDING_", "unit" => "UNIT_", _ => "" };
             if c.owner != player || !economy_ids.insert(c.id)
@@ -331,7 +366,7 @@ impl Observation {
             return Err("observed action target is outside the map".into());
         }
         let economy = &self.own.economy.players[0];
-        if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || economy.research.id >= 0) {
+        if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || (economy.research.id >= 0 && economy.research_bank.is_none())) {
             return Err("observed research is already known or unfinished".into());
         }
         if action.kind == "policy_branch" {
@@ -344,7 +379,7 @@ impl Observation {
         if matches!(action.kind.as_str(), "production" | "train") {
             let city = self.own.cities.iter().find(|c| (c.x, c.y) == (action.x, action.y)).ok_or("observed production city has no match")?;
             let economy = economy.cities.iter().find(|c| c.id == city.id).ok_or("observed city economy missing")?;
-            if economy.production.kind != "none" || (action.kind == "production" && economy.built_buildings.contains(&action.symbol)) {
+            if (economy.production.kind != "none" && economy.production_bank.is_none()) || (action.kind == "production" && economy.built_buildings.contains(&action.symbol)) {
                 return Err("observed production is unfinished or already built".into());
             }
             return Ok(Some(city.id));

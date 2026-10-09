@@ -13,7 +13,7 @@ from stand.test_stand import run
 import build
 
 
-def build_probe(base, out):
+def build_probe(base, out, rules=False):
     recipe_dir = ROOT / 'host/out/x64'
     recipe = json.loads((recipe_dir / 'build.json').read_text())
     out.mkdir(parents=True)
@@ -26,6 +26,8 @@ def build_probe(base, out):
     marker = '    if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);'
     assert source.count(marker) == 1
     source = source.replace(marker, marker + '\n    if (go && mode == "new") go = stageEnd(r5AutomateWorker(ctx, engine, err), err);')
+    if rules:
+        source = source.replace('#include "r5_getter_probe.h"', '#include "r5_getter_probe.h"\n#include "r5_rules_probe.h"').replace('r5AutomateWorker(ctx, engine, err)', 'r5MeasureRules(ctx, engine, err)')
     (out / 'probe.cpp').write_text(source)
     for p in base.glob('*.dll'):
         shutil.copyfile(p, out / p.name)
@@ -79,11 +81,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--rules', action='store_true')
     args = parser.parse_args()
     out = args.out.resolve()
-    build_probe(args.base.resolve(), out / 'bin')
+    build_probe(args.base.resolve(), out / 'bin', args.rules)
     reports = []
-    for name, save in [('worker', None), ('austria', ROOT / 'host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save')]:
+    for name, save in ([('rules', None)] if args.rules else [('worker', None), ('austria', ROOT / 'host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save')]):
         directory = out / name
         directory.mkdir()
         for source, target in [('modded.db', 'gameplay.db'), ('localization.db', 'localization.db')]:
@@ -96,6 +99,9 @@ def main():
             cmd += ['--save', str(directory / 'input.Civ5Save')]
         else:
             exp = run.read_experiment(ROOT / 'stand/scenarios/tiny_map_worker_farm.json')
+            if args.rules:
+                exp = run.read_experiment(ROOT / 'stand/scenarios/tiny_map_city_five_turns.json')
+                exp['actions'] = [a for a in exp['actions'] if a['seq'] <= 13]
             (directory / 'actions.txt').write_text(run.action_text(exp['actions']), encoding='ascii')
             shutil.copyfile(ROOT / 'host/fixtures/tiny_map.lua', directory / 'map.lua')
             cmd += ['--map', str(directory / 'map.lua'), '--actions', str(directory / 'actions.txt'), '--intro-greeting', 'close']

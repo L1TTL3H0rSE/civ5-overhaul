@@ -141,13 +141,13 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         int id = actionInfo(ctx, a, engine.db), allowed = 0;
         if (id < 0) { err = "unknown technology/building/policy branch/unit type"; return false; }
         std::string predicate;
-        if (a.type == "research") predicate = lp + ":GetCurrentResearch()==-1 and " + lp + ":GetNumFreeTechs()==0 and " + lp + ":CanResearch(" + num(id) + ",0)";
+        if (a.type == "research") predicate = lp + ":GetNumFreeTechs()==0 and " + lp + ":CanResearch(" + num(id) + ",0)";
         else if (a.type == "policy_branch") predicate = "not " + lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":CanUnlockPolicyBranch(" + num(id) + ")";
         else {
             ICvCity1* city = a.unit < 0 ? NULL : pl->GetCity(a.unit);
             if (!city || city->GetOwner() != a.player || city->GetX() != a.x || city->GetY() != a.y) { err = "production city missing, foreign, or coordinates mismatch"; return false; }
             std::string lc = lp + ":GetCityByID(" + num(a.unit) + ")";
-            predicate = lc + ":GetOrderQueueLength()==0 and " + lc + (a.type == "train" ? ":CanTrain(" : ":CanConstruct(") + num(id) + ",0,0,0,0)";
+            predicate = lc + (a.type == "train" ? ":CanTrain(" : ":CanConstruct(") + num(id) + ",0,0,0,0)";
             city->Destroy();
         }
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
