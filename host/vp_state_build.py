@@ -38,8 +38,8 @@ def main():
     if source.name != 'civ5-vp-v1' or source == tc.parent / 'vp-src':
         p.error('state-fix builds only in the private civ5-vp-v1 tree')
     branch = subprocess.check_output(['git', '-C', str(source), 'branch', '--show-current'], text=True).strip()
-    if branch not in ('codex/V1', 'codex/V2'):
-        p.error('private source must be on codex/V1 or codex/V2')
+    if branch not in ('codex/V1', 'codex/V2', 'codex/V3'):
+        p.error('private source must be on codex/V1, codex/V2 or codex/V3')
     reference = tc / 'build_vp_clang_local.py'
     script = bounded_recipe(reference.read_text(encoding='utf-8'))
     out = a.out.resolve()
