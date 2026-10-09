@@ -212,7 +212,11 @@ static int redirectImport(HMODULE h, const char* module, const char* name, void*
             if (strcmp((char*)((IMAGE_IMPORT_BY_NAME*)(base + names->u1.AddressOfData))->Name, name)) continue;
             DWORD old;
             VirtualProtect(&addrs->u1.Function, sizeof(void*), PAGE_READWRITE, &old);
+#ifdef CIV5_HOST_X64
+            addrs->u1.Function = (ULONG_PTR)to; // The AMD64 IAT must retain the complete function address.
+#else
             addrs->u1.Function = (DWORD)to;
+#endif
             VirtualProtect(&addrs->u1.Function, sizeof(void*), old, &old);
             ++patched;
         }

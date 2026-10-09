@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "milestone": "R1 iteration 4 AMD64 IAT address width",
+  "before": {
+    "exit": 3221225477,
+    "stdout": "target=00007FF7849B11A2 truncated=849b11a2\r\n",
+    "stderr": "",
+    "function_source": "static int redirectImport(HMODULE h, const char* module, const char* name, void* to) {\n    int patched = 0;\n    BYTE* base = (BYTE*)h;\n    IMAGE_NT_HEADERS* nt = (IMAGE_NT_HEADERS*)(base + ((IMAGE_DOS_HEADER*)base)->e_lfanew);\n    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];\n    for (IMAGE_IMPORT_DESCRIPTOR* imp = (IMAGE_IMPORT_DESCRIPTOR*)(base + dir.VirtualAddress); imp->Name; ++imp) {\n        if (_stricmp((char*)(base + imp->Name), module)) continue;\n        IMAGE_THUNK_DATA* names = (IMAGE_THUNK_DATA*)(base + imp->OriginalFirstThunk);\n        IMAGE_THUNK_DATA* addrs = (IMAGE_THUNK_DATA*)(base + imp->FirstThunk);\n        for (; names->u1.AddressOfData; ++names, ++addrs) {\n            if (names->u1.Ordinal & IMAGE_ORDINAL_FLAG) continue;\n            if (strcmp((char*)((IMAGE_IMPORT_BY_NAME*)(base + names->u1.AddressOfData))->Name, name)) continue;\n            DWORD old;\n            VirtualProtect(&addrs->u1.Function, sizeof(void*), PAGE_READWRITE, &old);\n            addrs->u1.Function = (DWORD)to;\n            VirtualProtect(&addrs->u1.Function, sizeof(void*), old, &old);\n            ++patched;\n        }\n    }\n    return patched;\n}\n\n",
+    "host_source_sha256": "55386705b14277c0a2ac3a9bec9e255bf076dc04e4888e598088d0bf95f55d8a",
+    "source_sha256": "a8b06f8160b1b8bf8c47ff4bb5e1886adc84860f5f3f2a437d14ef322c5b2342"
+  },
+  "after": {
+    "exit": 0,
+    "stdout": "target=00007FF681211191 truncated=81211191\r\nPASS: redirected import called with the full AMD64 address\r\n",
+    "stderr": "",
+    "function_source": "static int redirectImport(HMODULE h, const char* module, const char* name, void* to) {\n    int patched = 0;\n    BYTE* base = (BYTE*)h;\n    IMAGE_NT_HEADERS* nt = (IMAGE_NT_HEADERS*)(base + ((IMAGE_DOS_HEADER*)base)->e_lfanew);\n    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];\n    for (IMAGE_IMPORT_DESCRIPTOR* imp = (IMAGE_IMPORT_DESCRIPTOR*)(base + dir.VirtualAddress); imp->Name; ++imp) {\n        if (_stricmp((char*)(base + imp->Name), module)) continue;\n        IMAGE_THUNK_DATA* names = (IMAGE_THUNK_DATA*)(base + imp->OriginalFirstThunk);\n        IMAGE_THUNK_DATA* addrs = (IMAGE_THUNK_DATA*)(base + imp->FirstThunk);\n        for (; names->u1.AddressOfData; ++names, ++addrs) {\n            if (names->u1.Ordinal & IMAGE_ORDINAL_FLAG) continue;\n            if (strcmp((char*)((IMAGE_IMPORT_BY_NAME*)(base + names->u1.AddressOfData))->Name, name)) continue;\n            DWORD old;\n            VirtualProtect(&addrs->u1.Function, sizeof(void*), PAGE_READWRITE, &old);\n#ifdef CIV5_HOST_X64\n            addrs->u1.Function = (ULONG_PTR)to; // The AMD64 IAT must retain the complete function address.\n#else\n            addrs->u1.Function = (DWORD)to;\n#endif\n            VirtualProtect(&addrs->u1.Function, sizeof(void*), old, &old);\n            ++patched;\n        }\n    }\n    return patched;\n}\n\n",
+    "host_source_sha256": "702ce67cb0ee5e9e4e22966f541feefe84793a4248d8e9298429dd13d6bbe8ef",
+    "source_sha256": "f538923140f102e91f22edd7cdb1e1c0c295beed24a608f2fd02a7e7929f5613"
+  },
+  "change": "Only CIV5_HOST_X64 stores ULONG_PTR in IMAGE_THUNK_DATA::Function; x86 retains its original DWORD assignment.",
+  "proof": "Exact redirectImport body extracted from host.cpp into an AMD64 process, redirects its own CoCreateGuid import to a host callback above 4 GiB. Original crashes; fixed callback returns GUID Data1=42.",
+  "engine_followup": "iteration4-14 passed the prior crash and reached Map Script / engine.DoMapSetup, stopping at FireMallocAlignedNoTracking.",
+  "x86_tokens": {
+    "status": "PASS",
+    "tokens": 1489075,
+    "sha256": "5447d74d05383946e8832c1664114a20fd762320d0ef1bd9e37186418f644d18"
+  }
+}

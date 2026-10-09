@@ -117,12 +117,103 @@ struct BindTrace {
     void release(Database::Results& r) { begin("Release"); r.Release(); record("[]","null"); }
 };
 
+#if !defined(CIV5_DB_X64) || defined(CIV5_HOST_X64)
+// Each getter starts on the same real row; controls expose row advancement and reset effects.
+void namedColumns(BindTrace& t, Database::Results& r) {
+    const char* columns[]={"RouteBuilderCostMod","routebuildercostmod","ID","id"};
+    const char* operations[]={"GetInt.name","GetBool.name","GetFloat.name","GetText.name",
+        "GetValue.name.int","HasColumn","ColumnPosition"};
+    for (int column=0;column<4;++column) for (int operation=0;operation<7;++operation)
+    for (int resetFirst=0;resetFirst<2;++resetFirst) {
+        t.prepare(r,"SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2");
+        t.begin("Step"); bool row=r.Step(); t.record("[]",row ? "true" : "false");
+        if (!row) throw std::runtime_error("named column probe needs a Policies row");
+        std::string args="["+quote(columns[column])+"]";
+        t.begin(operations[operation]);
+        std::ostringstream value;
+        switch (operation) {
+            case 0: value << r.GetInt(columns[column]); break;
+            case 1: value << (r.GetBool(columns[column]) ? "true" : "false"); break;
+            case 2: {
+                float result=r.GetFloat(columns[column]); unsigned bits;
+                memcpy(&bits,&result,sizeof bits);
+                value << "{\"float32_bits\":\"" << std::hex << std::setw(8) << std::setfill('0') << bits << "\"}";
+                break;
+            }
+            case 3: value << quote(r.GetText(columns[column])); break;
+            case 4: {
+                int result=123456789; r.GetValue(columns[column],result);
+                args="["+quote(columns[column])+",123456789]";
+                value << "{\"return\":null,\"out_int\":" << result << "}";
+                break;
+            }
+            case 5: value << (r.HasColumn(columns[column]) ? "true" : "false"); break;
+            case 6: value << r.ColumnPosition(columns[column]); break;
+        }
+        t.record(args.c_str(),value.str().c_str());
+        t.begin("CurrentRow.ID"); value.str(""); value.clear(); value << std::dec << r.GetInt(0);
+        t.record("[]",value.str().c_str());
+        if (!resetFirst) t.drain(r);
+        t.reset(r);
+        t.drain(r);
+        t.release(r);
+    }
+}
+void countRows(BindTrace& t, Database::Results& r) {
+    const char* tables[]={"Policies","Policies","Policies","R1_NoSuchTable","Policies","Worlds"};
+    for (int i=0;i<6;++i) {
+        bool cache=i!=2 && i!=5;
+        t.begin("Count"); int value=t.db.Count(tables[i],cache);
+        std::ostringstream returned; returned << value;
+        t.record(("["+quote(tables[i])+","+(cache ? "true" : "false")+"]").c_str(),returned.str().c_str());
+    }
+    t.prepare(r,"CREATE TEMP TABLE r1_count (ID INTEGER)"); t.drain(r); t.release(r);
+    for (int pass=0;pass<4;++pass) {
+        for (int i=0;i<3;++i) {
+            t.begin("Count"); int value=t.db.Count("r1_count",i!=1);
+            std::ostringstream returned; returned << value;
+            t.record(i!=1 ? "[\"r1_count\",true]" : "[\"r1_count\",false]",returned.str().c_str());
+        }
+        if (!pass) {
+            t.prepare(r,"INSERT INTO r1_count SELECT 1 UNION ALL SELECT 5"); t.drain(r); t.release(r);
+        } else if (pass==1) {
+            t.prepare(r,"INSERT INTO r1_count VALUES (9)"); t.drain(r); t.release(r);
+        } else {
+            t.begin("ClearCountCache"); t.db.ClearCountCache(); t.record("[]","null");
+        }
+    }
+}
+void selectInt(BindTrace& t, Database::Results& r) {
+    for (int single=0;single<2;++single) for (int byID=0;byID<2;++byID)
+    for (int missing=0;missing<2;++missing) {
+        Database::SingleResult one;
+        Database::Results& selected=single ? one : r;
+        const char* table=byID ? "Worlds" : "TurnTimers";
+        int id=missing ? 987654321 : 3;
+        std::ostringstream args; args << '[' << quote(table) << ",\"ID\"," << id << ',' << (single ? "true" : "false") << ']';
+        t.begin(byID ? "SelectAt.id" : "SelectAt.int");
+        bool ok=byID ? t.db.SelectAt(selected,table,id) : t.db.SelectAt(selected,table,"ID",id);
+        t.record(args.str().c_str(),ok ? "true" : "false");
+        if (single && ok) {
+            t.begin("CurrentRow.ID"); std::ostringstream value; value << selected.GetInt("ID");
+            t.record("[]",value.str().c_str());
+        } else if (!single) t.drain(selected);
+        t.reset(selected); t.drain(selected); t.release(selected);
+    }
+}
+#endif
+
 int bindMain(const std::map<std::string,std::string>& args) {
     const std::string& name=args.find("--db-bind")->second;
     const char* names[]={"cached","ordered","borrowed","copied","borrowed_equal","copied_equal","short_length",
         "reset_error","try_reset_error","indices","unprepared_bind","unprepared_reset","unprepared_try_reset",
         "released_bind","released_reset","released_try_reset","close_pending"};
     bool known=false;
+#if !defined(CIV5_DB_X64) || defined(CIV5_HOST_X64)
+    if (name=="named_columns") known=true;
+    if (name=="count_rows") known=true;
+    if (name=="select_int") known=true;
+#endif
     for (size_t i=0;i<sizeof(names)/sizeof(names[0]);++i) if (name==names[i]) known=true;
     if (!known) return 3;
     Database::Connection db;
@@ -143,6 +234,13 @@ int bindMain(const std::map<std::string,std::string>& args) {
           t.version=metadata.GetText(0); }
         t.begin("NewResults"); Database::Results* r=new Database::Results;
         t.record("[]","null");
+#if !defined(CIV5_DB_X64) || defined(CIV5_HOST_X64)
+        if (name=="named_columns") namedColumns(t,*r);
+        else if (name=="count_rows") countRows(t,*r);
+        else if (name=="select_int") selectInt(t,*r);
+        else
+#endif
+        {
         bool unprepared=name.find("unprepared_")==0, released=name.find("released_")==0;
         if (!unprepared) {
             std::string sql=prerequisiteSQL;
@@ -183,6 +281,7 @@ int bindMain(const std::map<std::string,std::string>& args) {
             // Firaxis Close finalizes all statements; r now contains a dangling statement.
             // Do not call Release/delete on it. This isolated process relinquishes its heap on exit.
             r=NULL;
+        }
         }
         if (r) {
             t.release(*r); t.begin("DeleteResults"); delete r; t.record("[]","null");

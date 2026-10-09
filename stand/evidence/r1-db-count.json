@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "milestone": "R1 iteration 4 measured Count/ClearCountCache",
+  "contract": "Count returns row count (not max ID), -1 for missing table. Cached return preserves error state. cache controls prepared-statement retention; results are also cached with cache=false. ClearCountCache finalizes count statements and clears values.",
+  "cache_basis": "Measured TEMP table updates and sticky error; x86 Count 0x100060a8-0x100060b8 calls 0x1001a130 (sqlite3_changes) before reusing a value, irrespective of cache. Disassembly retained.",
+  "reference_trace": {
+    "version": 1,
+    "pointer_bits": 32,
+    "module": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+    "sqlite_version": "3.7.17",
+    "status": "pass",
+    "stage": "complete",
+    "error_code": -1,
+    "error_message": null,
+    "closed": true,
+    "file_reopened_exclusively": true,
+    "steps": [
+      {
+        "op": "Open",
+        "args": [
+          "READONLY"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "NewResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "Policies",
+          true
+        ],
+        "returned": 116,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "Policies",
+          true
+        ],
+        "returned": 116,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "Policies",
+          false
+        ],
+        "returned": 116,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "R1_NoSuchTable",
+          true
+        ],
+        "returned": -1,
+        "error_code": 1,
+        "error_message": "no such table: R1_NoSuchTable",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "Policies",
+          true
+        ],
+        "returned": 116,
+        "error_code": 1,
+        "error_message": "no such table: R1_NoSuchTable",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "Worlds",
+          false
+        ],
+        "returned": 6,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "CREATE TEMP TABLE r1_count (ID INTEGER)"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 0,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          false
+        ],
+        "returned": 0,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 0,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "INSERT INTO r1_count SELECT 1 UNION ALL SELECT 5"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 3,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 3,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 2,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          false
+        ],
+        "returned": 2,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 2,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "INSERT INTO r1_count VALUES (9)"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 3,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 3,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          false
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 2,
+        "rows": []
+      },
+      {
+        "op": "ClearCountCache",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          false
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Count",
+        "args": [
+          "r1_count",
+          true
+        ],
+        "returned": 3,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ClearCountCache",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "DeleteResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Close",
+        "args": [],
+        "returned": null,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      },
+      {
+        "op": "ExclusiveReopen",
+        "args": [],
+        "returned": true,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      }
+    ]
+  },
+  "runs": [
+    {
+      "directory": "host/work/r1/iteration4/count-x86",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "count_rows",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x86\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x86\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 14320,
+      "started_utc": "2026-10-08T22:55:53.873632+00:00",
+      "exit": 0,
+      "binary_sha256": "7173e75952de89b36fccbdf0e68cc49cce061c7c5456451cdd1537bb74856bb4",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "060d632598ffae41d04bc8b7dfbfeed7e453e3bd04633e72338a4b00861456bd",
+      "trace_sha256": "277beff37c8003c19bc41004c9bedb7c9c5a1822c880f85da0bcd28658e0f91c",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host/work/r1/iteration4/count-x86-final",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "count_rows",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x86-final\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x86-final\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 24400,
+      "started_utc": "2026-10-08T22:56:52.519466+00:00",
+      "exit": 0,
+      "binary_sha256": "432de374d564a3ceeaa869c3fcfff6eb467eae8786a2ebcb91bd07bc28968a33",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "f1e4cd16ba49f35e209689153eac4b85d440400359f894881054764a20d0daf9",
+      "trace_sha256": "518a32967012cb5c4a2a9e78b7f9f2121f4dbf5e0344d9baf23878075bd78303",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host/work/r1/iteration4/count-x64-final",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+        "--db-bind",
+        "count_rows",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x64-final\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\count-x64-final\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 14144,
+      "started_utc": "2026-10-08T22:59:02.599771+00:00",
+      "exit": 0,
+      "binary_sha256": "2a3d46eac3350f384bed103499b6d01b38c6ae672ea96c74f68d99b0c6dbdd02",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "f1e4cd16ba49f35e209689153eac4b85d440400359f894881054764a20d0daf9",
+      "trace_sha256": "71e9307299654f66e1a0b33e50a58de4e6b82101c23119942003041792828069"
+    }
+  ],
+  "disassembly": {
+    "path": "host/work/r1/iteration4/count-disassembly.txt",
+    "sha256": "73c94d8aa9b25f5fe0516101b2194e60e8c9ec67e5592c31ba1a2bcdf5528aa7"
+  },
+  "excluded_fields": [
+    "module",
+    "pointer_bits"
+  ],
+  "database_unchanged": true
+}

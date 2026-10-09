@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "DONE",
+  "milestone": "R1 iteration 4",
+  "symbol": null,
+  "first_remaining_unsupported": null,
+  "reason": "The current AMD64 host and VP reached host.DoGameStarted.completed on tiny_map.lua, exit 0; no unsupported call on this R1 path.",
+  "previous_blocker": "Database::Results::ColumnPosition.missing [RouteBuilderCostMod]",
+  "previous_blocker_resolution": "Original x86 library-only measurement: case-sensitive lookup, numeric zero / false / NULL for missing named getters, error 25, no row advance; lookup queries return false / -1 without changing the previous error. Shared x64 implementation now preserves it and journals every missing read.",
+  "contract_artifact": "stand/evidence/r1-db-named-columns.json",
+  "remaining_scope": "R2 turns, saved-game import, original-client conformance and unobserved closed functions are not qualified. All unresolved functions retain abort-only thunks; see r1-x64-abort-stubs.json.",
+  "acceptance_artifact": "stand/evidence/r1-x64-final-check.json"
+}

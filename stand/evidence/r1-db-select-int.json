@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "milestone": "R1 iteration 4 SelectAt integer overloads",
+  "contract": "Results prepares but does not step; SingleResult steps and returns false for no matching row. Explicit integer-column and default ID overloads retain the numeric filter across Reset. Reset clears actual bound parameters, so the adapter formats the validated integer as a SQL literal.",
+  "real_caller": "CvPreGame.cpp:3351 setTurnTimer with integer 3; default ID overload is also used by world/climate/sea level consumers.",
+  "reference_trace": {
+    "version": 1,
+    "pointer_bits": 32,
+    "module": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+    "sqlite_version": "3.7.17",
+    "status": "pass",
+    "stage": "complete",
+    "error_code": -1,
+    "error_message": null,
+    "closed": true,
+    "file_reopened_exclusively": true,
+    "steps": [
+      {
+        "op": "Open",
+        "args": [
+          "READONLY"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "NewResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.int",
+        "args": [
+          "TurnTimers",
+          "ID",
+          3,
+          false
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.int",
+        "args": [
+          "TurnTimers",
+          "ID",
+          987654321,
+          false
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.id",
+        "args": [
+          "Worlds",
+          "ID",
+          3,
+          false
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.id",
+        "args": [
+          "Worlds",
+          "ID",
+          987654321,
+          false
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.int",
+        "args": [
+          "TurnTimers",
+          "ID",
+          3,
+          true
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 3,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.int",
+        "args": [
+          "TurnTimers",
+          "ID",
+          987654321,
+          true
+        ],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.id",
+        "args": [
+          "Worlds",
+          "ID",
+          3,
+          true
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 3,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 3,
+              "int64": 3,
+              "float64_bits": "4008000000000000",
+              "bool": true,
+              "text": "3"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "SelectAt.id",
+        "args": [
+          "Worlds",
+          "ID",
+          987654321,
+          true
+        ],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "DeleteResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Close",
+        "args": [],
+        "returned": null,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      },
+      {
+        "op": "ExclusiveReopen",
+        "args": [],
+        "returned": true,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      }
+    ]
+  },
+  "runs": [
+    {
+      "directory": "host\\work\\r1\\iteration4\\select-x86",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "select_int",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\select-x86\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\select-x86\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 34176,
+      "started_utc": "2026-10-08T23:52:31.680598+00:00",
+      "exit": 0,
+      "binary_sha256": "24354c852418e7b90480dbc3b142d6435c8be13b1961abe254ab8603657d66a2",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "5fbbb572c45938ab971d5ef664b4ad763ead8b54d25011bf342613494c1880ca",
+      "trace_sha256": "c059fd38f0ccf572af23804895eda06f574d332f465eedf957495aceb0fcd8f2",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host\\work\\r1\\iteration4\\select-x64",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+        "--db-bind",
+        "select_int",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\select-x64\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\select-x64\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 24384,
+      "started_utc": "2026-10-08T23:53:23.633299+00:00",
+      "exit": 0,
+      "binary_sha256": "97513ba1075556a8b9e93a55a0ad7dfbd99cce561ad6919f4a32af840cb44d37",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "5fbbb572c45938ab971d5ef664b4ad763ead8b54d25011bf342613494c1880ca",
+      "trace_sha256": "a782ec5dfc6219217660983ab9d94378bee7583338c207fce6da253d020a739c"
+    }
+  ],
+  "excluded_fields": [
+    "module",
+    "pointer_bits"
+  ],
+  "cases": 8,
+  "steps": 50
+}

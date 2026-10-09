@@ -1,0 +1,565 @@
+[
+  {
+    "pid": 33952,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-01"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T22:46:58.297619+00:00",
+    "wall_time_seconds": 50.391,
+    "journal_mode": "summary",
+    "underlying_entries": 1564003,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-01/calls.jsonl",
+    "records": 35268,
+    "sha256": "b00c5f166ef5cd5da902a51acc8785fab55ceebc4bac528f6ace15567cb4e00d",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "Localization::String::toUTF8.composition",
+      "args": [
+        "Construct a [LINK=IMPROVEMENT_TERRACE_FARM]{TXT_KEY_IMPROVEMENT_TERRACE_FARM}[\\LINK]"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "97a528193b2459242874a8ce7aefc24105c6b52e79fa871ead2535e92adfed68",
+      "CvGameCore_Expansion2.dll": "53cfc7557749e86dc7e5db3d90449c0c303b952250c2df0ef2410955d8c0f7fa",
+      "r1_sqlite.dll": "eb86e6065be0c80c2f74086205476c3e41be85a6fc41bf644787827893bbb7f4"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 18952,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-02"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T22:52:15.489461+00:00",
+    "wall_time_seconds": 123.264,
+    "journal_mode": "summary",
+    "underlying_entries": 3451546,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-02/calls.jsonl",
+    "records": 63060,
+    "sha256": "c035a049788d11aeaa9dbc237d445f77aa5407e8cd1cc5a9eb15296b5c4488b7",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Count@Connection@Database@@QEAAHPEBD_N@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        true
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "75416b58f17c95e7d46176c75ed397d962c418ac5379485f8af37d2469ab02e8",
+      "CvGameCore_Expansion2.dll": "10635f0c4f0fd4547bb168cd8b06a02a08a0d3dfc23deb33c86d9e2776d97027",
+      "r1_sqlite.dll": "76620dcda9bcd82f91aeeee012c9ef79bd31fb019e2514454e141c81367d8a85"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 36628,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-03"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T22:59:26.004708+00:00",
+    "wall_time_seconds": 145.963,
+    "journal_mode": "summary",
+    "underlying_entries": 3451917,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-03/calls.jsonl",
+    "records": 63078,
+    "sha256": "d02b9ccc2994f8aaf6f3cfa7cb6112ad1ca94b53dbd0c9e1e5a9cbb197692186",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Analyze@Connection@Database@@QEBAXXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "2a3d46eac3350f384bed103499b6d01b38c6ae672ea96c74f68d99b0c6dbdd02",
+      "CvGameCore_Expansion2.dll": "79a7e50cf4e6f872996c7cf45bd166383b98d7551bd66fc90794da49038fe3c7",
+      "r1_sqlite.dll": "7433cc261436f0f094914786aa3345ce27b6ecf25fc7ff8d6649c7352406c897"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 37752,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-04"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:02:50.608843+00:00",
+    "wall_time_seconds": 129.016,
+    "journal_mode": "summary",
+    "underlying_entries": 3451926,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-04/calls.jsonl",
+    "records": 63078,
+    "sha256": "f9fdfe7a21c95ae4bce73cf0e6ca30022f700fb975e238ac9052d6e384ce5d05",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?CalculateMemoryStats@Connection@Database@@QEAAPEBDXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "75ca1c137dc14e25bd4801522bf755bb666ddf7b16b63ae953cd29174e5f677f",
+      "CvGameCore_Expansion2.dll": "273806cc8fb94dcf9f71c25be3cca9c3221f305806483e52cb3eaaba4cad3426",
+      "r1_sqlite.dll": "6bc1dd12ed8368ad91c3468df7c8ba0eddc1c32a65978ab388997987eb00f860"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 4720,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-05"
+    ],
+    "exit": 3221225477,
+    "started_utc": "2026-10-08T23:07:21.426475+00:00",
+    "wall_time_seconds": 101.879,
+    "journal_mode": "summary",
+    "underlying_entries": 3456063,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-05/calls.jsonl",
+    "records": 63083,
+    "sha256": "53824871bd713d537f63f4a7713ef6de1db14376ef3f0f4a5a719bbc8b1b7891",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "304dc6910900ccdcbaa83e86db36056346fb8ada856777a516a4a321b61b4983",
+      "CvGameCore_Expansion2.dll": "fa9daa891b9a83c3b67a1f91f44b163c1c05c7a51525d26429f5cd6de64980ec",
+      "r1_sqlite.dll": "bc61e09943af1ad92ca9d5161702e32ba5268a15fb1fe17b239bfed55482eb6a"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 2656,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-06"
+    ],
+    "exit": 3221226356,
+    "started_utc": "2026-10-08T23:15:50.398908+00:00",
+    "wall_time_seconds": 114.923,
+    "journal_mode": "summary",
+    "underlying_entries": 3456069,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-06/calls.jsonl",
+    "records": 63088,
+    "sha256": "424ebbeb688c0fcac923452a9ed6955dfb436c373571fb213efcb8e070dc99b6",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "64125a8fa42761673783f27e3c627874f097485a1f16083d3a56670566ed2a20",
+      "CvGameCore_Expansion2.dll": "0f21f5994de3f026b2a3f7648576425b07c686f28202a4e40226215e181bc878",
+      "r1_sqlite.dll": "6f1e56430d7aeb44af4dfabb82daa02952669ad0301e02f9ce5e3c2f2bfda669",
+      "r1_lua.dll": "b6fb97d788d80aa387e5edcbfac71b308bc009dc6dbe40c29439b9ca7e09aeb5"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 23884,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-07"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:26:52.719669+00:00",
+    "wall_time_seconds": 99.12,
+    "journal_mode": "summary",
+    "underlying_entries": 3475927,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-07/calls.jsonl",
+    "records": 63104,
+    "sha256": "b0b8cf424abde0b3bf179ac809368452e7ec8a70a2b86d43e951a1f613059ca0",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?CCallWithErrorHandling@Details@FLua@@YA_NPEAUlua_State@@P6AH0@ZPEAX@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        null
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "a9927eeacdc558b8f4f66dc742b1a960bbfc11453a93ead4bbf979623b99983c",
+      "CvGameCore_Expansion2.dll": "f6dd04133e6ef085db792dfbc2b75b2ead27a97a9f38f332bbe9d0cb69eaf290",
+      "r1_sqlite.dll": "8f7f9651a17f274c254775e7d5fdd4138e016b5452c392367080cc6fb04afc38",
+      "r1_lua.dll": "cfe43bea6c104e2d6a704f662979496a5f34f75862b0a19ccd46a04219adddac"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 35600,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-08"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:30:13.139775+00:00",
+    "wall_time_seconds": 99.901,
+    "journal_mode": "summary",
+    "underlying_entries": 3476269,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-08/calls.jsonl",
+    "records": 63107,
+    "sha256": "700cc58f83118876316df846c0f6f6e737b9a72b5e956168525cd36ab11ba291",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "??0Value@FLua@@QEAA@PEAUlua_State@@H@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        -1
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "0ca27d30205dbbd78740004ecb1af1c43a56eaf8e36707d34433d74bd9227062",
+      "CvGameCore_Expansion2.dll": "7bd4f85072e256ddd307795440a33dd437ffd1fe40d33f96eaf593e872eb6001",
+      "r1_sqlite.dll": "9089976669d01b46d1dc7edf78d38ef565ca796a03abc85b524aa86bfad310dd",
+      "r1_lua.dll": "5bfd363f538c916f884480b5afca59d090dc82407fbfbb0b454c2a4523c4c263"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 32028,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-09"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:33:41.096387+00:00",
+    "wall_time_seconds": 98.141,
+    "journal_mode": "summary",
+    "underlying_entries": 3476271,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-09/calls.jsonl",
+    "records": 63109,
+    "sha256": "2ce1685fcd9d7b54c6b92fef3348a61d4dc5f8b93f37b3b52bebc77590ad6f22",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Set@Value@FLua@@QEAAXPEAUlua_State@@H@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        -1
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "f282820ec358fe9efb92de75115805bb36257c57bb62a4905996e5ab78c26856",
+      "CvGameCore_Expansion2.dll": "f36daf72460d5aa2c05dc0d69759d60a02858396d40e79cb3ef0f3b79098c478",
+      "r1_sqlite.dll": "247c158a24614d7c9a0fa4db934cb56c96ae032bdaf2db6454395e5f720a2d1e",
+      "r1_lua.dll": "9a3448a68539696bb766b2e3956ca8d45b59f972db4d7233f246ea3ea8e11957"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 6168,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-10"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:39:29.569904+00:00",
+    "wall_time_seconds": 96.751,
+    "journal_mode": "summary",
+    "underlying_entries": 3476275,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-10/calls.jsonl",
+    "records": 63113,
+    "sha256": "6a442eb21bd5cc2a6952737a1d2550062a4bd8f0591eb1dcbfe6d65cb2d62c78",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?Push@Table@FLua@@QEBA_NXZ",
+      "args": [
+        "non-null pointer"
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "522b94421c9ddcbad72c62e595224fe1a5dc20e785780b5f0723edc22a606890",
+      "CvGameCore_Expansion2.dll": "d268319b39f6c5e3edfa894be1f0da388e4dbfa075210615997b70074ee11f2d",
+      "r1_sqlite.dll": "0f8a20b4e0cecdb8bc45934559dd03bc4add9defe7976d8f6ecbf283376ed056",
+      "r1_lua.dll": "25899009510d5220b04580579fc1804dfcf37f60bd1616c4e08674a458750b48"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 24920,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-11"
+    ],
+    "exit": 4294967295,
+    "started_utc": "2026-10-08T23:42:25.644358+00:00",
+    "wall_time_seconds": 321.766,
+    "journal_mode": "summary",
+    "underlying_entries": 3551399,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-11/calls.jsonl",
+    "records": 138237,
+    "sha256": "1b0044c1886731bb8d852accfb847bae04dcf6caf73f22284f5cdb6054862d07",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "410ab6cce28918d3f785960e1c7c7a20e72bdbbcbb9f6a828b89ccfab5cf34c9",
+      "CvGameCore_Expansion2.dll": "71ddeeeb9cdd51412145c01169f932ee7bb51d167cf736c9cf5ccacd316798da",
+      "r1_sqlite.dll": "fd3253a27ecdb41314775a096d2079be3e30a3b64e3f82136badd5884cc4d658",
+      "r1_lua.dll": "9c2a4737bfee1d88188088cbc500a5e08d993d7f316918ab8e983626e83cb196"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 6628,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-12"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:48:52.196580+00:00",
+    "wall_time_seconds": 104.279,
+    "journal_mode": "summary",
+    "underlying_entries": 3620738,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-12/calls.jsonl",
+    "records": 63123,
+    "sha256": "1a98375e040a6962e82c82889d73bc12b15af24d34c557a76704f998ea0f5660",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD1H@Z",
+      "args": [
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        "non-null pointer",
+        3
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "d955db24ad3779199fc339bd4c91db0456f310b7f0842a40c25b133429d9c4b8",
+      "CvGameCore_Expansion2.dll": "f467ca791d7432f53f65967fd7c3f637731935debb1305fd5325445a8c073fdd",
+      "r1_sqlite.dll": "466ab3e0a6d917fbac7d8d148b2f384210a4d1076ef1acebf9faeb6cf4f4edb0",
+      "r1_lua.dll": "535b492016879d3e9c34a5e07c5383133294a0614841740b6ffea7f2e6108caa"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 26416,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-13"
+    ],
+    "exit": 3221225477,
+    "started_utc": "2026-10-08T23:54:02.020462+00:00",
+    "wall_time_seconds": 104.681,
+    "journal_mode": "summary",
+    "underlying_entries": 3620872,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-13/calls.jsonl",
+    "records": 63144,
+    "sha256": "5a99e59aacca6e65778b8974b0ba6a7cf72b5c3c8f7ed170967446c3d889f145",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "97513ba1075556a8b9e93a55a0ad7dfbd99cce561ad6919f4a32af840cb44d37",
+      "CvGameCore_Expansion2.dll": "e2ffb3f660276c19c4f68d4bfe4f64917e8662586bc091642bc8d2b0010d683a",
+      "r1_sqlite.dll": "b1255779c1d31c6d4a555876985f9a8026f43a28c69d948c3ff7b4584c843ae8",
+      "r1_lua.dll": "5baf41bfc31a0b6ce7248d32e7046fbe8bdcd0ddb377a055248c73a91f6f72e1"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 23332,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-14"
+    ],
+    "exit": 78,
+    "started_utc": "2026-10-08T23:58:29.336865+00:00",
+    "wall_time_seconds": 110.205,
+    "journal_mode": "summary",
+    "underlying_entries": 3623319,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-14/calls.jsonl",
+    "records": 63318,
+    "sha256": "a323da5637270ad1713d84c1b2aff1ae19f1a354acf8b25060fe9edefa522da4",
+    "first_unsupported": {
+      "event": "unsupported",
+      "symbol": "?FireMallocAlignedNoTracking@@YAPEAX_K0PEBDH@Z",
+      "args": [
+        128,
+        64,
+        "non-null pointer",
+        190
+      ]
+    },
+    "binaries": {
+      "civ5host64.exe": "192d46bc854711e90c10b3467a1248cf53a07268939aed36e355964e020059f2",
+      "CvGameCore_Expansion2.dll": "e2d2ed15dfa2031c7dadb55231b1109738b959e5b9c90375be46df93899b33d4",
+      "r1_sqlite.dll": "8651085e7ec1ae8818af1d1859a7012a33a0d9d46900ce0ef27568de0da491a7",
+      "r1_lua.dll": "8977ca3e5cf1c8833233811c014ea91d9d310175d580051e29cfdb7ce569bfd0"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 33240,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-15"
+    ],
+    "exit": 0,
+    "started_utc": "2026-10-09T00:02:47.062218+00:00",
+    "wall_time_seconds": 113.411,
+    "journal_mode": "summary",
+    "underlying_entries": 3625768,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-15/calls.jsonl",
+    "records": 65720,
+    "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+      "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+      "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+      "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 38760,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-1"
+    ],
+    "exit": 0,
+    "started_utc": "2026-10-09T00:05:21.438428+00:00",
+    "wall_time_seconds": 104.843,
+    "journal_mode": "summary",
+    "underlying_entries": 3625768,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-final-1/calls.jsonl",
+    "records": 65720,
+    "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+      "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+      "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+      "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+    },
+    "journal_sha256_verified": true
+  },
+  {
+    "pid": 30340,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--fixture",
+      "tiny_map.lua",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-2"
+    ],
+    "exit": 0,
+    "started_utc": "2026-10-09T00:08:26.520812+00:00",
+    "wall_time_seconds": 106.039,
+    "journal_mode": "summary",
+    "underlying_entries": 3625768,
+    "timed_out": false,
+    "journal": "host/work/r1/iteration4-final-2/calls.jsonl",
+    "records": 65720,
+    "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+    "first_unsupported": null,
+    "binaries": {
+      "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+      "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+      "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+      "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+    },
+    "journal_sha256_verified": true
+  }
+]

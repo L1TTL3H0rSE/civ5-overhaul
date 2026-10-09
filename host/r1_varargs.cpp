@@ -2,9 +2,18 @@
 #include <cstdarg>
 #include <cstdio>
 #include <string>
+#include <lua.hpp>
 #include "r1_journal.h"
 
 namespace FLua { namespace Details {
+bool CCallWithErrorHandling(lua_State* state, lua_CFunction function, void* data) {
+    r1_call("FLua::Details::CCallWithErrorHandling");
+    if (!state || !function) r1_unsupported("FLua::Details::CCallWithErrorHandling.arguments");
+    // shortcut: the header-defined successful protected call; an unmeasured error handler still refuses visibly.
+    if (lua_cpcall(state, function, data))
+        r1_unsupported("FLua::Details::CCallWithErrorHandling.error", ("[" + r1_quote(lua_tostring(state, -1)) + "]").c_str());
+    return true;
+}
 void Error(const char* format, ...) {
     char message[4096] = {};
     va_list args;

@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <cstdio>
 #include <cstring>
+#include <map>
 #include "r1_journal.h"
 
 std::string r1_quote(const char* text) {
@@ -16,7 +17,7 @@ std::string r1_quote(const char* text) {
     return out + "\"";
 }
 
-static void record(const char* event, const char* symbol, const char* args) {
+static void write_record(const char* event, const char* symbol, const char* args) {
     char path[32768];
     DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);
     if (!n) return; // --db-read is a separate database-only control.
@@ -30,6 +31,62 @@ static void record(const char* event, const char* symbol, const char* args) {
     if (length < 0 || !WriteFile(file, line, length, &wrote, NULL) || wrote != (DWORD)length || !FlushFileBuffers(file))
         TerminateProcess(GetCurrentProcess(), 74);
     CloseHandle(file);
+}
+
+struct Summary {
+    std::map<std::string, unsigned __int64> counts;
+    unsigned __int64 calls, orderHash;
+    Summary() : calls(0), orderHash(14695981039346656037ULL) {}
+};
+
+static void flush_summary(Summary& summary) {
+    if (!summary.calls) return;
+    char number[160];
+    sprintf(number, "{\"calls\":%I64u,\"ordered_fnv1a64\":\"%016I64x\",\"counts\":{", summary.calls, summary.orderHash);
+    std::string args(number);
+    for (std::map<std::string, unsigned __int64>::const_iterator i = summary.counts.begin(); i != summary.counts.end(); ++i) {
+        if (i != summary.counts.begin()) args += ',';
+        sprintf(number, ":%I64u", i->second);
+        args += r1_quote(i->first.c_str()) + number;
+    }
+    args += "}}";
+    write_record("summary", "r1.library_calls", args.c_str());
+    summary.counts.clear(); summary.calls = 0; summary.orderHash = 14695981039346656037ULL;
+}
+
+// Exported by the host: host and VP must flush the same pending calls before any refusal.
+extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
+    char mode[2];
+    bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && mode[0] == '1';
+    if (!compact) { write_record(event, symbol, args); return; }
+    static volatile LONG owner = 0;
+    LONG thread = (LONG)GetCurrentThreadId();
+    LONG previous = InterlockedCompareExchange(&owner, thread, 0);
+    if (previous && previous != thread) {
+        write_record("unsupported", "r1.journal.summary.multiple_threads", "[]");
+        TerminateProcess(GetCurrentProcess(), 78);
+    }
+    // Lazy process-lifetime state also works before DLL static initialization has completed.
+    static Summary* summary = NULL;
+    if (!summary) summary = new Summary;
+    if (!strcmp(event, "call") && !strcmp(args, "[]") &&
+        (!strncmp(symbol, "Database::", 10) || !strncmp(symbol, "FLua::", 6) || !strcmp(symbol, "FCRC::Calc"))) {
+        ++summary->counts[symbol]; ++summary->calls;
+        for (const unsigned char* c = (const unsigned char*)symbol;; ++c) {
+            summary->orderHash ^= *c; summary->orderHash *= 1099511628211ULL;
+            if (!*c) break;
+        }
+        if (summary->calls == 65536) flush_summary(*summary);
+    } else {
+        flush_summary(*summary);
+        write_record(event, symbol, args);
+    }
+}
+
+static void record(const char* event, const char* symbol, const char* args) {
+    typedef void (*Writer)(const char*, const char*, const char*);
+    static Writer writer = (Writer)GetProcAddress(GetModuleHandleA(NULL), "r1_record");
+    (writer ? writer : r1_record)(event, symbol, args);
 }
 
 void r1_call(const char* symbol, const char* args) { record("call", symbol, args); }

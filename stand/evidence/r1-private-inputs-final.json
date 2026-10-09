@@ -1,0 +1,40 @@
+{
+  "source_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+  "private_localization": [
+    {
+      "path": "host/work/r1/iteration4-final-1/localization.db",
+      "sha256": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+      "changed_header_bytes": [
+        {
+          "offset": 27,
+          "before": 110,
+          "after": 111
+        },
+        {
+          "offset": 95,
+          "before": 110,
+          "after": 111
+        }
+      ],
+      "all_other_bytes_equal": true
+    },
+    {
+      "path": "host/work/r1/iteration4-final-2/localization.db",
+      "sha256": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+      "changed_header_bytes": [
+        {
+          "offset": 27,
+          "before": 110,
+          "after": 111
+        },
+        {
+          "offset": 95,
+          "before": 110,
+          "after": 111
+        }
+      ],
+      "all_other_bytes_equal": true
+    }
+  ],
+  "note": "Only two SQLite header bytes changed. Every other byte equals the protected source; both final private copies are identical. Gameplay ANALYZE runs with localization attached."
+}

@@ -9,7 +9,61 @@
 #include <ctime>
 #include <map>
 #include <climits>
+#include <malloc.h>
 #include "CvStringUtils.h"
+
+// FMemHooks/FDefNew pair these operations; CvAStar needs real 64-byte-aligned node storage.
+void* FireMallocAlignedNoTracking(size_t size, size_t alignment, const char*, int line) {
+    char args[96]; sprintf(args, "[%I64u,%I64u,%d]", (unsigned __int64)size, (unsigned __int64)alignment, line);
+    r1_call("FireMallocAlignedNoTracking", args);
+    if (!size || !alignment || (alignment & (alignment - 1))) r1_unsupported("FireMallocAlignedNoTracking.arguments", args);
+    void* block = _aligned_malloc(size, alignment);
+    if (!block) r1_unsupported("FireMallocAlignedNoTracking.allocation_failed", args);
+    return block;
+}
+void FireFreeAlignedNoTracking(void* block) {
+    r1_call("FireFreeAlignedNoTracking", block ? "[\"non-null pointer\"]" : "[null]");
+    _aligned_free(block);
+}
+
+// FLuaTypes.h owns the registry reference; StackValue::Reference supplies the public ref/pop sequence.
+FLua::Value::Value() : m_pkLuaState(NULL), m_iRef(LUA_NOREF) { r1_call("FLua::Value::Value"); }
+FLua::Value::Value(lua_State* state, int index) : m_pkLuaState(NULL), m_iRef(LUA_NOREF) {
+    r1_call("FLua::Value::Value.stack");
+    Set(state, index);
+}
+void FLua::Value::Set(lua_State* state, int index) {
+    r1_call("FLua::Value::Set.stack");
+    if (!state || lua_type(state, index) == LUA_TNONE || !lua_checkstack(state, 1))
+        r1_unsupported("FLua::Value::Set.stack.arguments");
+    lua_pushvalue(state, index);
+    int ref = luaL_ref(state, LUA_REGISTRYINDEX);
+    Unref();
+    m_pkLuaState = state; m_iRef = ref;
+}
+FLua::Value::Value(const Value& other) : m_pkLuaState(other.m_pkLuaState), m_iRef(LUA_NOREF) {
+    r1_call("FLua::Value::Value.copy");
+    if (other.Push()) m_iRef = luaL_ref(m_pkLuaState, LUA_REGISTRYINDEX);
+}
+FLua::Value::~Value() { r1_call("FLua::Value::~Value"); Unref(); }
+void FLua::Value::Unref() {
+    r1_call("FLua::Value::Unref");
+    if (m_pkLuaState) luaL_unref(m_pkLuaState, LUA_REGISTRYINDEX, m_iRef);
+    m_pkLuaState = NULL; m_iRef = LUA_NOREF;
+}
+bool FLua::Value::Push() const {
+    r1_call("FLua::Value::Push");
+    if (!Valid()) return false;
+    if (!lua_checkstack(m_pkLuaState, 1)) r1_unsupported("FLua::Value::Push.stack");
+    lua_rawgeti(m_pkLuaState, LUA_REGISTRYINDEX, m_iRef);
+    return true;
+}
+bool FLua::Table::Push() const {
+    r1_call("FLua::Table::Push");
+    if (!m_kLuaVal.Push()) return false;
+    if (!lua_istable(GetLuaState(), -1)) r1_unsupported("FLua::Table::Push.not_table");
+    return true;
+}
 
 std::wstring CvStringUtils::FromUTF8ToUTF16(const std::string& text) {
     r1_call("CvStringUtils::FromUTF8ToUTF16");

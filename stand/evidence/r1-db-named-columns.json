@@ -1,0 +1,7291 @@
+{
+  "schema": 1,
+  "milestone": "R1 iteration 4: measured named-column contract",
+  "status": "PASS",
+  "command": "civ5host[64].exe --db-bind named_columns --db <private modded.db> --out <new trace.json> --game <Firaxis DLL directory>",
+  "source_database": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\modded.db",
+    "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "policies_columns": 296,
+    "selected_ids": [
+      1,
+      2
+    ]
+  },
+  "contract": {
+    "missing_getters": "GetInt=0, GetBool=false, GetFloat=+0.0, GetText=NULL, GetValue(name,int&) writes 0; error 25 / bind or column index out of range.",
+    "lookup": "Case-sensitive: ID exists; id, RouteBuilderCostMod and routebuildercostmod do not. HasColumn=false, ColumnPosition=-1 leave error state unchanged.",
+    "state": "Getters leave the current ID=1 row intact. Step yields ID=2, then DONE. Immediate Reset returns true with error 0 and restarts at ID=1; reset after drain also succeeds.",
+    "category": "Mandate 3 category 2: preserved VP code depends on this library contract."
+  },
+  "cases": 56,
+  "steps": 566,
+  "excluded_fields": [
+    "pointer_bits",
+    "module"
+  ],
+  "reference_trace": {
+    "version": 1,
+    "pointer_bits": 32,
+    "module": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+    "sqlite_version": "3.7.17",
+    "status": "pass",
+    "stage": "complete",
+    "error_code": -1,
+    "error_message": null,
+    "closed": true,
+    "file_reopened_exclusively": true,
+    "steps": [
+      {
+        "op": "Open",
+        "args": [
+          "READONLY"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "NewResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "RouteBuilderCostMod",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "RouteBuilderCostMod",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "RouteBuilderCostMod"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "routebuildercostmod",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "routebuildercostmod",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "routebuildercostmod"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "ID"
+        ],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "ID"
+        ],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "ID"
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "ID"
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "ID"
+        ],
+        "returned": {
+          "float32_bits": "3f800000"
+        },
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "ID"
+        ],
+        "returned": {
+          "float32_bits": "3f800000"
+        },
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "ID"
+        ],
+        "returned": "1",
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "ID"
+        ],
+        "returned": "1",
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "ID",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 1
+        },
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "ID",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 1
+        },
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "ID"
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "ID"
+        ],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "ID"
+        ],
+        "returned": 0,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "ID"
+        ],
+        "returned": 0,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "id"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetInt.name",
+        "args": [
+          "id"
+        ],
+        "returned": 0,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "id"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetBool.name",
+        "args": [
+          "id"
+        ],
+        "returned": false,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "id"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetFloat.name",
+        "args": [
+          "id"
+        ],
+        "returned": {
+          "float32_bits": "00000000"
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "id"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetText.name",
+        "args": [
+          "id"
+        ],
+        "returned": null,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "id",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "GetValue.name.int",
+        "args": [
+          "id",
+          123456789
+        ],
+        "returned": {
+          "return": null,
+          "out_int": 0
+        },
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 25,
+        "error_message": "bind or column index out of range",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "id"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "HasColumn",
+        "args": [
+          "id"
+        ],
+        "returned": false,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "id"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Execute",
+        "args": [
+          "SELECT * FROM Policies WHERE ID >= 1 ORDER BY ID LIMIT 2"
+        ],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "ColumnPosition",
+        "args": [
+          "id"
+        ],
+        "returned": -1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "CurrentRow.ID",
+        "args": [],
+        "returned": 1,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Reset",
+        "args": [],
+        "returned": true,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 1,
+              "int64": 1,
+              "float64_bits": "3ff0000000000000",
+              "bool": true,
+              "text": "1"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": true,
+        "error_code": 100,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": [
+          [
+            {
+              "type": 1,
+              "type_name": "integer",
+              "int32": 2,
+              "int64": 2,
+              "float64_bits": "4000000000000000",
+              "bool": true,
+              "text": "2"
+            }
+          ]
+        ]
+      },
+      {
+        "op": "Step",
+        "args": [],
+        "returned": false,
+        "error_code": 101,
+        "error_message": "unknown error",
+        "statement_count": 1,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Release",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "DeleteResults",
+        "args": [],
+        "returned": null,
+        "error_code": 0,
+        "error_message": "not an error",
+        "statement_count": 0,
+        "rows": []
+      },
+      {
+        "op": "Close",
+        "args": [],
+        "returned": null,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      },
+      {
+        "op": "ExclusiveReopen",
+        "args": [],
+        "returned": true,
+        "error_code": -1,
+        "error_message": null,
+        "statement_count": null,
+        "rows": []
+      }
+    ]
+  },
+  "runs": [
+    {
+      "directory": "host/work/r1/iteration4/x86-first",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x86-first\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x86-first\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 1040,
+      "started_utc": "2026-10-08T22:44:19.937229+00:00",
+      "exit": 0,
+      "binary_sha256": "cc19001613340c6af8b9a3f973ec087f641044261112c19b4f9334716c526987",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "51d5ad6969b5c47671dd642199d9cd21073709ea1ffc86a96a8584f97f439bf6",
+      "trace_sha256": "7064d0a43bb0f1e210444a0cb817907037e2b2a11a06332d82e726fee84f3f63",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host/work/r1/iteration4/x64-before",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x64-before\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x64-before\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 25732,
+      "started_utc": "2026-10-08T22:44:39.952583+00:00",
+      "exit": 78,
+      "binary_sha256": "fc57aa3bf0d86ea7a008621496586f4f65240ab518da79e35e81ce91570f98bb",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "51d5ad6969b5c47671dd642199d9cd21073709ea1ffc86a96a8584f97f439bf6",
+      "trace_sha256": "c2974bfd2d2f563710396ec2570bc9694c1ad4b6fedfb33ade69c9a876d817c8"
+    },
+    {
+      "directory": "host/work/r1/iteration4/x86-final-1",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x86-final-1\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x86-final-1\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 35096,
+      "started_utc": "2026-10-08T22:46:29.427814+00:00",
+      "exit": 0,
+      "binary_sha256": "1040e02c402d8c0196ac3f9b66127ce58149e65ab92679f6e8fca5e628e5c0d8",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "a91234eb3cb1d4336476faf484d6d04feee55df33adc1b39f35180a941b4420d",
+      "trace_sha256": "742b6f9b8ce650d70d7717eaa3ed92576965c72f9be553e8502e412e546f65e2",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host/work/r1/iteration4/x64-final-1",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x64-final-1\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\x64-final-1\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 25920,
+      "started_utc": "2026-10-08T22:46:29.668947+00:00",
+      "exit": 0,
+      "binary_sha256": "97a528193b2459242874a8ce7aefc24105c6b52e79fa871ead2535e92adfed68",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "a91234eb3cb1d4336476faf484d6d04feee55df33adc1b39f35180a941b4420d",
+      "trace_sha256": "d06c0a7b4ecd6d1dd62dedbec14f94adfb03962ab8d465a1f7b667795b5a9ac2"
+    },
+    {
+      "directory": "host/work/r1/iteration4/named-x86-current",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\civ5host.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\named-x86-current\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\named-x86-current\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 36424,
+      "started_utc": "2026-10-08T23:03:25.908909+00:00",
+      "exit": 0,
+      "binary_sha256": "432de374d564a3ceeaa869c3fcfff6eb467eae8786a2ebcb91bd07bc28968a33",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "f1e4cd16ba49f35e209689153eac4b85d440400359f894881054764a20d0daf9",
+      "trace_sha256": "742b6f9b8ce650d70d7717eaa3ed92576965c72f9be553e8502e412e546f65e2",
+      "backend_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563"
+    },
+    {
+      "directory": "host/work/r1/iteration4/named-x64-current",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+        "--db-bind",
+        "named_columns",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\named-x64-current\\modded.db",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4\\named-x64-current\\trace.json",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V"
+      ],
+      "pid": 27948,
+      "started_utc": "2026-10-08T23:03:31.863264+00:00",
+      "exit": 0,
+      "binary_sha256": "75ca1c137dc14e25bd4801522bf755bb666ddf7b16b63ae953cd29174e5f677f",
+      "database_sha256_before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "database_sha256_after": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "source_sha256": "f1e4cd16ba49f35e209689153eac4b85d440400359f894881054764a20d0daf9",
+      "trace_sha256": "d06c0a7b4ecd6d1dd62dedbec14f94adfb03962ab8d465a1f7b667795b5a9ac2"
+    }
+  ],
+  "preprocessed_x86": {
+    "status": "PASS",
+    "baseline": "6dc5815",
+    "tokens": 672137,
+    "existing_path_token_sha256": "84938d3812a7046a24865a710a625a70b78d644bc6b55d293592b4c43ba488d1",
+    "excluded_additions": [
+      "namedColumns/countRows/selectInt fixed probe functions",
+      "new case recognition",
+      "new case dispatch and enclosing else braces"
+    ],
+    "host_x86": {
+      "status": "PASS",
+      "tokens": 1489075,
+      "sha256": "5447d74d05383946e8832c1664114a20fd762320d0ef1bd9e37186418f644d18"
+    },
+    "source_sha256": {
+      "host.cpp": "702ce67cb0ee5e9e4e22966f541feefe84793a4248d8e9298429dd13d6bbe8ef",
+      "fireworks.cpp": "1eba14fdbc9a77c65109650fa672249da7ba22fcab84a7c73d59073db57ea9c1",
+      "save.cpp": "7d88195d2683748af6f7ef826fbf4df5a2852b921c678f7f31aa71925b050377"
+    },
+    "command": [
+      "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+      "-m32",
+      "/MD",
+      "/EHsc",
+      "/Zc:wchar_t",
+      "/Zc:sizedDealloc-",
+      "/Zc:threadSafeInit-",
+      "/Od",
+      "/Oy-",
+      "-msse3",
+      "/DFXS_IS_DLL",
+      "/DWIN32",
+      "/D_WINDOWS",
+      "/DEXTERNAL_PAUSING",
+      "/DFINAL_RELEASE",
+      "/D_CRT_SECURE_NO_WARNINGS",
+      "/DSTRONG_ASSUMPTIONS",
+      "/DNDEBUG",
+      "/DVPRELEASE_ERRORMSG",
+      "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLL_Expansion2",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvWorldBuilderMap/include",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLLUtil/include",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/include",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/include",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include/FireWorks",
+      "/IC:/Dev/_Personal/_Mods/civ5/vp-src/ThirdPartyLibs/Lua51/include",
+      "-Xclang",
+      "-dump-tokens",
+      "-fsyntax-only",
+      "/TP",
+      "-"
+    ]
+  },
+  "regressions_replaced": [
+    "Removed unmeasured ASCII name folding from iteration 3.",
+    "Removed redundant TradeRouteInvulnerable VP guard; the shared missing-column contract now handles it."
+  ],
+  "limitations": [
+    "Database-only x86 execution; no VP/game engine loaded.",
+    "The earlier x86-first probe drained before Reset; final probes also test immediate Reset.",
+    "NULL name, duplicate projected names and other GetValue overloads were not measured."
+  ]
+}
