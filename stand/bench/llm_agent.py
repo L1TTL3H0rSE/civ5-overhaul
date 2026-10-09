@@ -106,9 +106,16 @@ def http_exchange(base, endpoint, body, key):
                 decoded = text
             if key in text or key in decoded:
                 raise ValueError('credential echo')
-        except (OSError, ValueError):
+        except ValueError:
             attempts.append(dict(status=None, body=None))
             break
+        except OSError:
+            # Transient network failure (DNS flap, reset, timeout): retry like an overloaded server.
+            attempts.append(dict(status=None, body=None))
+            if attempt == 4:
+                break
+            time.sleep(2 ** attempt)
+            continue
         attempts.append(dict(status=status, body=text))
         if status not in (429, 529) or attempt == 4:
             break
