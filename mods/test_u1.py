@@ -1,4 +1,4 @@
-"""Compile installed U1 Lua and run isolated checks with the game's native Lua 5.1.
+"""Compile installed U1/U2 Lua and run isolated checks with the game's native Lua 5.1.
 
 Usage: python mods/test_u1.py [--root mods/work]
 No game process is started. The launcher module is never imported or executed.
@@ -65,6 +65,11 @@ def main():
         result = run(tmp, 'test_u1.lua', harness.encode('utf-8').decode('latin-1'), True)
         assert result == 'ok', result
         print('PASS: native Lua selection, placement, option-off, shortage and determinism assertions')
+        harness = 'local loading = [====[\n' + loading + ']====]\n'
+        harness += (REPO / 'mods/test_u2.lua').read_text(encoding='utf-8')
+        result = run(tmp, 'test_u2.lua', harness.encode('utf-8').decode('latin-1'), True)
+        assert result == 'ok', result
+        print('PASS: U2 absent/populated/empty table, option-off, later players, deposits and initialization completion')
 
 
 if __name__ == '__main__':
