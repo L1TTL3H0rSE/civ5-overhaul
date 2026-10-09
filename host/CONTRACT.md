@@ -31,8 +31,10 @@ recorded in the R2 evidence. No installed-game DLL is used for AMD64 decompressi
 All VP objects must be rebuilt when changing CRT linkage; `--reuse-vp` is only for unchanged build inputs.
 
 Unknown closed functions capture Windows x64 argument slots and terminate immediately with exit 78;
-exit 74 indicates journal I/O/capture failure. `calls.jsonl` is flushed before termination, including
-when refusal happens during DLL static initialization. Scalars retain their declared values/bits;
+exit 74 indicates journal I/O/capture failure. Every record completes a synchronous WriteFile and
+closes its handle, with no process-local pending buffer; a refusal also calls FlushFileBuffers
+before termination, including during DLL static initialization. Ordinary calls do not force
+physical disk flushes, so power-loss durability is not claimed for each ordinary record. Scalars retain their declared values/bits;
 opaque pointers are null/non-null for repetition, with raw ABI bits in `calls.jsonl.raw`. This is
 ordered call-prefix repeatability, not a state/gameplay determinism claim. The raw x86-style
 `result.json` can remain `init=running` on loader-time refusal; exit 78 plus the final journal event

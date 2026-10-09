@@ -105,6 +105,7 @@ class RefusalTools(unittest.TestCase):
             work = Path(temporary)
             source = work / 'probe.cpp'
             source.write_text('''#include "CvGameCoreDLLPCH.h"
+#include "r1_journal.h"
 #include <FireWorks/FCrc32.h>
 #include <FireWorks/FString.h>
 #include <FireWorks/FTimer.h>
@@ -133,6 +134,13 @@ struct CaptureStream : FDataStream {
     bool AtEnd() const override { return true; } void FastFwd() override {}
 };
 int main(int argc, char** argv) {
+    if (argc > 1 && !strncmp(argv[1], "journal_", 8)) {
+        r1_call("probe.last_record", "[42]");
+        if (!strcmp(argv[1], "journal_kill")) {
+            DWORD written; WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), "ready", 5, &written, NULL); Sleep(INFINITE);
+        }
+        return 0;
+    }
     if (argc > 1 && !strncmp(argv[1], "stream", 6)) {
         if (FSerialization::toString(INT_MIN) != "-2147483648" || FSerialization::toString(INT_MAX) != "2147483647") return 73;
         CaptureStream s;
@@ -308,6 +316,18 @@ struct NativeArchiveOwner {'''))
                 work / 'probe.obj', work / 'stub.obj', out / 'fireworks.obj', out / 'r1_journal.obj', out / 'db_x64.obj',
                 out / 'r1_sqlite.lib', out / 'r1_varargs.obj', out / 'r1_closed_data.obj', out / 'CvGameCore_Expansion2-abort.obj',
                 out / 'r1_lua.lib'], check=True, capture_output=True)
+            normal = work / 'normal_exit.jsonl'; killed = work / 'killed.jsonl'
+            subprocess.run([exe, 'journal_normal'], env=dict(env, CIV5_R1_JOURNAL=str(normal)), check=True, timeout=20)
+            child = subprocess.Popen([exe, 'journal_kill'], env=dict(env, CIV5_R1_JOURNAL=str(killed)), stdout=subprocess.PIPE)
+            try:
+                self.assertEqual(child.stdout.read(5), b'ready')
+            finally:
+                child.kill(); child.wait(timeout=20); child.stdout.close()
+            killed_bytes = killed.read_bytes()
+            self.assertTrue(normal.read_bytes().startswith(killed_bytes))
+            self.assertEqual(json.loads(killed_bytes.splitlines()[-1])['symbol'], 'probe.last_record')
+            failed = subprocess.run([exe, 'journal_normal'], env=dict(env, CIV5_R1_JOURNAL=str(work/'absent/log')), timeout=20)
+            self.assertEqual(failed.returncode, 74)
             journal = work / 'calls.jsonl'
             for mode, expected in [('stream', 0), ('stream_short', 78), ('stream_endian', 78)]:
                 check = subprocess.run([exe, mode], env=dict(env, CIV5_R1_JOURNAL=str(work / (mode + '.jsonl'))), capture_output=True, timeout=20)

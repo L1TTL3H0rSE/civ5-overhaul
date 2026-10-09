@@ -28,7 +28,7 @@ static void write_record(const char* event, const char* symbol, const char* args
     // Symbols are C++ names supplied by the build, never caller-controlled JSON.
     int length = _snprintf(line, sizeof line, "{\"event\":\"%s\",\"symbol\":\"%s\",\"args\":%s}\n", event, symbol, args);
     DWORD wrote = 0;
-    if (length < 0 || !WriteFile(file, line, length, &wrote, NULL) || wrote != (DWORD)length || !FlushFileBuffers(file))
+    if (length < 0 || !WriteFile(file, line, length, &wrote, NULL) || wrote != (DWORD)length || (!strcmp(event, "unsupported") && !FlushFileBuffers(file)))
         TerminateProcess(GetCurrentProcess(), 74);
     CloseHandle(file);
 }
