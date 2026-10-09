@@ -2,17 +2,21 @@
 
 ## AMD64 host (R1/R2, separate from the x86 binary below)
 
-Manual build, with a separate source tree containing `host/vp_x64.patch` and
-`host/vp_x64_save_counts.patch` (legacy container and path-cache lengths stay unsigned 32-bit), and
+Manual build, with a separate source tree containing `host/vp_x64.patch`, the established
+`host/vp_plot_init.patch`,
+`host/vp_x64_save_counts.patch` (legacy container and path-cache lengths stay unsigned 32-bit),
 `host/vp_x64_localization.patch` (friend access for form metadata; no layout change), plus
 `host/vp_team_flags.patch` (consume and clear unused legacy team flag padding) and
 `host/vp_trait_yield_flags.patch` (initialize and reconstruct three derived trait caches):
 
-    $env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
+    $env:CIV5_VP_SRC=(Resolve-Path host/work/r2/vp-import).Path
     $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
-    python host/build.py --target AMD64 --vp C:\Dev\_Personal\_Mods\civ5-vp-x64 --jobs 4
+    python host/build.py --target AMD64 --vp $env:CIV5_VP_SRC --jobs 4
     $env:CIV5_R1_JOURNAL_SUMMARY='1'
     host/out/x64/civ5host64.exe --mode new --fixture tiny_map.lua --out <new-directory> --command move --turns 1
+
+Austria direct-trace comparison also uses `host/vp_trace.patch`; apply patches from the repository
+root with an explicit `--directory=<private-source-tree>` and verify the expected source lines.
 
 The output's parent must exist. The host copies both private databases from `host/work/` into the
 new run directory. `--db`, `--text` and `--dll` can select explicit inputs. Alternatively, the stand's
