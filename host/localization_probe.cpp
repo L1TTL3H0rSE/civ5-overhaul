@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -35,6 +35,21 @@ int main(int argc, char** argv) {
     if (!Localization::Initialize(data,db,"Languages","en_US",false)) return 2;
     if (GetModuleHandleA("CvGameCore_Expansion2.dll")) return 4;
     std::ofstream out(argv[3],std::ios::binary);
+    if (argc == 5 && !strcmp(argv[4], "plural")) {
+        const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "Rome", "", "TXT_KEY_BUILDING_BARRACKS"};
+        const int numbers[] = {1,2,3,0,-3};
+        for (int i=0;i<10;++i) {
+            Localization::String text("{1: plural 1?has; 2?have;}");
+            if (i<5) text.PushArgument(values[i]); else text.PushArgument(numbers[i-5]);
+            size_t bytes=0; const char* result=text.toUTF8(bytes);
+            out << "{\"case\":" << i << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
+            out.flush();
+        }
+#ifndef CIV5_HOST_X64
+        if (!Localization::Shutdown()) return 2;
+#endif
+        return out ? 0 : 3;
+    }
     if (argc == 5 && !strcmp(argv[4], "composition")) {
         const char* values[] = {"TXT_KEY_CIV_BARBARIAN_ADJECTIVE", "TXT_KEY_CIV_AUSTRIA_ADJECTIVE", "Barbarian", "Austrian", "English", "", "TXT_KEY_CIV_NETHERLANDS_ADJECTIVE", "TXT_KEY_BUILDING_ALHAMBRA", "TXT_KEY_BUILDING_BIG_BEN", "TXT_KEY_LEADER_BOUDICCA"};
         for (int i=0; i<10; ++i) {
