@@ -202,6 +202,48 @@ static bool block(SaveStream& s, unsigned from, const char* what, std::string& e
     return false;
 }
 
+static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& preData,
+                            std::vector<unsigned char>& game, std::string& error) {
+    SaveStream preStream(preData);
+    ctx->GetPreGame()->read(preStream, true);
+    if (preStream.overrunAt != ~0u || preStream.GetPosition() != preData.size()) {
+        char b[128]; sprintf(b, "pregame block: the DLL read %u of %u bytes", preStream.GetPosition(), (unsigned)preData.size());
+        error = b;
+        return false;
+    }
+
+    SaveStream s(game);
+    startTrace(s);
+    unsigned at = 0;
+    ctx->GetGame()->Read(s);
+    if (!block(s, at, "game", error)) return false;
+    at = s.GetPosition(); ctx->GetMap()->Read(s);
+    if (!block(s, at, "map", error)) return false;
+    for (int t = 0; t < MAX_TEAMS; ++t) {
+        char what[32]; sprintf(what, "team %d", t);
+        at = s.GetPosition(); ctx->GetTeam((TeamTypes)t)->Read(s);
+        if (!block(s, at, what, error)) return false;
+    }
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        char what[32]; sprintf(what, "player %d", p);
+        at = s.GetPosition(); ctx->GetGame()->GetPlayer((PlayerTypes)p)->Read(s);
+        if (!block(s, at, what, error)) return false;
+    }
+    at = s.GetPosition(); ctx->GetGame()->ReadSupportingClassData(s);
+    if (!block(s, at, "supporting class data", error)) return false;
+    if (s.trace) fclose(s.trace);
+    if (s.GetPosition() != game.size()) {
+        char b[128]; sprintf(b, "game data: %u bytes left unread after the last block", (unsigned)game.size() - s.GetPosition());
+        error = b;
+        return false;
+    }
+    return true;
+}
+
+#ifdef CIV5_HOST_X64
+#include "save_v1.h"
+#endif
+
 // CONTRACT.md: false + error = the load stage fails with that message; the DLL's own asserts fail it on their own
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error) {
     FILE* f = fopen(path, "rb");
@@ -214,6 +256,9 @@ bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error) {
     fclose(f);
     if (!readOk) { error = std::string("cannot read ") + path; return false; }
     if (d.empty()) { error = "save file is empty"; return false; }
+#ifdef CIV5_HOST_X64
+    if (d.size() >= 8 && !memcmp(&d[0], "C5RTSAVE", 8)) return loadRuntimeSave(ctx, d, error);
+#endif
 
     std::string info;
     size_t pre = parseHeader(d, info, error);
@@ -247,38 +292,5 @@ bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error) {
     printf("game data: %u bytes\n", game.size());
 
     std::vector<unsigned char> preData(d.begin() + pre, d.begin() + pre_end);
-    SaveStream preStream(preData);
-    ctx->GetPreGame()->read(preStream, true);
-    if (preStream.overrunAt != ~0u || preStream.GetPosition() != preData.size()) {
-        char b[128]; sprintf(b, "pregame block: the DLL read %u of %u bytes", preStream.GetPosition(), preData.size());
-        error = b;
-        return false;
-    }
-
-    SaveStream s(game);
-    startTrace(s);
-    unsigned at = 0;
-    ctx->GetGame()->Read(s);
-    if (!block(s, at, "game", error)) return false;
-    at = s.GetPosition(); ctx->GetMap()->Read(s);
-    if (!block(s, at, "map", error)) return false;
-    for (int t = 0; t < MAX_TEAMS; ++t) {
-        char what[32]; sprintf(what, "team %d", t);
-        at = s.GetPosition(); ctx->GetTeam((TeamTypes)t)->Read(s);
-        if (!block(s, at, what, error)) return false;
-    }
-    for (int p = 0; p < MAX_PLAYERS; ++p) {
-        char what[32]; sprintf(what, "player %d", p);
-        at = s.GetPosition(); ctx->GetGame()->GetPlayer((PlayerTypes)p)->Read(s);
-        if (!block(s, at, what, error)) return false;
-    }
-    at = s.GetPosition(); ctx->GetGame()->ReadSupportingClassData(s);
-    if (!block(s, at, "supporting class data", error)) return false;
-    if (s.trace) fclose(s.trace);
-    if (s.GetPosition() != game.size()) {
-        char b[128]; sprintf(b, "game data: %u bytes left unread after the last block", game.size() - s.GetPosition());
-        error = b;
-        return false;
-    }
-    return true;
+    return readSaveStreams(ctx, preData, game, error);
 }

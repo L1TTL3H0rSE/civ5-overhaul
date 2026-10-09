@@ -26,6 +26,10 @@
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
+#ifdef CIV5_HOST_X64
+bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, std::string&);
+bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&);
+#endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 
 // ---- run state and result.json -------------------------------------------------------------------------------
@@ -887,7 +891,7 @@ static int runHost(int argc, char** argv) {
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
         bool known = false;
 #ifdef CIV5_HOST_X64
-        known = key == "fixture";
+        known = key == "fixture" || key == "save-out";
 #endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -923,6 +927,10 @@ static int runHost(int argc, char** argv) {
     if (out.empty() || !*g.arg("db") || !*g.arg("text")) return usage("--out, --db and --text are required");
     if (mode == "load" && !*g.arg("save")) return usage("--save is required with --mode load");
     if (mode == "new" && !*g.arg("map")) return usage("--map is required with --mode new");
+#ifdef CIV5_HOST_X64
+    if (g.args.count("save-out") && (!*g.arg("save-out") || GetFileAttributesA(g.arg("save-out")) != INVALID_FILE_ATTRIBUTES))
+        return usage("--save-out requires a new file path (existing files are never overwritten)");
+#endif
     if (g.args.count("observe-players")) {
         std::string raw = g.arg("observe-players"), part;
         if (mode != "new" || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game and a nonempty player list");
@@ -979,6 +987,17 @@ static int runHost(int argc, char** argv) {
     if (!h) { fail("cannot load " + dll + ": error " + num(GetLastError())); return 4; }
 #ifdef CIV5_HOST_X64
     r1_call("host.LoadLibrary.completed");
+    if (mode == "load" || *g.arg("save-out")) {
+        char loadedDLL[MAX_PATH];
+        DWORD length = GetModuleFileNameA(h, loadedDLL, MAX_PATH);
+        std::string error;
+        if (!length || length >= MAX_PATH) { stageEnd(false, "cannot identify loaded DLL for runtime save"); return 2; }
+        // Hash the module the loader actually selected, before the engine can mutate its input databases.
+        if (!prepareRuntimeSave(executable, loadedDLL, g.arg("db"), g.arg("text"),
+                                g.arg(mode == "load" ? "save" : "map"), error)) {
+            stageEnd(false, error); return 2;
+        }
+    }
 #endif
     if (!redirectImport(h, "USER32.dll", "MessageBoxA", (void*)quietMessageBox)) { fail("the DLL's MessageBoxA import was not found: an assert would block on a dialog"); return 4; }
     if (!redirectImport(h, "ole32.dll", "CoCreateGuid", (void*)sequentialGuid)) printf("note: CoCreateGuid not imported by the DLL; the game id stays random\n");
@@ -1096,7 +1115,15 @@ static int runHost(int argc, char** argv) {
     // The legacy --turns loop needs the same readiness refresh as an explicit end_turn action.
     if (go && mode != "init" && turns > 0) ctx->GetGame()->UpdateTestEndTurn();
 #endif
-    if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
+    if (go && mode != "init") {
+        stageBegin("snapshot");
+        bool saved = snapshot(ctx, "final");
+        err = "snapshot failed";
+#ifdef CIV5_HOST_X64
+        if (saved && *g.arg("save-out")) saved = writeRuntimeSave(ctx, g.arg("save-out"), err);
+#endif
+        go = stageEnd(saved, err);
+    }
     if (sessionOutput != INVALID_HANDLE_VALUE && sessionTurn >= 0) sessionState(ctx);
 
     // ---- teardown

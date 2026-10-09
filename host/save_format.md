@@ -1,3 +1,72 @@
+# Runtime save v1 (AMD64)
+
+`civ5host64 --save-out <new-file>` writes the final snapshot checkpoint, after the requested
+commands/turns or a clean session close and before teardown. The checkpoint must have an active
+player. `--mode load --save <file>` recognizes `C5RTSAVE`; original `CIV5` imports still use the
+legacy reader below. The host uses the same post-load lifecycle, including `DoGameStarted`,
+`RecalculateLandmasses` by default, and the readiness refresh.
+
+All integers are unsigned little-endian 32-bit. `str` is a length followed by bytes, without a
+terminator; lengths are 1..4096. Keys and identities are ASCII; the journal path uses the host's
+Windows ANSI filename encoding. The v1 envelope is:
+
+1. Eight bytes `C5RTSAVE`, format version `1`, field count `13`.
+2. Thirteen `(str key, str value)` pairs, written in lexical key order. Keys must be unique and
+   exactly those below; future/unknown versions and fields refuse.
+3. Turn, active player, pregame byte length, total inflated byte length, compressed byte length.
+4. One **finished** zlib stream (Z_FINISH, including Adler-32). Its inflated bytes are the DLL's
+   `ICvPreGame1::write` stream followed by `Game::Write`, `Map::Write`, 64 `Team::Write` calls,
+   64 `Player::Write` calls, and `WriteSupportingClassData`, in the existing order. No object
+   memory images or invented engine fields are added by the host.
+5. 64 lowercase ASCII hex characters: SHA256 of every preceding byte, including the header.
+
+| Header field | Meaning |
+|---|---|
+| `runtime_version` | `civ5-x64-save-v1` |
+| `runtime_sha256` | SHA256 of the bundle identity described below |
+| `host_sha256`, `dll_sha256` | Exact executable and engine DLL bytes |
+| `db_sha256`, `text_sha256` | Input gameplay/localization DB bytes, hashed **before** the engine opens or modifies them |
+| `fixture_sha256` | Original map or imported save bytes; preserved when loading and resaving v1 |
+| `rules` | `VP-5.4.6-43;dll-sha256=<hash>`; DLL hash includes the applied source fixes |
+| `mods` | `modded.db-sha256=<hash>;gameplay-lua=unsupported`; identity of the pinned assembled content, not a claimed Lua mod loader |
+| `checkpoint` | `final` |
+| `commands_path`, `commands_sha256` | Absolute command-journal reference and exact bytes at the checkpoint; no commands produces an empty journal |
+| `parent_save_sha256` | SHA256 of the entire loaded v1 save, or 64 zeroes for a new game/original import |
+
+The bundle hash input is ASCII `civ5-x64-save-v1\n<host hash>\n<DLL hash>` followed by newline
+and the SHA256 of each library, in this order: `r1_sqlite.dll`, `r1_lua.dll`, `zlib1.dll`,
+`MSVCR90.dll`, `MSVCP90.dll`. Loaded modules supply their actual paths; an unloaded dependency
+must exist beside the host. This identifies the native runtime used for serialization; the Rust
+session driver is recorded separately by the stand and is not part of the serialized engine.
+
+The loader verifies the envelope checksum, exact runtime/rules/mods/host/DLL/DB/text identities,
+field and size bounds, full zlib consumption, full pregame/state consumption, and agreement of
+the header's turn/player with the DLL. Fixture and journal hashes are provenance, not requests
+to open paths from the save. Loading is self-contained given the matching binaries and DBs;
+replay additionally requires the referenced journals and parent saves to be retained. Host-only
+combat/city-damage observation histories are process journals, not engine serialization; save
+qualification here covers the stated turn-1/turn-2 fixture, with empty prior combat histories.
+
+Bounds remain 64 MiB on disk and 256 MiB inflated. Publication uses a new `<file>.tmp`, checks
+write/flush/close, then renames on the same volume without replacement. Existing destinations
+and pre-existing temporary files are never overwritten. This is an integrity checksum, not an
+authentication signature. Cross-build/architecture migration and export to `.Civ5Save` are not
+supported. Original-client byte round-trip is not promised.
+
+The x64 adapter retains 32-bit container/path counts and corrects `WriteTypeArray` plus the
+14 hand-written espionage count writes to match their int/uint readers. The original readers
+and rules are retained. See `vp_x64_save_counts.patch` and `check_r2_import.py`.
+
+Verification (private output directories must be new):
+
+    python host/check_r2_roundtrip.py --build-dir host/out/x64-save-final --out host/work/r2/save-check --repeat 3
+    python host/check_r2_save.py --build-dir host/out/x64-save-final --save <checkpoint.c5rt> --out <native-check-dir>
+
+The first runs three fresh save-at-1/load-to-2/control-to-2 triplets, checks all nine unchanged
+semantic paths immediately after load and after continuation, verifies the producer against
+the legacy CLI pins, and checks resave ancestry. The second tests the native decoder/publisher
+without loading VP. Each saves detailed evidence; neither rewrites pins or fixtures.
+
 # .Civ5Save layout (save version 8, game 1.0.3.279, Vox Populi 5.4.6)
 
 What `save.cpp` reads and checks. Verified on four saves, all loaded through the installed DLL with every block

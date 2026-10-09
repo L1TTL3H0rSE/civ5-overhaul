@@ -17,7 +17,9 @@ SOURCE = r'''
 #include "CvTeamFlagsSerialization.h"
 #include "CvTraitYieldFlags.h"
 #include "CvAStarNode.h"
+#include "CvInfosSerializationHelper.h"
 // R2_PATH_SERIALIZERS
+// R2_ESPIONAGE_COUNT
 std::string g_logDir;
 extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
 struct CaptureStream : FDataStream {
@@ -37,6 +39,22 @@ int main(int argc, char** argv) {
     std::vector<unsigned char> bytes(literal, literal + sizeof literal);
     SaveStream stream(bytes);
     const char* mode = argc > 1 ? argv[1] : "valid";
+    if (!strcmp(mode, "info_count32")) {
+        CaptureStream written;
+        std::vector<MinorCivTypes> minors; std::vector<PlayerColorTypes> colors;
+        CvInfosSerializationHelper::WriteTypeArray(written, minors);
+        CvInfosSerializationHelper::WriteTypeArray(written, colors);
+        return written.bytes != std::vector<unsigned char>(8, 0) ? 32 : 0;
+    }
+    if (!strcmp(mode, "espionage_count32")) {
+        CaptureStream written;
+        WriteEspionageCount(written, 0); WriteEspionageCount(written, 1); WriteEspionageCount(written, INT_MAX);
+        const unsigned char expected[] = {0,0,0,0,1,0,0,0,255,255,255,127};
+        if (written.bytes != std::vector<unsigned char>(expected, expected + sizeof expected)) return 33;
+        try { WriteEspionageCount(written, (size_t)INT_MAX + 1); return 34; }
+        catch (const std::length_error&) {}
+        return written.bytes.size() != sizeof expected ? 35 : 0;
+    }
     if (!strncmp(mode, "cache_", 6)) {
         wchar_t journal[32768]; GetEnvironmentVariableW(L"CIV5_R1_JOURNAL", journal, 32768);
         std::wstring path(journal); path = path.substr(0,path.find_last_of(L"\\/")+1);
@@ -157,23 +175,27 @@ def main():
         for signature in ['FDataStream& operator>>(FDataStream& kStream, CvPathNodeArray&', 'FDataStream& operator<<(FDataStream& kStream, const CvPathNodeArray&', 'FDataStream & operator >> (FDataStream & kStream, CvPathNode &', 'FDataStream & operator << (FDataStream & kStream, const CvPathNode &']:
             start = path_source.index(signature); end = path_source.index('\n}', start) + 2
             functions.append(path_source[start:end])
-        source.write_text(SOURCE.replace('// R2_PATH_SERIALIZERS', '\n'.join(functions)))
+        espionage = (vp_include/'CvEspionageClasses.cpp').read_text()
+        start = espionage.index('static void WriteEspionageCount(')
+        count_function = espionage[start:espionage.index('\n}', start) + 2]
+        assert espionage.count('WriteEspionageCount(saveTo, ') == 14
+        source.write_text(SOURCE.replace('// R2_PATH_SERIALIZERS', '\n'.join(functions)).replace('// R2_ESPIONAGE_COUNT', count_function))
         command = [str(source) if x.endswith('host\\save.cpp') else '/Fo'+str(work/'probe.obj') if x.startswith('/Fo') else x for x in recipe]
         subprocess.run(command,env=env,capture_output=True,check=True)
         link = [tc/'llvm19/bin/lld-link.exe','/MACHINE:x64','/SUBSYSTEM:CONSOLE','/OPT:REF','/ERRORLIMIT:0','/demangle:no','/OUT:'+str(work/'probe.exe'),
                 '/MANIFEST:EMBED','/MANIFESTINPUT:'+str(Path(build.HERE)/'out/x64/host-amd64.manifest'),
                 '/LIBPATH:'+str(vc/'lib/amd64'),'/LIBPATH:'+str(sdk/'Lib/x64'),
-                'msvcrt.lib','msvcprt.lib','kernel32.lib',work/'probe.obj',Path(build.HERE)/'out/x64/r1_journal.obj']
+                'msvcrt.lib','msvcprt.lib','kernel32.lib','advapi32.lib',work/'probe.obj',Path(build.HERE)/'out/x64/r1_journal.obj']
         result = subprocess.run(link,env=env,capture_output=True,text=True)
         if result.returncode:
             assembly=work/'abort.s'
             r1_stubs.generate(r1_stubs.unresolved(result.stdout+result.stderr),assembly)
             subprocess.run([tc/'llvm19/bin/clang.exe','-target','x86_64-pc-windows-msvc','-c',assembly,'-o',work/'abort.obj'],capture_output=True,check=True)
             subprocess.run(link+[work/'abort.obj'],env=env,capture_output=True,check=True)
-        for mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','cache_valid','cache_escape','cache_mode','cache_closed','team_live_bool','short','length','endian','bool','seek','skip','write'):
+        for mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','info_count32','espionage_count32','cache_valid','cache_escape','cache_mode','cache_closed','team_live_bool','short','length','endian','bool','seek','skip','write'):
             journal=work/(mode+'.jsonl')
             result=subprocess.run([work/'probe.exe',mode],env=dict(env,CIV5_R1_JOURNAL=str(journal)),capture_output=True,timeout=20)
-            expected=0 if mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','cache_valid') else 78
+            expected=0 if mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','info_count32','espionage_count32','cache_valid') else 78
             records=[json.loads(s) for s in journal.read_text().splitlines()]
             assert result.returncode==expected,(mode,result.returncode,result.stderr)
             if expected: assert records[-1]['event']=='unsupported',records[-1]

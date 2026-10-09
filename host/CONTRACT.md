@@ -81,7 +81,13 @@ FMemoryStream; the x86 raw-stack `CIV5_SAVE_TRACE` diagnostic explicitly refuses
 container widths, signed-byte GameTypes versus int GameMapTypes, a true 64-bit RNG seed and malformed inputs without loading VP.
 The embedded save database is written through FIFileSystem only to `Civ5SavedGameDatabase.db`
 beside the current run journal; write/close errors and every other filesystem operation refuse.
-These checks do not qualify a new save format; format v1 remains separate work.
+AMD64 additionally accepts `--save-out <new-file>` at its final checkpoint. The versioned
+`C5RTSAVE` envelope contains runtime/rules/mods and input identities, turn/player, compressed
+DLL serialization, and a command-journal reference. `--mode load --save <file>` detects v1
+or original `.Civ5Save` by magic. V1 requires exact runtime/host/DLL/DB/text identity and verifies
+checksum, lengths, complete stream consumption and checkpoint metadata. Saves and temporary
+files must be new; writes flush and publish without replacing an existing file. See
+[save_format.md](save_format.md) for wire layout, replay ancestry, limits and qualification.
 
 The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
 `end_turn` action already does. `python host/check_r2_cli.py <run-directory>` checks all nine pinned
