@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import time
 
@@ -16,6 +17,9 @@ OUT = ROOT/'host/out/v3'
 
 
 def names(dll, baseline):
+    with sqlite3.connect((v2.MAIN/'host/work/modded.db').as_uri()+'?mode=ro', uri=True) as db:
+        valid_names = {r[0] for r in db.execute("SELECT UniqueName FROM Unit_UniqueNames WHERE UnitType='UNIT_VENETIAN_MERCHANT'")}
+    assert len(valid_names) == 12
     report = dict(status='RUNNING', runs=[])
     destination = WORK/'named-units.json'
     for label, candidate in [('V2', baseline), ('V3', dll)]:
@@ -33,20 +37,23 @@ def names(dll, baseline):
         code, records = v2.run.main(command)
         for record in records:
             directory = Path(record['run_dir'])
-            keys = [json.loads(line) for line in (directory/'v3-lookups.jsonl').read_text().splitlines()]
+            keys = [json.loads(line) for line in (directory/'v3-lookups.jsonl').read_text(errors='surrogateescape').splitlines()]
             created = [line for line in (directory/'host.log').read_text(errors='replace').splitlines()
                        if 'V3_NAMED_UNIT ' in line]
+            unit_names = [line.split(' key=', 1)[1] for line in created]
             row = dict(profile=label, command=command, pid=record['pid'], run_dir=str(directory),
                 exit_code=record['exit_code'], execution=record['execution'],
                 truncated=sum(k.startswith('XT_KEY_') for k in keys), lookups=len(keys),
                 merchant_lookups=sum(k.startswith(('TXT_KEY_MERCHANT_OF_VENICE_', 'XT_KEY_MERCHANT_OF_VENICE_')) for k in keys),
-                created=created, dll=v2.run.file_info(candidate), trace=v2.run.file_info(directory/'v3-lookups.jsonl'))
+                created=created, empty_names=unit_names.count(''), invalid_names=[n for n in unit_names if n not in valid_names],
+                repeatability=record['repeatability']['status'],
+                dll=v2.run.file_info(candidate), trace=v2.run.file_info(directory/'v3-lookups.jsonl'))
             report['runs'].append(row)
             v2.write(destination, report)
             assert record['execution']['status'] == 'PASS' and len(created) == 3, row
-            assert row['merchant_lookups'] >= 9, row
+            assert row['lookups'] > 0, row
             if label == 'V3':
-                assert row['truncated'] == 0, row
+                assert row['truncated'] == 0 and not row['invalid_names'] and row['merchant_lookups'] >= 9, row
         # No pin exists for this new fixture; raw whole-state equality is not a name-test condition.
         assert len(records) == 3 and len({r['pid'] for r in records}) == 3
         report[label] = dict(truncated=sum(r['truncated'] for r in report['runs'] if r['profile']==label),

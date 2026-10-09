@@ -24,10 +24,10 @@ GameEvents.PlayerDoTurn.Add(function(player)
     prepared = true
     for i = 1, 3 do
         local unit = assert(Players[0]:InitUnit(GameInfoTypes.UNIT_VENETIAN_MERCHANT, 3+i, 3))
-        assert(unit:GetNameNoDesc() ~= "", "named merchant has no name")
+        -- The unfixed DLL can lose the whole name; record it and let the V3 runner reject it.
         for lookup = 1, 3 do
             assert(unit:GetName() ~= "", "name localization returned empty")
         end
-        print("V3_NAMED_UNIT " .. unit:GetID() .. " " .. unit:GetNameNoDesc())
+        print("V3_NAMED_UNIT " .. unit:GetID() .. " key=" .. unit:GetNameNoDesc())
     end
 end)
