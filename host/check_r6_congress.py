@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--host', required=True)
     parser.add_argument('--runtime', required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--repeal', action='store_true', help='Require an observed legal repeal in a prepared native scenario')
     args = parser.parse_args()
     out = args.out.resolve(); out.mkdir(parents=True)
     (out/'agent-inputs').mkdir()
@@ -65,9 +66,10 @@ def main():
                 league = obs['choices']['congress'][0]
                 legal = league['options']; assert legal, 'No legal native proposals'
                 # NONE resolutions have no choice list in the getter but remain legal proposals in the real UI.
-                option = next(o for o in legal if o['enact'] and o['choice']==-1)
+                option = next(o for o in legal if (not o['enact'] if args.repeal else o['enact'] and o['choice']==-1))
                 report['selected'] = option
-                action('league_enact', resolution=option['id'], choice=option['choice'])
+                if args.repeal: action('league_repeal', resolution=option['id'])
+                else: action('league_enact', resolution=option['id'], choice=option['choice'])
                 assert obs['choices']['congress'][0]['remaining'] == league['remaining'] - 1
                 report['after_proposal'] = obs
                 assert obs['mandatory']['blocking_type'] != 20

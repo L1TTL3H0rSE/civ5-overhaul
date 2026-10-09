@@ -1,4 +1,20 @@
-# R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
+# R6 — PARTIAL (2026-10-09, codex/R6 from 8e45df3)
+
+The requested >=30-turn B1 acceptance is not met: two identical fresh-process
+journals stop at mandatory promotion on turn 14. Only the authorized event rule was
+added. All six historical scenarios pass in the final run (46 gated x86 processes;
+2 test methods, no skips). Full stand discovery: 90 PASS / 34 gated skips in that
+invocation; the required native paths are exercised separately. All 31 play tests,
+Rust 4 unit + 94 protocol tests, big-game/pins 12, and native B3 frozen-state 7 pass.
+The standard and explicit 43-civ profiles were fully rebuilt (173 TUs each), followed
+by final host/header rebuilds after the Congress option-list correction.
+
+The unchanged `stand.bench.test_llm_native` fault test is FAIL: it assumes a settler
+moving onto a warrior must refuse. Native civilian/combat stacking is legal on this
+merged profile, including the frozen Commit-0 control. The successful move changes
+the state expected by its later canned commands. No historical assertion, fixture,
+pin or native stacking behavior was changed to make that test green. The separate
+B3 frozen-state test passes and makes no game commands or real provider calls.
 
 Diplomacy state 28: PASS for both real friendship answers. At R5 tiny-map turn 52
 the human is already inactive; the new pending sub-dialog preserves the enclosing
@@ -7,6 +23,9 @@ after the answer. Native `IsDoF` values are 0/0→1/1 for accept, 0/0→0/0 for 
 Both complete turn 53, refuse premature close without changing either observation,
 then accept skip and save with host exit 0 and full fog audit PASS. This is a DiploUI
 state, not blocking type 28, and this reproduced R5 state is not the Austria load.
+Both answers also pass after loading a turn-49 v1 checkpoint; both resulting
+friendship saves have been loaded in fresh processes. Budget exhaustion while a
+dialog is pending remains a bounded-bench limitation; it is not a clean-save path.
 
 Congress type 20: PASS for the requested decision boundary. The reproduced R5
 Industrial-start state at turn 253 offers real legal proposals, including resolutions
@@ -14,7 +33,10 @@ whose native proposer decision is `NONE` (`CHOICE_NONE=-1`). Enact resolution 5,
 choice -1 consumes one proposal and clears the blocker through the native net handler.
 The earlier sanction-only observation omitted those choices; its execution check
 passed but it was not a complete option-list qualification. The corrected native run
-includes them and passes. A successful repeal on an eligible active resolution is NOT RUN.
+includes them and passes. A separate controlled native scenario enacts Global Peace
+Accords through `Game.DoEnactResolution`, then exposes its real legal repeal option.
+`league_repeal 1`, subsequent skip, save, fog audit and clean exit pass. This tests the
+repeal boundary, not an organically completed Congress voting cycle.
 The next skip, v1 save, both-viewer fog audit and host exit 0 pass. The exploratory
 next turn separately exposed diplomacy state 12; it remains unsupported. This R5
 Congress state belongs to a new Industrial scenario, not the loaded Austria copy.
@@ -67,6 +89,9 @@ before each x86 launch. The first Austria attempt lacked its copied input and wa
 before engine startup; the separate repeat uses verified SHA256 `664f4120…67020d`.
 Measured commands, hashes, results and remaining work: [R6 evidence](../stand/evidence/r6-loaded-play.json)
 and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provider calls.
+An early read-only history query on the reference partial clone attempted an implicit
+Git promisor fetch; DNS failed and nothing downloaded. Subsequent history reads use
+`GIT_NO_LAZY_FETCH=1`. Protected source/fixture/pin/policy files remain unchanged.
 
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 

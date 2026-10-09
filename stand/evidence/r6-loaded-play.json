@@ -3519,7 +3519,175 @@
         "qualification": "Execution PASS; option list incomplete before CHOICE_NONE fix"
       },
       "choice_none": "Real RESOLUTION_DECISION_NONE -> CHOICE_NONE=-1, then native CanProposeEnact; not a default for unknown decisions",
-      "legal_repeal": "NOT RUN; no eligible active repeal state measured"
+      "legal_repeal": {
+        "status": "PASS",
+        "scope": "Controlled native active resolution, not an organic voting cycle",
+        "setup": "When native CanPropose(0) first becomes true: Game.DoEnactResolution(GameInfoTypes.RESOLUTION_STANDING_ARMY_TAX,-1,0); getter/cache outputs are not assigned",
+        "selected": {
+          "choice": -1,
+          "choice_text": "",
+          "description": "Global Peace Accords",
+          "enact": false,
+          "help": "Unit maintenance costs are raised by 25% [ICON_GOLD] Gold. 2.0x [ICON_VICTORY_DOMINATION] Warmonger penalties for capturing cities and declaring war, and 0.5x [ICON_VICTORY_DOMINATION] Warmonger scores decay.[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+          "id": 1,
+          "type": "RESOLUTION_STANDING_ARMY_TAX"
+        },
+        "before": [
+          {
+            "can_propose": true,
+            "id": 0,
+            "options": [
+              {
+                "choice": 1,
+                "choice_text": "Greece",
+                "description": "Sanction: Greece",
+                "enact": true,
+                "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 3,
+                "type": "RESOLUTION_PLAYER_EMBARGO"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Scholars In Residence",
+                "enact": true,
+                "help": "Civilizations have -20% [ICON_RESEARCH] Technology cost for Technologies already discovered by another Civilization. Additional -2% for every City-State Ally, up to -50%.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 6,
+                "type": "RESOLUTION_MEMBER_DISCOVERED_TECH_DISCOUNT"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Cultural Heritage Sites",
+                "enact": true,
+                "help": "Each World Wonder provides +2 [ICON_CULTURE] Culture to its city, and each Great Work provides +1 [ICON_RESEARCH] Science to its city.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 10,
+                "type": "RESOLUTION_CULTURAL_HERITAGE_SITES"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Natural Heritage Sites",
+                "enact": true,
+                "help": "Each Natural Wonder provides +2 to all Yields when worked.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 11,
+                "type": "RESOLUTION_NATURAL_HERITAGE_SITES"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Endowment for the Arts",
+                "enact": true,
+                "help": "Increases up to 33% generation of Great Writers, Artists, and Musicians. Decreases up to 33% generation of Great Scientists, Engineers, and Merchants.[NEWLINE][NEWLINE]Civilizations with Scores from Policies and Great Works [COLOR_POSITIVE_TEXT]below the global median[ENDCOLOR] will receive a boost to [ICON_PRODUCTION] Production and [ICON_CULTURE] Culture up to 33%.[NEWLINE][NEWLINE]Details: The boosts are proportional to the difference between the score of the Civilization and the leader.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_FADING_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 15,
+                "type": "RESOLUTION_ARTS_FUNDING"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "World Science Initiative",
+                "enact": true,
+                "help": "Increases up to 33% generation of Great Scientists, Engineers, and Merchants. Decreases up to 33% generation of Great Writers, Artists, and Musicians.[NEWLINE][NEWLINE]Civilizations with Scores from Technologies and Future Tech [COLOR_POSITIVE_TEXT]below the global median[ENDCOLOR] will receive a boost to [ICON_FOOD] Food and [ICON_RESEARCH] Science up to 33%.[NEWLINE][NEWLINE]Details: The boosts are proportional to the difference between the score of the Civilization and the leader.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_FADING_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 16,
+                "type": "RESOLUTION_SCIENCES_FUNDING"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Treasure Fleet",
+                "enact": true,
+                "help": "Begins the Treasure Fleet project. Once underway, Civilizations can contribute [ICON_PRODUCTION] Production towards its completion by selecting it in the city production list. When complete, Civilizations receive bonuses based on how much they contributed.[NEWLINE][NEWLINE][ICON_TROPHY_GOLD]: Grand Canal wonder appears in [ICON_CAPITAL] Capital. (Receive 1 [COLOR_POSITIVE_TEXT]Additional[ENDCOLOR] [ICON_INTERNATIONAL_TRADE] Trade Route. Grants all Naval Units except Submarines and Carriers the [COLOR_POSITIVE_TEXT]Treasure Fleet[ENDCOLOR] Promotion, which grants +10% [ICON_STRENGTH] Combat Strength when attacking, +1 [ICON_VISION] Sight, and the ability to heal [COLOR_POSITIVE_TEXT]Outside of Friendly Territory[ENDCOLOR].)[NEWLINE][ICON_TROPHY_SILVER]: Receive a free Great Admiral and 3 of your military units will be maintenance-free.[NEWLINE][ICON_TROPHY_BRONZE]: Receive one Frigate. 300 points towards next [ICON_GOLDEN_AGE] Golden Age.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 27,
+                "type": "RESOLUTION_TREASURE_FLEET"
+              },
+              {
+                "choice": -1,
+                "choice_text": "",
+                "description": "Global Peace Accords",
+                "enact": false,
+                "help": "Unit maintenance costs are raised by 25% [ICON_GOLD] Gold. 2.0x [ICON_VICTORY_DOMINATION] Warmonger penalties for capturing cities and declaring war, and 0.5x [ICON_VICTORY_DOMINATION] Warmonger scores decay.[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 1,
+                "type": "RESOLUTION_STANDING_ARMY_TAX"
+              }
+            ],
+            "remaining": 1
+          }
+        ],
+        "after": [
+          {
+            "can_propose": false,
+            "id": 0,
+            "options": [],
+            "remaining": 0
+          }
+        ],
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+          "session",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\repeal-bin\\civ5host64.exe",
+          "--interactive",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1",
+          "--timeout-ms",
+          "3600000",
+          "--",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\repeal-bin\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1\\localization.db",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\repeal-bin",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1\\tiny_map.lua",
+          "--seed",
+          "12345",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--intro-greeting",
+          "close",
+          "--command",
+          "none",
+          "--save-out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+        ],
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 36876,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "audit": "PASS",
+        "save": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-repeal-native\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "50556b76f0147b3e431d67bf3dfe27262ee26ef06f5866ec21c6918f0522d3e0",
+          "size": 158244,
+          "mtime_utc": "2026-10-09T17:03:17.159329+00:00"
+        },
+        "checks": {
+          "path": "host/work/r6/congress-repeal-native/checks.json",
+          "sha256": "e7737efc712c198429ddc24684863ef47142870e44513df5be114be79398c17a"
+        },
+        "build_script": {
+          "path": "host/work/r6/build_repeal.py",
+          "sha256": "e74384620bdca693f08afea6056d8f2d57dc0ca5f4238d5c6478b67ba2749a81"
+        }
+      },
+      "option_count": 9
     },
     "diplomacy": {
       "status": "PASS",
@@ -5845,6 +6013,273 @@
       },
       "frozen_failed_profile": "host/out/r6-b3-failed-profile",
       "private_corrected_fault": "PENDING diagnostic only; does not supersede the unchanged historical FAIL"
+    },
+    "b3_frozen_state": {
+      "status": "PASS",
+      "tests": 7,
+      "not_run": 0,
+      "scope": "Unchanged stand.bench.test_probe including native x64 v1 load/audit/close and loopback HTTP samples only; no commands dispatched",
+      "native": {
+        "actual_provider_spend_usd": 0,
+        "probe": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\bench\\probes\\b3-native-149c5fcc",
+        "real_models": "NOT RUN",
+        "result": {
+          "end_reason": "samples_complete",
+          "engine_commands_dispatched": 0,
+          "max_usd": "1.000000000000",
+          "models": {
+            "claude-haiku-5-5": {
+              "agreement": 1.0,
+              "commands": [
+                {
+                  "command": {
+                    "params": {},
+                    "type": "skip",
+                    "unit": 1001
+                  },
+                  "count": 3
+                }
+              ],
+              "distinct_commands": 1,
+              "effort": "medium",
+              "final_score": {
+                "cities": 0,
+                "known_techs": 1,
+                "own_units": 3,
+                "total_pop": 0,
+                "turn": 0
+              },
+              "input_billing": {
+                "cache_read": {
+                  "token_share": 0.2,
+                  "tokens": 900,
+                  "usd": "0.000009000000",
+                  "usd_share": 0.0234375
+                },
+                "cache_write": {
+                  "token_share": 0.13333333333333333,
+                  "tokens": 600,
+                  "usd": "0.000075000000",
+                  "usd_share": 0.1953125
+                },
+                "plain": {
+                  "token_share": 0.6666666666666666,
+                  "tokens": 3000,
+                  "usd": "0.000300000000",
+                  "usd_share": 0.78125
+                }
+              },
+              "invalid": 0,
+              "legality_rate": 1.0,
+              "max_latency_seconds": 0.011242,
+              "mean_latency_seconds": 0.010804,
+              "model": "claude-haiku-5-5",
+              "operating_point": {
+                "cache_mode": "system-explicit-ephemeral-5m",
+                "effort": "medium",
+                "history_steps": 4,
+                "max_tokens": 2048,
+                "prompt_version": "b3-v3",
+                "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+                "system_sha256": "b4ac4858be9ce2caea14911077c201546fdd6013e5f6b5fdace16b6610ed3db0"
+              },
+              "refusal_classes": {
+                "boundary": 0,
+                "model": 0,
+                "unclassified": 0
+              },
+              "refusal_reasons": {
+                "boundary": {},
+                "model": {},
+                "unclassified": {}
+              },
+              "refusals": 0,
+              "responses": 3,
+              "samples": 3,
+              "steps": 3,
+              "total_usd": "0.000504000000",
+              "usage_complete": true,
+              "usage_tokens": {
+                "cache_creation_input_tokens": 600,
+                "cache_read_input_tokens": 900,
+                "input_tokens": 3000,
+                "output_tokens": 240
+              }
+            }
+          },
+          "observation_sha256": "c914eba474507b9ec4d56ec3629ca0ed7da5c7340ba458ed7e5036a15c567d8a",
+          "prompt_version": "b3-v3",
+          "read_only": true,
+          "rendered_sha256": "0a3cc71363f1d21f96f56a3f554f5cd021d7469ac98a24407316134bbe39a0d5",
+          "samples": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1001
+              },
+              "latency_seconds": 0.011187,
+              "legal": true,
+              "model": "claude-haiku-5-5",
+              "observation_sha256": "c914eba474507b9ec4d56ec3629ca0ed7da5c7340ba458ed7e5036a15c567d8a",
+              "prompt_version": "b3-v3",
+              "reason": null,
+              "rendered_sha256": "0a3cc71363f1d21f96f56a3f554f5cd021d7469ac98a24407316134bbe39a0d5",
+              "request_body_sha256": "a061f5b307ea40e918c98827bccc5c5bf4a8c69b68f2c987ca3e87ee73c99b5f",
+              "response_received": true,
+              "sample": 1,
+              "usage": {
+                "cache_creation_input_tokens": 200,
+                "cache_read_input_tokens": 300,
+                "input_tokens": 1000,
+                "output_tokens": 80
+              },
+              "usd": "0.000168000000",
+              "why": "canned local test"
+            },
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1001
+              },
+              "latency_seconds": 0.011242,
+              "legal": true,
+              "model": "claude-haiku-5-5",
+              "observation_sha256": "c914eba474507b9ec4d56ec3629ca0ed7da5c7340ba458ed7e5036a15c567d8a",
+              "prompt_version": "b3-v3",
+              "reason": null,
+              "rendered_sha256": "0a3cc71363f1d21f96f56a3f554f5cd021d7469ac98a24407316134bbe39a0d5",
+              "request_body_sha256": "a061f5b307ea40e918c98827bccc5c5bf4a8c69b68f2c987ca3e87ee73c99b5f",
+              "response_received": true,
+              "sample": 2,
+              "usage": {
+                "cache_creation_input_tokens": 200,
+                "cache_read_input_tokens": 300,
+                "input_tokens": 1000,
+                "output_tokens": 80
+              },
+              "usd": "0.000168000000",
+              "why": "canned local test"
+            },
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1001
+              },
+              "latency_seconds": 0.009983,
+              "legal": true,
+              "model": "claude-haiku-5-5",
+              "observation_sha256": "c914eba474507b9ec4d56ec3629ca0ed7da5c7340ba458ed7e5036a15c567d8a",
+              "prompt_version": "b3-v3",
+              "reason": null,
+              "rendered_sha256": "0a3cc71363f1d21f96f56a3f554f5cd021d7469ac98a24407316134bbe39a0d5",
+              "request_body_sha256": "a061f5b307ea40e918c98827bccc5c5bf4a8c69b68f2c987ca3e87ee73c99b5f",
+              "response_received": true,
+              "sample": 3,
+              "usage": {
+                "cache_creation_input_tokens": 200,
+                "cache_read_input_tokens": 300,
+                "input_tokens": 1000,
+                "output_tokens": 80
+              },
+              "usd": "0.000168000000",
+              "why": "canned local test"
+            }
+          ],
+          "samples_per_model": 3,
+          "source": {
+            "environment": "state-load/environment.json",
+            "kind": "save_v1",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\b3\\frozen.c5rt",
+            "sha256": "5a8c05690f498ff3457fff6a1579a1ff51d9625925f4eeaaf4be5acd8af27747"
+          },
+          "status": "PASS",
+          "system_sha256": "b4ac4858be9ce2caea14911077c201546fdd6013e5f6b5fdace16b6610ed3db0",
+          "total_usd": "0.000504000000",
+          "version": 1
+        },
+        "source_sha256": "5a8c05690f498ff3457fff6a1579a1ff51d9625925f4eeaaf4be5acd8af27747",
+        "status": "PASS"
+      },
+      "log": "host/work/r6/final-b3-frozen.log"
     }
+  },
+  "final_profiles": [
+    {
+      "path": "host/out/x64",
+      "files": [
+        {
+          "path": "host/out/x64/civ5host64.exe",
+          "size": 941056,
+          "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f"
+        },
+        {
+          "path": "host/out/x64/CvGameCore_Expansion2.dll",
+          "size": 17257984,
+          "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6"
+        },
+        {
+          "path": "host/out/x64/r1_lua.dll",
+          "size": 126464,
+          "sha256": "d943c9456191d6c4d76dc961a148b6c7cb20774698b5d517f498b6c042103cae"
+        },
+        {
+          "path": "host/out/x64/r1_sqlite.dll",
+          "size": 477184,
+          "sha256": "2843b493a5d99ecbdccccb1ae2d18db668b39b1f17c802f445809702316c9c0d"
+        },
+        {
+          "path": "host/out/x64/zlib1.dll",
+          "size": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "path": "host/out/x64/build.json",
+          "size": 89359,
+          "sha256": "2d49606acc09035c97f21fecd29aba1557a3a1b1417288fc769f53448a09540a"
+        }
+      ]
+    },
+    {
+      "path": "host/out/x64-43",
+      "files": [
+        {
+          "path": "host/out/x64-43/civ5host64.exe",
+          "size": 941056,
+          "sha256": "d50621daba1a815d11bba0f94240c0942c2e2948d71e69fe3dbb08f447c38f35"
+        },
+        {
+          "path": "host/out/x64-43/CvGameCore_Expansion2.dll",
+          "size": 17257984,
+          "sha256": "f95309d39c01256e0e26c90c9c73176b0e22842c2fd738c9acad9c4f7a4d562a"
+        },
+        {
+          "path": "host/out/x64-43/r1_lua.dll",
+          "size": 126464,
+          "sha256": "abb07a22ea99f112aec9c2a9099508e4830842ca6400ca220b9d0688abac5a88"
+        },
+        {
+          "path": "host/out/x64-43/r1_sqlite.dll",
+          "size": 477184,
+          "sha256": "be8ec66f608b48871db26ae80bc3c7e948fb4bf950adf942bd09cdf39ff4953a"
+        },
+        {
+          "path": "host/out/x64-43/zlib1.dll",
+          "size": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "path": "host/out/x64-43/build.json",
+          "size": 89509,
+          "sha256": "205fb8dd6e008dc9cd997d620fda8c2a7463253bbf7c81dace4d73bf500740c8"
+        }
+      ]
+    }
+  ],
+  "runtime_profile": {
+    "path": "runtime/target/debug/civ5-runtime.exe",
+    "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76"
   }
 }

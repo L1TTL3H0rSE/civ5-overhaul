@@ -33,16 +33,22 @@ require `CanProposeEnact`; an empty list for any other decision is not replaced.
 `choices.congress` exposes the active league to its member: native `CanPropose`,
 remaining proposal count, and legal enact/repeal options with localized resolution,
 choice and help text. The audit retains the native legality flag for every candidate.
-`league_enact RESOLUTION_ID CHOICE_ID` and `league_repeal RESOLUTION_ID` use
+`league_enact RESOLUTION_ID CHOICE_ID` (database type ID) and
+`league_repeal RESOLUTION_ID` (active resolution's unique ID) use
 `ICvNetMessageHandler3::ResponseLeagueProposeEnact/Repeal`. Preflight checks native
 readiness and legality; native and Rust postconditions require exactly one proposal
 consumed. A zero remaining count is read explicitly, not inferred from absence.
 
 The reproduced R5 blocking type 20 is the separate Industrial-start scenario at
-turn 253, not the loaded Austria-labelled save. Selecting resolution 3 / choice 1
+turn 253, not the loaded Austria-labelled save. Selecting resolution 5 / choice -1
 clears it; next skip, fog audit, save and clean exit pass. A subsequent end_turn in
 the exploratory run encountered diplomacy state 12 (objection to the proposal),
 still unsupported. No automatic Congress decision rule was added to B1.
+Successful repeal is qualified in a separate native scenario: the public
+`Game.DoEnactResolution` API activates Global Peace Accords, the observation lists
+its legal active resolution ID 1, and the ordinary `league_repeal` command consumes
+one proposal. The next command, save and fog audit pass. The setup does not qualify
+an ordinary voting cycle.
 
 ## R6 player event choices
 
