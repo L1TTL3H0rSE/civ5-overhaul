@@ -2,16 +2,16 @@
 
 ## R4 Huge AI batch profile
 
-`python host/build_x64.py --vp C:/Dev/_Personal/_Mods/civ5-vp-x64 --major-civs 43`
+`python host/build_x64.py --vp host/work/r4/vp43 --major-civs 43`
 builds `host/out/x64-43/`, with the official `MOD_GLOBAL_MAX_MAJOR_CIVS=43` on host and DLL.
 `--major-civs 22` omits that define and isolates its objects/output in `x64-22/`.
 Omitting the option preserves the pre-existing `x64/` recipe (which already defined 43).
 The reference 22-civ source and all prior profiles are unchanged. The define changes major/minor
 array lengths (including serialized diplomacy arrays): mandate category 2, no cross-variant save promise.
 The measured R4 VP profile is isolated base `91fe5e6` plus the tracked patches listed below.
-The allowed shared tree later received external R5 commit `77be150`; it is not part of R4's cached
-173 VP objects. Rebuilding current shared HEAD produces a different profile. Evidence records the objects
-and their timestamps; do not revert another task's tree to reproduce a historical measurement.
+Iteration 2 reconstructs that profile under `host/work/r4/vp43`, from `91fe5e6` and the tracked patches,
+separate from the shared tree used by R5. The 173 VP object hashes remain equal to iteration 1.
+Do not build the R4 variant from the current shared HEAD or revert another task's tree.
 
 `host/fixtures/gen_big_map.py --db <assembled-VP-copy>` generates `big_43.lua` (seed 430020).
 The fixture declares 43 DB civilization/leader pairs, 20 DB minor types and 63 distinct land starts;
@@ -47,9 +47,21 @@ The reached localization row `TXT_KEY_NOTIFICATION_MINOR_LOST_FRIENDS_GENERIC` h
 The original x86 library returns an empty String for it, while a missing key returns the key itself.
 The x64 adapter implements that measured distinction; `localization_probe ... null_text` checks the
 reached row, synthetic NULL, empty and missing values, including argument pushes (category 2).
-The reached `IsModActivated(id)` query records the requested GUID and aborts on both architectures:
-the assembled DB does not contain the original loader's active-mod registry. Inferring an empty list
-or returning false would change notification visibility without measured input. No such fallback exists.
+`--mods <json>` supplies the activated registry explicitly on either architecture. The JSON has exactly
+`{"version":1,"mods":[{"id":"hyphenated-guid","version":1,"name":"Name"}],"dlc":["hyphenated-guid"]}`.
+GUID comparisons ignore hex case; duplicate GUIDs/keys, unknown fields, invalid GUIDs, nonpositive versions,
+more than 256 entries per list and files over 1 MiB are refused. Mod names support JSON string escapes.
+`IsModActivated` queries only `mods`; DLC membership is separate. Each answer is recorded in
+`mod_queries.jsonl`. Without the option, the reached query still records its GUID and aborts; no empty
+registry is inferred. An explicit empty `mods` list is a declared input. The stand copies and hashes the
+registry alongside the DB and fixture. Fixed experiments also require `environment.mods_sha256`;
+their pins retain and check that identity. V1 saves bind its SHA256 in the `mods` identity and reject a
+different or omitted registry on load. `r4_mods.json` and `r4-mod-registry.json` record the measured R4
+input and its derivation from the owner's cache, installed manifests, repository inventory and DB DLC rows.
+
+The `big-43` profile also accepts `--mode load --save <v1>` on x64. `--turns 5` advances five more rounds
+from the saved turn; turn samples use the actual restored turn. Creation requires all 63 nonbarbarian
+players alive; load permits legal eliminations but still requires AI majors and Huge dimensions.
 The separate R4 profile pins RNG/turn values and SHA256 of each of the nine semantic PATHS at every
 completed boundary; this establishes repeated-process regression, not original-client equivalence.
 

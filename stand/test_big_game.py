@@ -16,6 +16,24 @@ import run_big_game as r4
 
 
 class BigGameTests(unittest.TestCase):
+    def test_experiment_registry_requires_matching_declared_hash(self):
+        exp = json.loads((r4.ROOT/'stand/scenarios/tiny_map_move_turn.json').read_text())
+        exp['environment']['mods_sha256'] = 'a'*64
+        exp['environment']['dll_sha256'] = exp['environment']['db_sha256'] = exp['fixture']['sha256'] = 'a'*64
+        with patch.object(r4.stand, 'read_experiment', return_value=exp), \
+             patch.object(r4.stand.pins, 'read', return_value=None), \
+             patch.object(r4.stand.os.path, 'isfile', return_value=True), \
+             patch.object(r4.stand, 'sha256', return_value='a'*64):
+            r4.stand.prepare_experiment(r4.stand.parse(['--experiment','unused','--mods','registry']))
+            with self.assertRaisesRegex(r4.stand.Refused, 'supplied together'):
+                r4.stand.prepare_experiment(r4.stand.parse(['--experiment','unused']))
+            exp['environment']['mods_sha256'] = 'b'*64
+            with self.assertRaisesRegex(r4.stand.Refused, 'mods: input SHA256'):
+                r4.stand.prepare_experiment(r4.stand.parse(['--experiment','unused','--mods','registry']))
+            del exp['environment']['mods_sha256']
+            with self.assertRaisesRegex(r4.stand.Refused, 'supplied together'):
+                r4.stand.prepare_experiment(r4.stand.parse(['--experiment','unused','--mods','registry']))
+
     @unittest.skipUnless(os.name == 'nt', 'Windows preflight')
     def test_wrong_architecture_refuses_before_preparing_a_run(self):
         with patch.object(r4, 'is_x64', return_value=True), self.assertRaisesRegex(ValueError, 'PE architecture'):
@@ -72,6 +90,9 @@ class BigGameTests(unittest.TestCase):
         self.assertGreaterEqual(after['commit_peak'], after['private_bytes'])
         self.assertGreater(before['largest_free_block'], 0)
         self.assertEqual(len(buffer),16*1024*1024)
+        cpu = r4.cpu_times(-1)
+        self.assertGreater(cpu['system_total_s'], cpu['system_idle_s'])
+        self.assertGreater(cpu['process_cpu_s'], 0)
 
     def test_fixture(self):
         db = os.environ.get('CIV5_R4_DB')

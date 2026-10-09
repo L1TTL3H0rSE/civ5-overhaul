@@ -28,7 +28,7 @@ Windows ANSI filename encoding. The v1 envelope is:
 | `db_sha256`, `text_sha256` | Input gameplay/localization DB bytes, hashed **before** the engine opens or modifies them |
 | `fixture_sha256` | Original map or imported save bytes; preserved when loading and resaving v1 |
 | `rules` | `VP-5.4.6-43;dll-sha256=<hash>`; DLL hash includes the applied source fixes |
-| `mods` | `modded.db-sha256=<hash>;gameplay-lua=unsupported`; identity of the pinned assembled content, not a claimed Lua mod loader |
+| `mods` | `modded.db-sha256=<hash>;gameplay-lua=unsupported`, plus `;activated-registry-sha256=<hash>` when `--mods` is supplied; both assembled content and explicit loader input are bound, without claiming a Lua mod loader |
 | `checkpoint` | `final` |
 | `commands_path`, `commands_sha256` | Absolute command-journal reference and exact bytes at the checkpoint; no commands produces an empty journal |
 | `parent_save_sha256` | SHA256 of the entire loaded v1 save, or 64 zeroes for a new game/original import |

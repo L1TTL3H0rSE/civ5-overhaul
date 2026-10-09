@@ -17,6 +17,8 @@
 #include <algorithm>
 #include <fstream>
 #include <sstream>
+#include "mod_registry.h"
+static ModRegistry activatedMods;
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
 #define R1_ICV(name) r1_call(name);
@@ -27,14 +29,14 @@
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
 #ifdef CIV5_HOST_X64
-bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, std::string&);
+bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, const char*, std::string&);
 bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&);
 #endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 
 // ---- run state and result.json -------------------------------------------------------------------------------
 static const char* const kStages[] = { "init", "create", "load", "validate", "command", "turn", "snapshot", "teardown" };
-static const char* const kInputs[] = { "dll", "db", "text", "save", "map", "actions" };
+static const char* const kInputs[] = { "dll", "db", "text", "save", "map", "actions", "mods" };
 
 static struct Run {
     std::map<std::string, std::string> args;            // --key value
@@ -456,6 +458,19 @@ struct Engine : EngineStubs {
     void UninitGlobals() override { R1_ICV("engine.UninitGlobals") ++g.calls["engine.UninitGlobals"]; }
     bool IsModActivated(const char* id) override {
         std::string args = "[" + (id ? jstr(id) : std::string("null")) + "]";
+        if (activatedMods.supplied && id) {
+            try {
+                bool active = activatedMods.activated(id);
+                FILE* f = fopen((std::string(g.arg("out")) + "\\mod_queries.jsonl").c_str(), "a");
+                if (!f) throw std::runtime_error("cannot write mod query journal");
+                int wrote = fprintf(f, "{\"id\":%s,\"activated\":%s}\n", jstr(id).c_str(), active ? "true" : "false");
+                int closed = fclose(f);
+                if (wrote < 0 || closed) throw std::runtime_error("mod query journal write failed");
+                ++g.calls["engine.IsModActivated"];
+                R1_ICV("engine.IsModActivated")
+                return active;
+            } catch (const std::exception& e) { fail(e.what()); }
+        }
         ++g.unsupported["engine.IsModActivated"];
         fail("unsupported active-mod registry query: " + args);
 #ifdef CIV5_HOST_X64
@@ -863,7 +878,8 @@ static bool validate(ICvGameContext1* ctx, std::string& err) {
         }
         ICvPlayer1* barbarians = game->GetPlayer(BARBARIAN_PLAYER);
         bool barbariansAlive = barbarians->IsAlive(); barbarians->Destroy();
-        if (majors != 43 || humans || minors != 20 || !barbariansAlive || w != 128 || h != 80) {
+        bool newGame = !strcmp(g.arg("mode"), "new");
+        if (!majors || (newGame && (majors != 43 || minors != 20)) || humans || !barbariansAlive || w != 128 || h != 80) {
             err = "big-43 requires 43 AI majors, 20 minors, barbarians and a 128x80 map"; return false;
         }
     } else {
@@ -1043,7 +1059,7 @@ static int runHost(int argc, char** argv) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
-        bool known = key == "profile" || key == "turn-ack";
+        bool known = key == "profile" || key == "turn-ack" || key == "mods";
 #ifdef CIV5_HOST_X64
         known |= key == "fixture" || key == "save-out";
 #endif
@@ -1114,8 +1130,8 @@ static int runHost(int argc, char** argv) {
     if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
     bool big = !strcmp(g.arg("profile"), "big-43");
-    if (g.args.count("profile") && (!big || mode != "new" || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
-        return usage("profile big-43 requires batch new, command none, no actions/session/player observations");
+    if (g.args.count("profile") && (!big || (mode != "new" && mode != "load") || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+        return usage("profile big-43 requires batch new/load, command none, no actions/session/player observations");
     if (g.args.count("turn-ack") && (!big || strcmp(g.arg("turn-ack"), "stdio"))) return usage("turn-ack stdio requires big-43");
     if (command != "move" && command != "none") return usage("--command must be move or none");
     std::vector<Action> actions; std::string actionError;
@@ -1127,6 +1143,10 @@ static int runHost(int argc, char** argv) {
     if (strcmp(g.arg("intro-greeting", "reject"), "reject") && strcmp(g.arg("intro-greeting"), "close")) return usage("invalid intro-greeting policy");
     if (g.args.count("session") && (strcmp(g.arg("session"), "stdio") || mode == "init" || command != "none" ||
         turns || *g.arg("actions") || diag != "full")) return usage("session requires stdio, new/load, command none, full diagnostics and no actions/turns");
+    if (g.args.count("mods")) {
+        try { activatedMods.load(g.arg("mods")); }
+        catch (const std::exception& e) { return usage(e.what()); }
+    }
     writeResult();
 
     // ---- init
@@ -1152,7 +1172,7 @@ static int runHost(int argc, char** argv) {
         if (!length || length >= MAX_PATH) { stageEnd(false, "cannot identify loaded DLL for runtime save"); return 2; }
         // Hash the module the loader actually selected, before the engine can mutate its input databases.
         if (!prepareRuntimeSave(executable, loadedDLL, g.arg("db"), g.arg("text"),
-                                g.arg(mode == "load" ? "save" : "map"), error)) {
+                                g.arg(mode == "load" ? "save" : "map"), g.arg("mods"), error)) {
             stageEnd(false, error); return 2;
         }
     }
@@ -1268,7 +1288,7 @@ static int runHost(int argc, char** argv) {
     }
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, engine, err) && moveCommand(ctx, engine, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
-    if (go && big && !bigSample(ctx, 0, 0, err)) { fail(err); go = false; }
+    if (go && big && !bigSample(ctx, ctx->GetGame()->GetGameTurn(), 0, err)) { fail(err); go = false; }
     for (int t = 0; go && mode != "init" && t < turns; ++t) {
         stageBegin("turn");
         DWORD started = GetTickCount();

@@ -68,6 +68,19 @@ class Pins(unittest.TestCase):
         exp['actions'][1]['params']['name'] = 'renamed'
         self.assertEqual(pins.check(self.run, exp, self.pin), ['pinned checkpoints differ from the experiment checkpoints'])
 
+    def test_registry_identity_cannot_be_added_omitted_or_changed(self):
+        exp = copy.deepcopy(EXP)
+        exp['environment']['mods_sha256'] = 'a'*64
+        manifest = json.loads((self.run/'manifest.json').read_text())
+        manifest['inputs']['mods'] = {'source': {'sha256': 'a'*64}}
+        (self.run/'manifest.json').write_text(json.dumps(manifest))
+        pin = pins.make(self.run, exp, 'test')
+        self.assertEqual(pins.check(self.run, exp, pin), [])
+        for declared, expected in [(EXP, pin), (exp, self.pin)]:
+            self.assertTrue(any('mods_sha256' in p for p in pins.check(self.run, declared, expected)))
+        exp['environment']['mods_sha256'] = 'b'*64
+        self.assertTrue(any('mods_sha256' in p for p in pins.check(self.run, exp, pin)))
+
     def test_unobserved_values_cannot_be_pinned(self):
         state = snapshot(1, 120)
         del state['diagnostics']['work']

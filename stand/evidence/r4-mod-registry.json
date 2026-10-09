@@ -1,0 +1,170 @@
+{
+  "utc": "2026-10-09T11:03:39.987468+00:00",
+  "registry": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+    "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+    "bytes": 1665
+  },
+  "gameplay_db": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+    "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "bytes": 7582720
+  },
+  "cache_copy": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\Civ5ModsDatabase-iteration2.db",
+    "sha256": "e397c5634860adfc85f3be01a44ddc38d234b10406086868ee2513bf17633b77",
+    "bytes": 1286144
+  },
+  "inventory": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\mods\\ui-inventory.md",
+    "sha256": "b35f931e5128530dfba395f90c3ede18623d13b8ec3e9845de57f4e5eb9ede08",
+    "bytes": 7926
+  },
+  "installed_manifests": [
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\(1) Community Patch (v 151).modinfo",
+      "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff",
+      "bytes": 99240,
+      "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "name": "(1) Community Patch"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\(2) Vox Populi (v 17).modinfo",
+      "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0",
+      "bytes": 190256,
+      "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "name": "(2) Vox Populi"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f",
+      "bytes": 5606,
+      "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+      "version": 1,
+      "name": "(3a) VP - EUI Compatibility Files"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3b) 43 Civs Community Patch\\(3b) 43 Civs Community Patch (v 1).modinfo",
+      "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2",
+      "bytes": 1418,
+      "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+      "version": 1,
+      "name": "(3b) 43 Civs Community Patch"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\(4a) Squads for VP (v 1).modinfo",
+      "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339",
+      "bytes": 4158,
+      "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1,
+      "name": "(4a) Squads for VP"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(5) Modpack Maker for VP\\(5) Modpack Maker for VP (v 1).modinfo",
+      "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a",
+      "bytes": 3437,
+      "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1,
+      "name": "(5) Modpack Maker for VP"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\Gedemon's YnAEMP (v 25).modinfo",
+      "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8",
+      "bytes": 14307,
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "name": "Gedemon's YnAEMP"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\InfoAddict (v 22).modinfo",
+      "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b",
+      "bytes": 5225,
+      "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22,
+      "name": "InfoAddict"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Ingame Editor (v 39).modinfo",
+      "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a",
+      "bytes": 11430,
+      "id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "version": 39,
+      "name": "Ingame Editor"
+    },
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Yet not another map pack\\Yet (not) Another Earth Maps Pack (v 22).modinfo",
+      "sha256": "76bef2493e3cd99a937b382a1ef2d8c822e67f4858a85bd394a759cbb72fd842",
+      "bytes": 7448,
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 22,
+      "name": "Yet (not) Another Earth Maps Pack"
+    }
+  ],
+  "derivation": [
+    "Activated=1 from copied Civ5ModsDatabase.db; require Enabled=1 and unique installed modinfo matching GUID/version; modinfo supplies name.",
+    "Same eight active mod names/versions as repository mods/ui-inventory.md; installed does not itself imply activated.",
+    "DLC IDs are DownloadableContent WHERE IsActive=1 in the exact pinned modded.db; UUID formatting normalized.",
+    "Historical gameplay DB hash differs from the current cache gameplay DB: this is the owner-authorized registry input derived from the matching recorded installed set, not a claimed byte-identical historical cache snapshot."
+  ],
+  "mods": [
+    {
+      "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+      "version": 1,
+      "name": "(3a) VP - EUI Compatibility Files"
+    },
+    {
+      "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1,
+      "name": "(4a) Squads for VP"
+    },
+    {
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "name": "Gedemon's YnAEMP"
+    },
+    {
+      "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+      "version": 1,
+      "name": "(3b) 43 Civs Community Patch"
+    },
+    {
+      "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "name": "(2) Vox Populi"
+    },
+    {
+      "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22,
+      "name": "InfoAddict"
+    },
+    {
+      "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "name": "(1) Community Patch"
+    },
+    {
+      "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1,
+      "name": "(5) Modpack Maker for VP"
+    }
+  ],
+  "dlc": [
+    "0e3751a1-f840-4e1b-9706-519bf484e59d",
+    "112c22b2-5308-42b6-b734-171ccab3037b",
+    "293c1ee3-1176-44f6-ac1f-59663826de74",
+    "4255f5f7-d3ab-4e55-acee-4670082040ed",
+    "46eaeffc-7b1d-443d-bfc8-f825dfefb094",
+    "6da07636-4123-4018-b643-6575b4ec336b",
+    "7459ba32-5764-44ae-8e95-01ad0e0efd48",
+    "8871e748-29a4-4910-8c57-8c99e32d0167",
+    "b3030d39-c0d8-4bc7-91b1-7ad1caf585ab",
+    "b685d5de-7cca-4e75-81b4-2f60754e6330",
+    "bbb0d085-a0b1-4475-b007-3e549cf3adc3",
+    "ea67aed5-5859-4875-bf3a-360fe9e55d1b",
+    "ecf7c605-ba11-4cac-8d80-d71306aac471"
+  ],
+  "query_guid": "2968ab37-29a3-4de7-8b84-ece688231e40",
+  "query_present": false
+}

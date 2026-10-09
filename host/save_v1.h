@@ -55,7 +55,7 @@ static std::string saveFileHash(const char* path) {
 }
 
 bool prepareRuntimeSave(const char* executable, const char* dll, const char* db,
-                        const char* text, const char* fixture, std::string& error) {
+                        const char* text, const char* fixture, const char* mods, std::string& error) {
     try {
         runtimeSaveIdentity["runtime_version"] = "civ5-x64-save-v1";
         runtimeSaveIdentity["host_sha256"] = saveFileHash(executable);
@@ -80,6 +80,7 @@ bool prepareRuntimeSave(const char* executable, const char* dll, const char* db,
         runtimeSaveIdentity["runtime_sha256"] = saveBytesHash(bundle.data(), bundle.size());
         runtimeSaveIdentity["rules"] = "VP-5.4.6-43;dll-sha256=" + runtimeSaveIdentity["dll_sha256"];
         runtimeSaveIdentity["mods"] = "modded.db-sha256=" + runtimeSaveIdentity["db_sha256"] + ";gameplay-lua=unsupported";
+        if (*mods) runtimeSaveIdentity["mods"] += ";activated-registry-sha256=" + saveFileHash(mods);
         return true;
     } catch (const std::exception& e) { error = e.what(); return false; }
 }

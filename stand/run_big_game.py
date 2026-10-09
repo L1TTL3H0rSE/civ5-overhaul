@@ -63,6 +63,18 @@ def memory(handle, x86=False):
     return result
 
 
+def cpu_times(handle):
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    idle, system, user, created, ended, process_kernel, process_user = [ctypes.c_ulonglong() for _ in range(7)]
+    if not kernel.GetSystemTimes(ctypes.byref(idle), ctypes.byref(system), ctypes.byref(user)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if not kernel.GetProcessTimes(ctypes.c_void_p(handle), ctypes.byref(created), ctypes.byref(ended),
+                                  ctypes.byref(process_kernel), ctypes.byref(process_user)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return dict(system_idle_s=idle.value/1e7, system_total_s=(system.value+user.value)/1e7,
+                process_cpu_s=(process_kernel.value+process_user.value)/1e7)
+
+
 def semantic(snapshot):
     values = {p: snapdiff.get_path(snapshot, p) for p in pins.PATHS}
     if any(v is snapdiff.MISSING or v is None for v in values.values()):
@@ -85,15 +97,20 @@ def run(args):
         raise ValueError('measurement output must be new')
     if (ROOT/'stand/runs').resolve().drive.upper() != 'D:':
         raise ValueError('R4 runs require the existing D: junction')
-    a = stand.parse(['--scenario','new','--host',str(args.host),'--dll',str(args.dll),
-        '--db-source',str(args.db),'--text-source',str(args.text),'--map',str(args.fixture),
-        '--runs-dir',str(ROOT/'stand/runs'),'--turns',str(args.turns),'--seed','430020',
+    mode = 'load' if args.save else 'new'
+    a = stand.parse(['--scenario',mode,'--host',str(args.host),'--dll',str(args.dll),
+        '--db-source',str(args.db),'--text-source',str(args.text),
+        *(['--save',str(args.save)] if args.save else ['--map',str(args.fixture)]),
+        *(['--mods',str(args.mods)] if args.mods else []),
+        '--runs-dir',str(args.runs_dir),'--turns',str(args.turns),'--seed','430020',
         '--command','none','--repeat','1','--timeout','0'])
     a.experiment_data = None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S') + '-r4-' + args.label
     directory, cmd = stand.prepare_run(a, 1, stamp, stand.git_state(), stand.build_defines())
     directory = Path(directory)
     cmd += ['--profile','big-43','--turn-ack','stdio']
+    if args.save_out:
+        cmd += ['--save-out',str(directory/'checkpoint.c5rt')]
     manifest = json.loads((directory/'manifest.json').read_text())
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
                     summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
@@ -143,8 +160,13 @@ def run(args):
                         raise ValueError('sample turn and snapshot disagree')
                     measured = memory(proc._handle, args.x86)
                     item = dict(turn=int(turn), simulation_s=int(ms)/1000, wall_s=time.perf_counter()-started,
-                                rng=snapdiff.get_path(snapshot,'diagnostics.rng.sync'), **measured)
+                                rng=snapdiff.get_path(snapshot,'diagnostics.rng.sync'), **measured, **cpu_times(proc._handle))
                     item['turn_wall_s'] = item['wall_s'] - curve[-1]['wall_s'] if curve else None
+                    item['boundary_s'] = item['turn_wall_s']-item['simulation_s'] if curve else None
+                    if curve:
+                        total = item['system_total_s']-curve[-1]['system_total_s']
+                        item['machine_cpu_percent'] = 100*(1-(item['system_idle_s']-curve[-1]['system_idle_s'])/total) if total else None
+                        item['process_cpu_delta_s'] = item['process_cpu_s']-curve[-1]['process_cpu_s']
                     curve.append(item); paths[turn] = semantic(snapshot)
                     write(directory/'curve.json', curve)
                     write(directory/'paths.json', paths)
@@ -159,7 +181,7 @@ def run(args):
                 pass
         code = proc.wait(); reader.join(); proc.stdout.close()
     result = json.loads((directory/'result.json').read_text()) if (directory/'result.json').exists() else None
-    verdict, reasons = stand.judge(result, code, False, 'new', args.turns, 'none', run_dir=str(directory))
+    verdict, reasons = stand.judge(result, code, False, mode, args.turns, 'none', run_dir=str(directory))
     if sampler_error:
         verdict = 'INCONSISTENT'
         reasons.append('sampler failed: ' + sampler_error)
@@ -173,7 +195,8 @@ def run(args):
     records = samples + curve
     report = dict(run_dir=str(directory), pid=proc.pid, architecture='x86' if args.x86 else 'x64',
         exit_code=code, verdict=verdict, reasons=reasons, wall_s=time.perf_counter()-started,
-        turns_reached=max((r['turn'] for r in curve), default=0), curve=curve,
+        turns_reached=max((r['turn'] for r in curve), default=0),
+        completed_rounds=max(len(curve)-1,0), curve=curve,
         peak={k: max((r[k] for r in records), default=None) for k in
               ('working_set','private_bytes','commit','commit_peak','working_set_peak')},
         last_live_sample=samples[-1] if samples else None, unsupported=unsupported, result=result,
@@ -191,9 +214,20 @@ def main():
     p.add_argument('--host', type=Path, required=True); p.add_argument('--dll', type=Path, required=True)
     p.add_argument('--db', type=Path, required=True); p.add_argument('--text', type=Path, required=True)
     p.add_argument('--fixture', type=Path, default=ROOT/'host/fixtures/big_43.lua')
+    p.add_argument('--mods', type=Path)
+    p.add_argument('--save', type=Path, help='resume an x64 v1 big-43 save')
+    p.add_argument('--save-out', action='store_true', help='write checkpoint.c5rt at the final boundary')
+    p.add_argument('--runs-dir', type=Path, default=ROOT/'stand/runs')
     p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')
     args = p.parse_args()
+    if not args.runs_dir.resolve().is_relative_to((ROOT/'stand/runs').resolve()):
+        p.error('R4 run directories must stay under the existing D: runs junction')
+    if args.x86 and (args.save or args.save_out):
+        p.error('v1 saves require x64')
+    for key in ('mods','save'):
+        if getattr(args,key):
+            setattr(args,key,getattr(args,key).resolve())
     for key in ('host','dll','db','text','fixture','output'):
         setattr(args,key,getattr(args,key).resolve())
     if args.turns < 1:
