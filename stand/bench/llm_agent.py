@@ -182,7 +182,8 @@ def system_prompt():
         '2 production, 3 or 8 a unit with moves left needs an order (move or skip), 7 stacked units must separate, '
         '9 promotion, 6 free tech, 11 free policy; otherwise resolve the listed choices. '
         'Answer with one command object and a short "why" (at most 200 characters; the output format is '
-        'enforced by the API). Command meanings (literal -1 for non-unit commands):\n' +
+        'enforced by the API). You may add "plan", a note to yourself of at most 300 characters, '
+        'which will be shown after the next observation. Command meanings (literal -1 for non-unit commands):\n' +
         json.dumps(agent.COMMANDS, sort_keys=True))
 
 
@@ -196,7 +197,8 @@ def command_schema():
             params=dict(type='object', properties={k: param(v) for k, v in c['params'].items()},
                         required=sorted(c['params']), additionalProperties=False)),
         required=['type', 'unit', 'params'], additionalProperties=False) for c in agent.COMMANDS]
-    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'}),
+    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'},
+                plan={'type': 'string', 'description': 'Optional note for the next step, at most 300 characters.'}),
                 required=['command', 'why'], additionalProperties=False)
 
 
@@ -222,10 +224,13 @@ def extract_json(text):
 def parse_response(text, obs):
     from . import agent
     value = extract_json(text)
-    if not isinstance(value, dict) or set(value) != {'command', 'why'}:
-        raise ValueError('expected exactly command and why')
+    if not isinstance(value, dict) or not {'command', 'why'} <= value.keys() or value.keys() - {'command', 'why', 'plan'}:
+        raise ValueError('expected command, why and optional plan')
     if not isinstance(value['why'], str) or len(value['why']) > 200:
         raise ValueError('why must be text of at most 200 characters')
+    if not isinstance(value.get('plan', ''), str):
+        raise ValueError('plan must be text')
+    value['plan'] = value.get('plan', '')[:300]
     command = value['command']
     if not isinstance(command, dict) or set(command) != {'type', 'unit', 'params'}:
         raise ValueError('command must contain exactly type, unit, params')
@@ -321,6 +326,7 @@ class Session:
         (self.out / 'llm').mkdir()
         self.save('llm/config.json', encoded(self.config))
         self.history, self.previous, self.refused = [], None, set()
+        self.plan = ''
         self.total = Decimal(0)
         self.usage = dict.fromkeys(TOKEN_KEYS, 0)
         self.usage_complete = True
@@ -382,7 +388,10 @@ class Session:
         error = None
         for attempt in range(2 if retry_invalid else 1):
             index = self.steps + 1
-            current = view + '\nPrevious command result: ' + json.dumps(self.previous, sort_keys=True)
+            current = view
+            if self.plan:
+                current += '\nYour plan: ' + self.plan
+            current += '\nPrevious command result: ' + json.dumps(self.previous, sort_keys=True)
             if error:
                 current += '\nValidation error: ' + error + '\nReturn one corrected JSON object.'
             user = dict(role='user', content=current)
@@ -396,7 +405,7 @@ class Session:
             row = dict(step=index, turn=obs['turn'], observation=dict(path=obs_path.relative_to(self.out).as_posix(),
                 sha256=digest(obs_path.read_bytes())), agent_input_sha256=digest(payload),
                 request_body_sha256=digest(encoded(body)), request=f'llm/{index:04d}-message-request.json',
-                model_response=None, parsed_command=None, why=None, command=None, host_result=None, next_observation=None,
+                model_response=None, parsed_command=None, why=None, plan='', command=None, host_result=None, next_observation=None,
                 usage=dict.fromkeys(TOKEN_KEYS, 0), usd=usd(Decimal(0)), latency_seconds=0.0, validation_error=None)
             # Retain the exact intended body even when the preflight prevents generation.
             self.save(row['request'], encoded(body))
@@ -454,9 +463,12 @@ class Session:
                 parsed = extract_json(row['model_response'])
                 row['parsed_command'] = parsed.get('command') if isinstance(parsed, dict) else None
                 row['why'] = parsed.get('why') if isinstance(parsed, dict) and isinstance(parsed.get('why'), str) else None
+                row['plan'] = parsed['plan'][:300] if isinstance(parsed, dict) and isinstance(parsed.get('plan'), str) else ''
                 response = parse_response(row['model_response'], obs)
                 if (digest(payload), encoded(response['command'])) in self.refused:
                     raise ValueError('same refused command and unchanged observation')
+                self.plan = response['plan']
+                self.history[-1][1]['content'] = encoded(response).decode('utf-8')
                 return response, row, None, None
             except (ValueError, TypeError) as failure:
                 # Validation messages contain no response snippets or private state.

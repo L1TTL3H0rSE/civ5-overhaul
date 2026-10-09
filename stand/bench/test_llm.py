@@ -233,6 +233,28 @@ class B2Tests(unittest.TestCase):
         self.assertAlmostEqual(sum(b['usd_share'] for b in billing.values()), 1)
         self.assertEqual(llm.input_billing(dict.fromkeys(llm.TOKEN_KEYS, 0), llm.prices()['models']['claude-haiku-5-5'])['plain']['token_share'], 0)
 
+    def test_plan_round_trip_absence_and_truncation_keep_static_prefix_and_k(self):
+        replies = [json.dumps(dict(json.loads(response()), plan=plan)) for plan in ('Scout east', '\u03bb' * 350)]
+        replies += [response('research', tech='TECH_POTTERY'), response()]
+        _, out, result, requests = self.run_fake('plans', [(200, message(t)) for t in replies])
+        self.assertEqual(result['invalid'], 0)
+        rows = [json.loads(line) for line in (out / 'steps.jsonl').read_bytes().splitlines()]
+        self.assertEqual([r['plan'] for r in rows], ['Scout east', '\u03bb' * 300, '', ''])
+        bodies = [json.loads(raw) for path, raw in requests if path == '/v1/messages']
+        self.assertNotIn('Your plan:', bodies[0]['messages'][-1]['content'])
+        self.assertIn('Your plan: Scout east', bodies[1]['messages'][-1]['content'])
+        self.assertIn('Your plan: ' + '\u03bb' * 300, bodies[2]['messages'][-1]['content'])
+        self.assertNotIn('\u03bb' * 301, json.dumps(bodies[2]['messages'], ensure_ascii=False))
+        self.assertNotIn('Your plan:', bodies[3]['messages'][-1]['content'])
+        self.assertEqual(len({llm.encoded(b['system']) for b in bodies}), 1)
+        self.assertEqual(llm.HISTORY, 4)
+        self.assertNotIn('plan', llm.command_schema()['required'])
+        self.assertEqual(llm.parse_response(response(), obs_v2())['plan'], '')
+        with patch.object(llm, 'call_http', side_effect=AssertionError('replay network')):
+            code, replay, _, _ = self.run_fake('plans-replay', replay=out)
+        self.assertEqual(code, 0)
+        self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
+
     def test_budget_after_paid_responses_includes_invalid_usage(self):
         reserve = llm.cost(dict(input_tokens=0, cache_creation_input_tokens=1500, cache_read_input_tokens=0,
                                 output_tokens=2048), llm.prices()['models']['claude-haiku-5-5'])

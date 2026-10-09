@@ -111,6 +111,7 @@ def run_probe(args):
             samples = []
             for sample in range(1, args.samples + 1):
                 session.history, session.previous, session.refused = [], None, set()
+                session.plan = ''
                 answer, row, reason, detail = session.choose(obs, path, retry_invalid=False)
                 if row is not None:
                     row['host_result'] = dict(status='not_dispatched', error=None)

@@ -47,7 +47,7 @@ class ProbeTests(unittest.TestCase):
 
     def test_independent_samples_identical_bytes_and_local_table(self):
         canned = [(200, message(response()))] * 2 + [(200, message(response('research', tech='BAD')))]
-        canned += [(200, message(response('skip', 1001)))] * 3
+        canned += [(200, message(json.dumps(dict(json.loads(response('skip', 1001)), plan='Do not leak to the next sample'))))] * 3
         code, result, requests, pending = self.run_probe(canned)
         self.assertEqual((code, pending, result['engine_commands_dispatched']), (0, [], 0))
         self.assertEqual(result['observation_sha256'], llm.digest((self.source / 'obs.json').read_bytes()))
