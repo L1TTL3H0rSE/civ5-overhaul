@@ -59,6 +59,119 @@ V3 created no installed backup and changed no installed file.
 [upstream PR text](../mods/upstream/unit_name_lifetime.md). Exact commands and local commits:
 `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/V3/impl-status.md`.
 Ponytail self-review only; independent acceptance remains with Fable.
+# CL0 — headless preparation; original-client session NOT RUN (2026-10-09)
+
+CL0 measures the boundary needed for mandate decision 19. It builds **neither a proxy nor
+an own client**. The original game was not started or changed. The instrumented I386 DLL,
+headless controls and separate [Fable/Astra procedure](work/pipeline/CL0/game-session.md)
+are ready; **the architecture decision remains open until that game session**.
+[Combined evidence](../stand/evidence/cl0-client-surface.json) keeps all original-client
+fields explicitly `NOT RUN`. [Build receipt](../stand/evidence/cl0-build.json) and
+[headless surface](../stand/evidence/cl0-headless-surface.json) retain exact hashes/counts.
+
+| Fork | Measurements it depends on | Values available in CL0 | What the separate game session adds / decision |
+|---|---|---|---|
+| Original x86 client as renderer, proxy DLL forwarding to x64 core | Client address-space split and largest free block; core allocation volume; forward/reverse calls that cross the process boundary | Tiny headless PrivateUsage: x86 CL0 **198.832 MiB**, x64 R9 **105.660 MiB**. CL0 new/delete peak **77.041 MiB**. Ten turns exercise **180 external C++ entries / 90,395 calls**, **51 Lua bindings / 80,500 calls**, one export. These are baselines, not removable client memory or an IPC budget. | Five real-client memory maps, per-turn allocation/call reports, launcher lines, and the exact observed client-minus-host set. **Undecided**; IPC latency/payloads, callbacks, reentrancy and borrowed-pointer lifetimes still need qualification. |
+| Own client | Existing headless boundary coverage; extra UI calls and rendering/asset memory observed in the original client | Current reverse interface declarations: **432 = 110 implemented + 47 policy noops + 275 unsupported**; deprecated UI adds 148. Headless execution exists; renderer and full UI do not. | Measures the extra observed UI/API surface and assets/address space. **Undecided**; call counts cannot estimate the cost or completeness of an own renderer/UI. |
+| x64 build of the original client | Original client source and build chain | **Impossible in scope: no original-client source.** | Measurements do not supply source. No exe patch, CEG work, reconstruction or client build attempted. |
+
+## Memory baseline
+
+`client_memmap.py` uses only stdlib/ctypes: `VirtualQueryEx`, mapped filenames, process
+identity/architecture and `GetProcessMemoryInfo`. It never reads page contents or writes
+to a target. JSON preserves every region and per-module/path groups; a short table is
+printed to stderr. x64 Python covers `0x10000..0xffff0000` for x86, and the native full
+user range for x64. An incomplete walk is not PASS. The samples below are the same
+`tiny_map.lua`, seed 12345, new-game ready point at turn 0, without rendering or UI.
+All three sessions subsequently closed normally: exit 0 and `result.status = pass`.
+
+| MiB at sample | x86 V2 control | x86 CL0 r2 | x64 R9-fixed |
+|---|---:|---:|---:|
+| Committed IMAGE | 49.949 | 49.941 | 45.289 |
+| Of IMAGE: gamecore / exe | 19.535 / 0.836 | 20.211 / 0.836 | 17.125 / 0.922 |
+| Of IMAGE: system / other | 21.344 / 8.234 | 20.660 / 8.234 | 26.633 / 0.609 |
+| Committed MAPPED | 4.496 | 4.496 | 4.172 |
+| Committed PRIVATE | 186.590 | 187.773 | 103.477 |
+| Reserved address space | 2,110.469 | 2,110.098 | 4,182.203 |
+| Free address space | 1,744.371 | 1,743.566 | 134,213,392.734 |
+| Largest free block | 1,216.980 | 1,203.188 | 131,669,634.805 |
+| PrivateUsage | 197.289 | 198.832 | 105.660 |
+| WorkingSet / peak WorkingSet | 205.395 / 205.395 | 206.086 / 206.086 | 108.914 / 114.594 |
+| PeakPagefileUsage | 197.949 | 199.574 | 106.207 |
+
+All image module paths resolved; no D3D/driver image or named asset pack was observed in
+these headless samples. Unresolved mapped paths account for 3.238 MiB in each x86 sample
+and 3.059 MiB in x64; unknown is retained, not labelled as an asset. Unpacked assets can
+also be private memory. `PrivateUsage`, committed-region totals and working set are
+different accounting views; do not sum them.
+
+**The x86 host is not LARGEADDRESSAWARE:** its 2,048 MiB upper reservation beginning at
+`0x7fff0000` is unavailable address range, not client/core allocation. No executable flag
+was changed. x64 uses the R9 native replacement dependency profile, whereas x86 uses the
+original dependency DLLs. The memory difference is therefore not an isolated architecture
+effect, nor a projection for Europe 20-civ. The initial nine PATHS match between x86 CL0
+and x64. Raw maps, inputs, protocol and results are in `host/work/cl0/memory-32`,
+`memory-32-r2`, `memory-64`; hashes are in the combined evidence. x64 full adapter
+journaling is slow and this is not a speed benchmark.
+
+## Patch, build and gameplay control
+
+`vp_callsurface.patch` is **additional measurement-only instrumentation**, outside the
+unchanged nine production patches and apply order. The dedicated `civ5-vp-cl0` tree is
+V2 `fc377593` plus unchanged `vp_unit_name_lifetime.patch` (`b775e937`) plus instrumentation
+(`cef5fa8e`). No x86 port of the lifetime fix was needed. The patch applies cleanly on
+the prerequisite tree; the applied tree equals `a4247838f41e7bc807514db8e203227c50161850`.
+
+The catalog contains **1,104 C++ interface definitions, 3,471 Lua binding names, one
+export**, plus 406 separately labelled C++ helpers. Lua registrations share one forwarding
+macro/template, including nine explicit closures. C++ counts distinguish internal calls
+from calls whose return address is outside the gamecore. Wrappers disable inlining/tail
+calls to preserve that distinction. A static reverse inventory is the requested fallback;
+no counting vtable proxies were added. DatabaseUtility/NetMessageHandler are supplied by
+this DLL, not reverse interfaces. This source has no ICvLocalizationUtility vtable.
+[Methodology and limitations](cl0_callsurface.md) explain the source audit and allocation
+coverage. The sole unmatched `smtpHost` declaration has no implementation or public slot.
+
+Final DLL: `host/out/cl0/CvGameCore_Expansion2.dll`, **17,293,312 bytes**, I386, 43 civs,
+LLVM 19.1.7 Release, four build/LTO jobs. SHA256:
+`81e258bd9ce510a6910318b2491d92c211cf653cc93bdace71f390bed63e52dc`.
+Build ID: `cl0-fc377593-20261009-r2`. The 2,646-file input-hash inventory is
+`host/work/cl0/build-inputs.json`, SHA256
+`c5020afe194311661808ca8e96adf90102d0c25903639e3374dd655167d1f8e9`.
+It is an input superset, not a compiler include trace. The embedded Git marker says
+`Release-5.4.6-4-gb775e937 Dirty`; the receipt binds the exact measured tree subsequently
+committed as `cef5fa8e`. Bit-for-bit rebuild reproducibility is not claimed.
+
+Two V2 DLL processes (`07c7374c...`) and two final CL0 processes all pass the unchanged
+`tiny_map_city_five_turns` scenario. **All nine PATHS at all ten checkpoints agree across
+all four; all generated gameplay journal bytes agree.** No pins or guards were changed.
+This is the required bounded gameplay proof, not whole-state or original-client equivalence.
+The separate ten-turn surface uses the unchanged first 45 actions through `turn_10` of
+`tiny_map_policy_completion`: all markers 1–10, absolute turns 1–10, JSON/text pairs and
+shutdown report are present. C++ helpers have zero external calls. Counts include startup
+and shutdown; Lua includes map generation and gameplay scripts as well as any UI context.
+
+At ten-turn shutdown global new/delete records **325,028 allocations / 305,620 frees**,
+117,538,793 allocated bytes, 80,783,705 peak bytes and 5,973,228 live bytes. Wrapper heaps
+record 21,219 allocations, 130,164 peak bytes and zero live after their bulk destruction.
+Direct malloc/free is instrumented but **NOT EXERCISED** by this fixture. Cross-module
+frees, imported-library/aligned allocations and later CRT destruction limit interpretation;
+residual live is not a leak finding or total gamecore ownership. Static counters occupy
+398,776 bytes; report IO and instrumentation add overhead.
+
+Reports use the existing log manager: the game's `My Games/.../Logs` beside `CustomMods.log`,
+and directly in the headless `--out` directory. The filename carries build ID, PID, snapshot
+sequence, game turn and reason. Astra must keep all reports and five client memory samples;
+Fable installs and restores separately. The exact client-minus-host list is workload-specific.
+
+Retained failures: the initial undeclared new-handler helper compile error was fixed;
+r1's tail-call origin and bulk-free accounting errors were corrected and all required runs
+repeated on r2. A legacy auto-skip ten-turn attempt stopped at the existing human-turn guard
+on turn 8 (exit 2); it remains FAIL. The accepted run uses the existing explicit scenario,
+without changing the guard. Five focused Python checks pass. Every x86 launch used the
+shared slot plus `stand.pipeline.engines_running`, waiting for V3 when needed, never killing.
+No original-exe binary analysis, injection, settings/save/installed-game changes, downloads,
+push or merge. CL0/Ponytail self-review is not independent acceptance.
 
 # R9 name-key lifetime — DONE: measured cause, fix and bounded qualification (2026-10-09)
 
