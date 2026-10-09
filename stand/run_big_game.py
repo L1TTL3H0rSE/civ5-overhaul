@@ -101,6 +101,7 @@ def run(args):
     a = stand.parse(['--scenario',mode,'--host',str(args.host),'--dll',str(args.dll),
         '--db-source',str(args.db),'--text-source',str(args.text),
         *(['--save',str(args.save)] if args.save else ['--map',str(args.fixture)]),
+        *(['--post-load','water'] if args.save else []),
         *(['--mods',str(args.mods)] if args.mods else []),
         '--runs-dir',str(args.runs_dir),'--turns',str(args.turns),'--seed','430020',
         '--command','none','--repeat','1','--timeout','0'])

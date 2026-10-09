@@ -1,0 +1,1963 @@
+{
+  "status": "PARTIAL_CONTINUATION_DIFF",
+  "scope": "Pre-treasury-repair frozen i2l host/DLL; same native turn-100 save loaded by three existing post-load paths.",
+  "controls": {
+    "i2-legacy-reload": {
+      "run_dir": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1",
+      "pid": 32160,
+      "architecture": "x64",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "reasons": [],
+      "wall_s": 167.8761557000107,
+      "turns_reached": 105,
+      "completed_rounds": 5,
+      "curve": [
+        {
+          "turn": 100,
+          "simulation_s": 0.0,
+          "wall_s": 55.56751120003173,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 195383296,
+          "private_bytes": 190423040,
+          "commit": 190423040,
+          "commit_peak": 255213568,
+          "working_set_peak": 263127040,
+          "system_idle_s": 3435431.8125,
+          "system_total_s": 4288985.859375,
+          "process_cpu_s": 48.046875,
+          "turn_wall_s": null,
+          "boundary_s": null
+        },
+        {
+          "turn": 101,
+          "simulation_s": 14.515,
+          "wall_s": 78.31421670003328,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 305315840,
+          "private_bytes": 294760448,
+          "commit": 294760448,
+          "commit_peak": 326647808,
+          "working_set_peak": 332005376,
+          "system_idle_s": 3435516.625,
+          "system_total_s": 4289258.859375,
+          "process_cpu_s": 66.890625,
+          "turn_wall_s": 22.746705500001553,
+          "boundary_s": 8.231705500001553,
+          "machine_cpu_percent": 68.93315018315019,
+          "process_cpu_delta_s": 18.84375
+        },
+        {
+          "turn": 102,
+          "simulation_s": 12.922,
+          "wall_s": 98.84111430001212,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 309116928,
+          "private_bytes": 298741760,
+          "commit": 298741760,
+          "commit_peak": 327938048,
+          "working_set_peak": 335933440,
+          "system_idle_s": 3435614.8125,
+          "system_total_s": 4289505.046875,
+          "process_cpu_s": 84.65625,
+          "turn_wall_s": 20.526897599978838,
+          "boundary_s": 7.6048975999788375,
+          "machine_cpu_percent": 60.11678090886012,
+          "process_cpu_delta_s": 17.765625
+        },
+        {
+          "turn": 103,
+          "simulation_s": 12.141,
+          "wall_s": 118.49109480000334,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 310288384,
+          "private_bytes": 299356160,
+          "commit": 299356160,
+          "commit_peak": 342552576,
+          "working_set_peak": 350969856,
+          "system_idle_s": 3435720.703125,
+          "system_total_s": 4289740.921875,
+          "process_cpu_s": 101.84375,
+          "turn_wall_s": 19.649980499991216,
+          "boundary_s": 7.508980499991216,
+          "machine_cpu_percent": 55.10731319554849,
+          "process_cpu_delta_s": 17.1875
+        },
+        {
+          "turn": 104,
+          "simulation_s": 11.86,
+          "wall_s": 139.2575511999894,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 323350528,
+          "private_bytes": 312532992,
+          "commit": 312532992,
+          "commit_peak": 343367680,
+          "working_set_peak": 351801344,
+          "system_idle_s": 3435803.140625,
+          "system_total_s": 4289990.109375,
+          "process_cpu_s": 118.984375,
+          "turn_wall_s": 20.766456399986055,
+          "boundary_s": 8.906456399986055,
+          "machine_cpu_percent": 66.91748181590168,
+          "process_cpu_delta_s": 17.140625
+        },
+        {
+          "turn": 105,
+          "simulation_s": 13.235,
+          "wall_s": 160.2650299000088,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 329596928,
+          "private_bytes": 319217664,
+          "commit": 319217664,
+          "commit_peak": 348721152,
+          "working_set_peak": 356757504,
+          "system_idle_s": 3435904.421875,
+          "system_total_s": 4290242.296875,
+          "process_cpu_s": 137.5,
+          "turn_wall_s": 21.00747870001942,
+          "boundary_s": 7.77247870001942,
+          "machine_cpu_percent": 59.83890954151177,
+          "process_cpu_delta_s": 18.515625
+        }
+      ],
+      "peak": {
+        "working_set": 329596928,
+        "private_bytes": 319217664,
+        "commit": 319217664,
+        "commit_peak": 348721152,
+        "working_set_peak": 356757504
+      },
+      "last_live_sample": {
+        "wall_s": 167.70863060001284,
+        "working_set": 103424000,
+        "private_bytes": 92413952,
+        "commit": 92413952,
+        "commit_peak": 348721152,
+        "working_set_peak": 356757504
+      },
+      "unsupported": [],
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "pass",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.AutoSave": 5,
+          "engine.BeginSendBundle": 1,
+          "engine.DoMapSetup": 2,
+          "engine.EndSendBundle": 1,
+          "engine.FlushTurnReminders": 320,
+          "engine.GameplayCityCombat": 66,
+          "engine.GameplayCityPopulationChanged": 86,
+          "engine.GameplayCitySetDamage": 47,
+          "engine.GameplayFeatureChanged": 23,
+          "engine.GameplayMetTeam": 10,
+          "engine.GameplayTechAcquired": 59,
+          "engine.GameplayUnitCombat": 147,
+          "engine.GameplayUnitDestroyedInCombat": 11,
+          "engine.GameplayUnitFortify": 1039,
+          "engine.GameplayUnitSetDamage": 591,
+          "engine.GameplayUnitShouldDimFlag": 10774,
+          "engine.GameplayUnitVisibility": 909,
+          "engine.GameplayUnitWork": 1058,
+          "engine.GameplayWarStateChanged": 6,
+          "engine.GameplayYieldMightHaveChanged": 4511,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.IsModActivated": 30,
+          "engine.TradeVisuals_NewRoute": 10,
+          "engine.TradeVisuals_UpdateRouteDirection": 47,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1,
+          "ui.AddCityMessage": 4,
+          "ui.AddDeferredWonderCommand": 1,
+          "ui.AddMessage": 6,
+          "ui.AddPopupText": 25,
+          "ui.PublishActivePlayerTurnEnd": 5,
+          "ui.PublishActivePlayerTurnStart": 5,
+          "ui.PublishEndTurnDirty": 640,
+          "ui.PublishPlayerTurnStatus": 640,
+          "ui.SetSpecificCityInfoDirty": 3137,
+          "ui.UpdateCountryBorder": 133,
+          "ui.doTurn": 5,
+          "ui.lookAt": 7
+        },
+        "injected": null,
+        "game": {
+          "turn": 105,
+          "players_alive": 43
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_turn_100.json",
+          "snap_turn_101.json",
+          "snap_turn_102.json",
+          "snap_turn_103.json",
+          "snap_turn_104.json",
+          "snap_turn_105.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "db": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\gameplay.db",
+          "text": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\localization.db",
+          "save": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\checkpoint.c5rt",
+          "map": "",
+          "actions": "",
+          "mods": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\r4_mods.json"
+        },
+        "elapsed_ms": 167687
+      },
+      "manifest": {
+        "scenario": "load",
+        "repetition": 1,
+        "repeat": 1,
+        "started_utc": "2026-10-09T13:24:33.968013+00:00",
+        "timeout_s": null,
+        "command_line": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--mode",
+          "load",
+          "--out",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\gameplay.db",
+          "--text",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\localization.db",
+          "--game",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\checkpoint.c5rt",
+          "--mods",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\r4_mods.json",
+          "--turns",
+          "5",
+          "--command",
+          "none",
+          "--seed",
+          "430020",
+          "--profile",
+          "big-43",
+          "--turn-ack",
+          "stdio"
+        ],
+        "runner_argv": [
+          "--scenario",
+          "load",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+          "--text-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+          "--runs-dir",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control",
+          "--turns",
+          "5",
+          "--seed",
+          "430020",
+          "--command",
+          "none",
+          "--repeat",
+          "1",
+          "--timeout",
+          "0"
+        ],
+        "git": {
+          "head": "a30582118207bc558247a98dd9d1709b93a0d0a6",
+          "dirty": true
+        },
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "sha256": "7bf5cad7b706cddd9ab3422c94b06ad0e09eaacd266edaf277fc6ea59f8e4fb6",
+          "size": 774656,
+          "mtime_utc": "2026-10-09T12:49:59.513744+00:00",
+          "fake": false,
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ]
+        },
+        "inputs": {
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+            "sha256": "7bc78d33fd89a96369d8e4521b0569ef6bfafa76f8eb5a76b7d1315f59515db6",
+            "size": 17254400,
+            "mtime_utc": "2026-10-09T12:49:58.210786+00:00"
+          },
+          "db": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720,
+              "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\gameplay.db",
+              "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "size": 7582720,
+              "mtime_utc": "2026-10-09T13:24:32.697818+00:00"
+            }
+          },
+          "text": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368,
+              "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\localization.db",
+              "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+              "size": 53306368,
+              "mtime_utc": "2026-10-09T13:24:33.338770+00:00"
+            }
+          },
+          "game": {
+            "CvGameDatabaseWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+              "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+              "size": 579584,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "CvLocalizationWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+              "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+              "size": 822784,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "lua51_Win32.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+              "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+              "size": 151040,
+              "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+            },
+            "zlib1.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+              "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+              "size": 59904,
+              "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+            },
+            "Locale\\icudt44l.dat": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+              "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+              "size": 10107824,
+              "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+            }
+          },
+          "save": {
+            "source": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            }
+          },
+          "mods": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132432-r4-i2-legacy-reload-load-1\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            }
+          }
+        },
+        "references": {},
+        "observation_mode": "debug_control",
+        "observe_players": [],
+        "symbols": {
+          "host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.pdb",
+            "sha256": "7b5cd8e864a520fbf2ae56e36ca79ff66e31b9bebf509f1a3925853193d8a0cf",
+            "size": 2912256,
+            "mtime_utc": "2026-10-09T12:49:59.540408+00:00"
+          },
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.pdb",
+            "sha256": "42c3d00a7e6ae4978624dc5b84e6b93994e5e64079ea6d6a35a23ec08ea2fab7",
+            "size": 88621056,
+            "mtime_utc": "2026-10-09T12:49:58.394922+00:00"
+          }
+        },
+        "environment": {
+          "CIV5_P15_TRACE": null,
+          "CIV5_STATE_DUMP": null
+        },
+        "profile": "r4-big-43-ai-v1",
+        "summary_journal": 2,
+        "major_civs": 43,
+        "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+      },
+      "raw_artifacts": {
+        "calls.jsonl": {
+          "sha256": "598b4559c7983c2b6c0e5e1bedac88da8207ebb037c9d2155a6f573f51755c37",
+          "bytes": 41997682
+        },
+        "city_captured.jsonl": {
+          "sha256": "55a03e909e2c7e4b3d2748e13937a49932f1d120e035be92838011ce86873975",
+          "bytes": 106
+        },
+        "city_damage.jsonl": {
+          "sha256": "c3015e51c480cab5244a788c0552857eeef169f59ff79bc5f9d1c1749e57a6a9",
+          "bytes": 4626
+        },
+        "combat.jsonl": {
+          "sha256": "d80c199869c1e4bb95bddb0f4b5f9aeb8f664ded8a1a6c25e7f7c381f0c7b378",
+          "bytes": 86845
+        },
+        "commands.jsonl": {
+          "sha256": "d9da2fa1e101dd18666c0bed0f686edd278c232453578516017759ad24354647",
+          "bytes": 460
+        },
+        "curve.json": {
+          "sha256": "8ff1ae8fcda657d574a3186299ccbdc3f77dfd3257bb40e63b718daa567fd83d",
+          "bytes": 3648
+        },
+        "CustomMods.log": {
+          "sha256": "f88508f7e2959812fa6d85622e790819d6bca67809d1ef732c13c241c826b3e2",
+          "bytes": 42870
+        },
+        "CvAssert.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "era_changed.jsonl": {
+          "sha256": "36dcdc1e5147ec10e966a55d3276e051179144fabe90d22765e6d6783144b9ad",
+          "bytes": 34
+        },
+        "host.log": {
+          "sha256": "67177b537cfe5b8f389547a0efd2d05f4b682dfe473806a2154fdb9735b731d7",
+          "bytes": 454592
+        },
+        "manifest.json": {
+          "sha256": "b6994dd5bffe8611364f0bddeab8670f372f60b2d53dd929f859ee43c576b9f1",
+          "bytes": 8316
+        },
+        "measurement.json": {
+          "sha256": "db9e966ea5e405c4d2487878ce38a765fb21a772569f6f0676c2bc95ba1a2828",
+          "bytes": 21711
+        },
+        "memory-samples.json": {
+          "sha256": "dfb5a5b5063c03002c92ce825549702bb35a9697c77cd888bf0e0add95331061",
+          "bytes": 32751
+        },
+        "minor_protection.jsonl": {
+          "sha256": "d473d6468645375d984b608e73aad51901a2a9c5a0aa9a31736a891bb2a538fb",
+          "bytes": 348
+        },
+        "mod_queries.jsonl": {
+          "sha256": "1d50d00069188ee77bc227a8e9ba5ab6d64c6d198bae636d25f61f9710afcfc1",
+          "bytes": 1950
+        },
+        "paths.json": {
+          "sha256": "ac1c9d93c2a2e7931a5fdb2cd68b09f0d235c3436515c8924ed7f4a5e0116545",
+          "bytes": 5045
+        },
+        "r4_mods.json": {
+          "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+          "bytes": 1665
+        },
+        "result.json": {
+          "sha256": "c836ce6a4952c5526b6c63fde2626754694236fd4156a95e431aa425ceae5402",
+          "bytes": 2542
+        },
+        "snap_final.json": {
+          "sha256": "835567ef2ca9eebd61eb5afcda8c194e1acab6181e80db70c6a5feb4d525e67c",
+          "bytes": 5706317
+        },
+        "snap_initial.json": {
+          "sha256": "9bd07b68f47316e3d1ab97aee88080dceac342f773f078962ddf78b85703093c",
+          "bytes": 5575551
+        },
+        "snap_loaded.json": {
+          "sha256": "e8e5b65154fb6bc0d462f433a9b27825e4d3c436c88cba12476ac4e7e0471d78",
+          "bytes": 5583432
+        },
+        "snap_post_load.json": {
+          "sha256": "9bd07b68f47316e3d1ab97aee88080dceac342f773f078962ddf78b85703093c",
+          "bytes": 5575551
+        },
+        "snap_turn_100.json": {
+          "sha256": "9bd07b68f47316e3d1ab97aee88080dceac342f773f078962ddf78b85703093c",
+          "bytes": 5575551
+        },
+        "snap_turn_101.json": {
+          "sha256": "3a5ceefc3cf0ab72f2380a97e8f090146a566d7121bf11066c1d679c4e108239",
+          "bytes": 5597860
+        },
+        "snap_turn_102.json": {
+          "sha256": "bdad9ae637a10f01a4bfbbd2bec6a503d0378cb48ba7d18c76498e5571abb37a",
+          "bytes": 5627570
+        },
+        "snap_turn_103.json": {
+          "sha256": "e0369c5db6d09ccf65ad1ebfa87afc6de6c8ad3df50322e5acd2e8e00b633589",
+          "bytes": 5657484
+        },
+        "snap_turn_104.json": {
+          "sha256": "63ebcf82b3cf2c169f5edc7539b851745707ff757f76f785504d1fb6d0e00f1d",
+          "bytes": 5679911
+        },
+        "snap_turn_105.json": {
+          "sha256": "835567ef2ca9eebd61eb5afcda8c194e1acab6181e80db70c6a5feb4d525e67c",
+          "bytes": 5706317
+        },
+        "turn_status.jsonl": {
+          "sha256": "918d0462469e9dae840aeaaab6cc0641478f7682dd7569075dd8fb4c887f6aa6",
+          "bytes": 23580
+        },
+        "unit_embark.jsonl": {
+          "sha256": "270a87d7dbab0c16910272f654de77010af65a3c72023d8d5491fc454d9ba2d0",
+          "bytes": 14490
+        },
+        "wall_changed.jsonl": {
+          "sha256": "139f8c3f84d4d352f7f21b03e0b6ec6f497daa1a955ffd353cc9bcd352cde275",
+          "bytes": 1055
+        },
+        "xml-perf.log": {
+          "sha256": "844fcb53e741bc6b20afdae349470defbc5f9eb5da911a4f0d31efc15ec985d3",
+          "bytes": 2799
+        },
+        "xml.log": {
+          "sha256": "5f94cee88065633a38f33c58a2edce0a6ca4ac67067fcdf886b9f9910933800b",
+          "bytes": 507
+        }
+      },
+      "raw_directory_retained": true
+    },
+    "i2-reload-water": {
+      "run_dir": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1",
+      "pid": 26964,
+      "architecture": "x64",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "reasons": [],
+      "wall_s": 88.14831319998484,
+      "turns_reached": 101,
+      "completed_rounds": 1,
+      "curve": [
+        {
+          "turn": 100,
+          "simulation_s": 0.0,
+          "wall_s": 58.05845939996652,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 192503808,
+          "private_bytes": 188055552,
+          "commit": 188055552,
+          "commit_peak": 254865408,
+          "working_set_peak": 262635520,
+          "system_idle_s": 3437046.0625,
+          "system_total_s": 4292933.296875,
+          "process_cpu_s": 48.140625,
+          "turn_wall_s": null,
+          "boundary_s": null
+        },
+        {
+          "turn": 101,
+          "simulation_s": 14.266,
+          "wall_s": 79.95435699995141,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 304820224,
+          "private_bytes": 294174720,
+          "commit": 294174720,
+          "commit_peak": 323293184,
+          "working_set_peak": 331509760,
+          "system_idle_s": 3437153.0625,
+          "system_total_s": 4293196.171875,
+          "process_cpu_s": 66.328125,
+          "turn_wall_s": 21.89589759998489,
+          "boundary_s": 7.629897599984892,
+          "machine_cpu_percent": 59.29624346172135,
+          "process_cpu_delta_s": 18.1875
+        }
+      ],
+      "peak": {
+        "working_set": 308035584,
+        "private_bytes": 300670976,
+        "commit": 300670976,
+        "commit_peak": 323293184,
+        "working_set_peak": 331509760
+      },
+      "last_live_sample": {
+        "wall_s": 87.7833246999653,
+        "working_set": 308035584,
+        "private_bytes": 300670976,
+        "commit": 300670976,
+        "commit_peak": 323293184,
+        "working_set_peak": 331509760
+      },
+      "unsupported": [],
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "pass",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.AutoSave": 1,
+          "engine.BeginSendBundle": 1,
+          "engine.DoMapSetup": 2,
+          "engine.EndSendBundle": 1,
+          "engine.FlushTurnReminders": 64,
+          "engine.GameplayCityCombat": 15,
+          "engine.GameplayCityPopulationChanged": 23,
+          "engine.GameplayCitySetDamage": 11,
+          "engine.GameplayFeatureChanged": 2,
+          "engine.GameplayMetTeam": 6,
+          "engine.GameplayTechAcquired": 5,
+          "engine.GameplayUnitCombat": 24,
+          "engine.GameplayUnitDestroyedInCombat": 2,
+          "engine.GameplayUnitFortify": 198,
+          "engine.GameplayUnitSetDamage": 116,
+          "engine.GameplayUnitShouldDimFlag": 2087,
+          "engine.GameplayUnitVisibility": 160,
+          "engine.GameplayUnitWork": 209,
+          "engine.GameplayYieldMightHaveChanged": 650,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 6,
+          "engine.TradeVisuals_UpdateRouteDirection": 12,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1,
+          "ui.AddMessage": 1,
+          "ui.AddPopupText": 4,
+          "ui.PublishActivePlayerTurnEnd": 1,
+          "ui.PublishActivePlayerTurnStart": 1,
+          "ui.PublishEndTurnDirty": 128,
+          "ui.PublishPlayerTurnStatus": 128,
+          "ui.SetSpecificCityInfoDirty": 611,
+          "ui.UpdateCountryBorder": 33,
+          "ui.doTurn": 1,
+          "ui.lookAt": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 101,
+          "players_alive": 43
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_turn_100.json",
+          "snap_turn_101.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "db": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\gameplay.db",
+          "text": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\localization.db",
+          "save": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\checkpoint.c5rt",
+          "map": "",
+          "actions": "",
+          "mods": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\r4_mods.json"
+        },
+        "elapsed_ms": 88031
+      },
+      "manifest": {
+        "scenario": "load",
+        "repetition": 1,
+        "repeat": 1,
+        "started_utc": "2026-10-09T13:30:00.439292+00:00",
+        "timeout_s": null,
+        "command_line": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--mode",
+          "load",
+          "--out",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\gameplay.db",
+          "--text",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\localization.db",
+          "--game",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\checkpoint.c5rt",
+          "--mods",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\r4_mods.json",
+          "--turns",
+          "1",
+          "--command",
+          "none",
+          "--seed",
+          "430020",
+          "--post-load",
+          "water",
+          "--profile",
+          "big-43",
+          "--turn-ack",
+          "stdio"
+        ],
+        "runner_argv": [
+          "--scenario",
+          "load",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+          "--text-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+          "--runs-dir",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control",
+          "--turns",
+          "1",
+          "--seed",
+          "430020",
+          "--command",
+          "none",
+          "--repeat",
+          "1",
+          "--timeout",
+          "0",
+          "--post-load",
+          "water"
+        ],
+        "git": {
+          "head": "a30582118207bc558247a98dd9d1709b93a0d0a6",
+          "dirty": true
+        },
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "sha256": "7bf5cad7b706cddd9ab3422c94b06ad0e09eaacd266edaf277fc6ea59f8e4fb6",
+          "size": 774656,
+          "mtime_utc": "2026-10-09T12:49:59.513744+00:00",
+          "fake": false,
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ]
+        },
+        "inputs": {
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+            "sha256": "7bc78d33fd89a96369d8e4521b0569ef6bfafa76f8eb5a76b7d1315f59515db6",
+            "size": 17254400,
+            "mtime_utc": "2026-10-09T12:49:58.210786+00:00"
+          },
+          "db": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720,
+              "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\gameplay.db",
+              "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "size": 7582720,
+              "mtime_utc": "2026-10-09T13:29:58.639397+00:00"
+            }
+          },
+          "text": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368,
+              "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\localization.db",
+              "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+              "size": 53306368,
+              "mtime_utc": "2026-10-09T13:29:59.539213+00:00"
+            }
+          },
+          "game": {
+            "CvGameDatabaseWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+              "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+              "size": 579584,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "CvLocalizationWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+              "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+              "size": 822784,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "lua51_Win32.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+              "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+              "size": 151040,
+              "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+            },
+            "zlib1.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+              "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+              "size": 59904,
+              "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+            },
+            "Locale\\icudt44l.dat": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+              "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+              "size": 10107824,
+              "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+            }
+          },
+          "save": {
+            "source": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            }
+          },
+          "mods": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-water-load-1\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            }
+          }
+        },
+        "references": {},
+        "observation_mode": "debug_control",
+        "observe_players": [],
+        "symbols": {
+          "host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.pdb",
+            "sha256": "7b5cd8e864a520fbf2ae56e36ca79ff66e31b9bebf509f1a3925853193d8a0cf",
+            "size": 2912256,
+            "mtime_utc": "2026-10-09T12:49:59.540408+00:00"
+          },
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.pdb",
+            "sha256": "42c3d00a7e6ae4978624dc5b84e6b93994e5e64079ea6d6a35a23ec08ea2fab7",
+            "size": 88621056,
+            "mtime_utc": "2026-10-09T12:49:58.394922+00:00"
+          }
+        },
+        "environment": {
+          "CIV5_P15_TRACE": null,
+          "CIV5_STATE_DUMP": null
+        },
+        "profile": "r4-big-43-ai-v1",
+        "summary_journal": 2,
+        "major_civs": 43,
+        "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+      },
+      "raw_artifacts": {
+        "calls.jsonl": {
+          "sha256": "95fd473e5f613c32ab1830038d17aa24230e147517a47165d1919da86618baac",
+          "bytes": 16823223
+        },
+        "city_damage.jsonl": {
+          "sha256": "d6ba3d6ea3ffbd8c14e1579ae1bd1df81c1fe0a7292d92bcca891ea771450608",
+          "bytes": 1071
+        },
+        "combat.jsonl": {
+          "sha256": "600b79ca76b3c91c6a877147e8160ecdf69aefeab37b6470460e4ede2494b695",
+          "bytes": 15872
+        },
+        "commands.jsonl": {
+          "sha256": "8506c5a0f31478a053ced3f102d43344e55a0dd6fb70c2ae61030291de4eb540",
+          "bytes": 92
+        },
+        "curve.json": {
+          "sha256": "503bf1dcf673c57a7aa983a17c1957c83b552cadf877ae3a09005754efd774f8",
+          "bytes": 1140
+        },
+        "CustomMods.log": {
+          "sha256": "f88508f7e2959812fa6d85622e790819d6bca67809d1ef732c13c241c826b3e2",
+          "bytes": 42870
+        },
+        "CvAssert.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "host.log": {
+          "sha256": "2fbd758fc41e5e1d11fdc243a4fa15ef8ec5db6798066c67c08fea0883636475",
+          "bytes": 96967
+        },
+        "manifest.json": {
+          "sha256": "fa77337b5b1847fcc7127c2bf064f5f0ea48aa578e508451a5084703e4a04508",
+          "bytes": 8375
+        },
+        "measurement.json": {
+          "sha256": "97298f44de7b5aac50febfb2d5daa61efde42f25a60268f1f7b6be46fb452022",
+          "bytes": 15358
+        },
+        "memory-samples.json": {
+          "sha256": "72be75a6fc939282f57bdb7df92f50b1a0cbf760012f02a00315c335d5602c57",
+          "bytes": 17423
+        },
+        "minor_protection.jsonl": {
+          "sha256": "a447fe8fe23328e46ea1c111a9c0bdf5092afefef9056f09114baf79bff88a45",
+          "bytes": 174
+        },
+        "paths.json": {
+          "sha256": "706bae11f91dad24bf0382b44c4cb261af08a538d89c7c966ab1b6c6a84e5ccf",
+          "bytes": 1685
+        },
+        "r4_mods.json": {
+          "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+          "bytes": 1665
+        },
+        "result.json": {
+          "sha256": "8175988faefac0a321c4e7b6282809779c6d1b05d7954df203fcdddc1ff02818",
+          "bytes": 2311
+        },
+        "snap_final.json": {
+          "sha256": "e57a626bcdd26cdbdbfbfba038293b571bf1f68c41c11bc8ecb6ab470d325d0d",
+          "bytes": 5597842
+        },
+        "snap_initial.json": {
+          "sha256": "de3406b2913c4a805be711e90558935378a486d92d337c30245bbd2278ea9317",
+          "bytes": 5575343
+        },
+        "snap_loaded.json": {
+          "sha256": "e8e5b65154fb6bc0d462f433a9b27825e4d3c436c88cba12476ac4e7e0471d78",
+          "bytes": 5583432
+        },
+        "snap_post_load.json": {
+          "sha256": "de3406b2913c4a805be711e90558935378a486d92d337c30245bbd2278ea9317",
+          "bytes": 5575343
+        },
+        "snap_turn_100.json": {
+          "sha256": "de3406b2913c4a805be711e90558935378a486d92d337c30245bbd2278ea9317",
+          "bytes": 5575343
+        },
+        "snap_turn_101.json": {
+          "sha256": "e57a626bcdd26cdbdbfbfba038293b571bf1f68c41c11bc8ecb6ab470d325d0d",
+          "bytes": 5597842
+        },
+        "turn_status.jsonl": {
+          "sha256": "13e2fdf20f82a73f0e15567662987af9a611cf082654b9710e8c2ad09fae781a",
+          "bytes": 4716
+        },
+        "unit_embark.jsonl": {
+          "sha256": "5b0baaf1537de1128e05ff8aea2a22225e97d397f9be137a0e576cb79dd385cd",
+          "bytes": 2806
+        },
+        "wall_changed.jsonl": {
+          "sha256": "4a9d13a89f8e31185541df4046005d3a3d19b359edad75be30242dba555e3d6a",
+          "bytes": 152
+        },
+        "xml-perf.log": {
+          "sha256": "42dcacbabd8ad60ee19edd49c64c8ac0cfe2cf7bb7313585107ecef8ad592e88",
+          "bytes": 2799
+        },
+        "xml.log": {
+          "sha256": "8298287a9b17afdc247ef8da55f89ab6644a6db0bfbc02c07aad2ea2fa1c57a4",
+          "bytes": 507
+        }
+      },
+      "raw_directory_retained": true
+    },
+    "i2-reload-baseline": {
+      "run_dir": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1",
+      "pid": 32512,
+      "architecture": "x64",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "reasons": [],
+      "wall_s": 86.74347039998975,
+      "turns_reached": 101,
+      "completed_rounds": 1,
+      "curve": [
+        {
+          "turn": 100,
+          "simulation_s": 0.0,
+          "wall_s": 57.071044499985874,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 192819200,
+          "private_bytes": 189853696,
+          "commit": 189853696,
+          "commit_peak": 255643648,
+          "working_set_peak": 263368704,
+          "system_idle_s": 3437044.640625,
+          "system_total_s": 4292928.984375,
+          "process_cpu_s": 48.0625,
+          "turn_wall_s": null,
+          "boundary_s": null
+        },
+        {
+          "turn": 101,
+          "simulation_s": 13.937,
+          "wall_s": 78.7454058000003,
+          "rng": {
+            "seed": "366042009527313456",
+            "call_count": 4,
+            "reset_count": 1
+          },
+          "working_set": 306339840,
+          "private_bytes": 295784448,
+          "commit": 295784448,
+          "commit_peak": 324927488,
+          "working_set_peak": 333029376,
+          "system_idle_s": 3437150.515625,
+          "system_total_s": 4293189.140625,
+          "process_cpu_s": 65.890625,
+          "turn_wall_s": 21.674361300014425,
+          "boundary_s": 7.737361300014426,
+          "machine_cpu_percent": 59.3033033033033,
+          "process_cpu_delta_s": 17.828125
+        }
+      ],
+      "peak": {
+        "working_set": 306339840,
+        "private_bytes": 295784448,
+        "commit": 295784448,
+        "commit_peak": 324927488,
+        "working_set_peak": 333029376
+      },
+      "last_live_sample": {
+        "wall_s": 85.9716360999737,
+        "working_set": 306339840,
+        "private_bytes": 295784448,
+        "commit": 295784448,
+        "commit_peak": 324927488,
+        "working_set_peak": 333029376
+      },
+      "unsupported": [],
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "pass",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.AutoSave": 1,
+          "engine.BeginSendBundle": 1,
+          "engine.DoMapSetup": 2,
+          "engine.EndSendBundle": 1,
+          "engine.FlushTurnReminders": 64,
+          "engine.GameplayCityCombat": 15,
+          "engine.GameplayCityPopulationChanged": 22,
+          "engine.GameplayCitySetDamage": 11,
+          "engine.GameplayFeatureChanged": 2,
+          "engine.GameplayMetTeam": 6,
+          "engine.GameplayTechAcquired": 5,
+          "engine.GameplayUnitCombat": 24,
+          "engine.GameplayUnitDestroyedInCombat": 2,
+          "engine.GameplayUnitFortify": 202,
+          "engine.GameplayUnitSetDamage": 117,
+          "engine.GameplayUnitShouldDimFlag": 2087,
+          "engine.GameplayUnitVisibility": 166,
+          "engine.GameplayUnitWork": 206,
+          "engine.GameplayYieldMightHaveChanged": 668,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 6,
+          "engine.TradeVisuals_UpdateRouteDirection": 12,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1,
+          "ui.AddMessage": 1,
+          "ui.AddPopupText": 4,
+          "ui.PublishActivePlayerTurnEnd": 1,
+          "ui.PublishActivePlayerTurnStart": 1,
+          "ui.PublishEndTurnDirty": 128,
+          "ui.PublishPlayerTurnStatus": 128,
+          "ui.SetSpecificCityInfoDirty": 608,
+          "ui.UpdateCountryBorder": 26,
+          "ui.doTurn": 1,
+          "ui.lookAt": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 101,
+          "players_alive": 43
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_turn_100.json",
+          "snap_turn_101.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "db": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\gameplay.db",
+          "text": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\localization.db",
+          "save": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\checkpoint.c5rt",
+          "map": "",
+          "actions": "",
+          "mods": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\r4_mods.json"
+        },
+        "elapsed_ms": 86625
+      },
+      "manifest": {
+        "scenario": "load",
+        "repetition": 1,
+        "repeat": 1,
+        "started_utc": "2026-10-09T13:30:01.062978+00:00",
+        "timeout_s": null,
+        "command_line": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--mode",
+          "load",
+          "--out",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\gameplay.db",
+          "--text",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\localization.db",
+          "--game",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\checkpoint.c5rt",
+          "--mods",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\r4_mods.json",
+          "--turns",
+          "1",
+          "--command",
+          "none",
+          "--seed",
+          "430020",
+          "--post-load",
+          "baseline",
+          "--profile",
+          "big-43",
+          "--turn-ack",
+          "stdio"
+        ],
+        "runner_argv": [
+          "--scenario",
+          "load",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+          "--db-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+          "--text-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+          "--save",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+          "--runs-dir",
+          "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control",
+          "--turns",
+          "1",
+          "--seed",
+          "430020",
+          "--command",
+          "none",
+          "--repeat",
+          "1",
+          "--timeout",
+          "0",
+          "--post-load",
+          "baseline"
+        ],
+        "git": {
+          "head": "a30582118207bc558247a98dd9d1709b93a0d0a6",
+          "dirty": true
+        },
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+          "sha256": "7bf5cad7b706cddd9ab3422c94b06ad0e09eaacd266edaf277fc6ea59f8e4fb6",
+          "size": 774656,
+          "mtime_utc": "2026-10-09T12:49:59.513744+00:00",
+          "fake": false,
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ]
+        },
+        "inputs": {
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+            "sha256": "7bc78d33fd89a96369d8e4521b0569ef6bfafa76f8eb5a76b7d1315f59515db6",
+            "size": 17254400,
+            "mtime_utc": "2026-10-09T12:49:58.210786+00:00"
+          },
+          "db": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720,
+              "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\gameplay.db",
+              "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "size": 7582720,
+              "mtime_utc": "2026-10-09T13:29:59.163141+00:00"
+            }
+          },
+          "text": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368,
+              "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\localization.db",
+              "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+              "size": 53306368,
+              "mtime_utc": "2026-10-09T13:30:00.151991+00:00"
+            }
+          },
+          "game": {
+            "CvGameDatabaseWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+              "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+              "size": 579584,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "CvLocalizationWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+              "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+              "size": 822784,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "lua51_Win32.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+              "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+              "size": 151040,
+              "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+            },
+            "zlib1.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+              "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+              "size": 59904,
+              "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+            },
+            "Locale\\icudt44l.dat": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+              "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+              "size": 10107824,
+              "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+            }
+          },
+          "save": {
+            "source": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\checkpoint.c5rt",
+              "sha256": "31d396a4771acb02864c9783f73db3d43ef8290fd9b569422c92fb88126b3f25",
+              "size": 1933109,
+              "mtime_utc": "2026-10-09T13:23:43.698838+00:00"
+            }
+          },
+          "mods": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            },
+            "copy": {
+              "path": "D:\\civ5-runs\\20261009-125504-r4-i2-final2-a-new-1\\reload-control\\20261009-132958-r4-i2-reload-baseline-load-1\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+            }
+          }
+        },
+        "references": {},
+        "observation_mode": "debug_control",
+        "observe_players": [],
+        "symbols": {
+          "host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.pdb",
+            "sha256": "7b5cd8e864a520fbf2ae56e36ca79ff66e31b9bebf509f1a3925853193d8a0cf",
+            "size": 2912256,
+            "mtime_utc": "2026-10-09T12:49:59.540408+00:00"
+          },
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.pdb",
+            "sha256": "42c3d00a7e6ae4978624dc5b84e6b93994e5e64079ea6d6a35a23ec08ea2fab7",
+            "size": 88621056,
+            "mtime_utc": "2026-10-09T12:49:58.394922+00:00"
+          }
+        },
+        "environment": {
+          "CIV5_P15_TRACE": null,
+          "CIV5_STATE_DUMP": null
+        },
+        "profile": "r4-big-43-ai-v1",
+        "summary_journal": 2,
+        "major_civs": 43,
+        "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+      },
+      "raw_artifacts": {
+        "calls.jsonl": {
+          "sha256": "6a3e7d61578c377a22af824a1e0c871404e112c5604bb2f775ce400b2374d219",
+          "bytes": 16369200
+        },
+        "city_damage.jsonl": {
+          "sha256": "d6ba3d6ea3ffbd8c14e1579ae1bd1df81c1fe0a7292d92bcca891ea771450608",
+          "bytes": 1071
+        },
+        "combat.jsonl": {
+          "sha256": "600b79ca76b3c91c6a877147e8160ecdf69aefeab37b6470460e4ede2494b695",
+          "bytes": 15872
+        },
+        "commands.jsonl": {
+          "sha256": "8506c5a0f31478a053ced3f102d43344e55a0dd6fb70c2ae61030291de4eb540",
+          "bytes": 92
+        },
+        "curve.json": {
+          "sha256": "6dc0a4eda1000e05f59499828ec8ed23a21768b38d1ff5b1e7d7a73671b73ffc",
+          "bytes": 1144
+        },
+        "CustomMods.log": {
+          "sha256": "f88508f7e2959812fa6d85622e790819d6bca67809d1ef732c13c241c826b3e2",
+          "bytes": 42870
+        },
+        "CvAssert.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "host.log": {
+          "sha256": "187fbd17d6194a808cb98c9ef15fe876fb606f75bf25bfe492261cb1efd81156",
+          "bytes": 96958
+        },
+        "manifest.json": {
+          "sha256": "c15ee5e43cf02930aadd5ce979ffe7a1ff3dae2c4b971b12801734e6d03571dc",
+          "bytes": 8408
+        },
+        "measurement.json": {
+          "sha256": "fced005367b5b581ce40a01f7fafd20d9790a6960bf538ac7f9114e811b0e180",
+          "bytes": 15410
+        },
+        "memory-samples.json": {
+          "sha256": "c6481ddcf8dbadfaccabce067659a68b3f9f29ca0452f22475e867bccc4d2063",
+          "bytes": 17022
+        },
+        "minor_protection.jsonl": {
+          "sha256": "a447fe8fe23328e46ea1c111a9c0bdf5092afefef9056f09114baf79bff88a45",
+          "bytes": 174
+        },
+        "paths.json": {
+          "sha256": "95e0543af6644671acc5c515598755c8f42bbb6a6d58f82dd497651906cd3f2e",
+          "bytes": 1685
+        },
+        "r4_mods.json": {
+          "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+          "bytes": 1665
+        },
+        "result.json": {
+          "sha256": "bc6238ec9207fc4668e0f0f645bff4cab4bf1acced9f384ddafed6d870afe410",
+          "bytes": 2323
+        },
+        "snap_final.json": {
+          "sha256": "69719e06f4ebd20d3e3d6d9bf53fcb9c4ead71b8c0b2863d401895a5f6a2f57b",
+          "bytes": 5598881
+        },
+        "snap_initial.json": {
+          "sha256": "831a56f9aa79d0d5e007701b62a4cbd434f15ece53c33be3a0eb31c799f9bf41",
+          "bytes": 5583432
+        },
+        "snap_loaded.json": {
+          "sha256": "e8e5b65154fb6bc0d462f433a9b27825e4d3c436c88cba12476ac4e7e0471d78",
+          "bytes": 5583432
+        },
+        "snap_post_load.json": {
+          "sha256": "831a56f9aa79d0d5e007701b62a4cbd434f15ece53c33be3a0eb31c799f9bf41",
+          "bytes": 5583432
+        },
+        "snap_turn_100.json": {
+          "sha256": "831a56f9aa79d0d5e007701b62a4cbd434f15ece53c33be3a0eb31c799f9bf41",
+          "bytes": 5583432
+        },
+        "snap_turn_101.json": {
+          "sha256": "69719e06f4ebd20d3e3d6d9bf53fcb9c4ead71b8c0b2863d401895a5f6a2f57b",
+          "bytes": 5598881
+        },
+        "turn_status.jsonl": {
+          "sha256": "13e2fdf20f82a73f0e15567662987af9a611cf082654b9710e8c2ad09fae781a",
+          "bytes": 4716
+        },
+        "unit_embark.jsonl": {
+          "sha256": "d9ffc0e1a6c0f515b32e5a68b842ccfc1ca81e283cdd86497fdd834a01a047df",
+          "bytes": 2943
+        },
+        "wall_changed.jsonl": {
+          "sha256": "4a9d13a89f8e31185541df4046005d3a3d19b359edad75be30242dba555e3d6a",
+          "bytes": 152
+        },
+        "xml-perf.log": {
+          "sha256": "3bf9786d2d4c8c26cf3e8d46eed7785f95422c93e032472dc936b523ff69227c",
+          "bytes": 2799
+        },
+        "xml.log": {
+          "sha256": "10e5d8dce46a6980e71d6106c0a536e2b961ce3ec4720db8fc6d7be3ef00747d",
+          "bytes": 507
+        }
+      },
+      "raw_directory_retained": true
+    }
+  },
+  "post_load_comparison": {
+    "water": [
+      {
+        "turn": 100,
+        "differences": [
+          {
+            "path": "diagnostics.combat.events",
+            "difference": [
+              "diagnostics.combat.events[0]",
+              {
+                "seq": 1,
+                "turn": 3,
+                "phase": "engine_callback",
+                "type": "combat",
+                "attacker": {
+                  "kind": "unit",
+                  "player": 11,
+                  "id": 1035
+                },
+                "defender": {
+                  "kind": "unit",
+                  "player": 63,
+                  "id": 1240
+                },
+                "plot": {
+                  "x": 8,
+                  "y": 27
+                },
+                "ranged": false,
+                "attacker_advances": true,
+                "defender_retaliates": true,
+                "attacker_inflicts": 46,
+                "defender_inflicts": 20,
+                "attacker_before_damage": 0,
+                "defender_before_damage": 0,
+                "attacker_final_damage": 20,
+                "defender_final_damage": 46
+              },
+              "<missing>"
+            ]
+          },
+          {
+            "path": "diagnostics.city_health",
+            "difference": [
+              "diagnostics.city_health.changes[0]",
+              {
+                "seq": 1,
+                "turn": 45,
+                "player": 58,
+                "id": 1213,
+                "old_damage": 0,
+                "new_damage": 11,
+                "observed_damage": 0
+              },
+              "<missing>"
+            ]
+          }
+        ],
+        "water_flags_different": 0,
+        "state_hash": {
+          "map": "5c8cfd7a582ae100",
+          "support": "59fbc967b47d97bf",
+          "bytes": 40541219
+        }
+      },
+      {
+        "turn": 101,
+        "differences": [
+          {
+            "path": "players",
+            "difference": [
+              "players[8].units[0].x",
+              117,
+              118
+            ]
+          },
+          {
+            "path": "map",
+            "difference": [
+              "map.plots_hash",
+              "3a77b783a0d69f07",
+              "65139b388cc98520"
+            ]
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "difference": [
+              "diagnostics.combat.events[0].attacker.id",
+              1035,
+              1858
+            ]
+          },
+          {
+            "path": "diagnostics.city_health",
+            "difference": [
+              "diagnostics.city_health.changes[0].id",
+              1213,
+              2888
+            ]
+          }
+        ],
+        "water_flags_different": 36,
+        "state_hash": {
+          "map": "45cc8d1dd81269f7",
+          "support": "afcf1a22b4d7fc48",
+          "bytes": 40739275
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "turn": 100,
+        "differences": [
+          {
+            "path": "diagnostics.combat.events",
+            "difference": [
+              "diagnostics.combat.events[0]",
+              {
+                "seq": 1,
+                "turn": 3,
+                "phase": "engine_callback",
+                "type": "combat",
+                "attacker": {
+                  "kind": "unit",
+                  "player": 11,
+                  "id": 1035
+                },
+                "defender": {
+                  "kind": "unit",
+                  "player": 63,
+                  "id": 1240
+                },
+                "plot": {
+                  "x": 8,
+                  "y": 27
+                },
+                "ranged": false,
+                "attacker_advances": true,
+                "defender_retaliates": true,
+                "attacker_inflicts": 46,
+                "defender_inflicts": 20,
+                "attacker_before_damage": 0,
+                "defender_before_damage": 0,
+                "attacker_final_damage": 20,
+                "defender_final_damage": 46
+              },
+              "<missing>"
+            ]
+          },
+          {
+            "path": "diagnostics.city_health",
+            "difference": [
+              "diagnostics.city_health.changes[0]",
+              {
+                "seq": 1,
+                "turn": 45,
+                "player": 58,
+                "id": 1213,
+                "old_damage": 0,
+                "new_damage": 11,
+                "observed_damage": 0
+              },
+              "<missing>"
+            ]
+          }
+        ],
+        "water_flags_different": 5353,
+        "state_hash": {
+          "map": "5c8cfd7a582ae100",
+          "support": "59fbc967b47d97bf",
+          "bytes": 40541219
+        }
+      },
+      {
+        "turn": 101,
+        "differences": [
+          {
+            "path": "players",
+            "difference": [
+              "players[3].gold",
+              28,
+              26
+            ]
+          },
+          {
+            "path": "map",
+            "difference": [
+              "map.owned",
+              1571,
+              1564
+            ]
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "difference": [
+              "diagnostics.combat.events[0].attacker.id",
+              1035,
+              1858
+            ]
+          },
+          {
+            "path": "diagnostics.city_health",
+            "difference": [
+              "diagnostics.city_health.changes[0].id",
+              1213,
+              2888
+            ]
+          }
+        ],
+        "water_flags_different": 588,
+        "state_hash": {
+          "map": "a6e069ae16b2105b",
+          "support": "cc8ac5a6a36ed80d",
+          "bytes": 40693743
+        }
+      }
+    ]
+  },
+  "default_continuation": [
+    {
+      "turn": 100,
+      "differences": [
+        {
+          "path": "diagnostics.combat.events",
+          "difference": [
+            "diagnostics.combat.events[0]",
+            {
+              "seq": 1,
+              "turn": 3,
+              "phase": "engine_callback",
+              "type": "combat",
+              "attacker": {
+                "kind": "unit",
+                "player": 11,
+                "id": 1035
+              },
+              "defender": {
+                "kind": "unit",
+                "player": 63,
+                "id": 1240
+              },
+              "plot": {
+                "x": 8,
+                "y": 27
+              },
+              "ranged": false,
+              "attacker_advances": true,
+              "defender_retaliates": true,
+              "attacker_inflicts": 46,
+              "defender_inflicts": 20,
+              "attacker_before_damage": 0,
+              "defender_before_damage": 0,
+              "attacker_final_damage": 20,
+              "defender_final_damage": 46
+            },
+            "<missing>"
+          ]
+        },
+        {
+          "path": "diagnostics.city_health",
+          "difference": [
+            "diagnostics.city_health.changes[0]",
+            {
+              "seq": 1,
+              "turn": 45,
+              "player": 58,
+              "id": 1213,
+              "old_damage": 0,
+              "new_damage": 11,
+              "observed_damage": 0
+            },
+            "<missing>"
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 101,
+      "differences": [
+        {
+          "path": "players",
+          "difference": [
+            "players[8].units[0].x",
+            117,
+            118
+          ]
+        },
+        {
+          "path": "map",
+          "difference": [
+            "map.plots_hash",
+            "3a77b783a0d69f07",
+            "4d4b8631352055a8"
+          ]
+        },
+        {
+          "path": "diagnostics.combat.events",
+          "difference": [
+            "diagnostics.combat.events[0].attacker.id",
+            1035,
+            1858
+          ]
+        },
+        {
+          "path": "diagnostics.city_health",
+          "difference": [
+            "diagnostics.city_health.changes[0].id",
+            1213,
+            2888
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 102,
+      "differences": [
+        {
+          "path": "players",
+          "difference": [
+            "players[6].gold",
+            67,
+            69
+          ]
+        },
+        {
+          "path": "map",
+          "difference": [
+            "map.plots_hash",
+            "3e8bbd3d2e20bc37",
+            "464bdcb1817ce88f"
+          ]
+        },
+        {
+          "path": "diagnostics.combat.events",
+          "difference": [
+            "diagnostics.combat.events[0].attacker.id",
+            1035,
+            1858
+          ]
+        },
+        {
+          "path": "diagnostics.city_health",
+          "difference": [
+            "diagnostics.city_health.changes[0].id",
+            1213,
+            2888
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 103,
+      "differences": [
+        {
+          "path": "players",
+          "difference": [
+            "players[0].units[16].id",
+            5814,
+            5813
+          ]
+        },
+        {
+          "path": "map",
+          "difference": [
+            "map.plots_hash",
+            "c371a4c78bcda273",
+            "bc21f18961e9e32c"
+          ]
+        },
+        {
+          "path": "diagnostics.combat.events",
+          "difference": [
+            "diagnostics.combat.events[0].attacker.id",
+            1035,
+            1858
+          ]
+        },
+        {
+          "path": "diagnostics.city_health",
+          "difference": [
+            "diagnostics.city_health.changes[0].id",
+            1213,
+            2888
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 104,
+      "differences": [
+        {
+          "path": "players",
+          "difference": [
+            "players[0].units[16].id",
+            5814,
+            5813
+          ]
+        },
+        {
+          "path": "map",
+          "difference": [
+            "map.plots_hash",
+            "2b822699e3feb4e3",
+            "1d5dc5fb8cecf336"
+          ]
+        },
+        {
+          "path": "diagnostics.combat.events",
+          "difference": [
+            "diagnostics.combat.events[0].attacker.id",
+            1035,
+            1858
+          ]
+        },
+        {
+          "path": "diagnostics.city_health",
+          "difference": [
+            "diagnostics.city_health.changes[0].id",
+            1213,
+            2888
+          ]
+        }
+      ]
+    }
+  ],
+  "hypothesis": "Landmass rebuild and missing water cache restoration cause the observed AI divergence.",
+  "finding": "Water-only restoration recovers exact serialized map hash and all cached water observations at turn 100, but does not remove the first turn-101 unit difference; not the sole cause.",
+  "first_gameplay_difference": "Carthage archer 1811: fresh stays (117,13); reloaded moves to (118,12).",
+  "known_history_difference": "Host combatEvents/cityDamageEvents vectors are process-local and absent from native save payload.",
+  "control_script": {
+    "path": "host\\work\\r4\\reload_post_control.py",
+    "sha256": "69206974deb666740547e2db71032a06728dc617833af83e03f4949e9670632c",
+    "bytes": 872,
+    "source": "import sys\nfrom pathlib import Path\n\nroot=Path(__file__).resolve().parents[3]\nsys.path.insert(0,str(root/'stand'))\nimport run_big_game as r4\n\npost=sys.argv[1]\nassert post in ('water','baseline')\nparse=r4.stand.parse\nr4.stand.parse=lambda argv: parse(argv+['--post-load',post])\nbase=Path('D:/civ5-runs/20261009-125504-r4-i2-final2-a-new-1')\nlabel='i2-reload-'+post\nsys.argv=['run_big_game.py','--host',str(root/'host/out/x64-43-i2l/civ5host64.exe'),'--dll',str(root/'host/out/x64-43-i2l/CvGameCore_Expansion2.dll'),'--db','C:/Dev/_Personal/_Mods/civ5/host/work/modded.db','--text','C:/Dev/_Personal/_Mods/civ5/host/work/localization.db','--mods',str(root/'host/fixtures/r4_mods.json'),'--save',str(base/'checkpoint.c5rt'),'--runs-dir',str(base/'reload-control'),'--turns','1','--label',label,'--output',str(root/'host/work/r4'/(label+'.json'))]\nraise SystemExit(r4.main())\n"
+  },
+  "limits": "No reference state assigned, no path removed or normalized, no pins re-pinned; deterministic continuation remains unqualified."
+}

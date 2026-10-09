@@ -70,6 +70,11 @@ The v1 writer accepts a completed all-AI round only after the batch verifies eve
 and acknowledges its checkpoint. Exactly one living AI must be turn-active for the next round, with
 no living human. Native player serialization preserves that actual turn-active state. The human
 checkpoint guard is unchanged. Continued saves use `continued.c5rt`, preserving the copied input.
+For its native v1 reload, the R4 runner explicitly selects the existing `--post-load water` path:
+water-first cache restoration preserves the measured turn-100 map block and water flags. The default
+original-client landmass rebuild changes 208 cached plot observations in this fixture. Water-only
+restoration does not resolve the separately observed turn-101 AI continuation divergence; execution
+and deterministic continuation remain separate results. Original `.Civ5Save` import defaults are unchanged.
 
 `CvUnit::DoUpgradeTo` can request selection of an upgraded unit belonging to active AI player 0.
 The host supports that reached replacement selection (`clear=true`, `toggle=false`, `sound=false`):
