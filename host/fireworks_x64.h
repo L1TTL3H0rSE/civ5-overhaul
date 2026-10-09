@@ -9,7 +9,22 @@
 #include <ctime>
 #include <map>
 #include <climits>
+#include <malloc.h>
 #include "CvStringUtils.h"
+
+// FMemHooks/FDefNew pair these operations; CvAStar needs real 64-byte-aligned node storage.
+void* FireMallocAlignedNoTracking(size_t size, size_t alignment, const char*, int line) {
+    char args[96]; sprintf(args, "[%I64u,%I64u,%d]", (unsigned __int64)size, (unsigned __int64)alignment, line);
+    r1_call("FireMallocAlignedNoTracking", args);
+    if (!size || !alignment || (alignment & (alignment - 1))) r1_unsupported("FireMallocAlignedNoTracking.arguments", args);
+    void* block = _aligned_malloc(size, alignment);
+    if (!block) r1_unsupported("FireMallocAlignedNoTracking.allocation_failed", args);
+    return block;
+}
+void FireFreeAlignedNoTracking(void* block) {
+    r1_call("FireFreeAlignedNoTracking", block ? "[\"non-null pointer\"]" : "[null]");
+    _aligned_free(block);
+}
 
 // FLuaTypes.h owns the registry reference; StackValue::Reference supplies the public ref/pop sequence.
 FLua::Value::Value() : m_pkLuaState(NULL), m_iRef(LUA_NOREF) { r1_call("FLua::Value::Value"); }

@@ -121,6 +121,14 @@ namespace FLua { namespace Details { void Error(const char*, ...); bool CCallWit
 static int protectedSuccess(lua_State* L) { ++*(int*)lua_touserdata(L, 1); lua_pushinteger(L, 41); lua_setglobal(L, "registered"); return 0; }
 static int protectedError(lua_State* L) { return luaL_error(L, "controlled protected error"); }
 int main(int argc, char** argv) {
+    GUID redirected;
+    if (!redirectImport(GetModuleHandle(NULL), "ole32.dll", "CoCreateGuid", (void*)probeGuid)) return 63;
+    if (CoCreateGuid(&redirected) != S_OK || redirected.Data1 != 42) return 64;
+    unsigned char* aligned = (unsigned char*)FireMallocAlignedNoTracking(128, 64, __FILE__, 190);
+    if ((ULONG_PTR)aligned % 64) return 65;
+    memset(aligned, 0xa5, 128);
+    if (aligned[0] != 0xa5 || aligned[127] != 0xa5) return 66;
+    FireFreeAlignedNoTracking(aligned); FireFreeAlignedNoTracking(NULL);
     if (argc > 1 && !strcmp(argv[1], "protected_error")) {
         lua_State* L = luaL_newstate(); FLua::Details::CCallWithErrorHandling(L, protectedError, NULL); return 53;
     }
@@ -228,6 +236,12 @@ int main(int argc, char** argv) {
     return 99;
 }
 ''')
+            host_source = (root / 'host/host.cpp').read_text()
+            redirect = host_source[host_source.index('static int redirectImport('):host_source.index('// The game id (')]
+            source.write_text(source.read_text().replace('struct NativeArchiveOwner {', redirect + '''
+extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(GUID*);
+static HRESULT WINAPI probeGuid(GUID* g) { memset(g, 0, sizeof *g); g->Data1 = 42; return S_OK; }
+struct NativeArchiveOwner {'''))
             metadata = json.loads((out / 'build.json').read_text())
             compile = next(c['argv'] for c in metadata['commands'] if c['name'] == 'fireworks')
             compile = [str(source) if arg.endswith('host\\fireworks.cpp') else
@@ -241,7 +255,7 @@ int main(int argc, char** argv) {
             subprocess.run([tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/SUBSYSTEM:CONSOLE', '/OUT:' + str(exe),
                 '/NODEFAULTLIB:libcmt.lib', '/NODEFAULTLIB:libcpmt.lib', '/LIBPATH:' + str(vc / 'lib/amd64'),
                 '/MANIFEST:EMBED', '/MANIFESTINPUT:' + str(out / 'host-amd64.manifest'),
-                '/LIBPATH:' + str(sdk / 'Lib/x64'), 'msvcrt.lib', 'msvcprt.lib', 'kernel32.lib',
+                '/LIBPATH:' + str(sdk / 'Lib/x64'), 'msvcrt.lib', 'msvcprt.lib', 'kernel32.lib', 'ole32.lib',
                 work / 'probe.obj', work / 'stub.obj', out / 'fireworks.obj', out / 'r1_journal.obj', out / 'db_x64.obj',
                 out / 'r1_sqlite.lib', out / 'r1_varargs.obj', out / 'r1_closed_data.obj', out / 'CvGameCore_Expansion2-abort.obj',
                 out / 'r1_lua.lib'], check=True, capture_output=True)

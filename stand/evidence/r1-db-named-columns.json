@@ -7233,8 +7233,13 @@
       "new case recognition",
       "new case dispatch and enclosing else braces"
     ],
-    "engine_sources_unchanged": {
-      "host.cpp": "55386705b14277c0a2ac3a9bec9e255bf076dc04e4888e598088d0bf95f55d8a",
+    "host_x86": {
+      "status": "PASS",
+      "tokens": 1489075,
+      "sha256": "5447d74d05383946e8832c1664114a20fd762320d0ef1bd9e37186418f644d18"
+    },
+    "source_sha256": {
+      "host.cpp": "702ce67cb0ee5e9e4e22966f541feefe84793a4248d8e9298429dd13d6bbe8ef",
       "fireworks.cpp": "1eba14fdbc9a77c65109650fa672249da7ba22fcab84a7c73d59073db57ea9c1",
       "save.cpp": "7d88195d2683748af6f7ef826fbf4df5a2852b921c678f7f31aa71925b050377"
     },
