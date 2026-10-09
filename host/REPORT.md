@@ -1,3 +1,65 @@
+# V3 unit-name lifetime — DONE: verified x86 V1+V2+V3 candidate (2026-10-09)
+
+Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll` (I386, LLVM19 Release, 43 civs, 16,983,552 bytes).
+SHA256: `4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37`. **Not installed.** Fable performs installation after
+acceptance with the game closed, a V2 `.bak` next to the DLL, and `mods/hashes.json` updated.
+Keep the existing backups; the new V2 backup can be named `.bak-v2-07c7374c`.
+
+VP branch `codex/V3`, commit `8b854145820fb2317dd708da78350f06d9eb37dd`, starts at `codex/V2`
+`fc377593`. The sole tracked source change is `CvUnitClasses.cpp`: return the live
+table entry's `c_str()` or NULL. The tracked R9 patch applies unchanged; no new patch
+for the same defect. The V1/V2 reference recipe and LLVM19 inputs match; 172 ordinary
+VP source units plus the PCH and clang shim were built. The generated version marker
+changes to identify the new commit; no gameplay source other than the getter changes.
+
+| Check | Result |
+|---|---|
+| I386 exact-body ownership control | V2 FAIL as expected; V3 PASS, all four cases |
+| Real name Lookup sample | V2: 0/3/0 truncated; V3: 0/0/0; three named merchants and nine name Lookups per process |
+| Candidate V2 matrix | 8 scenarios ×3 batch + ×3 Rust = 48 x86 engines; all PASS |
+| Full/final diagnostics | 14 more engines, PASS |
+| Retained V2 comparison | 85 pairs, 4815 nine-PATH checkpoints equal, 250 journals byte-identical |
+| Austria import and team tail | 3 fresh engines; 64 teams each canonical; active flags unchanged |
+| Trait cache load | Spain/Rome ×3 save/load pairs = 12 engines, PASS; yield arrays unchanged |
+| V1 raw repeatability | map/support/players PASS; no stock-map exception |
+| Patch composition | five x86 / nine x64, PASS; x64 apply-check only |
+| Pure checks | 17 PASS |
+| Protected inputs | 3104 files unchanged |
+
+The name test uses a separate x86 observer host and the unmodified candidate DLL;
+it forwards real Lookup calls without repairing their keys. All nine V3 unit names
+are valid entries from the pinned 12-name Venetian-merchant table. V2's bounded name
+triple retains repeatability **FAIL** (one-byte serialized size difference); V3 is PASS.
+The earlier V2 attempt retained two empty-name assertion failures and counts 3/0/3.
+These failures are evidence of the defect, not discarded passing runs. Native exact-body
+controls establish lifetime ownership independently of heap behavior or instrumentation.
+
+Process accounting: 83 completed acceptance engine processes plus three preliminary
+name attempts = 86 x86 hosts, with 24 Rust clients; four library-only ownership runs
+(two exploratory, two final) are separate. Before each host/client launch the runner
+uses `stand.pipeline.engines_running`, the unchanged V1 guard, the shared x86 mutex,
+and a full `CivilizationV*.exe` inventory. It waited for other sessions; no foreign
+process was stopped. x64 processes were allowed to continue.
+
+R9's measured AMD64 freed-buffer/NUL/sanitizer cause is historical evidence; V3 adds
+I386 ownership and engine verification. No x64 rebuild, game-client launch, installation,
+download, provider call, push or merge. Historical stock/plot/P15 suite is NOT RUN in
+V3: the candidate matrix uses V2's identical retained host and Rust binaries, with
+unchanged expectations. Candidate P15 trace is NOT RUN; Austria required projection PASS.
+No new production host behavior, pins, save code, or policy reasons changed.
+
+After installation with the game closed, subsequent gameplay no longer copies this
+freed buffer when assigning unique unit names. Save format and loading semantics
+are unchanged; existing saved corrupt names are not repaired. Rollback with the game
+closed: rename the saved V2 `.bak-v2-07c7374c` back to `CvGameCore_Expansion2.dll`.
+V3 created no installed backup and changed no installed file.
+
+[Evidence](../stand/evidence/v3-name-lifetime.json), [build](../stand/evidence/v3-build.json),
+[apply checks](../stand/evidence/v3-apply-check.json), [input hashes](../stand/evidence/v3-inputs.zip),
+[upstream PR text](../mods/upstream/unit_name_lifetime.md). Exact commands and local commits:
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/V3/impl-status.md`.
+Ponytail self-review only; independent acceptance remains with Fable.
+
 # R9 name-key lifetime — DONE: measured cause, fix and bounded qualification (2026-10-09)
 
 R7-01 originates in VP's `CvUnitEntry::GetUnitNames`, before the Localization adapter.

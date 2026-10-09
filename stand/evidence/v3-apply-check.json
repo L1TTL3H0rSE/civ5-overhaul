@@ -1,0 +1,208 @@
+{
+  "x86": {
+    "status": "PASS",
+    "checks": [
+      {
+        "patch": "vp_plot_init.patch",
+        "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x86",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_plot_init.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_state_init.patch",
+        "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x86",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_state_init.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_team_flags.patch",
+        "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x86",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_team_flags.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_trait_yield_flags.patch",
+        "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x86",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_trait_yield_flags.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_unit_name_lifetime.patch",
+        "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x86",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_unit_name_lifetime.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "x64": {
+    "status": "PASS",
+    "checks": [
+      {
+        "patch": "vp_x64.patch",
+        "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_x64.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_x64_save_counts.patch",
+        "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_x64_save_counts.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_x64_localization.patch",
+        "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_x64_localization.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_trace.patch",
+        "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_trace.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_plot_init.patch",
+        "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_plot_init.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_state_init.patch",
+        "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_state_init.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_team_flags.patch",
+        "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_team_flags.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_trait_yield_flags.patch",
+        "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_trait_yield_flags.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      },
+      {
+        "patch": "vp_unit_name_lifetime.patch",
+        "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+        "command": [
+          "git",
+          "-C",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\work\\v3\\apply-x64",
+          "apply",
+          "--check",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-v3\\host\\vp_unit_name_lifetime.patch"
+        ],
+        "exit_code": 0,
+        "stderr": ""
+      }
+    ]
+  }
+}

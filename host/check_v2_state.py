@@ -37,11 +37,11 @@ def projection(path):
     return value
 
 
-def experiments(dll):
+def experiments(dll, sources=None):
     directory = WORK / 'scenarios'
     directory.mkdir(exist_ok=True)
     paths = []
-    for source in sorted((ROOT / 'stand/scenarios').glob('*.json')):
+    for source in sources if sources is not None else sorted((ROOT / 'stand/scenarios').glob('*.json')):
         if source.name.endswith('.pins.json'):
             continue
         exp = run.read_experiment(source)
