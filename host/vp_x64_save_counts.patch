@@ -47,3 +47,24 @@
  	loadFrom >> count;
  
  	//failsafe - may be pointless but let's try
+--- a/CvGameCoreDLL_Expansion2/CvAStar.cpp
++++ b/CvGameCoreDLL_Expansion2/CvAStar.cpp
+@@ -4106,7 +4106,7 @@
+ {
+ 	writeTo.clear();
+ 
+-	size_t count = 0;
++	unsigned int count = 0;
+ 	CvPathNode current;
+ 
+ 	kStream >> count;
+@@ -4122,7 +4122,8 @@
+ //cannot use templated serialziation because this is a derived class
+ FDataStream& operator<<(FDataStream& kStream, const CvPathNodeArray& readFrom)
+ {
+-	kStream << readFrom.size();
++	if (readFrom.size() > UINT_MAX) throw std::length_error("serialized path exceeds uint32");
++	kStream << static_cast<unsigned int>(readFrom.size());
+ 	for (size_t i = 0; i < readFrom.size(); i++)
+ 		kStream << readFrom.at(i);
+ 

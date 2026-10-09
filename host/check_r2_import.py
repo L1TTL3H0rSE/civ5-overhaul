@@ -16,6 +16,8 @@ SOURCE = r'''
 #include <FireWorks/FStlContainerSerialization.h>
 #include "CvTeamFlagsSerialization.h"
 #include "CvTraitYieldFlags.h"
+#include "CvAStarNode.h"
+// R2_PATH_SERIALIZERS
 std::string g_logDir;
 extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
 struct CaptureStream : FDataStream {
@@ -48,6 +50,12 @@ int main(int argc, char** argv) {
         if (!input) return 19;
         size_t bytesRead=fread(actual,1,sizeof actual,input); fclose(input);
         return bytesRead!=sizeof content || memcmp(content,actual,sizeof content) ? 20 : 0;
+    }
+    if (!strcmp(mode, "path32")) {
+        const unsigned char saved[] = {1,0,0,0,2,0,0,0,3,0,0,0,4,0,5,0};
+        bytes.assign(saved,saved+sizeof saved); CvPathNodeArray nodes; stream >> nodes;
+        if (!stream.AtEnd() || nodes.size()!=1 || nodes[0].m_iMoves!=2 || nodes[0].m_iTurns!=3 || nodes[0].m_iX!=4 || nodes[0].m_iY!=5) return 30;
+        CaptureStream written; written << nodes; return written.bytes!=bytes ? 31 : 0;
     }
     if (!strcmp(mode, "trait_flags")) {
         const unsigned char saved[] = {116,0,255}; bytes.assign(saved,saved+3);
@@ -142,7 +150,14 @@ def main():
     results = []
     with tempfile.TemporaryDirectory(dir=Path(build.HERE)/'work/r2') as temporary:
         work = Path(temporary)/'probe'; work.mkdir()
-        source = work/'probe.cpp'; source.write_text(SOURCE)
+        source = work/'probe.cpp'
+        vp_include = Path(next(x[2:] for x in recipe if x.startswith('/I') and x.endswith('CvGameCoreDLL_Expansion2')))
+        path_source = (vp_include/'CvAStar.cpp').read_text()
+        functions = []
+        for signature in ['FDataStream& operator>>(FDataStream& kStream, CvPathNodeArray&', 'FDataStream& operator<<(FDataStream& kStream, const CvPathNodeArray&', 'FDataStream & operator >> (FDataStream & kStream, CvPathNode &', 'FDataStream & operator << (FDataStream & kStream, const CvPathNode &']:
+            start = path_source.index(signature); end = path_source.index('\n}', start) + 2
+            functions.append(path_source[start:end])
+        source.write_text(SOURCE.replace('// R2_PATH_SERIALIZERS', '\n'.join(functions)))
         command = [str(source) if x.endswith('host\\save.cpp') else '/Fo'+str(work/'probe.obj') if x.startswith('/Fo') else x for x in recipe]
         subprocess.run(command,env=env,capture_output=True,check=True)
         link = [tc/'llvm19/bin/lld-link.exe','/MACHINE:x64','/SUBSYSTEM:CONSOLE','/OPT:REF','/ERRORLIMIT:0','/demangle:no','/OUT:'+str(work/'probe.exe'),
@@ -155,10 +170,10 @@ def main():
             r1_stubs.generate(r1_stubs.unresolved(result.stdout+result.stderr),assembly)
             subprocess.run([tc/'llvm19/bin/clang.exe','-target','x86_64-pc-windows-msvc','-c',assembly,'-o',work/'abort.obj'],capture_output=True,check=True)
             subprocess.run(link+[work/'abort.obj'],env=env,capture_output=True,check=True)
-        for mode in ('valid','container32','enum_widths','team_flags','trait_flags','cache_valid','cache_escape','cache_mode','cache_closed','team_live_bool','short','length','endian','bool','seek','skip','write'):
+        for mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','cache_valid','cache_escape','cache_mode','cache_closed','team_live_bool','short','length','endian','bool','seek','skip','write'):
             journal=work/(mode+'.jsonl')
             result=subprocess.run([work/'probe.exe',mode],env=dict(env,CIV5_R1_JOURNAL=str(journal)),capture_output=True,timeout=20)
-            expected=0 if mode in ('valid','container32','enum_widths','team_flags','trait_flags','cache_valid') else 78
+            expected=0 if mode in ('valid','container32','enum_widths','team_flags','trait_flags','path32','cache_valid') else 78
             records=[json.loads(s) for s in journal.read_text().splitlines()]
             assert result.returncode==expected,(mode,result.returncode,result.stderr)
             if expected: assert records[-1]['event']=='unsupported',records[-1]

@@ -3,7 +3,7 @@
 ## AMD64 host (R1/R2, separate from the x86 binary below)
 
 Manual build, with a separate source tree containing `host/vp_x64.patch` and
-`host/vp_x64_save_counts.patch` (legacy save container lengths stay unsigned 32-bit), and
+`host/vp_x64_save_counts.patch` (legacy container and path-cache lengths stay unsigned 32-bit), and
 `host/vp_x64_localization.patch` (friend access for form metadata; no layout change), plus
 `host/vp_team_flags.patch` (consume and clear unused legacy team flag padding) and
 `host/vp_trait_yield_flags.patch` (initialize and reconstruct three derived trait caches):
