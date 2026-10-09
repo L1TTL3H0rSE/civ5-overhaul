@@ -4,7 +4,7 @@
   "task": "B3",
   "status": "DONE",
   "baseline": "6f9afa444739e259aa0cdd1328f40da0cc69cb39",
-  "qualified_code_commit": "57009cdec9846b5bef63fe630083577bcd64c044",
+  "qualified_code_commit": "818e1d01246ac8f5f9ac3229415c95164c28b300",
   "commits": [
     "f833b42 bench(B3-1): cache only the static system prefix and report input billing",
     "f3ff087 bench(B3-2): sample frozen observations without dispatching game commands",
@@ -13,7 +13,9 @@
     "5041e2d bench(B3-5): report offline unit repetition and refused-command metrics",
     "424ee34 bench(B3-6): pin operating points and require explicit mixed comparisons",
     "63f5925 bench(B3-7): preflight one production request and close without dispatch",
-    "57009cd bench(B3): retain partial probe costs and separate missing responses"
+    "57009cd bench(B3): retain partial probe costs and separate missing responses",
+    "f110e41 docs(B3): record fake qualification, owner commands and explicit limits",
+    "818e1d0 bench(B3): update native size helper self-check for system blocks"
   ],
   "real_models": "NOT RUN",
   "actual_provider_spend_usd": 0,
@@ -182,6 +184,10 @@
     "7_preflight": "B2Tests.test_preflight_exact_production_body_once_then_clean_close_no_dispatch; test_preflight_api_and_schema_errors_never_retry_and_close"
   },
   "protected_sources": "UNCHANGED: diff paths checked against the B3 allowlist; agent.py untouched",
+  "additional_checks": {
+    "native_size_helper": "PASS: import-time assertions and current system-block byte-count assertion; no engine",
+    "note": "Final helper check initially exposed its old string-system fixture; corrected in 818e1d0 and rechecked successfully."
+  },
   "limits": [
     "Real provider cache hits, token counts, USD and behavior NOT RUN; fake usage is canned.",
     "Native preflight and full B2 native episodes NOT RUN; only one real v1 load/close was authorized for this qualification.",
