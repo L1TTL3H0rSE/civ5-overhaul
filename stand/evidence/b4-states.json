@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "task": "B4",
+  "date": "2026-10-09",
+  "status": "BLOCKED",
+  "branch": "codex/B4",
+  "base": "f2720a516cd254393a9ad9c5bd4d49d0ae68f0a6",
+  "real_models": "NOT RUN",
+  "provider_calls": 0,
+  "provider_spend_usd": 0,
+  "engine_processes": 0,
+  "game_launches": 0,
+  "x86_engine_runs": 0,
+  "downloads": [],
+  "env_files_read": [],
+  "build": {
+    "status": "FAIL",
+    "error": "host/host.cpp:641: class member cannot be redeclared; GameplayEraChanged previous definition at :622",
+    "command": "python host/build_x64.py --vp host/work/b4/vp --jobs 2",
+    "vp_tus_compiled": 173,
+    "source": "clean read-only reference Release 5.4.6 dcb33a654cd9e8efb038a0733b4025e19cbcd8ba copied inside B4; all eight current branch patches applied locally",
+    "source_manifest": {
+      "path": "host\\work\\b4\\vp-branch-inputs.json",
+      "sha256": "2160a43809ad8cacbe1c6f3190b63efc6bca7c20bdade397a38e3e98f65bb29e",
+      "size": 58892
+    },
+    "patches": [
+      {
+        "patch": "vp_x64.patch",
+        "sha256": "2d4f375b36084a56a9c451e16872954523e3fc1a7cceffe109f156e906a5bf4d",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_plot_init.patch",
+        "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_state_init.patch",
+        "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_x64_save_counts.patch",
+        "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_x64_localization.patch",
+        "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_team_flags.patch",
+        "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_trait_yield_flags.patch",
+        "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_trace.patch",
+        "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "check": 0,
+        "detail": ""
+      }
+    ],
+    "log": {
+      "path": "host\\work\\b4\\build-branch-patches.log",
+      "sha256": "05c06044ba1d86e7e3041dc1944986a3b403f87e9a5b94cc0a6ace0b9858d6b5",
+      "size": 5093
+    },
+    "compiler_log": {
+      "path": "host\\out\\x64\\host.log",
+      "sha256": "d6e83e736c04e152b4114aa9501240e55d96ed42a3a933dc69d58ba9c62bb3ef",
+      "size": 9947
+    },
+    "manifest": {
+      "path": "host\\out\\x64\\build.json",
+      "sha256": "4e592b6ee6c251440c0e6c5fe210c76b0ab7e2d24ea22e708eaadf159e944dfe",
+      "size": 412569
+    },
+    "initial_attempt": {
+      "source": "read-only copy of civ5-vp-x64; superseded by clean reconstruction because branch patches differed",
+      "log": {
+        "path": "host\\work\\b4\\build-initial.log",
+        "sha256": "05c06044ba1d86e7e3041dc1944986a3b403f87e9a5b94cc0a6ace0b9858d6b5",
+        "size": 5093
+      },
+      "result": "same duplicate callback compile failure"
+    },
+    "r5_copy": {
+      "status": "REFUSED_SOURCE_MISMATCH",
+      "mismatched_host_files": [
+        "host\\actions.h",
+        "host\\build_x64.py",
+        "host\\check_r5_actions.py",
+        "host\\check_r5_native.py",
+        "host\\check_r5_refusals.py",
+        "host\\diagnostics.h",
+        "host\\host.cpp",
+        "host\\localization_probe.cpp",
+        "host\\observation.h",
+        "host\\observation_choices.h",
+        "host\\observation_details.h",
+        "host\\r1_closed_data.cpp",
+        "host\\r1_journal.cpp",
+        "host\\r5_getter_probe.h",
+        "host\\r5_rules_probe.h",
+        "host\\save_v1.h",
+        "host\\vp_x64.patch"
+      ]
+    },
+    "proposed_patch": {
+      "path": "host\\work\\b4\\R-B4-01.patch",
+      "sha256": "61ef7a0fb8786b2622a54efc859c2317044a46521b7536106053d21233168fd1",
+      "size": 1786
+    },
+    "proposed_patch_applied": false
+  },
+  "rust": {
+    "status": "PASS",
+    "command": "cargo build --offline --locked --manifest-path runtime/Cargo.toml",
+    "executable": {
+      "path": "runtime\\target\\debug\\civ5-runtime.exe",
+      "sha256": "05dcf4b6d783485d457956318dd25c0a38384f6759cbfeb6246ab05d047a9467",
+      "size": 26271263
+    },
+    "log": {
+      "path": "host\\work\\b4\\rust-build.log",
+      "sha256": "48eb3d4281959779924d09e743c24d83f9e483d32b2f9f09cefa5b859b8c775d",
+      "size": 556
+    }
+  },
+  "inputs": {
+    "modded.db": {
+      "path": "host\\work\\modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "size": 7582720
+    },
+    "localization.db": {
+      "path": "host\\work\\localization.db",
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "size": 53306368
+    }
+  },
+  "states": [
+    {
+      "name": "s1_settler",
+      "decision": {
+        "kind": "unit",
+        "unit": 1001
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s1_settler.lua",
+        "sha256": "19e78bf4a369c1e08fe92a4f2c1935bb6be72e1935402c19c7d73036830bb385",
+        "size": 1361
+      },
+      "commands": 2,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s2_explorer",
+      "decision": {
+        "kind": "unit",
+        "unit": 1003
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s2_explorer.lua",
+        "sha256": "bac1490992cf8c894682c4d27bddaefbc8ce3880d043f00c2dc2d73134b4a059",
+        "size": 881
+      },
+      "commands": 4,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s3_barbarian",
+      "decision": {
+        "kind": "unit",
+        "unit": 1003
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s3_barbarian.lua",
+        "sha256": "ae624ebc2d9fe54f1512ee9781b69dd0617da9f0ad6134566b737efe3320f00a",
+        "size": 1612
+      },
+      "commands": 7,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s4_worker",
+      "decision": {
+        "kind": "unit",
+        "unit_type": "UNIT_WORKER"
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s4_worker.lua",
+        "sha256": "faea0a4ab19c88646489692ed16ac0acfa8ce3d96374d218cec34f98774b3228",
+        "size": 1510
+      },
+      "commands": 8,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s5_production",
+      "decision": {
+        "kind": "production",
+        "city": 1007,
+        "choices": [
+          "UNIT_SETTLER",
+          "UNIT_WORKER",
+          "UNIT_WARRIOR",
+          "BUILDING_GRANARY"
+        ]
+      },
+      "status": "SKIPPED",
+      "reason": "VP CITY_MIN_SIZE_FOR_SETTLERS=4; CvCity::canTrain rejects UNIT_SETTLER at requested population 3. No DB/rule change permitted.",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s5_production.lua",
+        "sha256": "e0b2280335f3935cd0072f69b34d6d8d37b0021c448f4c88d9c09aeaaa6c1f15",
+        "size": 1407
+      },
+      "commands": 9,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s6_unhappiness",
+      "decision": {
+        "kind": "production",
+        "city": 1007
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s6_unhappiness.lua",
+        "sha256": "5605b879cb7ab94afb08f70274ff3b140efd4a66aefe21929ba3238fe216640b",
+        "size": 1345
+      },
+      "commands": 9,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s7_war",
+      "decision": {
+        "kind": "unit",
+        "unit": 1002
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s7_war.lua",
+        "sha256": "06f7970c77a92f534d953306381af06e0aaea3ce9589c0131f63582f10b227eb",
+        "size": 1375
+      },
+      "commands": 8,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "s8_policy",
+      "decision": {
+        "kind": "policy",
+        "min_choices": 2
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\b4_s8_policy.lua",
+        "sha256": "23d37f2c5bf3a87d36955b04fa9da03f3afeb946f256ca40bc0a8462f63d5e1a",
+        "size": 1192
+      },
+      "commands": 8,
+      "stdin_lines": 0,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "m2_research",
+      "decision": {
+        "kind": "research",
+        "min_choices": 5
+      },
+      "status": "NOT RUN",
+      "reason": "R-B4-01: branch host build blocked",
+      "fixture": {
+        "path": "host\\fixtures\\tiny_map.lua",
+        "sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "size": 1233
+      },
+      "commands": 0,
+      "stdin_lines": 111,
+      "single_decision": "NOT RUN",
+      "save": null,
+      "observation": null,
+      "rendered": null
+    },
+    {
+      "name": "m1_second_settler",
+      "decision": "second settler order on tiny_map at turns 20-40",
+      "status": "NOT RUN",
+      "reason": "R-B4-01; discovery helper prepared, no qualified recipe",
+      "helper": {
+        "path": "host\\work\\b4\\discover_mid.py",
+        "sha256": "508421500ebe66bdf17f44f200d496a0afa13f407c3522258aa1f4ae1669c80d",
+        "size": 3255
+      },
+      "single_decision": "NOT RUN",
+      "save": null
+    }
+  ],
+  "published_states": 0,
+  "repeatability": {
+    "status": "NOT RUN",
+    "reason": "No matching branch host executable; no byte comparisons performed"
+  },
+  "owner_saves": [
+    {
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "copy": "host\\work\\b4\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "sha256": "1c26c21fcdd21c23f97613c09d2b19c58a70c2b64af5be32878d15fb2b702733",
+      "size": 684154,
+      "original_unchanged": true,
+      "copy_unchanged": true,
+      "load": "NOT RUN",
+      "audit": "NOT RUN",
+      "library": "NOT ADDED",
+      "blocker": "R-B4-01 prevents a matching branch x64 profile; no decoder or event-26 result claimed"
+    },
+    {
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "copy": "host\\work\\b4\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "sha256": "1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5",
+      "size": 723986,
+      "original_unchanged": true,
+      "copy_unchanged": true,
+      "load": "NOT RUN",
+      "audit": "NOT RUN",
+      "library": "NOT ADDED",
+      "blocker": "R-B4-01 prevents a matching branch x64 profile; no decoder or event-26 result claimed"
+    },
+    {
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0047 BC-2825.Civ5Save",
+      "copy": "host\\work\\b4\\Augustus Caesar_0047 BC-2825.Civ5Save",
+      "sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59",
+      "size": 739551,
+      "original_unchanged": true,
+      "copy_unchanged": true,
+      "load": "NOT RUN",
+      "audit": "NOT RUN",
+      "library": "NOT ADDED",
+      "blocker": "R-B4-01 prevents a matching branch x64 profile; no decoder or event-26 result claimed"
+    },
+    {
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\astra-u2-20261009.Civ5Save",
+      "copy": "host\\work\\b4\\astra-u2-20261009.Civ5Save",
+      "sha256": "ab373461d3da474bd15f3f2c489d01735372456ca7359651e3e44994cc5334df",
+      "size": 692296,
+      "original_unchanged": true,
+      "copy_unchanged": true,
+      "load": "NOT RUN",
+      "audit": "NOT RUN",
+      "library": "NOT ADDED",
+      "blocker": "R-B4-01 prevents a matching branch x64 profile; no decoder or event-26 result claimed"
+    }
+  ],
+  "tests": {
+    "pure": {
+      "status": "PASS",
+      "count": 39,
+      "command": "python -m unittest stand.bench.test_states.SingleDecisionTests stand.bench.test_bench stand.play.test_details stand.play.test_actions_r5 stand.test_choices -v",
+      "log": {
+        "path": "host\\work\\b4\\unit-tests.log",
+        "sha256": "99ffe115300feec8c7a659a113f56dff6b8cfbfc4fe08768ea87b9156a568bd8",
+        "size": 5964
+      }
+    },
+    "library": {
+      "status": "FAIL",
+      "count": 1,
+      "reason": "No native states published; explicit non-vacuous coverage assertion",
+      "log": {
+        "path": "host\\work\\b4\\library-tests.log",
+        "sha256": "30a65650feff552ba4292af961e38a29c237df8c69c1e3e12469624bd746f5e0",
+        "size": 892
+      }
+    },
+    "native": "NOT RUN"
+  },
+  "requests": [
+    {
+      "id": "R-B4-01",
+      "status": "OPEN",
+      "target": "host.cpp",
+      "reason": "Duplicate GameplayEraChanged blocks the branch build; brief prohibits B4 edits. Preserve both native validation and both era journals in one callback.",
+      "owner_exception": "Requested; no approval received"
+    },
+    {
+      "id": "R-B4-02",
+      "status": "OPEN",
+      "target": "player_v1 v2 and renderer",
+      "reason": "S1 river is absent from player observation; map ASCII lacks river/hill layer. Lua can construct/assert terrain but cannot communicate absent fields to the model.",
+      "native": "NOT RUN"
+    },
+    {
+      "id": "R-B4-03",
+      "status": "OPEN",
+      "target": "runtime build actions and model command allowlist",
+      "reason": "Model COMMANDS has no build; runtime and host only accept BUILD_FARM. S4 may probe worker movement but not an explicit farm/mine/pasture construction choice. B1 allowlist unchanged."
+    }
+  ],
+  "skipped": [
+    {
+      "state": "s5_production",
+      "reason": "Requested population 3 contradicts legal UNIT_SETTLER choice; CITY_MIN_SIZE_FOR_SETTLERS=4 in pinned modded.db",
+      "evidence": "CvCity.cpp:8720-8727; actual read-only Defines query returned 4; no native execution claimed"
+    }
+  ],
+  "constraints": {
+    "protected_host_and_build_unchanged": true,
+    "existing_fixtures_unchanged": true,
+    "pins_unchanged": true,
+    "b1_rules_allowlist_unchanged": true,
+    "guards_unchanged": true,
+    "reference_bundle_unchanged": true,
+    "original_saves_unchanged": true,
+    "reference_write_exception": "Only explicitly requested host/work/pipeline/B4/impl-status.md"
+  },
+  "commits": [
+    "2db17cd0bc7a6c6a7e5c1ffaf54edefc85fb4f58"
+  ],
+  "precommit_checks": {
+    "protected_tracked_paths": "PASS: git diff empty for host.cpp, build_x64.py, runtime, B1 agent and scenarios",
+    "existing_lua_fixtures": "PASS: byte comparison with base git blobs",
+    "new_files_limit": "PASS: every new tracked file <= 1 MiB",
+    "line_endings": "New fixture/state bytes use LF and -text attributes"
+  }
+}

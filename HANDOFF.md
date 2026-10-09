@@ -1,4 +1,18 @@
 **R4 iteration 2 — PARTIAL, 9 October, `codex/R4`.** Fresh repaired x64 runs reach 100/105 with clean exits; all nine paths match each other and official x86 at 101 checkpoints (0–100). Registry input is derived and hashed. R4-09 was a pre-existing x86 readiness-refresh omission, fixed without repinning. The x64 turn-zero treasury underflow is fixed as category 3 with a separate profile. Save100 → load →105 executes, and two reloads repeat exactly, but gameplay diverges from uninterrupted play at 101; deterministic save/reload remains FAIL. Official x86 completes 105 then crashes in teardown; no OOM or turn ceiling was established. Isolated 41–50 means: x64 8.50 s versus x86 1.84 s, with flags unchanged. Full tables, classifications and evidence: top [host/REPORT.md](host/REPORT.md) and [r4-big-game.json](stand/evidence/r4-big-game.json). Commits and remaining work: owner's `host/work/pipeline/R4/impl-status.md`. No deletions; cleanup retains the final three runs. Local commits only.
+
+**B4 — BLOCKED, 9 октября, `codex/B4`.** Исходная ветка не собирает x64: два
+`GameplayEraChanged` в `host.cpp:622/641`; R-B4-01 требует объединить их с сохранением
+обоих журналов, но B4 запрещено менять host.cpp. Предложенный патч сохранён в
+`host/work/b4/R-B4-01.patch`, не применён. R5-бинарники не использованы: исходники не совпадают.
+Подготовлены восемь новых candidate fixtures, `stand/bench/make_states.py` и проверки одного
+решения; 39 focused tests PASS, Rust собран offline. Нативных состояний пока нет: native
+API/audit/повторяемость и четыре загрузки owner saves — NOT RUN. Сейвы владельца скопированы
+с проверкой SHA256, оригиналы целы. S5 пропущена: в VP поселенец требует pop 4, бриф — pop 3.
+R-B4-02: текущий player_v1 v2/рендер не передаёт реку для S1. Модели/игра/x86 не запускались;
+B1, guards, существующие fixtures/pins/host.cpp/build_x64.py не изменены. Таблица и команды:
+`stand/bench/states/README.md`; evidence `stand/evidence/b4-states.json`; статус конвейера
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B4/impl-status.md`.
+
 # Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V2 — проверенный кандидат, установка решается владельцем)
 
 **V2 — DONE, 9 октября, `codex/V2`, кандидат V1+V2 не установлен.**

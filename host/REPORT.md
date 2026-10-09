@@ -1,3 +1,24 @@
+# B4 — BLOCKED (2026-10-09): frozen single-decision states
+
+The unchanged branch host does not compile: `GameplayEraChanged` is defined twice at
+`host.cpp:622` and `:641`. Both definitions perform native checks but write distinct era
+journals. The B4 brief prohibits editing host.cpp; request **R-B4-01** and a proposed patch
+preserving both journals are recorded in `host/work/b4/R-B4-01.patch` (not applied).
+The allowed R5 profile-copy fallback was rejected because its sources differ from this branch.
+
+Rust built offline. An isolated local VP tree was reconstructed from clean Release 5.4.6
+plus all eight current tracked patches, without changing shared trees or downloading anything.
+New candidate fixtures, scripted generator and five pure isolation tests are prepared;
+39 focused tests PASS. **Zero native states qualified; save repeatability, owner-save loads
+and engine/API qualification NOT RUN.** The complete library test refuses zero-state coverage.
+No model calls, `.env` reads, installed-game changes, game launches or x86 engine runs.
+
+S5 is explicitly skipped: pinned `CITY_MIN_SIZE_FOR_SETTLERS=4` makes a legal settler choice
+at requested population 3 impossible. S1's river is constructible by Lua but absent from the
+current player observation/renderer (R-B4-02); no river fact is invented in model input.
+Four owner saves are copied and hash-verified, originals untouched. Details:
+[B4 states](../stand/bench/states/README.md), [evidence](../stand/evidence/b4-states.json).
+
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
 Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).
