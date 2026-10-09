@@ -1,4 +1,20 @@
-# H1 terminal playtest
+# R5 branch status: PARTIAL
+
+This worktree adds audited `--load <copied .Civ5Save or matching-profile v1 save>` and `reload`
+(save/close, then load in a fresh engine segment without exiting the client). The current v2 host
+also emits own orders/food/growth/economy/yields/happiness and visible-only TYPE names. Destination
+legality is checked by the host before a move mission; its effect guard remains unchanged.
+
+**Native qualification is NOT RUN.** The required new build/run artifacts exceed the task's literal
+1 MiB new-file limit; clarification is pending. R-H1-03/04 replacements and expanded actions are
+still unsupported. See the current status, planned load command and check results at the top of
+[host/REPORT.md](../../host/REPORT.md). Do not use a previous worktree's executable as this branch's build.
+
+The H1 instructions and qualification below are historical. R5's `play` additionally calls the
+stand fog auditor at every real prepared reply and validates all saved observations at close;
+private audit/debug files are never passed to the renderer or agent.
+
+# H1 terminal playtest (historical)
 
 Python standard library, Windows terminal, no original game client. Run from this checkout:
 

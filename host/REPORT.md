@@ -1,4 +1,56 @@
-# H1 — PARTIAL (2026-10-09)
+# R5 — PARTIAL (2026-10-09, codex/R5 from 01ae171)
+
+This branch does **not** yet qualify loaded human play. Three implementation slices are committed;
+replacement commands and expanded action/effect verification remain unfinished. No engine was run.
+
+| Request | Local commit | Status / check |
+|---|---|---|
+| R-H1-01 | `b3c79d0` | PARTIAL: explicit load v2, unchanged fog audit, play `--load`/`reload`, bench `--load`; 40 Python tests passed, 3 real tests skipped |
+| R-H1-02 | `698bb16` | PARTIAL: own orders, food/growth, city yields, economy and visible TYPE metadata; 50 Python tests passed, 3 real tests skipped |
+| R-H1-03 | none | NOT RUN: unfinished-selection commands/retention guards not implemented; engine rule not measured |
+| R-H1-04 | none | NOT RUN: policy/project/process/general promotion/ranged actions not implemented |
+| R-H1-05 | `426601d` | PARTIAL: destination/mission preflight; 14 Python tests passed, exact H1 real crash regression added but skipped |
+
+`python -m unittest discover -s stand -p "test_*.py"`: **85 passed, 32 skipped** (117 collected).
+AMD64 host syntax checking (`clang-cl /Zs`, branch source) passed with nine pre-existing pointer-cast
+warnings; Rust `--emit=metadata` type checking passed using read-only reference dependencies, producing
+a zero-byte binary-crate metadata file. These are **not** a native build or Rust test run.
+
+**Execution blocker:** the task's literal hard limit, “new files > 1 MiB are forbidden”, conflicts with
+the required new x64 build/private run copies: the reference DLL is 17,255,936 bytes; gameplay DB
+7,582,720 bytes; text DB 53,306,368 bytes. Clarification was requested whether the limit applies to
+Git additions and excludes necessary ignored build/run artifacts. Until answered, no such files,
+downloads, engine processes or VP changes are made. R-H1-03 needs actual retained-progress evidence
+before extending its guards; source inspection alone is not a measured game rule.
+
+Source findings only: `CvPlayer::clearResearchQueue` changes the queue/researching flags;
+`ResponseResearch(...,0,false)` calls `pushResearch(...,true)`. `CvCity::pushOrder` clears the queue
+before checking a replacement (`bPop=true`), so real legality preflight and retained-progress proofs
+are necessary. For H1 movement, `CvUnit::canMoveInto` checks destination stacking only with
+`MOVEFLAG_DESTINATION`; the previous host omitted it. **Measured engine rules: NOT RUN.**
+
+The copied Austria input under `host/work/r5/` is verified against
+`664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d`.
+After the branch build and qualification, the exact planned command from this worktree is:
+
+```powershell
+python stand/play/play.py --host host/out/x64/civ5host64.exe --load "host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save" --db-source C:/Dev/_Personal/_Mods/civ5/host/work/modded.db --text-source C:/Dev/_Personal/_Mods/civ5/host/work/localization.db --out host/work/r5/austria-play
+```
+
+That executable is **not built yet**. `reload` keeps the client open, saving/closing and starting a
+fresh guarded engine segment; each segment retains its own journal and audit. Original/v1 load,
+save/reload continuation, 30-turn loaded B1 repeatability, scripted H1 byte equality, Rust tests and
+`stand.test_real` on affected paths are all **NOT RUN**. Owner acceptance is **NOT_CHECKED**.
+
+Evidence: [r5-loaded-play.json](../stand/evidence/r5-loaded-play.json). Historical tests, fixtures,
+pins, `fake_host.py`, `engine_policy.txt`, installed game/saves and reference bundles are unchanged.
+No game/x86/x64 engine launch, push or merge. The only write to another checkout is the expressly
+requested R5 status file; synthetic tests use OS temporary directories. Ponytail/source-boundary
+self-review is not independent or owner acceptance.
+
+---
+
+# H1 — PARTIAL (2026-10-09, historical qualification)
 
 The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a
 city, choose idle research/production and policy branches, end turns, and save v1 on clean x64 close.

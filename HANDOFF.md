@@ -1,3 +1,16 @@
+**R5 — PARTIAL, 9 октября, `codex/R5` от `01ae171`.** Коммиты `b3c79d0` (R-H1-01: load v2,
+аудит, `play --load`/`reload`, bench load), `698bb16` (R-H1-02: own display fields/visible TYPE),
+`426601d` (R-H1-05: destination/mission preflight и регрессия H1). R-H1-03/04 не реализованы;
+правила замены ещё не измерены. Python discover: 85 passed, 32 skipped; целевые Python проверки
+новой границы PASS; C++ AMD64 syntax и Rust metadata/type check PASS. Бинарники не собраны,
+все Rust/engine/load/round-trip/30-turn/scripted acceptance — NOT RUN. Причина: запрошено уточнение
+буквального запрета новых файлов >1 MiB, поскольку обязательные DLL и приватные БД больше лимита.
+Исходный Austria save скопирован в `host/work/r5/`, SHA `664f4120…67020d` проверен.
+Точная будущая команда, границы и evidence — верх `host/REPORT.md` и `stand/evidence/r5-loaded-play.json`.
+Внешний статус: `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R5/impl-status.md`.
+Игра/движок не запускались; защищённые тесты/пины/fixtures/guards эффекта, VP и установленные файлы
+не менялись; только локальные коммиты, без push/merge. Это незавершённая реализация, не готовый playtest.
+
 **H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
 клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.
 Запуск из `C:/Dev/_Personal/_Mods/civ5-h1`:

@@ -1,5 +1,12 @@
 # civ5-runtime (P2.5)
 
+R5 branch: explicit `--mode load --observation-version 2` now passes the same strict observation
+boundary as new games; v1 retains its load refusal. The current v2 extension adds typed own display
+details and visible plot symbols (field/getter list in `host/CONTRACT.md`). Legacy v2 files remain
+readable. Effect/progress/completion guards in `main.rs` are unchanged. R5 native build and Rust
+execution tests are **NOT RUN** pending clarification of the task's new-file size limit; only
+metadata/type checking has passed. See `host/REPORT.md` for the incomplete request list.
+
 One Windows Rust binary, using the existing Python stand for preparation, private input copies,
 hashes, repetitions and conformance. Session mode owns one host process and sends one command
 only after validating the previous acknowledgment and its on-disk v2 snapshot.

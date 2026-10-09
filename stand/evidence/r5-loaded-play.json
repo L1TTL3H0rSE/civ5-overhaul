@@ -14,7 +14,8 @@
           "skipped_real": 3
         }
       ],
-      "real_load_and_roundtrip": "NOT RUN"
+      "real_load_and_roundtrip": "NOT RUN",
+      "commit": "b3c79d0"
     },
     "R-H1-02": {
       "status": "PARTIAL",
@@ -28,13 +29,22 @@
         }
       ],
       "native_getters": "NOT RUN",
-      "rust_tests": "NOT RUN"
+      "rust_tests": "NOT RUN",
+      "commit": "698bb16"
     },
     "R-H1-03": {
-      "status": "NOT RUN"
+      "status": "NOT RUN",
+      "implementation": "NOT IMPLEMENTED",
+      "measured_engine_rule": "NOT RUN",
+      "source_findings": [
+        "CvDllNetMessageHandler::ResponseResearch calls pushResearch(eTech,!bShift)",
+        "CvPlayer::clearResearchQueue clears queue and researching flags",
+        "CvCity::pushOrder clears queue before checking a replacement; must preflight and prove retained progress"
+      ]
     },
     "R-H1-04": {
-      "status": "NOT RUN"
+      "status": "NOT RUN",
+      "implementation": "NOT IMPLEMENTED"
     },
     "R-H1-05": {
       "status": "PARTIAL",
@@ -57,9 +67,115 @@
           "move unit=1002 x=3 y=3"
         ],
         "error": "move did not reach requested plot and spend moves"
-      }
+      },
+      "commit": "426601d"
     }
   },
   "owner_acceptance": "NOT_CHECKED",
-  "downloads": []
+  "downloads": [],
+  "blocker": {
+    "source": "User task hard constraint: new files > 1 MiB are forbidden",
+    "clarification": "Pending: whether required ignored build/run artifacts are exempt; no answer received",
+    "required_local_artifacts": [
+      {
+        "path": "C:/Dev/_Personal/_Mods/civ5-r1/host/out/x64-final-trace/CvGameCore_Expansion2.dll",
+        "bytes": 17255936
+      },
+      {
+        "path": "C:/Dev/_Personal/_Mods/civ5/host/work/modded.db",
+        "bytes": 7582720
+      },
+      {
+        "path": "C:/Dev/_Personal/_Mods/civ5/host/work/localization.db",
+        "bytes": 53306368
+      }
+    ]
+  },
+  "inputs": {
+    "austria": {
+      "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-162151-load-1\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+      "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+      "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+      "bytes": 214960
+    }
+  },
+  "checks": {
+    "python_discover": {
+      "command": "python -m unittest discover -s stand -p \"test_*.py\"",
+      "result": "PASS",
+      "collected": 117,
+      "passed": 85,
+      "skipped": 32
+    },
+    "cpp_syntax": {
+      "result": "PASS",
+      "compiler": "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+      "source": "host/host.cpp",
+      "mode": "AMD64 /Zs; flags from host/build_x64.py recipe; no object or executable",
+      "log": "host/work/r5/syntax-x64.log",
+      "log_sha256": "ee0f4c2c46fe2e107c1d63f9c9e3ee48a4563930cd885a73a61b34113b03a655",
+      "existing_warnings": 9
+    },
+    "rust_typecheck": {
+      "result": "PASS",
+      "compiler": "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/rustc.exe",
+      "command": "rustc --edition=2024 --crate-name civ5_runtime runtime/src/main.rs --extern serde=<reference deps>/libserde-d7c9c17505828894.rmeta --extern serde_json=<reference deps>/libserde_json-7864ca455127e61c.rmeta --extern windows_sys=<reference deps>/libwindows_sys-12be9dddeecd6392.rmeta -L dependency=<reference deps> --emit=metadata -o host/work/r5/runtime.rmeta",
+      "reference_deps": "C:/Dev/_Personal/_Mods/civ5/runtime/target/debug/deps",
+      "output_bytes": 0,
+      "prior_attempt": "-o NUL failed during final rename with Windows error 17; corrected to a zero-byte binary-crate metadata file"
+    },
+    "native_build": "NOT RUN",
+    "rust_tests": "NOT RUN",
+    "stand_test_real": "NOT RUN",
+    "original_load_audit": "NOT RUN",
+    "v1_save_reload_audit": "NOT RUN",
+    "loaded_b1_30_turns_two_processes": "NOT RUN",
+    "h1_scripted_byte_match": "NOT RUN"
+  },
+  "play_command": "python stand/play/play.py --host host/out/x64/civ5host64.exe --load \"host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save\" --db-source C:/Dev/_Personal/_Mods/civ5/host/work/modded.db --text-source C:/Dev/_Personal/_Mods/civ5/host/work/localization.db --out host/work/r5/austria-play",
+  "play_command_status": "NOT RUN: branch executable not built",
+  "source_sha256": {
+    "HANDOFF.md": "c5a3f1f18b5be8013c34114de739412e8806c0bac0b80af9f2b91b4c901cd7fc",
+    "host/CONTRACT.md": "160bde75e808d0c9925494b5ab66993cd2c71cb2ec2250729002a160b6bceefe",
+    "host/REPORT.md": "ef84be92810ee032b5411e38bbe6fa9435b89a22e02d90f7cbaed93664de537e",
+    "host/actions.h": "8d7d72d2b98decd45ca28784f798c804f9a0ac1fd21c28b8f030b240ea8970d7",
+    "host/host.cpp": "a1e4668dd2af6f7377110721db499860e7406838c2e09711ce788f38a24a893f",
+    "host/observation.h": "697e3f1f0bca195593984cddadc81d1d9111d182079477db47d6aa869f6fa13f",
+    "host/observation_details.h": "ff0412982664353270430b78d61ebbfb22905235ce0b79ffd21183363c1d5254",
+    "runtime/README.md": "e877d3e5662e30bfc2b909afe2d30f7c94b13f6464d763d9202a5a742e389cfe",
+    "runtime/src/observation.rs": "fde1276cb6922748a173c010a1e0007a7185c1f1e0627ebac69d65bcbe8cdf11",
+    "runtime/tests/test_display_observation.py": "e53777e596314529845a3a6068d6448a75c9868b36aeb88393bc8b0e5dde17c8",
+    "runtime/tests/test_loaded_observation.py": "83005c292ccb2c7f8e5e2a9b86b5df4603c73fec2b751d0d4f6c5356a7460fb4",
+    "stand/bench/agent.py": "98fbcebc678931828dc4d791feb9531383a04e9379562b3383a6ec319fa50403",
+    "stand/bench/run_episode.py": "615a6772efd687ce7d47038cd067f578e1692faa48006db29427b6f7a481b521",
+    "stand/play/README.md": "6fc42fedd730508a3c53f5e9436618296037cbeb6fd7892e69a02357c948d86a",
+    "stand/play/commands.py": "575f7d1c639ca057772c928fafc8d90f110115a7b40ecb1f5d39a78f5d806060",
+    "stand/play/play.py": "3935b9dbca82f404de4a6c12e11510929d7e6f222597b0420846d269437994dc",
+    "stand/play/test_details.py": "ce0038beda5c6fb22c4c471ebfcb5d0d09c35aee4d7874e1d65ca87192f3b53e",
+    "stand/play/test_loaded.py": "ba0858d396c42cdd8a4acd79b35ebf0c375f024a93cd14756a5cee5d4d70290d",
+    "stand/play/test_r5_real.py": "628dc907d01b4a55f66305fcbfda05688e22582c42b3c30705ee80d2a9c3dfd7",
+    "stand/play/view.py": "1d96fabef2cbd1a390d7f8c45ae4db0f2a761695e85dbc281ca131ce3fa65665",
+    "stand/run.py": "bab12a260a4f8a73315f92df528c532b7a4c4ccd2d7267be95f55c8d9e2cfaab"
+  },
+  "protected_paths_diff": [],
+  "engines_started": [],
+  "refusals": {
+    "real_r5": "NOT RUN",
+    "historical_h1": {
+      "path": "C:/Dev/_Personal/_Mods/civ5-h1/host/work/h1/refusal/steps.jsonl",
+      "sha256": "6aa69ee6d69ade6db9d312621d1f523b36ef0fbc0c69c602b6923018e4582a53",
+      "commands": [
+        "move unit=1003 x=3 y=3",
+        "move unit=1002 x=3 y=3"
+      ],
+      "error": "move did not reach requested plot and spend moves"
+    }
+  },
+  "self_review": {
+    "b1_decide_ast": "UNCHANGED",
+    "legacy_runtime_effect_guards": "UNCHANGED",
+    "protected_paths": "UNCHANGED",
+    "independent_review": false,
+    "new_tracked_files_under_1_mib": true
+  }
 }
