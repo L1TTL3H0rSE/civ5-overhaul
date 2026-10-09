@@ -60,7 +60,7 @@ def fake_server(responses, key, count=1500):
                     raise AssertionError('key in body')
                 requests.append((self.path, raw))
                 if self.path == '/v1/messages/count_tokens':
-                    code, value = 200, dict(input_tokens=count(raw) if callable(count) else count)
+                    code, value = count if isinstance(count, tuple) else (200, dict(input_tokens=count(raw) if callable(count) else count))
                 elif self.path == '/v1/messages':
                     code, value = pending.pop(0)
                     if callable(value):
@@ -134,7 +134,7 @@ class B2Tests(unittest.TestCase):
         path.write_bytes(llm.encoded(obs))
         return llm.Session(out, model='claude-haiku-5-5', **kwargs), obs, path
 
-    def run_fake(self, name, responses=(), max_usd='2', replay=None, count=1500):
+    def run_fake(self, name, responses=(), max_usd='2', replay=None, count=1500, preflight=False):
         fake = self.root / 'fake_runtime.py'
         fake.write_text(FAKE_RUNTIME)
         obs = obs_v2()
@@ -156,7 +156,7 @@ class B2Tests(unittest.TestCase):
                 patch.object(runner.stand, 'check_observation_run', return_value=[]), \
                 patch.object(runner, 'audit_reply', side_effect=runner.observation_reply), redirect_stdout(io.StringIO()):
             code = runner.run_episode(name, 3, 12, llm_options=dict(model='claude-haiku-5-5', effort='medium',
-                max_usd=max_usd, base=base, replay=replay))
+                max_usd=max_usd, base=base, replay=replay), preflight=preflight)
         out = self.root / name
         result = json.loads((out / 'result.json').read_bytes())
         result['qualification_scope'] = 'synthetic runtime + loopback HTTP only; Rust/engine NOT RUN'
@@ -361,6 +361,40 @@ class B2Tests(unittest.TestCase):
         (second / 'llm/config.json').write_bytes(llm.encoded(dict(config, version=1)))
         with self.assertRaisesRegex(ValueError, 'version 2'):
             table([first, second], mixed=True)
+
+    def test_preflight_exact_production_body_once_then_clean_close_no_dispatch(self):
+        _, _, _, production = self.run_fake('production-body', [(200, message(response()))] * 3)
+        code, out, result, requests = self.run_fake('preflight', [(200, message(response()))], preflight=True)
+        self.assertEqual((code, result['end_reason'], result['steps'], result['agent_commands_dispatched']), (0, 'preflight', 1, 0))
+        self.assertEqual(requests, production[:2])
+        count, body = [json.loads(raw) for _, raw in requests]
+        self.assertEqual(count, {k: v for k, v in body.items() if k != 'max_tokens'})
+        self.assertEqual(result['session']['host_exit_code'], 0)
+        self.assertEqual((result['turns_completed'], result['acceptance_30_turns']), (0, False))
+        measured = result['preflight']
+        self.assertEqual((measured['parsed_command'], measured['usage']), (json.loads(response())['command'], USAGE))
+        self.assertGreater(float(measured['usd']), 0)
+        self.assertGreater(measured['latency_seconds'], 0)
+        rows = [json.loads(line) for line in (out / 'steps.jsonl').read_bytes().splitlines()]
+        self.assertEqual((rows[0]['command'], rows[0]['host_result']['status']), (None, 'not_dispatched'))
+        with patch.object(llm, 'call_http', side_effect=AssertionError('replay network')):
+            code, replay, _, _ = self.run_fake('preflight-replay', replay=out, preflight=True)
+        self.assertEqual(code, 0)
+        self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
+
+    def test_preflight_api_and_schema_errors_never_retry_and_close(self):
+        for name, canned, count in (
+                ('schema-error', [(200, message('{'))], 1500),
+                ('schema-refusal', [(200, dict(message(response()), stop_reason='refusal'))], 1500),
+                ('api-error', [(400, dict(error=dict(type='invalid_request_error')))], 1500),
+                ('rate-limit', [(429, dict(error=dict(type='rate_limit_error')))], 1500),
+                ('count-error', [], (400, dict(error=dict(type='invalid_request_error'))))):
+            with self.subTest(name=name):
+                code, out, result, requests = self.run_fake('preflight-' + name, canned, count=count, preflight=True)
+                self.assertEqual((code, result['steps'], result['agent_commands_dispatched']), (2, 1, 0))
+                self.assertEqual(len(requests), 1 if name == 'count-error' else 2)
+                self.assertEqual(result['session']['host_exit_code'], 0)
+                self.assertEqual(result['end_reason'], 'stuck' if name.startswith('schema-') else 'api_error')
 
     def test_over_100k_never_generates(self):
         _, _, result, requests = self.run_fake('large', count=100001)

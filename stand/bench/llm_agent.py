@@ -31,7 +31,7 @@ OPERATING_KEYS = ('response_format_version', 'effort', 'max_tokens', 'cache_mode
 # Prefixes describe harness/runtime reasons, never provider prose. Unknown reasons stay unclassified.
 REASON_PREFIXES = {
     'model': ('no JSON object', 'Expecting ', 'Unterminated ', 'Invalid ', 'duplicate key:',
-              'non-finite JSON', 'expected command', 'why must', 'plan must', 'command must',
+              'non-finite JSON', 'structured output refusal', 'expected command', 'why must', 'plan must', 'command must',
               'unknown command', 'command params', 'wrong parameter', 'non-unit commands',
               'unit must', 'target outside map', 'session move requires an adjacent',
               'attack requires a currently visible identified enemy', 'promotion outside supported schema', 'same refused command',
@@ -110,14 +110,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def http_exchange(base, endpoint, body, key):
+def http_exchange(base, endpoint, body, key, *, retry=True):
     """At most five tries, no redirects, proxy environment or raw exception strings."""
     if endpoint not in ('/v1/messages', '/v1/messages/count_tokens'):
         raise ValueError('unsupported endpoint')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     attempts = []
     started = time.perf_counter()
-    for attempt in range(5):
+    tries = 5 if retry else 1
+    for attempt in range(tries):
         request = urllib.request.Request(api_base(base) + endpoint, data=body, method='POST', headers={
             'Content-Type': 'application/json', 'anthropic-version': '2023-06-01', 'x-api-key': key})
         try:
@@ -144,12 +145,12 @@ def http_exchange(base, endpoint, body, key):
         except OSError:
             # Transient network failure (DNS flap, reset, timeout): retry like an overloaded server.
             attempts.append(dict(status=None, body=None))
-            if attempt == 4:
+            if attempt == tries - 1:
                 break
             time.sleep(2 ** attempt)
             continue
         attempts.append(dict(status=status, body=text))
-        if status not in (429, 529) or attempt == 4:
+        if status not in (429, 529) or attempt == tries - 1:
             break
         time.sleep(2 ** attempt)
     return dict(attempts=attempts, latency_seconds=round(time.perf_counter() - started, 6))
@@ -163,18 +164,19 @@ def worker():
         body = sys.stdin.buffer.read(MAX_FILE + 1)
         if len(body) > MAX_FILE or key.encode() in body:
             raise ValueError('unsafe request')
-        result = http_exchange(base, endpoint, body, key)
+        result = http_exchange(base, endpoint, body, key, retry=sys.argv[1] != '--http-once')
     except Exception:
         result = dict(attempts=[dict(status=None, body=None)], latency_seconds=0.0)
     sys.stdout.buffer.write(encoded(result) + b'\n')
 
 
-def call_http(base, endpoint, body, key):
+def call_http(base, endpoint, body, key, *, retry=True):
     env = {k: v for k, v in os.environ.items() if k.upper() in ('SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP')}
     env['CLAUDE_API_KEY'] = key
     with tempfile.TemporaryDirectory(prefix='civ5-b2-agent-') as cwd:
         try:
-            completed = subprocess.run([sys.executable, '-I', str(HERE / 'llm_agent.py'), '--http', base, endpoint],
+            completed = subprocess.run([sys.executable, '-I', str(HERE / 'llm_agent.py'),
+                '--http' if retry else '--http-once', base, endpoint],
                 input=body, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd, env=env, timeout=330)
         except (OSError, subprocess.TimeoutExpired):
             raise ValueError('isolated HTTP worker failed') from None
@@ -434,7 +436,7 @@ def loop_metrics(out):
 
 class Session:
     def __init__(self, out, *, model, effort=None, max_usd='2', env_file=None,
-                 base=API_BASE, replay=None, turns=30, commands_per_turn=12):
+                 base=API_BASE, replay=None, turns=30, commands_per_turn=12, preflight=False):
         table = prices()
         if model not in table['models'] or effort is not None and effort not in EFFORTS:
             raise ValueError('unsupported model or effort')
@@ -443,8 +445,9 @@ class Session:
             raise ValueError('--max-usd must be finite and nonnegative')
         self.out, self.replay, self.base = Path(out), Path(replay).resolve() if replay else None, api_base(base)
         self.model, self.effort, self.rates = model, effort, table['models'][model]
+        self.preflight = preflight
         self.key = None if replay else read_key(os.environ, env_file or HERE.parents[1] / '.env')
-        self.config = dict(version=2, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY,
+        self.config = dict(version=2, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY, preflight=preflight,
             max_tokens=MAX_TOKENS, max_prompt_tokens=table['max_prompt_tokens'], prices=self.rates,
             response_format_version=digest(encoded(command_schema())), cache_mode=CACHE_MODE, prompt_version=PROMPT_VERSION,
             turns=turns, commands_per_turn=commands_per_turn, system_sha256=digest(system_prompt().encode()))
@@ -486,7 +489,7 @@ class Session:
         else:
             try:
                 endpoint = '/v1/messages' + ('/count_tokens' if label == 'count' else '')
-                record = call_http(self.base, endpoint, data, self.key)
+                record = call_http(self.base, endpoint, data, self.key, retry=not self.preflight)
             except ValueError:
                 record = dict(attempts=[dict(status=None, body=None)], latency_seconds=0.0)
         self.save(request_name, data)
@@ -553,7 +556,7 @@ class Session:
             self.files.add(row['request'])
             if self.replay and (self.replay / row['request']).read_bytes() != encoded(body):
                 raise ValueError(f'replay divergence: request at step {index}')
-            count, record = self.exchange(index, 'count', {k: body[k] for k in ('model', 'system', 'messages')})
+            count, record = self.exchange(index, 'count', {k: body[k] for k in ('model', 'system', 'messages', 'output_config')})
             row['latency_seconds'] = record['latency_seconds']
             end, detail = None, None
             if not isinstance(count, dict) or type(count.get('input_tokens')) is not int or count['input_tokens'] < 0:
@@ -601,6 +604,8 @@ class Session:
             self.history.append([user, dict(role='assistant', content=row['model_response'] or '(empty response)')])
             self.history = self.history[-(HISTORY - 1):]
             try:
+                if answer.get('stop_reason') == 'refusal':
+                    raise ValueError('structured output refusal')
                 parsed = extract_json(row['model_response'])
                 row['parsed_command'] = parsed.get('command') if isinstance(parsed, dict) else None
                 row['why'] = parsed.get('why') if isinstance(parsed, dict) and isinstance(parsed.get('why'), str) else None

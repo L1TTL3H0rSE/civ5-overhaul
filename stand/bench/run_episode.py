@@ -257,9 +257,11 @@ def is_x64(host):
     return machine == 0x8664
 
 
-def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
+def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None, preflight=False):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
+    if preflight and llm_options is None:
+        raise ValueError('--preflight requires --agent llm')
     out = HERE / name
     out.mkdir()
     result = dict(version=2, status='PARTIAL', end_reason='error', detail='episode not completed',
@@ -278,7 +280,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
             # Package import also works when this file is invoked as a script.
             sys.path.insert(0, str(ROOT))
             from stand.bench.llm_agent import Session, loop_metrics
-            live = Session(out, turns=n, commands_per_turn=k, **llm_options)
+            live = Session(out, turns=n, commands_per_turn=k, preflight=preflight, **llm_options)
         # Reuse only this scenario's pinned inputs and setup; no fixture commands reach the agent.
         source = ROOT / 'stand/scenarios/tiny_map_policy_completion_plot_init.json'
         args = stand.parse(['--experiment', str(source), '--dll', str(DLL),
@@ -354,10 +356,18 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
                     if commands >= k or not obs['viewer']['can_issue_commands']:
                         result.update(end_reason='stuck', detail='K commands reached or player inactive')
                         break
-                    response, row, reason, detail = live.choose(obs, obs_path)
+                    response, row, reason, detail = live.choose(obs, obs_path, retry_invalid=not preflight)
                     result['agent_decisions'] = live.steps + (1 if row else 0)
+                    if preflight:
+                        measured = row or json.loads((out / 'steps.jsonl').read_bytes().splitlines()[-1])
+                        result['preflight'] = {k: measured[k] for k in ('parsed_command', 'why', 'plan', 'usage', 'usd', 'latency_seconds')}
                     if reason:
                         result.update(end_reason=reason, detail=detail)
+                        break
+                    if preflight:
+                        row['host_result'] = dict(status='not_dispatched', error=None)
+                        live.record(row)
+                        result.update(end_reason='preflight', detail='one validated decision; no game command dispatched')
                         break
                     seq += 1
                     result['agent_commands_dispatched'] += 1
@@ -407,7 +417,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
         if problems:
             raise RuntimeError(f'final observation audit: {problems}')
         result['observation_audit'] = 'PASS'
-        result['status'] = 'PASS' if result['end_reason'] == 'turn_limit' else 'PARTIAL'
+        result['status'] = 'PASS' if result['end_reason'] in ('turn_limit', 'preflight') else 'PARTIAL'
         result['acceptance_30_turns'] = result['status'] == 'PASS' and result['turns_completed'] >= 30
         if live:
             result.update(live.summary(obs), loop_metrics=loop_metrics(out))
@@ -452,10 +462,13 @@ def main(argv=None):
     parser.add_argument('--env-file', type=Path, default=ROOT / '.env')
     parser.add_argument('--api-base', default='https://api.anthropic.com')
     parser.add_argument('--replay', type=Path)
+    parser.add_argument('--preflight', action='store_true', help='one model decision, then clean close without dispatch')
     parser.add_argument('--host', type=Path)
     args = parser.parse_args(argv)
     if args.replay and args.agent != 'llm':
         parser.error('--replay requires --agent llm')
+    if args.preflight and args.agent != 'llm':
+        parser.error('--preflight requires --agent llm')
     overrides, options = [], None
     if args.agent == 'llm':
         args.host = args.host or ROOT / 'host/out/x64-final-trace/civ5host64.exe'
@@ -469,7 +482,7 @@ def main(argv=None):
         if value is not None:  # explicit R5 options win over the host-derived defaults
             overrides += ['--' + option, value]
     try:
-        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, options, load=args.load)
+        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, options, load=args.load, preflight=args.preflight)
     except (ValueError, OSError) as error:
         print(f'bench: {error}', file=sys.stderr)
         return 2
