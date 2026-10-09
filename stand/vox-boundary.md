@@ -1,5 +1,7 @@
 # Vox Deorum boundary — read-only P1.5 inspection
 
+For continuing this work on another PC, read the [VD fork handoff](https://github.com/L1TTL3H0rSE/vox-deorum/blob/codex/strategic-routing/docs/developers/handoff.md). This preflight branch starts at `0ea0b35`; engine `main` has advanced to x64 and interactive work. Start new integration from its latest handoff in an isolated checkout and bring across the preflight change as needed. The contract below records the older pinned inspection and still requires validation against the chosen VD/host profile. Its Win32 prerequisite checker does not qualify the newer x64 runtime.
+
 Inspected 2026-10-07. No services, game, provider, installer, or dependency setup was run. No adapter was built.
 The adjacent source-only clone is `C:/Dev/_Personal/_Mods/vox-deorum-p15-reference`.
 
