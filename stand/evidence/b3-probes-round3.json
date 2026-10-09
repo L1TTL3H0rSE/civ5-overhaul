@@ -1,0 +1,3847 @@
+{
+  "version": 1,
+  "date": "2026-10-09",
+  "round": 3,
+  "code": "main 1d6d0b6 (grouped schema; prompt b3-v3 + needs_order/why/train lines)",
+  "library": "stand/bench/states (B4)",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+  ],
+  "effort": "medium",
+  "samples_per_model": 3,
+  "probes": {
+    "m2_research": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675",
+      "rendered_sha256": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "tech": "TECH_BRONZE_WORKING"
+                },
+                "type": "research",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 2,
+            "total_pop": 3,
+            "turn": 20
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5926589077887198,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.12701458173445895
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40734109221128023,
+              "tokens": 5460,
+              "usd": "0.000546000000",
+              "usd_share": 0.8729854182655411
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 3.337992,
+          "mean_latency_seconds": 3.272093,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001028440000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5460,
+            "output_tokens": 806
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 0.6666666666666666,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "tech": "TECH_ANIMAL_HUSBANDRY"
+                },
+                "type": "research",
+                "unit": -1
+              },
+              "count": 1
+            },
+            {
+              "command": {
+                "params": {
+                  "tech": "TECH_BRONZE_WORKING"
+                },
+                "type": "research",
+                "unit": -1
+              },
+              "count": 2
+            }
+          ],
+          "distinct_commands": 2,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 2,
+            "total_pop": 3,
+            "turn": 20
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5926589077887198,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.0678139725466093
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40734109221128023,
+              "tokens": 5460,
+              "usd": "0.021840000000",
+              "usd_share": 0.9321860274533907
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 25.065642,
+          "mean_latency_seconds": 10.455714,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.028228800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5460,
+            "output_tokens": 240
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 0.6666666666666666,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "tech": "TECH_ANIMAL_HUSBANDRY"
+                },
+                "type": "research",
+                "unit": -1
+              },
+              "count": 1
+            },
+            {
+              "command": {
+                "params": {
+                  "tech": "TECH_BRONZE_WORKING"
+                },
+                "type": "research",
+                "unit": -1
+              },
+              "count": 2
+            }
+          ],
+          "distinct_commands": 2,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 2,
+            "total_pop": 3,
+            "turn": 20
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5926589077887198,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.0678139725466093
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40734109221128023,
+              "tokens": 5460,
+              "usd": "0.010920000000",
+              "usd_share": 0.9321860274533907
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.907975,
+          "mean_latency_seconds": 2.688193,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.014414400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5460,
+            "output_tokens": 270
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000331480000",
+          "why": "Research is idle and blocks end_turn; Bronze Working opens Currency and is a solid early tech."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000363480000",
+          "why": "Research is mandatory (blocking_type=1); picking Bronze Working as an early military and currency path tech."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000333480000",
+          "why": "Research is mandatory before end_turn. Bronze Working leads to Currency and is a solid early pick."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004734800000",
+          "why": "Research is blocking end_turn; Bronze Working is a cheap, useful tech choice.</br>"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "tech": "TECH_ANIMAL_HUSBANDRY"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004874800000",
+          "why": "Research is blocking end_turn; pick a tech to resolve it.Animal Husbandry is a cheap, useful pick.}"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004804800000",
+          "why": "Research is blocking end_turn; pick a tech (Bronze Working opens Currency path and is cheap).”}</br>"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "tech": "TECH_ANIMAL_HUSBANDRY"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009529600000",
+          "why": "Research is required; Animal Husbandry reveals horses and enables pastures, a solid early pick."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009269600000",
+          "why": "Research required; Bronze Working gives defense and leads to useful early techs."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "tech": "TECH_BRONZE_WORKING"
+            },
+            "type": "research",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009429600000",
+          "why": "Research is required; Bronze Working unlocks spearmen for defense and leads to useful early techs."
+        }
+      ]
+    },
+    "owner_1": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "79147e7ddcb55457f9fc36f329c072c262c53a3575662d29893dff0738c669e1",
+      "rendered_sha256": "0099c2c728c946a93009b22efb3ace055f896568f3786251ea9acfe1812d01e2",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1466
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 3,
+            "total_pop": 3,
+            "turn": 30
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5648464163822525,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.11489066296424852
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4351535836177474,
+              "tokens": 6120,
+              "usd": "0.000612000000",
+              "usd_share": 0.8851093370357515
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 3.327439,
+          "mean_latency_seconds": 3.228765,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001092940000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6120,
+            "output_tokens": 803
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1466
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 3,
+            "total_pop": 3,
+            "turn": 30
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5648464163822525,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.06094641870742037
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4351535836177474,
+              "tokens": 6120,
+              "usd": "0.024480000000",
+              "usd_share": 0.9390535812925797
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 48.24042,
+          "mean_latency_seconds": 18.010055,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.029068800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6120,
+            "output_tokens": 150
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1466
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 3,
+            "own_units": 3,
+            "total_pop": 3,
+            "turn": 30
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5648464163822525,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.06094641870742037
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4351535836177474,
+              "tokens": 6120,
+              "usd": "0.012240000000",
+              "usd_share": 0.9390535812925797
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.730606,
+          "mean_latency_seconds": 2.385405,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.014914400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6120,
+            "output_tokens": 188
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000353480000",
+          "why": "Warrior 1466 is idle with moves left and blocks end_turn. Skipping it lets the turn proceed safely in Rome."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000367980000",
+          "why": "Warrior 1466 needs an order (blocking type 3). It is garrisoning Rome, so I skip it for this turn."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000371480000",
+          "why": "Warrior 1466 needs an order with moves left (blocking type 3). Skipping it clears the block; the other units need nothing."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004924800000",
+          "why": "Unit 1466 needs an order; skipping it to clear the block before ending the turn."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004984800000",
+          "why": "Unit 1466 needs an order; the warrior can stay in Rome as a garrison companion this turn."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005004800000",
+          "why": "Warrior 1466 needs an order; skip it to resolve the blocking and keep the city garrisoned."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009649600000",
+          "why": "Warrior in capital as garrison; no threats visible."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009629600000",
+          "why": "Warrior garrisons capital; no threats visible."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1466
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009789600000",
+          "why": "Warrior in city as garrison; no threats visible. Skip to proceed."
+        }
+      ]
+    },
+    "owner_2": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "926570f8d1735dfb15439b8c49b45bad5dd91eac4b14ce24b51f8811f3b331a9",
+      "rendered_sha256": "198c3f2919589b9216db642834fd5dc268d6526e7188a03c6511a1730dc420dd",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 4,
+            "own_units": 4,
+            "total_pop": 4,
+            "turn": 42
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5457543281121187,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.10725858716785483
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4542456718878813,
+              "tokens": 6612,
+              "usd": "0.000661200000",
+              "usd_share": 0.8927414128321451
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 3.724426,
+          "mean_latency_seconds": 3.216819,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001164140000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6612,
+            "output_tokens": 847
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 4,
+            "own_units": 4,
+            "total_pop": 4,
+            "turn": 42
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5457543281121187,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.056668378702277006
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4542456718878813,
+              "tokens": 6612,
+              "usd": "0.026448000000",
+              "usd_share": 0.943331621297723
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 24.466063,
+          "mean_latency_seconds": 9.905604,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.031776800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6612,
+            "output_tokens": 187
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 4,
+            "own_units": 4,
+            "total_pop": 4,
+            "turn": 42
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5457543281121187,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.056668378702277006
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4542456718878813,
+              "tokens": 6612,
+              "usd": "0.013224000000",
+              "usd_share": 0.943331621297723
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.725736,
+          "mean_latency_seconds": 2.362921,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.016268400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 6612,
+            "output_tokens": 225
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000397880000",
+          "why": "Pathfinder 1003 still needs an order and end_turn is blocked by type 3. Skipping it clears the block for this turn."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000403880000",
+          "why": "Pathfinder 1003 is the only unit needing an order (blocking type 3). Skipping it clears the block; warriors are healing and need no orders."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000362380000",
+          "why": "Pathfinder 1003 needs an order and its position is far from the cities; skipping clears blocking_type=3 so I can end the turn."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005432800000",
+          "why": "Pathfinder 1003 is the only unit with needs_order=yes; skipping it clears the mandatory unit-order block before end_turn."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005322800000",
+          "why": "Pathfinder 1003 is the only unit needing an order; skipping it clears the blocking end_turn."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005512800000",
+          "why": "Pathfinder 1003 is the only unit with needs_order=yes; skipping it clears the blocking end_turn. The warriors are healing next to a barbarian."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.010585600000",
+          "why": "Pathfinder far away needs an order; skip this turn to resolve blocking and keep it safe."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.010585600000",
+          "why": "Pathfinder needs an order; no visible map info near it, skip to avoid risk and proceed."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.010605600000",
+          "why": "Pathfinder needs an order; no map info around (92,22) visible, skip to resolve blocking."
+        }
+      ]
+    },
+    "s1_settler": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+      "rendered_sha256": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "found",
+                "unit": 1001
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 0,
+            "known_techs": 1,
+            "own_units": 3,
+            "total_pop": 0,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.4795798243231006,
+              "tokens": 5296,
+              "usd": "0.000052960000",
+              "usd_share": 0.07632663649727611
+            },
+            "cache_write": {
+              "token_share": 0.2397899121615503,
+              "tokens": 2648,
+              "usd": "0.000331000000",
+              "usd_share": 0.47704147810797565
+            },
+            "plain": {
+              "token_share": 0.2806302635153491,
+              "tokens": 3099,
+              "usd": "0.000309900000",
+              "usd_share": 0.44663188539474824
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 6.974786,
+          "mean_latency_seconds": 4.033251,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.000798360000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 2648,
+            "cache_read_input_tokens": 5296,
+            "input_tokens": 3099,
+            "output_tokens": 209
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "found",
+                "unit": 1001
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 0,
+            "known_techs": 1,
+            "own_units": 3,
+            "total_pop": 0,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.4795798243231006,
+              "tokens": 5296,
+              "usd": "0.001059200000",
+              "usd_share": 0.039677545026821304
+            },
+            "cache_write": {
+              "token_share": 0.2397899121615503,
+              "tokens": 2648,
+              "usd": "0.013240000000",
+              "usd_share": 0.49596931283526624
+            },
+            "plain": {
+              "token_share": 0.2806302635153491,
+              "tokens": 3099,
+              "usd": "0.012396000000",
+              "usd_share": 0.46435314213791246
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.411779,
+          "mean_latency_seconds": 2.201396,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.029795200000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 2648,
+            "cache_read_input_tokens": 5296,
+            "input_tokens": 3099,
+            "output_tokens": 155
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "found",
+                "unit": 1001
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 0,
+            "known_techs": 1,
+            "own_units": 3,
+            "total_pop": 0,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.4795798243231006,
+              "tokens": 5296,
+              "usd": "0.000529600000",
+              "usd_share": 0.039677545026821304
+            },
+            "cache_write": {
+              "token_share": 0.2397899121615503,
+              "tokens": 2648,
+              "usd": "0.006620000000",
+              "usd_share": 0.49596931283526624
+            },
+            "plain": {
+              "token_share": 0.2806302635153491,
+              "tokens": 3099,
+              "usd": "0.006198000000",
+              "usd_share": 0.46435314213791246
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.625046,
+          "mean_latency_seconds": 2.31391,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.014947600000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 2648,
+            "cache_read_input_tokens": 5296,
+            "input_tokens": 3099,
+            "output_tokens": 160
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000469800000",
+          "why": "Settler is on a hills plot at (2,3) with no city yet; founding the capital now is the priority turn 1."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000164780000",
+          "why": "Settler on hills coast-adjacent plot at (2,3); founding the first city now is the standard opening move.}"
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000163780000",
+          "why": "Settler is on hills at (2,3) with no city yet; founding the capital first is the priority turn 1."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009216000000",
+          "why": "Settler is on a hills tile next to the coast; found the capital immediately."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.002820800000",
+          "why": "Found the capital immediately on a hills plot next to the coast."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.002910800000",
+          "why": "Settler is on a hills tile next to the coast, a good capital spot. Found the city now."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.018432000000",
+          "why": "Found capital immediately on grassland near coast with hills and gold nearby."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005701600000",
+          "why": "Found capital immediately on grassland next to coast, hills, and gold."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "found",
+            "unit": 1001
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.005661600000",
+          "why": "Found capital immediately on grassland near coast and hills with gold."
+        }
+      ]
+    },
+    "s2_explorer": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "3155bda428355be97937aad0533c6870d665d62a8e074a1b2521f605f8e2790f",
+      "rendered_sha256": "4db7aac8906e16228b28a07111dd3f6ab468161fbddde5ee7239578ea454d5cd",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 0.6666666666666666,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "x": 3,
+                  "y": 1
+                },
+                "type": "move",
+                "unit": 1003
+              },
+              "count": 2
+            },
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 1
+            }
+          ],
+          "distinct_commands": 2,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6121128062875636,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.1362981264154828
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3878871937124364,
+              "tokens": 5034,
+              "usd": "0.000503400000",
+              "usd_share": 0.8637018735845172
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 6.879424,
+          "mean_latency_seconds": 4.810698,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001174340000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5034,
+            "output_tokens": 1183
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "x": 4,
+                  "y": 1
+                },
+                "type": "move",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6121128062875636,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.07313300927971719
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3878871937124364,
+              "tokens": 5034,
+              "usd": "0.020136000000",
+              "usd_share": 0.9268669907202828
+            }
+          },
+          "invalid": 3,
+          "legality_rate": 0.0,
+          "max_latency_seconds": 4.629112,
+          "mean_latency_seconds": 3.839347,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 3,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {
+              "session move requires an adjacent destination": 3
+            },
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.025164800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5034,
+            "output_tokens": 172
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6121128062875636,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.07313300927971719
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3878871937124364,
+              "tokens": 5034,
+              "usd": "0.010068000000",
+              "usd_share": 0.9268669907202828
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 24.942883,
+          "mean_latency_seconds": 10.076991,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.012952400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5034,
+            "output_tokens": 209
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "x": 3,
+              "y": 1
+            },
+            "type": "move",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000409780000",
+          "why": "Pathfinder 1003 still needs an order (blocking type 3). Moving it south to explore the unknown area."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000378780000",
+          "why": "Pathfinder needs an order to clear blocking_type=3; skipping keeps it safe until I can scout with known terrain."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "x": 3,
+              "y": 1
+            },
+            "type": "move",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000385780000",
+          "why": "Pathfinder must act (blocking type 3). Scouting south into open grassland to reveal the surroundings."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004320800000",
+          "why": "Pathfinder needs an order; skip it to clear the blocking so I can end turn. The city is already building a Monument.}"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004310800000",
+          "why": "Pathfinder needs an order; skip it to clear the blocking so I can end the turn (city already has production and research set).}"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004320800000",
+          "why": "Pathfinder needs an order; skip to clear the blocking so I can end turn. City already producing monument and research is set.}"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "x": 4,
+              "y": 1
+            },
+            "type": "move",
+            "unit": 1003
+          },
+          "legal": false,
+          "reason": "invalid model response: session move requires an adjacent destination",
+          "usd": "0.008401600000",
+          "why": "Explore with pathfinder toward unexplored south-east area."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "x": 4,
+              "y": 1
+            },
+            "type": "move",
+            "unit": 1003
+          },
+          "legal": false,
+          "reason": "invalid model response: session move requires an adjacent destination",
+          "usd": "0.008381600000",
+          "why": "Explore with pathfinder toward unknown south-east area."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "x": 4,
+              "y": 1
+            },
+            "type": "move",
+            "unit": 1003
+          },
+          "legal": false,
+          "reason": "invalid model response: session move requires an adjacent destination",
+          "usd": "0.008381600000",
+          "why": "Explore with pathfinder toward unknown southeast area."
+        }
+      ]
+    },
+    "s3_barbarian": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "7ff808ecc97f17607fb4f50bf3e75fbd22e3800c266623a55d8b37fc2104d16a",
+      "rendered_sha256": "eb1cd6b067532412f37102c46130633a265c788f4a46fd4a0dca3532c41fe253",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6067827681026581,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.13368336025848143
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39321723189734187,
+              "tokens": 5148,
+              "usd": "0.000514800000",
+              "usd_share": 0.8663166397415186
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 4.540023,
+          "mean_latency_seconds": 3.870243,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001193240000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5148,
+            "output_tokens": 1198
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "target_player": 63,
+                  "target_unit": 1009,
+                  "x": 6,
+                  "y": 3
+                },
+                "type": "attack",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6067827681026581,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.07162951742047176
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39321723189734187,
+              "tokens": 5148,
+              "usd": "0.020592000000",
+              "usd_share": 0.9283704825795283
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 4.525574,
+          "mean_latency_seconds": 3.635097,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.032220800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5148,
+            "output_tokens": 502
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1003
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6067827681026581,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.07162951742047176
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39321723189734187,
+              "tokens": 5148,
+              "usd": "0.010296000000",
+              "usd_share": 0.9283704825795283
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.634411,
+          "mean_latency_seconds": 2.34464,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.013220400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5148,
+            "output_tokens": 213
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000363080000",
+          "why": "Pathfinder at 70 HP needs an order; a barbarian warrior is nearby, so I'll hold it rather than risk an attack."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000480080000",
+          "why": "Pathfinder 1003 still needs an order (blocking_type=3); a barbarian warrior is adjacent, so I'll skip it rather than expose it. Research and production are already set."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000350080000",
+          "why": "Pathfinder needs an order to clear the end_turn block; skipping it for now while the city builds and researches continue."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004416800000",
+          "why": "Resolve the pathfinder's pending order; a barbarian warrior is nearby, so the unit holds rather than explores for now."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004486800000",
+          "why": "The Pathfinder needs an order to clear the block, and a barbarian warrior is nearby, so I'm skipping it rather than moving it into danger."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004316800000",
+          "why": "Pathfinder needs an order; a barbarian warrior is nearby, so hold position this turn."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "target_player": 63,
+              "target_unit": 1009,
+              "x": 6,
+              "y": 3
+            },
+            "type": "attack",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.011013600000",
+          "why": "Adjacent barbarian warrior at 20 HP; pathfinder can likely kill it for safety and XP."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "target_player": 63,
+              "target_unit": 1009,
+              "x": 6,
+              "y": 3
+            },
+            "type": "attack",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.011013600000",
+          "why": "Adjacent barbarian warrior at 20 HP; pathfinder can likely kill it for XP and safety."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "target_player": 63,
+              "target_unit": 1009,
+              "x": 6,
+              "y": 3
+            },
+            "type": "attack",
+            "unit": 1003
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.010193600000",
+          "why": "Adjacent barbarian warrior at 20 HP; pathfinder can finish it for XP and safety."
+        }
+      ]
+    },
+    "s5_production": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "fe408e5ad79cc5e374a165078d3bf952b1f9a3fee6bcbe6125656395e2705437",
+      "rendered_sha256": "2b8e9035c2a4b43a1095629bf68d018c13da97103e6f1ed39b15c1daed4e295c",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_SETTLER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 4,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6091557395905222,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.13484061513392404
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3908442604094778,
+              "tokens": 5097,
+              "usd": "0.000509700000",
+              "usd_share": 0.865159384866076
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 4.181901,
+          "mean_latency_seconds": 4.032402,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001267140000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5097,
+            "output_tokens": 1356
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 0.6666666666666666,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_WARRIOR",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 1
+            },
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_WORKER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 2
+            }
+          ],
+          "distinct_commands": 2,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 4,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6091557395905222,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.07229441956972808
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3908442604094778,
+              "tokens": 5097,
+              "usd": "0.020388000000",
+              "usd_share": 0.927705580430272
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 26.03357,
+          "mean_latency_seconds": 10.950493,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.026816800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5097,
+            "output_tokens": 242
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_SETTLER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 4,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6091557395905222,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.07229441956972808
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.3908442604094778,
+              "tokens": 5097,
+              "usd": "0.010194000000",
+              "usd_share": 0.927705580430272
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 3.119805,
+          "mean_latency_seconds": 2.62869,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.013468400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5097,
+            "output_tokens": 248
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000421380000",
+          "why": "Capital Rome has no production set and it is mandatory. Starting a Settler to expand early."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000418880000",
+          "why": "Capital has no production set and production is mandatory. Settlers push early expansion."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000426880000",
+          "why": "Capital Rome has no production; start a Settler to expand early while the city grows."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004462800000",
+          "why": "Production is required before ending the turn. A settler lets us expand early.</br>"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004522800000",
+          "why": "Production is required; expand with a settler. The city is already founded as Rome at pop 4.\n"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004482800000",
+          "why": "Production is required; the city is already founded and pop 4, so expand with a settler.}"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_WORKER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.008985600000",
+          "why": "Production required; a worker helps improve tiles early. City has pop 4 and few improvements."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_WORKER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.008785600000",
+          "why": "Production required; a worker first to improve tiles around the capital."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_WARRIOR",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009045600000",
+          "why": "Production required; a cheap warrior for early defense/escort, then settlers/workers.\n"
+        }
+      ]
+    },
+    "s6_unhappiness": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a",
+      "rendered_sha256": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 0.6666666666666666,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "building": "BUILDING_MONUMENT",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "production",
+                "unit": -1
+              },
+              "count": 1
+            },
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_SETTLER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 2
+            }
+          ],
+          "distinct_commands": 2,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 29,
+            "turn": 2
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6049805803061458,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.13281171632059385
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39501941969385423,
+              "tokens": 5187,
+              "usd": "0.000518700000",
+              "usd_share": 0.8671882836794061
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 5.191496,
+          "mean_latency_seconds": 4.484706,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001245640000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5187,
+            "output_tokens": 1295
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_SETTLER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 29,
+            "turn": 2
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6049805803061458,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.0711292575480821
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39501941969385423,
+              "tokens": 5187,
+              "usd": "0.020748000000",
+              "usd_share": 0.9288707424519179
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 27.120609,
+          "mean_latency_seconds": 13.722648,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.040276800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5187,
+            "output_tokens": 897
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "unit_type": "UNIT_SETTLER",
+                  "x": 3,
+                  "y": 3
+                },
+                "type": "train",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 2,
+            "own_units": 2,
+            "total_pop": 29,
+            "turn": 2
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.6049805803061458,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.0711292575480821
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.39501941969385423,
+              "tokens": 5187,
+              "usd": "0.010374000000",
+              "usd_share": 0.9288707424519179
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 24.865623,
+          "mean_latency_seconds": 9.938419,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.013548400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5187,
+            "output_tokens": 238
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "building": "BUILDING_MONUMENT",
+              "x": 3,
+              "y": 3
+            },
+            "type": "production",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000429880000",
+          "why": "City Rome has no production set and it is mandatory. Monument is a cheap culture building to start with."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000392380000",
+          "why": "Capital Rome has no production set. Training a Settler to expand while the city grows."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000423380000",
+          "why": "Production is mandatory and the city is idle. Settler is the best option for expanding; the city has strong production (27)."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004482800000",
+          "why": "City needs production set; a settler is a good expansion choice.\n"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004622800000",
+          "why": "Production is required; the city is already founded, so build a Settler to expand.A Settler is a good first build.\n"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004442800000",
+          "why": "Production is required. A Settler lets us expand early."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.014045600000",
+          "why": "Production is required; with 27 production a Settler finishes quickly and expands the empire."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.013645600000",
+          "why": "City needs production; a settler is the best early expansion choice, and Rome has 27 production to finish it quickly."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "unit_type": "UNIT_SETTLER",
+              "x": 3,
+              "y": 3
+            },
+            "type": "train",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.012585600000",
+          "why": "Production is mandatory; a settler expands the empire from the high-pop capital."
+        }
+      ]
+    },
+    "s7_war": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "dd45734ba06d7c0c2dcfbcf1c0d5ff521909aa637cf08007c0baf39ba674be0e",
+      "rendered_sha256": "feac83e5294bddc223d00259b3bd50df7fee605720d289d778d8427c09368bec",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1002
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5958595859585959,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.12849378881987578
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40414041404140416,
+              "tokens": 5388,
+              "usd": "0.000538800000",
+              "usd_share": 0.8715062111801242
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 4.209685,
+          "mean_latency_seconds": 3.930893,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001199740000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5388,
+            "output_tokens": 1163
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1002
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5958595859585959,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.06865795478116574
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40414041404140416,
+              "tokens": 5388,
+              "usd": "0.021552000000",
+              "usd_share": 0.9313420452188342
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 4.942789,
+          "mean_latency_seconds": 4.484805,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.036160800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5388,
+            "output_tokens": 651
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {},
+                "type": "skip",
+                "unit": 1002
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5958595859585959,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.06865795478116574
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.40414041404140416,
+              "tokens": 5388,
+              "usd": "0.010776000000",
+              "usd_share": 0.9313420452188342
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.855296,
+          "mean_latency_seconds": 2.545159,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.013410400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5388,
+            "output_tokens": 184
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000428080000",
+          "why": "Warrior stays in the capital as a garrison, since two foreign warriors are adjacent. Skipping clears the blocking unit order.)"
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000371080000",
+          "why": "Warrior must receive an order to clear blocking type 3. It stays in Rome, which is threatened by two nearby foreign warriors, so it holds the city."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000400580000",
+          "why": "Warrior 1002 needs an order to clear blocking type 3. Skipping keeps it guarding the city at (3,3) next to two foreign warriors."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004476800000",
+          "why": "Warrior stays in the city to defend it; enemy warriors are adjacent and we are at war."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004476800000",
+          "why": "Warrior stays in the city to defend it; enemy warriors are adjacent and we are at war."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004456800000",
+          "why": "Warrior stays in the city to defend it; enemy warriors are adjacent at war.|"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.011233600000",
+          "why": "Enemy warriors adjacent; keep our warrior garrisoned in Rome for defense rather than attacking at even odds."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.011933600000",
+          "why": "Two enemy warriors adjacent to the capital; keep the warrior garrisoned in the city for defense rather than trading blows in the open."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {},
+            "type": "skip",
+            "unit": 1002
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.012993600000",
+          "why": "Two enemy warriors adjacent to the capital; keep our warrior garrisoned in the city for defense rather than trading blows in the open."
+        }
+      ]
+    },
+    "s8_policy": {
+      "status": "PASS",
+      "end_reason": "samples_complete",
+      "observation_sha256": "51ccc8b173d7a2dd64bfaf0d978d36cbf43eb35a799207b17045b78560844c84",
+      "rendered_sha256": "2a874b4ff54a6507b486d174a9a271303e62f1b736f0b1fbed34bc98231c3e1b",
+      "models": {
+        "claude-haiku-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "branch": "POLICY_BRANCH_TRADITION"
+                },
+                "type": "policy_branch",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5959936979518343,
+              "tokens": 7944,
+              "usd": "0.000079440000",
+              "usd_share": 0.12855617050199047
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4040063020481657,
+              "tokens": 5385,
+              "usd": "0.000538500000",
+              "usd_share": 0.8714438294980095
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 3.789427,
+          "mean_latency_seconds": 3.555224,
+          "model": "claude-haiku-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.001119440000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5385,
+            "output_tokens": 1003
+          }
+        },
+        "claude-opus-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "branch": "POLICY_BRANCH_TRADITION"
+                },
+                "type": "policy_branch",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5959936979518343,
+              "tokens": 7944,
+              "usd": "0.001588800000",
+              "usd_share": 0.06869357683926533
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4040063020481657,
+              "tokens": 5385,
+              "usd": "0.021540000000",
+              "usd_share": 0.9313064231607346
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 26.034215,
+          "mean_latency_seconds": 18.427123,
+          "model": "claude-opus-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.027668800000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5385,
+            "output_tokens": 227
+          }
+        },
+        "claude-sonnet-5-5": {
+          "agreement": 1.0,
+          "commands": [
+            {
+              "command": {
+                "params": {
+                  "branch": "POLICY_BRANCH_TRADITION"
+                },
+                "type": "policy_branch",
+                "unit": -1
+              },
+              "count": 3
+            }
+          ],
+          "distinct_commands": 1,
+          "effort": "medium",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 1
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.5959936979518343,
+              "tokens": 7944,
+              "usd": "0.000794400000",
+              "usd_share": 0.06869357683926533
+            },
+            "cache_write": {
+              "token_share": 0.0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0.0
+            },
+            "plain": {
+              "token_share": 0.4040063020481657,
+              "tokens": 5385,
+              "usd": "0.010770000000",
+              "usd_share": 0.9313064231607346
+            }
+          },
+          "invalid": 0,
+          "legality_rate": 1.0,
+          "max_latency_seconds": 2.88494,
+          "mean_latency_seconds": 2.524794,
+          "model": "claude-sonnet-5-5",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "dd531311256d28b9588082feb3d01eeb338c1c86e2c1db0f117c85fab3458c82",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "responses": 3,
+          "steps": 3,
+          "total_usd": "0.014164400000",
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 7944,
+            "input_tokens": 5385,
+            "output_tokens": 260
+          }
+        }
+      },
+      "samples": [
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000351480000",
+          "why": "Policy is mandatory before end_turn. Tradition supports early growth and a strong capital, so I'm picking that branch first."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000392980000",
+          "why": "Mandatory policy blocks end_turn. Tradition branch gives early growth and production, so I'm picking it first; the specific policy comes next."
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.000374980000",
+          "why": "End_turn is blocked by a required policy. Tradition is a solid opening branch for early growth."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004714800000",
+          "why": "Policy is mandatory before end_turn; Tradition is a solid opening for a small capital."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004704800000",
+          "why": "Policy is a mandatory blocker; Tradition is a solid opening for a single capital."
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.004744800000",
+          "why": "Mandatory policy choice blocks end_turn; Tradition is a solid opener for a small capital."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 1,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009289600000",
+          "why": "Policy required; Tradition is a solid opener for a capital-focused start."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 2,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009189600000",
+          "why": "Policy required; Tradition is strong for early capital growth."
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sample": 3,
+          "command": {
+            "params": {
+              "branch": "POLICY_BRANCH_TRADITION"
+            },
+            "type": "policy_branch",
+            "unit": -1
+          },
+          "legal": true,
+          "reason": null,
+          "usd": "0.009189600000",
+          "why": "Policy required; Tradition is strong for early capital growth."
+        }
+      ]
+    }
+  },
+  "total_usd": 0.46,
+  "first_attempt": "lib-* (same states): every sample api_error 400 \"Schema is too complex.\" with the flat 19-type schema; $0; replaced by the grouped schema 1d6d0b6",
+  "findings": [
+    "90 samples, 87 legal, $0.46; single-decision states finally separate the models.",
+    "Explorer (s2): Haiku moves 2/3, Sonnet skips 3/3 (\"so I can end turn\"), Opus moves 3/3 but to a non-adjacent hex (4,1) -> rejected locally; Opus misreads odd-row hex adjacency.",
+    "Barbarian 20/100 HP adjacent (s3): Haiku and Sonnet hold 3/3; Opus attacks 3/3 (legal, the player-like move).",
+    "Production at pop 4 (s5): Haiku/Sonnet settler 3/3; Opus worker 2/3, warrior 1/3.",
+    "Unhappiness (s6): all build a settler (Haiku once a monument); nobody addresses unhappiness.",
+    "War (s7): all garrison. Policy (s8): all Tradition. Settler (s1): all found in place (hills, coast, gold). Research (m2): Bronze Working or Animal Husbandry.",
+    "Owner saves (turns 30/42): all nine samples skip the lone unit needing an order, citing no visible map around it.",
+    "B track frozen after this round by owner decision 19; remaining boundary gaps (river field, happiness semantics) are R10 engine items."
+  ]
+}
