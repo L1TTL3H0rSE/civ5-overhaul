@@ -37,7 +37,27 @@
       "status": "NOT RUN"
     },
     "R-H1-05": {
-      "status": "NOT RUN"
+      "status": "PARTIAL",
+      "implemented": "Destination and CanStartMission preflight before unchanged mission/effect guard; exact H1 regression added",
+      "checks": [
+        {
+          "command": "python -m unittest stand.play.test_details stand.play.test_play stand.play.test_r5_real",
+          "result": "PASS",
+          "tests": 15,
+          "skipped_real": 1
+        }
+      ],
+      "real_regression": "NOT RUN",
+      "source_rule": "CvUnit::canMoveInto applies destination stacking only with MOVEFLAG_DESTINATION (0x0004); old host passed 0",
+      "historical_failure": {
+        "path": "C:/Dev/_Personal/_Mods/civ5-h1/host/work/h1/refusal/steps.jsonl",
+        "sha256": "6aa69ee6d69ade6db9d312621d1f523b36ef0fbc0c69c602b6923018e4582a53",
+        "commands": [
+          "move unit=1003 x=3 y=3",
+          "move unit=1002 x=3 y=3"
+        ],
+        "error": "move did not reach requested plot and spend moves"
+      }
     }
   },
   "owner_acceptance": "NOT_CHECKED",

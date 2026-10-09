@@ -174,6 +174,13 @@ Invalid/reused IDs are terminal `error` with no snapshot, so a request can never
 checkpoint. Other well-framed next requests can be rejected without closing the session. Session
 `move` currently accepts one adjacent legal plot; longer routes are rejected before dispatch. It
 does not silently execute a partial route. Initial is a protocol phase before the first accepted
+human_active action. R-H1-05 uses `ICvUnit1::CanMoveInto(plot, MOVEFLAG_DESTINATION)` (the
+old default flag 0 tested passage and omitted destination stacking) plus the actual
+`Unit:CanStartMission(MISSION_MOVE_TO,x,y,nil,false)` check before dispatch. Failed preflight
+returns the normal structured `rejected` acknowledgment; the exact post-mission position/moves
+effect guard is retained. The H1 reproduction is unit 1003 -> (3,3), then unit 1002 -> (3,3).
+Its real regression additionally requires a subsequent skip, audited unchanged refusal and a v1 save.
+Initial remains the protocol phase before the first accepted
 `human_active` action, even when the engine's human player is already turn-active.
 
 Every response has exactly `version`, `id`, `status`, `pid`, `turn`, `active_player`, `phase`,

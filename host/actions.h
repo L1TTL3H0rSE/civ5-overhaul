@@ -206,14 +206,24 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
                 err = "move destination not applicable: outside map"; return false;
             }
             ICvPlot1* to = ctx->GetMap()->GetPlot(a.x, a.y);
-            if (!to || (u->GetX() == a.x && u->GetY() == a.y) || !u->CanMoveInto(to)) {
-                err = "move destination not applicable"; return false;
+            // The mission pathfinder treats the requested tile as a destination, including stacking/territory rules.
+            if (!to || (u->GetX() == a.x && u->GetY() == a.y) || !u->CanMoveInto(to, CvUnit::MOVEFLAG_DESTINATION)) {
+                if (to) to->Destroy();
+                err = "move destination not applicable: cannot end movement on target"; return false;
+            }
+            int canStart = -1;
+            std::string lu = lp + ":GetUnitByID(" + num(a.unit) + ")";
+            if (!readOnlyScalar(engine.script.state(), lu + ":CanStartMission(" + num(infoType(ctx, "MISSION_MOVE_TO"))
+                + "," + num(a.x) + "," + num(a.y) + ",nil,false)", canStart) || canStart != 1) {
+                to->Destroy(); err = "move mission not applicable to the owned unit"; return false;
             }
             // P2 accepts one adjacent step, not a partially executed multi-turn route.
             if (singleStep) {
                 ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
-                if (!from->IsAdjacent(to)) { err = "session move requires an adjacent destination"; return false; }
+                bool adjacent = from->IsAdjacent(to); from->Destroy();
+                if (!adjacent) { to->Destroy(); err = "session move requires an adjacent destination"; return false; }
             }
+            to->Destroy();
         }
     }
     if (a.type == "end_turn") {

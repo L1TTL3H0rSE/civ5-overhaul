@@ -4,6 +4,7 @@ import unittest
 from stand.test_choices import views_v2, run
 from stand.bench import agent
 from stand.play.view import render, Names
+from stand.play.commands import parse
 
 
 def detailed_views():
@@ -28,6 +29,13 @@ def detailed_views():
 
 
 class DisplayDetails(unittest.TestCase):
+    def test_occupied_move_reaches_r5_host_preflight(self):
+        obs = detailed_views()[2][0]
+        own = obs['own']['units'][0]
+        foreign = obs['visible_units'][0]
+        result = parse(f"move {foreign['x']} {foreign['y']}", obs, ('units', own['id']))
+        self.assertEqual(result[1]['command']['type'], 'move')
+
     def check(self, values):
         state, audit, observations, promotions = values
         run.validate_observation_audit(audit, state, [0, 1])

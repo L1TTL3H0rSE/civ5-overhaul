@@ -105,8 +105,8 @@ def parse(line, obs, selection):
             raise ValueError('target is outside the map (wrapping is unsupported)')
         if not agent.adjacent(unit, dict(x=x, y=y)):
             raise ValueError('runtime supports only one adjacent hex')
-        # shortcut: occupied destinations are refused, remove after R-H1-05 provides nonfatal legality feedback.
-        if any((u['x'], u['y']) == (x, y) for u in obs['own']['units'] + obs['visible_units'] + obs['visible_cities']):
+        # Old v2 recordings predate the R5 host's destination preflight.
+        if 'details' not in obs['own'] and any((u['x'], u['y']) == (x, y) for u in obs['own']['units'] + obs['visible_units'] + obs['visible_cities']):
             raise ValueError('R-H1-05: occupied destinations can terminate the host; choose a free tile or explicit attack')
         return command('move', unit['id'], x=x, y=y)
     if op == 'attack' and len(args) == 1:
