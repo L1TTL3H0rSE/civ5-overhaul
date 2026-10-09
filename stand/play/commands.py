@@ -14,6 +14,7 @@ ranged PLAYER:UNIT_ID       ranged attack against a visible enemy at war
 promote NUMBER|PROMOTION_*  choose from the selected unit's real legal list
 event_choice EVENT_ID CHOICE_ID  select a listed legal player event option
 league_enact RESOLUTION_ID CHOICE_ID / league_repeal RESOLUTION_ID  propose to Congress
+diplomacy_choice PLAYER_ID BUTTON_ID  answer the pending diplomatic request
 end / end_turn             end turn after mandatory choices and unit orders
 save                       save v1 and close (x64)
 reload                     save v1, reload it and keep playing in this client
@@ -27,6 +28,14 @@ def parse(line, obs, selection):
         return 'look', None
     op, *args = words
     op = {'n': 'next', 'q': 'quit', '?': 'help', 'end': 'end_turn'}.get(op.lower(), op.lower())
+    dialogs=obs.get('choices',{}).get('diplomacy',[])
+    if dialogs and op not in ('diplomacy_choice','help','look'):
+        raise ValueError('answer the pending diplomacy choice before continuing or saving')
+    if op=='diplomacy_choice' and len(args)==2:
+        speaker,button=map(int,args)
+        if not any(d['from']==speaker and any(o['id']==button for o in d['options']) for d in dialogs):
+            raise ValueError('diplomacy choice outside current legal options')
+        return 'action',dict(command=dict(type='diplomacy_choice',unit=-1,params=dict(from_player=speaker,choice=button)),reason=None)
     if op == 'ranged': op = 'ranged_attack'
     if op in ('next', 'quit', 'save', 'reload', 'help', 'look'):
         if args:

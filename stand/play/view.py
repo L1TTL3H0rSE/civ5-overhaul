@@ -143,6 +143,10 @@ def render(obs, selection, names):
         lines.append(label + ': ' + ('; '.join(f'{i}={names(s)} [{s}]' for i, s in enumerate(values, 1)) or '(none)'))
 
     choices('research choices', sorted(obs['choices']['research']))
+    for dialog in obs['choices'].get('diplomacy', []):
+        lines.append(f"Mandatory diplomacy from player {dialog['from']} (state {dialog['state']}): {plain(dialog['message'])}")
+        for option in dialog['options']:
+            lines.append(f"  diplomacy_choice {dialog['from']} {option['id']}: {plain(option['text'])}")
     for league in obs['choices'].get('congress', []):
         lines.append(f"Congress {league['id']}: {league['remaining']} mandatory proposal(s)")
         for option in league['options']:

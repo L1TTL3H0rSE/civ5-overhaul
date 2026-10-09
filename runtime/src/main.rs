@@ -1325,7 +1325,7 @@ fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out:
     if r.version != 1 || r.id != id || r.pid != pid {
         return Err(format!("response version/id/pid mismatch for request {id}"));
     }
-    if !["ready", "ok", "rejected", "error", "closed"].contains(&r.status.as_str()) {
+    if !["ready", "ok", "rejected", "error", "closed", "pending"].contains(&r.status.as_str()) {
         return Err("unknown response status".into());
     }
     if r.status == "error" && r.snapshot.is_none() {
@@ -1345,18 +1345,19 @@ fn response(rx: &Receiver<Result<Option<String>>>, log_file: &mut fs::File, out:
         || integer(&data, "active_player")? != r.active_player || r.turn < 0 || !(0..64).contains(&r.active_player) {
         return Err("snapshot version/turn/active_player disagrees with response".into());
     }
-    if !["initial", "human_active"].contains(&r.phase.as_str()) { return Err("invalid response phase".into()); }
-    let rejected = interactive && status == "ok" && r.status == "rejected";
+    let pending = interactive && status == "turn_ok" && r.status == "pending" && r.phase == "diplomacy";
+    let rejected = interactive && matches!(status,"ok"|"turn_ok") && r.status == "rejected";
+    if !["initial", "human_active"].contains(&r.phase.as_str()) && !(status=="turn_ok" && (pending || rejected) && r.phase=="diplomacy") { return Err("invalid response phase".into()); }
     if rejected && !r.error.as_ref().is_some_and(|e| !e.is_empty()) {
         return Err("host rejection requires a reason".into());
     }
     let state = State { data, turn: r.turn, player: r.active_player, phase: r.phase,
         refusal: if rejected { r.error.clone() } else { None } };
     if state.phase == "human_active" { active_human(&state, state.player)?; }
-    if !rejected && (r.status != status || r.error.is_some()) {
+    if !rejected && ((r.status != if status=="turn_ok" { "ok" } else { status } && !pending) || r.error.is_some()) {
         return Err(format!("host {}: {}", r.status, r.error.as_deref().unwrap_or("unexpected status")));
     }
-    if !rejected && state.phase != phase { return Err(format!("response phase {} != {phase}", state.phase)); }
+    if !rejected && !pending && state.phase != phase { return Err(format!("response phase {} != {phase}", state.phase)); }
     Ok(state)
 }
 
@@ -1599,9 +1600,46 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 action.player, id, action.kind, action.x, action.y, action.symbol)
         } else { action.line.clone() };
         send(&mut input, log_file, &format!("1 {line}"), deadline)?;
-        let next = response(&rx, log_file, out, deadline, pid, action.id, "ok", &action.phase, interactive)
+        let status = if interactive && action.kind=="end_turn" { "turn_ok" } else { "ok" };
+        let mut reply_id = action.id;
+        let mut next = response(&rx, log_file, out, deadline, pid, reply_id, status, &action.phase, interactive)
             .map_err(|e| format!("{} {}: {e}", action.kind, action.id))?;
-        let next_observations = observation::load(out, &format!("step_{}", action.id), observers, next.turn, observation_version)?;
+        let mut next_observations = observation::load(out, &format!("step_{}", reply_id), observers, next.turn, observation_version)?;
+        // The original pre-turn state and every existing effect check stay live across this sub-dialog.
+        // No end_turn success is acknowledged until those checks run on the fully completed turn.
+        while next.phase=="diplomacy" {
+            if action.kind!="end_turn" || next.turn!=state.turn || next.player!=state.player
+                || player(&next,state.player)?["human"]!=true || player(&next,state.player)?["alive"]!=true
+                || player(&next,state.player)?["turn_active"]!=false {
+                return Err("invalid suspended end_turn identity or player state".into());
+            }
+            let pending_view = next_observations.iter().find(|o| o.player()==state.player).ok_or("pending diplomacy observation missing")?;
+            pending_view.pending_diplomacy()?;
+            client_reply(out,&format!("step_{reply_id}"),viewer,reply_id,if next.refusal.is_some() { "rejected" } else { "pending" },next.refusal.as_deref(),deadline)?;
+            let client = client.as_ref().ok_or("diplomacy requires interactive client")?;
+            let line=receive(client,deadline)?.ok_or("client EOF during mandatory diplomacy")?;
+            let request: ClientRequest=serde_json::from_str(&line).map_err(|e| format!("invalid diplomacy command: {e}"))?;
+            let (version,id,player_id)=request.identity();
+            if version!=1 || id!=sequence+1 || id>i32::MAX as u64 || player_id!=state.player { return Err("diplomacy request identity mismatch".into()); }
+            let line=match request {
+                ClientRequest::Close{..} => format!("1 {id} close"),
+                ClientRequest::Action{turn,phase,unit,kind,x,y,symbol,..} => {
+                    if turn!=state.turn || phase!="diplomacy" || unit!=-1 || kind!="diplomacy_choice" || symbol!="-" { return Err("only the pending diplomacy response is allowed".into()); }
+                    pending_view.resolve_diplomacy(x,y)?;
+                    format!("1 {id} {turn} {phase} {player_id} {unit} {kind} {x} {y} {symbol}")
+                }
+            };
+            sequence=id; reply_id=id;
+            if out.join(format!("snap_step_{id}.json")).exists() || observers.iter().any(|p| out.join(observation::filename(&format!("step_{id}"),*p)).exists()) { return Err("stale diplomacy step artifacts".into()); }
+            send(&mut input,log_file,&line,deadline)?;
+            let reply=response(&rx,log_file,out,deadline,pid,id,"turn_ok","human_active",true)?;
+            let views=observation::load(out,&format!("step_{id}"),observers,reply.turn,observation_version)?;
+            if reply.refusal.is_some() {
+                unchanged_snapshot(&next,&reply,"diplomacy rejection")?;
+                if reply.phase!=next.phase || views!=next_observations { return Err("diplomacy refusal changed observation or phase".into()); }
+            }
+            next=reply; next_observations=views;
+        }
         if let Some(reason) = &next.refusal {
             unchanged_snapshot(&state, &next, "rejection")?;
             if next.phase != state.phase || next_observations != observations {
@@ -1759,7 +1797,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
         state = next;
         observations = next_observations;
-        if interactive { client_reply(out, &format!("step_{}", action.id), viewer, action.id, "ok", None, deadline)?; }
+        if interactive { client_reply(out, &format!("step_{reply_id}"), viewer, reply_id, "ok", None, deadline)?; }
     }
     let close_id = sequence + 1;
     send(&mut input, log_file, &format!("1 {close_id} close"), deadline)?;

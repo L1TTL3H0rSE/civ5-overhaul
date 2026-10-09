@@ -285,6 +285,10 @@ def parse_response(text, obs):
     elif command['unit'] not in {u['id'] for u in obs['own']['units']}:
         raise ValueError('unit must be an observed own unit')
     kind, choices = command['type'], obs['choices']
+    if choices.get('diplomacy') and kind!='diplomacy_choice':
+        raise ValueError('only the pending diplomacy response is allowed')
+    if kind=='diplomacy_choice' and not any(d['from']==params['from_player'] and any(o['id']==params['choice'] for o in d['options']) for d in choices.get('diplomacy',[])):
+        raise ValueError('diplomacy choice outside current legal options')
     if kind in ('league_enact', 'league_repeal') and not any(o['enact'] == (kind == 'league_enact') and o['id'] == params['resolution'] and o['choice'] == params.get('choice', -1) for league in choices.get('congress', []) for o in league['options']):
         raise ValueError('league proposal outside current legal options')
     if kind == 'event_choice' and not any(e['id'] == params['event'] and any(o['id'] == params['choice'] for o in e['options']) for e in choices.get('events', [])):

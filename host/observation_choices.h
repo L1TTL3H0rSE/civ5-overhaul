@@ -91,7 +91,14 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, Databa
 #ifdef CIV5_HOST_X64
     out += ",\"events\":" + observationEvents(db, L, viewer, audit, coverage);
     out += ",\"congress\":" + observationCongress(db, L, viewer, audit, coverage);
-
+    out += ",\"diplomacy\":[";
+    if (g.diplomacyFrom >= 0 && g.diplomacyTo == viewer) {
+        out += "{\"from\":" + num(g.diplomacyFrom) + ",\"state\":28,\"message\":" + jstr(g.diplomacyMessage) + ",\"options\":[";
+        const char* keys[] = {"TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER", "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"};
+        for (int i=0;i<2;++i) out += std::string(i ? "," : "") + "{\"id\":" + num(i+1) + ",\"text_key\":" + jstr(keys[i]) + ",\"text\":" + eventLocalized(L,viewer,keys[i],coverage) + "}";
+        out += "]}";
+    }
+    out += "]";
 #endif
     return out + "}";
 }

@@ -2845,6 +2845,318 @@
       },
       "audit": "PASS",
       "limit": "Exploratory next end_turn hit real diplomatic objection state=12, still unsupported; no silent skip; first failure retained under congress-options-native"
+    },
+    "diplomacy": {
+      "status": "PASS",
+      "scenario": "Frozen R5 new tiny-map replay; not loaded Austria",
+      "callback_state": 28,
+      "engine_reason": "DISCUSS_WORK_WITH_US: real Declaration of Friendship decision inside turn52 after human deactivation",
+      "holding_control": {
+        "mode": "new",
+        "status": "fail",
+        "stages": {
+          "init": "pass",
+          "create": "pass",
+          "load": "skipped",
+          "validate": "pass",
+          "command": "pass",
+          "turn": "fail",
+          "snapshot": "skipped",
+          "teardown": "pass"
+        },
+        "error": {
+          "stage": "turn",
+          "message": "turn did not complete: turn 52, human active 0"
+        },
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.AutoSave": 54,
+          "engine.BeginSendBundle": 1,
+          "engine.DoMapSetup": 1,
+          "engine.EndSendBundle": 1,
+          "engine.FlushTurnReminders": 429,
+          "engine.GameplayCityCombat": 5,
+          "engine.GameplayCityPopulationChanged": 10,
+          "engine.GameplayDiplomacyAILeaderMessage": 1,
+          "engine.GameplayDoFX": 11,
+          "engine.GameplayMetTeam": 49,
+          "engine.GameplayMinimapNotification": 15,
+          "engine.GameplayTechAcquired": 20,
+          "engine.GameplayUnitActivate": 1,
+          "engine.GameplayUnitCombat": 35,
+          "engine.GameplayUnitDestroyedInCombat": 7,
+          "engine.GameplayUnitFortify": 219,
+          "engine.GameplayUnitSetDamage": 112,
+          "engine.GameplayUnitShouldDimFlag": 1248,
+          "engine.GameplayUnitVisibility": 99,
+          "engine.GameplayWarStateChanged": 46,
+          "engine.GameplayYieldMightHaveChanged": 231,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.SendAICivsProcessed": 53,
+          "engine.UninitGlobals": 1,
+          "engine.openSlot": 3,
+          "engine.sendPlayerInitialAIProcessed": 53,
+          "script.FreeLuaThread": 2,
+          "ui.AddCityMessage": 1,
+          "ui.AddDeferredWonderCommand": 2,
+          "ui.AddMessage": 6,
+          "ui.AddNotification": 15,
+          "ui.AddPlotMessage": 1,
+          "ui.AddPopup": 7,
+          "ui.AddPopupText": 9,
+          "ui.PublishActivePlayerTurnEnd": 53,
+          "ui.PublishActivePlayerTurnStart": 53,
+          "ui.PublishEndTurnDirty": 315,
+          "ui.PublishPlayerTurnStatus": 315,
+          "ui.RemoveNotification": 15,
+          "ui.SetEndTurnBlockingChanged": 117,
+          "ui.SetSpecificCityInfoDirty": 194,
+          "ui.UpdateCountryBorder": 20,
+          "ui.UpdateEndTurn": 117,
+          "ui.doTurn": 52,
+          "ui.lookAt": 6
+        },
+        "injected": null,
+        "game": {
+          "turn": 52,
+          "players_alive": 2
+        },
+        "snapshots": [
+          "snap_initial.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\dialog-hold-bin\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-hold\\gameplay.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-hold\\localization.db",
+          "save": "",
+          "map": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-hold\\map.lua",
+          "actions": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-hold\\actions.txt",
+          "mods": ""
+        },
+        "elapsed_ms": 26375
+      },
+      "runs": [
+        {
+          "status": "PASS",
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\evidence\\r6-diplomacy52.json",
+            "sha256": "0d7b6a520fc215bafcdd2bfed07fae3c0eaf0e865ac981d6d76b14b8bac0e437",
+            "size": 11679,
+            "mtime_utc": "2026-10-09T16:20:49.728767+00:00"
+          },
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+            "session",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+            "--interactive",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1",
+            "--timeout-ms",
+            "3600000",
+            "--",
+            "--mode",
+            "new",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1\\localization.db",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
+            "--map",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1\\tiny_map.lua",
+            "--seed",
+            "12345",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--intro-greeting",
+            "close",
+            "--command",
+            "none",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+          ],
+          "pending": [
+            {
+              "from": 1,
+              "message": "Shall we make a public Declaration of Friendship? Such an act would be a model of civility for the lesser empires of the world.",
+              "options": [
+                {
+                  "id": 1,
+                  "text": "Yes, let us work together.",
+                  "text_key": "TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER"
+                },
+                {
+                  "id": 2,
+                  "text": "Sorry, we prefer to go it alone.",
+                  "text_key": "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"
+                }
+              ],
+              "state": 28
+            }
+          ],
+          "refusal": {
+            "error": "diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2",
+            "id": 220,
+            "status": "rejected"
+          },
+          "completed_turn": 53,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 11744,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "5d86255ee0fb75830d21e3be7262552756d15d6c6cb71b3edb108c7d371d8f77",
+            "size": 167969,
+            "mtime_utc": "2026-10-09T16:29:36.059798+00:00"
+          },
+          "acknowledgments": [
+            {
+              "turn": 52,
+              "from": 1,
+              "choice": 2,
+              "friendship_before": [
+                0,
+                0
+              ],
+              "friendship_after": [
+                0,
+                0
+              ],
+              "message": "I am saddened by your decision."
+            }
+          ],
+          "audit": "PASS",
+          "checks_sha256": "4cb8a19fe9ee3a05bfa3930df7904983a70b4f9df62ddd34f90b184c235023c0"
+        },
+        {
+          "status": "PASS",
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\evidence\\r6-diplomacy52.json",
+            "sha256": "0d7b6a520fc215bafcdd2bfed07fae3c0eaf0e865ac981d6d76b14b8bac0e437",
+            "size": 11679,
+            "mtime_utc": "2026-10-09T16:20:49.728767+00:00"
+          },
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+            "session",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+            "--interactive",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1",
+            "--timeout-ms",
+            "3600000",
+            "--",
+            "--mode",
+            "new",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1\\localization.db",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
+            "--map",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1\\tiny_map.lua",
+            "--seed",
+            "12345",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--intro-greeting",
+            "close",
+            "--command",
+            "none",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+          ],
+          "pending": [
+            {
+              "from": 1,
+              "message": "Shall we make a public Declaration of Friendship? Such an act would be a model of civility for the lesser empires of the world.",
+              "options": [
+                {
+                  "id": 1,
+                  "text": "Yes, let us work together.",
+                  "text_key": "TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER"
+                },
+                {
+                  "id": 2,
+                  "text": "Sorry, we prefer to go it alone.",
+                  "text_key": "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"
+                }
+              ],
+              "state": 28
+            }
+          ],
+          "refusal": {
+            "error": "diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2",
+            "id": 220,
+            "status": "rejected"
+          },
+          "completed_turn": 53,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 6228,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "776b56eff0fbe2ea0d975119c972421783335e1ae01ffeb3dc4525431e4b954a",
+            "size": 167968,
+            "mtime_utc": "2026-10-09T16:29:47.366903+00:00"
+          },
+          "acknowledgments": [
+            {
+              "turn": 52,
+              "from": 1,
+              "choice": 1,
+              "friendship_before": [
+                0,
+                0
+              ],
+              "friendship_after": [
+                1,
+                1
+              ],
+              "message": "Great!"
+            }
+          ],
+          "audit": "PASS",
+          "checks_sha256": "67a6b92e088d512aedae28227bc30f3aec914eebcb2c5aec11bd3b77695e0ece"
+        }
+      ],
+      "guards": "Original end_turn before-state, AI/movement evidence and all Rust full-turn guards remain on the stack until the actual answer completes the turn.",
+      "limits": "Other diplomacy states unsupported; state12 measured after Congress. Pending close/save refused until a real answer. B1 has no automatic diplomacy rule; live budget exhaustion during a pending turn is not a clean-save path."
     }
   },
   "commands": [
@@ -4381,6 +4693,170 @@
       "exit": 0,
       "end": "2026-10-09T16:17:13.382855+00:00",
       "log_sha256": "81877dd8ee5021b9694db031f93b96f775b3e8e20f7958c33700ed983ac0f867"
+    },
+    {
+      "name": "diplomacy-rust-build",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:19:01.589520+00:00",
+      "pid": 12076,
+      "exit": 0,
+      "end": "2026-10-09T16:19:07.255670+00:00",
+      "log_sha256": "28e9abafb02791bd9ce6c8679a83551fa44d38b6e34e38a6986a9aee898ec9f6"
+    },
+    {
+      "name": "diplomacy-host-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:18:51.180985+00:00",
+      "pid": 11984,
+      "exit": 0,
+      "end": "2026-10-09T16:19:47.174106+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "diplomacy-host-build-2",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:20:49.791120+00:00",
+      "pid": 21152,
+      "exit": 0,
+      "end": "2026-10-09T16:21:37.861878+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "diplomacy-pure-baseline",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_events",
+        "stand.play.test_congress",
+        "stand.bench.test_bench",
+        "stand.bench.test_llm",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:22:13.447614+00:00",
+      "pid": 20420,
+      "exit": 0,
+      "end": "2026-10-09T16:22:54.848539+00:00",
+      "log_sha256": "27ea3ef011a3634e0711c7dce0502316967015ecfc88ec3dcd22dbed31f101e3"
+    },
+    {
+      "name": "diplomacy-pure-specific",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_diplomacy",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:23:07.683354+00:00",
+      "pid": 36636,
+      "exit": 0,
+      "end": "2026-10-09T16:23:07.965285+00:00",
+      "log_sha256": "4dda174befd968040d752a2ab1494ac69ff0475e77895284a63fe3dd6f132c7c"
+    },
+    {
+      "name": "diplomacy-rust-observation",
+      "argv": [
+        "python",
+        "runtime/tests/test_diplomacy_observation.py",
+        "runtime/target/debug/civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:23:08.035078+00:00",
+      "pid": 22036,
+      "exit": 1,
+      "end": "2026-10-09T16:23:08.723618+00:00",
+      "log_sha256": "0baee41ffd8d7eb2dee5fb46d69939bd059dd97e14d1eaa8cd35bcebd863cd0e"
+    },
+    {
+      "name": "diplomacy-rust-guards",
+      "argv": [
+        "python",
+        "runtime/tests/test_diplomacy_observation.py",
+        "runtime/target/debug/civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:24:02.948827+00:00",
+      "pid": 29464,
+      "exit": 0,
+      "end": "2026-10-09T16:24:04.007372+00:00",
+      "log_sha256": "e5fc52b753fb39ab9840e6c2964cf915797761114470927ef90dcb1edec79bc3"
+    },
+    {
+      "name": "final-x86-host-build",
+      "argv": [
+        "python",
+        "host/work/r6/build_x86_final.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:27:43.733435+00:00",
+      "pid": 13360,
+      "exit": 0,
+      "end": "2026-10-09T16:28:10.956897+00:00",
+      "log_sha256": "877a6074e3ae2838efef38d8fee2869d68a470061136e724b2fa5da911036ddb"
+    },
+    {
+      "name": "diplomacy-decline",
+      "argv": [
+        "python",
+        "host/check_r6_diplomacy.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--out",
+        "host/work/r6/diplomacy-decline",
+        "--choice",
+        "2"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:21:52.750063+00:00",
+      "pid": 33984,
+      "exit": 0,
+      "end": "2026-10-09T16:29:45.251771+00:00",
+      "log_sha256": "62cf03b3fe7880d2ad71e87955a7c8d4261118457e58b43c6b8012bc54963282"
+    },
+    {
+      "name": "diplomacy-accept",
+      "argv": [
+        "python",
+        "host/check_r6_diplomacy.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--out",
+        "host/work/r6/diplomacy-accept",
+        "--choice",
+        "1"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:22:03.131787+00:00",
+      "pid": 8960,
+      "exit": 0,
+      "end": "2026-10-09T16:29:54.238011+00:00",
+      "log_sha256": "042fdc23cfd9f13c3796cb7bd717c4433c0a428cfdcc7bf117d03c95cb1b2500"
     }
   ],
   "binary_analysis": "NOT USED",

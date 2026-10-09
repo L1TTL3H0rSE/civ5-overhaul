@@ -9,6 +9,7 @@ import sys
 
 
 COMMANDS = [
+    {"type": "diplomacy_choice", "unit": -1, "params": {"from_player": "integer", "choice": "integer"}},
     {"type": "league_enact", "unit": -1, "params": {"resolution": "integer", "choice": "integer"}},
     {"type": "league_repeal", "unit": -1, "params": {"resolution": "integer"}},
     {"type": "event_choice", "unit": -1, "params": {"event": "integer", "choice": "integer"}},
@@ -84,6 +85,8 @@ EVENT = dict(EVENT_TEXT, options=[EVENT_TEXT])
 SHAPE_V2_EVENTS = dict(SHAPE_V2_ACTIONS, choices=dict(SHAPE_V2_ACTIONS['choices'], events=[EVENT]))
 LEAGUE_OPTION = dict(id=int, choice=int, enact=bool, type=str, description=str, choice_text=str, help=str)
 SHAPE_V2_CONGRESS = dict(SHAPE_V2_EVENTS, choices=dict(SHAPE_V2_EVENTS['choices'], congress=[dict(id=int, remaining=int, can_propose=bool, options=[LEAGUE_OPTION])]))
+DIALOG = dict(**{'from':int}, state=int, message=str, options=[dict(id=int,text_key=str,text=str)])
+SHAPE_V2_DIPLOMACY = dict(SHAPE_V2_CONGRESS, choices=dict(SHAPE_V2_CONGRESS['choices'], diplomacy=[DIALOG]))
 
 
 def unique_object(pairs):
@@ -116,7 +119,7 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    check_shape(obs, (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -159,6 +162,9 @@ def validate_observation(obs):
                 raise ValueError('invalid/duplicate league options')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
+    dialogs = obs.get('choices',{}).get('diplomacy',[])
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state']!=28 or not d['message'] or [o['id'] for o in d['options']]!=[1,2] or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+        raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:
             raise ValueError('hidden current plot data or unknown owner')

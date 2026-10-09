@@ -214,7 +214,7 @@ def action_text(actions):
         p = c['params']
         symbol = (f'{p["target_player"]}:{p["target_unit"]}' if c['type'] in ('attack', 'ranged_attack') else
                   next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build', 'promotion', 'policy', 'project', 'process') if k in p), '-'))
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('event', p.get('resolution', p.get('x', -1))), p.get('choice', p.get('y', -1)), symbol)))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('from_player', p.get('event', p.get('resolution', p.get('x', -1)))), p.get('choice', p.get('y', -1)), symbol)))
     return '\n'.join(lines) + '\n'
 
 
@@ -533,7 +533,7 @@ def validate_terminal(terminal, team):
 
 
 def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None):
-    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else '') + (' congress' if 'congress' in choices else ''), 'choices')
+    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else '') + (' congress' if 'congress' in choices else '') + (' diplomacy' if 'diplomacy' in choices else ''), 'choices')
     exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
     if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
             or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
@@ -586,6 +586,18 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
             expected['promotions'].append(dict(unit=row['unit'], promotions=candidates(row['promotions'], 'PROMOTION_')))
         if unit_ids is None or units != unit_ids:
             raise Refused('promotion choices omit or add an own unit')
+    if 'diplomacy' in choices:
+        dialogs = choices['diplomacy']; expected['diplomacy'] = dialogs
+        if not isinstance(dialogs,list) or len(dialogs)>1: raise Refused('invalid diplomacy dialog list')
+        for dialog in dialogs:
+            exact_keys(dialog,'from state message options','diplomacy')
+            if type(dialog['from']) is not int or dialog['from']<0 or type(dialog['state']) is not int or dialog['state']!=28 or type(dialog['message']) is not str or not dialog['message']:
+                raise Refused('invalid pending diplomacy identity')
+            if [o.get('id') for o in dialog['options']] != [1,2]: raise Refused('invalid native diplomacy buttons')
+            for option in dialog['options']:
+                exact_keys(option,'id text_key text','diplomacy option')
+                if type(option['id']) is not int or type(option['text_key']) is not str or not option['text_key'].startswith('TXT_KEY_') or type(option['text']) is not str or not option['text']:
+                    raise Refused('invalid native diplomacy text')
     if 'congress' in choices:
         expected['congress'] = []
         if not isinstance(choices['congress'], list) or len(choices['congress']) > 1:

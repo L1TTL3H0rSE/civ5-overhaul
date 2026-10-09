@@ -54,11 +54,14 @@ static struct Run {
     std::vector<std::pair<int, int> > lethalCombatUnits;
     std::vector<std::string> cityDamageEvents;
     std::vector<int> observePlayers;
+    int diplomacyFrom, diplomacyTo;
+    bool diplomacyResponding;
+    std::string diplomacyMessage, diplomacyReply;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
-        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
+        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -726,6 +729,15 @@ struct Engine : EngineStubs {
     bool sendTurnUnready() override { R1_ICV("engine.sendTurnUnready") turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override { R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
+#ifdef CIV5_HOST_X64
+        if (!strcmp(g.arg("session"), "stdio") && state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US && data == -1 && g.diplomacyFrom == -1 && message) {
+            g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyMessage = message;
+            ui.diploActive = true; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
+        }
+        if (g.diplomacyResponding && player == g.diplomacyFrom && state == DIPLO_UI_STATE_BLANK_DISCUSSION && message && data == -1) {
+            g.diplomacyReply = message; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
+        }
+#endif
         if (strcmp(g.arg("intro-greeting", "reject"), "close") || state != DIPLO_UI_STATE_DEFAULT_ROOT ||
             animation != LEADERHEAD_ANIM_INTRO || data != -1 || greetingPlayer != -1) {
             engineUnsupported("engine.GameplayDiplomacyAILeaderMessage"); return;
@@ -1112,6 +1124,7 @@ static bool activateHuman(ICvGameContext1* ctx, Engine& engine, std::string& err
 
 // A full turn: the human's TurnComplete, then frames until the next game turn has started and the human is
 // active again; every living AI (and the barbarians) must have had its turn in between.
+static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err);
 static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, bool autoSkip = true) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
@@ -1146,6 +1159,10 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
         engine.update(game);
         for (int p = 0; p < MAX_PLAYERS; ++p) if (aiAlive[p] && !aiSeen[p] && game->GetPlayer((PlayerTypes)p)->IsTurnActive()) aiSeen[p] = true;
         if (!g.errMsg.empty()) { err = "stopped after a failure"; return false; }
+        if (g.diplomacyFrom >= 0) {
+            if (!sessionDiplomacy(ctx, engine, err)) return false;
+            t0 = GetTickCount(); // Human response time is bounded by the session, not the simulation frame budget.
+        }
         if (game->GetGameTurn() > start && human->IsTurnActive()) break;
     }
     printf("turn: %d -> %d after %d frames, %lu ms; %d units skipped, end turn pressed %d times, %d cancelled by the game\n",

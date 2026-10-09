@@ -13,6 +13,14 @@ Congress proposal choices are available as `choices.congress`, with `league_enac
 and `league_repeal` commands in the flat schema. Native proposal readiness/counts
 and candidate legality are checked. B1 has no new Congress selection rule.
 
+`choices.diplomacy` and flat `diplomacy_choice` expose the measured friendship
+dialog. `pending` means the enclosing end_turn is not yet completed; a following
+response uses phase `diplomacy`. Save/close requires that choice to finish first.
+B1 has no default diplomatic response. The live runner may submit the model's
+listed response while ordinary turn commands are inactive; model decision rules
+and budgets remain unchanged. Budget exhaustion during a pending dialog is not
+a clean-save path and remains a limitation of the bounded bench runner.
+
 The existing deterministic B1 agent now uses `civ5-runtime session --interactive` with
 `--observe-players 0,1 --observation-version 2`. The caller submits one command only after the
 previous acknowledged observation has passed Rust's guards and the stand's separate fog audit.

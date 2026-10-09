@@ -1,5 +1,13 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+Diplomacy state 28: PASS for both real friendship answers. At R5 tiny-map turn 52
+the human is already inactive; the new pending sub-dialog preserves the enclosing
+`end_turn` and Rust's original pre-turn state. All previous completion guards run
+after the answer. Native `IsDoF` values are 0/0→1/1 for accept, 0/0→0/0 for decline.
+Both complete turn 53, refuse premature close without changing either observation,
+then accept skip and save with host exit 0 and full fog audit PASS. This is a DiploUI
+state, not blocking type 28, and this reproduced R5 state is not the Austria load.
+
 Congress type 20: PASS for the requested decision boundary. The reproduced R5
 Industrial-start state at turn 253 offers real legal proposals; enact resolution 3,
 choice 1 consumes one proposal and clears the blocker through the native net handler.

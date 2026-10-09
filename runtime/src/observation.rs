@@ -28,7 +28,13 @@ struct TerminalReason {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Choices { #[serde(default)] congress: Option<Vec<League>>, #[serde(default)] events: Option<Vec<Event>>, #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+struct Choices { #[serde(default)] diplomacy: Option<Vec<Diplomacy>>, #[serde(default)] congress: Option<Vec<League>>, #[serde(default)] events: Option<Vec<Event>>, #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Diplomacy { from: i64, state: i64, message: String, options: Vec<DiplomacyOption> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct DiplomacyOption { id: i64, text_key: String, text: String }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct League { id: i64, remaining: i64, can_propose: bool, options: Vec<LeagueOption> }
@@ -213,6 +219,19 @@ fn selection(id: i64, symbol: &Option<String>, progress: Option<i64>, cost: Opti
 
 impl Observation {
     pub fn player(&self) -> i64 { self.viewer.player }
+    pub fn pending_diplomacy(&self) -> Result<()> {
+        if self.viewer.can_issue_commands || !self.choices.as_ref().and_then(|c| c.diplomacy.as_ref()).is_some_and(|d| d.len()==1) {
+            return Err("pending turn lacks an inactive player's mandatory diplomacy choice".into());
+        }
+        Ok(())
+    }
+    pub fn resolve_diplomacy(&self, from: i64, choice: i64) -> Result<()> {
+        self.pending_diplomacy()?;
+        if !self.choices.as_ref().and_then(|c| c.diplomacy.as_ref()).is_some_and(|d| d.iter().any(|d| d.from==from && d.options.iter().any(|o| o.id==choice))) {
+            return Err("diplomacy choice outside observed legal options".into());
+        }
+        Ok(())
+    }
     pub fn event_consumed(&self, id: i64) -> Result<()> {
         let events = self.choices.as_ref().and_then(|c| c.events.as_ref()).ok_or("event activity observation missing")?;
         if events.iter().any(|e| e.id == id) { return Err("chosen event is still active".into()); }
@@ -347,6 +366,13 @@ impl Observation {
                 return Err("invalid terminal state/reason or restricted viewer disclosure".into());
             }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
+            if let Some(dialogs) = &choices.diplomacy {
+                if dialogs.len()>1 || dialogs.iter().any(|d| d.state!=28 || !contacts.contains(&d.from) || d.message.is_empty()
+                    || d.options.iter().map(|o| o.id).collect::<Vec<_>>() != vec![1,2]
+                    || d.options.iter().any(|o| !o.text_key.starts_with("TXT_KEY_") || o.text.is_empty())) {
+                    return Err("invalid mandatory diplomacy dialog".into());
+                }
+            }
             if let Some(leagues) = &choices.congress {
                 if leagues.len()>1 { return Err("more than one active league".into()); }
                 for league in leagues {

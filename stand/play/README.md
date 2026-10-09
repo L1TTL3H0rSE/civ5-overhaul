@@ -22,9 +22,11 @@ Additional controls:
 | `ranged PLAYER:UNIT_ID` | Request a ranged attack on an identified visible enemy at war |
 | `event_choice EVENT_ID CHOICE_ID` | Select one displayed native legal player-event option |
 | `league_enact RESOLUTION_ID CHOICE_ID` / `league_repeal RESOLUTION_ID` | Submit a displayed legal Congress proposal |
+| `diplomacy_choice PLAYER_ID BUTTON_ID` | Answer a pending friendship request; finish the interrupted turn |
 
 Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
-a rebuild is not a save migration. R6 displays active player events and their localized
+a rebuild is not a save migration. A pending diplomatic request must be answered
+before saving or closing; the client displays its real buttons. R6 displays active player events and their localized
 legal options, including the loaded input's turn-5 Comet. Non-greeting diplomacy and
 unsupported engine callbacks can still stop play. With only the mandatory-event rule
 added, B1 now reaches turn 14 and stops for promotion; 30-turn acceptance has not passed.

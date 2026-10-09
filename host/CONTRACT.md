@@ -1,5 +1,29 @@
 # Headless host: run contract
 
+## R6 mandatory diplomacy during end_turn
+
+DiploUI state 28 is `DISCUSS_WORK_WITH_US`, not an end-turn blocking-type value.
+The reproduced R5 tiny-map turn-52 request arrives after the human becomes inactive,
+inside `end_turn`. In x64 stdio mode the host retains that turn's stack, AI evidence
+and movement checks, publishes `pending` / phase `diplomacy`, and waits without engine
+updates. `choices.diplomacy` contains only the addressed viewer's real message and
+the two localized DiscussionDialog buttons. `diplomacy_choice PLAYER_ID BUTTON_ID`
+uses `ResponseDiplomacyFromUI(...WORK_WITH_US_RESPONSE, button, 0)`.
+
+Rust retains the original pre-turn state and all original effect checks across the
+sub-dialog. `pending` is never a completed-turn acknowledgment; final `ok` is emitted
+only after the same full-turn checks pass. Identity, actual inactive human state and
+observed legal button are required. Refused requests preserve the pending snapshot
+and both player observations. Close/save is refused until the decision completes.
+The native `BLANK_DISCUSSION` response has only Back; its message is journaled and
+that acknowledgment closes without selecting another gameplay decision.
+
+Both answers complete 52→53 through Rust and the independent fog auditor. Accept
+changes both `IsDoF` getters from 0 to 1; decline keeps both at 0. An attempted close
+is refused, the valid response still works, then skip/save/exit0 pass. No default
+diplomatic answer was added to B1. Other leader states retain the existing unsupported
+policy; the measured state-12 objection after a Congress proposal is still a gap.
+
 ## R6 Congress proposals
 
 `choices.congress` exposes the active league to its member: native `CanPropose`,

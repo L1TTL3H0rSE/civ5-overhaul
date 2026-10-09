@@ -133,7 +133,7 @@ def count_refusals(out):
 
 
 def wire_command(command, seq, obs):
-    action = dict(command, seq=seq, turn=obs['turn'], phase='human_active', player=obs['viewer']['player'])
+    action = dict(command, seq=seq, turn=obs['turn'], phase='diplomacy' if command['type']=='diplomacy_choice' else 'human_active', player=obs['viewer']['player'])
     fields = stand.action_text([action]).split()
     return dict(op='action', version=1, id=seq, turn=action['turn'], phase=action['phase'],
                 player=action['player'], unit=command['unit'], type=command['type'],
@@ -145,14 +145,16 @@ def observation_reply(directory, reply, seq, status=None):
     stand.exact_keys(reply, 'version step observation', 'interactive reply')
     stand.exact_keys(reply['step'], 'id status error', 'interactive step')
     step = reply['step']
-    if (reply['version'] != 1 or step['id'] != seq or step['status'] not in ('ready', 'ok', 'rejected', 'closed')
+    if (reply['version'] != 1 or step['id'] != seq or step['status'] not in ('ready', 'ok', 'rejected', 'closed', 'pending')
             or status is not None and step['status'] != status
-            or status is None and step['status'] not in ('ok', 'rejected')
+            or status is None and step['status'] not in ('ok', 'rejected', 'pending')
             or (step['status'] == 'rejected') != (isinstance(step['error'], str) and bool(step['error']))
             or step['status'] != 'rejected' and step['error'] is not None):
         raise ValueError('interactive response identity/status/error mismatch')
     suffix = 'initial' if step['status'] == 'ready' else 'final' if step['status'] == 'closed' else f'step_{seq}'
     agent.validate_observation(reply['observation'])
+    if step['status']=='pending' and (reply['observation']['viewer']['can_issue_commands'] or not reply['observation']['choices'].get('diplomacy')):
+        raise ValueError('pending turn requires an inactive player and native diplomacy choices')
     path = directory / f'obs_{suffix}_p0.json'
     if path.resolve().parent != directory.resolve():
         raise ValueError('observation escapes session directory')
@@ -353,7 +355,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None, pre
                     result.update(end_reason='turn_limit', detail='N reached')
                     break
                 if live:
-                    if commands >= k or not obs['viewer']['can_issue_commands']:
+                    if commands >= k or not obs['viewer']['can_issue_commands'] and not obs['choices'].get('diplomacy'):
                         result.update(end_reason='stuck', detail='K commands reached or player inactive')
                         break
                     response, row, reason, detail = live.choose(obs, obs_path, retry_invalid=not preflight)
