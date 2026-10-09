@@ -1,3 +1,69 @@
+# R5 iteration 2 — PARTIAL (2026-10-09, codex/R5 from 2571892)
+
+The branch-built x64 host and Rust runtime execute loaded play, real queue replacement,
+individual policies, projects/processes, engine-listed promotions and ranged unit combat.
+R-H1-03/04/05 passed native checks. Overall acceptance remains **PARTIAL**: unchanged B1 stops
+at Austria's mandatory event choice after five turns, and R-H1-02 lacks a nonzero unhappiness
+sample (several yield entries also remained zero). Owner acceptance is NOT_ASSESSED.
+
+| Request | Result | Actual evidence |
+|---|---|---|
+| R-H1-01 | PARTIAL | Original Austria SHA `664f4120…67020d`, v2/shared audit PASS; play save → reload → 3 turns → save PASS. Two fresh B1 processes: 5 turns/26 commands each, identical journals, audit PASS, clean close; blocker 26 prevents 30 turns. |
+| R-H1-02 | PARTIAL | 6,979 independent native getter comparisons PASS (6,515 worker + 464 Austria); actual city/gold changes, automation and queued mission flags 16777472. Nonzero unhappiness NOT EXERCISED. |
+| R-H1-03 | PASS | Real replacement preserves Pottery 1268/Mining 634 and Monument 800/Warrior 400 hundredths. Real delayed unit decay: 400 through inactive clock 10, 300 at clock 11. Play/guard/audit/save PASS. |
+| R-H1-04 | PASS in tested scope | Aristocracy, Food process, Public Works, Survivalism I beyond Shock/Drill, ranged unit attacks and native refusals. Project 1075 → process → project 1075. Wounded attacker keeps damage 53; target receives 37 damage. Client Survivalism I: 6 turns/28 commands, audit/save PASS. |
+| R-H1-05 | PASS | Exact 1003 → (3,3), then 1002 → (3,3): `ok`, structured `rejected`, following `skip` `ok`; unchanged refusal observation, live host, clean exit, verified v1 checksum/decompression and save. |
+
+Final H1 scripted comparison on `host/out/x64`: **10 turns, 63 commands, byte-equal journals**,
+SHA256 `72a6f197d286ce2f6e475c7fb486ca743b77f9c969d662d040c14fa2f0baf703`, audit/save PASS.
+Final loaded B1 pair: SHA256 `bd7470f34907f07732c61e0dc919d3f913666291b83487d0ca289afaf87b00bc`.
+B1's `decide` AST is unchanged from `2571892`; no event was automatically chosen or option disabled.
+
+The exact loaded play command actually executed in this worktree was:
+
+```powershell
+Get-Content host/work/r5/austria-play-stdin.txt | python stand/play/play.py --host host/out/x64/civ5host64.exe --load "host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save" --out host/work/r5/austria-play-qualified --timeout 3600
+```
+
+That stdin performs `reload`, three turns of explicit skips/end-turn, then `save`. For another run,
+choose a fresh output directory; omit the pipe for interactive play. Save v1 requires its exact
+binary/DB/text profile. Earlier qualifying profiles remain under ignored `host/out/` and are identified
+by hash in [r5-loaded-play.json](../stand/evidence/r5-loaded-play.json), alongside commands, journals,
+refusals, save hashes, native measurements, audit results and failed attempts.
+
+Full x64 builds through `host/build_x64.py` PASS. The final 173-TU compilation was relinked after
+existing users of the old DLL closed (`--reuse-vp`, host/common sources rebuilt).
+Final host SHA256 `389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456`;
+DLL `dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b`.
+Rust: **4 Cargo unit tests and 86 executable protocol/fault tests PASS**. Python discovery:
+**85 passed, 32 skipped**; targeted client/choice/bench tests: **46 PASS**; opt-in real H1 move:
+**1 PASS**. `stand.test_real`: both test methods passed all six selected scenarios with original pins
+and three DLLs, under the serial x86 process gate. That historical x86 profile precedes final additive
+v2 decay/era/ranged changes; their native qualification uses the final x64 profile.
+
+Public Works success/retention uses an explicit native Industrial new-game start; it does not claim
+natural advancement of the ancient fixture. Building decay after 50 inactive turns is source-backed
+and unit-tested, not natively exercised. Percentage HP promotion modifiers, city-target ranged combat
+and broader diplomacy/events remain outside tested scope. Native Congress/diplomacy/localization/import
+blockers are recorded, not turned into PASS.
+
+**Process constraint incident:** at 10:52:28–10:53:16 UTC, unittest discovery auto-enabled legacy x86
+tests without the process gate while foreign runtimes existed; `test_inject_hang` also killed its own
+x86 host. That run is excluded from compliant acceptance. The discoverable x86 executable was moved
+into ignored storage; the required real suite was then rerun with the gate. No foreign process was
+stopped. Two later x64 full-call-trace bench starts exceeded the existing 600-second runtime deadline
+and were terminated by that runtime; they are failed attempts, separate from the successful pair.
+
+Game client never launched; no downloads, push or merge. Historical fixtures/tests, pins,
+`fake_host.py`, `engine_policy.txt`, installed game/saves and reference bundles are unchanged.
+Own VP changes are local commits plus `host/vp_x64.patch`; apply/readback matches actual R5 sources.
+The 1 MiB limit applies only to git additions; private build/run artifacts intentionally exceed it.
+Implementation commits: `5921eb7`, `886f910`, `cc9308d`, `6005b44`, `70f9708`, `7d824b4`.
+Ponytail/source-boundary self-review is not independent review or owner acceptance.
+
+---
+
+# H1 — PARTIAL (2026-10-09, historical qualification)
 # B2 iteration 2 — DONE, fake-server qualification (2026-10-09)
 
 The branch-built x64 host and unchanged Rust boundary now pass the real B2 qualification. Real

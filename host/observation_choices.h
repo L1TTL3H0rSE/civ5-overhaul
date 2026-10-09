@@ -76,6 +76,14 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, int vi
         + ",\"production\":" + requiredCities + "],\"policy\":"
         + (blocking == ENDTURN_BLOCKING_POLICY || blocking == ENDTURN_BLOCKING_FREE_POLICY ? "true" : "false")
         + ",\"blocking_type\":" + num(blocking) + "}";
+    out += "],\"promotions\":[";
+    std::map<int, ICvUnit1*> units;
+    for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units[u->GetID()] = u;
+    for (std::map<int, ICvUnit1*>::iterator u = units.begin(); u != units.end(); ++u) {
+        out += std::string(u == units.begin() ? "" : ",") + "{\"unit\":" + num(u->first) + ",\"promotions\":"
+            + observationCandidates(L, "PROMOTION_", lp + ":GetUnitByID(" + num(u->first) + "):CanPromote($,-1)", audit, coverage) + "}";
+        u->second->Destroy();
+    }
     player->Destroy(); game->Destroy();
     return out + "]}";
 }

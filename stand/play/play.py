@@ -20,9 +20,8 @@ stand = bench.stand
 
 
 def prepare(args, out):
-    if args.load:
-        raise ValueError('R-H1-01: host and Rust player observations require --mode new; '
-                         'Austria and v1 reload need track R observation support. No engine started.')
+    if args.load and not Path(args.load).is_file():
+        raise ValueError('R-H1-01: missing load input; provide a copy of an existing Austria or v1 save')
     fixture = Path(args.fixture)
     if fixture.name == str(fixture):
         fixture = ROOT / 'host/fixtures' / fixture
@@ -40,6 +39,8 @@ def prepare(args, out):
         '--observe-players', '0,1', '--observation-version', '2', '--timeout', str(args.timeout)])
     setup.experiment, setup.experiment_data = str(source), dict(exp, name='interactive', actions=[])
     setup.map, setup.seed, setup.repeat = str(fixture), exp['seed'], 1
+    if args.load:
+        setup.scenario, setup.save, setup.map = 'load', str(Path(args.load).resolve()), None
     for path in (setup.host, setup.dll, setup.session_client, setup.db_source, setup.text_source):
         if not Path(path).is_file():
             raise ValueError(f'missing input: {path}')
@@ -56,7 +57,7 @@ def prepare(args, out):
         manifest['command_line'] = cmd
         bench.write_json(manifest_path, manifest)
     versions = {key: stand.file_info(path) for key, path in dict(host=setup.host, dll=setup.dll,
-        db=setup.db_source, localization=setup.text_source, fixture=fixture, rust=setup.session_client,
+        db=setup.db_source, localization=setup.text_source, fixture=setup.save or fixture, rust=setup.session_client,
         client=__file__, transport=bench.__file__, commands=ROOT / 'stand/play/commands.py',
         renderer=ROOT / 'stand/play/view.py').items()}
     if native:
@@ -64,6 +65,7 @@ def prepare(args, out):
     bench.write_json(out / 'environment.json', dict(version=1, inputs=versions, git=stand.git_state(),
         protocol='runtime-interactive-v1', observation='player_v1', observation_version=2, player=0,
         seed=setup.seed, timeout_seconds=args.timeout, architecture='x64' if native else 'x86', downloads=[]))
+    args.audit_player = True
     return directory, cmd, native
 
 
@@ -80,6 +82,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
     proc = None
     initial_turn, seq = None, 0
     refused = set()
+    resume = None
 
     def show(message):
         print(message, file=output, flush=True)
@@ -90,6 +93,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
 
     try:
         directory, cmd, native = prepare(args, out)
+        verify = bench.audit_reply if getattr(args, 'audit_player', False) else bench.observation_reply
         names = Names(directory / 'localization.db')
         env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='1')
         gate = nullcontext() if native else bench.x86_slot(out / 'process-gate.jsonl', all_hosts=True)
@@ -98,7 +102,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                 env=env, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0)
             transport = bench.Transport(proc, args.timeout)
             reply = transport.receive()
-            obs_path = bench.observation_reply(directory, reply, 0, 'ready')
+            obs_path = verify(directory, reply, 0, 'ready')
             obs = reply['observation']
             initial_turn = obs['turn']
             selection = select_default(obs)
@@ -120,7 +124,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                 line = line.rstrip('\r\n')
                 try:
                     op, value = parse(line, obs, selection)
-                    if op == 'save' and not native:
+                    if op in ('save', 'reload') and not native:
                         raise ValueError('own save v1 is available on x64 only')
                     if op == 'action':
                         payload = agent.request_bytes(obs)
@@ -132,9 +136,9 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                     log_input(line, dict(status='not_sent', error=str(error)))
                     continue
                 log_input(line, dict(status=op))
-                if op in ('quit', 'save'):
+                if op in ('quit', 'save', 'reload'):
                     transport.send(dict(op='close', version=1, id=seq + 1, player=0))
-                    bench.observation_reply(directory, transport.receive(), seq + 1, 'closed')
+                    verify(directory, transport.receive(), seq + 1, 'closed')
                     result['session'] = transport.finish(directory, [0, 1])
                     result.update(status='PASS', end_reason=op)
                     if native:
@@ -142,7 +146,16 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                         if not save.is_file() or save.read_bytes()[:8] != b'C5RTSAVE':
                             raise RuntimeError('clean close did not produce a v1 save')
                         result['save'] = stand.file_info(save)
-                        show(f'Saved v1: {save}\nReload through player_v1 remains blocked: R-H1-01.')
+                        show(f'Saved v1: {save}\nLoad with --load "{save}" using this binary profile.')
+                    if verify is bench.audit_reply:
+                        problems = stand.check_observation_run(directory, [0, 1])
+                        if problems:
+                            raise RuntimeError(f'final observation audit: {problems}')
+                        result['observation_audit'] = 'PASS'
+                    if op == 'reload':
+                        resume = argparse.Namespace(**vars(args))
+                        resume.load, resume.out = str(save), str(out / 'reload')
+                        result['continuation'] = resume.out
                     break
                 if op == 'help':
                     show(HELP)
@@ -156,7 +169,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                 elif op == 'action':
                     seq += 1
                     ack, next_path = bench.dispatch(transport, out, directory, obs, obs_path, value, payload,
-                                                   seq, time.perf_counter() - started, bench.observation_reply)
+                                                   seq, time.perf_counter() - started, verify)
                     show('Host: ' + plain(ack['step']['status']) + (': ' + plain(ack['step']['error']) if ack['step']['error'] else ''))
                     if ack['step']['status'] == 'rejected':
                         refused.add(key)
@@ -180,6 +193,8 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
         result['journal_sha256'] = stand.sha256(out / 'steps.jsonl')
         bench.write_json(out / 'result.json', result)
     show(f"Session {result['status']}; journal: {out / 'steps.jsonl'}; owner questions: {out / 'PLAYTEST.md'}")
+    if resume is not None and result['status'] == 'PASS':
+        return play(resume, input_stream, output)
     return 0 if result['status'] == 'PASS' else 2
 
 
@@ -188,7 +203,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', required=True)
     parser.add_argument('--fixture', default='tiny_map.lua')
-    parser.add_argument('--load', help='reserved for track R: observation mode currently refuses load')
+    parser.add_argument('--load', help='load a copied .Civ5Save or matching-profile v1 save with audited player_v1 v2')
     parser.add_argument('--player', type=int, choices=[0], default=0)
     parser.add_argument('--dll', help='default: CvGameCore_Expansion2.dll beside host')
     parser.add_argument('--game', help='x86 dependency directory; x64 ignores it')

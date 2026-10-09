@@ -107,7 +107,26 @@ template<class T> static std::string diagnosticType(T* info) {
 }
 
 // Additive, versioned economy projection. Only living human players; not a player-safe observation API.
+static std::string diagnosticProgressBank(lua_State* L, Database::Connection* db, const std::string& object, bool research, const std::string& path, DiagnosticCoverage& coverage) {
+    const char* tables[] = { "Technologies", "Units", "Buildings", "Projects", "Processes" };
+    std::string out = "["; bool first = true;
+    for (int k = research ? 0 : 1; k < (research ? 1 : 5); ++k) {
+        Database::Results rows;
+        std::string sql = std::string("SELECT ID,Type FROM ") + tables[k] + " ORDER BY ID";
+        if (!db || !db->Execute(rows, sql.c_str())) return coverage.absent(path, "progress registry unavailable");
+        while (rows.Step()) {
+            int id = rows.GetInt(0), value = 0;
+            std::string getter = object + (research ? ":GetResearchProgressTimes100(" : ":GetOrderProductionTimes100(" + num(k - 1) + ",") + num(id) + ")";
+            if (!readOnlyScalar(L, getter, value)) return coverage.absent(path, "retained progress getter unavailable");
+            out += std::string(first ? "" : ",") + "{\"id\":" + num(id) + ",\"type\":" + jstr(rows.GetText(1)) + ",\"progress100\":" + num(value) + "}";
+            first = false;
+        }
+    }
+    return coverage.seen(path, out + "]");
+}
+
 static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage, int viewer = -1, bool includeInactive = false) {
+    bool retained = !strcmp(g.arg("observation-version", "1"), "2");
     std::string out = "{\"version\":1,\"players\":["; bool first = true;
     ICvGame1* game = ctx->GetGame();
     coverage.seen("diagnostics.economy.version", "");
@@ -142,6 +161,20 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
             }
             out += "]"; coverage.seen(pp + ".branches", "");
         }
+        if (retained) {
+            out += ",\"finishers\":["; bool firstFinisher = true;
+            Database::Results finishers;
+            if (!db->Execute(finishers, "SELECT Type,FreeFinishingPolicy FROM PolicyBranchTypes WHERE FreeFinishingPolicy IS NOT NULL ORDER BY ID")) coverage.absent(pp + ".finishers", "finisher metadata unavailable");
+            else while (finishers.Step()) {
+                Database::Results required;
+                if (!db->Execute(required, "SELECT Type FROM Policies WHERE PolicyBranchType=? ORDER BY ID") || !required.Bind(1, finishers.GetText(0))) { coverage.absent(pp + ".finishers", "policy branch members unavailable"); break; }
+                out += std::string(firstFinisher ? "" : ",") + "{\"type\":" + jstr(finishers.GetText(1)) + ",\"policies\":[";
+                bool firstMember = true;
+                while (required.Step()) { out += std::string(firstMember ? "" : ",") + jstr(required.GetText(0)); firstMember = false; }
+                out += "]}"; firstFinisher = false;
+            }
+            out += "]";
+        }
         out += "}"; coverage.seen(pp + ".version", "");
         int tech = -1;
         out += ",\"research\":";
@@ -151,6 +184,21 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
             out += ",\"progress100\":" + (tech < 0 ? "null" : diagnosticLua(L, lp + ":GetResearchProgressTimes100(" + num(tech) + ")", base + ".research.progress100", coverage));
             out += ",\"cost\":" + (tech < 0 ? "null" : diagnosticLua(L, lp + ":GetResearchCost(" + num(tech) + ")", base + ".research.cost", coverage)) + "}";
             coverage.seen(base + ".research.id", ""); coverage.seen(base + ".research.type", "");
+        }
+        if (retained) {
+            out += ",\"research_bank\":" + diagnosticProgressBank(L, db, lp, true, base + ".research_bank", coverage);
+            Database::Results projects;
+            if (!db->Execute(projects, "SELECT ID,Type FROM Projects ORDER BY ID")) out += ",\"project_counts\":" + coverage.absent(base + ".project_counts", "project registry unavailable");
+            else {
+                out += ",\"project_counts\":["; bool firstProject = true;
+                while (projects.Step()) {
+                    int id = projects.GetInt(0);
+                    out += std::string(firstProject ? "" : ",") + "{\"id\":" + num(id) + ",\"type\":" + jstr(projects.GetText(1)) + ",\"count\":"
+                        + diagnosticLua(L, "Teams[" + num(player->GetTeam()) + "]:GetProjectCount(" + num(id) + ")", base + ".project_counts", coverage) + "}";
+                    firstProject = false;
+                }
+                out += "]";
+            }
         }
         ICvTeam1* team = ctx->GetTeam(player->GetTeam());
         std::vector<TechTypes> techs(ctx->GetNumTechInfos());
@@ -169,11 +217,18 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
             int building = -1, unit = -1, project = -1, process = -1;
             bool known = readOnlyScalar(L, lc + ":GetProductionBuilding()", building) && readOnlyScalar(L, lc + ":GetProductionUnit()", unit)
                 && readOnlyScalar(L, lc + ":GetProductionProject()", project) && readOnlyScalar(L, lc + ":GetProductionProcess()", process);
-            if (!known || project >= 0 || process >= 0) out += coverage.absent(path + ".production", "production getter unavailable or unobserved project/process");
+            if (!known || (!retained && (project >= 0 || process >= 0))) out += coverage.absent(path + ".production", "production getter unavailable or unobserved project/process");
             else {
-                int id = building >= 0 ? building : unit;
-                out += "{\"kind\":" + jstr(building >= 0 ? "building" : unit >= 0 ? "unit" : "none") + ",\"id\":" + num(id);
-                out += ",\"type\":" + (building >= 0 ? diagnosticType(ctx->GetBuildingInfo((BuildingTypes)building)) : unit >= 0 ? diagnosticType(ctx->GetUnitInfo((UnitTypes)unit)) : "null");
+                int id = building >= 0 ? building : unit >= 0 ? unit : project >= 0 ? project : process;
+                std::string type = building >= 0 ? diagnosticType(ctx->GetBuildingInfo((BuildingTypes)building)) : unit >= 0 ? diagnosticType(ctx->GetUnitInfo((UnitTypes)unit)) : "null";
+                if (project >= 0 || process >= 0) {
+                    Database::Results row;
+                    std::string sql = std::string("SELECT Type FROM ") + (project >= 0 ? "Projects" : "Processes") + " WHERE ID=" + num(id);
+                    if (!db->Execute(row, sql.c_str()) || !row.Step()) type = coverage.absent(path + ".production.type", "production registry unavailable");
+                    else type = jstr(row.GetText(0));
+                }
+                out += "{\"kind\":" + jstr(building >= 0 ? "building" : unit >= 0 ? "unit" : project >= 0 ? "project" : process >= 0 ? "process" : "none") + ",\"id\":" + num(id);
+                out += ",\"type\":" + type;
                 out += ",\"progress100\":" + (id < 0 ? "null" : diagnosticLua(L, lc + ":GetProductionTimes100()", path + ".production.progress100", coverage));
                 out += ",\"cost\":" + (id < 0 ? "null" : diagnosticLua(L, lc + ":GetProductionNeeded()", path + ".production.cost", coverage)) + "}";
                 coverage.seen(path + ".production.kind", ""); coverage.seen(path + ".production.id", ""); coverage.seen(path + ".production.type", "");
@@ -184,7 +239,9 @@ static std::string diagnosticEconomy(ICvGameContext1* ctx, lua_State* L, Databas
                 if (!readOnlyScalar(L, lc + ":GetNumBuilding(" + num(b) + ")", amount)) { allKnown = false; break; }
                 if (amount > 0) { buildings += std::string(firstBuilding ? "" : ",") + diagnosticType(ctx->GetBuildingInfo((BuildingTypes)b)); firstBuilding = false; }
             }
-            out += ",\"built_buildings\":" + (allKnown ? coverage.seen(path + ".built_buildings", buildings + "]") : coverage.absent(path + ".built_buildings", "GetNumBuilding unavailable")) + "}";
+            out += ",\"built_buildings\":" + (allKnown ? coverage.seen(path + ".built_buildings", buildings + "]") : coverage.absent(path + ".built_buildings", "GetNumBuilding unavailable"));
+            if (retained) out += ",\"production_bank\":" + diagnosticProgressBank(L, db, lc, false, path + ".production_bank", coverage);
+            out += "}";
             coverage.seen(path + ".id", ""); coverage.seen(path + ".owner", ""); coverage.seen(path + ".x", ""); coverage.seen(path + ".y", "");
             city->Destroy();
         }
@@ -286,7 +343,7 @@ static std::string diagnosticWork(ICvGameContext1* ctx, lua_State* L, Diagnostic
     return out + "]}";
 }
 
-static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
+static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage) {
     std::string out = "{\"version\":1,\"promotion_types\":[";
     const char* types[] = {"PROMOTION_SHOCK_1", "PROMOTION_DRILL_1"};
     for (int i = 0; i < 2; ++i) {
@@ -294,7 +351,22 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Diagnost
         if (id < 0) return coverage.absent("diagnostics.combat", "supported promotion metadata unavailable");
         out += std::string(i ? "," : "") + "{\"id\":" + num(id) + ",\"type\":" + jstr(types[i]) + "}";
     }
-    out += "],\"units\":["; bool first = true;
+    out += "]";
+    if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        Database::Results rows;
+        if (!db || !db->Execute(rows, "SELECT ID,Type,InstaHeal,Leader,MaxHitPointsChange,MaxHitPointsModifier FROM UnitPromotions ORDER BY ID"))
+            return coverage.absent("diagnostics.combat", "promotion catalog unavailable");
+        out += ",\"promotion_catalog\":["; bool firstType = true;
+        while (rows.Step()) {
+            if (rows.GetInt(5)) return coverage.absent("diagnostics.combat", "unqualified promotion max HP modifier");
+            out += std::string(firstType ? "" : ",") + "{\"id\":" + num(rows.GetInt(0)) + ",\"type\":" + jstr(rows.GetText(1))
+                + ",\"insta_heal\":" + (rows.GetInt(2) ? "true" : "false") + ",\"leader\":" + (rows.GetInt(3) ? "true" : "false")
+                + ",\"max_hp_change\":" + num(rows.GetInt(4)) + "}";
+            firstType = false;
+        }
+        out += "]";
+    }
+    out += ",\"units\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
         if (!player) continue;
@@ -331,7 +403,14 @@ static std::string diagnosticCityHealth(ICvGameContext1* ctx, lua_State* L, Diag
             std::string path = "diagnostics.city_health.cities[player=" + num(p) + ",id=" + num(c->first) + "]";
             out += std::string(first ? "" : ",") + "{\"player\":" + num(p) + ",\"id\":" + num(c->first);
             out += ",\"damage\":" + diagnosticLua(L, "Players[" + num(p) + "]:GetCityByID(" + num(c->first) + "):GetDamage()", path + ".damage", coverage);
-            out += ",\"max_hp\":" + num(c->second->GetMaxHitPoints()) + "}";
+            out += ",\"max_hp\":" + num(c->second->GetMaxHitPoints());
+            if (!strcmp(g.arg("observation-version", "1"), "2")) {
+                out += ",\"max_hp_components\":[";
+                for (int k = 0; k < 3; ++k) out += std::string(k ? "," : "") + diagnosticLua(L,
+                    "Players[" + num(p) + "]:GetCityByID(" + num(c->first) + "):GetMaxHitPointsComponent(" + num(k) + ")", path + ".max_hp_components", coverage);
+                out += "]";
+            }
+            out += "}";
             coverage.seen(path + ".max_hp", ""); first = false; c->second->Destroy();
         }
         player->Destroy();
@@ -340,6 +419,41 @@ static std::string diagnosticCityHealth(ICvGameContext1* ctx, lua_State* L, Diag
     out += "],\"changes\":[";
     for (size_t i = 0; i < g.cityDamageEvents.size(); ++i) out += std::string(i ? "," : "") + g.cityDamageEvents[i];
     return out + "]}";
+}
+
+static std::string diagnosticProductionDecay(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, DiagnosticCoverage& coverage) {
+    const std::string path = "diagnostics.production_decay";
+    std::string out = "{\"rules\":[";
+    for (int order = 0; order < 2; ++order) {
+        const char* prefix = order ? "BUILDING" : "UNIT";
+        Database::Results limits;
+        std::string sql = std::string("SELECT a.Value,b.Value FROM Defines a,Defines b WHERE a.Name='") + prefix + "_PRODUCTION_DECAY_TIME' AND b.Name='" + prefix + "_PRODUCTION_DECAY_PERCENT'";
+        if (!db || !db->Execute(limits, sql.c_str()) || !limits.Step()) return coverage.absent(path, "production decay rules unavailable");
+        out += std::string(order ? "," : "") + "{\"order\":" + num(order) + ",\"after\":" + num(limits.GetInt(0)) + ",\"percent\":" + num(limits.GetInt(1)) + "}";
+    }
+    out += "],\"cities\":["; bool first = true;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        if (!player) continue;
+        if (player->IsAlive() && player->IsHuman()) {
+            int it = 0;
+            for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) {
+                out += std::string(first ? "" : ",") + "{\"player\":" + num(p) + ",\"city\":" + num(c->GetID()) + ",\"orders\":[";
+                std::string city = "Players[" + num(p) + "]:GetCityByID(" + num(c->GetID()) + ")";
+                Database::Results rows; bool firstOrder = true;
+                if (!db->Execute(rows, "SELECT 0 AS Kind,ID,Type FROM Units UNION ALL SELECT 1,ID,Type FROM Buildings ORDER BY Kind,ID")) return coverage.absent(path, "production decay registry unavailable");
+                while (rows.Step()) {
+                    int turns = -1;
+                    if (!readOnlyScalar(L, city + ":GetOrderProductionDecayTurns(" + num(rows.GetInt(0)) + "," + num(rows.GetInt(1)) + ")", turns)) return coverage.absent(path, "production decay clock unavailable");
+                    out += std::string(firstOrder ? "" : ",") + "{\"type\":" + jstr(rows.GetText(2)) + ",\"turns\":" + num(turns) + "}";
+                    firstOrder = false;
+                }
+                out += "]}"; first = false; c->Destroy();
+            }
+        }
+        player->Destroy();
+    }
+    return coverage.seen(path, out + "]}");
 }
 
 static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Connection* db) {
@@ -423,8 +537,9 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"map\": " + diagnosticMap(L, teamIds, coverage);
     out += ", \"economy\": " + diagnosticEconomy(ctx, L, db, coverage);
     out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
-    out += ", \"combat\": " + diagnosticCombat(ctx, L, coverage);
+    out += ", \"combat\": " + diagnosticCombat(ctx, L, db, coverage);
     out += ", \"city_health\": " + diagnosticCityHealth(ctx, L, coverage);
+    if (!strcmp(g.arg("observation-version", "1"), "2")) out += ", \"production_decay\": " + diagnosticProductionDecay(ctx, L, db, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");
     coverage.absent("serialized.game_teams_players", "raw block hashes include identified pointer/uninitialized bytes; semantic projection does not cover every serialized field");

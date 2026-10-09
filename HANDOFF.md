@@ -1,3 +1,20 @@
+**R5 iteration 2 — PARTIAL, 9 октября, `codex/R5` от `2571892`.** x64 и Rust реально собраны;
+R-H1-03/04/05 прошли native проверки: измеренная замена research/production, точный delayed decay,
+individual policy, project/process, Survivalism I из legal list, ranged attack и structured refusal
+на занятую клетку с последующим skip/save. Austria v2/shared audit и play save → reload → 3 хода PASS;
+H1: 10 ходов/63 команды, побайтно равные журналы. B1 с неизменённым `decide`: два свежих процесса,
+по 5 ходов/26 команд, одинаковые журналы и clean close; обязательное событие 26 не даёт выполнить
+30-ходовую приёмку. R-H1-02: 6979 native getter comparisons PASS, но ненулевое unhappiness ещё
+не получено; часть yield entries тоже оставалась нулевой. Rust 4 + 86 PASS, Python 85/32 skipped,
+целевые 46 PASS, точная real H1 regression PASS; gated `stand.test_real` — шесть сценариев PASS.
+Коммиты: `5921eb7`, `886f910`, `cc9308d`, `6005b44`, `70f9708`, `7d824b4`. Ограничение x86 было
+нарушено автозапуском legacy unittest без gate и остановкой собственного host в hang-тесте;
+этот запуск исключён из приёмки, последующая real suite прошла с gate. Чужие процессы не тронуты.
+Два дополнительных x64 запуска с полным trace завершены runtime по таймауту; успешная пара B1
+отдельна. Игра не запускалась, protected fixtures/pins/tests не ослаблены, push/merge/download нет.
+Точная выполненная команда, профильные хеши и ограничения: верх `host/REPORT.md`,
+`stand/evidence/r5-loaded-play.json`; внешний статус —
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R5/impl-status.md`. Owner acceptance NOT_ASSESSED.
 # Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
 
 **B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки

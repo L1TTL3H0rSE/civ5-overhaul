@@ -22,6 +22,11 @@ COMMANDS = [
         "x": "integer", "y": "integer", "target_player": "visible_enemy_player", "target_unit": "visible_enemy_unit_id"}},
     {"type": "promote", "unit": "own_unit_id", "params": {"promotion": "PROMOTION_SHOCK_1|PROMOTION_DRILL_1"}},
     {"type": "end_turn", "unit": -1, "params": {}},
+    {"type": "policy", "unit": -1, "params": {"policy": "POLICY_*"}},
+    {"type": "project", "unit": -1, "params": {"x": "integer", "y": "integer", "project": "PROJECT_*"}},
+    {"type": "process", "unit": -1, "params": {"x": "integer", "y": "integer", "process": "PROCESS_*"}},
+    {"type": "promotion", "unit": "own_unit_id", "params": {"promotion": "PROMOTION_*"}},
+    {"type": "ranged_attack", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer", "target_player": "visible_enemy_player", "target_unit": "visible_enemy_unit_id"}},
 ]
 
 # Exact player_v1 keys/types, from runtime/src/observation.rs. Nullable != absent.
@@ -47,12 +52,30 @@ SHAPE = dict(
     visible_units=[dict(UNIT, owner=(int, type(None)))],
     visible_cities=[dict(CITY, owner=(int, type(None)))],
 )
-SHAPE_V2 = dict(SHAPE,
+SHAPE_V2_LEGACY = dict(SHAPE,
     choices=dict(research=[str], policy_branches=[str], policies=[str], production=[dict(
         city=int, buildings=[str], units=[str], projects=[str], processes=[str])]),
     mandatory=dict(research=bool, production=[int], policy=bool, blocking_type=int),
     terminal=dict(state=str, reason=dict(alive=bool, observer=bool, game_state=int,
                                        winner_team=int, victory=(str, type(None)))))
+DETAILS = dict(version=int, player=int,
+    units=[dict(id=int, activity=int, automated=bool,
+                mission=(dict(type=int, data1=int, data2=int, flags=int, push_turn=int), type(None)))],
+    cities=[dict(id=int, food100=int, growth_threshold=int, growth_turns=int,
+                 yields=[dict(type=str, rate100=int)])],
+    economy=dict(treasury100=int, gross_income100=int, expenses=int, net_income100=int,
+                 happiness=int, unhappiness=int, excess_happiness=int))
+PLOT_SYMBOLS = dict(terrain=str, feature=(str, type(None)), resource=(str, type(None)), improvement=(str, type(None)))
+SHAPE_V2 = dict(SHAPE_V2_LEGACY, own=dict(SHAPE['own'], details=DETAILS),
+    plots=[dict(SHAPE['plots'][0], current=(dict(SHAPE['plots'][0]['current'][0], symbols=PLOT_SYMBOLS), type(None)))])
+STORED_PROGRESS = dict(id=int, type=str, progress100=int)
+ECONOMY_RETAINED = dict(SHAPE['own']['economy']['players'][0], research_bank=[STORED_PROGRESS],
+    cities=[dict(SHAPE['own']['economy']['players'][0]['cities'][0], production_bank=[STORED_PROGRESS])])
+SHAPE_V2_RETAINED = dict(SHAPE_V2, own=dict(SHAPE_V2['own'], economy=dict(version=int, players=[ECONOMY_RETAINED])))
+ECONOMY_ACTIONS = dict(ECONOMY_RETAINED, project_counts=[dict(id=int, type=str, count=int)],
+    policies=dict(ECONOMY_RETAINED['policies'], finishers=[dict(type=str, policies=[str])]))
+SHAPE_V2_ACTIONS = dict(SHAPE_V2_RETAINED, own=dict(SHAPE_V2_RETAINED['own'], economy=dict(version=int, players=[ECONOMY_ACTIONS])),
+    choices=dict(SHAPE_V2_RETAINED['choices'], promotions=[dict(unit=int, promotions=[str])]))
 
 
 def unique_object(pairs):
@@ -84,7 +107,8 @@ def check_shape(value, shape, path='observation'):
 
 
 def validate_observation(obs):
-    check_shape(obs, SHAPE_V2 if obs.get('version') == 2 else SHAPE)
+    retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
+    check_shape(obs, (SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -103,6 +127,18 @@ def validate_observation(obs):
             raise ValueError('foreign or missing city choices')
         if obs['terminal']['state'] not in ('alive', 'defeated', 'victory', 'observer'):
             raise ValueError('unknown terminal state')
+        if 'details' in obs['own']:
+            details = obs['own']['details']
+            if details['version'] != 1 or details['player'] != player:
+                raise ValueError('foreign display economy')
+            for kind in ('units', 'cities'):
+                if (len(details[kind]) != len(obs['own'][kind])
+                        or {e['id'] for e in details[kind]} != {e['id'] for e in obs['own'][kind]}):
+                    raise ValueError('foreign or missing display entity')
+        if 'promotions' in obs['choices']:
+            rows = obs['choices']['promotions']
+            if len(rows) != len(obs['own']['units']) or {r['unit'] for r in rows} != {u['id'] for u in obs['own']['units']}:
+                raise ValueError('foreign or missing promotion unit')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     for plot in obs['plots']:

@@ -154,6 +154,8 @@ fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTr
         "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "research" if action.unit == -1 && action.x == -1 && action.y == -1
             && valid_symbol(fields[8], "TECH_") => (),
+        "policy" if action.unit == -1 && action.x == -1 && action.y == -1 && valid_symbol(fields[8], "POLICY_") => (),
+        "project" | "process" if action.unit == -1 && action.x >= 0 && action.y >= 0 && valid_symbol(fields[8], if action.kind == "project" {"PROJECT_"} else {"PROCESS_"}) => (),
         "policy_branch" if action.unit == -1 && action.x == -1 && action.y == -1
             && valid_symbol(fields[8], "POLICY_BRANCH_") => (),
         "production" if action.unit == -1 && action.x >= 0 && action.y >= 0
@@ -162,8 +164,9 @@ fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTr
             && valid_symbol(fields[8], "UNIT_") => (),
         "build" if action.unit >= 0 && action.x >= 0 && action.y >= 0
             && fields[8] == "BUILD_FARM" => (),
-        "attack" if action.unit >= 0 && action.x >= 0 && action.y >= 0
+        "attack" | "ranged_attack" if action.unit >= 0 && action.x >= 0 && action.y >= 0
             && attack_target(fields[8]).is_ok_and(|(player, _)| player != action.player) => (),
+        "promotion" if action.unit >= 0 && action.x == -1 && action.y == -1 && valid_symbol(fields[8], "PROMOTION_") => (),
         "promote" if action.unit >= 0 && action.x == -1 && action.y == -1
             && supported_promotion(fields[8]) => (),
         "end_turn" if action.unit == -1 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
@@ -375,6 +378,7 @@ fn contains_symbol(value: &Value, key: &str, symbol: &str) -> Result<bool> {
 struct PolicyBranch { kind: String, opener: Option<String>, unlocked: bool }
 
 struct Policies {
+    finishers: BTreeMap<String, BTreeSet<String>>,
     culture100: i64,
     next_cost: i64,
     free: i64,
@@ -386,7 +390,18 @@ fn policies(state: &State, player_id: i64) -> Result<Policies> {
     let value = &economy(state, player_id)?["policies"];
     if integer(value, "version")? != 1 { return Err("invalid policies version".into()); }
     let mut result = Policies { culture100: integer(value, "culture100")?, next_cost: integer(value, "next_cost")?,
-        free: integer(value, "free")?, owned: BTreeSet::new(), branches: BTreeMap::new() };
+        free: integer(value, "free")?, owned: BTreeSet::new(), branches: BTreeMap::new(), finishers: BTreeMap::new() };
+    if let Some(rows) = value.get("finishers") {
+        for row in rows.as_array().ok_or("invalid policy finishers")? {
+            let symbol = row["type"].as_str().filter(|s| valid_symbol(s, "POLICY_")).ok_or("invalid finisher type")?;
+            let mut required = BTreeSet::new();
+            for member in row["policies"].as_array().ok_or("missing finisher requirements")? {
+                let name = member.as_str().filter(|s| valid_symbol(s, "POLICY_")).ok_or("invalid finisher member")?;
+                if !required.insert(name.into()) { return Err("duplicate finisher member".into()); }
+            }
+            if result.finishers.insert(symbol.into(), required).is_some() { return Err("duplicate finisher type".into()); }
+        }
+    }
     if result.culture100 < 0 || result.next_cost < 0 || result.free < 0 { return Err("invalid policy budget".into()); }
     for symbol in value["owned"].as_array().ok_or("missing owned policies")? {
         let symbol = symbol.as_str().filter(|s| valid_symbol(s, "POLICY_")).ok_or("invalid owned policy")?;
@@ -422,11 +437,18 @@ fn policy_branch<'a>(policies: &'a Policies, symbol: &str) -> Result<&'a PolicyB
 fn check_policies(before: &Policies, after: &Policies, selected: Option<&str>) -> Result<()> {
     let mut expected_branches = before.branches.clone();
     let mut expected_owned = before.owned.clone();
-    if let Some(symbol) = selected {
+    if let Some(symbol) = selected.filter(|s| s.starts_with("POLICY_BRANCH_")) {
         let branch = policy_branch(before, symbol)?;
         if let Some(opener) = &branch.opener { expected_owned.insert(opener.clone()); }
         expected_branches.values_mut().find(|branch| branch.kind == symbol).unwrap().unlocked = true;
     }
+    if let Some(symbol) = selected.filter(|s| !s.starts_with("POLICY_BRANCH_")) {
+        expected_owned.insert(symbol.into());
+        for (finisher, required) in &before.finishers {
+            if required.contains(symbol) && required.is_subset(&expected_owned) { expected_owned.insert(finisher.clone()); }
+        }
+    }
+    if before.finishers != after.finishers { return Err("policy finisher metadata changed".into()); }
     if expected_branches != after.branches || expected_owned != after.owned {
         return Err("policy acknowledgment changed identity, lost ownership or lacks exact branch/opener effect".into());
     }
@@ -455,7 +477,7 @@ fn validate_selection(value: &Value, production: bool) -> Result<()> {
     } else {
         let prefix = if !production { "TECH_" } else {
             match value["kind"].as_str() {
-                Some("building") => "BUILDING_", Some("unit") => "UNIT_",
+                Some("building") => "BUILDING_", Some("unit") => "UNIT_", Some("project") => "PROJECT_", Some("process") => "PROCESS_",
                 _ => return Err("invalid active production kind".into()),
             }
         };
@@ -471,7 +493,113 @@ fn research_progress(state: &State, player_id: i64, symbol: &str) -> Result<Opti
         validate_selection(&economy["research"], false)?;
         return Ok(None);
     }
+    if economy["research"]["type"].as_str() != Some(symbol) && economy.get("research_bank").is_some() {
+        return stored_progress(&economy["research_bank"], symbol).map(Some);
+    }
     progress(&economy["research"], symbol).map(Some)
+}
+
+fn stored_progress(bank: &Value, symbol: &str) -> Result<(i64, i64)> {
+    let rows = bank.as_array().ok_or("missing retained progress bank")?;
+    let mut types = BTreeSet::new();
+    let mut found = None;
+    for row in rows {
+        let name = row["type"].as_str().ok_or("invalid retained progress symbol")?;
+        let value = (integer(row, "id")?, integer(row, "progress100")?);
+        if value.0 < 0 || value.1 < 0 || !types.insert(name) { return Err("invalid/duplicate retained progress".into()); }
+        if name == symbol { found = Some(value); }
+    }
+    found.ok_or_else(|| format!("retained progress missing for {symbol}"))
+}
+
+fn production_decay(state: &State, player: i64, city: i64, symbol: &str) -> Result<(i64, i64, i64)> {
+    let path = "diagnostics.production_decay";
+    let coverage = &state.data["diagnostics"]["coverage"];
+    if !coverage["observed"].as_array().ok_or("missing decay coverage")?.iter().any(|p| p == path)
+        || coverage["missing"].as_object().ok_or("missing decay coverage gaps")?.keys().any(|p| p.starts_with(path)) {
+        return Err("production decay has no native coverage".into());
+    }
+    let data = &state.data["diagnostics"]["production_decay"];
+    let order = if symbol.starts_with("UNIT_") { 0 } else if symbol.starts_with("BUILDING_") { 1 } else { return Err("unsupported production decay kind".into()); };
+    let mut rules = data["rules"].as_array().ok_or("missing decay rules")?.iter().filter(|r| r["order"].as_i64() == Some(order));
+    let rule = rules.next().ok_or("missing decay rule")?;
+    if rules.next().is_some() { return Err("duplicate decay rule".into()); }
+    let mut cities = data["cities"].as_array().ok_or("missing decay cities")?.iter().filter(|r| r["player"].as_i64() == Some(player) && r["city"].as_i64() == Some(city));
+    let row = cities.next().ok_or("missing native decay city")?;
+    if cities.next().is_some() { return Err("duplicate decay city".into()); }
+    let mut orders = row["orders"].as_array().ok_or("missing decay orders")?.iter().filter(|r| r["type"] == symbol);
+    let turns = integer(orders.next().ok_or("missing native decay clock")?, "turns")?;
+    if orders.next().is_some() { return Err("duplicate decay clock".into()); }
+    let (after, percent) = (integer(rule, "after")?, integer(rule, "percent")?);
+    if turns < 0 || after < 0 || !(0..=100).contains(&percent) { return Err("invalid native decay state".into()); }
+    Ok((turns, after, percent))
+}
+
+fn decayed_progress(amount: i64, old: (i64,i64,i64), next: (i64,i64,i64)) -> Result<i64> {
+    if amount < 100 || old.0.checked_add(1) != Some(next.0) || old.1 != next.1 || old.2 != next.2 || next.0 <= next.1 {
+        return Err("production decay lacks its exact native clock/rule transition".into());
+    }
+    // CvCity::doDecay uses whole production, integer percent division, then SetProduction(*100).
+    (amount / 100).checked_mul(next.2).map(|n| n / 100 * 100).ok_or_else(|| "production decay overflow".into())
+}
+
+fn check_suspended_production(before: &State, after: &State, player: i64, city: i64, xy: (i64,i64), symbol: &str, end_turn: bool) -> Result<()> {
+    let old_city = economy_city(before, player, city, xy)?;
+    let next_city = economy_city(after, player, city, xy)?;
+    let old = stored_progress(&old_city["production_bank"], symbol)?;
+    let next = stored_progress(&next_city["production_bank"], symbol)?;
+    if old == next { return Ok(()); }
+    if !end_turn || old.0 != next.0 || next.1 >= old.1 || old_city["production"]["type"] == symbol {
+        return Err("suspended production changed without native decay".into());
+    }
+    let expected = decayed_progress(old.1, production_decay(before, player, city, symbol)?, production_decay(after, player, city, symbol)?)?;
+    if next.1 != expected { return Err("suspended production disagrees with measured decay rule".into()); }
+    Ok(())
+}
+
+#[cfg(test)]
+mod replacement_tests {
+    use super::*;
+
+    #[test]
+    fn retained_progress_keeps_exact_hundredths_and_identity() {
+        let bank = json!([{"id":1,"type":"TECH_POTTERY","progress100":1268},
+                          {"id":4,"type":"TECH_MINING","progress100":634}]);
+        let prior = stored_progress(&bank, "TECH_POTTERY").unwrap();
+        assert_eq!(prior, (1,1268));
+        assert!(check_progress(Some(prior), Some((1,1268)), false).is_ok());
+        assert!(check_progress(Some(prior), Some((1,1267)), false).is_err());
+        assert!(check_progress(Some(prior), Some((4,1268)), false).is_err());
+        assert!(stored_progress(&bank, "TECH_UNKNOWN").is_err());
+    }
+
+    #[test]
+    fn missing_duplicate_or_negative_retained_progress_is_not_zero() {
+        for bank in [json!(null), json!([]), json!([{"id":1,"type":"TECH_POTTERY","progress100":-1}]),
+            json!([{"id":1,"type":"TECH_POTTERY","progress100":1268},{"id":1,"type":"TECH_POTTERY","progress100":1268}])] {
+            assert!(stored_progress(&bank, "TECH_POTTERY").is_err());
+        }
+    }
+    #[test]
+    fn decay_needs_native_timer_and_exact_whole_production_rounding() {
+        assert_eq!(decayed_progress(400, (10,10,98), (11,10,98)).unwrap(), 300);
+        assert_eq!(decayed_progress(899, (50,50,99), (51,50,99)).unwrap(), 700);
+        for (old, next) in [((9,10,98),(10,10,98)), ((10,10,98),(12,10,98)), ((10,10,98),(11,10,99))] {
+            assert!(decayed_progress(400, old, next).is_err());
+        }
+    }
+
+    #[test]
+    fn wounded_ranged_attacker_keeps_hp_with_zero_callback_slot() {
+        let mut event = json!({"ranged":true,"defender_retaliates":false,
+            "attacker_before_damage":53,"defender_inflicts":0,"attacker_final_damage":0});
+        assert_eq!(event_damage(&event, "attacker").unwrap(), 53);
+        event["attacker_final_damage"] = json!(53);
+        assert!(event_damage(&event, "attacker").is_err());
+        event["attacker_final_damage"] = json!(0);
+        event["defender_inflicts"] = json!(1);
+        assert!(event_damage(&event, "attacker").is_err());
+    }
 }
 
 fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), symbol: &str)
@@ -480,6 +608,9 @@ fn building_progress(state: &State, player_id: i64, id: i64, xy: (i64, i64), sym
     if contains_symbol(city, "built_buildings", symbol)? {
         validate_selection(&city["production"], true)?;
         return Ok(None);
+    }
+    if city["production"]["type"].as_str() != Some(symbol) && city.get("production_bank").is_some() {
+        return stored_progress(&city["production_bank"], symbol).map(Some);
     }
     if city["production"]["kind"] != "building" { return Err("selected building production missing".into()); }
     progress(&city["production"], symbol).map(Some)
@@ -512,9 +643,10 @@ struct CombatUnit {
     experience100: i64, level: i64, ready: bool, promotions: BTreeSet<i64>,
 }
 
-struct CityHealth { xy: (i64, i64), damage: i64, max_hp: i64 }
+struct CityHealth { xy: (i64, i64), damage: i64, max_hp: i64, components: Option<[i64;3]> }
 
 struct Combat {
+    promotion_effects: BTreeMap<String, (bool, bool, i64)>,
     types: BTreeMap<String, i64>, units: BTreeMap<UnitKey, CombatUnit>, event: Value, events: Vec<Value>,
     cities: BTreeMap<UnitKey, CityHealth>,
     city_changes: Vec<Value>,
@@ -532,7 +664,7 @@ fn combat(state: &State) -> Result<Combat> {
     }
     let value = &state.data["diagnostics"]["combat"];
     if integer(value, "version")? != 1 { return Err("invalid combat version".into()); }
-    let mut result = Combat { types: BTreeMap::new(), units: BTreeMap::new(), cities: BTreeMap::new(), city_changes: Vec::new(),
+    let mut result = Combat { promotion_effects: BTreeMap::new(), types: BTreeMap::new(), units: BTreeMap::new(), cities: BTreeMap::new(), city_changes: Vec::new(),
         event: value.get("last_event").ok_or("missing last combat event")?.clone(),
         events: value["events"].as_array().ok_or("missing ordered combat events")?.clone() };
     let mut ids = BTreeSet::new();
@@ -544,6 +676,20 @@ fn combat(state: &State) -> Result<Combat> {
         }
     }
     if result.types.len() != 2 { return Err("missing supported promotion descriptor".into()); }
+    if let Some(catalog) = value.get("promotion_catalog") {
+        let mut catalog_types = BTreeMap::new();
+        let mut catalog_ids = BTreeSet::new();
+        for row in catalog.as_array().ok_or("invalid promotion catalog")? {
+            let symbol = row["type"].as_str().filter(|s| valid_symbol(s, "PROMOTION_")).ok_or("invalid promotion symbol")?;
+            let id = integer(row, "id")?;
+            if id < 0 || !catalog_ids.insert(id) || catalog_types.insert(symbol.into(), id).is_some() { return Err("duplicate promotion catalog identity".into()); }
+            result.promotion_effects.insert(symbol.into(), (row["insta_heal"].as_bool().ok_or("missing insta heal metadata")?,
+                row["leader"].as_bool().ok_or("missing leader metadata")?, integer(row, "max_hp_change")?));
+        }
+        if result.types.iter().any(|(symbol, id)| catalog_types.get(symbol) != Some(id)) { return Err("promotion catalog changed legacy identities".into()); }
+        result.types = catalog_types;
+    }
+
     let mut roots = BTreeSet::new();
     let mut players = BTreeSet::new();
     for p in state.data["players"].as_array().ok_or("missing combat root players")? {
@@ -580,8 +726,16 @@ fn combat(state: &State) -> Result<Combat> {
         let mut parsed = BTreeMap::new();
         for item in health["cities"].as_array().ok_or("missing city health cities")? {
             let key = (integer(item, "player")?, integer(item, "id")?);
+            let components = item.get("max_hp_components").map(|value| -> Result<[i64;3]> {
+                let values = value.as_array().ok_or("city HP components must be an array")?;
+                if values.len() != 3 { return Err("city HP requires base/population/buildings components".into()); }
+                let mut parsed = [0;3];
+                for (i,v) in values.iter().enumerate() { parsed[i] = v.as_i64().filter(|n| *n >= 0).ok_or("invalid city HP component")?; }
+                if parsed.iter().try_fold(0_i64, |sum, n| sum.checked_add(*n)) != Some(integer(item, "max_hp")?) { return Err("city HP components disagree with maximum".into()); }
+                Ok(parsed)
+            }).transpose()?;
             let city = CityHealth { xy: *roots.get(&key).ok_or("city health/root identity mismatch")?,
-                damage: integer(item, "damage")?, max_hp: integer(item, "max_hp")? };
+                damage: integer(item, "damage")?, max_hp: integer(item, "max_hp")?, components };
             if city.max_hp <= 0 || city.damage < 0 || city.damage > city.max_hp || parsed.insert(key, city).is_some() {
                 return Err("invalid/duplicate city health".into());
             }
@@ -653,8 +807,9 @@ fn event_damage(event: &Value, side: &str) -> Result<i64> {
 // GameplayUnitCombat precedes ResolveCombat. Only an exact observable event can prove a death.
 fn combat_effect(before: &Combat, after: &Combat, action: Option<&Action>) -> Result<BTreeSet<UnitKey>> {
     let e = &after.event;
-    if e["attacker"]["kind"] != "unit" || e["defender"]["kind"] != "unit" || e["ranged"] != false
-        || e["defender_retaliates"] != true { return Err("expected a retaliating unit melee event".into()); }
+    let ranged = action.is_some_and(|a| a.kind == "ranged_attack");
+    if e["attacker"]["kind"] != "unit" || e["defender"]["kind"] != "unit" || e["ranged"] != ranged
+        || e["defender_retaliates"] != !ranged || (ranged && (e["defender_inflicts"] != 0 || e["attacker_advances"] != false)) { return Err("expected a retaliating unit melee event".into()); }
     let attacker = (integer(&e["attacker"], "player")?, integer(&e["attacker"], "id")?);
     let defender = (integer(&e["defender"], "player")?, integer(&e["defender"], "id")?);
     if attacker.0 == defender.0 { return Err("combat participants have same owner".into()); }
@@ -669,7 +824,7 @@ fn combat_effect(before: &Combat, after: &Combat, action: Option<&Action>) -> Re
         }
     }
     let inflicted = [integer(e, "defender_inflicts")?, integer(e, "attacker_inflicts")?];
-    let final_damage = [integer(e, "attacker_final_damage")?, integer(e, "defender_final_damage")?];
+    let final_damage = [event_damage(e, "attacker")?, event_damage(e, "defender")?];
     if inflicted == [0, 0] { return Err("combat has no HP effect".into()); }
     let mut dead = BTreeSet::new();
     for (i, (key, prior)) in [(attacker, a), (defender, d)].iter().enumerate() {
@@ -777,7 +932,9 @@ fn check_city_health(before: &Combat, after: &Combat, events: &[Value], player_i
     for (key, prior) in old.iter().filter(|(key, _)| key.0 == player_id) {
         let next = new.get(key).ok_or("human city disappeared during combat tracking")?;
         // Population/buildings change maximum HP; opening Tradition can add population immediately.
-        if next.xy != prior.xy || (!matches!(kind, "end_turn" | "policy_branch") && next.max_hp != prior.max_hp) {
+        let policy_hp = kind == "policy" && prior.components.zip(next.components).is_some_and(|(old, new)|
+            old[0] == new[0] && new[1] >= old[1] && new[2] >= old[2]);
+        if next.xy != prior.xy || (!matches!(kind, "end_turn" | "policy_branch") && !policy_hp && next.max_hp != prior.max_hp) {
             return Err("city health identity changed".into());
         }
         let mut hits = Vec::new();
@@ -824,7 +981,7 @@ struct PromotionProof { kind: String, max_hp: i64, level: i64, owned: BTreeSet<i
 
 fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: i64, player_id: i64,
                 dead: &mut BTreeSet<UnitKey>, promoted: &mut BTreeMap<UnitKey, PromotionProof>) -> Result<()> {
-    if before.types != after.types { return Err("promotion descriptor identity changed".into()); }
+    if before.types != after.types || before.promotion_effects != after.promotion_effects { return Err("promotion descriptor identity changed".into()); }
     if !after.events.starts_with(&before.events) { return Err("combat event history was omitted/reordered/altered".into()); }
     let events = &after.events[before.events.len()..];
     let old_seq = if before.event.is_null() { 0 } else { integer(&before.event, "seq")? };
@@ -833,12 +990,12 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
     if new_seq < old_seq || (new_seq == old_seq && after.event != before.event) {
         return Err("combat event regressed or changed under the same sequence".into());
     }
-    if kind == "attack" && events.len() != 1 { return Err("attack requires exactly one new combat event".into()); }
+    if matches!(kind, "attack" | "ranged_attack") && events.len() != 1 { return Err("attack requires exactly one new combat event".into()); }
     if new_seq > old_seq {
-        if !matches!(kind, "attack" | "end_turn") || events.iter().any(|e| e["turn"].as_i64().is_none_or(|t| t < turn)) {
+        if !matches!(kind, "attack" | "ranged_attack" | "end_turn") || events.iter().any(|e| e["turn"].as_i64().is_none_or(|t| t < turn)) {
             return Err("unexpected/stale combat event".into());
         }
-        if kind == "attack" { dead.extend(combat_effect(before, after, action)?); }
+        if matches!(kind, "attack" | "ranged_attack") { dead.extend(combat_effect(before, after, action)?); }
     }
     if kind == "end_turn" { dead.extend(turn_combat_effect(before, after, events, player_id)?); }
     check_city_health(before, after, events, player_id, turn, kind)?;
@@ -846,9 +1003,11 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
         // Other players can upgrade, disband or lose units during their own turns.
         if key.0 != player_id && kind == "end_turn" { continue; }
         if let Some(next) = after.units.get(key) {
-            if next.kind != prior.kind || next.max_hp != prior.max_hp { return Err("combat unit identity changed".into()); }
-            let promotion_heal = action.is_some_and(|a| a.kind == "promote" && (a.player, a.unit) == *key);
-            let attack_participant = action.is_some_and(|a| a.kind == "attack"
+            let hp_change = action.filter(|a| matches!(a.kind.as_str(), "promote" | "promotion") && (a.player, a.unit) == *key)
+                .and_then(|a| before.promotion_effects.get(&a.symbol)).map_or(0, |effect| effect.2);
+            if next.kind != prior.kind || Some(next.max_hp) != prior.max_hp.checked_add(hp_change) { return Err("combat unit identity changed".into()); }
+            let promotion_heal = action.is_some_and(|a| matches!(a.kind.as_str(), "promote" | "promotion") && (a.player, a.unit) == *key);
+            let attack_participant = action.is_some_and(|a| matches!(a.kind.as_str(), "attack" | "ranged_attack")
                 && (*key == (a.player, a.unit) || attack_target(&a.symbol).ok() == Some(*key)));
             if kind != "end_turn" && !attack_participant && !promotion_heal && next.damage != prior.damage {
                 return Err(format!("{kind}: combat HP evidence changed without combat/healing action for unit {key:?}"));
@@ -858,13 +1017,14 @@ fn check_combat(before: &Combat, after: &Combat, action: Option<&Action>, turn: 
         }
     }
     if dead.iter().any(|key| after.units.contains_key(key)) { return Err("verified combat death reappeared".into()); }
-    if let Some(a) = action.filter(|a| a.kind == "promote") {
+    if let Some(a) = action.filter(|a| matches!(a.kind.as_str(), "promote" | "promotion")) {
         let key = (a.player, a.unit);
         let prior = combat_unit(before, key)?;
         let next = combat_unit(after, key)?;
         let mut expected = prior.promotions.clone();
-        expected.insert(before.types[&a.symbol]);
-        if next.promotions != expected || next.level != prior.level + 1 || next.experience100 != prior.experience100
+        let effect = before.promotion_effects.get(&a.symbol).copied().unwrap_or((false, false, 0));
+        if !effect.0 { expected.insert(*before.types.get(&a.symbol).ok_or("promotion descriptor missing")?); }
+        if next.promotions != expected || next.level != prior.level + i64::from(!effect.1) || next.experience100 != prior.experience100
             || next.xy != prior.xy || next.moves != prior.moves || next.damage > prior.damage {
             return Err("promotion lacks exact ownership/level effect or changed unit state".into());
         }
@@ -886,8 +1046,46 @@ struct Training {
     progress: (i64, i64), completed: Option<i64>, founded: Option<(i64, (i64, i64))>,
 }
 
+struct Project {
+    city: i64, xy: (i64, i64), symbol: String, progress: (i64, i64), count: i64, completed: bool,
+}
+
+fn project_count(state: &State, player_id: i64, symbol: &str) -> Result<i64> {
+    let mut found = None;
+    for row in economy(state, player_id)?["project_counts"].as_array().ok_or("missing project counts")? {
+        if row["type"].as_str() == Some(symbol) {
+            let count = integer(row, "count")?;
+            if count < 0 || found.replace(count).is_some() { return Err("invalid/duplicate project count".into()); }
+        }
+    }
+    found.ok_or_else(|| "project completion identity missing".into())
+}
+
+impl Project {
+    fn check(&mut self, before: &State, after: &State, player_id: i64, end_turn: bool) -> Result<()> {
+        let count = project_count(after, player_id, &self.symbol)?;
+        if self.completed {
+            if count <= self.count { return Err("project completion lost".into()); }
+            return Ok(());
+        }
+        let prior_city = economy_city(before, player_id, self.city, self.xy)?;
+        let city = economy_city(after, player_id, self.city, self.xy)?;
+        let active = prior_city["production"]["type"].as_str() == Some(&self.symbol);
+        if Some(count) == self.count.checked_add(1) && end_turn && active {
+            if city["production"]["type"].as_str() == Some(&self.symbol) { return Err("completed project stayed in queue".into()); }
+            self.completed = true;
+        } else {
+            if count != self.count { return Err("project count changed without completion".into()); }
+            let next = stored_progress(&city["production_bank"], &self.symbol)?;
+            check_progress(Some(self.progress), Some(next), end_turn && active)?;
+            self.progress = next;
+        }
+        Ok(())
+    }
+}
+
 impl Training {
-    fn check(&mut self, state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
+    fn check(&mut self, before: &State, state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
         let units = unit_types(state, player_id)?;
         let production = &economy_city(state, player_id, self.city, self.xy)?["production"];
         validate_selection(production, true)?;
@@ -909,6 +1107,13 @@ impl Training {
             check_progress(Some(self.progress), Some(next), end_turn)?;
             self.progress = next;
         } else {
+            if let Some(bank) = economy_city(state, player_id, self.city, self.xy)?.get("production_bank") {
+                if created.is_empty() {
+                    check_suspended_production(before, state, player_id, self.city, self.xy, &self.symbol, end_turn)?;
+                    self.progress = stored_progress(bank, &self.symbol)?;
+                    return Ok(());
+                }
+            }
             if !end_turn || created.len() != 1 { return Err("training completion requires exactly one new owned unit and a finished queue".into()); }
             unit(state, player_id, *created[0].0)?;
             self.completed = Some(*created[0].0);
@@ -917,10 +1122,10 @@ impl Training {
     }
 }
 
-fn check_training(training: &mut [Training], state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
+fn check_training(training: &mut [Training], before: &State, state: &State, player_id: i64, end_turn: bool, dead: &BTreeSet<UnitKey>) -> Result<()> {
     let mut completed = BTreeSet::new();
     for item in training {
-        item.check(state, player_id, end_turn, dead)?;
+        item.check(before, state, player_id, end_turn, dead)?;
         if item.completed.is_some_and(|id| !completed.insert(id)) { return Err("one unit cannot complete two training orders".into()); }
     }
     Ok(())
@@ -1227,7 +1432,28 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     let mut research: BTreeSet<String> = BTreeSet::new();
     let mut production: BTreeMap<(i64, String), (i64, i64)> = BTreeMap::new();
     let mut training: Vec<Training> = Vec::new();
+    let mut projects: Vec<Project> = Vec::new();
     let mut building: Vec<Building> = Vec::new();
+    if state.data["diagnostics"]["economy"]["players"].as_array().is_some_and(|players|
+        players.iter().any(|p| p["id"].as_i64() == Some(state.player) && p.get("research_bank").is_some())) {
+        let initial_economy = economy(&state, state.player)?;
+        if let Some(symbol) = initial_economy["research"]["type"].as_str() { research.insert(symbol.into()); }
+        for city in initial_economy["cities"].as_array().ok_or("missing initial economy cities")? {
+            let id = integer(city, "id")?;
+            let xy = (integer(city, "x")?, integer(city, "y")?);
+            if let Some(symbol) = city["production"]["type"].as_str() {
+                if city["production"]["kind"] == "building" { production.insert((id, symbol.into()), xy); }
+                if city["production"]["kind"] == "unit" {
+                    training.push(Training { city: id, xy, symbol: symbol.into(), before_ids: unit_types(&state, state.player)?.into_keys().collect(),
+                        progress: progress(&city["production"], symbol)?, completed: None, founded: None });
+                }
+                if city["production"]["kind"] == "project" {
+                    projects.push(Project { city: id, xy, symbol: symbol.into(), progress: progress(&city["production"], symbol)?,
+                        count: project_count(&state, state.player, symbol)?, completed: false });
+                }
+            }
+        }
+    }
     let mut policy_tracking = false;
     let mut combat_state = combat(&state).map_err(|e| format!("ready diagnostics: {e}"))?;
     let mut dead = BTreeSet::new();
@@ -1277,14 +1503,14 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         if action.phase == "human_active" { active_human(&state, action.player)?; }
         {
             let combat = &combat_state;
-            if matches!(action.kind.as_str(), "attack" | "promote") {
+            if matches!(action.kind.as_str(), "attack" | "ranged_attack" | "promote" | "promotion") {
                 let actor = combat_unit(combat, (action.player, action.unit))?;
-                if action.kind == "attack" {
+                if matches!(action.kind.as_str(), "attack" | "ranged_attack") {
                     let target = combat_unit(combat, attack_target(&action.symbol)?)?;
                     if actor.moves <= 0 || target.xy != (action.x, action.y) || actor.xy == target.xy {
                         return Err("attack target position/actor movement is invalid".into());
                     }
-                } else if !actor.ready || actor.promotions.contains(&combat.types[&action.symbol]) {
+                } else if !actor.ready || actor.promotions.contains(combat.types.get(&action.symbol).ok_or("promotion is absent from engine catalog")?) {
                     return Err("promotion is not ready or already owned".into());
                 }
             }
@@ -1301,7 +1527,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             && contains_symbol(economy(&state, action.player)?, "known_techs", &action.symbol)? {
             return Err("research is already known".into());
         }
-        let city_id = if ["production", "train"].contains(&action.kind.as_str()) {
+        let city_id = if ["production", "train", "project", "process"].contains(&action.kind.as_str()) {
             let id = if observers.is_empty() {
                 let owned = cities(&state, action.player)?;
                 let mut matches = owned.iter().filter(|(_, xy)| **xy == (action.x, action.y));
@@ -1315,14 +1541,15 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             if action.kind == "train" {
                 validate_selection(&city["production"], true)?;
-                if city["production"]["kind"] != "none" { return Err("training requires an empty production queue".into()); }
+                if city["production"]["kind"] != "none" && city.get("production_bank").is_none() { return Err("training requires an empty production queue".into()); }
             }
             Some(id)
         } else { None };
-        if training.iter().any(|t| Some(t.city) == city_id && t.completed.is_none()) {
+        if training.iter().any(|t| Some(t.city) == city_id && t.completed.is_none())
+            && city_id.is_some_and(|id| economy_city(&state, action.player, id, (action.x, action.y)).is_ok_and(|c| c.get("production_bank").is_none())) {
             return Err("previous training has not completed".into());
         }
-        let training_units = if action.kind == "train" { Some(unit_types(&state, action.player)?) } else { None };
+        let training_units = if action.kind == "train" && !training.iter().any(|t| Some(t.city) == city_id && t.symbol == action.symbol && t.completed.is_none()) { Some(unit_types(&state, action.player)?) } else { None };
         let new_build = if action.kind == "build" {
             let current_unit = before.as_ref().unwrap();
             if (integer(current_unit, "x")?, integer(current_unit, "y")?) != (action.x, action.y)
@@ -1340,7 +1567,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         let mut before_research = BTreeMap::new();
         for symbol in &research {
             let progress = research_progress(&state, action.player, symbol)?;
-            if action.kind == "research" && progress.is_some() {
+            if action.kind == "research" && progress.is_some() && economy(&state, action.player)?.get("research_bank").is_none() {
                 return Err("previous research has not completed".into());
             }
             before_research.insert(symbol.clone(), progress);
@@ -1348,12 +1575,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         let mut before_production = BTreeMap::new();
         for ((id, symbol), xy) in &production {
             let progress = building_progress(&state, action.player, *id, *xy, symbol)?;
-            if Some(*id) == city_id && progress.is_some() {
+            if Some(*id) == city_id && progress.is_some() && economy_city(&state, action.player, *id, *xy)?.get("production_bank").is_none() {
                 return Err("previous building has not completed".into());
             }
             before_production.insert((*id, symbol.clone()), progress);
         }
-        let before_policies = if policy_tracking || action.kind == "policy_branch" {
+        let before_policies = if policy_tracking || matches!(action.kind.as_str(), "policy_branch" | "policy") {
             let value = policies(&state, action.player)?;
             if action.kind == "policy_branch" { policy_branch(&value, &action.symbol)?; }
             Some(value)
@@ -1381,6 +1608,20 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             continue;
         }
         if action.kind == "checkpoint" { unchanged_snapshot(&state, &next, "checkpoint")?; }
+        if matches!(action.kind.as_str(), "research" | "production" | "train" | "project" | "process") {
+            let prior = economy(&state, action.player)?;
+            let after = economy(&next, action.player)?;
+            if let Some(bank) = prior.get("research_bank") {
+                if after.get("research_bank") != Some(bank) { return Err("replacement changed retained research progress".into()); }
+                for city in prior["cities"].as_array().ok_or("missing replacement cities")? {
+                    let id = integer(city, "id")?;
+                    let xy = (integer(city, "x")?, integer(city, "y")?);
+                    if city.get("production_bank") != economy_city(&next, action.player, id, xy)?.get("production_bank") {
+                        return Err("replacement changed retained production progress".into());
+                    }
+                }
+            }
+        }
         if interactive && action.kind == "checkpoint" { checkpoint_names.insert(action.symbol.clone()); }
         if action.kind == "move" {
             moved.entry((action.player, action.unit)).or_insert(integer(before.as_ref().unwrap(), "moves")?);
@@ -1427,11 +1668,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
         }
         // Authority's opener grants science for a kill (VP Authority.sql / CvPlayer::doInstantYield).
-        let kill_science = !research.is_empty() && action.kind == "attack"
+        let kill_science = !research.is_empty() && matches!(action.kind.as_str(), "attack" | "ranged_attack")
             && dead.contains(&attack_target(&action.symbol)?) && policies(&state, action.player)?.owned.contains("POLICY_HONOR");
         for (symbol, before) in before_research {
             let after = research_progress(&next, action.player, &symbol)?;
-            check_progress(before, after, action.kind == "end_turn" || (kill_science && before != after))?;
+            let active = economy(&state, action.player)?["research"]["type"].as_str() == Some(&symbol);
+            check_progress(before, after, (action.kind == "end_turn" && active) || (kill_science && before != after))?;
         }
         if action.kind == "research" {
             if research_progress(&next, action.player, &action.symbol)?.is_none() {
@@ -1440,8 +1682,12 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             research.insert(action.symbol.clone());
         }
         for (key, xy) in &production {
-            check_progress(before_production[key], building_progress(&next, action.player, key.0, *xy, &key.1)?,
-                action.kind == "end_turn")?;
+            let city = economy_city(&state, action.player, key.0, *xy)?;
+            if before_production[key].is_some() && city.get("production_bank").is_some() && city["production"]["type"].as_str() != Some(&key.1) {
+                check_suspended_production(&state, &next, action.player, key.0, *xy, &key.1, action.kind == "end_turn")?;
+            } else {
+                check_progress(before_production[key], building_progress(&next, action.player, key.0, *xy, &key.1)?, action.kind == "end_turn" && city["production"]["type"].as_str() == Some(&key.1))?;
+            }
         }
         if let Some(id) = city_id.filter(|_| action.kind == "production") {
             if building_progress(&next, action.player, id, (action.x, action.y), &action.symbol)?.is_none() {
@@ -1449,7 +1695,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             }
             production.insert((id, action.symbol.clone()), (action.x, action.y));
         }
-        check_training(&mut training, &next, action.player, action.kind == "end_turn", &dead)?;
+        check_training(&mut training, &state, &next, action.player, action.kind == "end_turn", &dead)?;
         if let Some(units) = training_units {
             let id = city_id.unwrap();
             let selected = &economy_city(&next, action.player, id, (action.x, action.y))?["production"];
@@ -1457,8 +1703,21 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             if selected["kind"] != "unit" { return Err("training acknowledgment lacks unit selection".into()); }
             let mut item = Training { city: id, xy: (action.x, action.y), symbol: action.symbol.clone(),
                 before_ids: units.into_keys().collect(), progress: progress(selected, &action.symbol)?, completed: None, founded: None };
-            item.check(&next, action.player, false, &dead)?;
+            item.check(&next, &next, action.player, false, &dead)?;
             training.push(item);
+        }
+        for item in &mut projects { item.check(&state, &next, action.player, action.kind == "end_turn")?; }
+        if matches!(action.kind.as_str(), "project" | "process") {
+            let id = city_id.ok_or("new production lacks city selector")?;
+            let selected = &economy_city(&next, action.player, id, (action.x, action.y))?["production"];
+            validate_selection(selected, true)?;
+            if selected["kind"].as_str() != Some(&action.kind) || selected["type"].as_str() != Some(&action.symbol) {
+                return Err("project/process acknowledgment lacks exact selection".into());
+            }
+            if action.kind == "project" && !projects.iter().any(|p| p.city == id && p.symbol == action.symbol && !p.completed) {
+                projects.push(Project { city: id, xy: (action.x, action.y), symbol: action.symbol.clone(),
+                    progress: progress(selected, &action.symbol)?, count: project_count(&next, action.player, &action.symbol)?, completed: false });
+            }
         }
         for item in &mut building { item.check(&next, action.player, action.kind == "end_turn")?; }
         if let Some(mut item) = new_build {
@@ -1475,7 +1734,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
         if let Some(before) = before_policies {
             check_policies(&before, &policies(&next, action.player)?,
-                (action.kind == "policy_branch").then_some(action.symbol.as_str()))?;
+                (matches!(action.kind.as_str(), "policy_branch" | "policy")).then_some(action.symbol.as_str()))?;
             policy_tracking = true;
         }
         if action.kind == "end_turn" {
@@ -1510,7 +1769,8 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
     if policy_tracking {
         check_policies(&policies(&state, state.player)?, &policies(&closed, state.player)?, None)?;
     }
-    check_training(&mut training, &closed, state.player, false, &dead)?;
+    check_training(&mut training, &state, &closed, state.player, false, &dead)?;
+    for item in &mut projects { item.check(&state, &closed, state.player, false)?; }
     for item in &mut building { item.check(&closed, state.player, false)?; }
     if receive(&rx, deadline)?.is_some() { return Err("extra response after closed".into()); }
     loop {

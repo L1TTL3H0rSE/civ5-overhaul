@@ -109,20 +109,31 @@ def render(obs, selection, names):
         return f"{names(row['type'])} [{row['type'] or '-'}] " + (
             f"{row['progress100'] / 100:g}/{row['cost']}" if row['progress100'] is not None else 'idle')
 
-    lines.append('Own units (moves in 1/60 points; orders unavailable in player_v1 v2):')
+    details = obs['own'].get('details')
+    orders = {u['id']: u for u in details['units']} if details else {}
+    city_details = {c['id']: c for c in details['cities']} if details else {}
+    lines.append('Own units (moves in 1/60 points):' if details else 'Own units (moves in 1/60 points; orders unavailable in player_v1 v2):')
     for u in sorted(obs['own']['units'], key=lambda u: u['id']):
         lines.append(f" {'>' if selection == ('units', u['id']) else ' '} {u['id']} {names(u['type'])} [{u['type']}] "
                      f"({u['x']},{u['y']}) moves={u['moves']}/60 HP={u['max_hp']-u['damage']}/{u['max_hp']} "
-                     f"level={u['level']} promote={'ready' if u['promotion_ready'] else 'no'} orders=?")
+                     f"level={u['level']} promote={'ready' if u['promotion_ready'] else 'no'} orders="
+                     + (plain(orders[u['id']]) if details else '?'))
     economy = obs['own']['economy']['players'][0]
     lines.append('Own cities:')
     for c in sorted(obs['own']['cities'], key=lambda c: c['id']):
         row = next(e for e in economy['cities'] if e['id'] == c['id'])
+        food = city_details.get(c['id'])
+        growth = (f"food={food['food100']/100:g}/{food['growth_threshold']} growth turns={food['growth_turns']} "
+                  + 'yields: ' + ', '.join(f"{y['type']}={y['rate100']/100:g}" for y in food['yields'])) if food else 'growth=? (not exposed)'
         lines.append(f" {'>' if selection == ('cities', c['id']) else ' '} {c['id']} {names(c['name'])} "
-                     f"({c['x']},{c['y']}) pop={c['pop']} production={progress(row['production'])} growth=? (not exposed)")
+                     f"({c['x']},{c['y']}) pop={c['pop']} production={progress(row['production'])} {growth}")
     policies = economy['policies']
-    lines += [f"Economy: culture={policies['culture100']/100:g} next policy={policies['next_cost']} free={policies['free']}; "
-              'gold/income/yields/happiness unavailable in player_v1 v2.',
+    display_economy = 'gold/income/yields/happiness unavailable in player_v1 v2.'
+    if details:
+        e = details['economy']
+        display_economy = (f"gold={e['treasury100']/100:g} gross income={e['gross_income100']/100:g} expenses={e['expenses']} "
+                           f"net={e['net_income100']/100:g} happiness={e['happiness']} unhappiness={e['unhappiness']} excess={e['excess_happiness']}")
+    lines += [f"Economy: culture={policies['culture100']/100:g} next policy={policies['next_cost']} free={policies['free']}; " + display_economy,
               'Research: ' + progress(economy['research']),
               'Known techs: ' + ', '.join(names(t) for t in economy['known_techs']),
               'Owned policies: ' + ', '.join(names(t) for t in policies['owned']),
@@ -134,7 +145,11 @@ def render(obs, selection, names):
     choices('research choices', sorted(obs['choices']['research']))
     for c in obs['choices']['production']:
         choices(f"production {c['city']} choices", production_choices(obs, c['city']))
-    choices('policy choices (individual policies unsupported)', policy_choices(obs))
+    choices('policy choices' if 'promotions' in obs['choices'] else 'policy choices (individual policies unsupported)', policy_choices(obs))
+    if 'promotions' in obs['choices'] and selection and selection[0] == 'units':
+        row = next((r for r in obs['choices']['promotions'] if r['unit'] == selection[1]), None)
+        if row is not None:
+            choices('promotion choices', sorted(row['promotions']))
     lines.append('Met players: ' + (', '.join(f"{c['player']} team={c['team']} {'WAR' if c['at_war'] else 'peace'}"
         for c in obs['contacts']) or 'none'))
     lines.append('Visible foreign units: ' + ('; '.join(f"{u['owner']}:{u['id']} {names(u['type'])} "

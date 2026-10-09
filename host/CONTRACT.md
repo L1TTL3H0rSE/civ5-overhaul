@@ -1,5 +1,11 @@
 # Headless host: run contract
 
+R5 iteration-2 qualification is recorded in [REPORT.md](REPORT.md) and
+[r5-loaded-play.json](../stand/evidence/r5-loaded-play.json). Loaded v2/save/reload and the new
+actions have real x64 evidence; this is not whole-game acceptance. Unchanged B1 reaches the Austria
+event-choice blocker at turn 5, and nonzero unhappiness coverage remains incomplete. The exact H1
+occupied-tile regression now refuses before mutation, preserves observation, and permits skip/save.
+
 ## AMD64 host (R1/R2, separate from the x86 binary below)
 
 Manual build, with a separate source tree containing `host/vp_x64.patch`, the established
@@ -173,7 +179,14 @@ close, truncated/oversized input, engine error or output failure ends the sessio
 Invalid/reused IDs are terminal `error` with no snapshot, so a request can never overwrite a prior
 checkpoint. Other well-framed next requests can be rejected without closing the session. Session
 `move` currently accepts one adjacent legal plot; longer routes are rejected before dispatch. It
-does not silently execute a partial route. Initial is a protocol phase before the first accepted
+does not silently execute a partial route. R-H1-05 uses
+`ICvUnit1::CanMoveInto(plot, MOVEFLAG_DESTINATION)` (the
+old default flag 0 tested passage and omitted destination stacking) plus the actual
+`Unit:CanStartMission(MISSION_MOVE_TO,x,y,nil,0)` check before dispatch (the Lua binding takes an integer). Failed preflight
+returns the normal structured `rejected` acknowledgment; the exact post-mission position/moves
+effect guard is retained. The H1 reproduction is unit 1003 -> (3,3), then unit 1002 -> (3,3).
+Its real regression additionally requires a subsequent skip, audited unchanged refusal and a v1 save.
+Initial is the protocol phase before the first accepted
 `human_active` action, even when the engine's human player is already turn-active.
 
 Every response has exactly `version`, `id`, `status`, `pid`, `turn`, `active_player`, `phase`,
@@ -236,8 +249,8 @@ P2.1 adds `found` (settler unit, empty parameters), `research` (`TECH_*`, no uni
 `production` (`BUILDING_*`, exact city coordinates). All require `human_active`.
 The nine-token file uses `unit=-1 x y BUILDING_*`; live stdio supplies the acknowledged city ID
 in that unit slot. Journal production uses top-level `unit=-1` and `{city,x,y,building}`.
-Research/production require an empty selection/queue and current VP availability. Free-tech awards,
-queue editing, projects/process selection and arbitrary city management are unsupported.
+The legacy v1 path requires an empty selection/queue and current VP availability. Free-tech awards,
+arbitrary queue editing and city management are unsupported; R5 v2 replacement/actions are described below.
 Dispatch uses `MISSION_FOUND`, `ResponseResearch(...,0,false)` and
 `ResponseCityPushOrder(...,ORDER_CONSTRUCT,...,false,true,true)`; getters verify the result.
 
@@ -263,7 +276,55 @@ Combat resolution stays inside VP: its animation callback returns only a message
 callbacks are individually documented in engine_policy.txt; camera combat focus retains its bool state.
 No original-client equivalence is claimed for this new scenario.
 
-P2.3 adds `train UNIT_*` to an idle owned city's queue via `ResponseCityPushOrder(...,ORDER_TRAIN,...)`.
+R5 v2 allows research and building/unit production replacement after the engine's legality preflight.
+`ResponseResearch(...,0,false)` clears/replaces the research queue; `ResponseCityPushOrder(...,false,true,true)`
+uses `CvCity::pushOrder` with `bPop=true`. Measured on x64 after normal turns: Pottery 1268 and Mining 634
+hundredths both survive repeated replacement; Monument 800 and Warrior 400 hundredths both survive.
+No replacement resets progress. The v2 economy adds `research_bank` and city `production_bank`, arrays
+of `{id,type,progress100}` for the real type registry. Research uses `GetResearchProgressTimes100(tech)`;
+the read-only VP binding `GetOrderProductionTimes100(order,id)` reads the exact native unit/building/project/process
+stores. Banks must remain equal during replacement. Suspended research stays exact; suspended unit/building
+production may decay only on an end turn with the exact native inactive-production clock and decay rule.
+`diagnostics.production_decay` privately reads `City:GetOrderProductionDecayTurns(order,id)` and matched
+defines: units after 10 inactive turns retain 98%, buildings after 50 retain 99%, with whole-production
+integer truncation before returning to hundredths. The real unit run retained 400 through clock 10 and
+changed to 300 at clock 11; the 50-turn building boundary is source-backed and unit-tested, not natively
+exercised. Projects do not decay. Missing clocks, changed rules, early loss and wrong amounts still fail.
+Resumed work requires advancement or proven completion. Legacy observations without banks cannot
+prove replacement and retain their prior rejection. Native evidence: `stand/evidence/r5-loaded-play.json`.
+
+R5 v2 additionally accepts these real actions through the same session protocol and city selector:
+
+| Action / symbol | Legality / engine dispatch | Required observed effect |
+|---|---|---|
+| `policy POLICY_*` | `CanAdoptPolicy(id,false)` (including affordability) / `ResponseUpdatePolicies(player,true,id,true)` | Exact selected ownership; a finisher only when its real branch members are all owned |
+| `project PROJECT_*` | `CanCreate(id,0,0)` / `ResponseCityPushOrder(ORDER_CREATE,...,false,true,true)` | Exact active project and retained bank; completion requires the team's native project count to increase |
+| `process PROCESS_*` | `CanMaintain(id,0)` / `ResponseCityPushOrder(ORDER_MAINTAIN,...,false,true,true)` | Exact active process and unchanged retained progress |
+| `promotion PROMOTION_*` | Own unit `CanPromote(id,-1)` / `ResponseDoCommand(COMMAND_PROMOTION,id,-1,false)` | Exact ownership/level/XP and metadata-defined HP effect; consumable instant heal does not remain owned |
+| `ranged_attack player:unit` | Visible identified enemy at war, `CanRangeStrikeAt(x,y,true,false)` / `MISSION_RANGE_ATTACK` | One real non-retaliating ranged event, exact damage/death and movement spend |
+
+`promote` retains its legacy Shock I/Drill I wire restriction. The human `promote NUMBER|PROMOTION_*`
+uses the new `promotion` action when the current observation includes the real legal list.
+`choices.promotions` has one `{unit,promotions}` row per own unit; `Unit:CanPromote` supplies every
+candidate. The private audit retains all candidate booleans and verifies exact filtering.
+`economy.players[].project_counts` uses `Team:GetProjectCount`; policy `finishers` maps the matched
+DB's `PolicyBranchTypes.FreeFinishingPolicy` to `Policies.PolicyBranchType` members.
+The debug-only promotion catalog records matched native IDs and DB `InstaHeal`, `Leader`,
+`MaxHitPointsChange` effects. Nonzero percentage HP modifiers remain an explicit coverage error.
+Debug city-health `max_hp_components` reads `City:GetMaxHitPointsComponent(0..2)`:
+the actual base, population and building terms in `CvCity::GetMaxHitPoints/GetExtraHitPoints`.
+They must sum exactly to native max HP; a policy may increase population/building terms, while
+damage still needs the original callback proof. These debug proof fields never enter player input.
+All failed applicability checks return `rejected` before mutation and retain identical observations.
+Native success/coverage limits for each action are recorded in the R5 evidence; an implementation
+alone does not qualify a legal project or every promotion effect.
+VP's ranged callback deliberately has `attacker_final_damage=0`; for a non-retaliating ranged event
+the actual attacker's damage must equal its pre-combat damage. The raw callback is preserved and both
+the host and Rust verify this rule, including an already wounded attacker.
+`EraChanged` and `SetBridgeArt` callbacks validate their arguments against the actual current era and
+bridge state; `era_art.jsonl` records the native values. They do not grant technology or modify rules.
+
+P2.3 adds `train UNIT_*` to an owned city's queue via `ResponseCityPushOrder(...,ORDER_TRAIN,...)`.
 Like production, batch uses `unit=-1` plus exact coordinates, while the session supplies the real city ID;
 the canonical journal has `unit=-1` and `{city,x,y,unit_type}`. Availability is checked before dispatch
 because VP's queue operation can pop the previous entry before checking a replacement. Training completion
@@ -353,13 +414,52 @@ or claim equality with any earlier fixture or original-client reference.
 
 ## Artifacts in `--out`
 
-P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs, new games only.
+P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs.
+R-H1-01 permits `--mode load` only with explicit `--observation-version 2`; v1 retains its
+new-game restriction. Original imports and matching-profile v1 saves use the unchanged post-load
+lifecycle and the same player projection, private fog audit and Rust state/effect guards as new games.
+The human client's `reload` cleanly saves/closes the engine, then loads that copy in a fresh guarded
+engine session without exiting the client. Each segment retains its own audit/journal and save ancestry.
+Loaded input copies have an `input-` filename prefix so the new `checkpoint.c5rt` never collides
+with its parent. R5 measured Austria -> v1 -> reload -> three turns with both audits passing.
+The imported game's quick-combat option skips the graphical combat callback. The R5 AMD64 VP
+patch forwards real pre-resolution combat info for unit/city combat also in that mode, without
+animation locks or changes to combat rules; the Rust damage/event guard remains unchanged.
+Nuclear and civilian-capture paths remain outside that callback extension. The unchanged B1
+agent stops at the loaded game's mandatory event choice (blocking type 26) on turn 5; thirty
+loaded turns are not qualified and no automatic event choice or option change is made.
 R3 adds opt-in `--observation-version 2` (default 1). Version 1 preserves its exact output bytes.
+R-H1-02 extends v2 with `own.details` version 1 (its `player` must equal the viewer, and unit/city
+IDs must exactly cover the own rosters), plus `plots[].current.symbols`. Legacy v2 recordings
+remain readable; the current host always emits the extension and the stand requires it on both
+the observation and audit sides. Foreign entity records retain their original fields.
+
+| Field under `own.details` | Real engine getter (Lua binding unless stated) |
+|---|---|
+| `units[].activity`, `automated` | `Unit:GetActivityType()`, `Unit:IsAutomated()` |
+| `units[].mission` | `ICvUnit1::GetHeadMissionData()`; null is an empty queue |
+| mission `type`, `data1`, `data2`, `flags`, `push_turn` | `ICvMissionData1::GetMissionType/GetData1/GetData2/GetFlags/GetPushTurn` |
+| `cities[].food100`, `growth_threshold`, `growth_turns` | `City:GetFoodTimes100()`, `GrowthThreshold()`, `GetFoodTurnsLeft()` |
+| `cities[].yields[].type`, `rate100` | matched `Yields.Type` registry; `City:GetYieldRateTimes100(ID)` including trade/process defaults |
+| `economy.treasury100` | `Player:GetGoldTimes100()` -> `CvTreasury::GetGoldTimes100` |
+| `economy.gross_income100` | `Player:CalculateGrossGoldTimes100()` -> `CvTreasury::CalculateGrossGoldTimes100` |
+| `economy.expenses` (whole gold) | `Player:CalculateInflatedCosts()` -> `CvTreasury::CalculateTotalCosts` |
+| `economy.net_income100` | `Player:CalculateGoldRateTimes100()` -> `CvPlayer::calculateGoldRateTimes100` |
+| `economy.happiness`, `unhappiness`, `excess_happiness` | `Player:GetHappiness()`, `GetUnhappiness()`, `GetExcessHappiness()` |
+
+`current.symbols.{terrain,feature,resource,improvement}` uses the respective `ICvGameContext1`
+info `GetType()` on the visible plot's `GetTerrainType`, `GetFeatureType`, team-gated
+`GetResourceType(team)` and `GetRevealedImprovementType(team,false)`. Missing types are null,
+not guessed names. Under fog the **entire `current` is null**, including symbols. The private
+audit repeats visibility/type queries through Lua and checks complete own-side details.
+Growth turns and yields retain the engine's integer semantics, including stagnation/starvation;
+they are not a client prediction. Unit orders report the current activity and head mission.
+
 Version 2 adds `choices` and `mandatory` from actual per-viewer engine legality/readiness getters.
 The engine's loaded `GameInfoTypes` registry supplies symbols, not a database-derived availability
 list. Research, policy branches and policies are symbol arrays; production has one row per own
-city with `city`, `buildings`, `units`, `projects`, `processes`. Listing a legal project/process
-does not add an action for it to the bounded runtime. `mandatory` contains `research`, `production`
+city with `city`, `buildings`, `units`, `projects`, `processes`. R5's extended v2 runtime dispatches
+these listed actions after host preflight. `mandatory` contains `research`, `production`
 (own city IDs), `policy`, and the raw `blocking_type`; other blockers remain explicit unsupported
 decisions rather than an automatic selection. The separate audit retains both true and false
 eligibility getter results; the stand checks complete filtering and ownership of every new field.
@@ -387,8 +487,8 @@ of every command; VP still checks the actual request.
 
 Debug games, observer teams (including an observer teammate), missing getters, and databases
 with nonzero HiddenNationality/AlwaysHostile promotions are explicitly unsupported by this
-bounded projection. Those metadata flags are all zero in the pinned database. Loading arbitrary
-saves is unsupported in observation mode. No whole-engine/client observation equivalence is
+bounded projection. Those metadata flags are all zero in the pinned database. Loaded v2 games
+remain subject to all these restrictions and the pinned rules/mods/save contract. No whole-engine/client observation equivalence is
 claimed. Audit and debug snapshots must never be passed as player context. Details and getter
 sources: [diagnostics.md](diagnostics.md).
 

@@ -1,0 +1,3272 @@
+{
+  "task": "R5",
+  "iteration": 2,
+  "status": "PARTIAL",
+  "start_head": "2571892",
+  "generated_utc": "2026-10-09T12:51:00.537399+00:00",
+  "deadline_utc": "2026-10-09T13:58:44Z",
+  "requests": {
+    "R-H1-01": {
+      "status": "PARTIAL",
+      "implemented": "Loaded v2, shared fog audit, play save/reload and unchanged B1 decisions.",
+      "remaining": "Unchanged B1 stops at mandatory ENDTURN_BLOCKING_EVENT_CHOICE (26) on turn 5; >=30 turns NOT REACHED.",
+      "play": {
+        "result": {
+          "commands": 0,
+          "continuation": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-qualified\\reload",
+          "end_reason": "reload",
+          "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "last_observed_turn": 0,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T12:29:58.805059+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-qualified\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "a27ae8ee8399d0a685589a8fff67ac75ceece336b0282381d691e2cb8dfb49ff",
+            "size": 197502
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 34180,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/austria-play-qualified/result.json",
+          "sha256": "8dc56fab81553f57965016a0a7f843ca55bc383383505eb5b6c99a64f208634c",
+          "size": 1187
+        },
+        "journal": {
+          "path": "host/work/r5/austria-play-qualified/steps.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "manifest": {
+          "path": "host/work/r5/austria-play-qualified/sessions/episode-interactive-1/manifest.json",
+          "sha256": "75ed72a7a2805746f25d493d1a898f3176638f4a96055f45e5db26f4166f9959",
+          "size": 7847
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+          "size": 823296
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T12:25:52.841526+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T12:13:52.254783+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+          "size": 26271263
+        }
+      },
+      "reload": {
+        "result": {
+          "commands": 12,
+          "end_reason": "save",
+          "journal_sha256": "0cddffe59e0290b2b809322a2a429925e25a1a2468de4fe01e6d83b2218d0596",
+          "last_observed_turn": 3,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T12:32:12.949688+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-qualified\\reload\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "2cff892e0fb1cfcf9f5af888236a5201b2a79bc2f3c4bfbea475b61ac0be3faa",
+            "size": 223913
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 19368,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 3,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/austria-play-qualified/reload/result.json",
+          "sha256": "7ead6071d53393fb9345c195ecbdbfbf5d8fd0a11c349c5d8a9b1562e259ab22",
+          "size": 1089
+        },
+        "journal": {
+          "path": "host/work/r5/austria-play-qualified/reload/steps.jsonl",
+          "sha256": "0cddffe59e0290b2b809322a2a429925e25a1a2468de4fe01e6d83b2218d0596",
+          "size": 9330
+        },
+        "manifest": {
+          "path": "host/work/r5/austria-play-qualified/reload/sessions/episode-interactive-1/manifest.json",
+          "sha256": "b32be622fda8c01e199b1b07ea35a575facb1713ecca258fb4712dadf9ce0979",
+          "size": 7915
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+          "size": 823296
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T12:25:52.841526+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T12:13:52.254783+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+          "size": 26271263
+        }
+      },
+      "benches": [
+        {
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 26,
+            "agent_decisions": 27,
+            "detail": "end_turn blocking_type=26",
+            "end_reason": "stuck",
+            "environment": "environment.json",
+            "journal_sha256": "bd7470f34907f07732c61e0dc919d3f913666291b83487d0ca289afaf87b00bc",
+            "last_observed_turn": 5,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 30
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 2736,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PARTIAL",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 5,
+            "version": 2
+          },
+          "result_file": {
+            "path": "stand/bench/r5-austria-summary-1/result.json",
+            "sha256": "92862f35b52688f89b04c72cbc2f70643af209d7d515c0fc5d4d4eac1f1decc1",
+            "size": 982
+          },
+          "journal": {
+            "path": "stand/bench/r5-austria-summary-1/steps.jsonl",
+            "sha256": "bd7470f34907f07732c61e0dc919d3f913666291b83487d0ca289afaf87b00bc",
+            "size": 20688
+          },
+          "manifest": {
+            "path": "stand/bench/r5-austria-summary-1/sessions/episode-interactive-1/manifest.json",
+            "sha256": "85dff21578d735f0fcc4cedb0b3a5ea163e896a70473553d364013f90b61a7a5",
+            "size": 6849
+          },
+          "actual_host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+            "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+            "size": 823296,
+            "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+            "fake": false,
+            "build_defines": [
+              "FXS_IS_DLL",
+              "WIN32",
+              "_WINDOWS",
+              "EXTERNAL_PAUSING",
+              "FINAL_RELEASE",
+              "_CRT_SECURE_NO_WARNINGS",
+              "STRONG_ASSUMPTIONS",
+              "NDEBUG",
+              "VPRELEASE_ERRORMSG",
+              "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+            ]
+          },
+          "actual_dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+            "size": 17254912,
+            "mtime_utc": "2026-10-09T12:25:52.841526+00:00"
+          },
+          "actual_runtime": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+            "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+            "size": 26271263,
+            "mtime_utc": "2026-10-09T12:13:52.254783+00:00"
+          }
+        },
+        {
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 26,
+            "agent_decisions": 27,
+            "detail": "end_turn blocking_type=26",
+            "end_reason": "stuck",
+            "environment": "environment.json",
+            "journal_sha256": "bd7470f34907f07732c61e0dc919d3f913666291b83487d0ca289afaf87b00bc",
+            "last_observed_turn": 5,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 30
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 34772,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PARTIAL",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 5,
+            "version": 2
+          },
+          "result_file": {
+            "path": "stand/bench/r5-austria-summary-2/result.json",
+            "sha256": "4e03d509bfa1771b35aa9189c2d5843d1ec3888c83324859e5b274617d7b66b1",
+            "size": 983
+          },
+          "journal": {
+            "path": "stand/bench/r5-austria-summary-2/steps.jsonl",
+            "sha256": "bd7470f34907f07732c61e0dc919d3f913666291b83487d0ca289afaf87b00bc",
+            "size": 20688
+          },
+          "manifest": {
+            "path": "stand/bench/r5-austria-summary-2/sessions/episode-interactive-1/manifest.json",
+            "sha256": "71ac85ea72678fad1b389fe96fe37d8c5f00062969d33425eca7378b0cdd36b9",
+            "size": 6849
+          },
+          "actual_host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+            "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+            "size": 823296,
+            "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+            "fake": false,
+            "build_defines": [
+              "FXS_IS_DLL",
+              "WIN32",
+              "_WINDOWS",
+              "EXTERNAL_PAUSING",
+              "FINAL_RELEASE",
+              "_CRT_SECURE_NO_WARNINGS",
+              "STRONG_ASSUMPTIONS",
+              "NDEBUG",
+              "VPRELEASE_ERRORMSG",
+              "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+            ]
+          },
+          "actual_dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+            "size": 17254912,
+            "mtime_utc": "2026-10-09T12:25:52.841526+00:00"
+          },
+          "actual_runtime": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+            "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+            "size": 26271263,
+            "mtime_utc": "2026-10-09T12:13:52.254783+00:00"
+          }
+        }
+      ],
+      "identical_journals": true,
+      "exact_play_command": "Get-Content host/work/r5/austria-play-stdin.txt | python stand/play/play.py --host host/out/x64/civ5host64.exe --load \"host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save\" --out host/work/r5/austria-play-qualified --timeout 3600",
+      "stdin": {
+        "path": "host/work/r5/austria-play-stdin.txt",
+        "sha256": "fd4338ab7dd37e5f014a6bfc1eb2046629467520cfde41f853e1ae9c50d9ae89",
+        "size": 200
+      },
+      "bench_command": "$env:CIV5_R1_JOURNAL_SUMMARY=\"1\"; python stand/bench/run_episode.py r5-austria-summary-{1,2} --turns 30 --host host/out/x64/civ5host64.exe --dll host/out/x64/CvGameCore_Expansion2.dll --game host/out/x64 --load \"host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save\"",
+      "scripted_h1": {
+        "check": {
+          "boundary_requests": [
+            "R-H1-01",
+            "R-H1-02",
+            "R-H1-03",
+            "R-H1-04",
+            "R-H1-05"
+          ],
+          "owner_playtest": "NOT_ASSESSED",
+          "save_check": {
+            "fields": {
+              "checkpoint": "final",
+              "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted-qualified\\sessions\\episode-interactive-1\\commands.jsonl",
+              "commands_sha256": "4d8980e525103253477d364b8592c32870c589f1b50a60353a5a44ccee7c15dd",
+              "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "dll_sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+              "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+              "host_sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+              "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+              "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "rules": "VP-5.4.6-43;dll-sha256=dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+              "runtime_sha256": "59158abf9536a42fa3e5ab70cc3fc31dcba2f9d3d6ea34f8f8e71acfb7405eae",
+              "runtime_version": "civ5-x64-save-v1",
+              "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+            },
+            "numbers": [
+              10,
+              0,
+              12809,
+              11840500,
+              161616
+            ],
+            "scope": "v1 checksum, complete zlib, turn/player, binary/journal identity; no reload",
+            "status": "PASS"
+          },
+          "scripted": {
+            "bench": "stand\\bench\\r5-h1-qualified",
+            "bench_result": {
+              "acceptance_30_turns": false,
+              "agent_commands_dispatched": 63,
+              "agent_decisions": 63,
+              "detail": "N reached",
+              "end_reason": "turn_limit",
+              "environment": "environment.json",
+              "journal_sha256": "72a6f197d286ce2f6e475c7fb486ca743b77f9c969d662d040c14fa2f0baf703",
+              "last_observed_turn": 10,
+              "limits": {
+                "commands_per_turn": 12,
+                "turns": 10
+              },
+              "observation_audit": "PASS",
+              "refused_by_reason": {},
+              "refused_commands": 0,
+              "session": {
+                "error": null,
+                "host_exit_code": 0,
+                "host_pid": 23160,
+                "observation_mode": "player_v1",
+                "observe_players": [
+                  0,
+                  1
+                ],
+                "status": "pass",
+                "version": 1
+              },
+              "session_errors": [],
+              "status": "PASS",
+              "terminal": {
+                "reason": {
+                  "alive": true,
+                  "game_state": 0,
+                  "observer": false,
+                  "victory": null,
+                  "winner_team": -1
+                },
+                "state": "alive"
+              },
+              "turns_completed": 10,
+              "version": 2
+            },
+            "client": "host\\work\\r5\\h1-scripted-qualified",
+            "client_result": {
+              "commands": 63,
+              "end_reason": "save",
+              "journal_sha256": "72a6f197d286ce2f6e475c7fb486ca743b77f9c969d662d040c14fa2f0baf703",
+              "last_observed_turn": 10,
+              "observation_audit": "PASS",
+              "owner_playtest": "NOT_ASSESSED",
+              "refused_commands": 0,
+              "save": {
+                "mtime_utc": "2026-10-09T12:45:21.045320+00:00",
+                "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted-qualified\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+                "sha256": "af654af64983e399b872c65e52cb34d344c20e97a68a02794ed951b912289785",
+                "size": 162806
+              },
+              "session": {
+                "error": null,
+                "host_exit_code": 0,
+                "host_pid": 424,
+                "observation_mode": "player_v1",
+                "observe_players": [
+                  0,
+                  1
+                ],
+                "status": "pass",
+                "version": 1
+              },
+              "session_errors": [],
+              "status": "PASS",
+              "terminal": {
+                "reason": {
+                  "alive": true,
+                  "game_state": 0,
+                  "observer": false,
+                  "victory": null,
+                  "winner_team": -1
+                },
+                "state": "alive"
+              },
+              "turns_completed": 10,
+              "version": 1
+            },
+            "commands": {
+              "end_turn": 10,
+              "found": 1,
+              "move": 50,
+              "production": 1,
+              "research": 1
+            },
+            "exact_journal_equal": true,
+            "journal_sha256": "72a6f197d286ce2f6e475c7fb486ca743b77f9c969d662d040c14fa2f0baf703",
+            "rendering": {
+              "mtime_utc": "2026-10-09T12:45:23.261226+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted-qualified.log",
+              "sha256": "7ef72f5006c875bb4badb576dcc50b7d369edeae7af88e0c69a9c63eb889c0c7",
+              "size": 297863
+            },
+            "status": "PASS",
+            "stdin": {
+              "mtime_utc": "2026-10-09T12:42:01.160346+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted-qualified-stdin.txt",
+              "sha256": "aa9929f8e05e1cc9cf874b5c04b1a2719a253f56bee5e48f888b002796dd7f54",
+              "size": 1343
+            }
+          },
+          "status": "PARTIAL",
+          "task": "H1",
+          "version": 1
+        },
+        "file": {
+          "path": "host/work/r5/qualified-h1-play.json",
+          "sha256": "44d8a6e72ce3691cec157a99bab3c8a711008e467fb03b4cd31c56632b5db5ca",
+          "size": 5061
+        }
+      }
+    },
+    "R-H1-02": {
+      "status": "PARTIAL",
+      "native_getters": "PASS",
+      "comparisons": 6979,
+      "samples": {
+        "economy/treasury100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/treasury100",
+          "getter": "Players[0]:GetGoldTimes100()",
+          "value": 4500
+        },
+        "economy/gross_income100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/gross_income100",
+          "getter": "Players[0]:CalculateGrossGoldTimes100()",
+          "value": 600
+        },
+        "economy/expenses": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/expenses",
+          "getter": "Players[0]:CalculateInflatedCosts()",
+          "value": 1
+        },
+        "economy/net_income100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/net_income100",
+          "getter": "Players[0]:CalculateGoldRateTimes100()",
+          "value": 500
+        },
+        "economy/happiness": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "economy/happiness",
+          "getter": "Players[0]:GetHappiness()",
+          "value": 7
+        },
+        "economy/unhappiness": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "economy/unhappiness",
+          "getter": "Players[0]:GetUnhappiness()",
+          "value": 0
+        },
+        "economy/excess_happiness": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "economy/excess_happiness",
+          "getter": "Players[0]:GetExcessHappiness()",
+          "value": 50
+        },
+        "units/activity": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/activity",
+          "getter": "Players[0]:GetUnitByID(1018):GetActivityType()",
+          "value": 6
+        },
+        "units/automated": {
+          "run": "worker",
+          "checkpoint": "automated",
+          "path": "units/1018/automated",
+          "getter": "Players[0]:GetUnitByID(1018):IsAutomated()",
+          "value": true
+        },
+        "units/mission": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "units/1002/mission",
+          "getter": "ICvUnit1::GetHeadMissionData",
+          "value": null
+        },
+        "units/mission/type": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/type",
+          "getter": "ICvMissionData1::GetMissionType",
+          "value": 33
+        },
+        "units/mission/data1": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/data1",
+          "getter": "ICvMissionData1::GetData1",
+          "value": 2
+        },
+        "units/mission/data2": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/data2",
+          "getter": "ICvMissionData1::GetData2",
+          "value": -1
+        },
+        "units/mission/flags": {
+          "run": "worker",
+          "checkpoint": "flagged_mission",
+          "path": "units/1018/mission/flags",
+          "getter": "ICvMissionData1::GetFlags",
+          "value": 16777472
+        },
+        "units/mission/push_turn": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/push_turn",
+          "getter": "ICvMissionData1::GetPushTurn",
+          "value": 20
+        },
+        "cities/food100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/food100",
+          "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+          "value": 624
+        },
+        "cities/growth_threshold": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/growth_threshold",
+          "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+          "value": 28
+        },
+        "cities/growth_turns": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/growth_turns",
+          "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+          "value": 10
+        },
+        "cities/yields/YIELD_FOOD": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_FOOD",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+          "value": 236
+        },
+        "cities/yields/YIELD_PRODUCTION": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_PRODUCTION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+          "value": 400
+        },
+        "cities/yields/YIELD_GOLD": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_GOLD",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+          "value": 600
+        },
+        "cities/yields/YIELD_SCIENCE": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_SCIENCE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+          "value": 668
+        },
+        "cities/yields/YIELD_CULTURE": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_CULTURE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+          "value": 100
+        },
+        "cities/yields/YIELD_FAITH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_FAITH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+          "value": 0
+        },
+        "cities/yields/YIELD_TOURISM": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_TOURISM",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+          "value": 0
+        },
+        "cities/yields/YIELD_POPULATION": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_POPULATION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+          "value": 0
+        },
+        "cities/yields/YIELD_CULTURE_LOCAL": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+          "value": 100
+        },
+        "cities/yields/YIELD_JFD_HEALTH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_DISEASE": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_CRIME": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_CRIME",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_LOYALTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+          "value": 0
+        },
+        "plots/terrain": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/37,16/terrain",
+          "getter": "Map.GetPlot(37,16):GetTerrainType() + matched DB registry",
+          "value": "TERRAIN_PLAINS"
+        },
+        "plots/feature": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/37,16/feature",
+          "getter": "Map.GetPlot(37,16):GetFeatureType() + matched DB registry",
+          "value": "FEATURE_FOREST"
+        },
+        "plots/resource": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/36,16/resource",
+          "getter": "Map.GetPlot(36,16):GetResourceType(0) + matched DB registry",
+          "value": "RESOURCE_WINE"
+        },
+        "plots/improvement": {
+          "run": "worker",
+          "checkpoint": "turn_27",
+          "path": "plots/4,3/improvement",
+          "getter": "Map.GetPlot(4,3):GetRevealedImprovementType(0,false) + matched DB registry",
+          "value": "IMPROVEMENT_FARM"
+        }
+      },
+      "remaining": "No nonzero unhappiness sample; several yield entries also remained zero. Automation and non-null mission subfields are exercised, including flags=16777472.",
+      "zero_or_null_samples": {
+        "economy/unhappiness": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "economy/unhappiness",
+          "getter": "Players[0]:GetUnhappiness()",
+          "value": 0
+        },
+        "units/mission": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "units/1002/mission",
+          "getter": "ICvUnit1::GetHeadMissionData",
+          "value": null
+        },
+        "cities/yields/YIELD_FAITH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_FAITH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+          "value": 0
+        },
+        "cities/yields/YIELD_TOURISM": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_TOURISM",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+          "value": 0
+        },
+        "cities/yields/YIELD_POPULATION": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_POPULATION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_HEALTH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_DISEASE": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_CRIME": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_CRIME",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_LOYALTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+          "value": 0
+        }
+      }
+    },
+    "R-H1-03": {
+      "status": "PASS",
+      "measured_rules": "Replacement preserves exact per-tech/per-order progress; later native production decay is checked separately, never silently ignored.",
+      "replacement": [
+        {
+          "step": 0,
+          "pottery100": 1268,
+          "mining100": 0,
+          "active_tech": 1,
+          "production100": 800,
+          "monument": 8,
+          "warrior": 0,
+          "active_building": 25,
+          "active_unit": -1
+        },
+        {
+          "step": 1,
+          "pottery100": 1268,
+          "mining100": 634,
+          "active_tech": 4,
+          "production100": 400,
+          "monument": 8,
+          "warrior": 4,
+          "active_building": -1,
+          "active_unit": 83
+        },
+        {
+          "step": 2,
+          "pottery100": 1268,
+          "mining100": 634,
+          "active_tech": 1,
+          "production100": 800,
+          "monument": 8,
+          "warrior": 4,
+          "active_building": 25,
+          "active_unit": -1
+        },
+        {
+          "step": 3,
+          "pottery100": 1268,
+          "mining100": 634,
+          "active_tech": 4,
+          "production100": 400,
+          "monument": 8,
+          "warrior": 4,
+          "active_building": -1,
+          "active_unit": 83
+        },
+        {
+          "step": 4,
+          "pottery100": 1268,
+          "mining100": 634,
+          "active_tech": 1,
+          "production100": 800,
+          "monument": 8,
+          "warrior": 4,
+          "active_building": 25,
+          "active_unit": -1
+        }
+      ],
+      "decay": [
+        {
+          "step": 0,
+          "turn": 3,
+          "warrior100": 400,
+          "inactive_turns": 0
+        },
+        {
+          "step": 1,
+          "turn": 4,
+          "warrior100": 400,
+          "inactive_turns": 1
+        },
+        {
+          "step": 2,
+          "turn": 5,
+          "warrior100": 400,
+          "inactive_turns": 2
+        },
+        {
+          "step": 3,
+          "turn": 6,
+          "warrior100": 400,
+          "inactive_turns": 3
+        },
+        {
+          "step": 4,
+          "turn": 7,
+          "warrior100": 400,
+          "inactive_turns": 4
+        },
+        {
+          "step": 5,
+          "turn": 8,
+          "warrior100": 400,
+          "inactive_turns": 5
+        },
+        {
+          "step": 6,
+          "turn": 9,
+          "warrior100": 400,
+          "inactive_turns": 6
+        },
+        {
+          "step": 7,
+          "turn": 10,
+          "warrior100": 400,
+          "inactive_turns": 7
+        },
+        {
+          "step": 8,
+          "turn": 11,
+          "warrior100": 400,
+          "inactive_turns": 8
+        },
+        {
+          "step": 9,
+          "turn": 12,
+          "warrior100": 400,
+          "inactive_turns": 9
+        },
+        {
+          "step": 10,
+          "turn": 13,
+          "warrior100": 400,
+          "inactive_turns": 10
+        },
+        {
+          "step": 11,
+          "turn": 14,
+          "warrior100": 300,
+          "inactive_turns": 11
+        }
+      ],
+      "play": {
+        "result": {
+          "commands": 20,
+          "end_reason": "save",
+          "journal_sha256": "1cf11659389e39fd5144de496203004776361bbd65c08ccecc677d26fcfa9d2c",
+          "last_observed_turn": 3,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T10:42:42.079245+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\replacement-play-1\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "2437eaab119331108e14acb8fbd74211bf78e03fe6f826bd9788efa000d6f0e3",
+            "size": 160766
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 38608,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 3,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/replacement-play-1/result.json",
+          "sha256": "06b0fe2ea262de13e466da16efb181644d7b2d1e8884f9d9763d53e01d77b436",
+          "size": 1077
+        },
+        "journal": {
+          "path": "host/work/r5/replacement-play-1/steps.jsonl",
+          "sha256": "1cf11659389e39fd5144de496203004776361bbd65c08ccecc677d26fcfa9d2c",
+          "size": 16068
+        },
+        "manifest": {
+          "path": "host/work/r5/replacement-play-1/sessions/episode-interactive-1/manifest.json",
+          "sha256": "586877ed2394527e7bcac655007e711e962d36f0b895cbdb55d4528aa608db01",
+          "size": 7806
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T10:40:47.348473+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step3\\civ5host64.exe",
+          "sha256": "19c88b7fff3a5ae556ae379d22ec78f78cf398669ece3d02b258ec6c7b2e01e9",
+          "size": 769536
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T10:40:49.556542+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step3\\CvGameCore_Expansion2.dll",
+          "sha256": "9212967ca9e358dabb2eef44a4f2ec178d38dca7d52b1509838ac1e94c03c342",
+          "size": 17254400
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T10:40:17.825393+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "dca1c5fe3da90e6476213c9d851bc20af4a151a3b345ebed23312e5e058a35b5",
+          "size": 24854976
+        }
+      },
+      "decay_play": {
+        "result": {
+          "commands": 44,
+          "end_reason": "save",
+          "journal_sha256": "8c9daa11093ea46e59c768666f9e2b766893d5e3711e93cc9c5c7e5bfa04d61e",
+          "last_observed_turn": 13,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T12:08:13.321066+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\decay-play\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "047461b28e9af1632a0f908406d998931ca166e205fb94cbaaad8ed41eada48b",
+            "size": 164293
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 24528,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 13,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/decay-play/result.json",
+          "sha256": "4046bbef946f8971a0d2d1b1675c84dc250fb0ea4686be940b385c95fbc9a200",
+          "size": 1071
+        },
+        "journal": {
+          "path": "host/work/r5/decay-play/steps.jsonl",
+          "sha256": "8c9daa11093ea46e59c768666f9e2b766893d5e3711e93cc9c5c7e5bfa04d61e",
+          "size": 34573
+        },
+        "manifest": {
+          "path": "host/work/r5/decay-play/sessions/episode-interactive-1/manifest.json",
+          "sha256": "3e6c906c084911a0e99a5df9a46afbd79f2631aed8d1e111653660e1ef79ec08",
+          "size": 7629
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T11:56:53.244528+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "4182b36d276644f8abe006b9f1b27dbfc045087ce41a871a6307c23b4ec98d0d",
+          "size": 823296
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T11:56:51.700665+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "ed298a2b69d839aa3a565f8a9a83e8eb6a1bd49a7d080ee179c1f98ab9e86c9b",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T11:56:16.297516+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "c17f9e72c2c5dfd5ef23ff37f7bcd72819f34f9a3e05fc13bf641f1bd8e871d8",
+          "size": 26271263
+        }
+      },
+      "scope": "Unit decay boundary measured. Building 50-turn/99-percent boundary source-backed and unit-tested; real boundary NOT RUN."
+    },
+    "R-H1-04": {
+      "status": "PASS",
+      "implementation": "Real policy/project/process/general promotion/ranged dispatch, engine legality preflight, strict observed effects, client commands.",
+      "policy_process": {
+        "result": {
+          "commands": 2,
+          "end_reason": "save",
+          "journal_sha256": "c4320bc71c3b131c3c7849edcffb9914f048a0fc5b3dd2c0dc76494f9f2fd207",
+          "last_observed_turn": 49,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T11:28:51.038071+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\policy-process-final\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "d08ae2e38e9a086a520d30ad4f74dba3f84d173535b4976dfb3fa2ba3da24fc1",
+            "size": 174541
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 6168,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/policy-process-final/result.json",
+          "sha256": "411de118bd0fcff1745a93bea17a8709955316ad1c1e1aa73c98ecbb57086a97",
+          "size": 1078
+        },
+        "journal": {
+          "path": "host/work/r5/policy-process-final/steps.jsonl",
+          "sha256": "c4320bc71c3b131c3c7849edcffb9914f048a0fc5b3dd2c0dc76494f9f2fd207",
+          "size": 1654
+        },
+        "manifest": {
+          "path": "host/work/r5/policy-process-final/sessions/episode-interactive-1/manifest.json",
+          "sha256": "eb8f6c649591960b7218ea61fd0ced23d0dc60ecef168b0082e05a105bd9b9c6",
+          "size": 7778
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T11:18:02.039068+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "6646293040cea214118775d041299b7e6d89b7b90b7d86a7bdb0a67b41d40260",
+          "size": 801792
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T11:18:00.609370+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "3117c8b409118266e8b65954ddfb4371f8cd69d463622772dbb6dcdc5537edc0",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T11:14:41.047702+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "d1984191a3a5e828caebd8db355e241075cbe5bab46bcbe2595d02663125329b",
+          "size": 26233104
+        }
+      },
+      "promotion": {
+        "result": {
+          "commands": 1,
+          "end_reason": "save",
+          "journal_sha256": "c0f7b08944ab3821c5355af6bbb8ac30e1c45b24874f3f250794503345501b71",
+          "last_observed_turn": 30,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T11:30:13.963315+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\promotion-final\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "e6ae7ce2b35655ab519c0fa7c64906b3661517fa9c7832e3a6e3726a2536646c",
+            "size": 170180
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 31292,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/promotion-final/result.json",
+          "sha256": "4827f0fc3873a632c9b0ff2069caca2925193a9c1761bec90aa2dcc44a678d95",
+          "size": 1074
+        },
+        "journal": {
+          "path": "host/work/r5/promotion-final/steps.jsonl",
+          "sha256": "c0f7b08944ab3821c5355af6bbb8ac30e1c45b24874f3f250794503345501b71",
+          "size": 836
+        },
+        "manifest": {
+          "path": "host/work/r5/promotion-final/sessions/episode-interactive-1/manifest.json",
+          "sha256": "e4cfe389d6abd2c238ceb46cc2c8cdc41a9eb98995238b8bb870d5552cfc1288",
+          "size": 7730
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T11:18:02.039068+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "6646293040cea214118775d041299b7e6d89b7b90b7d86a7bdb0a67b41d40260",
+          "size": 801792
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T11:18:00.609370+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "3117c8b409118266e8b65954ddfb4371f8cd69d463622772dbb6dcdc5537edc0",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T11:14:41.047702+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "d1984191a3a5e828caebd8db355e241075cbe5bab46bcbe2595d02663125329b",
+          "size": 26233104
+        }
+      },
+      "ranged": {
+        "result": {
+          "commands": 1,
+          "end_reason": "save",
+          "journal_sha256": "41ac5829ff9395cfe6080640b83bb3739912fdc64336eac049e02b6dadd2061f",
+          "last_observed_turn": 23,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T11:33:13.295235+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-final\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "16d9744b6acee0e1c9012c212e160d2ff8ea65e3ceed599277c9afef9c9ebd4b",
+            "size": 166469
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 12504,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/ranged-final/result.json",
+          "sha256": "8f8bb3f802aefe05a86cfbf46a76fec6474a35f516d625ccf53ec4a6a21bdc4a",
+          "size": 1071
+        },
+        "journal": {
+          "path": "host/work/r5/ranged-final/steps.jsonl",
+          "sha256": "41ac5829ff9395cfe6080640b83bb3739912fdc64336eac049e02b6dadd2061f",
+          "size": 856
+        },
+        "manifest": {
+          "path": "host/work/r5/ranged-final/sessions/episode-interactive-1/manifest.json",
+          "sha256": "3dfde4574bd54e7e4b33ac9f0169b24424a3e30ac145e50cb841e950676d8828",
+          "size": 7697
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T11:18:02.039068+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "6646293040cea214118775d041299b7e6d89b7b90b7d86a7bdb0a67b41d40260",
+          "size": 801792
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T11:18:00.609370+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "3117c8b409118266e8b65954ddfb4371f8cd69d463622772dbb6dcdc5537edc0",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T11:14:41.047702+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "d1984191a3a5e828caebd8db355e241075cbe5bab46bcbe2595d02663125329b",
+          "size": 26233104
+        }
+      },
+      "project": {
+        "result": {
+          "commands": 2,
+          "end_reason": "save",
+          "journal_sha256": "99547c330857cd5eea095883de88f7f6c141d8b16897935eea73b83d1fd6583d",
+          "last_observed_turn": 250,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T12:04:32.762101+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-final\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "5ca693edecc44aafd05bc1d3c554f5a8799bcbda6e1cd9c41d86028fab5914ba",
+            "size": 160972
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 17328,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/project-final/result.json",
+          "sha256": "48bf0abcb6bd5889162bb136eac76bbd9e575f7a5c0aa02d14b4e1d189e20f6e",
+          "size": 1073
+        },
+        "journal": {
+          "path": "host/work/r5/project-final/steps.jsonl",
+          "sha256": "99547c330857cd5eea095883de88f7f6c141d8b16897935eea73b83d1fd6583d",
+          "size": 1629
+        },
+        "manifest": {
+          "path": "host/work/r5/project-final/sessions/episode-interactive-1/manifest.json",
+          "sha256": "993ec9e7fa35fe4e1dc0152641445d5e077fb618b0844edd8141f38ba6edbee7",
+          "size": 7896
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T11:50:59.365227+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\industrial-probe-2\\bin\\civ5host64.exe",
+          "sha256": "5a18cc9298583995683a55bab6b7783128604f9ed1759424fd189a9ac8e2e66e",
+          "size": 843264
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T11:50:46.784744+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\industrial-probe-2\\bin\\CvGameCore_Expansion2.dll",
+          "sha256": "b41f66d570f7d4dbf8dd05d918a5a6c64c43634c1184d4890cb3521b991bf1d2",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T11:56:16.297516+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "c17f9e72c2c5dfd5ef23ff37f7bcd72819f34f9a3e05fc13bf641f1bd8e871d8",
+          "size": 26271263
+        }
+      },
+      "project_setup": "Additional native Industrial new-game start via ICvPreGame1::setEra; historical fixture and rules unchanged.",
+      "native_refusals": {
+        "checks": {
+          "status": "PASS",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified\\localization.db",
+            "--mode",
+            "new",
+            "--map",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified\\map.lua",
+            "--command",
+            "none",
+            "--session",
+            "stdio",
+            "--intro-greeting",
+            "close",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified\\checkpoint.c5rt"
+          ],
+          "requests": [
+            "1 1 0 human_active 0 1001 found -1 -1 -",
+            "1 2 0 human_active 0 -1 research -1 -1 TECH_POTTERY",
+            "1 3 0 human_active 0 1007 production 3 3 BUILDING_MONUMENT",
+            "1 4 0 human_active 0 -1 research -1 -1 TECH_ROBOTICS",
+            "1 5 0 human_active 0 1007 project 3 3 PROJECT_APOLLO_PROGRAM",
+            "1 6 0 human_active 0 1007 process 3 3 PROCESS_RESEARCH",
+            "1 7 0 human_active 0 -1 policy -1 -1 POLICY_LEGALISM",
+            "1 8 0 human_active 0 1002 promotion -1 -1 PROMOTION_SHOCK_2",
+            "1 9 0 human_active 0 1002 ranged_attack 3 5 63:99999",
+            "1 10 0 human_active 0 1002 skip -1 -1 -",
+            "1 11 close"
+          ],
+          "replies": [
+            {
+              "version": 1,
+              "id": 0,
+              "status": "ready",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "initial",
+              "snapshot": "snap_initial.json",
+              "error": null
+            },
+            {
+              "version": 1,
+              "id": 1,
+              "status": "ok",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_1.json",
+              "error": null
+            },
+            {
+              "version": 1,
+              "id": 2,
+              "status": "ok",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_2.json",
+              "error": null
+            },
+            {
+              "version": 1,
+              "id": 3,
+              "status": "ok",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_3.json",
+              "error": null
+            },
+            {
+              "version": 1,
+              "id": 4,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_4.json",
+              "error": "research/production/policy branch command not applicable"
+            },
+            {
+              "version": 1,
+              "id": 5,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_5.json",
+              "error": "research/production/policy branch command not applicable"
+            },
+            {
+              "version": 1,
+              "id": 6,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_6.json",
+              "error": "research/production/policy branch command not applicable"
+            },
+            {
+              "version": 1,
+              "id": 7,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_7.json",
+              "error": "research/production/policy branch command not applicable"
+            },
+            {
+              "version": 1,
+              "id": 8,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_8.json",
+              "error": "promotion not applicable to the owned unit"
+            },
+            {
+              "version": 1,
+              "id": 9,
+              "status": "rejected",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_9.json",
+              "error": "attack target missing, noncombat, not at war, or coordinates mismatch"
+            },
+            {
+              "version": 1,
+              "id": 10,
+              "status": "ok",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_10.json",
+              "error": null
+            },
+            {
+              "version": 1,
+              "id": 11,
+              "status": "closed",
+              "pid": 39060,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_final.json",
+              "error": null
+            }
+          ],
+          "audit": "PASS",
+          "exit": 0,
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-refusals-qualified\\checkpoint.c5rt",
+            "sha256": "809c680a45868791da555a64faa6863313390b7dfc6e807a2706d834ec7bbd6a",
+            "size": 158035,
+            "mtime_utc": "2026-10-09T12:29:15.301373+00:00"
+          }
+        },
+        "file": {
+          "path": "host/work/r5/native-refusals-qualified/checks.json",
+          "sha256": "c43f854a65410e862d5e75260a3a97c3e0768a9754b7132b7ae390b54562b73a",
+          "size": 5139
+        },
+        "journals": [
+          {
+            "path": "host/work/r5/native-refusals-qualified/commands.jsonl",
+            "sha256": "e86af1203ee6448db1a43203f404bff46f9aa18dfa6c8b2b34a85a4f92e4a6f9",
+            "size": 450
+          }
+        ]
+      },
+      "remaining": null,
+      "beyond_shock_drill": {
+        "checks": {
+          "status": "PASS",
+          "commands": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+            "session",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+            "--interactive",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1",
+            "--timeout-ms",
+            "7200000",
+            "--",
+            "--mode",
+            "new",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1\\localization.db",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64",
+            "--map",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1\\tiny_map.lua",
+            "--seed",
+            "12345",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--intro-greeting",
+            "close",
+            "--command",
+            "none",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+          ],
+          "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1",
+          "turn": 6,
+          "exercised": [
+            "end_turn",
+            "found",
+            "move",
+            "production",
+            "promotion",
+            "research",
+            "skip"
+          ],
+          "refused": [
+            "policy",
+            "process",
+            "project",
+            "research"
+          ],
+          "steps": 32,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 39340,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "audit": "PASS",
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-promotion\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "533aebb8d2aab526d8047b5866d714f36634b6bcc89edb829e329cb0bdd4719d",
+            "size": 162207,
+            "mtime_utc": "2026-10-09T12:38:46.534404+00:00"
+          }
+        },
+        "file": {
+          "path": "host/work/r5/scout-promotion/checks.json",
+          "sha256": "c2c6c15cf8ca17e8d4318bbfe1ba7bfab7f07983b0c599e5e4c4beaa0a70f609",
+          "size": 2414
+        },
+        "journals": [
+          {
+            "path": "host/work/r5/scout-promotion/steps.jsonl",
+            "sha256": "6b455e5bb4fa389cb4a45d7b46bb7d97041808d6d674999defce3cdbe63c3705",
+            "size": 25706
+          },
+          {
+            "path": "host/work/r5/scout-promotion/sessions/episode-interactive-1/commands.jsonl",
+            "sha256": "2555c117325324bfe850c2b87e991972d8846b7a1db3f8c8fba2406dc5f1e2d2",
+            "size": 2833
+          },
+          {
+            "path": "host/work/r5/scout-promotion/sessions/episode-interactive-1/combat.jsonl",
+            "sha256": "a805ca987634c9d6e02921709bf88f3285355177d26b28bf6bd2625a8c96bf49",
+            "size": 806
+          }
+        ]
+      },
+      "promotion_play": {
+        "result": {
+          "commands": 28,
+          "end_reason": "save",
+          "journal_sha256": "48d81e6de945124140181feb211e9055b2331ce81318dab7fdb86c9a860f5891",
+          "last_observed_turn": 6,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T12:42:53.830250+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\scout-play\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "9234a5676988f32395e1bd8dea13ecef3cd25bfec98c7e87414085339a1bd3a0",
+            "size": 162353
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 19612,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 6,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/scout-play/result.json",
+          "sha256": "7dd2798b5f8d5b5c03589904f0b732655d27f7085d2c4d0525e0551058ceb58e",
+          "size": 1069
+        },
+        "journal": {
+          "path": "host/work/r5/scout-play/steps.jsonl",
+          "sha256": "48d81e6de945124140181feb211e9055b2331ce81318dab7fdb86c9a860f5891",
+          "size": 22130
+        },
+        "manifest": {
+          "path": "host/work/r5/scout-play/sessions/episode-interactive-1/manifest.json",
+          "sha256": "7b535f0d5b25b0dde957ef7011092161d789ea63f0e58f0f1abeb824fb711520",
+          "size": 7629
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+          "size": 823296
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T12:25:52.841526+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T12:13:52.254783+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+          "size": 26271263
+        }
+      },
+      "project_retention": {
+        "checks": {
+          "status": "PASS",
+          "setup": "ICvPreGame1::setEra(ERA_INDUSTRIAL)",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+            "session",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\industrial-probe-2\\bin\\civ5host64.exe",
+            "--interactive",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1",
+            "--timeout-ms",
+            "3600000",
+            "--",
+            "--mode",
+            "load",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\industrial-probe-2\\bin\\CvGameCore_Expansion2.dll",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1\\localization.db",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\industrial-probe-2\\bin",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1\\input-checkpoint.c5rt",
+            "--seed",
+            "12345",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--intro-greeting",
+            "close",
+            "--command",
+            "none",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+          ],
+          "turn": 251,
+          "steps": 6,
+          "before_replacement": {
+            "cost": 837,
+            "id": 7,
+            "kind": "project",
+            "progress100": 1075,
+            "type": "PROJECT_PUBLIC_WORKS"
+          },
+          "after_replacement": {
+            "cost": 837,
+            "id": 7,
+            "kind": "project",
+            "progress100": 1075,
+            "type": "PROJECT_PUBLIC_WORKS"
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 23812,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "audit": "PASS",
+          "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1",
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\project-progress\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "52ebb1670650c4a32f1a14305bb2d7c09df536c1bc76bdcaa62fa24c7f479efa",
+            "size": 164672,
+            "mtime_utc": "2026-10-09T12:22:02.060959+00:00"
+          }
+        },
+        "file": {
+          "path": "host/work/r5/project-progress/checks.json",
+          "sha256": "6d0f12eb216aa5d4dbc1499813856bd3a3492bbc883710f6db2a89202473c778",
+          "size": 2641
+        },
+        "journals": [
+          {
+            "path": "host/work/r5/project-progress/steps.jsonl",
+            "sha256": "8d86d5caa0283f96f52ac98005dbdc96ede39a1e4b2525ead519e07edd56d9f5",
+            "size": 4972
+          },
+          {
+            "path": "host/work/r5/project-progress/sessions/episode-interactive-1/commands.jsonl",
+            "sha256": "5ac7e907aa40705a99b381001fbd16bb055b60a0196fef1d844c7b504ebbdd9d",
+            "size": 775
+          }
+        ]
+      },
+      "wounded_ranged": {
+        "checks": {
+          "status": "PARTIAL",
+          "commands": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+            "session",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+            "--interactive",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1",
+            "--timeout-ms",
+            "7200000",
+            "--",
+            "--mode",
+            "load",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1\\localization.db",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1\\input-checkpoint.c5rt",
+            "--seed",
+            "12345",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--intro-greeting",
+            "close",
+            "--command",
+            "none",
+            "--save-out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+          ],
+          "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1",
+          "turn": 31,
+          "exercised": [
+            "end_turn",
+            "move",
+            "process",
+            "production",
+            "ranged_attack",
+            "research",
+            "skip",
+            "train"
+          ],
+          "refused": [
+            "ranged_attack"
+          ],
+          "steps": 32,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 2856,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "audit": "PASS",
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\ranged-promotion-qualified\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "b0c63f9a732928197399983b33a3a52c2f4b33688241505ae68bc53808cbd70e",
+            "size": 169702,
+            "mtime_utc": "2026-10-09T12:31:24.335490+00:00"
+          }
+        },
+        "file": {
+          "path": "host/work/r5/ranged-promotion-qualified/checks.json",
+          "sha256": "0c6bbd8b1e64a78dd780f5b839de6ab52aeb574b80629fc8e8333b6a78d95116",
+          "size": 2494
+        },
+        "journals": [
+          {
+            "path": "host/work/r5/ranged-promotion-qualified/steps.jsonl",
+            "sha256": "ed1d2d3872dfade5fd0b552f590e7bac48ceae500122a33a727ebf2f43019bec",
+            "size": 25506
+          },
+          {
+            "path": "host/work/r5/ranged-promotion-qualified/sessions/episode-interactive-1/commands.jsonl",
+            "sha256": "b36a4cda6f4f2041203d4763c591e7bacd5d759e41f5215645f7d906bc131bbc",
+            "size": 3188
+          },
+          {
+            "path": "host/work/r5/ranged-promotion-qualified/sessions/episode-interactive-1/combat.jsonl",
+            "sha256": "d46a3c4d1bff62fcb79d2ea246bad8b6c4a8f953f6f5dc9da98e66b2919b990b",
+            "size": 5654
+          }
+        ]
+      },
+      "wounded_ranged_scope": "Step 12 at turn 25: attacker damage 53 retained, XP 800 -> 1000, defender damage 0 -> 37; accepted by native and Rust. Unit subsequently died in two exact verified enemy ranged events; the controller closed/saved cleanly.",
+      "promotion_stdin": {
+        "path": "host/work/r5/scout-play-stdin.txt",
+        "sha256": "88f9b7e8c3941a5c2deaa5c888e65427e17d4cb58b300420ee134cc6a214e1fb",
+        "size": 571
+      }
+    },
+    "R-H1-05": {
+      "status": "PASS",
+      "test": "CIV5_R5_REAL=1 CIV5_R5_HOST=host/out/x64/civ5host64.exe python -m unittest stand.play.test_r5_real -v",
+      "run": {
+        "result": {
+          "commands": 3,
+          "end_reason": "save",
+          "journal_sha256": "506fb0b9b99a49134c3b77790439ae324dbf485d96447b8c18a2b68cdfd30a36",
+          "last_observed_turn": 0,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 1,
+          "save": {
+            "mtime_utc": "2026-10-09T12:44:44.856768+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\move-20261009-124405-788795\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "052c04b77e97d364979acf3cb8fe486dd1fd0e7b6c5a42f0dd698af6a85bbc1c",
+            "size": 153952
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 18264,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 0,
+          "version": 1
+        },
+        "result_file": {
+          "path": "host/work/r5/move-20261009-124405-788795/result.json",
+          "sha256": "a5aa3c7e61ba0ac1f731e363b547466104f64de922bccd50896a5b17afc6bc77",
+          "size": 1085
+        },
+        "journal": {
+          "path": "host/work/r5/move-20261009-124405-788795/steps.jsonl",
+          "sha256": "506fb0b9b99a49134c3b77790439ae324dbf485d96447b8c18a2b68cdfd30a36",
+          "size": 2416
+        },
+        "manifest": {
+          "path": "host/work/r5/move-20261009-124405-788795/sessions/episode-interactive-1/manifest.json",
+          "sha256": "1e706db500cc2bbb9e903ca0907a93ae7a1b563660958ae13b7f07d90582df66",
+          "size": 7794
+        },
+        "actual_host": {
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ],
+          "fake": false,
+          "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+          "size": 823296
+        },
+        "actual_dll": {
+          "mtime_utc": "2026-10-09T12:25:52.841526+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+          "size": 17254912
+        },
+        "actual_runtime": {
+          "mtime_utc": "2026-10-09T12:13:52.254783+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+          "size": 26271263
+        }
+      },
+      "refusals": [
+        {
+          "error": "move destination not applicable: cannot end movement on target",
+          "id": 2,
+          "status": "rejected"
+        }
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "path": "host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save",
+      "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+      "size": 214960
+    },
+    {
+      "path": "host/work/modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "size": 7582720
+    },
+    {
+      "path": "host/work/localization.db",
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "size": 53306368
+    }
+  ],
+  "unchanged_b1_decide_ast": true,
+  "tests": {
+    "cargo": {
+      "path": "host/work/r5/cargo-ranged-test.log",
+      "sha256": "e71d69516afbc68539b521f10766063527ec373d3f09c260dfa7f36c2f21d522",
+      "size": 1143
+    },
+    "cargo_tests": 4,
+    "rust_executable": {
+      "path": "host/work/r5/rust-ranged-tests.log",
+      "sha256": "6a4cc6c26d2e3b26b24afc40f18f301052c9434fc08d85a9f4d1cec65e76796d",
+      "size": 205
+    },
+    "rust_executable_tests": 86,
+    "python": {
+      "path": "host/work/r5/python-final.log",
+      "sha256": "e66564f277cab7def0dce6d768fd23f4df6450c216263b1798ed78bc813d088f",
+      "size": 57640
+    },
+    "python_passed": 85,
+    "python_skipped": 32,
+    "client": {
+      "path": "host/work/r5/client-ranged-tests.log",
+      "sha256": "e0adbe86f6fea942a3b5caa6a5847bf4d41738e09897af8d1f5f8a19913f611c",
+      "size": 6953
+    },
+    "client_passed": 46,
+    "historical_real": {
+      "status": "PASS",
+      "tests": 2,
+      "skipped": [],
+      "scenarios": [
+        "tiny_map_move_turn",
+        "tiny_map_city_five_turns",
+        "tiny_map_policy_completion_plot_init",
+        "austria_skip_turn",
+        "tiny_map_worker_farm",
+        "tiny_map_combat_promotion"
+      ],
+      "failures": [],
+      "errors": []
+    },
+    "historical_log": {
+      "path": "host/work/r5/stand-real-final.log",
+      "sha256": "255e66988cda1b572a854a5d098c5ae35d61799b75a30e18a9031ac4fc65ddf2",
+      "size": 25132
+    },
+    "historical_gate": "host/work/r5/check_x86_real_final.py; vp_state_regression.install_guard; serial six scenarios with original three pinned DLLs.",
+    "real_h1_move": {
+      "path": "host/work/r5/h1-move-regression-final.log",
+      "sha256": "d6a43a2071b14923a96459bab3b710dfe3f66d153d61a1b8b533905e721dd2eb",
+      "size": 241
+    },
+    "rust_suite_logs": [
+      {
+        "path": "host/work/r5/test_action_observation-replacement.log",
+        "sha256": "7dd050f0ba3833012d7130ee65f01afa8a76716b3bc6636dc1f879b871208d91",
+        "size": 106
+      },
+      {
+        "path": "host/work/r5/test_display_observation-replacement.log",
+        "sha256": "bd91360b7b9198560488ddd4131ca563b2a4b5601055413eccfc68d5126f145d",
+        "size": 105
+      },
+      {
+        "path": "host/work/r5/test_interactive-replacement.log",
+        "sha256": "148104f1920fed062c50f727ea5fc0508f7e83649a892b5b688a1013d6eb34f8",
+        "size": 112
+      },
+      {
+        "path": "host/work/r5/test_loaded_observation-replacement.log",
+        "sha256": "84d63e60f976b13a3c5afe03d0918ed0ba2569ef216241daf625abbacaf34d64",
+        "size": 103
+      },
+      {
+        "path": "host/work/r5/test_observation-replacement.log",
+        "sha256": "10fce5a69bb237d44c9fca59b11cf3ecd94b2bd15254808cb36ad56c99afac23",
+        "size": 115
+      },
+      {
+        "path": "host/work/r5/test_observation_v2-replacement.log",
+        "sha256": "1904bbcd575c8e21ae850ac7dac9cb200d4c53deda41c6237532ac7e8c1101a3",
+        "size": 108
+      },
+      {
+        "path": "host/work/r5/test_session-replacement.log",
+        "sha256": "7f2f2cd5913f7cb8dfad300fff3cd8c50f3e59823384fe6504d0f83959dbdb75",
+        "size": 6902
+      },
+      {
+        "path": "host/work/r5/test_state_guard-replacement.log",
+        "sha256": "511be9b2da58570bca0e86f0dc8d9301bc9f808cd9c62e26fd7f0c9e3cab8bde",
+        "size": 1129
+      }
+    ]
+  },
+  "native_getters": {
+    "checks": [
+      {
+        "name": "worker",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\bin\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\bin\\CvGameCore_Expansion2.dll",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\worker",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\worker\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\worker\\localization.db",
+          "--mode",
+          "new",
+          "--command",
+          "none",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\worker\\map.lua",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\worker\\actions.txt",
+          "--intro-greeting",
+          "close"
+        ],
+        "status": "PASS",
+        "comparisons": 6515,
+        "samples": {
+          "economy/treasury100": {
+            "checkpoint": "turn_9",
+            "path": "economy/treasury100",
+            "getter": "Players[0]:GetGoldTimes100()",
+            "value": 4500
+          },
+          "economy/gross_income100": {
+            "checkpoint": "turn_9",
+            "path": "economy/gross_income100",
+            "getter": "Players[0]:CalculateGrossGoldTimes100()",
+            "value": 600
+          },
+          "economy/expenses": {
+            "checkpoint": "turn_9",
+            "path": "economy/expenses",
+            "getter": "Players[0]:CalculateInflatedCosts()",
+            "value": 1
+          },
+          "economy/net_income100": {
+            "checkpoint": "turn_9",
+            "path": "economy/net_income100",
+            "getter": "Players[0]:CalculateGoldRateTimes100()",
+            "value": 500
+          },
+          "economy/happiness": {
+            "checkpoint": "turn_9",
+            "path": "economy/happiness",
+            "getter": "Players[0]:GetHappiness()",
+            "value": 7
+          },
+          "economy/unhappiness": {
+            "checkpoint": "after_build",
+            "path": "economy/unhappiness",
+            "getter": "Players[0]:GetUnhappiness()",
+            "value": 0
+          },
+          "economy/excess_happiness": {
+            "checkpoint": "turn_9",
+            "path": "economy/excess_happiness",
+            "getter": "Players[0]:GetExcessHappiness()",
+            "value": 100
+          },
+          "units/activity": {
+            "checkpoint": "turn_26",
+            "path": "units/1018/activity",
+            "getter": "Players[0]:GetUnitByID(1018):GetActivityType()",
+            "value": 6
+          },
+          "units/automated": {
+            "checkpoint": "automated",
+            "path": "units/1018/automated",
+            "getter": "Players[0]:GetUnitByID(1018):IsAutomated()",
+            "value": true
+          },
+          "units/mission": {
+            "checkpoint": "after_build",
+            "path": "units/1002/mission",
+            "getter": "ICvUnit1::GetHeadMissionData",
+            "value": null
+          },
+          "units/mission/type": {
+            "checkpoint": "turn_26",
+            "path": "units/1018/mission/type",
+            "getter": "ICvMissionData1::GetMissionType",
+            "value": 33
+          },
+          "units/mission/data1": {
+            "checkpoint": "turn_26",
+            "path": "units/1018/mission/data1",
+            "getter": "ICvMissionData1::GetData1",
+            "value": 2
+          },
+          "units/mission/data2": {
+            "checkpoint": "turn_26",
+            "path": "units/1018/mission/data2",
+            "getter": "ICvMissionData1::GetData2",
+            "value": -1
+          },
+          "units/mission/flags": {
+            "checkpoint": "flagged_mission",
+            "path": "units/1018/mission/flags",
+            "getter": "ICvMissionData1::GetFlags",
+            "value": 16777472
+          },
+          "units/mission/push_turn": {
+            "checkpoint": "turn_26",
+            "path": "units/1018/mission/push_turn",
+            "getter": "ICvMissionData1::GetPushTurn",
+            "value": 20
+          },
+          "cities/food100": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/food100",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+            "value": 624
+          },
+          "cities/growth_threshold": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/growth_threshold",
+            "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+            "value": 28
+          },
+          "cities/growth_turns": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/growth_turns",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+            "value": 10
+          },
+          "cities/yields/YIELD_FOOD": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_FOOD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+            "value": 236
+          },
+          "cities/yields/YIELD_PRODUCTION": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_PRODUCTION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+            "value": 400
+          },
+          "cities/yields/YIELD_GOLD": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_GOLD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+            "value": 600
+          },
+          "cities/yields/YIELD_SCIENCE": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_SCIENCE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+            "value": 668
+          },
+          "cities/yields/YIELD_CULTURE": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_CULTURE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+            "value": 100
+          },
+          "cities/yields/YIELD_FAITH": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_FAITH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+            "value": 0
+          },
+          "cities/yields/YIELD_TOURISM": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_TOURISM",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+            "value": 0
+          },
+          "cities/yields/YIELD_POPULATION": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_POPULATION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+            "value": 0
+          },
+          "cities/yields/YIELD_CULTURE_LOCAL": {
+            "checkpoint": "turn_9",
+            "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+            "value": 100
+          },
+          "cities/yields/YIELD_JFD_HEALTH": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_DISEASE": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_CRIME": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_JFD_CRIME",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_LOYALTY": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+            "checkpoint": "after_build",
+            "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+            "value": 0
+          },
+          "plots/terrain": {
+            "checkpoint": "turn_9",
+            "path": "plots/4,6/terrain",
+            "getter": "Map.GetPlot(4,6):GetTerrainType() + matched DB registry",
+            "value": "TERRAIN_GRASS"
+          },
+          "plots/feature": {
+            "checkpoint": "after_build",
+            "path": "plots/2,0/feature",
+            "getter": "Map.GetPlot(2,0):GetFeatureType() + matched DB registry",
+            "value": null
+          },
+          "plots/resource": {
+            "checkpoint": "after_build",
+            "path": "plots/2,0/resource",
+            "getter": "Map.GetPlot(2,0):GetResourceType(0) + matched DB registry",
+            "value": null
+          },
+          "plots/improvement": {
+            "checkpoint": "turn_27",
+            "path": "plots/4,3/improvement",
+            "getter": "Map.GetPlot(4,3):GetRevealedImprovementType(0,false) + matched DB registry",
+            "value": "IMPROVEMENT_FARM"
+          }
+        }
+      },
+      {
+        "name": "austria",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\bin\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\bin\\CvGameCore_Expansion2.dll",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\austria",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\austria\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\austria\\localization.db",
+          "--mode",
+          "load",
+          "--command",
+          "none",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--save",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-qualified\\austria\\input.Civ5Save"
+        ],
+        "status": "PASS",
+        "comparisons": 464,
+        "samples": {
+          "economy/treasury100": {
+            "checkpoint": "final",
+            "path": "economy/treasury100",
+            "getter": "Players[0]:GetGoldTimes100()",
+            "value": 0
+          },
+          "economy/gross_income100": {
+            "checkpoint": "final",
+            "path": "economy/gross_income100",
+            "getter": "Players[0]:CalculateGrossGoldTimes100()",
+            "value": 0
+          },
+          "economy/expenses": {
+            "checkpoint": "final",
+            "path": "economy/expenses",
+            "getter": "Players[0]:CalculateInflatedCosts()",
+            "value": 0
+          },
+          "economy/net_income100": {
+            "checkpoint": "final",
+            "path": "economy/net_income100",
+            "getter": "Players[0]:CalculateGoldRateTimes100()",
+            "value": 0
+          },
+          "economy/happiness": {
+            "checkpoint": "post_load",
+            "path": "economy/happiness",
+            "getter": "Players[0]:GetHappiness()",
+            "value": 7
+          },
+          "economy/unhappiness": {
+            "checkpoint": "final",
+            "path": "economy/unhappiness",
+            "getter": "Players[0]:GetUnhappiness()",
+            "value": 0
+          },
+          "economy/excess_happiness": {
+            "checkpoint": "post_load",
+            "path": "economy/excess_happiness",
+            "getter": "Players[0]:GetExcessHappiness()",
+            "value": 50
+          },
+          "units/activity": {
+            "checkpoint": "final",
+            "path": "units/1001/activity",
+            "getter": "Players[0]:GetUnitByID(1001):GetActivityType()",
+            "value": 0
+          },
+          "units/automated": {
+            "checkpoint": "final",
+            "path": "units/1001/automated",
+            "getter": "Players[0]:GetUnitByID(1001):IsAutomated()",
+            "value": false
+          },
+          "units/mission": {
+            "checkpoint": "final",
+            "path": "units/1001/mission",
+            "getter": "ICvUnit1::GetHeadMissionData",
+            "value": null
+          },
+          "plots/terrain": {
+            "checkpoint": "post_load",
+            "path": "plots/37,16/terrain",
+            "getter": "Map.GetPlot(37,16):GetTerrainType() + matched DB registry",
+            "value": "TERRAIN_PLAINS"
+          },
+          "plots/feature": {
+            "checkpoint": "post_load",
+            "path": "plots/37,16/feature",
+            "getter": "Map.GetPlot(37,16):GetFeatureType() + matched DB registry",
+            "value": "FEATURE_FOREST"
+          },
+          "plots/resource": {
+            "checkpoint": "post_load",
+            "path": "plots/36,16/resource",
+            "getter": "Map.GetPlot(36,16):GetResourceType(0) + matched DB registry",
+            "value": "RESOURCE_WINE"
+          },
+          "plots/improvement": {
+            "checkpoint": "final",
+            "path": "plots/34,12/improvement",
+            "getter": "Map.GetPlot(34,12):GetRevealedImprovementType(0,false) + matched DB registry",
+            "value": null
+          }
+        }
+      }
+    ],
+    "file": {
+      "path": "host/work/r5/native-getters-qualified/checks.json",
+      "sha256": "2f30f2ca1b7816f5c8f098e153e98aa1ab7bec8932b7467a06b125905801a3cb",
+      "size": 13628
+    }
+  },
+  "native_decay": {
+    "checks": [
+      {
+        "name": "rules",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\bin\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\bin\\CvGameCore_Expansion2.dll",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\rules",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\rules\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\rules\\localization.db",
+          "--mode",
+          "new",
+          "--command",
+          "none",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\rules\\map.lua",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-rules-decay\\rules\\actions.txt",
+          "--intro-greeting",
+          "close"
+        ],
+        "status": "PASS",
+        "comparisons": 3410,
+        "samples": {
+          "economy/treasury100": {
+            "checkpoint": "turn_2",
+            "path": "economy/treasury100",
+            "getter": "Players[0]:GetGoldTimes100()",
+            "value": 1000
+          },
+          "economy/gross_income100": {
+            "checkpoint": "turn_2",
+            "path": "economy/gross_income100",
+            "getter": "Players[0]:CalculateGrossGoldTimes100()",
+            "value": 600
+          },
+          "economy/expenses": {
+            "checkpoint": "turn_2",
+            "path": "economy/expenses",
+            "getter": "Players[0]:CalculateInflatedCosts()",
+            "value": 1
+          },
+          "economy/net_income100": {
+            "checkpoint": "turn_2",
+            "path": "economy/net_income100",
+            "getter": "Players[0]:CalculateGoldRateTimes100()",
+            "value": 500
+          },
+          "economy/happiness": {
+            "checkpoint": "turn_2",
+            "path": "economy/happiness",
+            "getter": "Players[0]:GetHappiness()",
+            "value": 7
+          },
+          "economy/unhappiness": {
+            "checkpoint": "after_choices",
+            "path": "economy/unhappiness",
+            "getter": "Players[0]:GetUnhappiness()",
+            "value": 0
+          },
+          "economy/excess_happiness": {
+            "checkpoint": "turn_2",
+            "path": "economy/excess_happiness",
+            "getter": "Players[0]:GetExcessHappiness()",
+            "value": 100
+          },
+          "units/activity": {
+            "checkpoint": "after_choices",
+            "path": "units/1002/activity",
+            "getter": "Players[0]:GetUnitByID(1002):GetActivityType()",
+            "value": 0
+          },
+          "units/automated": {
+            "checkpoint": "after_choices",
+            "path": "units/1002/automated",
+            "getter": "Players[0]:GetUnitByID(1002):IsAutomated()",
+            "value": false
+          },
+          "units/mission": {
+            "checkpoint": "after_choices",
+            "path": "units/1002/mission",
+            "getter": "ICvUnit1::GetHeadMissionData",
+            "value": null
+          },
+          "cities/food100": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/food100",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+            "value": 472
+          },
+          "cities/growth_threshold": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/growth_threshold",
+            "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+            "value": 15
+          },
+          "cities/growth_turns": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/growth_turns",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+            "value": 5
+          },
+          "cities/yields/YIELD_FOOD": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_FOOD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+            "value": 236
+          },
+          "cities/yields/YIELD_PRODUCTION": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_PRODUCTION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+            "value": 400
+          },
+          "cities/yields/YIELD_GOLD": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_GOLD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+            "value": 600
+          },
+          "cities/yields/YIELD_SCIENCE": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_SCIENCE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+            "value": 634
+          },
+          "cities/yields/YIELD_CULTURE": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_CULTURE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+            "value": 100
+          },
+          "cities/yields/YIELD_FAITH": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_FAITH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+            "value": 0
+          },
+          "cities/yields/YIELD_TOURISM": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_TOURISM",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+            "value": 0
+          },
+          "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+            "value": 0
+          },
+          "cities/yields/YIELD_POPULATION": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_POPULATION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+            "value": 0
+          },
+          "cities/yields/YIELD_CULTURE_LOCAL": {
+            "checkpoint": "turn_2",
+            "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+            "value": 100
+          },
+          "cities/yields/YIELD_JFD_HEALTH": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_DISEASE": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_CRIME": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_JFD_CRIME",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_LOYALTY": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+            "value": 0
+          },
+          "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+            "checkpoint": "after_choices",
+            "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+            "value": 0
+          },
+          "plots/terrain": {
+            "checkpoint": "turn_2",
+            "path": "plots/4,6/terrain",
+            "getter": "Map.GetPlot(4,6):GetTerrainType() + matched DB registry",
+            "value": "TERRAIN_GRASS"
+          },
+          "plots/feature": {
+            "checkpoint": "after_choices",
+            "path": "plots/2,0/feature",
+            "getter": "Map.GetPlot(2,0):GetFeatureType() + matched DB registry",
+            "value": null
+          },
+          "plots/resource": {
+            "checkpoint": "after_choices",
+            "path": "plots/2,0/resource",
+            "getter": "Map.GetPlot(2,0):GetResourceType(0) + matched DB registry",
+            "value": null
+          },
+          "plots/improvement": {
+            "checkpoint": "after_choices",
+            "path": "plots/2,0/improvement",
+            "getter": "Map.GetPlot(2,0):GetRevealedImprovementType(0,false) + matched DB registry",
+            "value": null
+          }
+        }
+      }
+    ],
+    "file": {
+      "path": "host/work/r5/native-rules-decay/checks.json",
+      "sha256": "234988e93b561b8bcaf109ea73db56f0343f022dfd001be5cc28917365e83934",
+      "size": 8767
+    }
+  },
+  "constraints": {
+    "incident": {
+      "status": "VIOLATION",
+      "utc": "2026-10-09 10:52:28 to 10:53:16 UTC",
+      "command": "python -m unittest discover -s stand -p test_*.py",
+      "log": "host/work/r5/python-r04.log",
+      "details": [
+        "Automatic stand.test_stand.RealEngine discovery ran local x86 host without the process gate; other worktree civ5-runtime.exe processes were observed while an R5 civ5host.exe was active.",
+        "Historical test_inject_hang killed its own x86 host after 20.15 seconds: stand/runs/20261009-105241-init-1."
+      ],
+      "containment": "Moved own x86 host to host/work/r5/civ5host-held.exe without terminating it to prevent further ungated launches. No foreign process was stopped. This run is not hard-constraint-compliant evidence."
+    },
+    "game_client": "NEVER LAUNCHED",
+    "downloads": "NONE",
+    "push_merge": "NONE",
+    "tracked_size_limit": "Only git additions; ignored build/private run files intentionally exceed 1 MiB.",
+    "preserved": "Historical tests, fake_host.py, engine_policy.txt, pins, fixtures and reference bundles unchanged; no foreign process stopped.",
+    "vp_patch": {
+      "path": "host/vp_x64.patch",
+      "sha256": "3173db7f8d9db09a3ef4b900ba43827f984015c319164facb771eb9dbb59cc69",
+      "size": 10977
+    },
+    "vp_commits": [
+      "77be150",
+      "82b1b2a",
+      "4e1face",
+      "3ffb5fc",
+      "ba57b4b"
+    ]
+  },
+  "implementation_commits": [
+    "7d824b4 R-H1-05: pass exact occupied-tile refusal, continuation and verified save on real x64",
+    "70f9708 R-H1-04: qualify native policies, projects, processes, legal promotions and ranged combat",
+    "6005b44 R-H1-03: measure and verify retained progress through real queue replacement",
+    "cc9308d R-H1-02: compare 6799 real observation values with native getters",
+    "886f910 R-H1-01: qualify loaded save roundtrip and report quick combat; record event-choice blocker",
+    "5921eb7 R5 step 1: rebuild native profile and execute Rust guards; fix move Lua argument"
+  ],
+  "owner_acceptance": "NOT_ASSESSED",
+  "step1": {
+    "status": "PASS",
+    "commit": "5921eb7",
+    "full_build_logs": [
+      {
+        "path": "host/work/r5/build-initial.log",
+        "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+        "size": 314
+      },
+      {
+        "path": "host/work/r5/build-final.log",
+        "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+        "size": 314
+      }
+    ]
+  },
+  "build": {
+    "status": "PASS",
+    "full_compile_log": {
+      "path": "host/work/r5/build-ranged-final.log",
+      "sha256": "26b68f558fb4515ace367e11abadc94751f2cc0b7a213d4fab73059137f1b1ef",
+      "size": 823
+    },
+    "full_compile_commands": {
+      "path": "host/work/r5/build-ranged-full-compile.json",
+      "sha256": "2978e3e256c60e083e26ecd55e67fa03015769bee4b295ada789077ddf85e7f3",
+      "size": 466545
+    },
+    "final_command": "python host/build_x64.py --vp C:/Dev/_Personal/_Mods/civ5-vp-x64 --jobs 2 --reuse-vp",
+    "final_log": {
+      "path": "host/work/r5/build-ranged-relink.log",
+      "sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925",
+      "size": 39
+    },
+    "recipe": {
+      "path": "host/out/x64/build.json",
+      "sha256": "a83cb718372ac6728088a88277e10c149d78ba9d9c527fe0615b3de03b93e66d",
+      "size": 84458
+    },
+    "source_manifest": {
+      "path": "host/work/r5/final-source-manifest.json",
+      "sha256": "d7054aa0d1bcfca841c107dc2135465946c34335053b82b81b4dad2122ef53a8",
+      "size": 46451
+    },
+    "explanation": "All 173 VP TUs compiled in the full build; initial link was blocked by running read-only users of the old DLL. After clean close, --reuse-vp rebuilt host/common sources and successfully linked those VP objects.",
+    "patch_check": {
+      "status": "PASS",
+      "applies": true,
+      "current_r5_sources_equal": {
+        "CvGameCoreDLL_Expansion2/CvUnitCombat.cpp": true,
+        "CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp": true,
+        "CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h": true
+      }
+    }
+  },
+  "profiles": {
+    "host/out/x64": [
+      {
+        "path": "host/out/x64/civ5host64.exe",
+        "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+        "size": 823296
+      },
+      {
+        "path": "host/out/x64/CvGameCore_Expansion2.dll",
+        "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+        "size": 17254912
+      },
+      {
+        "path": "host/out/x64/r1_lua.dll",
+        "sha256": "833ef1c98af38c58706345f36da2678d3014e02325e882cdf7aa9fea85c5640a",
+        "size": 126464
+      },
+      {
+        "path": "host/out/x64/r1_sqlite.dll",
+        "sha256": "900cf8f235b37446c3293bb57d9faf0ce7517a29fa4d16979f18a39487efac0d",
+        "size": 477184
+      }
+    ],
+    "host/out/x64-decay": [
+      {
+        "path": "host/out/x64-decay/civ5host64.exe",
+        "sha256": "4182b36d276644f8abe006b9f1b27dbfc045087ce41a871a6307c23b4ec98d0d",
+        "size": 823296
+      },
+      {
+        "path": "host/out/x64-decay/CvGameCore_Expansion2.dll",
+        "sha256": "ed298a2b69d839aa3a565f8a9a83e8eb6a1bd49a7d080ee179c1f98ab9e86c9b",
+        "size": 17254912
+      },
+      {
+        "path": "host/out/x64-decay/r1_lua.dll",
+        "sha256": "307be94356ec7e5bb40fdc67fc2cec8efe1530172f523b255d293f4d400057c4",
+        "size": 126464
+      },
+      {
+        "path": "host/out/x64-decay/r1_sqlite.dll",
+        "sha256": "951d9a55850eb662d3fef87b8123cb7c83fd88144e3e20780b7c7d643cc9e079",
+        "size": 477184
+      }
+    ],
+    "host/out/x64-step5-base": [
+      {
+        "path": "host/out/x64-step5-base/civ5host64.exe",
+        "sha256": "6646293040cea214118775d041299b7e6d89b7b90b7d86a7bdb0a67b41d40260",
+        "size": 801792
+      },
+      {
+        "path": "host/out/x64-step5-base/CvGameCore_Expansion2.dll",
+        "sha256": "3117c8b409118266e8b65954ddfb4371f8cd69d463622772dbb6dcdc5537edc0",
+        "size": 17254912
+      },
+      {
+        "path": "host/out/x64-step5-base/r1_lua.dll",
+        "sha256": "6ef21fc42ad15ecee15fc3afdad1f9cd789a308e42ea0dd4514a14aed948f107",
+        "size": 126464
+      },
+      {
+        "path": "host/out/x64-step5-base/r1_sqlite.dll",
+        "sha256": "c0123c6bfca663dac4a4e64b23b270db2caa242d1e495060bbb5c2f3e8e93c2b",
+        "size": 477184
+      }
+    ],
+    "host/work/r5/industrial-probe-2/bin": [
+      {
+        "path": "host/work/r5/industrial-probe-2/bin/civ5host64.exe",
+        "sha256": "5a18cc9298583995683a55bab6b7783128604f9ed1759424fd189a9ac8e2e66e",
+        "size": 843264
+      },
+      {
+        "path": "host/work/r5/industrial-probe-2/bin/CvGameCore_Expansion2.dll",
+        "sha256": "b41f66d570f7d4dbf8dd05d918a5a6c64c43634c1184d4890cb3521b991bf1d2",
+        "size": 17254912
+      },
+      {
+        "path": "host/work/r5/industrial-probe-2/bin/r1_lua.dll",
+        "sha256": "46a14394593354eb0da060e7db96eac87cdb2344a711434356f155cdd14bf41d",
+        "size": 126464
+      },
+      {
+        "path": "host/work/r5/industrial-probe-2/bin/r1_sqlite.dll",
+        "sha256": "82ce0f3a4eca44d2b04c9e7ceedc46633849cb011e7f2179e52502aef050a7ed",
+        "size": 477184
+      }
+    ]
+  },
+  "current_runtime": {
+    "path": "runtime/target/debug/civ5-runtime.exe",
+    "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+    "size": 26271263
+  },
+  "failed_or_limited_attempts": [
+    {
+      "runs": [
+        "stand/bench/r5-austria-final-1",
+        "stand/bench/r5-austria-final-2"
+      ],
+      "reason": "Wrong default x86 DLL passed to x64 host; error 193, no engine initialized."
+    },
+    {
+      "runs": [
+        "stand/bench/r5-austria-qualified-1",
+        "stand/bench/r5-austria-qualified-2"
+      ],
+      "reason": "Full per-call trace mode exceeded the existing 600-second initialization deadline; runtime terminated its own x64 hosts. Not accepted as successful or clean-close runs."
+    },
+    {
+      "runs": [
+        "host/work/r5/actions-final"
+      ],
+      "reason": "Unsupported native diplomacy friendship request (state 28), turn 52."
+    },
+    {
+      "runs": [
+        "host/work/r5/industrial-actions-3"
+      ],
+      "reason": "Real Congress proposal blocker 20 at turn 253; no automatic proposal or game-option change."
+    },
+    {
+      "runs": [
+        "host/work/r5/advanced-promotion-final"
+      ],
+      "reason": "Unsupported localization capital article transformation, turn 41."
+    },
+    {
+      "runs": [
+        "host/work/r5/casimir-load-final"
+      ],
+      "reason": "Unrelated late legacy save Read.invalid_bool [3649,64]; no decoder relaxation."
+    },
+    {
+      "runs": [
+        "host/work/r5/ranged-promotion-explore"
+      ],
+      "reason": "Found wounded ranged attacker callback-slot interpretation bug; corrected with exact native semantics, unit test and real repeat."
+    },
+    {
+      "runs": [
+        "host/work/r5/ranged-promotion-qualified",
+        "host/work/r5/ranged-promotion-safe"
+      ],
+      "reason": "Real combat deaths prevented ranged-unit promotion; deaths verified and sessions cleanly saved. General promotion was subsequently qualified on the Pathfinder."
+    }
+  ]
+}

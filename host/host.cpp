@@ -444,6 +444,35 @@ struct Engine : EngineStubs {
     void InitGlobals() override { R1_ICV("engine.InitGlobals") ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { R1_ICV("engine.UninitGlobals") ++g.calls["engine.UninitGlobals"]; }
 
+    void recordArtEvent(const std::string& event) {
+        FILE* f = fopen((std::string(g.arg("out")) + "\\era_art.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write era artwork event"); return; }
+        int wrote = fprintf(f, "%s\n", event.c_str());
+        if (fclose(f) || wrote < 0) fail("era artwork event write failed");
+    }
+    void GameplayEraChanged(PlayerTypes playerID, EraTypes newEra) override { R1_ICV("engine.GameplayEraChanged")
+        // CvTeam::SetCurrentEra has already changed gameplay state; this callback maps artwork.
+        ICvPlayer1* player = playerID >= 0 && playerID < MAX_PLAYERS ? ctx->GetGame()->GetPlayer(playerID) : NULL;
+        if (!player) { fail("era callback player missing"); return; }
+        int observed = player->GetCurrentEra(); player->Destroy();
+        if (observed != newEra) { fail("era callback disagrees with native era"); return; }
+        ++g.calls["engine.GameplayEraChanged"];
+        recordArtEvent("{\"type\":\"era\",\"player\":" + num(playerID) + ",\"era\":" + num(newEra) + ",\"observed\":" + num(observed) + "}");
+    }
+    void GameplayBridgeChanged(bool bridge, unsigned char style) override { R1_ICV("engine.GameplayBridgeChanged")
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer(ctx->GetGame()->GetActivePlayer());
+        if (!player) { fail("bridge callback active player missing"); return; }
+        ICvTeam1* team = ctx->GetTeam(player->GetTeam()); player->Destroy();
+        Database::Results threshold;
+        if (!team || !db->Execute(threshold, "SELECT Value FROM Defines WHERE Name='LAST_BRIDGE_ART_ERA'") || !threshold.Step()) {
+            if (team) team->Destroy(); fail("bridge artwork metadata unavailable"); return;
+        }
+        bool observed = team->IsBridgeBuilding(); int expectedStyle = team->GetCurrentEra() >= threshold.GetInt(0); team->Destroy();
+        if (bridge != observed || style != expectedStyle) { fail("bridge callback disagrees with native state"); return; }
+        ++g.calls["engine.GameplayBridgeChanged"];
+        recordArtEvent(std::string("{\"type\":\"bridge\",\"bridge\":") + (bridge ? "true" : "false") + ",\"style\":" + num(style) + "}");
+    }
+
     static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage, lua_State* L) {
         player = -1; unitID = -1; damage = -1;
         ICvUnit1* unit = info->GetUnit(side);
@@ -933,7 +962,8 @@ static int runHost(int argc, char** argv) {
 #endif
     if (g.args.count("observe-players")) {
         std::string raw = g.arg("observe-players"), part;
-        if (mode != "new" || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game and a nonempty player list");
+        if ((mode != "new" && !(mode == "load" && !strcmp(g.arg("observation-version"), "2")))
+            || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game or load v2 and a nonempty player list");
         std::istringstream input(raw);
         while (std::getline(input, part, ',')) {
             if (part.empty() || part.size() > 2 || strspn(part.c_str(), "0123456789") != part.size()

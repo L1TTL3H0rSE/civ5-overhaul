@@ -28,7 +28,10 @@ struct TerminalReason {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Choices { research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+struct Choices { #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct PromotionChoices { unit: i64, promotions: Vec<String> }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct CityChoices { city: i64, buildings: Vec<String>, units: Vec<String>, projects: Vec<String>, processes: Vec<String> }
@@ -43,7 +46,32 @@ struct Viewer { player: i64, team: i64, can_issue_commands: bool }
 struct Map { width: i64, height: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Own { units: Vec<OwnUnit>, cities: Vec<OwnCity>, economy: Economy }
+struct Own {
+    units: Vec<OwnUnit>, cities: Vec<OwnCity>, economy: Economy,
+    #[serde(default)] details: Option<OwnDetails>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct OwnDetails { version: i64, player: i64, units: Vec<UnitOrders>, cities: Vec<CityDetails>, economy: DisplayEconomy }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct UnitOrders {
+    id: i64, activity: i64, automated: bool,
+    #[serde(deserialize_with = "nullable")] mission: Option<Mission>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Mission { #[serde(rename = "type")] kind: i64, data1: i64, data2: i64, flags: i64, push_turn: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CityDetails { id: i64, food100: i64, growth_threshold: i64, growth_turns: i64, yields: Vec<Yield> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Yield { #[serde(rename = "type")] kind: String, rate100: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct DisplayEconomy { treasury100: i64, gross_income100: i64, expenses: i64, net_income100: i64,
+    happiness: i64, unhappiness: i64, excess_happiness: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct OwnUnit {
@@ -60,10 +88,22 @@ struct Economy { version: i64, players: Vec<EconomyPlayer> }
 #[serde(deny_unknown_fields)]
 struct EconomyPlayer {
     id: i64, blocking_type: i64, policies: Policies, research: Research, known_techs: Vec<String>, cities: Vec<EconomyCity>,
+    #[serde(default)] research_bank: Option<Vec<StoredProgress>>,
+    #[serde(default)] project_counts: Option<Vec<ProjectCount>>,
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Policies { version: i64, culture100: i64, next_cost: i64, free: i64, owned: Vec<String>, branches: Vec<Branch> }
+struct ProjectCount { id: i64, #[serde(rename = "type")] symbol: String, count: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct StoredProgress { id: i64, #[serde(rename = "type")] symbol: String, progress100: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Policies { version: i64, culture100: i64, next_cost: i64, free: i64, owned: Vec<String>, branches: Vec<Branch>,
+    #[serde(default)] finishers: Option<Vec<Finisher>> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Finisher { #[serde(rename = "type")] symbol: String, policies: Vec<String> }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct Branch {
@@ -86,7 +126,8 @@ struct Production {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct EconomyCity { id: i64, owner: i64, x: i64, y: i64, production: Production, built_buildings: Vec<String> }
+struct EconomyCity { id: i64, owner: i64, x: i64, y: i64, production: Production, built_buildings: Vec<String>,
+    #[serde(default)] production_bank: Option<Vec<StoredProgress>> }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct Contact { player: i64, team: i64, at_war: bool }
@@ -98,7 +139,18 @@ struct Plot {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct CurrentPlot { plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool }
+struct CurrentPlot {
+    plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool,
+    #[serde(default)] symbols: Option<PlotSymbols>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct PlotSymbols {
+    terrain: String,
+    #[serde(deserialize_with = "nullable")] feature: Option<String>,
+    #[serde(deserialize_with = "nullable")] resource: Option<String>,
+    #[serde(deserialize_with = "nullable")] improvement: Option<String>,
+}
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct VisibleUnit {
@@ -114,6 +166,26 @@ struct VisibleCity {
 
 fn symbols(values: &[String], prefix: &str) -> bool {
     values.iter().all(|v| valid_symbol(v, prefix)) && values.iter().collect::<BTreeSet<_>>().len() == values.len()
+}
+
+fn validate_bank(bank: &[StoredProgress], prefixes: &[&str]) -> Result<()> {
+    let mut types = BTreeSet::new();
+    for row in bank {
+        if row.id < 0 || row.progress100 < 0 || !types.insert(&row.symbol)
+            || !prefixes.iter().any(|prefix| valid_symbol(&row.symbol, prefix)) {
+            return Err("invalid or duplicate retained progress".into());
+        }
+    }
+    Ok(())
+}
+
+fn bank_selection(bank: &[StoredProgress], id: i64, symbol: &Option<String>, amount: Option<i64>) -> Result<()> {
+    if let Some(symbol) = symbol {
+        if !bank.iter().any(|row| row.id == id && &row.symbol == symbol && Some(row.progress100) == amount) {
+            return Err("selected and retained progress disagree".into());
+        }
+    }
+    Ok(())
 }
 
 fn selection(id: i64, symbol: &Option<String>, progress: Option<i64>, cost: Option<i64>, prefix: &str) -> bool {
@@ -163,7 +235,24 @@ impl Observation {
         }
         let economy = &self.own.economy.players[0];
         let r = &economy.research;
+        if let Some(rows) = &economy.project_counts {
+            let mut ids = BTreeSet::new(); let mut types = BTreeSet::new();
+            if rows.iter().any(|r| r.id < 0 || r.count < 0 || !valid_symbol(&r.symbol, "PROJECT_") || !ids.insert(r.id) || !types.insert(&r.symbol)) {
+                return Err("invalid project completion counts".into());
+            }
+        }
+        if let Some(bank) = &economy.research_bank {
+            if self.version != 2 { return Err("retained progress requires v2".into()); }
+            validate_bank(bank, &["TECH_"])?;
+            bank_selection(bank, r.id, &r.kind, r.progress100)?;
+        }
         let policies = &economy.policies;
+        if let Some(rows) = &policies.finishers {
+            let mut types = BTreeSet::new();
+            if rows.iter().any(|r| !valid_symbol(&r.symbol, "POLICY_") || !types.insert(&r.symbol) || !symbols(&r.policies, "POLICY_")) {
+                return Err("invalid policy finisher metadata".into());
+            }
+        }
         if !selection(r.id, &r.kind, r.progress100, r.cost, "TECH_") || !symbols(&economy.known_techs, "TECH_")
             || policies.version != 1 || policies.culture100 < 0 || policies.next_cost < 0 || policies.free < 0
             || !symbols(&policies.owned, "POLICY_") {
@@ -179,8 +268,13 @@ impl Observation {
         }
         let mut economy_ids = BTreeSet::new();
         for c in &economy.cities {
+            if c.production_bank.is_some() != economy.research_bank.is_some() { return Err("incomplete retained progress".into()); }
+            if let Some(bank) = &c.production_bank {
+                validate_bank(bank, &["BUILDING_", "UNIT_", "PROJECT_", "PROCESS_"])?;
+                bank_selection(bank, c.production.id, &c.production.symbol, c.production.progress100)?;
+            }
             let p = &c.production;
-            let prefix = match p.kind.as_str() { "none" | "building" => "BUILDING_", "unit" => "UNIT_", _ => "" };
+            let prefix = match p.kind.as_str() { "none" | "building" => "BUILDING_", "unit" => "UNIT_", "project" => "PROJECT_", "process" => "PROCESS_", _ => "" };
             if c.owner != player || !economy_ids.insert(c.id)
                 || !self.own.cities.iter().any(|own| (own.id, own.x, own.y) == (c.id, c.x, c.y))
                 || prefix.is_empty() || (p.kind == "none") != (p.id == -1)
@@ -189,6 +283,25 @@ impl Observation {
             }
         }
         if economy_ids != city_ids { return Err("observation economy omits an own city".into()); }
+        if let Some(d) = &self.own.details {
+            if self.version != 2 || d.version != 1 || d.player != player
+                || d.units.len() != unit_ids.len() || d.units.iter().map(|u| u.id).collect::<BTreeSet<_>>() != unit_ids
+                || d.cities.len() != city_ids.len() || d.cities.iter().map(|c| c.id).collect::<BTreeSet<_>>() != city_ids {
+                return Err("own display details version/identity/roster mismatch".into());
+            }
+            for u in &d.units {
+                if u.activity < -1 || u.mission.as_ref().is_some_and(|m| m.kind < 0 || m.push_turn < 0 || m.push_turn > self.turn) {
+                    return Err("invalid own unit orders".into());
+                }
+            }
+            for c in &d.cities {
+                if c.food100 < 0 || c.growth_threshold <= 0 || c.yields.is_empty()
+                    || c.yields.iter().any(|y| !valid_symbol(&y.kind, "YIELD_"))
+                    || c.yields.iter().map(|y| &y.kind).collect::<BTreeSet<_>>().len() != c.yields.len() {
+                    return Err("invalid own city food/yields".into());
+                }
+            }
+        }
         if self.version == 2 {
             let terminal = self.terminal.as_ref().ok_or("v2 observation requires terminal")?;
             let r = &terminal.reason;
@@ -216,6 +329,10 @@ impl Observation {
                     return Err("invalid/duplicate observed city choices".into());
                 }
             }
+            if let Some(rows) = &choices.promotions {
+                if rows.len() != unit_ids.len() || rows.iter().map(|r| r.unit).collect::<BTreeSet<_>>() != unit_ids
+                    || rows.iter().any(|r| !symbols(&r.promotions, "PROMOTION_")) { return Err("invalid/foreign promotion choices".into()); }
+            }
             let required: BTreeSet<_> = mandatory.production.iter().copied().collect();
             if choice_cities != city_ids || required.len() != mandatory.production.len() || !required.is_subset(&city_ids) {
                 return Err("choices/mandatory contains foreign or missing city".into());
@@ -231,6 +348,17 @@ impl Observation {
                 if c.plot_type < 0 || c.terrain < 0 || c.feature < -1 || c.resource < -1
                     || (p.improvement == -1 && c.improvement_pillaged) || (p.route == -1 && c.route_pillaged) {
                     return Err("invalid currently visible plot".into());
+                }
+                if c.symbols.is_some() != self.own.details.is_some() {
+                    return Err("visible plot symbols and own details must use the same v2 extension".into());
+                }
+                if let Some(s) = &c.symbols {
+                    if !valid_symbol(&s.terrain, "TERRAIN_") ||
+                        [(c.feature, &s.feature, "FEATURE_"), (c.resource, &s.resource, "RESOURCE_"),
+                         (p.improvement, &s.improvement, "IMPROVEMENT_")].iter().any(|(id, name, prefix)|
+                            (*id == -1) != name.is_none() || name.as_ref().is_some_and(|s| !valid_symbol(s, prefix))) {
+                        return Err("visible plot symbol/type mismatch".into());
+                    }
                 }
             }
         }
@@ -261,13 +389,14 @@ impl Observation {
             || (!self.viewer.can_issue_commands && (action.kind != "checkpoint" || action.phase != "initial")) {
             return Err("observation does not authorize this player/turn command".into());
         }
-        if matches!(action.kind.as_str(), "move" | "production" | "train" | "build" | "attack") && !self.xy(action.x, action.y) {
+        if matches!(action.kind.as_str(), "move" | "production" | "train" | "project" | "process" | "build" | "attack" | "ranged_attack") && !self.xy(action.x, action.y) {
             return Err("observed action target is outside the map".into());
         }
         let economy = &self.own.economy.players[0];
-        if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || economy.research.id >= 0) {
+        if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || (economy.research.id >= 0 && economy.research_bank.is_none())) {
             return Err("observed research is already known or unfinished".into());
         }
+        if action.kind == "policy" && economy.policies.owned.contains(&action.symbol) { return Err("observed policy is already owned".into()); }
         if action.kind == "policy_branch" {
             let p = &economy.policies;
             let b = p.branches.iter().find(|b| b.kind == action.symbol).ok_or("observed policy branch is missing")?;
@@ -275,17 +404,17 @@ impl Observation {
                 return Err("observed policy branch is owned or unaffordable".into());
             }
         }
-        if matches!(action.kind.as_str(), "production" | "train") {
+        if matches!(action.kind.as_str(), "production" | "train" | "project" | "process") {
             let city = self.own.cities.iter().find(|c| (c.x, c.y) == (action.x, action.y)).ok_or("observed production city has no match")?;
             let economy = economy.cities.iter().find(|c| c.id == city.id).ok_or("observed city economy missing")?;
-            if economy.production.kind != "none" || (action.kind == "production" && economy.built_buildings.contains(&action.symbol)) {
+            if (economy.production.kind != "none" && economy.production_bank.is_none()) || (action.kind == "production" && economy.built_buildings.contains(&action.symbol)) {
                 return Err("observed production is unfinished or already built".into());
             }
             return Ok(Some(city.id));
         }
-        if matches!(action.kind.as_str(), "move" | "skip" | "found" | "build" | "attack" | "promote") {
+        if matches!(action.kind.as_str(), "move" | "skip" | "found" | "build" | "attack" | "ranged_attack" | "promote" | "promotion") {
             let unit = self.own.units.iter().find(|u| u.id == action.unit).ok_or("observed own unit is missing")?;
-            if matches!(action.kind.as_str(), "move" | "found" | "build" | "attack") && unit.moves <= 0 {
+            if matches!(action.kind.as_str(), "move" | "found" | "build" | "attack" | "ranged_attack") && unit.moves <= 0 {
                 return Err("observed unit has no movement".into());
             }
             match action.kind.as_str() {
@@ -297,13 +426,19 @@ impl Observation {
                         return Err("observed Worker must occupy a visible owned target".into());
                     }
                 }
-                "attack" => {
+                "attack" | "ranged_attack" => {
                     let (player, id) = attack_target(&action.symbol)?;
                     let mut targets = self.visible_units.iter().filter(|u| u.owner == Some(player) && u.id == id);
                     let target = targets.next().ok_or("attack target is not an identified visible unit")?;
                     if targets.next().is_some() || (target.x, target.y) != (action.x, action.y) || (unit.x, unit.y) == (target.x, target.y)
                         || !self.contacts.iter().any(|c| c.player == player && c.at_war) {
                         return Err("observed attack target/war is invalid or ambiguous".into());
+                    }
+                }
+                "promotion" => {
+                    let choices = self.choices.as_ref().and_then(|c| c.promotions.as_ref()).ok_or("legal promotion list missing")?;
+                    if !choices.iter().any(|row| row.unit == action.unit && row.promotions.contains(&action.symbol)) {
+                        return Err("promotion absent from real legal list".into());
                     }
                 }
                 "promote" if !supported_promotion(&action.symbol) || !unit.promotion_ready || unit.promotions.contains(&action.symbol) => {
@@ -320,9 +455,10 @@ pub fn players(args: &[String]) -> Result<Vec<i64>> {
     let flags: Vec<_> = args.iter().enumerate().filter(|(_, s)| s.starts_with("--observe-players")).collect();
     if flags.is_empty() { return Ok(Vec::new()); }
     if flags.len() != 1 || flags[0].1 != "--observe-players" { return Err("duplicate/invalid --observe-players option".into()); }
-    if args.windows(2).filter(|w| w[0] == "--mode" && w[1] == "new").count() != 1
+    let loaded_v2 = args.windows(2).filter(|w| w[0] == "--observation-version" && w[1] == "2").count() == 1;
+    if args.windows(2).filter(|w| w[0] == "--mode" && (w[1] == "new" || (w[1] == "load" && loaded_v2))).count() != 1
         || args.iter().filter(|a| *a == "--mode").count() != 1 {
-        return Err("player observations require --mode new".into());
+        return Err("player observations require --mode new, or load with explicit version 2".into());
     }
     let list = args.get(flags[0].0 + 1).ok_or("missing --observe-players value")?;
     let mut result = Vec::new();
