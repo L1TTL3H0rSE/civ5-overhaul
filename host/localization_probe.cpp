@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if (argc!=4 || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || strcmp(argv[4], "arguments"))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -35,6 +35,27 @@ int main(int argc, char** argv) {
     if (!Localization::Initialize(data,db,"Languages","en_US",false)) return 2;
     if (GetModuleHandleA("CvGameCore_Expansion2.dll")) return 4;
     std::ofstream out(argv[3],std::ios::binary);
+    if (argc == 5) {
+        const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "Rome", "Romans", "", "TXT_KEY_UNIT_WARRIOR", "TXT_KEY_CITYSTATE_CAPE_TOWN", "TXT_KEY_SPECIALIST_CITIZEN", "TXT_KEY_BUILDING_BARRACKS", "rome"};
+        const char* formats[] = {"{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+            "{1_Name}/{1_Name}", "< {1_Name} >", "{2_Name}:{1_Name}", "{1_Num:number} / {1_Num: plural 1?one; other?many;}", "{@1_CityName} is founded."};
+        for (int f=0; f<6; ++f) for (int i=0; i<(f==4?4:9); ++i) {
+            Localization::String text(formats[f]);
+            int numbers[] = {1,2,1000,-3};
+            bool pushed = f == 4 ? text.PushArgument(numbers[i]) : text.PushArgument(values[i]);
+            if (f == 3) pushed = text.PushArgument("second") && pushed;
+            size_t bytes=0;
+            const char* result=text.toUTF8(bytes);
+            out << "{\"format\":" << quote(formats[f]) << ",\"argument\":";
+            if (f==4) out << numbers[i]; else out << quote(values[i]);
+            out << ",\"pushed\":" << (pushed?"true":"false") << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
+            out.flush();
+        }
+#ifndef CIV5_HOST_X64
+        if (!Localization::Shutdown()) return 2;
+#endif
+        return out ? 0 : 3;
+    }
     const char* keys[]={"TXT_KEY_BUILD_TERRACE_FARM","TXT_KEY_IMPROVEMENT_TERRACE_FARM",
         "R1_UNDEFINED_KEY"};
     const char* literals[]={"before {TXT_KEY_IMPROVEMENT_TERRACE_FARM} after",

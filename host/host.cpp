@@ -894,27 +894,25 @@ static int runHost(int argc, char** argv) {
         g.args[argv[i] + 2] = argv[i + 1];
     }
 #ifdef CIV5_HOST_X64
-    // R1 stops at DoGameStarted. Reject R2/session/installed-game paths at the boundary.
-    if (strcmp(g.arg("mode"), "new") || strcmp(g.arg("fixture"), "tiny_map.lua"))
-        return usage("R1 requires --mode new --fixture tiny_map.lua");
-    const char* deferred[] = {"game", "save", "map", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players"};
-    for (size_t i = 0; i < sizeof deferred / sizeof *deferred; ++i)
-        if (g.args.count(deferred[i])) return usage("option is outside R1 initialization");
+    if (strcmp(g.arg("mode"), "new")) return usage("x64 currently requires --mode new; save import is not qualified");
     char executable[MAX_PATH];
     DWORD pathLength = GetModuleFileNameA(NULL, executable, MAX_PATH);
     if (!pathLength || pathLength >= MAX_PATH) return 3;
     std::string binary(executable), root = binary.substr(0, binary.find_last_of("\\/")) + "\\..\\..\\..";
-    if (!g.args.count("out")) g.args["out"] = root + "\\host\\work\\r1\\manual";
-    if (!CreateDirectoryA(g.arg("out"), NULL)) return usage("R1 output directory must be new and its parent must exist");
-    const char* databases[] = {"db", "text"};
-    const char* filenames[] = {"modded.db", "localization.db"};
-    for (int i = 0; i < 2; ++i) {
-        std::string source = g.arg(databases[i], (root + "\\host\\work\\" + filenames[i]).c_str());
-        std::string target = std::string(g.arg("out")) + "\\" + filenames[i];
-        if (!CopyFileA(source.c_str(), target.c_str(), TRUE)) return usage("cannot copy R1 private database");
-        g.args[databases[i]] = target;
+    if (g.args.count("fixture")) {
+        if (strcmp(g.arg("fixture"), "tiny_map.lua") || g.args.count("map")) return usage("--fixture supports tiny_map.lua and cannot accompany --map");
+        if (!g.args.count("out")) g.args["out"] = root + "\\host\\work\\r1\\manual";
+        if (!CreateDirectoryA(g.arg("out"), NULL)) return usage("fixture output directory must be new and its parent must exist");
+        const char* databases[] = {"db", "text"};
+        const char* filenames[] = {"modded.db", "localization.db"};
+        for (int i = 0; i < 2; ++i) {
+            std::string source = g.arg(databases[i], (root + "\\host\\work\\" + filenames[i]).c_str());
+            std::string target = std::string(g.arg("out")) + "\\" + filenames[i];
+            if (!CopyFileA(source.c_str(), target.c_str(), TRUE)) return usage("cannot copy private database");
+            g.args[databases[i]] = target;
+        }
+        g.args["map"] = root + "\\host\\fixtures\\tiny_map.lua";
     }
-    g.args["map"] = root + "\\host\\fixtures\\tiny_map.lua";
     if (!g.args.count("dll")) g.args["dll"] = binary.substr(0, binary.find_last_of("\\/")) + "\\CvGameCore_Expansion2.dll";
     std::string callJournal = std::string(g.arg("out")) + "\\calls.jsonl";
     if (!SetEnvironmentVariableA("CIV5_R1_JOURNAL", callJournal.c_str())) return 3;
@@ -1078,11 +1076,6 @@ static int runHost(int argc, char** argv) {
     if (go && mode == "new") { stageBegin("create"); go = stageEnd(createGame(ctx, engine, g.arg("map"), (unsigned)atoi(g.arg("seed", "12345")), err), err); }
 #ifdef CIV5_HOST_X64
     if (go) r1_call("host.DoGameStarted.completed");
-    // Do not enter R2 validation, snapshots, turns or shutdown services after the R1 boundary.
-    g.status = go ? "pass" : "fail";
-    writeResult();
-    TerminateProcess(GetCurrentProcess(), go ? 0 : 2);
-    __assume(0);
 #endif
     // Publish current readiness before the first action/snapshot. The exe refreshes this per frame;
     // snapshots and rejected requests must only read it. Auto-end-turn is disabled by this host.
@@ -1105,7 +1098,13 @@ static int runHost(int argc, char** argv) {
     // ---- teardown
     stageBegin("teardown");
     ctx->Uninit();
+#ifdef CIV5_HOST_X64
+    typedef bool (*ShutdownText)();
+    ShutdownText shutdownText = (ShutdownText)GetProcAddress(h, "?Shutdown@Localization@@YA_NXZ");
+    if (!shutdownText || !shutdownText()) { stageEnd(false, "Localization dictionary shutdown failed"); return 2; }
+#else
     Localization::Shutdown();
+#endif
     text.Close();
     db.Close();
     FreeLibrary(h);

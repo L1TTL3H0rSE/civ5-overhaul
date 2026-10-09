@@ -120,7 +120,32 @@ namespace Database { void R1Probe(int,double,void*,bool,int,float); }
 namespace FLua { namespace Details { void Error(const char*, ...); bool CCallWithErrorHandling(lua_State*, lua_CFunction, void*); } }
 static int protectedSuccess(lua_State* L) { ++*(int*)lua_touserdata(L, 1); lua_pushinteger(L, 41); lua_setglobal(L, "registered"); return 0; }
 static int protectedError(lua_State* L) { return luaL_error(L, "controlled protected error"); }
+struct CaptureStream : FDataStream {
+    std::vector<unsigned char> bytes; bool shortWrite;
+    CaptureStream() : shortWrite(false) {}
+    unsigned WriteIt(unsigned n, const void* p) override {
+        if (shortWrite) return 0;
+        const unsigned char* first = (const unsigned char*)p;
+        bytes.insert(bytes.end(), first, first + n); return n;
+    }
+    unsigned ReadIt(unsigned, void*) override { return 0; }
+    void Skip(unsigned) override {} void Rewind() override {}
+    bool AtEnd() const override { return true; } void FastFwd() override {}
+};
 int main(int argc, char** argv) {
+    if (argc > 1 && !strncmp(argv[1], "stream", 6)) {
+        if (FSerialization::toString(INT_MIN) != "-2147483648" || FSerialization::toString(INT_MAX) != "2147483647") return 73;
+        CaptureStream s;
+        if (!strcmp(argv[1], "stream_short")) s.shortWrite = true;
+        if (!strcmp(argv[1], "stream_endian")) s.SetDesiredEndianNess(FEndian::ENDIAN_BIG);
+        s << 0x12345678 << true << (UnitTypes)3 << std::string("a\\0b", 3);
+        const unsigned char expected[] = {0x78,0x56,0x34,0x12,1,3,0,0,0,3,0,0,0,97,0,98};
+        if (s.bytes.size() != sizeof expected || memcmp(&s.bytes[0], expected, sizeof expected)) return 67;
+        unsigned __int64 seed = 0x0102030405060708ULL;
+        s.bytes.clear(); s << seed << (unsigned)9 << (unsigned)10;
+        const unsigned char random[] = {8,7,6,5,4,3,2,1,9,0,0,0,10,0,0,0};
+        return s.bytes.size() != sizeof random || memcmp(&s.bytes[0], random, sizeof random) ? 68 : 0;
+    }
     GUID redirected;
     if (!redirectImport(GetModuleHandle(NULL), "ole32.dll", "CoCreateGuid", (void*)probeGuid)) return 63;
     if (CoCreateGuid(&redirected) != S_OK || redirected.Data1 != 42) return 64;
@@ -135,6 +160,10 @@ int main(int argc, char** argv) {
     if (argc > 2 && !strcmp(argv[1], "localization")) {
         Database::Connection db;
         if (!db.Open(argv[2], Database::OPEN_READONLY) || !Localization::Initialize(NULL, db, "Languages", "en_US", false)) return 40;
+        if (argc > 3 && !strcmp(argv[3], "shutdown")) {
+            if (!Localization::Shutdown() || Localization::Shutdown()) return 74;
+            Localization::Lookup("TXT_KEY_PROBE"); return 75;
+        }
         if (argc > 3) { return strcmp(Localization::Lookup(argv[3]).toUTF8(), argv[3]) ? 41 : 0; }
         Localization::String value = Localization::Lookup("TXT_KEY_PROBE");
         size_t bytes = 0;
@@ -147,6 +176,16 @@ int main(int argc, char** argv) {
         if (strcmp(Localization::Lookup("TXT_KEY_UNICODE").toUTF8(), "A\\xD0\\x96\\xF0\\x9F\\x98\\x80")) return 45;
         Localization::String reference = Localization::Lookup("TXT_KEY_REFERENCE");
         if (strcmp(reference.toUTF8(bytes), "Nested Actual text") || bytes != 18 || strcmp(reference.toUTF8(), "Nested Actual text")) return 50;
+        Localization::String formatted("{1_Name} {1_Name: plural 1?is; other?are;}: {2_Num:number}");
+        formatted.PushArgument("TXT_KEY_PLURAL"); formatted.PushArgument(-1000);
+        if (strcmp(formatted.toUTF8(), "Many are: -1,000")) return 69;
+        Localization::String copied(formatted);
+        formatted = "changed";
+        if (strcmp(copied.toUTF8(), "Many are: -1,000")) return 70;
+        Localization::String forms = Localization::Lookup("TXT_KEY_FORMS");
+        if (strcmp(forms.toUTF8(), "Laborer") || forms.GetPlurality() != 1) return 71;
+        Localization::String namedForm("{TXT_KEY_FORMS} {@1_Name}"); namedForm.PushArgument("rome");
+        if (strcmp(namedForm.toUTF8(), "Laborer rome")) return 72;
         return 0;
     }
     if (argc > 2 && !strcmp(argv[1], "database")) {
@@ -260,6 +299,9 @@ struct NativeArchiveOwner {'''))
                 out / 'r1_sqlite.lib', out / 'r1_varargs.obj', out / 'r1_closed_data.obj', out / 'CvGameCore_Expansion2-abort.obj',
                 out / 'r1_lua.lib'], check=True, capture_output=True)
             journal = work / 'calls.jsonl'
+            for mode, expected in [('stream', 0), ('stream_short', 78), ('stream_endian', 78)]:
+                check = subprocess.run([exe, mode], env=dict(env, CIV5_R1_JOURNAL=str(work / (mode + '.jsonl'))), capture_output=True, timeout=20)
+                self.assertEqual(check.returncode, expected, check.stderr)
             run = subprocess.run([exe], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 78, run.stderr)
             self.assertEqual((work / 'native.log').read_bytes(), b'value=7 text=written\n')
@@ -309,11 +351,12 @@ struct NativeArchiveOwner {'''))
             with closing(sqlite3.connect(database)) as connection:
                 connection.executescript("CREATE TABLE Languages(Type TEXT, TableName TEXT);"
                     "INSERT INTO Languages VALUES('en_US','wrong_table');"
-                    "CREATE TABLE Language_en_US(Tag TEXT, Text TEXT);"
-                    "INSERT INTO Language_en_US VALUES('TXT_KEY_PROBE','Actual text');"
-                    "INSERT INTO Language_en_US VALUES('TXT_KEY_EMPTY',''),('TXT_KEY_NULL',NULL),('TXT_KEY_UNICODE','AЖ😀');"
-                    "INSERT INTO Language_en_US VALUES('TXT_KEY_REFERENCE','Nested {TXT_KEY_PROBE}'),"
-                    "('TXT_KEY_UNSUPPORTED','{1_Num:number}'),('TXT_KEY_CYCLE','{TXT_KEY_CYCLE}');")
+                    "CREATE TABLE Language_en_US(Tag TEXT, Text TEXT, Plurality TEXT);"
+                    "INSERT INTO Language_en_US(Tag,Text) VALUES('TXT_KEY_PROBE','Actual text');"
+                    "INSERT INTO Language_en_US(Tag,Text) VALUES('TXT_KEY_EMPTY',''),('TXT_KEY_NULL',NULL),('TXT_KEY_UNICODE','AЖ😀');"
+                    "INSERT INTO Language_en_US(Tag,Text) VALUES('TXT_KEY_REFERENCE','Nested {TXT_KEY_PROBE}'),"
+                    "('TXT_KEY_UNSUPPORTED','{1_Num:number}'),('TXT_KEY_CYCLE','{TXT_KEY_CYCLE}');"
+                    "INSERT INTO Language_en_US VALUES('TXT_KEY_PLURAL','Many','2'),('TXT_KEY_FORMS','Laborer|Laborers','1|2');")
             journal = work / 'database.jsonl'
             run = subprocess.run([exe, 'database', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 0, run.stderr)
@@ -326,13 +369,16 @@ struct NativeArchiveOwner {'''))
             self.assertEqual(run.returncode, 0, run.stderr)
             records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
             self.assertIn(['TXT_KEY_EMPTY', ''], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.resolved'])
+            stopped = subprocess.run([exe, 'localization', database, 'shutdown'], env=dict(env, CIV5_R1_JOURNAL=str(work / 'shutdown.jsonl')), capture_output=True, timeout=20)
+            self.assertEqual(stopped.returncode, 78, stopped.stderr)
+            self.assertEqual(json.loads((work / 'shutdown.jsonl').read_text().splitlines()[-1])['symbol'], 'Localization::Lookup.arguments')
             for key in ['txt_key_probe', "' OR 1=1 --", 'TXT_KEY_NULL']:
                 run = subprocess.run([exe, 'localization', database, key], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
                 self.assertEqual(run.returncode, 78 if key == 'TXT_KEY_NULL' else 0, run.stderr)
                 records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
                 reason = 'null_text' if key == 'TXT_KEY_NULL' else 'missing_key_fallback'
                 self.assertIn([key], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.' + reason])
-            for key, reason in [('TXT_KEY_UNSUPPORTED', 'composition'), ('TXT_KEY_CYCLE', 'reference_depth')]:
+            for key, reason in [('TXT_KEY_UNSUPPORTED', 'argument'), ('TXT_KEY_CYCLE', 'reference_depth')]:
                 run = subprocess.run([exe, 'localization', database, key], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
                 self.assertEqual(run.returncode, 78, run.stderr)
                 records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]

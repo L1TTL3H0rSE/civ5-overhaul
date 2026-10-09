@@ -1,0 +1,911 @@
+{
+  "schema": 1,
+  "milestone": "R2 Localization argument adapter",
+  "status": "PASS",
+  "category": 2,
+  "consumer": "CvCity::doProduction / GetLocalizedText TXT_KEY_NOTIFICATION_NEW_CONSTRUCTION",
+  "scope": "en_US form 1: char* keys/literals, repeated/reordered arguments, empty strings, plural 1/other and integer number grouping; all other transforms refuse; first text form and explicit plurality metadata (including 1|2); measured @-prefixed positional references preserve lowercase input",
+  "library_only": true,
+  "runs": [
+    {
+      "arch": "x86",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 27844,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+            "-m32",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/Od",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/DEXTERNAL_PAUSING",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DNDEBUG",
+            "/DVPRELEASE_ERRORMSG",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLL_Expansion2",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvWorldBuilderMap/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLLUtil/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include/FireWorks",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/ThirdPartyLibs/Lua51/include",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x86",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x86-final\\probe.obj",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/lib/CvGameDatabaseWin32.lib",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/lib/CvLocalizationWin32.lib",
+            "/DELAYLOAD:CvGameDatabaseWin32Final Release.dll",
+            "/DELAYLOAD:CvLocalizationWin32Final Release.dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\clang.obj",
+            "kernel32.lib",
+            "delayimp.lib",
+            "msvcrt.lib",
+            "msvcprt.lib"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "0ea7de500e9e40b8fbefa69cacd0b69906c53115560dd4291de40e3a2d5002ce",
+      "files": {
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "58755d27ec4c5fa91045456dc0d5a32608542b2820229fbe98bf309c8daa87a2",
+        "probe.exe.manifest": "ba6f233ed5660c6cfbeca779d6a487a17fd4fc4bec02571794616337d9104ca3",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "47adccfc5ee9cc98a18fb2e8730c407cbafc50f423343e60ca368da7adc1003b",
+        "trace.jsonl": "abb18d455cce40d181f946059ba9939368fd3201b548cc747ffe6e030c18b6f6"
+      }
+    },
+    {
+      "arch": "x64",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 26260,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O1",
+            "/Ob2",
+            "/Zi",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/fp:precise",
+            "/DCIV5_HOST_X64",
+            "/DCIV5_DB_X64",
+            "/DCvGameDatabaseAPI=",
+            "/DCvLocalizationAPI=",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNDEBUG",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DVPRELEASE_ERRORMSG",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/D_USRDLL",
+            "/DEXTERNAL_PAUSING",
+            "/DCVGAMECOREDLL_EXPORTS",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/D_WINDLL",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvWorldBuilderMap\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLLUtil\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvLocalization\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameDatabase\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include\\FireWorks",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\ThirdPartyLibs\\Lua51\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host",
+            "-Wno-invalid-offsetof",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-comment",
+            "-Wno-enum-constexpr-conversion",
+            "-Wno-c++11-narrowing",
+            "-Wno-overloaded-virtual",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-arguments-x64\\probe.obj",
+            "/NODEFAULTLIB:libcmt.lib",
+            "/NODEFAULTLIB:libcpmt.lib",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7/lib/amd64",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0/Lib/x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_closed_data.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\db_x64.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_sqlite.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_journal.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\CvGameCore_Expansion2-abort.obj",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\host-amd64.manifest"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "0ea7de500e9e40b8fbefa69cacd0b69906c53115560dd4291de40e3a2d5002ce",
+      "files": {
+        "calls.jsonl": "b0883f3f9969924b0fa1e366fc7d0785acca78e8a546b9f5d854ceef696b089b",
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "17a4f01f68834bf1e9ce4e2365ef2803873d72df6fc5ea8d2f1684a90a27684b",
+        "probe.lib": "2fefa66c19907ae9c685e9656cf6bc303c1a345c6edb1610b08a7cd75dd2ac9d",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "981c995ef5901ef3f9e1fcfe943fb9fd3122fcaf50fada8956b000260687f7a5",
+        "trace.jsonl": "abb18d455cce40d181f946059ba9939368fd3201b548cc747ffe6e030c18b6f6"
+      }
+    },
+    {
+      "arch": "x86",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 19876,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+            "-m32",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/Od",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/DEXTERNAL_PAUSING",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DNDEBUG",
+            "/DVPRELEASE_ERRORMSG",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLL_Expansion2",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvWorldBuilderMap/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLLUtil/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include/FireWorks",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/ThirdPartyLibs/Lua51/include",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x86",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x86\\probe.obj",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/lib/CvGameDatabaseWin32.lib",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/lib/CvLocalizationWin32.lib",
+            "/DELAYLOAD:CvGameDatabaseWin32Final Release.dll",
+            "/DELAYLOAD:CvLocalizationWin32Final Release.dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\clang.obj",
+            "kernel32.lib",
+            "delayimp.lib",
+            "msvcrt.lib",
+            "msvcprt.lib"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "548c8168ef9162527eeb9c8f6b6f911d2d9bcc2e98291b7e1abd05ba3e261f3b",
+      "files": {
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "e0272e273ee4a8f031a7ea7fe6fe68c0c3b72ef1968e692391f1ecc3df2a8d05",
+        "probe.exe.manifest": "ba6f233ed5660c6cfbeca779d6a487a17fd4fc4bec02571794616337d9104ca3",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "6d2cc93e3266ae438750563b55e1fa7f27258c598749b0898a0f2ef2023f4d19",
+        "trace.jsonl": "85a7d833234253a0a94cbcf279dcdb85be3811765d1e30d9931ba431bd57ee21"
+      }
+    },
+    {
+      "arch": "x64",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 30948,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O1",
+            "/Ob2",
+            "/Zi",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/fp:precise",
+            "/DCIV5_HOST_X64",
+            "/DCIV5_DB_X64",
+            "/DCvGameDatabaseAPI=",
+            "/DCvLocalizationAPI=",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNDEBUG",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DVPRELEASE_ERRORMSG",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/D_USRDLL",
+            "/DEXTERNAL_PAUSING",
+            "/DCVGAMECOREDLL_EXPORTS",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/D_WINDLL",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvWorldBuilderMap\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLLUtil\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvLocalization\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameDatabase\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include\\FireWorks",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\ThirdPartyLibs\\Lua51\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host",
+            "-Wno-invalid-offsetof",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-comment",
+            "-Wno-enum-constexpr-conversion",
+            "-Wno-c++11-narrowing",
+            "-Wno-overloaded-virtual",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-forms-x64\\probe.obj",
+            "/NODEFAULTLIB:libcmt.lib",
+            "/NODEFAULTLIB:libcpmt.lib",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7/lib/amd64",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0/Lib/x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_closed_data.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\db_x64.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_sqlite.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_journal.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\CvGameCore_Expansion2-abort.obj",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\host-amd64.manifest"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "548c8168ef9162527eeb9c8f6b6f911d2d9bcc2e98291b7e1abd05ba3e261f3b",
+      "files": {
+        "calls.jsonl": "a873b3968df8e60ba5976612cf7b690ca8b92e7b74cb5d45ab718c5507317036",
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "8e78a4e7f238d623bb3b60f59c200f8087f5e1d3c5a926bf344daecaaa885fce",
+        "probe.lib": "2fefa66c19907ae9c685e9656cf6bc303c1a345c6edb1610b08a7cd75dd2ac9d",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "e2923206110d72d94c2fa75571b5ae954fa86ca96e9c1e6e17564cc0d8035572",
+        "trace.jsonl": "85a7d833234253a0a94cbcf279dcdb85be3811765d1e30d9931ba431bd57ee21"
+      }
+    },
+    {
+      "arch": "x86",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 19584,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+            "-m32",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/Od",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/DEXTERNAL_PAUSING",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DNDEBUG",
+            "/DVPRELEASE_ERRORMSG",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLL_Expansion2",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvWorldBuilderMap/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLLUtil/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include/FireWorks",
+            "/IC:/Dev/_Personal/_Mods/civ5/vp-src/ThirdPartyLibs/Lua51/include",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x86",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-lower-x86\\probe.obj",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/lib/CvGameDatabaseWin32.lib",
+            "C:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/lib/CvLocalizationWin32.lib",
+            "/DELAYLOAD:CvGameDatabaseWin32Final Release.dll",
+            "/DELAYLOAD:CvLocalizationWin32Final Release.dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\clang.obj",
+            "kernel32.lib",
+            "delayimp.lib",
+            "msvcrt.lib",
+            "msvcprt.lib"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "9cb64810577f76659d2ddd72101b3931098fa5cfab3fc62b12d84cb097e901ba",
+      "files": {
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "627fe29bee2caea6496068d6a845f06ee91eb5a1880a880bcbfbef72e1063d6d",
+        "probe.exe.manifest": "ba6f233ed5660c6cfbeca779d6a487a17fd4fc4bec02571794616337d9104ca3",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "2a86cfb8ac83a680048c648832d931bb993c58cf067591768c9b6b44cd73280f",
+        "trace.jsonl": "09312246332d48d83a413f97f5ae0d1aac93ffa9ba56204dd258b073487d64cf"
+      }
+    },
+    {
+      "arch": "x64",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\probe.exe",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\trace.jsonl",
+        "arguments"
+      ],
+      "pid": 29012,
+      "exit": 0,
+      "commands": [
+        {
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O1",
+            "/Ob2",
+            "/Zi",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/fp:precise",
+            "/DCIV5_HOST_X64",
+            "/DCIV5_DB_X64",
+            "/DCvGameDatabaseAPI=",
+            "/DCvLocalizationAPI=",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNDEBUG",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DVPRELEASE_ERRORMSG",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/D_USRDLL",
+            "/DEXTERNAL_PAUSING",
+            "/DCVGAMECOREDLL_EXPORTS",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/D_WINDLL",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvWorldBuilderMap\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLLUtil\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvLocalization\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameDatabase\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include\\FireWorks",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\ThirdPartyLibs\\Lua51\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host",
+            "-Wno-invalid-offsetof",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-comment",
+            "-Wno-enum-constexpr-conversion",
+            "-Wno-c++11-narrowing",
+            "-Wno-overloaded-virtual",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\localization_probe.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\probe.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r2\\localization-at-x64\\probe.obj",
+            "/NODEFAULTLIB:libcmt.lib",
+            "/NODEFAULTLIB:libcpmt.lib",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7/lib/amd64",
+            "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0/Lib/x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_closed_data.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\db_x64.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_sqlite.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\r1_journal.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\CvGameCore_Expansion2-abort.obj",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\host-amd64.manifest"
+          ],
+          "exit": 0
+        }
+      ],
+      "library_only": true,
+      "source_sha256": "9cb64810577f76659d2ddd72101b3931098fa5cfab3fc62b12d84cb097e901ba",
+      "files": {
+        "calls.jsonl": "a9cfdf6b50d2806a175e5fc0665754ba8c1340aa5dbfe08db88800e300ee640e",
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "probe.exe": "934e7558e8dacc768259aa80aa939a1334f2bc08bdee9349ec641591f8768d32",
+        "probe.lib": "2fefa66c19907ae9c685e9656cf6bc303c1a345c6edb1610b08a7cd75dd2ac9d",
+        "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe.obj": "2bcd3f57c45e6e272817d616f27a3a73affe274d09729586011a2741c3f8cf1f",
+        "trace.jsonl": "09312246332d48d83a413f97f5ae0d1aac93ffa9ba56204dd258b073487d64cf"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "pushed": true,
+      "text": "Rome is ready for a new construction project.",
+      "bytes": 45
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "Rome",
+      "pushed": true,
+      "text": "Rome is ready for a new construction project.",
+      "bytes": 45
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "Romans",
+      "pushed": true,
+      "text": "Romans is ready for a new construction project.",
+      "bytes": 47
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "",
+      "pushed": true,
+      "text": " are ready for a new construction project.",
+      "bytes": 42
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "TXT_KEY_UNIT_WARRIOR",
+      "pushed": true,
+      "text": "Warrior is ready for a new construction project.",
+      "bytes": 48
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+      "pushed": true,
+      "text": "Cape Town is ready for a new construction project.",
+      "bytes": 50
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+      "pushed": true,
+      "text": "Laborer is ready for a new construction project.",
+      "bytes": 48
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "TXT_KEY_BUILDING_BARRACKS",
+      "pushed": true,
+      "text": "Barracks are ready for a new construction project.",
+      "bytes": 50
+    },
+    {
+      "format": "{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
+      "argument": "rome",
+      "pushed": true,
+      "text": "rome is ready for a new construction project.",
+      "bytes": 45
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "pushed": true,
+      "text": "Rome/Rome",
+      "bytes": 9
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "Rome",
+      "pushed": true,
+      "text": "Rome/Rome",
+      "bytes": 9
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "Romans",
+      "pushed": true,
+      "text": "Romans/Romans",
+      "bytes": 13
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "",
+      "pushed": true,
+      "text": "/",
+      "bytes": 1
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "TXT_KEY_UNIT_WARRIOR",
+      "pushed": true,
+      "text": "Warrior/Warrior",
+      "bytes": 15
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+      "pushed": true,
+      "text": "Cape Town/Cape Town",
+      "bytes": 19
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+      "pushed": true,
+      "text": "Laborer/Laborer",
+      "bytes": 15
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "TXT_KEY_BUILDING_BARRACKS",
+      "pushed": true,
+      "text": "Barracks/Barracks",
+      "bytes": 17
+    },
+    {
+      "format": "{1_Name}/{1_Name}",
+      "argument": "rome",
+      "pushed": true,
+      "text": "rome/rome",
+      "bytes": 9
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "pushed": true,
+      "text": "< Rome >",
+      "bytes": 8
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "Rome",
+      "pushed": true,
+      "text": "< Rome >",
+      "bytes": 8
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "Romans",
+      "pushed": true,
+      "text": "< Romans >",
+      "bytes": 10
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "",
+      "pushed": true,
+      "text": "<  >",
+      "bytes": 4
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "TXT_KEY_UNIT_WARRIOR",
+      "pushed": true,
+      "text": "< Warrior >",
+      "bytes": 11
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+      "pushed": true,
+      "text": "< Cape Town >",
+      "bytes": 13
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+      "pushed": true,
+      "text": "< Laborer >",
+      "bytes": 11
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "TXT_KEY_BUILDING_BARRACKS",
+      "pushed": true,
+      "text": "< Barracks >",
+      "bytes": 12
+    },
+    {
+      "format": "< {1_Name} >",
+      "argument": "rome",
+      "pushed": true,
+      "text": "< rome >",
+      "bytes": 8
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "pushed": true,
+      "text": "second:Rome",
+      "bytes": 11
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "Rome",
+      "pushed": true,
+      "text": "second:Rome",
+      "bytes": 11
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "Romans",
+      "pushed": true,
+      "text": "second:Romans",
+      "bytes": 13
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "",
+      "pushed": true,
+      "text": "second:",
+      "bytes": 7
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "TXT_KEY_UNIT_WARRIOR",
+      "pushed": true,
+      "text": "second:Warrior",
+      "bytes": 14
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+      "pushed": true,
+      "text": "second:Cape Town",
+      "bytes": 16
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+      "pushed": true,
+      "text": "second:Laborer",
+      "bytes": 14
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "TXT_KEY_BUILDING_BARRACKS",
+      "pushed": true,
+      "text": "second:Barracks",
+      "bytes": 15
+    },
+    {
+      "format": "{2_Name}:{1_Name}",
+      "argument": "rome",
+      "pushed": true,
+      "text": "second:rome",
+      "bytes": 11
+    },
+    {
+      "format": "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+      "argument": 1,
+      "pushed": true,
+      "text": "1 / one",
+      "bytes": 7
+    },
+    {
+      "format": "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+      "argument": 2,
+      "pushed": true,
+      "text": "2 / many",
+      "bytes": 8
+    },
+    {
+      "format": "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+      "argument": 1000,
+      "pushed": true,
+      "text": "1,000 / many",
+      "bytes": 12
+    },
+    {
+      "format": "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+      "argument": -3,
+      "pushed": true,
+      "text": "-3 / many",
+      "bytes": 9
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "pushed": true,
+      "text": "Rome is founded.",
+      "bytes": 16
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "Rome",
+      "pushed": true,
+      "text": "Rome is founded.",
+      "bytes": 16
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "Romans",
+      "pushed": true,
+      "text": "Romans is founded.",
+      "bytes": 18
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "",
+      "pushed": true,
+      "text": " is founded.",
+      "bytes": 12
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "TXT_KEY_UNIT_WARRIOR",
+      "pushed": true,
+      "text": "Warrior is founded.",
+      "bytes": 19
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+      "pushed": true,
+      "text": "Cape Town is founded.",
+      "bytes": 21
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+      "pushed": true,
+      "text": "Laborer is founded.",
+      "bytes": 19
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "TXT_KEY_BUILDING_BARRACKS",
+      "pushed": true,
+      "text": "Barracks is founded.",
+      "bytes": 20
+    },
+    {
+      "format": "{@1_CityName} is founded.",
+      "argument": "rome",
+      "pushed": true,
+      "text": "rome is founded.",
+      "bytes": 16
+    }
+  ],
+  "identical_traces": true,
+  "native_check": "host/work/r2/stream-localization-at-native.log",
+  "initial_probe_shutdown_crash": "host/work/r2/localization-arguments-x86/record.json"
+}

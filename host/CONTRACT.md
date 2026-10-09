@@ -1,6 +1,6 @@
 # Headless host: run contract
 
-## R1 AMD64 initialization (separate from the x86 contract below)
+## AMD64 new-game host (R1/R2, separate from the x86 binary below)
 
 Manual build, with a separate source tree containing `host/vp_x64.patch`:
 
@@ -8,12 +8,15 @@ Manual build, with a separate source tree containing `host/vp_x64.patch`:
     $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
     python host/build.py --target AMD64 --vp C:\Dev\_Personal\_Mods\civ5-vp-x64 --jobs 4
     $env:CIV5_R1_JOURNAL_SUMMARY='1'
-    host/out/x64/civ5host64.exe --mode new --fixture tiny_map.lua --out <new-directory>
+    host/out/x64/civ5host64.exe --mode new --fixture tiny_map.lua --out <new-directory> --command move --turns 1
 
 The output's parent must exist. The host copies both private databases from `host/work/` into the
-new run directory. `--db`, `--text` and `--dll` can select explicit inputs. No installed-game path or
-Firaxis library is used. R1 rejects load, turns, session and action options and stops at DoGameStarted
-or the first refusal. The unchanged first-argument `--db-read` / `--db-bind` controls use the same source-built
+new run directory. `--db`, `--text` and `--dll` can select explicit inputs. Alternatively, the stand's
+`--map <private-copy> --db <private-copy> --text <private-copy> --out <prepared-directory>` form uses
+the shared batch/actions/session implementation below, including snapshots and teardown. `--fixture`
+and `--map` are mutually exclusive. Only `--mode new` is enabled in R2; save import still refuses.
+No installed-game path or Firaxis library is used; the common `--game` option is ignored on AMD64.
+The unchanged first-argument `--db-read` / `--db-bind` controls use the same source-built
 r1_sqlite.dll shared by the host and VP; their required `--game` argument is ignored in this target.
 Host and VP also share r1_lua.dll and the AMD64 VC90 /MD CRT (already installed on this machine).
 All VP objects must be rebuilt when changing CRT linkage; `--reuse-vp` is only for unchanged build inputs.
@@ -30,16 +33,26 @@ Current R1, iteration 4: DONE through DoGameStarted on tiny_map.lua, exit 0, wit
 fresh-process summary journals. Mandate §0.9 permits isolated x64 runs during the owner's game;
 the x86 engine restriction remains. Missing named Database getters follow the measured x86 contract:
 case-sensitive names, numeric zero/false/NULL with error 25; lookup-only operations preserve the
-previous error. Every missing-column read is journaled. Localization supports measured form-1 named
-references; numeric arguments, other forms and unobserved closed methods still refuse. WorldBuilder
-maps remain excluded with explicit refusal. R2 turns and saved-game import are not qualified.
+previous error. Every missing-column read is journaled. R2 adds measured form-1 named and positional
+Localization references (including `@`), text/int arguments, English integer number formatting and
+`plural 1/other`; explicit text plurality and the first `|`-separated form are retained. Other forms
+and transforms still refuse. The paired library corpus is in `stand/evidence/r2-localization-arguments.json`.
+WorldBuilder maps remain excluded with explicit refusal. Current gameplay qualification and every
+remaining blocker are recorded in `stand/evidence/r2-x64-play.json`; R1 alone qualified initialization.
 
-Summary mode groups argumentless Database, FLua and FCRC calls into counts and ordered FNV fingerprints;
+Summary mode groups argumentless Database, FLua, FDataStream and FCRC calls into counts and ordered FNV fingerprints;
 arguments, missing columns, Localization keys/results, ICv/host events and refusals stay individual.
 Unset CIV5_R1_JOURNAL_SUMMARY for the full journal, which remains the default. Summary byte identity
 does not claim cryptographic identity of an unmaterialized full trace. See [REPORT.md](REPORT.md) and
 [evidence](../stand/evidence/r1-x64-init.json) for current binaries, measurements and remaining abort-only
 symbols. The complete x86 contract follows.
+
+R2 compares the unchanged `stand/pins.py` semantic `PATHS` and callback `JOURNALS` to x86 pins.
+The original scenario's x86 DLL hash remains a reference identity; each x64 run records its actual
+AMD64 DLL/host hashes separately. This cross-architecture check does not re-pin or claim original-client
+conformance. Native `size_t` and object layout change raw serialized hashes, which are outside this
+gate. `r2_stream.h` implements the snapshot's actual scalar/string/enum writes with short-write and
+endianness refusal; this is not a new save-format or legacy-import qualification.
 
 One run = one process of `civ5host.exe` on private copies of its inputs, writing everything into `--out`.
 

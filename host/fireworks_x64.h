@@ -11,6 +11,14 @@
 #include <climits>
 #include <malloc.h>
 #include "CvStringUtils.h"
+#include "r2_stream.h"
+
+// CvGame::setGameTurn uses this only to print the actual new turn in its debug log.
+std::string FSerialization::toString(const int& value) {
+    char text[32]; sprintf(text, "%d", value);
+    r1_call("FSerialization::toString.int", text);
+    return text;
+}
 
 // FMemHooks/FDefNew pair these operations; CvAStar needs real 64-byte-aligned node storage.
 void* FireMallocAlignedNoTracking(size_t size, size_t alignment, const char*, int line) {
