@@ -1,0 +1,690 @@
+{
+  "s1_settler": {
+    "decision": {
+      "kind": "unit",
+      "unit": 1001
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s1_settler.lua"
+  },
+  "s2_explorer": {
+    "decision": {
+      "kind": "unit",
+      "unit": 1003
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s2_explorer.lua"
+  },
+  "s3_barbarian": {
+    "decision": {
+      "kind": "unit",
+      "unit": 1003
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s3_barbarian.lua"
+  },
+  "s4_worker": {
+    "decision": {
+      "kind": "unit",
+      "unit_type": "UNIT_WORKER"
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s4_worker.lua"
+  },
+  "s5_production": {
+    "decision": {
+      "kind": "production",
+      "city": 1007,
+      "choices": [
+        "UNIT_SETTLER",
+        "UNIT_WORKER",
+        "UNIT_WARRIOR",
+        "BUILDING_GRANARY"
+      ]
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_MINING"
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s5_production.lua",
+    "skip": "VP CITY_MIN_SIZE_FOR_SETTLERS=4; CvCity::canTrain rejects UNIT_SETTLER at requested population 3. No DB/rule change permitted."
+  },
+  "s6_unhappiness": {
+    "decision": {
+      "kind": "production",
+      "city": 1007
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_MINING"
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s6_unhappiness.lua"
+  },
+  "s7_war": {
+    "decision": {
+      "kind": "unit",
+      "unit": 1002
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "move",
+          "unit": 1002,
+          "params": {
+            "x": 3,
+            "y": 3
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s7_war.lua"
+  },
+  "s8_policy": {
+    "decision": {
+      "kind": "policy",
+      "min_choices": 2
+    },
+    "commands": [
+      {
+        "turn": 0,
+        "command": {
+          "type": "found",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "research",
+          "unit": -1,
+          "params": {
+            "tech": "TECH_POTTERY"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "production",
+          "unit": -1,
+          "params": {
+            "x": 3,
+            "y": 3,
+            "building": "BUILDING_MONUMENT"
+          }
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      }
+    ],
+    "fixture": "host/fixtures/b4_s8_policy.lua"
+  },
+  "m2_research": {
+    "fixture": "host/fixtures/tiny_map.lua",
+    "decision": {
+      "kind": "research",
+      "min_choices": 5
+    },
+    "stdin": [
+      "select 1001",
+      "found",
+      "research TECH_POTTERY",
+      "production 1007 BUILDING_MONUMENT",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "research TECH_MINING",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "production 1007 BUILDING_GRANARY",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "save"
+    ]
+  }
+}

@@ -1,1 +1,2 @@
 host/fixtures/*.lua -text
+stand/bench/states/** -text
