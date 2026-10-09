@@ -1,3 +1,5 @@
+# Handoff, 10 октября (R1–R9, V1–V3, U1–U2, B2–B5, A1–A3 слиты; R8 слита как PARTIAL; CL0 идёт; установлена DLL V1+V2+V3 `4e861bb0…`)
+
 **V3 — DONE, 9 October, `codex/V3`: verified V1+V2+V3 x86 installation candidate, not installed.**
 Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll`; SHA256 `4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37`.
 VP `8b854145820fb2317dd708da78350f06d9eb37dd` adds only the R9 unit-name getter fix to V2: `.c_str()` of the live table entry or NULL.
@@ -36,8 +38,6 @@ astra загрузился с audit PASS, но без единственного
 guards/pins/исходные fixtures не менялись; моделей, игры, x86, push/merge не было.
 Таблица, SHA256 и команды: [states README](stand/bench/states/README.md),
 [evidence](stand/evidence/b4-states.json); статус: `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B4/impl-status.md`.
-
-# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V2 — проверенный кандидат, установка решается владельцем)
 
 **V2 — DONE, 9 октября, `codex/V2`, кандидат V1+V2 не установлен.**
 `C:/Dev/_Personal/_Mods/civ5-v2/host/out/v2/CvGameCore_Expansion2.dll` (I386, 43 civs), SHA256
