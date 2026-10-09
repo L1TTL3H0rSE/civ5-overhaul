@@ -12,6 +12,7 @@
 #include <malloc.h>
 #include "CvStringUtils.h"
 #include "r2_stream.h"
+#include "r2_file.h"
 
 // CvGame::setGameTurn uses this only to print the actual new turn in its debug log.
 std::string FSerialization::toString(const int& value) {

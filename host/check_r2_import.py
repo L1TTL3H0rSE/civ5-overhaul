@@ -12,6 +12,7 @@ import r1_stubs
 SOURCE = r'''
 #include "save.cpp"
 #include "r2_stream.h"
+#include "r2_file.h"
 #include <FireWorks/FStlContainerSerialization.h>
 std::string g_logDir;
 extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
@@ -32,6 +33,20 @@ int main(int argc, char** argv) {
     std::vector<unsigned char> bytes(literal, literal + sizeof literal);
     SaveStream stream(bytes);
     const char* mode = argc > 1 ? argv[1] : "valid";
+    if (!strncmp(mode, "cache_", 6)) {
+        wchar_t journal[32768]; GetEnvironmentVariableW(L"CIV5_R1_JOURNAL", journal, 32768);
+        std::wstring path(journal); path = path.substr(0,path.find_last_of(L"\\/")+1);
+        path += !strcmp(mode,"cache_escape") ? L"..\\Civ5SavedGameDatabase.db" : L"Civ5SavedGameDatabase.db";
+        FIFile* file = FIFileSystem::GetInstance().Create(path.c_str(), !strcmp(mode,"cache_mode") ? FIFile::modeRead : FIFile::modeWrite);
+        const unsigned char content[] = {83,81,76,105,116,101,0,1,255};
+        if (!file || file->Write(content,sizeof content)!=sizeof content || file->Close()!=FILE_OK) return 17;
+        if (!strcmp(mode,"cache_closed")) { file->Write(content,1); return 18; }
+        delete file;
+        FILE* input = _wfopen(path.c_str(),L"rb"); unsigned char actual[sizeof content+1];
+        if (!input) return 19;
+        size_t bytesRead=fread(actual,1,sizeof actual,input); fclose(input);
+        return bytesRead!=sizeof content || memcmp(content,actual,sizeof content) ? 20 : 0;
+    }
     if (!strcmp(mode, "enum_widths")) {
         const unsigned char saved[] = {0xff,3,1,0,0,0}; bytes.assign(saved,saved+sizeof saved);
         GameTypes absent, email; GameMapTypes map;
@@ -96,7 +111,7 @@ def main():
     env = dict(os.environ, INCLUDE=str(sdk/'Include')+';'+str(vc/'include'))
     results = []
     with tempfile.TemporaryDirectory(dir=Path(build.HERE)/'work/r2') as temporary:
-        work = Path(temporary)
+        work = Path(temporary)/'probe'; work.mkdir()
         source = work/'probe.cpp'; source.write_text(SOURCE)
         command = [str(source) if x.endswith('host\\save.cpp') else '/Fo'+str(work/'probe.obj') if x.startswith('/Fo') else x for x in recipe]
         subprocess.run(command,env=env,capture_output=True,check=True)
@@ -110,13 +125,14 @@ def main():
             r1_stubs.generate(r1_stubs.unresolved(result.stdout+result.stderr),assembly)
             subprocess.run([tc/'llvm19/bin/clang.exe','-target','x86_64-pc-windows-msvc','-c',assembly,'-o',work/'abort.obj'],capture_output=True,check=True)
             subprocess.run(link+[work/'abort.obj'],env=env,capture_output=True,check=True)
-        for mode in ('valid','container32','enum_widths','short','length','endian','bool','seek','skip','write'):
+        for mode in ('valid','container32','enum_widths','cache_valid','cache_escape','cache_mode','cache_closed','short','length','endian','bool','seek','skip','write'):
             journal=work/(mode+'.jsonl')
             result=subprocess.run([work/'probe.exe',mode],env=dict(env,CIV5_R1_JOURNAL=str(journal)),capture_output=True,timeout=20)
-            expected=0 if mode in ('valid','container32','enum_widths') else 78
+            expected=0 if mode in ('valid','container32','enum_widths','cache_valid') else 78
             records=[json.loads(s) for s in journal.read_text().splitlines()]
             assert result.returncode==expected,(mode,result.returncode,result.stderr)
             if expected: assert records[-1]['event']=='unsupported',records[-1]
+            if mode == 'cache_escape': assert not (work.parent/'Civ5SavedGameDatabase.db').exists()
             results.append(dict(mode=mode,exit=result.returncode,last=records[-1]))
     print(json.dumps(results,indent=2))
 

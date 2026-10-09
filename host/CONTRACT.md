@@ -69,6 +69,8 @@ short-I/O and endianness refusal. The import borrows a bounded buffer instead of
 FMemoryStream; the x86 raw-stack `CIV5_SAVE_TRACE` diagnostic explicitly refuses on AMD64.
 `python host/check_r2_import.py --build-dir <AMD64-build-directory>` checks literal legacy bytes,
 container widths, signed-byte GameTypes versus int GameMapTypes, a true 64-bit RNG seed and malformed inputs without loading VP.
+The embedded save database is written through FIFileSystem only to `Civ5SavedGameDatabase.db`
+beside the current run journal; write/close errors and every other filesystem operation refuse.
 These checks do not qualify a new save format; format v1 remains separate work.
 
 The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
