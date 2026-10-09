@@ -93,18 +93,18 @@ def render(obs, selection, names):
 
     xs = range(max(0, center[0] - 3), min(obs['map']['width'], center[0] + 4))
     ys = reversed(range(max(0, center[1] - 3), min(obs['map']['height'], center[1] + 4)))
-    lines += [f'Map around {center}; > selection, each cell = T F R I O U C',
-              '     ' + ''.join(f'{x:^9}' for x in xs)]
+    lines += [f'Map around {center}; > selection, each cell = T P F R I O U C',
+              '     ' + ''.join(f'{x:^10}' for x in xs)]
     for y in ys:
         cells = []
         for x in xs:
             p = plots.get((x, y))
             if p is None:
-                cell = '???????'
+                cell = '????????'
             else:
                 c = p['current']
-                cell = ''.join(symbol(k, c[v]) for k, v in [('terrain', 'terrain'), ('feature', 'feature'),
-                    ('resource', 'resource')]) if c else '~~~'
+                cell = ''.join(symbol(k, c[v]) for k, v in [('terrain', 'terrain'), ('plot', 'plot_type'),
+                    ('feature', 'feature'), ('resource', 'resource')]) if c else '~~~~'
                 cell += symbol('improvement', p['improvement']) + symbol('owner', p['owner'])
                 cell += 'B' if (x, y) in units & foreign else 'U' if (x, y) in units else 'u' if (x, y) in foreign else '.'
                 cell += 'C' if (x, y) in cities else 'c' if (x, y) in foreign_cities else '.'
@@ -112,7 +112,12 @@ def render(obs, selection, names):
         lines.append(f'{y:>3} ' + (' ' if y % 2 else '') + ''.join(cells))
     lines += ['Legend: ? unknown; ~ fog/current unavailable; . none; U/u own/foreign unit; B both; C/c own/foreign city.']
     for layer, values in glyphs.items():
-        lines.append(layer + ': ' + ', '.join(f'{g}=ID {value}' for value, g in values.items()))
+        labels = {p['current'][layer]: p['current']['symbols'][layer] for p in plots.values()
+                  if p['current'] and 'symbols' in p['current']} if layer in ('terrain', 'feature', 'resource') else {}
+        if layer == 'plot':
+            labels = {0: 'mountain', 1: 'hills', 2: 'land', 3: 'ocean'}
+        lines.append(layer + ': ' + ', '.join(f'{g}=ID {value}' + (f' [{plain(labels[value])}]' if labels.get(value) else '')
+                                             for value, g in values.items()))
     if center in plots:
         lines.append('Selected plot (observed IDs): ' + plain(plots[center]))
 
@@ -143,7 +148,8 @@ def render(obs, selection, names):
     if details:
         e = details['economy']
         display_economy = (f"gold={e['treasury100']/100:g} gross income={e['gross_income100']/100:g} expenses={e['expenses']} "
-                           f"net={e['net_income100']/100:g} happiness={e['happiness']} unhappiness={e['unhappiness']} excess={e['excess_happiness']}")
+                           f"net={e['net_income100']/100:g} global happiness={e['happiness']} global unhappiness={e['unhappiness']} "
+                           f"VP happiness ratio={e['excess_happiness']}% (unhappy below 50%)")
     lines += [f"Economy: culture={policies['culture100']/100:g} next policy={policies['next_cost']} free={policies['free']}; " + display_economy,
               'Research: ' + progress(economy['research']),
               'Known techs: ' + ', '.join(names(t) for t in economy['known_techs']),

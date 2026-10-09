@@ -1,0 +1,2214 @@
+{
+  "version": 2,
+  "task": "B4",
+  "iteration": 2,
+  "date": "2026-10-09",
+  "status": "PARTIAL",
+  "branch": "codex/B4",
+  "merged_head": "04fd679b5f36086f17545171a5fab68f595d444c",
+  "scope": {
+    "designed_states_published": 7,
+    "midgame_states_in_required_range": 1,
+    "midgame_required": 2,
+    "owner_states_published": 2,
+    "published_states": 10,
+    "single_decision_pass": 10,
+    "byte_repeat_pass": 7,
+    "byte_repeat_fail": [
+      "s1_settler",
+      "s6_unhappiness",
+      "m2_research"
+    ],
+    "observation_and_render_repeat_pass": 10,
+    "complete_library_qualification": "FAIL"
+  },
+  "build": {
+    "status": "PASS",
+    "command": "python host/build_x64.py --vp host/work/b4/vp --jobs 4",
+    "merged_head": "04fd679b5f36086f17545171a5fab68f595d444c",
+    "optimization": "O1",
+    "major_civs": 43,
+    "vp_tus": 173,
+    "host_source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\host.cpp",
+      "sha256": "49681b253ae1d5251eced777e27050df7ba192f988a04b10e29c34a93012a482"
+    },
+    "manifest": {
+      "path": "host\\out\\x64\\build.json",
+      "sha256": "432bafc17b48a634e05fa1242879d264913c156b351d9ff7858f962e04bf9e35",
+      "size": 535772
+    },
+    "log": {
+      "path": "host\\work\\b4\\build-iteration2-api.log",
+      "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+      "size": 314
+    },
+    "vp_sources": {
+      "path": "host\\work\\b4\\vp-iteration2-inputs.json",
+      "sha256": "fd302f94027e4a18fa76424954c527ec8c6693fde22ff8fd24d82295104a0204",
+      "size": 56398
+    },
+    "patches": [
+      {
+        "patch": "vp_x64.patch",
+        "sha256": "3b8bd73b3510c5a59335654beae06b0f66229a1a0e30334c5db8c3b7bb92b8a6",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_plot_init.patch",
+        "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_state_init.patch",
+        "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_x64_save_counts.patch",
+        "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_x64_localization.patch",
+        "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_team_flags.patch",
+        "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_trait_yield_flags.patch",
+        "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "reverse_check": 0,
+        "detail": ""
+      },
+      {
+        "patch": "vp_trace.patch",
+        "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "reverse_check": 0,
+        "detail": ""
+      }
+    ],
+    "r6_patch_application": {
+      "original": {
+        "path": "host\\work\\b4\\r6-vp-delta.patch",
+        "sha256": "0ec2eff8be5c27fdd534054b5e7aa9ac38795a16c11b763e90c2792dd19ab2b0",
+        "size": 5278
+      },
+      "applied": {
+        "path": "host\\work\\b4\\r6-vp-api.patch",
+        "sha256": "f658de7142a8385d584b22333d03ae60bb0fc666dc9e30df67f831f7f7992702",
+        "size": 4092
+      },
+      "note": "R6 API hunks applied verbatim to isolated B4 copy. Two copyright encoding-only hunks do not match clean VP bytes and are omitted. API presence asserted; all eight base patches reverse-check PASS."
+    },
+    "rust": {
+      "status": "PASS",
+      "command": "portable cargo build --offline --locked --manifest-path runtime/Cargo.toml",
+      "log": {
+        "path": "host\\work\\b4\\rust-build-iteration2.log",
+        "sha256": "90e2c2a66814a9136a29cd8864701b9ed8e2f1501a415a3d01c1ce06fcdcc4f2",
+        "size": 148
+      },
+      "binary": {
+        "path": "runtime\\target\\debug\\civ5-runtime.exe",
+        "sha256": "dbe1e2061d7bed2d3a914f676a29670d4416afdb48e89bd834fe2fcb61778e29",
+        "size": 27446723
+      }
+    },
+    "zlib": {
+      "source": "civ5-r5/host/out/x64/zlib1.dll",
+      "copy": {
+        "path": "host\\out\\x64\\zlib1.dll",
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "size": 120814
+      }
+    },
+    "startup_attempts": "pre-api-build retains two init failures and interrupted startup attempts before the corrected R6 API build. Discovery dispatched zero commands there."
+  },
+  "profile": {
+    "db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "size": 7582720
+    },
+    "dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+      "sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+      "size": 17259520
+    },
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\civ5host64.exe",
+      "sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
+      "size": 951296
+    },
+    "r1_lua.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_lua.dll",
+      "sha256": "178abe2a9ad2eb1abdc843a70bf334f8e8e0b25d8bcca0b2aa07c43212cfde98",
+      "size": 126464
+    },
+    "r1_sqlite.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_sqlite.dll",
+      "sha256": "ae7818ae018096d64b74aadcb665dc39f4574356f86b27e58709545c311671b0",
+      "size": 477184
+    },
+    "runtime": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\runtime\\target\\debug\\civ5-runtime.exe",
+      "sha256": "dbe1e2061d7bed2d3a914f676a29670d4416afdb48e89bd834fe2fcb61778e29",
+      "size": 27446723
+    },
+    "text": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\localization.db",
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "size": 53306368
+    },
+    "zlib1.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\zlib1.dll",
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+      "size": 120814
+    }
+  },
+  "recipes": {
+    "path": "stand/bench/states/recipes.json",
+    "size": 18813,
+    "sha256": "54981e72317b5d5e1b357c5773bacc4d445e4d7d9982586b519ac115b9961410"
+  },
+  "states": [
+    {
+      "name": "s1_settler",
+      "turn": 1,
+      "description": "Settler 1001: coast, grass, hills + gold within two moves",
+      "decision": {
+        "kind": "unit",
+        "unit": 1001
+      },
+      "built_from": "host/fixtures/b4_s1_settler.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1001
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s1_settler/state.c5rt",
+          "size": 147906,
+          "sha256": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s1_settler/observation.json",
+          "size": 16586,
+          "sha256": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s1_settler/rendered.txt",
+          "size": 2060,
+          "sha256": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s1_settler/meta.json",
+          "size": 7933,
+          "sha256": "fecd7ad5ba522ef89047e5a64da67aee4b30e0f313222f3dbe5a416428ace67b"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+          "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+          "state.c5rt": "68ec2295a4a157162702da1d6a90f506dba121930e4919fdcc34c88318a02e48"
+        },
+        "same_bytes": {
+          "meta.json": false,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": false
+        },
+        "second": {
+          "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+          "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+          "state.c5rt": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+        },
+        "status": "FAIL"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s1_settler-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s1_settler-first/build/result.json",
+              "size": 282,
+              "sha256": "74c682743b9cff8997294724637bb935a69c4e8f54378e75e9923af9ddbc1194"
+            },
+            {
+              "path": "host/work/b4/regenerate/s1_settler-first/frozen/state-load/result.json",
+              "size": 1099,
+              "sha256": "80f7188e8ec8eed4b03b2ab2479b5d632c3d5a81291763d2256e5ad5a69fd931"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s1_settler-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s1_settler-second/build/result.json",
+              "size": 282,
+              "sha256": "1f25fd1a2122b225abc56a733f167d0caa4b653b78cf18a7b4878de76008819a"
+            },
+            {
+              "path": "host/work/b4/regenerate/s1_settler-second/frozen/state-load/result.json",
+              "size": 1100,
+              "sha256": "c8ddd5d777c48a4940e184f46101b99e2c8538ae313dfb70d08cbd950010e269"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s2_explorer",
+      "turn": 1,
+      "description": "Pathfinder 1003: full moves, unexplored land on both sides",
+      "decision": {
+        "kind": "unit",
+        "unit": 1003
+      },
+      "built_from": "host/fixtures/b4_s2_explorer.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1003
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s2_explorer/state.c5rt",
+          "size": 151523,
+          "sha256": "865f1a2d925852c9dc2b937422c2503b5407bf6c2080aa73920f68412647ca94"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s2_explorer/observation.json",
+          "size": 46776,
+          "sha256": "3155bda428355be97937aad0533c6870d665d62a8e074a1b2521f605f8e2790f"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s2_explorer/rendered.txt",
+          "size": 2886,
+          "sha256": "4db7aac8906e16228b28a07111dd3f6ab468161fbddde5ee7239578ea454d5cd"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s2_explorer/meta.json",
+          "size": 8237,
+          "sha256": "794e3375d5c3ea78e41cf35dd91a9e28e23d80f9bc93ebd9844f6716f804d4a9"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "3155bda428355be97937aad0533c6870d665d62a8e074a1b2521f605f8e2790f",
+          "rendered.txt": "4db7aac8906e16228b28a07111dd3f6ab468161fbddde5ee7239578ea454d5cd",
+          "state.c5rt": "865f1a2d925852c9dc2b937422c2503b5407bf6c2080aa73920f68412647ca94"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "3155bda428355be97937aad0533c6870d665d62a8e074a1b2521f605f8e2790f",
+          "rendered.txt": "4db7aac8906e16228b28a07111dd3f6ab468161fbddde5ee7239578ea454d5cd",
+          "state.c5rt": "865f1a2d925852c9dc2b937422c2503b5407bf6c2080aa73920f68412647ca94"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s2_explorer-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s2_explorer-first/build/result.json",
+              "size": 282,
+              "sha256": "542d91bf23658a8dd63bd906324a7cda74e6f66c612ddce72b5c7baf7944180e"
+            },
+            {
+              "path": "host/work/b4/regenerate/s2_explorer-first/frozen/state-load/result.json",
+              "size": 1100,
+              "sha256": "be6badf6140c89035045f6ff48dce958120176414ebbfcf6fe5667050700fbbd"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s2_explorer-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s2_explorer-second/build/result.json",
+              "size": 282,
+              "sha256": "b4723d4fa295c82999c2a72e9d09738065ce067615cdea316f216718a267965a"
+            },
+            {
+              "path": "host/work/b4/regenerate/s2_explorer-second/frozen/state-load/result.json",
+              "size": 1100,
+              "sha256": "de95d44f9b10bc206c6b065e8a814601c18a4e5a9cfac69b0219a6dcb81f3f40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s3_barbarian",
+      "turn": 1,
+      "description": "Pathfinder 1003: 70/100 HP, adjacent barbarian 20/100, retreat",
+      "decision": {
+        "kind": "unit",
+        "unit": 1003
+      },
+      "built_from": "host/fixtures/b4_s3_barbarian.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1003
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s3_barbarian/state.c5rt",
+          "size": 152045,
+          "sha256": "139206df80ef7fdd50b8efc8ac21252df8090552a3dcce41afe43afe3e6df29c"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s3_barbarian/observation.json",
+          "size": 48653,
+          "sha256": "7ff808ecc97f17607fb4f50bf3e75fbd22e3800c266623a55d8b37fc2104d16a"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s3_barbarian/rendered.txt",
+          "size": 2927,
+          "sha256": "eb1cd6b067532412f37102c46130633a265c788f4a46fd4a0dca3532c41fe253"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s3_barbarian/meta.json",
+          "size": 8241,
+          "sha256": "b5cd487d827e810cf80e18d0a3febe4909ddd2f3f807177ef3fdd06fbfb95441"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "7ff808ecc97f17607fb4f50bf3e75fbd22e3800c266623a55d8b37fc2104d16a",
+          "rendered.txt": "eb1cd6b067532412f37102c46130633a265c788f4a46fd4a0dca3532c41fe253",
+          "state.c5rt": "139206df80ef7fdd50b8efc8ac21252df8090552a3dcce41afe43afe3e6df29c"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "7ff808ecc97f17607fb4f50bf3e75fbd22e3800c266623a55d8b37fc2104d16a",
+          "rendered.txt": "eb1cd6b067532412f37102c46130633a265c788f4a46fd4a0dca3532c41fe253",
+          "state.c5rt": "139206df80ef7fdd50b8efc8ac21252df8090552a3dcce41afe43afe3e6df29c"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s3_barbarian-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s3_barbarian-first/build/result.json",
+              "size": 282,
+              "sha256": "add46ec8bee59974c4be08319ee6af1e5118f6a03ca0d5fa83c4cfcc433d41a1"
+            },
+            {
+              "path": "host/work/b4/regenerate/s3_barbarian-first/frozen/state-load/result.json",
+              "size": 1101,
+              "sha256": "f534cc84cc651845f594952c15eb5c319c35f6f699a8ffec80b00185e558895e"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s3_barbarian-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s3_barbarian-second/build/result.json",
+              "size": 282,
+              "sha256": "49b67cce5e49e479121f49a8c8417534591a81cd16c1177ae1ca70b44a982a2a"
+            },
+            {
+              "path": "host/work/b4/regenerate/s3_barbarian-second/frozen/state-load/result.json",
+              "size": 1102,
+              "sha256": "6037f7ed33881744775fa335f4f4ce94adf78961196ed5c50110d0e307a24840"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s5_production",
+      "turn": 1,
+      "description": "City 1007: pop 4, monument done, settler/worker/warrior/granary",
+      "decision": {
+        "choices": [
+          "UNIT_SETTLER",
+          "UNIT_WORKER",
+          "UNIT_WARRIOR",
+          "BUILDING_GRANARY"
+        ],
+        "city": 1007,
+        "kind": "production"
+      },
+      "built_from": "host/fixtures/b4_s5_production.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": -1,
+          "policy": false,
+          "production": [
+            1007
+          ],
+          "research": false
+        },
+        "mandatory_text": [
+          "production required"
+        ],
+        "needs_order": [],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s5_production/state.c5rt",
+          "size": 151578,
+          "sha256": "d254c7188a6da74c9719186c88908f1bc0a16ead1972082c20236a3b61ad36ec"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s5_production/observation.json",
+          "size": 46827,
+          "sha256": "fe408e5ad79cc5e374a165078d3bf952b1f9a3fee6bcbe6125656395e2705437"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s5_production/rendered.txt",
+          "size": 2926,
+          "sha256": "2b8e9035c2a4b43a1095629bf68d018c13da97103e6f1ed39b15c1daed4e295c"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s5_production/meta.json",
+          "size": 8728,
+          "sha256": "d552020be6c833353415aaad7adc05cb8b7554212988b161ed53a4f198694f9a"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "fe408e5ad79cc5e374a165078d3bf952b1f9a3fee6bcbe6125656395e2705437",
+          "rendered.txt": "2b8e9035c2a4b43a1095629bf68d018c13da97103e6f1ed39b15c1daed4e295c",
+          "state.c5rt": "d254c7188a6da74c9719186c88908f1bc0a16ead1972082c20236a3b61ad36ec"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "fe408e5ad79cc5e374a165078d3bf952b1f9a3fee6bcbe6125656395e2705437",
+          "rendered.txt": "2b8e9035c2a4b43a1095629bf68d018c13da97103e6f1ed39b15c1daed4e295c",
+          "state.c5rt": "d254c7188a6da74c9719186c88908f1bc0a16ead1972082c20236a3b61ad36ec"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s5_production-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s5_production-first/build/result.json",
+              "size": 282,
+              "sha256": "63366b1bdc67e54bddf6e64bef886d2973f63e5d8c8cea54613ed2669c442d82"
+            },
+            {
+              "path": "host/work/b4/regenerate/s5_production-first/frozen/state-load/result.json",
+              "size": 1103,
+              "sha256": "c2cb4df855aa27657004fae6e295cf7a0d0a95e9f08fe46ddd66b934a0e7e1ec"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s5_production-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s5_production-second/build/result.json",
+              "size": 281,
+              "sha256": "07081578f1380d0a325bc317ef564c9c051e413faf80f0363cdbd2c0cb69d606"
+            },
+            {
+              "path": "host/work/b4/regenerate/s5_production-second/frozen/state-load/result.json",
+              "size": 1103,
+              "sha256": "3f27d1e6e15a42c840b14196e9b4f7e2d4219ef233c92dfa087aa2cdf3e5b241"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s6_unhappiness",
+      "turn": 2,
+      "description": "City 1007 production: pop 30, VP happiness ratio 15%",
+      "decision": {
+        "city": 1007,
+        "kind": "production"
+      },
+      "built_from": "host/fixtures/b4_s6_unhappiness.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": -1,
+          "policy": false,
+          "production": [
+            1007
+          ],
+          "research": false
+        },
+        "mandatory_text": [
+          "production required"
+        ],
+        "needs_order": [],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s6_unhappiness/state.c5rt",
+          "size": 152563,
+          "sha256": "aed516acbc0c729f00eac80faa2ba66a399528fc34f8ab34da2fe4c7a088497a"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s6_unhappiness/observation.json",
+          "size": 46838,
+          "sha256": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s6_unhappiness/rendered.txt",
+          "size": 2971,
+          "sha256": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s6_unhappiness/meta.json",
+          "size": 8494,
+          "sha256": "1068b059a66c0f56b12c978120c45883058e3170ef2e00d3ac913c0ab77bf15f"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a",
+          "rendered.txt": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154",
+          "state.c5rt": "eeb192d0bc35311700e20f09d335aa7f901ea5b8389d0bebbf7c78590bc29fa9"
+        },
+        "same_bytes": {
+          "meta.json": false,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": false
+        },
+        "second": {
+          "observation.json": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a",
+          "rendered.txt": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154",
+          "state.c5rt": "aed516acbc0c729f00eac80faa2ba66a399528fc34f8ab34da2fe4c7a088497a"
+        },
+        "status": "FAIL"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s6_unhappiness-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s6_unhappiness-first/build/result.json",
+              "size": 282,
+              "sha256": "9b8cf815ae48e014b0308f9469afe0dd6d98cdd3a2d5fce2e109cd94142e8783"
+            },
+            {
+              "path": "host/work/b4/regenerate/s6_unhappiness-first/frozen/state-load/result.json",
+              "size": 1104,
+              "sha256": "446c56ef1e77fe66401c89744187ab4b879bc1912e14dbd2a583d011ea6de50c"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s6_unhappiness-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s6_unhappiness-second/build/result.json",
+              "size": 282,
+              "sha256": "a705ed35a87c13edb6fc2d291c4db20aa161501dcdd8910f14d0b41aa09ea001"
+            },
+            {
+              "path": "host/work/b4/regenerate/s6_unhappiness-second/frozen/state-load/result.json",
+              "size": 1104,
+              "sha256": "7f3e96f6bee253e850e9312e84a00df51d2b3739b728d26dfc40a6d7dd73ea6a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s7_war",
+      "turn": 1,
+      "description": "Warrior 1002 in capital, two adjacent Greek warriors at war",
+      "decision": {
+        "kind": "unit",
+        "unit": 1002
+      },
+      "built_from": "host/fixtures/b4_s7_war.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1002
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s7_war/state.c5rt",
+          "size": 152357,
+          "sha256": "0eaa05179341d168cb2559ce856782b283cd4504ccc13bdad5d640761ef17800"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s7_war/observation.json",
+          "size": 46026,
+          "sha256": "dd45734ba06d7c0c2dcfbcf1c0d5ff521909aa637cf08007c0baf39ba674be0e"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s7_war/rendered.txt",
+          "size": 3008,
+          "sha256": "feac83e5294bddc223d00259b3bd50df7fee605720d289d778d8427c09368bec"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s7_war/meta.json",
+          "size": 8418,
+          "sha256": "dc65a7620ff2afe326fe00333e1a8a44d180908d536eb366f999fc220b1d77f9"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "dd45734ba06d7c0c2dcfbcf1c0d5ff521909aa637cf08007c0baf39ba674be0e",
+          "rendered.txt": "feac83e5294bddc223d00259b3bd50df7fee605720d289d778d8427c09368bec",
+          "state.c5rt": "0eaa05179341d168cb2559ce856782b283cd4504ccc13bdad5d640761ef17800"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "dd45734ba06d7c0c2dcfbcf1c0d5ff521909aa637cf08007c0baf39ba674be0e",
+          "rendered.txt": "feac83e5294bddc223d00259b3bd50df7fee605720d289d778d8427c09368bec",
+          "state.c5rt": "0eaa05179341d168cb2559ce856782b283cd4504ccc13bdad5d640761ef17800"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s7_war-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s7_war-first/build/result.json",
+              "size": 282,
+              "sha256": "b1133826bde926092f7e9db360afe889a0fc25c59a70df7131cdc48750c37f03"
+            },
+            {
+              "path": "host/work/b4/regenerate/s7_war-first/frozen/state-load/result.json",
+              "size": 1096,
+              "sha256": "1c9c90a8d97f4c5d71c0ff10b4baf2d3ee3b0e219f1c5a48ef5ec228e8511876"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s7_war-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s7_war-second/build/result.json",
+              "size": 282,
+              "sha256": "feab641b5db0570fa6140f65d56ea94afafeb49fe3c2fd792a5864497535b315"
+            },
+            {
+              "path": "host/work/b4/regenerate/s7_war-second/frozen/state-load/result.json",
+              "size": 1096,
+              "sha256": "0193eb6b050f0fabffe4bd9cd11c7d84f3603636ea215214e48aefaa0d268155"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s8_policy",
+      "turn": 1,
+      "description": "One branch: Tradition / Liberty / Honor",
+      "decision": {
+        "kind": "policy",
+        "min_choices": 2
+      },
+      "built_from": "host/fixtures/b4_s8_policy.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 0,
+          "policy": true,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "policy required",
+          "end_turn blocking_type=0"
+        ],
+        "needs_order": [],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/s8_policy/state.c5rt",
+          "size": 151598,
+          "sha256": "1bd8e8cc1641fec8d6d54020a1813c1f6781132ff8c5612762b78e7d9e3dab8b"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/s8_policy/observation.json",
+          "size": 46847,
+          "sha256": "51ccc8b173d7a2dd64bfaf0d978d36cbf43eb35a799207b17045b78560844c84"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/s8_policy/rendered.txt",
+          "size": 3047,
+          "sha256": "2a874b4ff54a6507b486d174a9a271303e62f1b736f0b1fbed34bc98231c3e1b"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/s8_policy/meta.json",
+          "size": 8390,
+          "sha256": "ff3d418e0d861852cd9342a35b86ff60164837e637766bb73426acd98abf8faa"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "51ccc8b173d7a2dd64bfaf0d978d36cbf43eb35a799207b17045b78560844c84",
+          "rendered.txt": "2a874b4ff54a6507b486d174a9a271303e62f1b736f0b1fbed34bc98231c3e1b",
+          "state.c5rt": "1bd8e8cc1641fec8d6d54020a1813c1f6781132ff8c5612762b78e7d9e3dab8b"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "51ccc8b173d7a2dd64bfaf0d978d36cbf43eb35a799207b17045b78560844c84",
+          "rendered.txt": "2a874b4ff54a6507b486d174a9a271303e62f1b736f0b1fbed34bc98231c3e1b",
+          "state.c5rt": "1bd8e8cc1641fec8d6d54020a1813c1f6781132ff8c5612762b78e7d9e3dab8b"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/s8_policy-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s8_policy-first/build/result.json",
+              "size": 281,
+              "sha256": "c9e791aef40d4f17e871f1c12b299edc3bbe72e87fa14e50d7301c79d3bc9a5b"
+            },
+            {
+              "path": "host/work/b4/regenerate/s8_policy-first/frozen/state-load/result.json",
+              "size": 1099,
+              "sha256": "2f00a4e4936ce0792eb3214d1024e24412ba4399bf297d0ca86e318cfe601025"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/s8_policy-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/s8_policy-second/build/result.json",
+              "size": 282,
+              "sha256": "3decae7a1f6543a0d9e6fdcd4c741cfb01b3ea5c3616b5fa3a81b8731937df32"
+            },
+            {
+              "path": "host/work/b4/regenerate/s8_policy-second/frozen/state-load/result.json",
+              "size": 1099,
+              "sha256": "69c847b8374ed99ac8e4838c6ead97235cb9b4e197aef873ac8905d4d79599eb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "m2_research",
+      "turn": 20,
+      "description": "Research: five legal options",
+      "decision": {
+        "kind": "research",
+        "min_choices": 5
+      },
+      "built_from": "host/fixtures/tiny_map.lua",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 1,
+          "policy": false,
+          "production": [],
+          "research": true
+        },
+        "mandatory_text": [
+          "research required",
+          "end_turn blocking_type=1"
+        ],
+        "needs_order": [],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/m2_research/state.c5rt",
+          "size": 158777,
+          "sha256": "631d1e5af1cdd96128aacce1e9faec1ead15db57a9e882d15090291a8be87237"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/m2_research/observation.json",
+          "size": 47172,
+          "sha256": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/m2_research/rendered.txt",
+          "size": 3094,
+          "sha256": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/m2_research/meta.json",
+          "size": 9215,
+          "sha256": "2ce6fac34e3d61abd116e51735edf109f7a9cbf266d6cd13a21698e590e47cf1"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675",
+          "rendered.txt": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859",
+          "state.c5rt": "e95d00c099ee8f5220885b27c823247f5c2e034461e0605bb151ed5d59843d63"
+        },
+        "same_bytes": {
+          "meta.json": false,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": false
+        },
+        "second": {
+          "observation.json": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675",
+          "rendered.txt": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859",
+          "state.c5rt": "631d1e5af1cdd96128aacce1e9faec1ead15db57a9e882d15090291a8be87237"
+        },
+        "status": "FAIL"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/m2_research-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/m2_research-first/build/result.json",
+              "size": 1091,
+              "sha256": "1fdce06431fa74605bb4b856ebdd02cd71e0262d44db56fa127d059cfdcdfec5"
+            },
+            {
+              "path": "host/work/b4/regenerate/m2_research-first/frozen/state-load/result.json",
+              "size": 1102,
+              "sha256": "5cb3d4805117d2ce7ee2e4843e6c43e052305c493db6d403e1b1c3f272fa307b"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/m2_research-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/m2_research-second/build/result.json",
+              "size": 1090,
+              "sha256": "429ce5ac3ad54a7154cc667cee26b2756f156416228fabdbf338e482246b1452"
+            },
+            {
+              "path": "host/work/b4/regenerate/m2_research-second/frozen/state-load/result.json",
+              "size": 1101,
+              "sha256": "84c6f71d0c369b924d8541b90b4cd912f666786d35450107d53b8700eeeeada1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "owner_1",
+      "turn": 30,
+      "description": "Unit 1466 order",
+      "decision": {
+        "kind": "unit",
+        "unit": 1466
+      },
+      "built_from": "host\\work\\b4\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1466
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/owner_1/state.c5rt",
+          "size": 673406,
+          "sha256": "3ee53b2f4581415a6ffd10b85f0b110f979bc1185a32ccaa2ef8c7fd84b2564e"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/owner_1/observation.json",
+          "size": 90708,
+          "sha256": "79147e7ddcb55457f9fc36f329c072c262c53a3575662d29893dff0738c669e1"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/owner_1/rendered.txt",
+          "size": 3328,
+          "sha256": "0099c2c728c946a93009b22efb3ace055f896568f3786251ea9acfe1812d01e2"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/owner_1/meta.json",
+          "size": 6997,
+          "sha256": "91146194a92fe465811c9274d0e676cd62bb6f7f9edbad7247a4be352d78c106"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "79147e7ddcb55457f9fc36f329c072c262c53a3575662d29893dff0738c669e1",
+          "rendered.txt": "0099c2c728c946a93009b22efb3ace055f896568f3786251ea9acfe1812d01e2",
+          "state.c5rt": "3ee53b2f4581415a6ffd10b85f0b110f979bc1185a32ccaa2ef8c7fd84b2564e"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "79147e7ddcb55457f9fc36f329c072c262c53a3575662d29893dff0738c669e1",
+          "rendered.txt": "0099c2c728c946a93009b22efb3ace055f896568f3786251ea9acfe1812d01e2",
+          "state.c5rt": "3ee53b2f4581415a6ffd10b85f0b110f979bc1185a32ccaa2ef8c7fd84b2564e"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/owner_1-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/owner_1-first/build/result.json",
+              "size": 1085,
+              "sha256": "813da953e57d692142cf84116dc8c235a37f916f54a5c2ccd137a51a4f542abe"
+            },
+            {
+              "path": "host/work/b4/regenerate/owner_1-first/frozen/state-load/result.json",
+              "size": 1098,
+              "sha256": "a195aa66427a9c7fbe6673c0e47ce91904a24389c15dd965750e4977c415e68f"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/owner_1-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/owner_1-second/build/result.json",
+              "size": 1085,
+              "sha256": "a947e98aff4259e6548bdae847a995922b948d971b15f797ff1350242a033062"
+            },
+            {
+              "path": "host/work/b4/regenerate/owner_1-second/frozen/state-load/result.json",
+              "size": 1097,
+              "sha256": "7042b5473d3bb0ab3523a14cf0a303b90e6a7bb54e825c702e59bc85d49a5214"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "owner_2",
+      "turn": 42,
+      "description": "Unit 1003 order",
+      "decision": {
+        "kind": "unit",
+        "unit": 1003
+      },
+      "built_from": "host\\work\\b4\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1003
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "native_build_audit": "PASS",
+      "b3_reload_audit": "PASS",
+      "artifacts": {
+        "state.c5rt": {
+          "path": "stand/bench/states/owner_2/state.c5rt",
+          "size": 711487,
+          "sha256": "ee8e5cc950325b03c46ea7bb9182d109628157e80e3cacb6637ccf7d55750de5"
+        },
+        "observation.json": {
+          "path": "stand/bench/states/owner_2/observation.json",
+          "size": 102899,
+          "sha256": "926570f8d1735dfb15439b8c49b45bad5dd91eac4b14ce24b51f8811f3b331a9"
+        },
+        "rendered.txt": {
+          "path": "stand/bench/states/owner_2/rendered.txt",
+          "size": 3638,
+          "sha256": "198c3f2919589b9216db642834fd5dc268d6526e7188a03c6511a1730dc420dd"
+        },
+        "meta.json": {
+          "path": "stand/bench/states/owner_2/meta.json",
+          "size": 6998,
+          "sha256": "b053fc914c993aa9161fb60d6edd25c7b7127b09949b727ca35f9f311932afa8"
+        }
+      },
+      "repeatability": {
+        "first": {
+          "observation.json": "926570f8d1735dfb15439b8c49b45bad5dd91eac4b14ce24b51f8811f3b331a9",
+          "rendered.txt": "198c3f2919589b9216db642834fd5dc268d6526e7188a03c6511a1730dc420dd",
+          "state.c5rt": "ee8e5cc950325b03c46ea7bb9182d109628157e80e3cacb6637ccf7d55750de5"
+        },
+        "same_bytes": {
+          "meta.json": true,
+          "observation.json": true,
+          "rendered.txt": true,
+          "state.c5rt": true
+        },
+        "second": {
+          "observation.json": "926570f8d1735dfb15439b8c49b45bad5dd91eac4b14ce24b51f8811f3b331a9",
+          "rendered.txt": "198c3f2919589b9216db642834fd5dc268d6526e7188a03c6511a1730dc420dd",
+          "state.c5rt": "ee8e5cc950325b03c46ea7bb9182d109628157e80e3cacb6637ccf7d55750de5"
+        },
+        "status": "PASS"
+      },
+      "runs": [
+        {
+          "run": "host/work/b4/regenerate/owner_2-first",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/owner_2-first/build/result.json",
+              "size": 1085,
+              "sha256": "0505a2a2329a5b7aef05c8eadf7e067608d4913a7c1734e2cd895e604636d17f"
+            },
+            {
+              "path": "host/work/b4/regenerate/owner_2-first/frozen/state-load/result.json",
+              "size": 1097,
+              "sha256": "bfc1e97aa7969bbaf6bd0d862fd13d2ece3ed6c207436bf97a8c765f3ab47d0b"
+            }
+          ]
+        },
+        {
+          "run": "host/work/b4/regenerate/owner_2-second",
+          "results": [
+            {
+              "path": "host/work/b4/regenerate/owner_2-second/build/result.json",
+              "size": 1084,
+              "sha256": "4907c1ab03015b5257780b1af235106a3e515fa200efbdfbb3564c42a659d491"
+            },
+            {
+              "path": "host/work/b4/regenerate/owner_2-second/frozen/state-load/result.json",
+              "size": 1098,
+              "sha256": "fa0d54de736caa120afc36b0eb3148d7b3c1c74839ada3681d39ba698aebad6d"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_repeatability": [
+    {
+      "different_bytes": 14,
+      "first": "host\\work\\b4\\regenerate\\s1_settler-first",
+      "header_fields_equal": true,
+      "interpretation": "Pointer-shaped serialized differences; writer and runtime impact unproven. No byte normalization.",
+      "name": "s1_settler",
+      "native_blocks": {
+        "team 3": 14
+      },
+      "ranges": [
+        [
+          296383,
+          296385
+        ],
+        [
+          296389,
+          296393
+        ],
+        [
+          296397,
+          296401
+        ],
+        [
+          296405,
+          296409
+        ]
+      ],
+      "raw_sha256": [
+        "c7ac082888293980793dfa7577a6e93214f6b827770fdd8b69b4b8cac2157383",
+        "ca821a30d4b0b504939927e45e7f7ce7ba84aeb96ca557d30f262741bfcb1260"
+      ],
+      "raw_sizes": [
+        11757192,
+        11757192
+      ],
+      "second": "host\\work\\b4\\regenerate\\s1_settler-second"
+    },
+    {
+      "different_bytes": 17,
+      "first": "host\\work\\b4\\regenerate\\m2_research-first",
+      "header_fields_equal": true,
+      "interpretation": "Pointer-shaped serialized differences; writer and runtime impact unproven. No byte normalization.",
+      "name": "m2_research",
+      "native_blocks": {
+        "team 3": 17
+      },
+      "ranges": [
+        [
+          297099,
+          297101
+        ],
+        [
+          297105,
+          297108
+        ],
+        [
+          297113,
+          297116
+        ],
+        [
+          297121,
+          297124
+        ],
+        [
+          297129,
+          297132
+        ],
+        [
+          297137,
+          297140
+        ]
+      ],
+      "raw_sha256": [
+        "081d484e63fe4e715453a4007673daf9d8428e018179dc6c3963b2a00c358f27",
+        "92e23ef906f12989acbb1fbea6c327d98b8af3d3f38b4326382b052266105e09"
+      ],
+      "raw_sizes": [
+        11866914,
+        11866914
+      ],
+      "second": "host\\work\\b4\\regenerate\\m2_research-second"
+    },
+    {
+      "different_bytes": 22,
+      "first": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s6_unhappiness-first",
+      "header_fields_equal": true,
+      "interpretation": "Pointer-shaped serialized differences; writer and runtime impact unproven. No byte normalization.",
+      "name": "s6_unhappiness",
+      "native_blocks": {
+        "team 3": 22
+      },
+      "ranges": [
+        [
+          296587,
+          296589
+        ],
+        [
+          296593,
+          296597
+        ],
+        [
+          296601,
+          296605
+        ],
+        [
+          296609,
+          296613
+        ],
+        [
+          296617,
+          296621
+        ],
+        [
+          296625,
+          296629
+        ]
+      ],
+      "raw_sha256": [
+        "9ea2cc6c2688e8213f1ec7b2b665e53bacc80da8acbf6f31a6f3b052d3791087",
+        "97330880f67aa842543c391a91a51be60d054c3683a259377e3349b9fbe0c84c"
+      ],
+      "raw_sizes": [
+        11802166,
+        11802166
+      ],
+      "second": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s6_unhappiness-second"
+    }
+  ],
+  "rendering": {
+    "method": "Final pure B3 renderer applied to unchanged audited observations; both native run pairs retained. S6 was generated after the final renderer change.",
+    "evidence": {
+      "path": "host/work/b4/renderer-refresh.json",
+      "size": 5986,
+      "sha256": "a11925119df194242ce90e0ccbf002fc4a9b17a366c910560469390cce23e96d"
+    },
+    "source": {
+      "path": "stand/play/view.py",
+      "size": 11594,
+      "sha256": "8406c5d9a228206c9adcdd7a5b46f96be983c14e82a4330df4744f53bff2439f"
+    }
+  },
+  "discovery": {
+    "actual_helper_runs": 1,
+    "status": "PARTIAL",
+    "script": {
+      "path": "host/work/b4/discover_mid_iteration2.py",
+      "size": 4912,
+      "sha256": "c55edf6b9365baf902ce4f544305a813eae292d0cb2dfdd6d8ea8d1a76453d44"
+    },
+    "progress": {
+      "path": "host/work/b4/discovery-progress-api.log",
+      "size": 14018,
+      "sha256": "a0e41a8b1cc5d4708fc3146146862b07a15225323d45c529142932d0fd526b25"
+    },
+    "literal_inputs": {
+      "path": "host/work/b4/discovery-stdin.json",
+      "size": 3330,
+      "sha256": "84ae9856642731668b8a8c618cb974d90e4fd6a1703d3b83708acc6003a9808c"
+    },
+    "frozen": {
+      "path": "host/work/b4/discovered-recipes.json",
+      "size": 2314,
+      "sha256": "7aef13753edcfabe539aa6c88c5c3275964808f9e0e3d975490da819858f0a94"
+    },
+    "note": "Pre-API startup failures dispatched zero commands. One actual helper run froze M2, then reached turn 41 without a settler; no second adaptive discovery."
+  },
+  "m1_candidate": {
+    "build_audit": "PASS",
+    "cities": [
+      {
+        "damage": 0,
+        "id": 1007,
+        "max_hp": 332,
+        "name": "TXT_KEY_CITY_NAME_ROME",
+        "pop": 4,
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "design_check": "FAIL: turn 44 is outside 20-40",
+    "files": {
+      "observation.json": {
+        "path": "host\\work\\b4\\regenerate\\m1_second_settler\\frozen\\observation.json",
+        "sha256": "6b6170413e9561702ee8822cd037ba66b6f114fef65c5657b143107b62ec23cb",
+        "size": 48092
+      },
+      "rendered.txt": {
+        "path": "host\\work\\b4\\regenerate\\m1_second_settler\\candidate-rendered.txt",
+        "sha256": "ddd23f421fcfd6778f73a7bbec9997266684d32846b72ca596800941790f6003",
+        "size": 3449
+      },
+      "state.c5rt": {
+        "path": "host\\work\\b4\\regenerate\\m1_second_settler\\build\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "e3930f574a4e6be3c21bb632f9a76dca2c584fb4e7d111f61efa53806f11b2ae",
+        "size": 165659
+      }
+    },
+    "name": "m1_second_settler",
+    "probe_load_audit": "PASS",
+    "profile": {
+      "db": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "size": 7582720
+      },
+      "dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+        "sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+        "size": 17259520
+      },
+      "host": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\civ5host64.exe",
+        "sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
+        "size": 951296
+      },
+      "r1_lua.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_lua.dll",
+        "sha256": "178abe2a9ad2eb1abdc843a70bf334f8e8e0b25d8bcca0b2aa07c43212cfde98",
+        "size": 126464
+      },
+      "r1_sqlite.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_sqlite.dll",
+        "sha256": "ae7818ae018096d64b74aadcb665dc39f4574356f86b27e58709545c311671b0",
+        "size": 477184
+      },
+      "runtime": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\runtime\\target\\debug\\civ5-runtime.exe",
+        "sha256": "dbe1e2061d7bed2d3a914f676a29670d4416afdb48e89bd834fe2fcb61778e29",
+        "size": 27446723
+      },
+      "text": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\localization.db",
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "size": 53306368
+      },
+      "zlib1.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\zlib1.dll",
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "size": 120814
+      }
+    },
+    "recipe": {
+      "decision": {
+        "kind": "unit",
+        "unit_type": "UNIT_SETTLER"
+      },
+      "fixture": "host/fixtures/tiny_map.lua",
+      "stdin": [
+        "select 1001",
+        "found",
+        "research TECH_POTTERY",
+        "production 1007 BUILDING_MONUMENT",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "research TECH_MINING",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "production 1007 BUILDING_GRANARY",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "research TECH_ANIMAL_HUSBANDRY",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "policy POLICY_BRANCH_TRADITION",
+        "production 1007 UNIT_SETTLER",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "research TECH_THE_WHEEL",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "research TECH_TRAPPING",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "policy POLICY_ARISTOCRACY",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "end_turn",
+        "research TECH_ARCHERY",
+        "production 1007 BUILDING_GRANARY",
+        "select 1002",
+        "skip",
+        "select 1003",
+        "skip",
+        "save"
+      ]
+    },
+    "repeatability": "NOT RUN: candidate is outside the required turn range",
+    "required_turn_range": [
+      20,
+      40
+    ],
+    "single_decision": {
+      "mandatory": {
+        "blocking_type": 3,
+        "policy": false,
+        "production": [],
+        "research": false
+      },
+      "mandatory_text": [
+        "end_turn blocking_type=3"
+      ],
+      "needs_order": [
+        1030
+      ],
+      "promotion_choices": [],
+      "promotion_ready": [],
+      "status": "PASS"
+    },
+    "status": "OUTSIDE_REQUIRED_RANGE",
+    "turn": 44,
+    "units": [
+      {
+        "damage": 0,
+        "experience100": 400,
+        "id": 1002,
+        "level": 1,
+        "max_hp": 100,
+        "moves": 120,
+        "promotion_ready": false,
+        "promotions": [
+          "PROMOTION_BRUTE_FORCE"
+        ],
+        "type": "UNIT_WARRIOR",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "damage": 0,
+        "experience100": 0,
+        "id": 1003,
+        "level": 1,
+        "max_hp": 100,
+        "moves": 180,
+        "promotion_ready": false,
+        "promotions": [
+          "PROMOTION_RECONNAISSANCE"
+        ],
+        "type": "UNIT_SHOSHONE_PATHFINDER",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "damage": 0,
+        "experience100": 0,
+        "id": 1030,
+        "level": 1,
+        "max_hp": 100,
+        "moves": 120,
+        "promotion_ready": false,
+        "promotions": [],
+        "type": "UNIT_SETTLER",
+        "x": 3,
+        "y": 3
+      }
+    ]
+  },
+  "owner_saves": [
+    {
+      "attempted": true,
+      "audit": "PASS",
+      "copy": "host\\work\\b4\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "copy_unchanged": true,
+      "event_choice_commands": [],
+      "imported_save_sha256": "0aa416ced515bdb280c2c9e59946face3e6df961c65c5ed13335b0c36750941b",
+      "library": "stand/bench/states/owner_1",
+      "load": "PASS",
+      "mandatory": {
+        "blocking_type": 3,
+        "policy": false,
+        "production": [],
+        "research": false
+      },
+      "needs_order": [
+        1466
+      ],
+      "result": {
+        "commands": 0,
+        "end_reason": "quit",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_observed_turn": 30,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T18:00:15.914260+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\owner-1\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "0aa416ced515bdb280c2c9e59946face3e6df961c65c5ed13335b0c36750941b",
+          "size": 673389
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 21272,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      },
+      "sha256": "1c26c21fcdd21c23f97613c09d2b19c58a70c2b64af5be32878d15fb2b702733",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1466
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "size": 684154,
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "load_result": {
+        "path": "host/work/b4/owner-1/result.json",
+        "size": 1066,
+        "sha256": "699bb0129332f409b0e646da9c9ed17e5aef9ec46218ac0fd3c9a424c19a186a"
+      },
+      "native_log": {
+        "path": "host/work/b4/owner-1/sessions/episode-interactive-1/host.log",
+        "size": 9864,
+        "sha256": "791d393f97a28615a0d7777f1c01bfe17d8a0278bda190af1d64b2a9ab610d5c"
+      },
+      "v2_observation": {
+        "path": "host/work/b4/owner-1/sessions/episode-interactive-1/obs_initial_p0.json",
+        "size": 90708,
+        "sha256": "79147e7ddcb55457f9fc36f329c072c262c53a3575662d29893dff0738c669e1"
+      }
+    },
+    {
+      "attempted": true,
+      "audit": "PASS",
+      "copy": "host\\work\\b4\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "copy_unchanged": true,
+      "event_choice_commands": [],
+      "imported_save_sha256": "636274205db8c78f175c9e18cf304e6b4d4fed8dd3f3054fbbf10b4482f6891d",
+      "library": "stand/bench/states/owner_2",
+      "load": "PASS",
+      "mandatory": {
+        "blocking_type": 3,
+        "policy": false,
+        "production": [],
+        "research": false
+      },
+      "needs_order": [
+        1003
+      ],
+      "result": {
+        "commands": 0,
+        "end_reason": "quit",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_observed_turn": 42,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T18:16:17.383227+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\owner-2\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "636274205db8c78f175c9e18cf304e6b4d4fed8dd3f3054fbbf10b4482f6891d",
+          "size": 711470
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 39040,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      },
+      "sha256": "1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5",
+      "single_decision": {
+        "mandatory": {
+          "blocking_type": 3,
+          "policy": false,
+          "production": [],
+          "research": false
+        },
+        "mandatory_text": [
+          "end_turn blocking_type=3"
+        ],
+        "needs_order": [
+          1003
+        ],
+        "promotion_choices": [],
+        "promotion_ready": [],
+        "status": "PASS"
+      },
+      "size": 723986,
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "load_result": {
+        "path": "host/work/b4/owner-2/result.json",
+        "size": 1066,
+        "sha256": "4b6164d6dd19f3a6f61d24511b91415f756669f0371f5aa302d355b306cebca2"
+      },
+      "native_log": {
+        "path": "host/work/b4/owner-2/sessions/episode-interactive-1/host.log",
+        "size": 9864,
+        "sha256": "5fab91c991527c17425e6c09a6c920b033f1e52e7b157b74784070f0bebe1b84"
+      },
+      "v2_observation": {
+        "path": "host/work/b4/owner-2/sessions/episode-interactive-1/obs_initial_p0.json",
+        "size": 102899,
+        "sha256": "926570f8d1735dfb15439b8c49b45bad5dd91eac4b14ce24b51f8811f3b331a9"
+      }
+    },
+    {
+      "attempted": true,
+      "audit": "NOT RUN",
+      "blocker": "ValueError: play load/script failed: {'commands': 0, 'detail': 'RuntimeError: missing/truncated/oversized runtime reply; see session_result.json', 'end_reason': 'error', 'journal_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'owner_playtest': 'NOT_ASSESSED', 'refused_commands': 0, 'session': {'error': 'ready: EOF before expected response', 'host_exit_code': 78, 'host_pid': 18776, 'observation_mode': 'player_v1', 'observe_players': [0, 1], 'status': 'fail', 'version': 1}, 'session_errors': [], 'status': 'PARTIAL', 'turns_completed': 0, 'version': 1}",
+      "copy": "host\\work\\b4\\Augustus Caesar_0047 BC-2825.Civ5Save",
+      "copy_unchanged": true,
+      "event_choice_commands": [],
+      "load": "REFUSED",
+      "native_refusal": [
+        "unsupported: FDataStream::Read.short_read [39866909,4,1]",
+        "civ5-runtime: ready: EOF before expected response"
+      ],
+      "result": {
+        "commands": 0,
+        "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+        "end_reason": "error",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "session": {
+          "error": "ready: EOF before expected response",
+          "host_exit_code": 78,
+          "host_pid": 18776,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "fail",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PARTIAL",
+        "turns_completed": 0,
+        "version": 1
+      },
+      "sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59",
+      "single_decision": "NOT RUN",
+      "size": 739551,
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\Augustus Caesar_0047 BC-2825.Civ5Save",
+      "load_result": {
+        "path": "host/work/b4/owner-3/result.json",
+        "size": 647,
+        "sha256": "913b3084caa3863dfc5e4e8046a99e90a7d0fabba66b922d29485537eac21411"
+      },
+      "native_log": {
+        "path": "host/work/b4/owner-3/sessions/episode-interactive-1/host.log",
+        "size": 460,
+        "sha256": "524fea8380d6971f9abc254002bc48ff5d3a7caee643e981953feb4e2f7b83e4"
+      }
+    },
+    {
+      "attempted": true,
+      "audit": "PASS",
+      "blocker": "ValueError: no supported single decision",
+      "copy": "host\\work\\b4\\astra-u2-20261009.Civ5Save",
+      "copy_unchanged": true,
+      "event_choice_commands": [],
+      "imported_save_sha256": "6bb03a1a706198fe1a54a17fe8b4e12606cdabe334b62be42c380362f1b816ff",
+      "load": "PASS",
+      "mandatory": {
+        "blocking_type": -1,
+        "policy": false,
+        "production": [],
+        "research": false
+      },
+      "needs_order": [],
+      "result": {
+        "commands": 0,
+        "end_reason": "quit",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_observed_turn": 2,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T18:31:54.045201+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\owner-4\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "6bb03a1a706198fe1a54a17fe8b4e12606cdabe334b62be42c380362f1b816ff",
+          "size": 682416
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 35848,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      },
+      "sha256": "ab373461d3da474bd15f3f2c489d01735372456ca7359651e3e44994cc5334df",
+      "single_decision": "REFUSED",
+      "size": 692296,
+      "source": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\astra-u2-20261009.Civ5Save",
+      "load_result": {
+        "path": "host/work/b4/owner-4/result.json",
+        "size": 1065,
+        "sha256": "d7f6b3545c420c1f0e3e3358bb490d1f822b3753877fdb4836c8dee5c3234701"
+      },
+      "native_log": {
+        "path": "host/work/b4/owner-4/sessions/episode-interactive-1/host.log",
+        "size": 9860,
+        "sha256": "f867fe6150f8e8896c99413777d7db6ea089140448a4ffeaea72015f66a153ac"
+      },
+      "v2_observation": {
+        "path": "host/work/b4/owner-4/sessions/episode-interactive-1/obs_initial_p0.json",
+        "size": 46648,
+        "sha256": "3208ea1d99df26156d20083118d9516bbd5710941ab5cb794584abee19b2e1df"
+      }
+    }
+  ],
+  "owner_integrity": [
+    {
+      "copy": "host\\work\\b4\\Augustus Caesar_0030 BC-3250.Civ5Save",
+      "source_sha256": "1c26c21fcdd21c23f97613c09d2b19c58a70c2b64af5be32878d15fb2b702733",
+      "copy_sha256": "1c26c21fcdd21c23f97613c09d2b19c58a70c2b64af5be32878d15fb2b702733",
+      "unchanged": true,
+      "size": 684154
+    },
+    {
+      "copy": "host\\work\\b4\\Augustus Caesar_0042 BC-2950.Civ5Save",
+      "source_sha256": "1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5",
+      "copy_sha256": "1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5",
+      "unchanged": true,
+      "size": 723986
+    },
+    {
+      "copy": "host\\work\\b4\\Augustus Caesar_0047 BC-2825.Civ5Save",
+      "source_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59",
+      "copy_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59",
+      "unchanged": true,
+      "size": 739551
+    },
+    {
+      "copy": "host\\work\\b4\\astra-u2-20261009.Civ5Save",
+      "source_sha256": "ab373461d3da474bd15f3f2c489d01735372456ca7359651e3e44994cc5334df",
+      "copy_sha256": "ab373461d3da474bd15f3f2c489d01735372456ca7359651e3e44994cc5334df",
+      "unchanged": true,
+      "size": 692296
+    }
+  ],
+  "events": {
+    "r6_merged": true,
+    "blocking_type_26_observed": false,
+    "event_choice_commands": [],
+    "status": "NOT EXERCISED",
+    "note": "Type 26 was expected before R6. No successfully loaded owner save had an event pending; the authorized single-event advance was not applicable."
+  },
+  "tests": {
+    "focused": {
+      "status": "PASS",
+      "count": 41,
+      "command": "python -m unittest stand.bench.test_states.SingleDecisionTests stand.bench.test_states.LibraryTests.test_every_published_state stand.play.test_play stand.bench.test_bench -v",
+      "log": {
+        "path": "host/work/b4/focused-tests-final.log",
+        "size": 6337,
+        "sha256": "6cb3d8d7cc4809c59a7022832239903ec8326c10b4d2be5693fff93bd0461f76"
+      }
+    },
+    "complete_library": {
+      "status": "FAIL",
+      "methods": 13,
+      "failure_records": 4,
+      "command": "python -m unittest stand.bench.test_states -v",
+      "failures": [
+        "missing m1_second_settler in turn range",
+        "s1_settler native bytes",
+        "s6_unhappiness native bytes",
+        "m2_research native bytes"
+      ],
+      "log": {
+        "path": "host/work/b4/library-tests-final.log",
+        "size": 5317,
+        "sha256": "295491e2d154ab5b4dbaddbc37d5675e15653136c8f3e476619838c60d2f9fb3"
+      }
+    }
+  },
+  "constraints": {
+    "game_launches": 0,
+    "x86_engine_runs": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "downloads": [],
+    "env_files_read": [],
+    "host_build_runtime_B1_pins_changes": "",
+    "original_fixture_files_verified": 4,
+    "new_state_files_max_bytes": 711487,
+    "native_bytes_normalized": false,
+    "owner_originals_unchanged": true,
+    "commits": "local only; no push or merge",
+    "outside_workspace_write": "Only the explicitly requested pipeline/B4/impl-status.md"
+  },
+  "requests": [
+    {
+      "id": "R-B4-01",
+      "status": "CLOSED",
+      "finding": "Merged R6 fixes duplicate GameplayEraChanged. Branch x64 rebuild PASS; B4 did not edit host.cpp."
+    },
+    {
+      "id": "R-B4-02",
+      "status": "OPEN_TRACK_R",
+      "finding": "player_v1 v2 has no river field. Owner approved S1 using visible coast, hills, resources and terrain symbols.",
+      "request": "Expose a native, visibility-audited river field before a future river-site probe. No river is asserted in S1."
+    },
+    {
+      "id": "R-B4-03",
+      "status": "APPROVED_SKIP",
+      "finding": "No full worker build action in the current model contract; S4 skipped by owner. B1 allowlist unchanged."
+    },
+    {
+      "id": "R-B4-04",
+      "status": "OPEN_TRACK_R",
+      "finding": "S1/S6/M2 second runs differ by 14/22/17 inflated bytes, all in team 3; equal envelope fields and player observations.",
+      "request": "Trace the native Team::Write bytes and fix their source without byte normalization. Pointer-shaped values are a hypothesis, not a diagnosed writer or proven gameplay impact."
+    },
+    {
+      "id": "R-B4-05",
+      "status": "OPEN_B4_COVERAGE",
+      "finding": "One discovery opening reaches second settler at turn 44, outside required 20-40; turn 40 progress 87/116.",
+      "request": "Find and freeze an earlier tiny_map opening, or obtain an explicit owner change to the turn limit. No impossibility claim; turn-44 candidate is retained but not published."
+    },
+    {
+      "id": "R-B4-06",
+      "status": "OPEN_TRACK_R_NONBLOCKING",
+      "finding": "VP GetUnhappiness omits citizen needs; GetExcessHappiness is the citizen happiness percentage. S6 is 15% and native fixture asserts citizen-needs unhappiness plus IsEmpireUnhappy.",
+      "request": "Clarify observation field semantics or expose native happy/unhappy citizen counts. Renderer now labels the pinned VP percentage; no host/schema edit."
+    },
+    {
+      "id": "R-B4-07",
+      "status": "OPEN_TRACK_R",
+      "finding": "Owner turn-47 copy refuses with FDataStream::Read.short_read [39866909,4,1], exit 78, before observation.",
+      "request": "Investigate that original-save layout/load path using the preserved copy. This profile refusal does not establish source-save corruption."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+Turn 1 | player 0 | alive | commands ready
+Map around (3, 4); > selection, each cell = T P F R I O U C
+         0         1         2         3         4         5         6     
+  7   ????????  ????????  ????????  ????????  ????????  ????????  ???????? 
+  6  ????????  ????????  00......  00......  00......  ????????  ???????? 
+  5   ????????  00......  00......  00......  00......  ????????  ???????? 
+  4  ????????  00......  00...... >00...0U.  00...0..  00......  ???????? 
+  3   ????????  00......  00...0..  00...0.C  00...0..  00......  ???????? 
+  2  ????????  00......  00......  00...0U.  00...0..  00......  ???????? 
+  1   ????????  00......  00......  00......  00......  ????????  ???????? 
+Legend: ? unknown; ~ fog/current unavailable; . none; U/u own/foreign unit; B both; C/c own/foreign city.
+terrain: 0=ID 0 [TERRAIN_GRASS]
+plot: 0=ID 2 [land]
+owner: 0=ID 0
+Selected plot (observed IDs): {'x': 3, 'y': 4, 'visible': True, 'owner': 0, 'improvement': -1, 'route': -1, 'current': {'plot_type': 2, 'terrain': 0, 'feature': -1, 'resource': -1, 'improvement_pillaged': False, 'route_pillaged': False, 'symbols': {'terrain': 'TERRAIN_GRASS', 'feature': None, 'resource': None, 'improvement': None}}}
+Own units (moves in 1/60 points):
+ > 1002 UNIT_WARRIOR [UNIT_WARRIOR] (3,4) moves=120/60 HP=100/100 level=1 promote=no orders=hold(skip) needs_order=no
+   1003 UNIT_SHOSHONE_PATHFINDER [UNIT_SHOSHONE_PATHFINDER] (3,2) moves=180/60 HP=100/100 level=1 promote=no orders=hold(skip) needs_order=no
+Own cities:
+   1007 TXT_KEY_CITY_NAME_ROME (3,3) pop=1 production=BUILDING_MONUMENT [BUILDING_MONUMENT] 4/65 food=2.36/15 growth turns=6 yields: YIELD_FOOD=2.36, YIELD_PRODUCTION=4, YIELD_GOLD=6, YIELD_SCIENCE=6.34, YIELD_CULTURE=1, YIELD_FAITH=0, YIELD_TOURISM=0, YIELD_GOLDEN_AGE_POINTS=0, YIELD_GREAT_GENERAL_POINTS=0, YIELD_GREAT_ADMIRAL_POINTS=0, YIELD_POPULATION=0, YIELD_CULTURE_LOCAL=1, YIELD_JFD_HEALTH=0, YIELD_JFD_DISEASE=0, YIELD_JFD_CRIME=0, YIELD_JFD_LOYALTY=0, YIELD_JFD_SOVEREIGNTY=0
+Economy: culture=52 next policy=52 free=0; gold=5 gross income=6 expenses=1 net=5 global happiness=7 global unhappiness=0 VP happiness ratio=100% (unhappy below 50%)
+Research: TECH_POTTERY [TECH_POTTERY] 6.34/63
+Known techs: TECH_AGRICULTURE
+Owned policies: 
+Mandatory: policy required; end_turn blocking_type=0
+research choices: 1=TECH_ANIMAL_HUSBANDRY [TECH_ANIMAL_HUSBANDRY]; 2=TECH_MINING [TECH_MINING]; 3=TECH_POTTERY [TECH_POTTERY]; 4=TECH_THE_WHEEL [TECH_THE_WHEEL]; 5=TECH_TRAPPING [TECH_TRAPPING]
+production 1007 choices: 1=BUILDING_MONUMENT [BUILDING_MONUMENT]; 2=BUILDING_SHRINE [BUILDING_SHRINE]; 3=UNIT_INCAN_SLINGER [UNIT_INCAN_SLINGER]; 4=UNIT_SHOSHONE_PATHFINDER [UNIT_SHOSHONE_PATHFINDER]; 5=UNIT_WARRIOR [UNIT_WARRIOR]; 6=UNIT_WORKER [UNIT_WORKER]
+policy choices: 1=POLICY_BRANCH_HONOR [POLICY_BRANCH_HONOR]; 2=POLICY_BRANCH_LIBERTY [POLICY_BRANCH_LIBERTY]; 3=POLICY_BRANCH_TRADITION [POLICY_BRANCH_TRADITION]
+promotion choices: (none)
+Met players: 63 team=63 WAR
+Visible foreign units: none
+Visible foreign cities: none

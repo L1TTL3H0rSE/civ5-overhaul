@@ -1,3 +1,33 @@
+# B4 iteration 2 — PARTIAL (2026-10-09): ten native single-decision states
+
+Merged HEAD `04fd679` includes R6's duplicate-era fix and R7. The unchanged branch x64 build
+compiled all 173 VP TUs (O1 / 43 majors); Rust rebuilt offline. All ten published v1 saves
+pass native construction audit, B3 reload audit and the single-decision check. Seven are
+byte-identical on a second fresh run. S1/S6/M2 differ in 14/22/17 inflated bytes, respectively,
+all in team 3; envelope fields and observations/rendering match. Exact writer and semantic
+impact remain unproved; R-B4-04 requests native tracing, not normalization.
+
+Seven designed states are real, including S5 at the approved pop 4. S4 is skipped as authorized.
+S1 uses visible coast/hills/resources/terrain; river observation remains R-B4-02. S6 asserts
+native citizen-needs unhappiness and has VP happiness ratio 15%, below 50%; the vanilla-style
+global counter is zero and is not the citizen-needs measure. Rendering now labels that distinction.
+M2 has five research choices at turn 20. The single discovery opening's second settler has
+87/116 production at turn 40 and is built by a frozen continuation at turn 44. That native
+candidate passes isolation but fails the required 20–40 range, and is not published.
+
+All four owner copies were loaded or exactly refused. 0030/0042 pass load/audit/isolation
+and byte repeat. 0047 refuses `FDataStream::Read.short_read [39866909,4,1]`, exit 78 before
+observation; no original-save corruption claim. Astra passes load/audit at turn 2 but has
+zero pending decisions. Originals/copies remain hash-equal. No loaded save required an event
+choice; event-26 handling is NOT EXERCISED by B4 despite merged R6 support.
+
+41 focused tests PASS. The complete library suite FAILS with four records: missing in-range
+M1 and three repeat subtests. This is measured partial coverage, not full state equivalence.
+All state files are at most 711487 bytes. [State table and exact hashes](../stand/bench/states/README.md),
+[machine-readable evidence](../stand/evidence/b4-states.json), and pipeline B4 `impl-status.md`
+retain native pairs, source/binary identities, build preparation failures and next requests.
+No host/build/runtime/B1/guard/pin edits, original-fixture changes, models, game/x86 runs,
+downloads, `.env` reads, push or merge. Local self-review only.
 # B5 — DONE (2026-10-09, codex/B5 from main 964e0c6)
 
 The owner-approved mandatory-promotion rule (mandate §8f) closes R6's turn-14
@@ -258,7 +288,6 @@ and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provid
 An early read-only history query on the reference partial clone attempted an implicit
 Git promisor fetch; DNS failed and nothing downloaded. Subsequent history reads use
 `GIT_NO_LAZY_FETCH=1`. Protected source/fixture/pin/policy files remain unchanged.
-
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
 Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).

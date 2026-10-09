@@ -4,6 +4,22 @@ R7 (`codex/R7`): performance measurements complete; integration PARTIAL because 
 **R6 — PARTIAL, 9 October, `codex/R6` from `8e45df3`; local commits only.** Commit 0 fixed the merged duplicate `GameplayEraChanged` and retained both callback journals. Both full 173-TU x64 builds and the final 43-civ/standard host rebuilds PASS. Events now expose native legal localized options and accept `event_choice`; exact Sonnet step-80 movement refuses before a native detour, then skip/save work. Native nonzero unhappiness/yield comparisons, x86/x64 article parity, Congress proposals and both friendship responses PASS. Diplomacy keeps the enclosing turn pending and preserves all Rust completion guards; both answers also pass after loading a v1 checkpoint. Six historical scenarios (46 x86 engine processes), 31 play tests, Rust 4+94, big-game/pins and native B3 frozen-state tests PASS. B1's two journals match through 14 turns, then mandatory promotion blocks the unchanged policy: >=30 turns is NOT PASS and no promotion rule was added. The unchanged historical native fault test fails because its settler/warrior stacking move is legal even on Commit 0. Casimir is classified as an unsupported older layout with a measured pregame four-byte shift; exact legacy-field identity remains unknown. Other diplomacy, including measured state 12, and clean budget exhaustion during a pending dialog remain gaps. Evidence and limits: [R6 loaded play](stand/evidence/r6-loaded-play.json), top [report](host/REPORT.md), [contract](host/CONTRACT.md), and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provider calls; an implicit Git promisor-fetch attempt failed DNS and downloaded nothing. This is self-review, not independent acceptance.
 
 **R4 iteration 2 — PARTIAL, 9 October, `codex/R4`.** Fresh repaired x64 runs reach 100/105 with clean exits; all nine paths match each other and official x86 at 101 checkpoints (0–100). Registry input is derived and hashed. R4-09 was a pre-existing x86 readiness-refresh omission, fixed without repinning. The x64 turn-zero treasury underflow is fixed as category 3 with a separate profile. Save100 → load →105 executes, and two reloads repeat exactly, but gameplay diverges from uninterrupted play at 101; deterministic save/reload remains FAIL. Official x86 completes 105 then crashes in teardown; no OOM or turn ceiling was established. Isolated 41–50 means: x64 8.50 s versus x86 1.84 s, with flags unchanged. Full tables, classifications and evidence: top [host/REPORT.md](host/REPORT.md) and [r4-big-game.json](stand/evidence/r4-big-game.json). Commits and remaining work: owner's `host/work/pipeline/R4/impl-status.md`. No deletions; cleanup retains the final three runs. Local commits only.
+
+**B4 — PARTIAL, iteration 2, 9 октября, `codex/B4` от merged `04fd679`.**
+R6 закрыл R-B4-01; x64 пересобран из ветки (173 VP TUs), Rust — offline. Получены 10 v1
+состояний с observation/rendered/meta: все native load/audit и single-decision PASS; 7 byte-repeat
+PASS, S1/S6/M2 FAIL (14/22/17 байтов блока team 3, причина не установлена). S1 опирается на
+видимые coast/hills/resources/terrain, river gap остаётся R-B4-02; S4 пропущен по разрешению,
+S5 — pop 4 с поселенцем. M2 — ход 20, пять технологий. Единственный discovery-рецепт даёт
+второго поселенца на ходе 44; кандидат проверен, но вне диапазона 20–40 и не опубликован.
+Owner 0030/0042 вошли в библиотеку; 0047 отказал `Read.short_read [39866909,4,1]` до observation;
+astra загрузился с audit PASS, но без единственного pending decision. Оригиналы/копии целы.
+Ни один загруженный save не потребовал event_choice: event-26 path в B4 NOT EXERCISED.
+41 focused tests PASS; полный library suite FAIL по M1 и трём raw repeats. Host/build/runtime/B1,
+guards/pins/исходные fixtures не менялись; моделей, игры, x86, push/merge не было.
+Таблица, SHA256 и команды: [states README](stand/bench/states/README.md),
+[evidence](stand/evidence/b4-states.json); статус: `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B4/impl-status.md`.
+
 # Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V2 — проверенный кандидат, установка решается владельцем)
 
 **V2 — DONE, 9 октября, `codex/V2`, кандидат V1+V2 не установлен.**

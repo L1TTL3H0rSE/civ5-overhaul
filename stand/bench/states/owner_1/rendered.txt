@@ -1,0 +1,35 @@
+Turn 30 | player 0 | alive | commands ready
+Map around (66, 33); > selection, each cell = T P F R I O U C
+         63        64        65        66        67        68        69    
+ 36  ~~~~....  ~~~~....  00......  00......  ~~~~....  ~~~~....  ???????? 
+ 35   ~~~~....  11......  110.....  11......  22.0....  ~~~~....  ???????? 
+ 34  ~~~~....  11......  12...0..  1101.0..  120.....  00......  ???????? 
+ 33   33......  11.2.0..  21...0UC >21...0U.  11......  00......  ~~~~.... 
+ 32  ~~~~....  33......  33...0..  33...0..  22.0....  11......  ~~~~.... 
+ 31   ~~~~....  33......  33......  33......  11......  ~~~~....  ~~~~.... 
+ 30  ????????  ????????  ????????  ~~~~....  ~~~~....  ~~~~....  ~~~~.... 
+Legend: ? unknown; ~ fog/current unavailable; . none; U/u own/foreign unit; B both; C/c own/foreign city.
+terrain: 0=ID 7 [TERRAIN_MOUNTAIN], 1=ID 0 [TERRAIN_GRASS], 2=ID 1 [TERRAIN_PLAINS], 3=ID 5 [TERRAIN_COAST]
+plot: 0=ID 0 [mountain], 1=ID 2 [land], 2=ID 1 [hills], 3=ID 3 [ocean]
+feature: 0=ID 5 [FEATURE_FOREST]
+resource: 0=ID 15 [RESOURCE_GOLD], 1=ID 23 [RESOURCE_SILK], 2=ID 1 [RESOURCE_HORSE]
+owner: 0=ID 0
+Selected plot (observed IDs): {'x': 66, 'y': 33, 'visible': True, 'owner': 0, 'improvement': -1, 'route': -1, 'current': {'plot_type': 2, 'terrain': 1, 'feature': -1, 'resource': -1, 'improvement_pillaged': False, 'route_pillaged': False, 'symbols': {'terrain': 'TERRAIN_PLAINS', 'feature': None, 'resource': None, 'improvement': None}}}
+Own units (moves in 1/60 points):
+ > 1002 UNIT_WARRIOR [UNIT_WARRIOR] (66,33) moves=120/60 HP=100/100 level=2 promote=no orders=sentry needs_order=no
+   1003 UNIT_SHOSHONE_PATHFINDER [UNIT_SHOSHONE_PATHFINDER] (81,34) moves=0/60 HP=48/100 level=3 promote=no orders=awake needs_order=no
+   1466 UNIT_WARRIOR [UNIT_WARRIOR] (65,33) moves=120/60 HP=100/100 level=1 promote=no orders=awake needs_order=yes
+Own cities:
+   1147 TXT_KEY_CITY_NAME_ROME (65,33) pop=3 production=BUILDING_GRANARY [BUILDING_GRANARY] 0/97 food=34.76/64 growth turns=9 yields: YIELD_FOOD=3.3, YIELD_PRODUCTION=6, YIELD_GOLD=7, YIELD_SCIENCE=7.02, YIELD_CULTURE=1, YIELD_FAITH=2, YIELD_TOURISM=0, YIELD_GOLDEN_AGE_POINTS=0, YIELD_GREAT_GENERAL_POINTS=0, YIELD_GREAT_ADMIRAL_POINTS=0, YIELD_POPULATION=0, YIELD_CULTURE_LOCAL=1, YIELD_JFD_HEALTH=0, YIELD_JFD_DISEASE=0, YIELD_JFD_CRIME=0, YIELD_JFD_LOYALTY=0, YIELD_JFD_SOVEREIGNTY=0
+Economy: culture=32 next policy=78 free=0; gold=174 gross income=7 expenses=1 net=6 global happiness=7 global unhappiness=0 VP happiness ratio=100% (unhappy below 50%)
+Research: TECH_THE_WHEEL [TECH_THE_WHEEL] 16.42/94
+Known techs: TECH_AGRICULTURE, TECH_POTTERY, TECH_ANIMAL_HUSBANDRY
+Owned policies: 
+Mandatory: end_turn blocking_type=3
+research choices: 1=TECH_MINING [TECH_MINING]; 2=TECH_SAILING [TECH_SAILING]; 3=TECH_THE_WHEEL [TECH_THE_WHEEL]; 4=TECH_TRAPPING [TECH_TRAPPING]
+production 1147 choices: 1=BUILDING_GRANARY [BUILDING_GRANARY]; 2=BUILDING_MONUMENT [BUILDING_MONUMENT]; 3=UNIT_INCAN_SLINGER [UNIT_INCAN_SLINGER]; 4=UNIT_SHOSHONE_PATHFINDER [UNIT_SHOSHONE_PATHFINDER]; 5=UNIT_WARRIOR [UNIT_WARRIOR]; 6=UNIT_WORKER [UNIT_WORKER]; 7=PROCESS_FOOD [PROCESS_FOOD]
+policy choices: (none)
+promotion choices: (none)
+Met players: 1 team=1 peace, 15 team=15 peace, 48 team=48 peace, 63 team=63 WAR
+Visible foreign units: none
+Visible foreign cities: none
