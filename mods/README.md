@@ -1,12 +1,98 @@
-# U1 — installed mod set fixes, 2026-10-09
+# U1 + U2 — installed mod set fixes, 2026-10-09
 
 Fix 1 установлен в **Gedemon's YnAEMP v25** и проверен офлайн. Fix 2 —
 **NEEDS_SCREENSHOT**, UI не изменён. Игровая приёмка остаётся за владельцем.
 
-Рабочая ветка: `codex/U1`, только локальный коммит. Основание: запрос U1 и
+Рабочие ветки: U1 — `codex/U1`, U2 — `codex/U2`, только локальные коммиты. Основание: запросы владельца и
 `civ5-plan.md`, «Мандат», §0 п.8. DLL/exe, сохранения, config.ini, шрифты,
 лаунчер и код host/stand/runtime не менялись. Единственная запись вне MODS и
-этого worktree — запрошенный `civ5/host/work/pipeline/U1/impl-status.md`.
+соответствующего worktree — запрошенные `civ5/host/work/pipeline/U1/impl-status.md`
+и `civ5/host/work/pipeline/U2/impl-status.md`.
+
+## U2: отсутствующая таблица исторических ресурсов
+
+Установлен минимальный guard в `LUA/YnaemLoading.lua:AddResourcesForCivs`.
+Если `GameInfo.Civilizations_YnAEMPRequestedResources` отсутствует, пропускается
+только её цикл, а `print("requested-resources table absent, skipped")` записывается
+один раз за вызов инициализации, вне цикла игроков. Существующие
+`Civilizations_<MapPrefix>RequestedResource` продолжают обрабатываться для всех
+живых игроков со стартовой клеткой. При наличии extension-таблицы её прежний
+цикл выполняется без изменения строк, фильтра или правил размещения.
+При выключенной Historic Starting Resources сохраняется ранний выход без сообщения.
+
+Корень ошибки подтверждён поиском по **9 SQL, 14 XML и 13 Lua** установленной v25:
+единственное упоминание таблицы — вызов на строке 707 U1 (637 оригинала `.bak`).
+Ни определения, ни строк нет; в текущей `Civ5DebugDatabase.db`, открытой `mode=ro`,
+таблица также отсутствует. В отличие от неё,
+`Civilizations_EuroGiantRequestedResource` существует и содержит 27 строк.
+Никакие таблицы или строки U2 не добавляет.
+
+В A1 Historic Starting Resources была включена. `Lua.log:1037–1044` показывает
+обработку базовых запросов Рима и затем ошибку. Она прерывала:
+
+1. Extension-цикл первого игрока и исторические ресурсы остальных игроков
+   (в A1 — остальных 19 majors и 20 city-states; размещение зависит от их строк).
+2. Возврат в `InitializeYnaem`: вызов `AddDeposit()` (внутри него есть отдельная
+   проверка ResourceDeposit), затем условное сообщение ResourceGeo и вызов
+   `AddResourcesForWorldBuilderMap()`.
+3. Завершающее сообщение `Ynaem pre-load setup finished` и возврат в
+   `Override/MapGenerator.lua:AddGoodies`, где далее размещаются руины при
+   разрешающих настройках эпохи/игры.
+
+Для EuroGiant текущая таблица `Resource_EuroGiantGisementPosition` пуста:
+пропущенный вызов `AddDeposit` не доказывает потерю реальных залежей в A1.
+ResourceGeo в A1 равнялся 0, поэтому его сообщение и после исправления не ожидается.
+
+Это **не** означает отсутствие всех ресурсов: после ошибки A1 логирует общий
+ресурсный проход с `Lua.log:1045`, включая размещение и подсчёты. Он уже не мог
+быть продолжением прерванного `InitializeYnaem`. U2 восстанавливает именно этот
+Lua-путь; фактическое поведение полного загрузчика проверяется отдельно в A2.
+
+Upstream проверен только чтением веб-страниц, без скачивания файлов. Авторская
+[страница Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1623957266)
+описывает v25 и v25.1 (исправления Cultural Diversity), но не определение этой
+таблицы. Публичный
+[проект Gedemon](https://github.com/Gedemon/Civ5-YnAEMP/blob/master/Yet%20%28not%29%20Another%20Earth%20Maps%20Pack.civ5proj)
+имеет `ModVersion=23`, то есть старше установленного. Более новое определение
+и реальные upstream-строки **не найдены/не подтверждены**; ссылка Master Support
+File и changelog не открылись через веб-инструмент. Из локального потребителя
+известны лишь `MapPrefix`, `Req1..Req6`, `Yield1..Yield6`; это не доказательство
+существования или содержимого таблицы в другой версии.
+
+Проверка: `python mods/test_u1.py` теперь дополнительно исполняет
+`test_u2.lua`, загружая **весь** `YnaemLoading.lua` в родной Lua 5.1. На U1 новый
+тест сначала воспроизвёл ошибку строки 707; на U1+U2 прошли absent/populated/empty,
+опция on/off, следующие majors/minor, пропуск dead/no-start игроков, единственное
+сообщение, настоящий `AddDeposit` с пустой таблицей и завершение `InitializeYnaem`.
+Вызов общего ресурсного прохода проверяется sentinel-заглушкой, рельеф не моделируется.
+Все прежние U1 проверки также PASS. Игра не запускалась; A2 — **NOT RUN**.
+
+Перед записью 2026-10-09 18:38:12 MSK `CivilizationV*` отсутствовал. Текущий U1
+сохранён как `YnaemLoading.lua.bak-u1-f62f374a`; оригинальный `.bak` не изменён.
+В `hashes.json` прежние поля `before/after/patch/backup` описывают накопительный
+патч **original v25 → U1+U2**, а вложенные `u2.before/after/backup` — этот переход
+**U1 → U1+U2**. Патч Loading пересоздан от оригинального `.bak`; побайтовый
+apply/reverse round-trip PASS, включая CRLF и EOF.
+
+**Откатить только U2, сохранив U1** (игра должна быть закрыта):
+
+```powershell
+$repo = 'C:\Dev\_Personal\_Mods\civ5-u2'
+$c = Get-Content -LiteralPath "$repo\mods\hashes.json" -Raw | ConvertFrom-Json |
+    Where-Object relative -eq 'LUA/YnaemLoading.lua'
+$running = @(Get-CimInstance Win32_Process -Filter "Name LIKE 'CivilizationV%'" -ErrorAction Stop)
+if ($running.Count) { throw 'Close Civ5 first' }
+if ((Get-FileHash -LiteralPath $c.path).Hash -ne $c.u2.after) { throw 'Later edits found; stop' }
+if ((Get-FileHash -LiteralPath $c.u2.backup).Hash -ne $c.u2.before) { throw 'U1 backup mismatch; stop' }
+[IO.File]::Copy($c.u2.backup, $c.path, $true)
+if ((Get-FileHash -LiteralPath $c.path).Hash -ne $c.u2.before) { throw 'Rollback hash mismatch' }
+```
+
+Обе резервные копии оставить. После такого отката U2-регрессия ожидаемо падает;
+это возврат дефекта, а не ошибка процедуры. Для повторной установки U2 можно
+восстановить Loading из проверенного оригинального `.bak` и применить **только**
+накопительный `YnaemLoading.lua.patch`, проверив оригинальный `before` и новый
+`after`. Накопительный патч нельзя накладывать поверх U1.
 
 ## Почему v25
 
@@ -125,17 +211,17 @@ backup сохранены в [hashes.json](hashes.json). Все `.bak` имею�
 | File (relative to the active mod root) | SHA-256 before / `.bak` | SHA-256 after |
 |---|---|---|
 | `GameSetup/YnaemSetup.lua` | `b820a1c13ec01cd3908451c7666d05cd2f9ca01398f1e53b991ae3ac9d7b4821` | `8eec2a6c7c4afc20a710e645b7cd30eca51fe2c21d3cd331f77e9a088bac78e0` |
-| `LUA/YnaemLoading.lua` | `62c4946c24039f746a95d8a23065e1eb2f17e114ecf24c12cb2e5af993b4d979` | `f62f374a04f06d6893e8731885eaff0eb3f29bf1a30960056a3a59b82702567e` |
+| `LUA/YnaemLoading.lua` (U1+U2) | `62c4946c24039f746a95d8a23065e1eb2f17e114ecf24c12cb2e5af993b4d979` | `f0e7dba0b4272048919dfdbdebe6024ee41b2a3505c4fecd333d08f4c35e18d6` |
 | `LUA/YnaemInGame.lua` | `bc9071b4680e27658a82d820a62040491086a86e1b6f6ed2c3d94e98d2c38de8` | `0c754d9f358adfafbea0ff5370b1e91a5b243451f050be37e5cb8588cfbf850b` |
 
-## Повторное применение и откат
+## Повторное применение и полный откат U1 + U2
 
 Закрыть игру. Запустить PowerShell, затем задать пути:
 
 ```powershell
-$repo = 'C:\Dev\_Personal\_Mods\civ5-u1'
+$repo = 'C:\Dev\_Personal\_Mods\civ5-u2'
 $mod = "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS\Gedemon's YnAEMP v25"
-$changes = Get-Content -LiteralPath "$repo\mods\hashes.json" -Raw | ConvertFrom-Json
+$changes = Get-Content -LiteralPath "$repo\mods\hashes.json" -Raw | ConvertFrom-Json | Where-Object patch
 $patches = @($changes | ForEach-Object { Join-Path $repo $_.patch })
 $tasks = tasklist /FI 'IMAGENAME eq CivilizationV*' /FO CSV /NH
 $tasks

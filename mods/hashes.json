@@ -11,9 +11,14 @@
     "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemLoading.lua",
     "relative": "LUA/YnaemLoading.lua",
     "before": "62c4946c24039f746a95d8a23065e1eb2f17e114ecf24c12cb2e5af993b4d979",
-    "after": "f62f374a04f06d6893e8731885eaff0eb3f29bf1a30960056a3a59b82702567e",
+    "after": "f0e7dba0b4272048919dfdbdebe6024ee41b2a3505c4fecd333d08f4c35e18d6",
     "patch": "mods/patches/Gedemon's YnAEMP v25/LUA/YnaemLoading.lua.patch",
-    "backup": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemLoading.lua.bak"
+    "backup": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemLoading.lua.bak",
+    "u2": {
+      "before": "f62f374a04f06d6893e8731885eaff0eb3f29bf1a30960056a3a59b82702567e",
+      "after": "f0e7dba0b4272048919dfdbdebe6024ee41b2a3505c4fecd333d08f4c35e18d6",
+      "backup": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemLoading.lua.bak-u1-f62f374a"
+    }
   },
   {
     "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemInGame.lua",

@@ -34,3 +34,43 @@ INFO: No tasks are running which match the specified criteria.
 Existing .bak verified against initial before hash and left untouched.
 intermediate 3a64bf7af8bb82155172c3ae3b1c41c55275bc14b36b4a9d312ef9fb060a8407
 final        f62f374a04f06d6893e8731885eaff0eb3f29bf1a30960056a3a59b82702567e
+
+U2, 2026-10-09
+ROOT CAUSE: 9 SQL + 14 XML + 13 Lua searched in the installed v25.
+Only exact table-name hit: LUA/YnaemLoading.lua:707; no definition or rows.
+Read-only Civ5DebugDatabase.db: table absent; Civilizations_EuroGiantRequestedResource has 27 rows.
+Resource_EuroGiantGisementPosition exists with 0 rows; skipped AddDeposit is not evidence of missing A1 deposits.
+DB SHA-256: cefbdca83b90641788d979467d7b9619e36481b7996bdd237b2fc233c4f0a184
+A1 Lua.log SHA-256: 1eb84dbdf5f72cb8c758bea62a89ff5de08f15c45374ca674ed8f5f972b3ae75
+
+RED: python mods/test_u1.py, installed U1 before the edit.
+All U1 assertions PASS; the new U2 harness fails with:
+=YnaemLoading.lua:707: attempt to call field 'Civilizations_YnAEMPRequestedResources' (a nil value)
+GREEN: python mods/test_u1.py --root mods/work/u2/candidate
+All three syntax checks, U1 assertions and U2 assertions PASS.
+CUMULATIVE PATCH ROUNDTRIP PASS: original v25 -> U1+U2 -> original; exact bytes/CRLF/EOF.
+Patch SHA-256: 65992c8a55e7888f43010c76529626e9341c1a04dd821c694b0efe8e050b9dd5
+
+2026-10-09T18:38:12.2435015+03:00 Get-CimInstance Win32_Process, Name LIKE 'CivilizationV%': 0 processes.
+Installed only LUA/YnaemLoading.lua, after creating the U1 checkpoint with overwrite disabled.
+before U1: f62f374a04f06d6893e8731885eaff0eb3f29bf1a30960056a3a59b82702567e
+after U2:  f0e7dba0b4272048919dfdbdebe6024ee41b2a3505c4fecd333d08f4c35e18d6
+new backup: YnaemLoading.lua.bak-u1-f62f374a (matches before U1)
+original .bak unchanged: 62c4946c24039f746a95d8a23065e1eb2f17e114ecf24c12cb2e5af993b4d979
+
+GREEN: python mods/test_u1.py, installed U1+U2 after the edit.
+SYNTAX PASS: GameSetup/YnaemSetup.lua
+SYNTAX PASS: LUA/YnaemLoading.lua
+SYNTAX PASS: LUA/YnaemInGame.lua
+PASS: native Lua selection, placement, option-off, shortage and determinism assertions
+PASS: U2 absent/populated/empty table, option-off, later players, deposits and initialization completion
+Six U2 cases: each table state with Historic Starting Resources on and off.
+Absent/on logs once for three eligible players; present/on processes extension rows; empty/on emits no warning.
+Real AddDeposit uses an empty table; world-resource call is a sentinel, not a terrain simulation.
+MOD SCOPE PASS: all 114 other existing mod files have identical SHA-256; only the named U1 backup was added.
+HASH MANIFEST PASS: all three installed Lua files and original backups match; U1 checkpoint matches u2.before.
+ui-inventory.md does not list YnaemLoading.lua; unchanged.
+Raw git diff --check flags preserved CRLF/whitespace in the byte-exact .patch payload.
+git diff --check excluding the byte-exact patch: PASS. Patch verified by exact apply/reverse, not whitespace normalization.
+Final Ponytail self-review: six executable lines added (guard/log/end), existing loop reindented, no rows/dependencies added.
+No game launch; A2 NOT RUN. Newer upstream table definition/rows NOT CONFIRMED (read-only web check; no downloads).

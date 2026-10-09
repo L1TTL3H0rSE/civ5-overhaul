@@ -86,3 +86,100 @@
  		print("-------------------------------")
  		print("Set minor civs Starting Plots")
  
+@@ -573,6 +643,10 @@
+ 		
+ 	local mapID = modUserData.GetValue ("MapID")
+ 	tableName = "Civilizations_" .. g_MapList[mapID].TablePrefix .. "RequestedResource"
++	local requestedResources = GameInfo.Civilizations_YnAEMPRequestedResources
++	if not requestedResources then
++		print("requested-resources table absent, skipped")
++	end
+ 
+ 	--for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+ 	for i = 0, GameDefines.MAX_CIV_PLAYERS-1, 1 do
+@@ -634,46 +708,48 @@
+ 						reqResource = row["Req" .. i]
+ 					end
+ 				end
+-				for row in GameInfo.Civilizations_YnAEMPRequestedResources("MapPrefix ='" .. g_MapList[mapID].TablePrefix .. "'") do
+-					local i = 1
+-					local reqResource = row["Req" .. i]
+-					while reqResource do
+-						if ResourceExist ( reqResource ) then
+-							local resourceID = GameInfo["Resources"][reqResource]["ID"]
+-							local yield = row["Yield" .. i]
+-							-- put the available plots of the region in a table
+-							local plotTable= {}
+-							local alreadyPlaced = false
+-							-- x,y reversed, not reversed, just print test and set...
+-							plotTable, alreadyPlaced = CheckVicinity(3, "RequestedResource", resourceID, startY, startX)
+-							-- if no result at close proximity, try larger
+-							if (#plotTable == 0) and (not alreadyPlaced) and not player:IsMinorCiv() then
+-								print (" no result, try a larger search...")
+-								plotTable, alreadyPlaced = CheckVicinity(6, "RequestedResource", resourceID, startY, startX)
+-								-- on larger search, place the resource anyway, a duplicate could belong to another civ...
+-								alreadyPlaced = false 
++				if requestedResources then
++					for row in requestedResources("MapPrefix ='" .. g_MapList[mapID].TablePrefix .. "'") do
++						local i = 1
++						local reqResource = row["Req" .. i]
++						while reqResource do
++							if ResourceExist ( reqResource ) then
++								local resourceID = GameInfo["Resources"][reqResource]["ID"]
++								local yield = row["Yield" .. i]
++								-- put the available plots of the region in a table
++								local plotTable= {}
++								local alreadyPlaced = false
++								-- x,y reversed, not reversed, just print test and set...
++								plotTable, alreadyPlaced = CheckVicinity(3, "RequestedResource", resourceID, startY, startX)
++								-- if no result at close proximity, try larger
++								if (#plotTable == 0) and (not alreadyPlaced) and not player:IsMinorCiv() then
++									print (" no result, try a larger search...")
++									plotTable, alreadyPlaced = CheckVicinity(6, "RequestedResource", resourceID, startY, startX)
++									-- on larger search, place the resource anyway, a duplicate could belong to another civ...
++									alreadyPlaced = false 
++								end
++								-- select a plot randomly to place the resource
++								if alreadyPlaced then
++									print ("  The requested " .. reqResource .. " was already available for " .. civType .. ", there was " .. #plotTable .. " other plot(s) available")
++								elseif #plotTable > 0 then
++									local r = math.random(#plotTable)
++	
++									local plot = plotTable[r]
++									plot:SetResourceType(resourceID, yield)
++									print ("placed " .. reqResource .. " for " .. civType .. ", there was " .. #plotTable .. " plot(s) available" )
++								else
++									print ("no plot available to place " .. reqResource .. " for " .. civType)
++								end
++							else
++								print ("  The requested " .. reqResource .. " can't be placed for " .. civType .. ", it wasn't found in resource table")
+ 							end
+-							-- select a plot randomly to place the resource
+-							if alreadyPlaced then
+-								print ("  The requested " .. reqResource .. " was already available for " .. civType .. ", there was " .. #plotTable .. " other plot(s) available")
+-							elseif #plotTable > 0 then
+-								local r = math.random(#plotTable)
+-	
+-								local plot = plotTable[r]
+-								plot:SetResourceType(resourceID, yield)
+-								print ("placed " .. reqResource .. " for " .. civType .. ", there was " .. #plotTable .. " plot(s) available" )
+-							else
+-								print ("no plot available to place " .. reqResource .. " for " .. civType)
++							-- next resource...
++							i = i + 1
++							if i > MAX_REQUESTED_RESOURCE then
++								break
+ 							end
+-						else
+-							print ("  The requested " .. reqResource .. " can't be placed for " .. civType .. ", it wasn't found in resource table")
++							reqResource = row["Req" .. i]
+ 						end
+-						-- next resource...
+-						i = i + 1
+-						if i > MAX_REQUESTED_RESOURCE then
+-							break
+-						end
+-						reqResource = row["Req" .. i]
+ 					end
+ 				end
+ 			end
