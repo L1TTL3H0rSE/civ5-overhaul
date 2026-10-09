@@ -106,7 +106,7 @@
     "Activated=1 from copied Civ5ModsDatabase.db; require Enabled=1 and unique installed modinfo matching GUID/version; modinfo supplies name.",
     "Same eight active mod names/versions as repository mods/ui-inventory.md; installed does not itself imply activated.",
     "DLC IDs are DownloadableContent WHERE IsActive=1 in the exact pinned modded.db; UUID formatting normalized.",
-    "Historical gameplay DB hash differs from the current cache gameplay DB: this is the owner-authorized registry input derived from the matching recorded installed set, not a claimed byte-identical historical cache snapshot."
+    "Pinned modded.db and the current game cache have different physical SHA256 values, but a read-only comparison proves all 1222 non-sqlite table schemas and complete row multisets equal. The current activated cache and installed inventory therefore accompany the same assembled gameplay contents; no byte-identical historical cache claim is made."
   ],
   "mods": [
     {
@@ -166,5 +166,18 @@
     "ecf7c605-ba11-4cac-8d80-d71306aac471"
   ],
   "query_guid": "2968ab37-29a3-4de7-8b84-ece688231e40",
-  "query_present": false
+  "query_present": false,
+  "gameplay_cache_comparison": {
+    "pinned": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    "current_cache": {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\cache\\Civ5DebugDatabase.db",
+      "sha256": "8aef66b0448b120d93c614074cfb3d1cacc973ab995e5f1503db3f3649c00de3"
+    },
+    "method": "Read-only SQL: exact schemas and sorted complete row lists for every non-sqlite table; differences retain row counts and examples.",
+    "equal_tables": 1222,
+    "differing_tables": []
+  }
 }

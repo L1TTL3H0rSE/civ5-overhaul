@@ -36,6 +36,9 @@ initialization and incomplete turns. Host `simulation_s` is elapsed wall time in
 journal overhead; `turn_wall_s` additionally includes checkpoint/sampler work. Startup has its own sample.
 Peaks are the largest *observed* counters; an abrupt exit can occur after the last live sample.
 The runner never kills a process; the existing named x86 mutex/process guard serializes x86 runs.
+In the x86 `big-43` profile, an unsupported callback writes the failed result and exits 78 immediately,
+without returning a generated default or attempting teardown from a partially advanced round. This
+contains the observed secondary teardown heap error; it does not establish that error's underlying cause.
 
 R4 selects `CIV5_R1_JOURNAL_SUMMARY=2`: all argumentless calls can be grouped into counts and ordered
 FNV fingerprints; arguments/refusals stay individual. Existing mode 1/full behavior is preserved.
@@ -62,6 +65,24 @@ input and its derivation from the owner's cache, installed manifests, repository
 The `big-43` profile also accepts `--mode load --save <v1>` on x64. `--turns 5` advances five more rounds
 from the saved turn; turn samples use the actual restored turn. Creation requires all 63 nonbarbarian
 players alive; load permits legal eliminations but still requires AI majors and Huge dimensions.
+
+`CvUnit::DoUpgradeTo` can request selection of an upgraded unit belonging to active AI player 0.
+The host supports that reached replacement selection (`clear=true`, `toggle=false`, `sound=false`):
+it stores owner/ID, resolves fresh ICv wrappers, and exposes consistent selected/head/length/plot reads.
+Removal and clearing update the same state; visual deselection is journaled before the engine's logical
+removal. `selection.jsonl` records transitions; each replacement checks real DLL `IsSelected` readback.
+Other selection modes still refuse. The visibility flag set by `CvPlot::setRevealed` and read for camera
+cycle timing by `CvUnitMission` is stored exactly as supplied. Selection is client state, not a player command.
+`GameplayMinimapUnitSelect` records the presentation event after verifying its coordinates against the
+selected DLL unit. It does not move the unit or draw the original client's minimap.
+AI gold-tribute requests dispatch `ICvNetMessageHandler2::ResponseMinorCivBullyGold` with the supplied
+arguments. `minor_bully_gold.jsonl` records eligibility and before/after treasury; an eligible request
+must produce a real increase. VP applies tribute scaling, yields and diplomatic consequences.
+
+The legacy x86 `--command move --turns 1` boundary now calls the same `UpdateTestEndTurn` readiness
+refresh as the action path and x64. Pre-R4 `01ae171` reproduces its stale `blocking_type=-1`; the actual
+next-turn block is 3. Both official and exact historical pinned DLL controls pass unchanged pins after
+the refresh. `playAITurn`/`TURN_END` did not cause this legacy-path defect.
 The separate R4 profile pins RNG/turn values and SHA256 of each of the nine semantic PATHS at every
 completed boundary; this establishes repeated-process regression, not original-client equivalence.
 

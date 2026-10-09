@@ -180,6 +180,11 @@ void engineUnsupported(const char* name) {
 #endif
     ++g.calls[name];
     if (++g.unsupported[name] == 1) fail(std::string("unsupported engine call ") + name);
+    if (!strcmp(g.arg("profile"), "big-43")) {
+        // Do not return a generated default or uninitialize a partially advanced unsupported round.
+        TerminateProcess(GetCurrentProcess(), 78);
+        __assume(0);
+    }
 }
 
 // The DLL's assert handler shows a MessageBox (Cancel = exit, OK = continue and ignore). Its import of MessageBoxA
@@ -371,12 +376,51 @@ struct ScriptSystem : ScriptSystemStubs {
 
 // The exe's UI state the DLL reads back. Flags are kept exactly as the DLL sets them; nothing is shown.
 struct UserInterface : UserInterfaceStubs {
+    ICvGameContext1* ctx;
+    int selectedPlayer, selectedUnit;
     bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
     int cycle;
-    bool noPopups, movedUnit;
+    bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    bool IsSelectedUnitRevealingNewPlots() const override { R1_ICV("ui.IsSelectedUnitRevealingNewPlots") return selectedUnitRevealing; }
+    void SetSelectedUnitRevealingNewPlots(bool value) override { R1_ICV("ui.SetSelectedUnitRevealingNewPlots") selectedUnitRevealing = value; }
+    bool selectionEvent(const char* operation, ICvUnit1* unit) {
+        FILE* f = fopen((std::string(g.arg("out")) + "\\selection.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write selection journal"); return false; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"operation\":%s,\"player\":%d,\"unit\":%d,\"selected_player\":%d,\"selected_unit\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), jstr(operation).c_str(), unit ? unit->GetOwner() : -1,
+            unit ? unit->GetID() : -1, selectedPlayer, selectedUnit);
+        int closed = fclose(f);
+        if (wrote < 0 || closed) { fail("selection journal write failed"); return false; }
+        return true;
+    }
+    void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
+        R1_ICV("ui.selectUnit")
+        // shortcut: only replacement selection reached by DoUpgradeTo; group/toggle/audio modes still refuse.
+        if (!ctx || !unit || !clear || toggle || sound || unit->GetOwner() != ctx->GetGame()->GetActivePlayer()) {
+            engineUnsupported("ui.selectUnit.mode"); return;
+        }
+        selectedPlayer = unit->GetOwner(); selectedUnit = unit->GetID();
+        ICvUnit1* check = GetHeadSelectedUnit();
+        bool valid = check && check->GetOwner() == selectedPlayer && check->GetID() == selectedUnit &&
+            check->IsSelected() && GetLengthSelectionList() == 1;
+        if (check) check->Destroy();
+        if (!valid) { fail("selection readback disagrees with requested unit"); return; }
+        selectionEvent("replace", unit);
+    }
+    void ClearSelectionList() override {
+        R1_ICV("ui.ClearSelectionList")
+        selectedPlayer = selectedUnit = -1;
+        selectionEvent("clear", NULL);
+    }
+    void VisuallyDeselectUnit(ICvUnit1* unit) override {
+        R1_ICV("ui.VisuallyDeselectUnit")
+        // The renderer event precedes CvUnit::kill's logical RemoveFromSelectionList.
+        if (!unit || !IsUnitSelected(unit->GetOwner(), unit->GetID())) { fail("visual deselection is not selected"); return; }
+        selectionEvent("visually_deselect", unit);
+    }
     void PublishPlayerTurnStatus(CvDLLInterfaceIFaceBase::TURN_STATUS_TYPE status, PlayerTypes player, const char* tag) override {
         engineNoop("ui.PublishPlayerTurnStatus");
         if (strcmp(g.arg("profile"), "big-43")) return;
@@ -401,16 +445,28 @@ struct UserInterface : UserInterfaceStubs {
     void setHasMovedUnit(bool b) override { R1_ICV("ui.setHasMovedUnit") movedUnit = b; }
     bool IsDontShowPopups() const override { R1_ICV("ui.IsDontShowPopups") return noPopups; }
     void SetDontShowPopups(bool b) override { R1_ICV("ui.SetDontShowPopups") noPopups = b; }
-    bool IsUnitSelected(PlayerTypes, int) override { R1_ICV("ui.IsUnitSelected") return false; }   // nothing is ever selected
-    ICvPlot1* getSelectionPlot() override { R1_ICV("ui.getSelectionPlot") return NULL; }
+    bool IsUnitSelected(PlayerTypes player, int unit) override { R1_ICV("ui.IsUnitSelected") return selectedUnit >= 0 && selectedPlayer == player && selectedUnit == unit; }
+    ICvPlot1* getSelectionPlot() override {
+        R1_ICV("ui.getSelectionPlot")
+        ICvUnit1* unit = GetHeadSelectedUnit();
+        ICvPlot1* plot = unit ? unit->GetPlot() : NULL;
+        if (unit) unit->Destroy();
+        return plot;
+    }
     bool isCitySelected(ICvCity1*) override { R1_ICV("ui.isCitySelected") return false; }
-    bool RemoveFromSelectionList(ICvUnit1*) override { R1_ICV("ui.RemoveFromSelectionList") return false; }   // nothing is ever selected
+    bool RemoveFromSelectionList(ICvUnit1* unit) override {
+        R1_ICV("ui.RemoveFromSelectionList")
+        if (!unit || !IsUnitSelected(unit->GetOwner(), unit->GetID())) return false;
+        selectedPlayer = selectedUnit = -1;
+        selectionEvent("remove", unit);
+        return true;
+    }
     void setNoSelectionListCycle(bool b) override { R1_ICV("ui.setNoSelectionListCycle") noCycle = b; }
     bool IsOptionNoRewardPopups() override { R1_ICV("ui.IsOptionNoRewardPopups") return false; }   // user option at its default
     int getCycleSelectionCounter() override { R1_ICV("ui.getCycleSelectionCounter") return cycle; }
     void setCycleSelectionCounter(int v) override { R1_ICV("ui.setCycleSelectionCounter") cycle = v; }
     void changeCycleSelectionCounter(int d) override { R1_ICV("ui.changeCycleSelectionCounter") cycle += d; }
-    int GetLengthSelectionList() override { R1_ICV("ui.GetLengthSelectionList") return 0; }    // nothing is ever selected (see GetHeadSelectedUnit)
+    int GetLengthSelectionList() override { R1_ICV("ui.GetLengthSelectionList") return selectedUnit < 0 ? 0 : 1; }
     void* DLLCALL QueryInterface(GUID g) override { R1_ICV("ui.QueryInterface")
         return same(g, guidICvUnknown) || same(g, guidICvUserInterface1) || same(g, guidICvUserInterface2) ? this : NULL;
     }
@@ -418,7 +474,14 @@ struct UserInterface : UserInterfaceStubs {
     bool isDiploActive() override { R1_ICV("ui.isDiploActive") return diploActive; }
     bool isPopupUp() override { R1_ICV("ui.isPopupUp") return false; }
     bool isCityScreenUp() override { R1_ICV("ui.isCityScreenUp") return false; }
-    ICvUnit1* GetHeadSelectedUnit() override { R1_ICV("ui.GetHeadSelectedUnit") return NULL; }   // nothing is ever selected
+    ICvUnit1* GetHeadSelectedUnit() override {
+        R1_ICV("ui.GetHeadSelectedUnit")
+        if (selectedUnit < 0) return NULL;
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)selectedPlayer);
+        ICvUnit1* unit = player->GetUnit(selectedUnit); player->Destroy();
+        if (!unit) fail("selected unit disappeared without removal callback");
+        return unit;
+    }
     bool canEndTurn() const override { R1_ICV("ui.canEndTurn") return endTurn; }
     void setCanEndTurn(bool b) override { R1_ICV("ui.setCanEndTurn") endTurn = b; }
     bool isDirty(InterfaceDirtyBits e) override { R1_ICV("ui.isDirty") return dirty[e]; }
@@ -491,6 +554,37 @@ struct Engine : EngineStubs {
         int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"unit\":%d,\"x\":%d,\"y\":%d,\"embarked\":%s}\n",
             ctx->GetGame()->GetGameTurn(), unit->GetOwner(), unit->GetID(), unit->GetX(), unit->GetY(), embarked ? "true" : "false");
         if (fclose(f) || wrote < 0) fail("embark callback write failed");
+    }
+    void GameplayMinimapUnitSelect(int x, int y) override {
+        R1_ICV("engine.GameplayMinimapUnitSelect")
+        // Both callers publish the selected unit's already-applied map position.
+        ICvUnit1* unit = ui.GetHeadSelectedUnit();
+        if (!unit) { fail("minimap selection has no selected unit"); return; }
+        bool matches = unit->GetX() == x && unit->GetY() == y;
+        int player = unit->GetOwner(), id = unit->GetID(); unit->Destroy();
+        if (!matches) { fail("minimap selection disagrees with unit position"); return; }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\minimap_selection.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write minimap selection"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"unit\":%d,\"x\":%d,\"y\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), player, id, x, y);
+        if (fclose(f) || wrote < 0) fail("minimap selection write failed");
+    }
+    void GameplayWallCreated(ICvPlot1* plot) override {
+        R1_ICV("engine.GameplayWallCreated")
+        // VP requests a graphics refresh after real/free wall changes, including removal.
+        ICvCity1* city = plot ? plot->GetPlotCity() : NULL;
+        if (!city) { fail("wall callback has no city"); return; }
+        int x, y; plot->GetPosition(x, y);
+        int player = city->GetOwner(), id = city->GetID(); city->Destroy();
+        int defense = -1;
+        if (!readOnlyScalar(script.state(), "Players[" + num(player) + "]:GetCityByID(" + num(id) + "):GetBuildingDefense()", defense)) {
+            fail("wall callback building defense unavailable"); return;
+        }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\wall_changed.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write wall callback"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"city\":%d,\"x\":%d,\"y\":%d,\"building_defense\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), player, id, x, y, defense);
+        if (fclose(f) || wrote < 0) fail("wall callback write failed");
     }
     void GameplayEraChanged(PlayerTypes player, EraTypes era) override {
         R1_ICV("engine.GameplayEraChanged")
@@ -648,6 +742,29 @@ struct Engine : EngineStubs {
         int wrote = fprintf(f, "{\"turn\":%d,\"major\":%d,\"minor\":%d,\"protect\":%s,\"broken\":%s,\"before\":%d,\"after\":%d}\n",
             ctx->GetGame()->GetGameTurn(), major, minor, protect ? "true" : "false", broken ? "true" : "false", before, after);
         if (fclose(f) || wrote < 0) fail("pledge response write failed");
+    }
+    void sendMinorBullyGold(PlayerTypes major, PlayerTypes minor, int gold) override {
+        R1_ICV("engine.sendMinorBullyGold")
+        if (major < 0 || major >= MAX_MAJOR_CIVS || minor < MAX_MAJOR_CIVS || minor >= MAX_CIV_PLAYERS || gold <= 0) {
+            fail("invalid gold tribute request"); return;
+        }
+        int allowed = -1;
+        std::string expression = "(Players[" + num(minor) + "]:CanMajorBullyGold(" + num(major) + ") and 1 or 0)";
+        if (!readOnlyScalar(script.state(), expression, allowed)) { fail("tribute eligibility unavailable"); return; }
+        ICvPlayer1* player = ctx->GetGame()->GetPlayer(major);
+        int before = player->GetGold(); player->Destroy();
+        ICvNetMessageHandler2* net = ctx->GetNetMessageHandler()->QueryInterface<ICvNetMessageHandler2>();
+        if (!net) { fail("gold tribute response interface unavailable"); return; }
+        net->ResponseMinorCivBullyGold(major, minor, gold);
+        net->Destroy();
+        player = ctx->GetGame()->GetPlayer(major);
+        int after = player->GetGold(); player->Destroy();
+        if (allowed && after <= before) { fail("eligible gold tribute produced no treasury increase"); return; }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\minor_bully_gold.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write gold tribute response"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"major\":%d,\"minor\":%d,\"requested_gold\":%d,\"eligible\":%s,\"before\":%d,\"after\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), major, minor, gold, allowed ? "true" : "false", before, after);
+        if (fclose(f) || wrote < 0) fail("gold tribute response write failed");
     }
     void PublishNewGameTurn(int turn) override { R1_ICV("engine.PublishNewGameTurn") g.turn = turn; }
     void GameplayTurnChanged(int turn) override { R1_ICV("engine.GameplayTurnChanged") g.turn = turn; }
@@ -1050,7 +1167,7 @@ static bool bigSample(ICvGameContext1* ctx, int turn, DWORD elapsed, std::string
 
 typedef ICvGameContext1* (*GetContext)();
 
-static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
+static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--mods <registry.json>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
 static int runHost(int argc, char** argv) {
     setvbuf(stdout, NULL, _IONBF, 0);                   // progress survives a crash in the DLL
@@ -1221,6 +1338,7 @@ static int runHost(int argc, char** argv) {
     Engine engine;
     engine.db = &db;
     engine.ctx = ctx;
+    engine.ui.ctx = ctx;
     engine.cache = out + "\\";
     if (!ctx->SetDLLIFace(&engine)) { stageEnd(false, "SetDLLIFace failed"); return 2; }
     ctx->SetGameDatabase(&db);
@@ -1297,10 +1415,8 @@ static int runHost(int argc, char** argv) {
         if (played && big) played = bigSample(ctx, ctx->GetGame()->GetGameTurn(), elapsed, err);
         go = stageEnd(played, err);
     }
-#ifdef CIV5_HOST_X64
     // The legacy --turns loop needs the same readiness refresh as an explicit end_turn action.
     if (go && mode != "init" && turns > 0) ctx->GetGame()->UpdateTestEndTurn();
-#endif
     if (go && mode != "init") {
         stageBegin("snapshot");
         bool saved = snapshot(ctx, "final");
