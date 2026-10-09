@@ -19,19 +19,29 @@ std::string r1_quote(const char* text) {
 }
 
 static void write_record(const char* event, const char* symbol, const char* args) {
-    char path[32768];
-    DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);
-    if (!n) return; // --db-read is a separate database-only control.
-    if (n >= sizeof path) TerminateProcess(GetCurrentProcess(), 74);
-    HANDLE file = CreateFileA(path, FILE_APPEND_DATA, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (file == INVALID_HANDLE_VALUE) TerminateProcess(GetCurrentProcess(), 74);
+    static int persistent = -1;
+    static HANDLE kept = INVALID_HANDLE_VALUE;
+    if (persistent < 0) {
+        char value[2];
+        persistent = GetEnvironmentVariableA("CIV5_R1_JOURNAL_PERSISTENT", value, 2) == 1 && value[0] == '1';
+    }
+    HANDLE file = kept;
+    if (file == INVALID_HANDLE_VALUE) {
+        char path[32768];
+        DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);
+        if (!n) return; // --db-read is a separate database-only control.
+        if (n >= sizeof path) TerminateProcess(GetCurrentProcess(), 74);
+        file = CreateFileA(path, FILE_APPEND_DATA, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+        if (file == INVALID_HANDLE_VALUE) TerminateProcess(GetCurrentProcess(), 74);
+        if (persistent) kept = file; // Opt-in fixed destination; Windows closes the handle on process exit.
+    }
     char line[65536];
     // Symbols are C++ names supplied by the build, never caller-controlled JSON.
     int length = _snprintf(line, sizeof line, "{\"event\":\"%s\",\"symbol\":\"%s\",\"args\":%s}\n", event, symbol, args);
     DWORD wrote = 0;
     if (length < 0 || !WriteFile(file, line, length, &wrote, NULL) || wrote != (DWORD)length || (!strcmp(event, "unsupported") && !FlushFileBuffers(file)))
         TerminateProcess(GetCurrentProcess(), 74);
-    CloseHandle(file);
+    if (!persistent) CloseHandle(file);
 }
 
 struct Summary {

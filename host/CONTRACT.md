@@ -23,6 +23,27 @@ for fixed experiments. Historical pins are neither weakened nor regenerated.
 the new big-game interval 10. `--state-hash-every` can override the profile for paired controls;
 resolved settings and profile identity are recorded in each run's manifest.
 
+## R7 journal I/O and modes
+
+The R7 profile selects `--journal-mode summary --journal-io persistent`. The runner also accepts
+`--journal-mode full` and `--journal-io open-close` for paired controls. Without the R7 profile,
+defaults remain R4 summary mode 2 and the original open/close-per-record I/O.
+
+`CIV5_R1_JOURNAL_PERSISTENT=1` holds the append handle for the process lifetime, with the
+journal destination fixed at the first actual write. It adds no userspace buffering: each existing
+physical record still uses checked `WriteFile`, and `unsupported` still calls checked
+`FlushFileBuffers` after draining pending summary calls. Failed opens/writes/flushes retain exit 74;
+refusals retain exit 78. Windows closes the handle on process exit. Native controls require exact
+journal byte equality across both I/O policies, normal exit and refusal. Existing callers opt out
+unless they explicitly set the new environment variable.
+
+Full mode stores every call. Summary mode 2 replaces consecutive argumentless calls with symbol
+counts and an ordered FNV fingerprint, flushing at 65536 calls and before a non-summary record.
+It loses the individually replayable order of argumentless calls; the fingerprint detects changes
+but cannot reconstruct that sequence. Argument-bearing calls and refusal arguments remain individual.
+An abrupt crash can lose a pending summary tail, as before; the supported refusal path flushes it.
+Performance profiles are copied into new run directories with source/copy hashes.
+
 # Headless host: run contract
 
 ## R4 Huge AI batch profile

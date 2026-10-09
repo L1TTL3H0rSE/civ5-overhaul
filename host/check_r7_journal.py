@@ -20,12 +20,13 @@ def main():
     source = work/'probe.cpp'
     source.write_text('''#include "r1_journal.h"
 #include <cstdio>
-int main() {
+int main(int argc, char**) {
     r1_perf_reset();
     r1_call("engine.R7"); r1_call("engine.R7"); r1_call("Database::R7");
     r1_call("FLua::R7"); r1_call("Localization::R7"); r1_call("FDataStream::R7");
     r1_call("argument", "[7]");
     puts(r1_perf_json().c_str()); fflush(stdout);
+    if (argc > 1) return 0;
     r1_unsupported("stop", "[42]");
 }
 ''')
@@ -40,10 +41,10 @@ int main() {
     for command in commands:
         subprocess.run(command, env=env, check=True, capture_output=True)
     results = []
-    for mode in ('0', '1', '2'):
-        path = work/(mode+'.jsonl')
+    for persistent, mode in ((p, m) for p in ('0', '1') for m in ('0', '1', '2')):
+        path = work/(persistent+'-'+mode+'.jsonl')
         child = subprocess.run([work/'probe.exe'], env=dict(env, CIV5_R1_JOURNAL=str(path),
-                               CIV5_R1_JOURNAL_SUMMARY=mode), capture_output=True, text=True)
+                               CIV5_R1_JOURNAL_SUMMARY=mode, CIV5_R1_JOURNAL_PERSISTENT=persistent), capture_output=True, text=True)
         rows = [json.loads(line) for line in path.read_text().splitlines()]
         assert child.returncode == 78, child.stderr
         assert rows[-1] == dict(event='unsupported', symbol='stop', args=[42])
@@ -60,7 +61,14 @@ int main() {
                 for byte in name.encode()+b'\0':
                     h = ((h ^ byte)*1099511628211) & (2**64-1)
             assert rows[0]['args'] == dict(calls=6, ordered_fnv1a64=f'{h:016x}', counts={n: names.count(n) for n in names})
-        results.append(dict(mode=mode, exit_code=child.returncode, rows=rows, measured=measured))
+        normal = work/(persistent+'-'+mode+'-normal.jsonl')
+        returned = subprocess.run([work/'probe.exe', 'normal'], env=dict(env, CIV5_R1_JOURNAL=str(normal),
+                                  CIV5_R1_JOURNAL_SUMMARY=mode, CIV5_R1_JOURNAL_PERSISTENT=persistent), capture_output=True)
+        assert returned.returncode == 0
+        assert normal.read_bytes() == b''.join(path.read_bytes().splitlines(keepends=True)[:-1])
+        if persistent == '1':
+            assert path.read_bytes() == (work/('0-'+mode+'.jsonl')).read_bytes()
+        results.append(dict(mode=mode, persistent=persistent, exit_code=child.returncode, rows=rows, measured=measured))
     child = subprocess.run([work/'probe.exe'], env=dict(env, CIV5_R1_JOURNAL=str(work/'missing/calls.jsonl')),
                            capture_output=True)
     assert child.returncode == 74

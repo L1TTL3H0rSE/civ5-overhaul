@@ -1,5 +1,7 @@
 {
   "version": 1,
   "name": "r7-big-43-ai-sparse-v1",
-  "state_hash_every": 10
+  "state_hash_every": 10,
+  "journal_mode": "summary",
+  "journal_io": "persistent"
 }
