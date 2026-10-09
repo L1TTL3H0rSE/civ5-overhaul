@@ -1,5 +1,12 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+R5 turn-41 article transform: requalified against the original x86 localization
+library and the rebuilt x64 library (11/11 exact text and byte-length matches).
+R4 already contains the needed uppercase article grammar. TXT_KEY metadata chooses
+`An Austrian`, `The Alhambra`, and unprefixed `Palace of Westminster`; literal
+`Austrian` remains `A Austrian`, matching x86. The actual Worker/Askia capture string
+is `A Worker was captured by Askia!`. No new formatter special-case was necessary.
+
 R-H1-02 previously-zero display coverage: PASS in a controlled native scenario.
 A founded city grows to population 40, receives native war-weariness input, and has
 each yield source changed through `ChangeBaseYieldRateFromMisc`. Native unhappiness
