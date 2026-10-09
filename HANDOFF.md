@@ -1,4 +1,23 @@
-# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
+# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V2 — проверенный кандидат, установка решается владельцем)
+
+**V2 — DONE, 9 октября, `codex/V2`, кандидат V1+V2 не установлен.**
+`C:/Dev/_Personal/_Mods/civ5-v2/host/out/v2/CvGameCore_Expansion2.dll` (I386, 43 civs), SHA256
+`07c7374c43cc7d81d8651190901b290d730f87f54671c577c5173424e29a7fde`. Десять V1-инициализаций + обе R2-правки; четыре неперекрывающихся
+патча, x86 source equality и полный x64 apply-check PASS (x64 rebuild NOT RUN). Исторический
+`stand.test_real`: 2 метода, 62 процесса, без skips, PASS; V2 отдельно прошёл ту же полную матрицу:
+48 batch/Rust + 14 full/final, исходные девять PATHS/журналы и raw map/support/players PASS без stock-исключения.
+Австрия 6/6, ещё 3 x86 tail-пробы: `m_abHasMet[64..79]` нули, активные байты сохранены. Испания
+(`TRAIT_SEVEN_CITIES`) и Рим: по 3 save/load-пары, флаги восстановлены из сохранённых массивов,
+массивы побайтно равны. P15 trace проверен исторической DLL; в установочном кандидате его нет.
+Для уже запущенной игры — никаких изменений. После будущей установки владельцем новые/reset-объекты
+получат V1-инициализацию; существующие сейвы сохраняют игровые значения, кроме канонизации двух групп
+служебных байтов R2: хвостов team-флагов и трёх derived trait-флагов. Баланс/ИИ не меняются; прочий старый
+V1-мусор в сейвах не исправляется. Откат при закрытой игре: переименовать прежнюю `.bak` обратно
+в `CvGameCore_Expansion2.dll`; установка и создание `.bak` здесь не выполнялись.
+Все x86-запуски ожидали чужие процессы. Игра, сохранения владельца, пины, fixture/reference/vp-src,
+policy и fake_host не изменены; скачиваний/push/merge нет. Evidence: `stand/evidence/v2-state-fixes.json`,
+`stand/evidence/v2-inputs.zip`, верх `host/REPORT.md`; локальные коммиты — в
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/V2/impl-status.md`. Это self-review, не независимая приёмка.
 
 **B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки
 через `host/build_x64.py`, шесть существующих VP-патчей reverse-check PASS; toolchain и Lua cache
