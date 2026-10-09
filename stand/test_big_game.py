@@ -8,12 +8,19 @@ import sys
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_big_game as r4
 
 
 class BigGameTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == 'nt', 'Windows preflight')
+    def test_wrong_architecture_refuses_before_preparing_a_run(self):
+        with patch.object(r4, 'is_x64', return_value=True), self.assertRaisesRegex(ValueError, 'PE architecture'):
+            r4.run(SimpleNamespace(host='unused', dll='unused', x86=True))
+
     @unittest.skipUnless(os.environ.get('CIV5_R4_NATIVE') == '1', 'explicit native journal check')
     def test_summary_preserves_calls_arguments_and_refusal(self):
         out = r4.ROOT/'host/out/x64-43'

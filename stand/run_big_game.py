@@ -16,7 +16,7 @@ import time
 import pins
 import run as stand
 import snapdiff
-from bench.run_episode import x86_slot
+from bench.run_episode import is_x64, x86_slot
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -78,6 +78,9 @@ def write(path, value):
 def run(args):
     if os.name != 'nt' or ctypes.sizeof(ctypes.c_void_p) != 8:
         raise RuntimeError('R4 sampler requires 64-bit Windows Python')
+    host_x64 = is_x64(args.host)
+    if args.x86 == host_x64 or is_x64(args.dll) != host_x64:
+        raise ValueError('--x86 must match the host and DLL PE architecture')
     if args.output.exists():
         raise ValueError('measurement output must be new')
     if (ROOT/'stand/runs').resolve().drive.upper() != 'D:':
