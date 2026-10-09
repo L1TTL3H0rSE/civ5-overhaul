@@ -1662,7 +1662,307 @@
       "reporting_failure": "First fixed replay completed, then evidence JSON failed on save byte payload; retained and rerun by committed helper successfully."
     },
     "R-H1-02": {
-      "status": "NOT RUN"
+      "status": "PASS",
+      "measurements": {
+        "status": "PASS",
+        "comparisons": 430,
+        "samples": {
+          "economy/treasury100": {
+            "checkpoint": "after_command",
+            "path": "economy/treasury100",
+            "getter": "Players[0]:GetGoldTimes100()",
+            "value": 0
+          },
+          "economy/gross_income100": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/gross_income100",
+            "getter": "Players[0]:CalculateGrossGoldTimes100()",
+            "value": 10800
+          },
+          "economy/expenses": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/expenses",
+            "getter": "Players[0]:CalculateInflatedCosts()",
+            "value": 1
+          },
+          "economy/net_income100": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/net_income100",
+            "getter": "Players[0]:CalculateGoldRateTimes100()",
+            "value": 10700
+          },
+          "economy/happiness": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/happiness",
+            "getter": "Players[0]:GetHappiness()",
+            "value": 7
+          },
+          "economy/unhappiness": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/unhappiness",
+            "getter": "Players[0]:GetUnhappiness()",
+            "value": 13
+          },
+          "economy/excess_happiness": {
+            "checkpoint": "r6_nonzero",
+            "path": "economy/excess_happiness",
+            "getter": "Players[0]:GetExcessHappiness()",
+            "value": 11
+          },
+          "units/activity": {
+            "checkpoint": "after_command",
+            "path": "units/1002/activity",
+            "getter": "Players[0]:GetUnitByID(1002):GetActivityType()",
+            "value": 0
+          },
+          "units/automated": {
+            "checkpoint": "after_command",
+            "path": "units/1002/automated",
+            "getter": "Players[0]:GetUnitByID(1002):IsAutomated()",
+            "value": false
+          },
+          "units/mission": {
+            "checkpoint": "after_command",
+            "path": "units/1002/mission",
+            "getter": "ICvUnit1::GetHeadMissionData",
+            "value": null
+          },
+          "cities/food100": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/food100",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+            "value": 700
+          },
+          "cities/growth_threshold": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/growth_threshold",
+            "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+            "value": 3888
+          },
+          "cities/growth_turns": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/growth_turns",
+            "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+            "value": 388100
+          },
+          "cities/yields/YIELD_FOOD": {
+            "checkpoint": "after_command",
+            "path": "cities/1007/yields/YIELD_FOOD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+            "value": 236
+          },
+          "cities/yields/YIELD_PRODUCTION": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_PRODUCTION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+            "value": 13900
+          },
+          "cities/yields/YIELD_GOLD": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_GOLD",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+            "value": 10800
+          },
+          "cities/yields/YIELD_SCIENCE": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_SCIENCE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+            "value": 12260
+          },
+          "cities/yields/YIELD_CULTURE": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_CULTURE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+            "value": 10500
+          },
+          "cities/yields/YIELD_FAITH": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_FAITH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+            "value": 10500
+          },
+          "cities/yields/YIELD_TOURISM": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_TOURISM",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+            "value": 10600
+          },
+          "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+            "value": 10700
+          },
+          "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+            "value": 10800
+          },
+          "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+            "value": 10900
+          },
+          "cities/yields/YIELD_POPULATION": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_POPULATION",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+            "value": 11000
+          },
+          "cities/yields/YIELD_CULTURE_LOCAL": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+            "value": 21600
+          },
+          "cities/yields/YIELD_JFD_HEALTH": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+            "value": 11200
+          },
+          "cities/yields/YIELD_JFD_DISEASE": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+            "value": 11300
+          },
+          "cities/yields/YIELD_JFD_CRIME": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_JFD_CRIME",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+            "value": 11400
+          },
+          "cities/yields/YIELD_JFD_LOYALTY": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+            "value": 11500
+          },
+          "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+            "checkpoint": "r6_nonzero",
+            "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+            "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+            "value": 11600
+          },
+          "plots/terrain": {
+            "checkpoint": "r6_nonzero",
+            "path": "plots/4,6/terrain",
+            "getter": "Map.GetPlot(4,6):GetTerrainType() + matched DB registry",
+            "value": "TERRAIN_GRASS"
+          },
+          "plots/feature": {
+            "checkpoint": "after_command",
+            "path": "plots/2,0/feature",
+            "getter": "Map.GetPlot(2,0):GetFeatureType() + matched DB registry",
+            "value": null
+          },
+          "plots/resource": {
+            "checkpoint": "after_command",
+            "path": "plots/2,0/resource",
+            "getter": "Map.GetPlot(2,0):GetResourceType(0) + matched DB registry",
+            "value": null
+          },
+          "plots/improvement": {
+            "checkpoint": "after_command",
+            "path": "plots/2,0/improvement",
+            "getter": "Map.GetPlot(2,0):GetRevealedImprovementType(0,false) + matched DB registry",
+            "value": null
+          }
+        },
+        "compile": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O1",
+          "/Ob2",
+          "/Zi",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/fp:precise",
+          "/DCIV5_HOST_X64",
+          "/DCIV5_DB_X64",
+          "/DCvGameDatabaseAPI=",
+          "/DCvLocalizationAPI=",
+          "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNDEBUG",
+          "/DSTRONG_ASSUMPTIONS",
+          "/DVPRELEASE_ERRORMSG",
+          "/DFXS_IS_DLL",
+          "/DWIN32",
+          "/D_WINDOWS",
+          "/D_USRDLL",
+          "/DEXTERNAL_PAUSING",
+          "/DCVGAMECOREDLL_EXPORTS",
+          "/DFINAL_RELEASE",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/D_WINDLL",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvWorldBuilderMap\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLLUtil\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvLocalization\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameDatabase\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include\\FireWorks",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\ThirdPartyLibs\\Lua51\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host",
+          "-Wno-invalid-offsetof",
+          "-Wno-tautological-constant-out-of-range-compare",
+          "-Wno-comment",
+          "-Wno-enum-constexpr-conversion",
+          "-Wno-c++11-narrowing",
+          "-Wno-overloaded-virtual",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin\\probe.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin\\host.obj"
+        ],
+        "link": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "@C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin\\probe.rsp",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64-abort.obj"
+        ],
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\bin",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\run",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\run\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\run\\localization.db",
+          "--mode",
+          "new",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\run\\map.lua",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\details-nonzero\\run\\actions.txt",
+          "--command",
+          "none",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--intro-greeting",
+          "close"
+        ],
+        "setup": {
+          "setup_lua": "Teams[0]:Meet(1,false); Players[0]:ChangeWarWeariness(1,100000); Players[0]:GetCityByID(1007):SetPopulation(40,true); Players[0]:GetCityByID(1007):ChangeFood(7); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(0,100); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(1,101); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(2,102); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(3,103); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(4,104); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(5,105); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(6,106); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(7,107); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(8,108); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(9,109); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(10,110); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(11,111); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(12,112); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(13,113); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(14,114); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(15,115); Players[0]:GetCityByID(1007):ChangeBaseYieldRateFromMisc(16,116); ",
+          "native_unhappiness": 13
+        },
+        "scope": "Controlled native city/player scenario, not an ordinary B1 trajectory; no output values or caches assigned."
+      },
+      "checks_sha256": "9603cc8123b5af563de3e9dbd9cb97d58efe854410f5bfc3cd304e6094759819"
     },
     "diplomacy_congress": {
       "status": "NOT RUN"
@@ -3355,6 +3655,22 @@
       "exit": 0,
       "end": "2026-10-09T15:58:05.669761+00:00",
       "log_sha256": "a8b3cc4cd3cbb67b9c019d175d398c7935effc3ff1e73f581f3adbef37b4b759"
+    },
+    {
+      "name": "events-pure-final",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_events",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:58:31.474337+00:00",
+      "pid": 29516,
+      "exit": 0,
+      "end": "2026-10-09T15:58:31.805396+00:00",
+      "log_sha256": "387a70ad83915ee5f74ade987bf414953f1f7dfcf3bfd9abd95eb0b09dfe2f8b"
     }
   ],
   "binary_analysis": "NOT USED",

@@ -1,5 +1,12 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+R-H1-02 previously-zero display coverage: PASS in a controlled native scenario.
+A founded city grows to population 40, receives native war-weariness input, and has
+each yield source changed through `ChangeBaseYieldRateFromMisc`. Native unhappiness
+is 13; all 17 yield rates are nonzero. The existing independent getter probe matches
+430 values and both-viewer fog audit passes. This covers projection, not a claim that
+all JFD yields occur naturally under the ordinary B1 policy. No display cache is assigned.
+
 R-H1-06 event boundary: native PASS, 30-turn B1 acceptance still PARTIAL. The loaded
 SHA664f4120 input reaches Comet event 0 at turn 5, offering choices 1 and 2 with
 native text and scaled help. Illegal choice 3, inactive and repeated choices refuse;
