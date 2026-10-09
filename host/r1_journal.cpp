@@ -4,6 +4,7 @@
 #include <cstring>
 #include <map>
 #include "r1_journal.h"
+#include "perf.h"
 
 std::string r1_quote(const char* text) {
     if (!text) return "null";
@@ -55,7 +56,7 @@ static void flush_summary(Summary& summary) {
 }
 
 // Exported by the host: host and VP must flush the same pending calls before any refusal.
-extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
+static void record_impl(const char* event, const char* symbol, const char* args) {
     char mode[2];
     bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && (mode[0] == '1' || mode[0] == '2');
     if (!compact) { write_record(event, symbol, args); return; }
@@ -81,6 +82,32 @@ extern "C" void r1_record(const char* event, const char* symbol, const char* arg
         flush_summary(*summary);
         write_record(event, symbol, args);
     }
+}
+
+static double journalSeconds[5] = {};
+static unsigned __int64 journalCalls[5] = {};
+void r1_perf_reset() {
+    memset(journalSeconds, 0, sizeof journalSeconds);
+    memset(journalCalls, 0, sizeof journalCalls);
+}
+std::string r1_perf_json() {
+    const char* names[] = {"database", "lua", "localization", "fireworks", "other"};
+    std::string result = "{";
+    for (int i = 0; i < 5; ++i) {
+        char row[160];
+        sprintf(row, "%s\"%s\":{\"seconds\":%.9f,\"calls\":%I64u}", i ? "," : "", names[i], journalSeconds[i], journalCalls[i]);
+        result += row;
+    }
+    return result + "}";
+}
+extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
+    if (!perfEnabled()) { record_impl(event, symbol, args); return; }
+    int group = !strncmp(symbol, "Database::", 10) ? 0 : !strncmp(symbol, "FLua::", 6) ? 1 :
+        !strncmp(symbol, "Localization::", 14) ? 2 : symbol[0] == 'F' ? 3 : 4;
+    double started = perfNow();
+    record_impl(event, symbol, args);
+    journalSeconds[group] += perfNow() - started;
+    ++journalCalls[group];
 }
 
 static void record(const char* event, const char* symbol, const char* args) {

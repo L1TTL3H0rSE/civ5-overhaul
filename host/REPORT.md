@@ -1,3 +1,28 @@
+# R7 speed — IN PROGRESS (2026-10-09, codex/R7)
+
+Instrumented O1 baseline: fresh 50-turn Huge / 43-civ process, window 41–50.
+Execution and teardown PASS; all nine PATHS equal the retained R4 profile at 51 checkpoints.
+Machine load includes other x64 engines and the owner game; per-turn CPU and process inventories
+are retained. Per-call timing also has overhead: do not compare 12.352 directly with R4's 8.496.
+
+| Component | Mean seconds/turn |
+|---|---:|
+| Engine round (includes journals) | 5.948 |
+| State-hash serialization (includes journals) | 6.013 |
+| Diagnostic projection (includes journals) | 0.334 |
+| Snapshot file write | 0.003 |
+| Python semantic hashing | 0.003 |
+| Total sampled turn | 12.352 |
+
+Adapter journal times overlap the first three rows, not additional costs. Full per-turn tables,
+counts, machine inventories and binary hashes: [r7-perf.json](../stand/evidence/r7-perf.json).
+Native journal checks preserve full/summary arguments, ordered fingerprints, exit-78 refusal and
+exit-74 write failure. No game/x86 launch, downloads, deletion, push or merge.
+
+Build blocker: main inherited two `Engine::GameplayEraChanged` definitions. Within R7's strict
+host.cpp scope, baseline uses the preserved R4 host plus timing hunks in an isolated build copy.
+Approval for a narrow merge repair is pending; no observation/action source is changed.
+
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
 Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).

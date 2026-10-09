@@ -1,0 +1,5985 @@
+{
+  "schema": 1,
+  "status": "PARTIAL",
+  "started_utc": "2026-10-09T15:35:31Z",
+  "deadline_utc": "2026-10-09T19:35:31Z",
+  "branch": "codex/R7",
+  "base_commit": "6fe724f",
+  "method": "Fresh 50-turn x64 Huge/43 processes; window 41-50. Engine/state_hash/projection include journal wall time. Journal counters overlap those phases; do not add them again. QPC around each journal call has measurement overhead. Python hashing measured separately. Process inventory names/PIDs plus machine CPU are retained.",
+  "runs": {
+    "baseline": {
+      "report": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\r7\\baseline.json",
+        "sha256": "b17433d6b44749902b80e83fc8debbe271784b5bcf91ec310cf64e67404dc9a1",
+        "bytes": 7466022
+      },
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1",
+      "pid": 25440,
+      "execution": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "turns_reached": 50,
+      "completed_rounds": 50,
+      "wall_s": 526.5573769999901,
+      "window": {
+        "turns": [
+          41,
+          50
+        ],
+        "per_turn": [
+          {
+            "turn": 41,
+            "simulation_s": 5.687,
+            "wall_s": 408.5800579999923,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 313757696,
+            "private_bytes": 305618944,
+            "commit": 305618944,
+            "commit_peak": 334467072,
+            "working_set_peak": 341241856,
+            "system_idle_s": 3507486.84375,
+            "system_total_s": 4392506.859375,
+            "process_cpu_s": 388.046875,
+            "engine_s": 5.6831471,
+            "state_hash_s": 6.1283335,
+            "projection_s": 0.3441175,
+            "snapshot_io_s": 0.0021789,
+            "journals": {
+              "database": {
+                "seconds": 0.0225082,
+                "calls": 15392
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 2.854770502,
+                "calls": 9115
+              },
+              "fireworks": {
+                "seconds": 5.543535598,
+                "calls": 13409030
+              },
+              "other": {
+                "seconds": 0.108882702,
+                "calls": 202972
+              }
+            },
+            "python_hash_s": 0.002955000032670796,
+            "turn_wall_s": 12.208046599989757,
+            "boundary_s": 6.521046599989757,
+            "machine_cpu_percent": 57.10627400768246,
+            "process_cpu_delta_s": 11.5
+          },
+          {
+            "turn": 42,
+            "simulation_s": 6.094,
+            "wall_s": 421.4508373999852,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 320090112,
+            "private_bytes": 310972416,
+            "commit": 310972416,
+            "commit_peak": 339906560,
+            "working_set_peak": 346591232,
+            "system_idle_s": 3507563.9375,
+            "system_total_s": 4392661.359375,
+            "process_cpu_s": 400.15625,
+            "engine_s": 6.088677,
+            "state_hash_s": 6.3848209,
+            "projection_s": 0.3414757,
+            "snapshot_io_s": 0.0019333,
+            "journals": {
+              "database": {
+                "seconds": 0.023592197,
+                "calls": 17301
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.332828999,
+                "calls": 10683
+              },
+              "fireworks": {
+                "seconds": 5.772461785,
+                "calls": 13434169
+              },
+              "other": {
+                "seconds": 0.110791998,
+                "calls": 204330
+              }
+            },
+            "python_hash_s": 0.0025696000084280968,
+            "turn_wall_s": 12.870779399992898,
+            "boundary_s": 6.776779399992898,
+            "machine_cpu_percent": 50.101132686084135,
+            "process_cpu_delta_s": 12.109375
+          },
+          {
+            "turn": 43,
+            "simulation_s": 5.765,
+            "wall_s": 433.64019800000824,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 323244032,
+            "private_bytes": 313835520,
+            "commit": 313835520,
+            "commit_peak": 342794240,
+            "working_set_peak": 349798400,
+            "system_idle_s": 3507625.359375,
+            "system_total_s": 4392807.609375,
+            "process_cpu_s": 411.625,
+            "engine_s": 5.7686173,
+            "state_hash_s": 6.0225508,
+            "projection_s": 0.3459847,
+            "snapshot_io_s": 0.0019521,
+            "journals": {
+              "database": {
+                "seconds": 0.023285602,
+                "calls": 16376
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.156453497,
+                "calls": 9522
+              },
+              "fireworks": {
+                "seconds": 5.439607278,
+                "calls": 13467250
+              },
+              "other": {
+                "seconds": 0.1094828,
+                "calls": 200493
+              }
+            },
+            "python_hash_s": 0.002901199972257018,
+            "turn_wall_s": 12.189360600023065,
+            "boundary_s": 6.424360600023065,
+            "machine_cpu_percent": 58.00213675213675,
+            "process_cpu_delta_s": 11.46875
+          },
+          {
+            "turn": 44,
+            "simulation_s": 5.469,
+            "wall_s": 445.128661499999,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 314060800,
+            "private_bytes": 306331648,
+            "commit": 306331648,
+            "commit_peak": 342794240,
+            "working_set_peak": 349798400,
+            "system_idle_s": 3507704.40625,
+            "system_total_s": 4392945.578125,
+            "process_cpu_s": 422.4375,
+            "engine_s": 5.4695484,
+            "state_hash_s": 5.6776813,
+            "projection_s": 0.2821832,
+            "snapshot_io_s": 0.0021655,
+            "journals": {
+              "database": {
+                "seconds": 0.021587703,
+                "calls": 15464
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 2.950684501,
+                "calls": 9090
+              },
+              "fireworks": {
+                "seconds": 5.115857495,
+                "calls": 13488510
+              },
+              "other": {
+                "seconds": 0.111743902,
+                "calls": 203808
+              }
+            },
+            "python_hash_s": 0.003583499987144023,
+            "turn_wall_s": 11.488463499990758,
+            "boundary_s": 6.019463499990757,
+            "machine_cpu_percent": 42.70668176670441,
+            "process_cpu_delta_s": 10.8125
+          },
+          {
+            "turn": 45,
+            "simulation_s": 5.407,
+            "wall_s": 456.40919259999646,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 308043776,
+            "private_bytes": 298967040,
+            "commit": 298967040,
+            "commit_peak": 342794240,
+            "working_set_peak": 349798400,
+            "system_idle_s": 3507783.015625,
+            "system_total_s": 4393080.984375,
+            "process_cpu_s": 433.1875,
+            "engine_s": 5.4035766,
+            "state_hash_s": 5.5080247,
+            "projection_s": 0.3152737,
+            "snapshot_io_s": 0.0017455,
+            "journals": {
+              "database": {
+                "seconds": 0.0230002,
+                "calls": 17422
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.002169601,
+                "calls": 10300
+              },
+              "fireworks": {
+                "seconds": 4.961323973,
+                "calls": 13517025
+              },
+              "other": {
+                "seconds": 0.097020801,
+                "calls": 204321
+              }
+            },
+            "python_hash_s": 0.002931400027591735,
+            "turn_wall_s": 11.28053109999746,
+            "boundary_s": 5.873531099997461,
+            "machine_cpu_percent": 41.94553427186707,
+            "process_cpu_delta_s": 10.75
+          },
+          {
+            "turn": 46,
+            "simulation_s": 5.485,
+            "wall_s": 468.86533070000587,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 314449920,
+            "private_bytes": 305872896,
+            "commit": 305872896,
+            "commit_peak": 342794240,
+            "working_set_peak": 349798400,
+            "system_idle_s": 3507842.3125,
+            "system_total_s": 4393230.421875,
+            "process_cpu_s": 445.015625,
+            "engine_s": 5.48507,
+            "state_hash_s": 6.5563085,
+            "projection_s": 0.3396805,
+            "snapshot_io_s": 0.0079332,
+            "journals": {
+              "database": {
+                "seconds": 0.022484499,
+                "calls": 17414
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 2.821920797,
+                "calls": 10247
+              },
+              "fireworks": {
+                "seconds": 5.930063322,
+                "calls": 13546543
+              },
+              "other": {
+                "seconds": 0.100326498,
+                "calls": 214059
+              }
+            },
+            "python_hash_s": 0.002352299983613193,
+            "turn_wall_s": 12.456138100009412,
+            "boundary_s": 6.971138100009411,
+            "machine_cpu_percent": 60.319949811794224,
+            "process_cpu_delta_s": 11.828125
+          },
+          {
+            "turn": 47,
+            "simulation_s": 5.734,
+            "wall_s": 480.9825747999712,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 324136960,
+            "private_bytes": 314974208,
+            "commit": 314974208,
+            "commit_peak": 344162304,
+            "working_set_peak": 350973952,
+            "system_idle_s": 3507902.75,
+            "system_total_s": 4393375.734375,
+            "process_cpu_s": 456.53125,
+            "engine_s": 5.7341874,
+            "state_hash_s": 5.9899617,
+            "projection_s": 0.3387552,
+            "snapshot_io_s": 0.001664,
+            "journals": {
+              "database": {
+                "seconds": 0.024539699,
+                "calls": 17773
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.224353502,
+                "calls": 10869
+              },
+              "fireworks": {
+                "seconds": 5.404669867,
+                "calls": 13554281
+              },
+              "other": {
+                "seconds": 0.110839505,
+                "calls": 210738
+              }
+            },
+            "python_hash_s": 0.0032481999951414764,
+            "turn_wall_s": 12.117244099965319,
+            "boundary_s": 6.383244099965319,
+            "machine_cpu_percent": 58.40860215053764,
+            "process_cpu_delta_s": 11.515625
+          },
+          {
+            "turn": 48,
+            "simulation_s": 7.156,
+            "wall_s": 494.48851090000244,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 313917440,
+            "private_bytes": 304664576,
+            "commit": 304664576,
+            "commit_peak": 344162304,
+            "working_set_peak": 350973952,
+            "system_idle_s": 3507970.6875,
+            "system_total_s": 4393537.921875,
+            "process_cpu_s": 469.03125,
+            "engine_s": 7.1456007,
+            "state_hash_s": 5.9561916,
+            "projection_s": 0.3472882,
+            "snapshot_io_s": 0.0019743,
+            "journals": {
+              "database": {
+                "seconds": 0.029328501,
+                "calls": 20669
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.9650432,
+                "calls": 12486
+              },
+              "fireworks": {
+                "seconds": 5.371792894,
+                "calls": 13600007
+              },
+              "other": {
+                "seconds": 0.121917194,
+                "calls": 231000
+              }
+            },
+            "python_hash_s": 0.003965299983974546,
+            "turn_wall_s": 13.50593610003125,
+            "boundary_s": 6.3499361000312495,
+            "machine_cpu_percent": 58.11175337186898,
+            "process_cpu_delta_s": 12.5
+          },
+          {
+            "turn": 49,
+            "simulation_s": 6.468,
+            "wall_s": 507.3098719000118,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 316321792,
+            "private_bytes": 306905088,
+            "commit": 306905088,
+            "commit_peak": 344162304,
+            "working_set_peak": 350973952,
+            "system_idle_s": 3508038.84375,
+            "system_total_s": 4393691.671875,
+            "process_cpu_s": 481.15625,
+            "engine_s": 6.4757362,
+            "state_hash_s": 5.9382907,
+            "projection_s": 0.3446635,
+            "snapshot_io_s": 0.0021217,
+            "journals": {
+              "database": {
+                "seconds": 0.026244098,
+                "calls": 19041
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.651374799,
+                "calls": 11645
+              },
+              "fireworks": {
+                "seconds": 5.353094682,
+                "calls": 13632725
+              },
+              "other": {
+                "seconds": 0.113021192,
+                "calls": 218871
+              }
+            },
+            "python_hash_s": 0.004080199985764921,
+            "turn_wall_s": 12.821361000009347,
+            "boundary_s": 6.353361000009347,
+            "machine_cpu_percent": 55.67073170731707,
+            "process_cpu_delta_s": 12.125
+          },
+          {
+            "turn": 50,
+            "simulation_s": 6.219,
+            "wall_s": 519.8896958999685,
+            "rng": {
+              "seed": "430020",
+              "call_count": 0,
+              "reset_count": 1
+            },
+            "working_set": 320983040,
+            "private_bytes": 312283136,
+            "commit": 312283136,
+            "commit_peak": 344162304,
+            "working_set_peak": 350973952,
+            "system_idle_s": 3508103.515625,
+            "system_total_s": 4393842.609375,
+            "process_cpu_s": 492.984375,
+            "engine_s": 6.2222284,
+            "state_hash_s": 5.9644361,
+            "projection_s": 0.3451559,
+            "snapshot_io_s": 0.0020137,
+            "journals": {
+              "database": {
+                "seconds": 0.025325799,
+                "calls": 18196
+              },
+              "lua": {
+                "seconds": 0.0,
+                "calls": 0
+              },
+              "localization": {
+                "seconds": 3.3472457,
+                "calls": 11051
+              },
+              "fireworks": {
+                "seconds": 5.377750193,
+                "calls": 13641605
+              },
+              "other": {
+                "seconds": 0.116182501,
+                "calls": 221897
+              }
+            },
+            "python_hash_s": 0.0032866999972611666,
+            "turn_wall_s": 12.579823999956716,
+            "boundary_s": 6.3608239999567155,
+            "machine_cpu_percent": 57.15320910973085,
+            "process_cpu_delta_s": 11.828125
+          }
+        ],
+        "mean_s": {
+          "engine_s": 5.94763891,
+          "state_hash_s": 6.0126599800000005,
+          "projection_s": 0.33445781,
+          "snapshot_io_s": 0.00256822,
+          "python_hash_s": 0.0031873399973846974,
+          "simulation_s": 5.9484,
+          "boundary_s": 6.403368449996598,
+          "turn_wall_s": 12.351768449996598,
+          "process_cpu_delta_s": 11.64375
+        },
+        "journals": {
+          "database": {
+            "seconds": 0.0241896498,
+            "calls": 17504.8
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 3.2306845098,
+            "calls": 10500.8
+          },
+          "fireworks": {
+            "seconds": 5.4270157087,
+            "calls": 13529114.5
+          },
+          "other": {
+            "seconds": 0.1100209093,
+            "calls": 211248.9
+          }
+        },
+        "machine_cpu_percent": [
+          41.94553427186707,
+          60.319949811794224
+        ]
+      },
+      "manifest": {
+        "scenario": "new",
+        "repetition": 1,
+        "repeat": 1,
+        "started_utc": "2026-10-09T15:42:27.789904+00:00",
+        "timeout_s": null,
+        "command_line": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\localization.db",
+          "--game",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\big_43.lua",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\r4_mods.json",
+          "--turns",
+          "50",
+          "--command",
+          "none",
+          "--seed",
+          "430020",
+          "--profile",
+          "big-43",
+          "--turn-ack",
+          "stdio"
+        ],
+        "runner_argv": [
+          "--scenario",
+          "new",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\CvGameCore_Expansion2.dll",
+          "--db-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\modded.db",
+          "--text-source",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\localization.db",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\fixtures\\big_43.lua",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\fixtures\\r4_mods.json",
+          "--runs-dir",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs",
+          "--turns",
+          "50",
+          "--seed",
+          "430020",
+          "--command",
+          "none",
+          "--repeat",
+          "1",
+          "--timeout",
+          "0"
+        ],
+        "git": {
+          "head": "6fe724f7a0dbc430eb7f515e7d76f7ef69ce80a4",
+          "dirty": true
+        },
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\civ5host64.exe",
+          "sha256": "e89688e3aabc0b049e80c4528c18d24b54fe26cf8486fd843fe5cbdcd7ce998e",
+          "size": 876032,
+          "mtime_utc": "2026-10-09T15:41:54.014966+00:00",
+          "fake": false,
+          "build_defines": [
+            "FXS_IS_DLL",
+            "WIN32",
+            "_WINDOWS",
+            "EXTERNAL_PAUSING",
+            "FINAL_RELEASE",
+            "_CRT_SECURE_NO_WARNINGS",
+            "STRONG_ASSUMPTIONS",
+            "NDEBUG",
+            "VPRELEASE_ERRORMSG",
+            "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+          ]
+        },
+        "inputs": {
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\CvGameCore_Expansion2.dll",
+            "sha256": "bcc640661dc17e54bdf93831cb4d7010a8938b89a7ff3554001e71864d4f8fd7",
+            "size": 17254912,
+            "mtime_utc": "2026-10-09T15:41:52.779079+00:00"
+          },
+          "db": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720,
+              "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+            },
+            "copy": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\gameplay.db",
+              "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "size": 7582720,
+              "mtime_utc": "2026-10-09T15:42:26.620925+00:00"
+            }
+          },
+          "text": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368,
+              "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+            },
+            "copy": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\localization.db",
+              "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+              "size": 53306368,
+              "mtime_utc": "2026-10-09T15:42:27.254521+00:00"
+            }
+          },
+          "game": {
+            "CvGameDatabaseWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+              "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+              "size": 579584,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "CvLocalizationWin32Final Release.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+              "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+              "size": 822784,
+              "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+            },
+            "lua51_Win32.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+              "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+              "size": 151040,
+              "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+            },
+            "zlib1.dll": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+              "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+              "size": 59904,
+              "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+            },
+            "Locale\\icudt44l.dat": {
+              "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+              "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+              "size": 10107824,
+              "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+            }
+          },
+          "map": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\fixtures\\big_43.lua",
+              "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+              "size": 55416,
+              "mtime_utc": "2026-10-09T15:35:17.179591+00:00"
+            },
+            "copy": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\big_43.lua",
+              "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+              "size": 55416,
+              "mtime_utc": "2026-10-09T15:35:17.179591+00:00"
+            }
+          },
+          "mods": {
+            "source": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\fixtures\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T15:35:17.180590+00:00"
+            },
+            "copy": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\r4_mods.json",
+              "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+              "size": 1665,
+              "mtime_utc": "2026-10-09T15:35:17.180590+00:00"
+            }
+          }
+        },
+        "references": {},
+        "observation_mode": "debug_control",
+        "observe_players": [],
+        "symbols": {
+          "host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\civ5host64.pdb",
+            "missing": true
+          },
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\out\\r7-baseline\\CvGameCore_Expansion2.pdb",
+            "missing": true
+          }
+        },
+        "environment": {
+          "CIV5_P15_TRACE": null,
+          "CIV5_STATE_DUMP": null
+        },
+        "profile": "r4-big-43-ai-v1",
+        "summary_journal": 2,
+        "major_civs": 43,
+        "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86",
+        "perf": true
+      },
+      "inventories": {
+        "initial": {
+          "wall_s": 0,
+          "processes": [
+            {
+              "pid": 0,
+              "name": "[System Process]"
+            },
+            {
+              "pid": 4,
+              "name": "System"
+            },
+            {
+              "pid": 188,
+              "name": "Secure System"
+            },
+            {
+              "pid": 232,
+              "name": "Registry"
+            },
+            {
+              "pid": 372,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 792,
+              "name": "smss.exe"
+            },
+            {
+              "pid": 1108,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1156,
+              "name": "MoNotificationUx.exe"
+            },
+            {
+              "pid": 1216,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1228,
+              "name": "csrss.exe"
+            },
+            {
+              "pid": 1320,
+              "name": "wininit.exe"
+            },
+            {
+              "pid": 1328,
+              "name": "csrss.exe"
+            },
+            {
+              "pid": 1400,
+              "name": "extension-host.exe"
+            },
+            {
+              "pid": 1404,
+              "name": "services.exe"
+            },
+            {
+              "pid": 1432,
+              "name": "winlogon.exe"
+            },
+            {
+              "pid": 1440,
+              "name": "LsaIso.exe"
+            },
+            {
+              "pid": 1476,
+              "name": "lsass.exe"
+            },
+            {
+              "pid": 1568,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1620,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 1624,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 1636,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1668,
+              "name": "fontdrvhost.exe"
+            },
+            {
+              "pid": 1676,
+              "name": "fontdrvhost.exe"
+            },
+            {
+              "pid": 1724,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 1764,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1808,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 1876,
+              "name": "dwm.exe"
+            },
+            {
+              "pid": 1996,
+              "name": "taskhostw.exe"
+            },
+            {
+              "pid": 2044,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 2088,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2100,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2108,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2208,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2220,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2288,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2328,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2340,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2348,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2456,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2512,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2524,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2540,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 2580,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2612,
+              "name": "python.exe"
+            },
+            {
+              "pid": 2832,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2920,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 2944,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 2964,
+              "name": "SearchHost.exe"
+            },
+            {
+              "pid": 2996,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 3148,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3236,
+              "name": "NVDisplay.Container.exe"
+            },
+            {
+              "pid": 3284,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3328,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3336,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3344,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3428,
+              "name": "Memory Compression"
+            },
+            {
+              "pid": 3468,
+              "name": "WUDFHost.exe"
+            },
+            {
+              "pid": 3484,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3544,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3552,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3608,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3688,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3700,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3752,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3772,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3884,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 3972,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4056,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4100,
+              "name": "pwsh.exe"
+            },
+            {
+              "pid": 4132,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4356,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4364,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4416,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 4436,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4476,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 4548,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 4564,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 4692,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4784,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4792,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4800,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 4852,
+              "name": "NVDisplay.Container.exe"
+            },
+            {
+              "pid": 4992,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 4996,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5124,
+              "name": "spoolsv.exe"
+            },
+            {
+              "pid": 5140,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 5228,
+              "name": "WmiPrvSE.exe"
+            },
+            {
+              "pid": 5280,
+              "name": "SnippingTool.exe"
+            },
+            {
+              "pid": 5308,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5384,
+              "name": "AggregatorHost.exe"
+            },
+            {
+              "pid": 5396,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5408,
+              "name": "AmneziaVPN-service.exe"
+            },
+            {
+              "pid": 5432,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5464,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5472,
+              "name": "MigrationService.exe"
+            },
+            {
+              "pid": 5480,
+              "name": "EasyTuneEngineService.exe"
+            },
+            {
+              "pid": 5492,
+              "name": "GameInputRedistService.exe"
+            },
+            {
+              "pid": 5500,
+              "name": "hasplms.exe"
+            },
+            {
+              "pid": 5520,
+              "name": "lghub_updater.exe"
+            },
+            {
+              "pid": 5584,
+              "name": "OutlineService.exe"
+            },
+            {
+              "pid": 5592,
+              "name": "nvcontainer.exe"
+            },
+            {
+              "pid": 5600,
+              "name": "MpDefenderCoreService.exe"
+            },
+            {
+              "pid": 5608,
+              "name": "RtkAudUService64.exe"
+            },
+            {
+              "pid": 5616,
+              "name": "OfficeClickToRun.exe"
+            },
+            {
+              "pid": 5628,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5648,
+              "name": "runSW.exe"
+            },
+            {
+              "pid": 5660,
+              "name": "PnkBstrA.exe"
+            },
+            {
+              "pid": 5704,
+              "name": "SamsungMagicianSVC.exe"
+            },
+            {
+              "pid": 5792,
+              "name": "OpenConsole.exe"
+            },
+            {
+              "pid": 5796,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5804,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5824,
+              "name": "tailscaled.exe"
+            },
+            {
+              "pid": 5840,
+              "name": "MsMpEng.exe"
+            },
+            {
+              "pid": 5848,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 5868,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 5924,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 5936,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 5960,
+              "name": "GigabyteUpdateService.exe"
+            },
+            {
+              "pid": 5992,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 6000,
+              "name": "wslservice.exe"
+            },
+            {
+              "pid": 6016,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 6148,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 6756,
+              "name": "WindowsTerminal.exe"
+            },
+            {
+              "pid": 7132,
+              "name": "GameInputSvc.exe"
+            },
+            {
+              "pid": 7352,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 7380,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 7396,
+              "name": "unsecapp.exe"
+            },
+            {
+              "pid": 7476,
+              "name": "tailscale-ipn.exe"
+            },
+            {
+              "pid": 7636,
+              "name": "GameInputRedistService.exe"
+            },
+            {
+              "pid": 7756,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 7856,
+              "name": "DefenderSessionHelper.exe"
+            },
+            {
+              "pid": 7864,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 7896,
+              "name": "AppActions.exe"
+            },
+            {
+              "pid": 8044,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 8148,
+              "name": "tailscaled.exe"
+            },
+            {
+              "pid": 8164,
+              "name": "Telegram.exe"
+            },
+            {
+              "pid": 8400,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 8564,
+              "name": "RTUWPSrvcMain.exe"
+            },
+            {
+              "pid": 8628,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 8848,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 8940,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 9144,
+              "name": "hasplmv.exe"
+            },
+            {
+              "pid": 9156,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 9228,
+              "name": "SteamService.exe"
+            },
+            {
+              "pid": 9324,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 9368,
+              "name": "gamingservicesnet.exe"
+            },
+            {
+              "pid": 9380,
+              "name": "gamingservices.exe"
+            },
+            {
+              "pid": 9396,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 9416,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 9628,
+              "name": "OpenConsole.exe"
+            },
+            {
+              "pid": 9632,
+              "name": "sihost.exe"
+            },
+            {
+              "pid": 9684,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 9696,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 9980,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 10016,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 10120,
+              "name": "node.exe"
+            },
+            {
+              "pid": 10160,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 10176,
+              "name": "SwUSB.exe"
+            },
+            {
+              "pid": 10204,
+              "name": "SDXHelper.exe"
+            },
+            {
+              "pid": 10252,
+              "name": "node.exe"
+            },
+            {
+              "pid": 10400,
+              "name": "sleep.exe"
+            },
+            {
+              "pid": 10468,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 10528,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 10544,
+              "name": "RtkAudUService64.exe"
+            },
+            {
+              "pid": 10728,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 10764,
+              "name": "node.exe"
+            },
+            {
+              "pid": 10872,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 10936,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 10956,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 11036,
+              "name": "CrossDeviceResume.exe"
+            },
+            {
+              "pid": 11084,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 11308,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 11348,
+              "name": "NgcIso.exe"
+            },
+            {
+              "pid": 11356,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 11404,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 11636,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 11696,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 11788,
+              "name": "PowerToys.Awake.exe"
+            },
+            {
+              "pid": 11924,
+              "name": "pwsh.exe"
+            },
+            {
+              "pid": 11940,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 11976,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12016,
+              "name": "codex.exe"
+            },
+            {
+              "pid": 12132,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 12152,
+              "name": "StartMenuExperienceHost.exe"
+            },
+            {
+              "pid": 12180,
+              "name": "dllhost.exe"
+            },
+            {
+              "pid": 12188,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12324,
+              "name": "Widgets.exe"
+            },
+            {
+              "pid": 12368,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12400,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12624,
+              "name": "nvcontainer.exe"
+            },
+            {
+              "pid": 12672,
+              "name": "RuntimeBroker.exe"
+            },
+            {
+              "pid": 12696,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12768,
+              "name": "nvcontainer.exe"
+            },
+            {
+              "pid": 12792,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 12828,
+              "name": "node.exe"
+            },
+            {
+              "pid": 12920,
+              "name": "WidgetService.exe"
+            },
+            {
+              "pid": 13004,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 13204,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 13260,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 13488,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 13676,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 13936,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 14036,
+              "name": "dllhost.exe"
+            },
+            {
+              "pid": 14072,
+              "name": "node.exe"
+            },
+            {
+              "pid": 14432,
+              "name": "node.exe"
+            },
+            {
+              "pid": 14464,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 14492,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 14672,
+              "name": "node.exe"
+            },
+            {
+              "pid": 14724,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 14788,
+              "name": "ctfmon.exe"
+            },
+            {
+              "pid": 14836,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 14884,
+              "name": "PowerToys.exe"
+            },
+            {
+              "pid": 14900,
+              "name": "PowerToys.AlwaysOnTop.exe"
+            },
+            {
+              "pid": 14928,
+              "name": "node.exe"
+            },
+            {
+              "pid": 14932,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 14972,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 15048,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 15108,
+              "name": "node.exe"
+            },
+            {
+              "pid": 15188,
+              "name": "TextInputHost.exe"
+            },
+            {
+              "pid": 15268,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 15560,
+              "name": "SearchIndexer.exe"
+            },
+            {
+              "pid": 15608,
+              "name": "GameInputSvc.exe"
+            },
+            {
+              "pid": 15688,
+              "name": "PowerToys.Peek.UI.exe"
+            },
+            {
+              "pid": 15756,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 15792,
+              "name": "PowerToys.FancyZones.exe"
+            },
+            {
+              "pid": 15860,
+              "name": "PowerToys.PowerOCR.exe"
+            },
+            {
+              "pid": 15896,
+              "name": "PowerToys.AdvancedPaste.exe"
+            },
+            {
+              "pid": 16120,
+              "name": "PowerToys.PowerLauncher.exe"
+            },
+            {
+              "pid": 16148,
+              "name": "WindowsPackageManagerServer.exe"
+            },
+            {
+              "pid": 16224,
+              "name": "PowerToys.CropAndLock.exe"
+            },
+            {
+              "pid": 16244,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 16516,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 16552,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 16716,
+              "name": "NisSrv.exe"
+            },
+            {
+              "pid": 16900,
+              "name": "codex.exe"
+            },
+            {
+              "pid": 17580,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 17600,
+              "name": "pwsh.exe"
+            },
+            {
+              "pid": 17636,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 17664,
+              "name": "clang-cl.exe"
+            },
+            {
+              "pid": 17952,
+              "name": "sleep.exe"
+            },
+            {
+              "pid": 18128,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 18156,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 18164,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 18204,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 18320,
+              "name": "codex-code-mode-host.exe"
+            },
+            {
+              "pid": 18344,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 18396,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 18428,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 18436,
+              "name": "node.exe"
+            },
+            {
+              "pid": 18460,
+              "name": "python.exe"
+            },
+            {
+              "pid": 18500,
+              "name": "node.exe"
+            },
+            {
+              "pid": 18660,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 18936,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 18996,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 19084,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 19236,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 19372,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 19396,
+              "name": "steam.exe"
+            },
+            {
+              "pid": 19620,
+              "name": "SearchProtocolHost.exe"
+            },
+            {
+              "pid": 20256,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 20388,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 20464,
+              "name": "tailscaled.exe"
+            },
+            {
+              "pid": 20512,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 20540,
+              "name": "ApplicationFrameHost.exe"
+            },
+            {
+              "pid": 20628,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 20768,
+              "name": "Discord.exe"
+            },
+            {
+              "pid": 20932,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 21020,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 21180,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 21236,
+              "name": "Xtreme Tuner.exe"
+            },
+            {
+              "pid": 21344,
+              "name": "sleep.exe"
+            },
+            {
+              "pid": 21400,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 21480,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 21576,
+              "name": "codex-code-mode-host.exe"
+            },
+            {
+              "pid": 21628,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 21692,
+              "name": "RuntimeBroker.exe"
+            },
+            {
+              "pid": 21800,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 21832,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 22100,
+              "name": "ShellExperienceHost.exe"
+            },
+            {
+              "pid": 22264,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 22516,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 22796,
+              "name": "git.exe"
+            },
+            {
+              "pid": 23088,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 23180,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 23416,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 23528,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 23860,
+              "name": "python.exe"
+            },
+            {
+              "pid": 23924,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 23948,
+              "name": "node.exe"
+            },
+            {
+              "pid": 24060,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 24096,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 24176,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 24240,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 24264,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 24476,
+              "name": "taskhostw.exe"
+            },
+            {
+              "pid": 24540,
+              "name": "node.exe"
+            },
+            {
+              "pid": 24560,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 24640,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 24724,
+              "name": "codex-windows-sandbox-service.exe"
+            },
+            {
+              "pid": 24780,
+              "name": "codex-code-mode-host.exe"
+            },
+            {
+              "pid": 24816,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 24832,
+              "name": "LockApp.exe"
+            },
+            {
+              "pid": 25080,
+              "name": "codex.exe"
+            },
+            {
+              "pid": 25228,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 25360,
+              "name": "node.exe"
+            },
+            {
+              "pid": 25364,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 25436,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 25476,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 25492,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 25708,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 25820,
+              "name": "RuntimeBroker.exe"
+            },
+            {
+              "pid": 25952,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 25980,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 25992,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 26100,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 26192,
+              "name": "python.exe"
+            },
+            {
+              "pid": 26252,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 26304,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 26324,
+              "name": "codex-code-mode-host.exe"
+            },
+            {
+              "pid": 26588,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 26796,
+              "name": "node.exe"
+            },
+            {
+              "pid": 26828,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 26832,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 26836,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 26904,
+              "name": "dasHost.exe"
+            },
+            {
+              "pid": 26940,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 27048,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 27300,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 27332,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 27428,
+              "name": "chrome-native-host.exe"
+            },
+            {
+              "pid": 27568,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 27624,
+              "name": "pwsh.exe"
+            },
+            {
+              "pid": 27896,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 28124,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 28316,
+              "name": "powershell.exe"
+            },
+            {
+              "pid": 28452,
+              "name": "node.exe"
+            },
+            {
+              "pid": 28552,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 28596,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 28600,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 28884,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 28908,
+              "name": "codex.exe"
+            },
+            {
+              "pid": 29072,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 29232,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 29312,
+              "name": "node.exe"
+            },
+            {
+              "pid": 29416,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 29460,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 29536,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 29580,
+              "name": "pwsh.exe"
+            },
+            {
+              "pid": 29628,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 29636,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 29708,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 29912,
+              "name": "node.exe"
+            },
+            {
+              "pid": 30064,
+              "name": "python.exe"
+            },
+            {
+              "pid": 30100,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 30180,
+              "name": "taskhostw.exe"
+            },
+            {
+              "pid": 30384,
+              "name": "OpenConsole.exe"
+            },
+            {
+              "pid": 30404,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 30432,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 30596,
+              "name": "python.exe"
+            },
+            {
+              "pid": 30736,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 30784,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 31008,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 31092,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 31288,
+              "name": "node.exe"
+            },
+            {
+              "pid": 31460,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 31488,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 31572,
+              "name": "chrome.exe"
+            },
+            {
+              "pid": 31616,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 31832,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 31844,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 31968,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 32200,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 32372,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 32416,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 32448,
+              "name": "RuntimeBroker.exe"
+            },
+            {
+              "pid": 32696,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 32772,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 32796,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 33160,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 33516,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 33568,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 33728,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 33780,
+              "name": "UserOOBEBroker.exe"
+            },
+            {
+              "pid": 33800,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 33836,
+              "name": "ShellHost.exe"
+            },
+            {
+              "pid": 34040,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 34232,
+              "name": "node.exe"
+            },
+            {
+              "pid": 34260,
+              "name": "node.exe"
+            },
+            {
+              "pid": 34288,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 34732,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 34764,
+              "name": "codex-computer-use-swift.exe"
+            },
+            {
+              "pid": 34788,
+              "name": "explorer.exe"
+            },
+            {
+              "pid": 34828,
+              "name": "codex.exe"
+            },
+            {
+              "pid": 35044,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 35076,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 35132,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 35196,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 35268,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 35636,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 35908,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 36080,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 36308,
+              "name": "node.exe"
+            },
+            {
+              "pid": 36320,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 36432,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 36436,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 36540,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 36600,
+              "name": "bash.exe"
+            },
+            {
+              "pid": 36676,
+              "name": "node.exe"
+            },
+            {
+              "pid": 36732,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 36768,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 36920,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 37228,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 37360,
+              "name": "node.exe"
+            },
+            {
+              "pid": 37396,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 37508,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 37700,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 37824,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 37840,
+              "name": "ChatGPT.exe"
+            },
+            {
+              "pid": 37860,
+              "name": "node.exe"
+            },
+            {
+              "pid": 37920,
+              "name": "steamwebhelper.exe"
+            },
+            {
+              "pid": 38208,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 38356,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 38620,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 38720,
+              "name": "svchost.exe"
+            },
+            {
+              "pid": 39044,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 39204,
+              "name": "msedgewebview2.exe"
+            },
+            {
+              "pid": 39236,
+              "name": "conhost.exe"
+            },
+            {
+              "pid": 39244,
+              "name": "node_repl.exe"
+            },
+            {
+              "pid": 39292,
+              "name": "node.exe"
+            },
+            {
+              "pid": 39432,
+              "name": "cmd.exe"
+            },
+            {
+              "pid": 39576,
+              "name": "node.exe"
+            },
+            {
+              "pid": 39784,
+              "name": "claude.exe"
+            },
+            {
+              "pid": 39884,
+              "name": "conhost.exe"
+            }
+          ]
+        },
+        "changes": [
+          {
+            "wall_s": 0.09043999999994412,
+            "started": [
+              {
+                "pid": 6860,
+                "name": "python.exe"
+              },
+              {
+                "pid": 25440,
+                "name": "civ5host64.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 18460,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 1.1447971999878064,
+            "started": [
+              {
+                "pid": 10920,
+                "name": "git.exe"
+              },
+              {
+                "pid": 15008,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 6860,
+                "name": "python.exe"
+              },
+              {
+                "pid": 17664,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 22796,
+                "name": "git.exe"
+              },
+              {
+                "pid": 30596,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 2.1576118000084534,
+            "started": [
+              {
+                "pid": 9244,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 15008,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 3.169851500017103,
+            "started": [
+              {
+                "pid": 4512,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 27420,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 9244,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 10920,
+                "name": "git.exe"
+              },
+              {
+                "pid": 27624,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 4.185229900002014,
+            "started": [
+              {
+                "pid": 13132,
+                "name": "python.exe"
+              },
+              {
+                "pid": 20228,
+                "name": "python.exe"
+              },
+              {
+                "pid": 24500,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 4512,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 27420,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 5.201793399988674,
+            "started": [
+              {
+                "pid": 20828,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 13132,
+                "name": "python.exe"
+              },
+              {
+                "pid": 20228,
+                "name": "python.exe"
+              },
+              {
+                "pid": 24500,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 6.217018399969675,
+            "started": [
+              {
+                "pid": 2144,
+                "name": "git.exe"
+              },
+              {
+                "pid": 36180,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 20828,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 7.231253999983892,
+            "started": [
+              {
+                "pid": 9408,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 11720,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 2144,
+                "name": "git.exe"
+              },
+              {
+                "pid": 36180,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 8.245882999966852,
+            "started": [
+              {
+                "pid": 4448,
+                "name": "clang-cl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 9408,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 11720,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 9.259703899966553,
+            "started": [
+              {
+                "pid": 24860,
+                "name": "lld-link.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 4448,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 10.276036700000986,
+            "started": [
+              {
+                "pid": 13284,
+                "name": "lld-link.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 24860,
+                "name": "lld-link.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 11.29694189998554,
+            "started": [
+              {
+                "pid": 10048,
+                "name": "clang.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 13284,
+                "name": "lld-link.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 12.309795400011353,
+            "started": [
+              {
+                "pid": 33936,
+                "name": "python.exe"
+              },
+              {
+                "pid": 37452,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 2612,
+                "name": "python.exe"
+              },
+              {
+                "pid": 10048,
+                "name": "clang.exe"
+              },
+              {
+                "pid": 26192,
+                "name": "python.exe"
+              },
+              {
+                "pid": 29580,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 13.326787700003479,
+            "started": [
+              {
+                "pid": 1948,
+                "name": "python.exe"
+              },
+              {
+                "pid": 11740,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 33936,
+                "name": "python.exe"
+              },
+              {
+                "pid": 37452,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 14.341087999986485,
+            "started": [],
+            "ended": [
+              {
+                "pid": 1948,
+                "name": "python.exe"
+              },
+              {
+                "pid": 11740,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 16.36418460001005,
+            "started": [
+              {
+                "pid": 17768,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 35616,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 17.377241900016088,
+            "started": [],
+            "ended": [
+              {
+                "pid": 17768,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 35616,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 18.39141749998089,
+            "started": [],
+            "ended": [
+              {
+                "pid": 5992,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 19.421157000004314,
+            "started": [
+              {
+                "pid": 39064,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 20.502399699995294,
+            "started": [],
+            "ended": [
+              {
+                "pid": 39064,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 22.623283499968238,
+            "started": [
+              {
+                "pid": 20052,
+                "name": "git.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 23.635024999966845,
+            "started": [
+              {
+                "pid": 16472,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26160,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 9416,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 20052,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 24.647001500008628,
+            "started": [
+              {
+                "pid": 12592,
+                "name": "python.exe"
+              },
+              {
+                "pid": 12964,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 25152,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 10400,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 16472,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26160,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 25.659087100008037,
+            "started": [],
+            "ended": [
+              {
+                "pid": 12592,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26940,
+                "name": "svchost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 27.684145300008822,
+            "started": [
+              {
+                "pid": 8276,
+                "name": "python.exe"
+              },
+              {
+                "pid": 24820,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 28.6953909000149,
+            "started": [
+              {
+                "pid": 17412,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 8276,
+                "name": "python.exe"
+              },
+              {
+                "pid": 24820,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 29.739856000000145,
+            "started": [
+              {
+                "pid": 20336,
+                "name": "python.exe"
+              },
+              {
+                "pid": 34900,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 17412,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 30.74670000001788,
+            "started": [],
+            "ended": [
+              {
+                "pid": 20336,
+                "name": "python.exe"
+              },
+              {
+                "pid": 34900,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 32.978231100016274,
+            "started": [
+              {
+                "pid": 3848,
+                "name": "python.exe"
+              },
+              {
+                "pid": 28176,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 34.00665769999614,
+            "started": [
+              {
+                "pid": 13360,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 26928,
+                "name": "python.exe"
+              },
+              {
+                "pid": 27764,
+                "name": "python.exe"
+              },
+              {
+                "pid": 33984,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 3848,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 35.07755990000442,
+            "started": [
+              {
+                "pid": 25468,
+                "name": "python.exe"
+              },
+              {
+                "pid": 31812,
+                "name": "civ5-runtime.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 36.087241799978074,
+            "started": [
+              {
+                "pid": 10692,
+                "name": "civ5host64.exe"
+              },
+              {
+                "pid": 12560,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26912,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 28808,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 32720,
+                "name": "civ5-runtime.exe"
+              },
+              {
+                "pid": 39856,
+                "name": "civ5host64.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 37.105228399974294,
+            "started": [
+              {
+                "pid": 2676,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 12560,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 38.118331799982116,
+            "started": [
+              {
+                "pid": 5756,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 6600,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 2676,
+                "name": "git.exe"
+              },
+              {
+                "pid": 18204,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 23860,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 39.13286569999764,
+            "started": [
+              {
+                "pid": 13268,
+                "name": "ssh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 41.165534499974456,
+            "started": [
+              {
+                "pid": 21268,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 32548,
+                "name": "conhost.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 4416,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 5756,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 6600,
+                "name": "git.exe"
+              },
+              {
+                "pid": 13268,
+                "name": "ssh.exe"
+              },
+              {
+                "pid": 17580,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 26836,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 42.16761549998773,
+            "started": [
+              {
+                "pid": 4752,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 24904,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 26776,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 34344,
+                "name": "conhost.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 21268,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 32548,
+                "name": "conhost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 43.18353370000841,
+            "started": [
+              {
+                "pid": 3784,
+                "name": "bash.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 34344,
+                "name": "conhost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 44.19707419996848,
+            "started": [
+              {
+                "pid": 31688,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 38908,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 3784,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 4752,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 24904,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 26776,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 45.198387300013565,
+            "started": [],
+            "ended": [
+              {
+                "pid": 31688,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 38908,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 52.529463200015016,
+            "started": [
+              {
+                "pid": 22600,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 59.91642869997304,
+            "started": [
+              {
+                "pid": 18352,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 60.91879249998601,
+            "started": [
+              {
+                "pid": 2840,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26448,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 33308,
+                "name": "git.exe"
+              },
+              {
+                "pid": 39908,
+                "name": "git.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 61.921732200018596,
+            "started": [],
+            "ended": [
+              {
+                "pid": 2840,
+                "name": "python.exe"
+              },
+              {
+                "pid": 18352,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 26448,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 33308,
+                "name": "git.exe"
+              },
+              {
+                "pid": 39908,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 64.95576799998526,
+            "started": [
+              {
+                "pid": 29556,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 65.9702593999682,
+            "started": [],
+            "ended": [
+              {
+                "pid": 29556,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 71.05068290000781,
+            "started": [
+              {
+                "pid": 16968,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 72.06304709997494,
+            "started": [],
+            "ended": [
+              {
+                "pid": 16968,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 77.1146970000118,
+            "started": [
+              {
+                "pid": 26004,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 27488,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 78.12769320001826,
+            "started": [
+              {
+                "pid": 38884,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 21344,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 26004,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 27488,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 83.25159759999951,
+            "started": [],
+            "ended": [
+              {
+                "pid": 22600,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 84.26383080001688,
+            "started": [
+              {
+                "pid": 30608,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 85.2759033999755,
+            "started": [],
+            "ended": [
+              {
+                "pid": 30608,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 91.42090989998542,
+            "started": [
+              {
+                "pid": 13980,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 18264,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 92.43362949998118,
+            "started": [],
+            "ended": [
+              {
+                "pid": 13980,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 18264,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 105.80835579999257,
+            "started": [
+              {
+                "pid": 25192,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 106.82200759998523,
+            "started": [],
+            "ended": [
+              {
+                "pid": 25192,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 113.03728280001087,
+            "started": [
+              {
+                "pid": 8020,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 114.04292809998151,
+            "started": [],
+            "ended": [
+              {
+                "pid": 33728,
+                "name": "svchost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 116.121954799979,
+            "started": [
+              {
+                "pid": 20720,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 117.1352378000156,
+            "started": [
+              {
+                "pid": 12040,
+                "name": "python.exe"
+              },
+              {
+                "pid": 14076,
+                "name": "clang-cl.exe"
+              },
+              {
+                "pid": 26476,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 120.17254549998324,
+            "started": [
+              {
+                "pid": 34820,
+                "name": "lld-link.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 14076,
+                "name": "clang-cl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 121.19184939999832,
+            "started": [
+              {
+                "pid": 28568,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 39668,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 12040,
+                "name": "python.exe"
+              },
+              {
+                "pid": 20720,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 26476,
+                "name": "python.exe"
+              },
+              {
+                "pid": 34820,
+                "name": "lld-link.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 122.19444340001792,
+            "started": [
+              {
+                "pid": 13344,
+                "name": "git.exe"
+              },
+              {
+                "pid": 39096,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 39668,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 123.19714389997534,
+            "started": [],
+            "ended": [
+              {
+                "pid": 13344,
+                "name": "git.exe"
+              },
+              {
+                "pid": 28568,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 39096,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 126.2363368999795,
+            "started": [],
+            "ended": [
+              {
+                "pid": 17952,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 127.24926419998519,
+            "started": [
+              {
+                "pid": 21376,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 28760,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 129.26622529997258,
+            "started": [],
+            "ended": [
+              {
+                "pid": 28760,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 138.56048939999891,
+            "started": [],
+            "ended": [
+              {
+                "pid": 1620,
+                "name": "node_repl.exe"
+              },
+              {
+                "pid": 24780,
+                "name": "codex-code-mode-host.exe"
+              },
+              {
+                "pid": 29912,
+                "name": "node.exe"
+              },
+              {
+                "pid": 37396,
+                "name": "node_repl.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 141.5997940999805,
+            "started": [],
+            "ended": [
+              {
+                "pid": 14928,
+                "name": "node.exe"
+              },
+              {
+                "pid": 25080,
+                "name": "codex.exe"
+              },
+              {
+                "pid": 29072,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 30384,
+                "name": "OpenConsole.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 142.6014369999757,
+            "started": [
+              {
+                "pid": 5136,
+                "name": "python.exe"
+              },
+              {
+                "pid": 21828,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 143.60399639996467,
+            "started": [
+              {
+                "pid": 19712,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 5136,
+                "name": "python.exe"
+              },
+              {
+                "pid": 8020,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 21828,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 144.76280339999357,
+            "started": [
+              {
+                "pid": 7108,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 25872,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 33088,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 34212,
+                "name": "node.exe"
+              },
+              {
+                "pid": 36844,
+                "name": "python.exe"
+              },
+              {
+                "pid": 37796,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 23088,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 25152,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 31488,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 36600,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 145.77783410000848,
+            "started": [
+              {
+                "pid": 26072,
+                "name": "civ5host64.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 7108,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 25872,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 33088,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 34212,
+                "name": "node.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 149.8169606999727,
+            "started": [
+              {
+                "pid": 19632,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 150.8217165999813,
+            "started": [
+              {
+                "pid": 28392,
+                "name": "gh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 19632,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 151.82987690001028,
+            "started": [],
+            "ended": [
+              {
+                "pid": 28392,
+                "name": "gh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 163.07696609996492,
+            "started": [
+              {
+                "pid": 30588,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 26072,
+                "name": "civ5host64.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 164.0920865999651,
+            "started": [],
+            "ended": [
+              {
+                "pid": 19712,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 36844,
+                "name": "python.exe"
+              },
+              {
+                "pid": 37796,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 165.10709180001868,
+            "started": [],
+            "ended": [
+              {
+                "pid": 30588,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 166.12635679997038,
+            "started": [
+              {
+                "pid": 29816,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 30968,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 37104,
+                "name": "bash.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 167.1265336999786,
+            "started": [
+              {
+                "pid": 20708,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 26380,
+                "name": "python.exe"
+              },
+              {
+                "pid": 31344,
+                "name": "bash.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 168.12730659998488,
+            "started": [
+              {
+                "pid": 16428,
+                "name": "powershell.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 20708,
+                "name": "powershell.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 169.27093050000258,
+            "started": [
+              {
+                "pid": 26012,
+                "name": "powershell.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 16428,
+                "name": "powershell.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 170.28281559998868,
+            "started": [
+              {
+                "pid": 16432,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 27312,
+                "name": "csc.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 26012,
+                "name": "powershell.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 171.29920160002075,
+            "started": [
+              {
+                "pid": 7144,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 28360,
+                "name": "csc.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 16432,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 27312,
+                "name": "csc.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 172.31096570001682,
+            "started": [
+              {
+                "pid": 7336,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 12308,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 24836,
+                "name": "csc.exe"
+              },
+              {
+                "pid": 37212,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 7144,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 28360,
+                "name": "csc.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 173.3274603000027,
+            "started": [
+              {
+                "pid": 12088,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 28464,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 30304,
+                "name": "csc.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 7336,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 12308,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 24836,
+                "name": "csc.exe"
+              },
+              {
+                "pid": 37212,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 174.3403873000061,
+            "started": [
+              {
+                "pid": 3192,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 29128,
+                "name": "ssh.exe"
+              },
+              {
+                "pid": 34736,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 26380,
+                "name": "python.exe"
+              },
+              {
+                "pid": 28464,
+                "name": "powershell.exe"
+              },
+              {
+                "pid": 30304,
+                "name": "csc.exe"
+              },
+              {
+                "pid": 31344,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 176.35187070001848,
+            "started": [
+              {
+                "pid": 10256,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 10744,
+                "name": "git.exe"
+              },
+              {
+                "pid": 14096,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 19020,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 34880,
+                "name": "git.exe"
+              },
+              {
+                "pid": 38048,
+                "name": "conhost.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 3192,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 29128,
+                "name": "ssh.exe"
+              },
+              {
+                "pid": 29816,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 30968,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 34736,
+                "name": "git.exe"
+              },
+              {
+                "pid": 37104,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 177.53831390000414,
+            "started": [],
+            "ended": [
+              {
+                "pid": 10256,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 10744,
+                "name": "git.exe"
+              },
+              {
+                "pid": 14096,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 19020,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 34880,
+                "name": "git.exe"
+              },
+              {
+                "pid": 38048,
+                "name": "conhost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 186.71595480001997,
+            "started": [
+              {
+                "pid": 3368,
+                "name": "node.exe"
+              },
+              {
+                "pid": 8944,
+                "name": "git-remote-https.exe"
+              },
+              {
+                "pid": 10224,
+                "name": "git.exe"
+              },
+              {
+                "pid": 16508,
+                "name": "OpenConsole.exe"
+              },
+              {
+                "pid": 22368,
+                "name": "codex.exe"
+              },
+              {
+                "pid": 24120,
+                "name": "git.exe"
+              },
+              {
+                "pid": 25804,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 28592,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 12964,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 187.7489229000057,
+            "started": [
+              {
+                "pid": 23156,
+                "name": "node_repl.exe"
+              },
+              {
+                "pid": 28356,
+                "name": "node.exe"
+              },
+              {
+                "pid": 29876,
+                "name": "node_repl.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 10224,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 188.76406660000794,
+            "started": [],
+            "ended": [
+              {
+                "pid": 8944,
+                "name": "git-remote-https.exe"
+              },
+              {
+                "pid": 24120,
+                "name": "git.exe"
+              },
+              {
+                "pid": 28592,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 189.78015239996603,
+            "started": [
+              {
+                "pid": 2724,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 190.7979561999673,
+            "started": [
+              {
+                "pid": 3568,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 4512,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 28644,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 29060,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 29464,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 2724,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 191.8024123000214,
+            "started": [
+              {
+                "pid": 37044,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 29464,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 198.04301459999988,
+            "started": [
+              {
+                "pid": 14844,
+                "name": "codex-code-mode-host.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 199.05685409996659,
+            "started": [
+              {
+                "pid": 23280,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 200.0706006999826,
+            "started": [
+              {
+                "pid": 1160,
+                "name": "ssh.exe"
+              },
+              {
+                "pid": 3628,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 24736,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 32100,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 35736,
+                "name": "git.exe"
+              },
+              {
+                "pid": 36248,
+                "name": "bash.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 23280,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 203.1541749999742,
+            "started": [
+              {
+                "pid": 26884,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 28832,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 30040,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 31924,
+                "name": "gh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 1160,
+                "name": "ssh.exe"
+              },
+              {
+                "pid": 3628,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 12088,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 24736,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 32100,
+                "name": "bash.exe"
+              },
+              {
+                "pid": 35736,
+                "name": "git.exe"
+              },
+              {
+                "pid": 36248,
+                "name": "bash.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 204.16586209996603,
+            "started": [],
+            "ended": [
+              {
+                "pid": 26884,
+                "name": "gh.exe"
+              },
+              {
+                "pid": 28832,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 30040,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 31924,
+                "name": "gh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 208.26849729998503,
+            "started": [
+              {
+                "pid": 376,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 39472,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 209.28529530001106,
+            "started": [],
+            "ended": [
+              {
+                "pid": 376,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 210.298864100012,
+            "started": [
+              {
+                "pid": 20108,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 39472,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 212.3162712000194,
+            "started": [
+              {
+                "pid": 23332,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 20108,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 213.3212320000166,
+            "started": [],
+            "ended": [
+              {
+                "pid": 23332,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 216.4531086999923,
+            "started": [
+              {
+                "pid": 17768,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 217.46919949998846,
+            "started": [],
+            "ended": [
+              {
+                "pid": 17768,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 218.48351300001377,
+            "started": [
+              {
+                "pid": 30332,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 219.4961168000009,
+            "started": [],
+            "ended": [
+              {
+                "pid": 30332,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 220.52266429999145,
+            "started": [
+              {
+                "pid": 34200,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 221.56770939996932,
+            "started": [
+              {
+                "pid": 7336,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 34200,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 222.56821820000187,
+            "started": [],
+            "ended": [
+              {
+                "pid": 7336,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 225.79811899998458,
+            "started": [
+              {
+                "pid": 31064,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 226.81235580000794,
+            "started": [],
+            "ended": [
+              {
+                "pid": 31064,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 231.85998269997071,
+            "started": [
+              {
+                "pid": 4428,
+                "name": "node.exe"
+              },
+              {
+                "pid": 12836,
+                "name": "node.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 232.86353059997782,
+            "started": [
+              {
+                "pid": 25312,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 233.88142559997505,
+            "started": [
+              {
+                "pid": 26232,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 26940,
+                "name": "git.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 234.89667180000106,
+            "started": [],
+            "ended": [
+              {
+                "pid": 26232,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 26940,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 243.11642739997478,
+            "started": [
+              {
+                "pid": 24664,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 244.14031639997847,
+            "started": [
+              {
+                "pid": 2248,
+                "name": "git.exe"
+              },
+              {
+                "pid": 11416,
+                "name": "codex-computer-use.exe"
+              },
+              {
+                "pid": 13980,
+                "name": "git.exe"
+              },
+              {
+                "pid": 19616,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 25224,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 25688,
+                "name": "git-remote-https.exe"
+              },
+              {
+                "pid": 35512,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 24664,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 245.15437730000122,
+            "started": [
+              {
+                "pid": 14500,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 24024,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 2248,
+                "name": "git.exe"
+              },
+              {
+                "pid": 13980,
+                "name": "git.exe"
+              },
+              {
+                "pid": 25224,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 25688,
+                "name": "git-remote-https.exe"
+              },
+              {
+                "pid": 35512,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 246.1699220999726,
+            "started": [],
+            "ended": [
+              {
+                "pid": 24024,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 247.18523699999787,
+            "started": [],
+            "ended": [
+              {
+                "pid": 14500,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 250.22388549998868,
+            "started": [
+              {
+                "pid": 35192,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 251.22662269999273,
+            "started": [],
+            "ended": [
+              {
+                "pid": 35192,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 254.4331644999911,
+            "started": [
+              {
+                "pid": 26680,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 255.44770770001924,
+            "started": [
+              {
+                "pid": 23296,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 38720,
+                "name": "svchost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 256.46305580000626,
+            "started": [
+              {
+                "pid": 18668,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 39476,
+                "name": "python.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 23296,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 257.4789096000022,
+            "started": [],
+            "ended": [
+              {
+                "pid": 18668,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 39476,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 258.4923795000068,
+            "started": [
+              {
+                "pid": 35988,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 10692,
+                "name": "civ5host64.exe"
+              },
+              {
+                "pid": 26912,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 28808,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 31812,
+                "name": "civ5-runtime.exe"
+              },
+              {
+                "pid": 32720,
+                "name": "civ5-runtime.exe"
+              },
+              {
+                "pid": 38884,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 39856,
+                "name": "civ5host64.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 261.63809690001654,
+            "started": [
+              {
+                "pid": 32572,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 262.66016719996696,
+            "started": [],
+            "ended": [
+              {
+                "pid": 13360,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 25312,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 25468,
+                "name": "python.exe"
+              },
+              {
+                "pid": 26928,
+                "name": "python.exe"
+              },
+              {
+                "pid": 32572,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 263.6673967000097,
+            "started": [],
+            "ended": [
+              {
+                "pid": 27764,
+                "name": "python.exe"
+              },
+              {
+                "pid": 28176,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 33984,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 265.82201200001873,
+            "started": [
+              {
+                "pid": 18528,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 266.8367009999929,
+            "started": [],
+            "ended": [
+              {
+                "pid": 18528,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 267.85138100001495,
+            "started": [
+              {
+                "pid": 14028,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 268.86516149999807,
+            "started": [
+              {
+                "pid": 13516,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 38132,
+                "name": "pythonw.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 269.8792859999812,
+            "started": [
+              {
+                "pid": 34468,
+                "name": "CivilizationV_DX11.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 13516,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 280.06460069998866,
+            "started": [
+              {
+                "pid": 1208,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 281.07784599997103,
+            "started": [],
+            "ended": [
+              {
+                "pid": 1208,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 282.0972382000182,
+            "started": [
+              {
+                "pid": 19052,
+                "name": "dllhost.exe"
+              },
+              {
+                "pid": 36596,
+                "name": "GameBarPresenceWriter.exe"
+              },
+              {
+                "pid": 37604,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 283.100783700007,
+            "started": [
+              {
+                "pid": 18688,
+                "name": "audiodg.exe"
+              },
+              {
+                "pid": 28472,
+                "name": "dllhost.exe"
+              },
+              {
+                "pid": 33936,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 284.1241631999728,
+            "started": [
+              {
+                "pid": 34960,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 285.1392113000038,
+            "started": [],
+            "ended": [
+              {
+                "pid": 33936,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 34960,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 287.17166739999084,
+            "started": [],
+            "ended": [
+              {
+                "pid": 19052,
+                "name": "dllhost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 290.2097721999744,
+            "started": [
+              {
+                "pid": 25160,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 26680,
+                "name": "svchost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 291.2131944000139,
+            "started": [
+              {
+                "pid": 2116,
+                "name": "gameoverlayui64.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 293.25529060000554,
+            "started": [
+              {
+                "pid": 17520,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 296.37169329996686,
+            "started": [
+              {
+                "pid": 26384,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 36592,
+                "name": "codex-computer-use.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 30180,
+                "name": "taskhostw.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 298.40025750000495,
+            "started": [
+              {
+                "pid": 27808,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 299.4133410999784,
+            "started": [
+              {
+                "pid": 36272,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 306.58847079996485,
+            "started": [
+              {
+                "pid": 18264,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 21376,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 310.65231520001544,
+            "started": [
+              {
+                "pid": 15072,
+                "name": "svchost.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 311.6560558999772,
+            "started": [
+              {
+                "pid": 25884,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 28644,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 314.81785859999945,
+            "started": [
+              {
+                "pid": 29976,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 316.01763459999347,
+            "started": [],
+            "ended": [
+              {
+                "pid": 29976,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 321.0985137000098,
+            "started": [
+              {
+                "pid": 34180,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 14028,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 322.1010031999904,
+            "started": [],
+            "ended": [
+              {
+                "pid": 34180,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 323.1337605000008,
+            "started": [],
+            "ended": [
+              {
+                "pid": 17520,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 334.26908639998874,
+            "started": [
+              {
+                "pid": 22460,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 335.27320240001427,
+            "started": [
+              {
+                "pid": 15216,
+                "name": "python.exe"
+              },
+              {
+                "pid": 25356,
+                "name": "python.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 336.3423117999919,
+            "started": [
+              {
+                "pid": 25484,
+                "name": "civ5host64.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 353.18210019997787,
+            "started": [
+              {
+                "pid": 27492,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 354.2546764999861,
+            "started": [],
+            "ended": [
+              {
+                "pid": 37044,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 357.2987897999701,
+            "started": [
+              {
+                "pid": 9948,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 359.32942449999973,
+            "started": [],
+            "ended": [
+              {
+                "pid": 9948,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 360.345041099994,
+            "started": [
+              {
+                "pid": 16868,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 362.5237556999782,
+            "started": [
+              {
+                "pid": 27764,
+                "name": "python.exe"
+              },
+              {
+                "pid": 31876,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 363.6066569999675,
+            "started": [],
+            "ended": [
+              {
+                "pid": 27764,
+                "name": "python.exe"
+              },
+              {
+                "pid": 31876,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 370.945049699978,
+            "started": [
+              {
+                "pid": 31020,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 371.9640005999827,
+            "started": [],
+            "ended": [
+              {
+                "pid": 31020,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 379.41843039996456,
+            "started": [
+              {
+                "pid": 38812,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 380.43294530001003,
+            "started": [],
+            "ended": [
+              {
+                "pid": 38812,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 383.47848990000784,
+            "started": [],
+            "ended": [
+              {
+                "pid": 27492,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 413.24510349996854,
+            "started": [
+              {
+                "pid": 26976,
+                "name": "chrome.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 415.43858580000233,
+            "started": [
+              {
+                "pid": 32280,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 416.45446819998324,
+            "started": [],
+            "ended": [
+              {
+                "pid": 32280,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 426.5719439999666,
+            "started": [
+              {
+                "pid": 16052,
+                "name": "rg.exe"
+              },
+              {
+                "pid": 30256,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 427.57877630001167,
+            "started": [],
+            "ended": [
+              {
+                "pid": 16052,
+                "name": "rg.exe"
+              },
+              {
+                "pid": 30256,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 431.64023550000275,
+            "started": [
+              {
+                "pid": 26884,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 25884,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 435.7401565000182,
+            "started": [],
+            "ended": [
+              {
+                "pid": 25484,
+                "name": "civ5host64.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 437.74242119997507,
+            "started": [],
+            "ended": [
+              {
+                "pid": 15216,
+                "name": "python.exe"
+              },
+              {
+                "pid": 22460,
+                "name": "pwsh.exe"
+              },
+              {
+                "pid": 25356,
+                "name": "python.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 438.7435882000136,
+            "started": [
+              {
+                "pid": 2144,
+                "name": "sleep.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 35988,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 442.93462899996666,
+            "started": [],
+            "ended": [
+              {
+                "pid": 26976,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 445.97618800000055,
+            "started": [
+              {
+                "pid": 17820,
+                "name": "python.exe"
+              },
+              {
+                "pid": 25964,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 446.98637950001284,
+            "started": [],
+            "ended": [
+              {
+                "pid": 17820,
+                "name": "python.exe"
+              },
+              {
+                "pid": 25964,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 460.2496628999943,
+            "started": [
+              {
+                "pid": 12612,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 462.3026080999989,
+            "started": [
+              {
+                "pid": 28772,
+                "name": "Update.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 12612,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 463.3167107999907,
+            "started": [],
+            "ended": [
+              {
+                "pid": 28772,
+                "name": "Update.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 467.3761070999899,
+            "started": [
+              {
+                "pid": 13224,
+                "name": "git.exe"
+              },
+              {
+                "pid": 34792,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 39524,
+                "name": "git.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 468.3921323000104,
+            "started": [
+              {
+                "pid": 18616,
+                "name": "git.exe"
+              },
+              {
+                "pid": 23128,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 35004,
+                "name": "git.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 13224,
+                "name": "git.exe"
+              },
+              {
+                "pid": 34792,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 39524,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 469.3924890999915,
+            "started": [],
+            "ended": [
+              {
+                "pid": 18616,
+                "name": "git.exe"
+              },
+              {
+                "pid": 23128,
+                "name": "conhost.exe"
+              },
+              {
+                "pid": 35004,
+                "name": "git.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 473.4406963000074,
+            "started": [
+              {
+                "pid": 23756,
+                "name": "chrome.exe"
+              },
+              {
+                "pid": 27864,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 474.5443085000152,
+            "started": [
+              {
+                "pid": 25224,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 27864,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 475.5855427000206,
+            "started": [],
+            "ended": [
+              {
+                "pid": 25224,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 479.6457453999901,
+            "started": [],
+            "ended": [
+              {
+                "pid": 36272,
+                "name": "svchost.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 486.8726825999911,
+            "started": [
+              {
+                "pid": 2680,
+                "name": "sleep.exe"
+              },
+              {
+                "pid": 33172,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": [
+              {
+                "pid": 18264,
+                "name": "sleep.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 487.874593799992,
+            "started": [],
+            "ended": [
+              {
+                "pid": 33172,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 492.9770676000044,
+            "started": [
+              {
+                "pid": 28340,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 493.9930032999837,
+            "started": [],
+            "ended": [
+              {
+                "pid": 28340,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 503.2026496999897,
+            "started": [],
+            "ended": [
+              {
+                "pid": 23756,
+                "name": "chrome.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 514.4830554999644,
+            "started": [
+              {
+                "pid": 20608,
+                "name": "pwsh.exe"
+              }
+            ],
+            "ended": []
+          },
+          {
+            "wall_s": 515.4979483999778,
+            "started": [],
+            "ended": [
+              {
+                "pid": 20608,
+                "name": "pwsh.exe"
+              }
+            ]
+          },
+          {
+            "wall_s": 521.7299162999843,
+            "started": [],
+            "ended": [
+              {
+                "pid": 16868,
+                "name": "chrome.exe"
+              }
+            ]
+          }
+        ]
+      },
+      "artifacts": {
+        "perf.jsonl": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\perf.jsonl",
+          "sha256": "b03b4ad617e0a0468de5a615a3d634262d97bcd7be02569a1dc1c9679c395e09",
+          "bytes": 18898
+        },
+        "paths.json": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\paths.json",
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d",
+          "bytes": 42784
+        },
+        "curve.json": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\curve.json",
+          "sha256": "b3d784792785ac209cbd71e285fdca8434618c29853ccd6235ae4372352e7670",
+          "bytes": 62787
+        },
+        "calls.jsonl": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\calls.jsonl",
+          "sha256": "74ebc823a7cb3ad87cb3651b4665bf7c36278b62aedc52a40177252118ef92e8",
+          "bytes": 74802402
+        },
+        "result.json": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\runs\\20261009-154226-r4-r7-baseline-new-1\\result.json",
+          "sha256": "e4ea2b53f5a2a8f98c3b5cbaa2065c87f143c14efa1ed55331cde5ed6fd1b1e9",
+          "bytes": 3382
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "baseline_vs_R4": {
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "reference": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\stand\\scenarios\\r4_big_43_ai_treasury.profile.json",
+        "sha256": "ce5cb7fc53367c2e967e2ccd36e75edabca2a7f68a97f97d2206514cfc2396e6",
+        "bytes": 114159
+      }
+    }
+  },
+  "limits": [
+    "Baseline has per-call QPC instrumentation overhead and other engine/game processes; load is recorded, not an isolated R4 reproduction.",
+    "Nine PATHS equality is a measured projection, not full engine-state conformance.",
+    "R4 long-game save/reload continuation divergence is outside this speed slice; NOT RUN.",
+    "Full journal mode engine timing NOT RUN yet; native refusal control PASS."
+  ],
+  "updated_utc": "2026-10-09T15:51:28.845079+00:00",
+  "source": {
+    "vp_source_inventory": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\r7\\source-inventory.json",
+      "sha256": "3566bd75250d676f0674eb3db4b892a7c84a2ea0019a8f928f632eafa1c692b5",
+      "bytes": 401796
+    },
+    "vp_objects": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\r7\\baseline-vp-objects.json",
+      "sha256": "91ee86557214af4397ab2fcbd7ed657d91d5570f074e23093c347738b8eb85a7",
+      "bytes": 17122
+    },
+    "baseline_sources": {
+      "host/host.cpp": "a636cbb5cd0275155a2bfca13c3d012b0536aff68bf5ebc90ee6b18673fabd3a",
+      "host/r1_journal.cpp": "07f92b886dbeda7ba969b92ad312c09b9c9df95093a8500fdf927b9ad3fc866f",
+      "host/r1_journal.h": "90cde2b690a99fbbce14e52b215487675c94be438a3c74ba0e443544c1218b82",
+      "host/perf.h": "51c23c4500bbd5da0bb43906b29f6f3b309fe4a0222946d6d2a284fd5366b161",
+      "host/work/r7/host-r4.cpp": "206faf34328db2a656346ce4b1b5653f67de5327dbfe18ac84c9e763d02992cf",
+      "stand/run_big_game.py": "1d5900285491f380619decfe1b59414c5d85094e76f48162d24d8cb4aa8fb3bf",
+      "stand/perf.py": "d89598e171afdfd4727e72806ce00907548cd6e71a0c8b47a1c441a094466c98"
+    },
+    "isolated_tree": "host/work/r7/vp43",
+    "base": "91fe5e6",
+    "matches_R4": true,
+    "host_build_source": "host/work/r7/host-r4.cpp",
+    "host_basis": "preserved R4 host.cpp plus exactly the R7 instrumentation hunks",
+    "reason": "Inherited main contains duplicate Engine::GameplayEraChanged definitions; owner approval for a narrow merge fix is pending. No observation/action changes made."
+  },
+  "tests": {
+    "sampler": {
+      "passed": 3,
+      "command": "python -m unittest stand.test_perf -v"
+    },
+    "native_journal_baseline": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r7\\host\\work\\r7\\native-baseline\\checks.json",
+      "sha256": "c44eef535f300eff784d8ab562d570c1820213f1c2e1feccd6ea7ba3f9cc1f6d",
+      "bytes": 7567
+    }
+  },
+  "timing_groups": {
+    "database": "Database::*",
+    "lua": "FLua::* (library adapter; no such calls in the selected rounds)",
+    "localization": "Localization::*",
+    "fireworks": "F* excluding FLua::*",
+    "other": "host callbacks including script.*, args.*, plus other symbols"
+  },
+  "historical_R4": {
+    "engine_s": 4.461,
+    "boundary_s": 4.035,
+    "total_s": 8.496,
+    "source": "stand/evidence/r4-big-game.json",
+    "direct_speedup_comparison": false
+  }
+}

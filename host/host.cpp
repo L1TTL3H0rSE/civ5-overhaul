@@ -980,6 +980,8 @@ struct ById { template <class T> bool operator()(T* a, T* b) const { return a->G
 static lua_State* g_snapshotLua = NULL;
 static Database::Connection* g_snapshotDb = NULL;
 #include "observation.h"
+#include "perf.h"
+static double perfSerialization = 0, perfProjection = 0, perfSnapshotIO = 0, perfEngine = 0;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
@@ -988,7 +990,10 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     ICvMap1* map = ctx->GetMap();
     std::string j = "{\"version\": 2, \"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
     j += ", \"active_player\": " + num(game->GetActivePlayer());
+    double perfStarted = perfEnabled() ? perfNow() : 0;
     StateHashes sh = stateHash(ctx, name);                 // the DLL's own serialization (VP's RNG state is in the game block)
+    if (perfEnabled()) perfSerialization += perfNow() - perfStarted;
+    perfStarted = perfEnabled() ? perfNow() : 0;
     j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
     j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"},\n \"players\": [";
     bool first = true;
@@ -1026,11 +1031,14 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua, g_snapshotDb);
     j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields and production beyond current human selection\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
+    if (perfEnabled()) perfProjection += perfNow() - perfStarted;
+    perfStarted = perfEnabled() ? perfNow() : 0;
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
     size_t wrote = fwrite(j.data(), 1, j.size(), f);
     int closed = fclose(f);
     if (wrote != j.size() || closed) return false;
+    if (perfEnabled()) perfSnapshotIO += perfNow() - perfStarted;
     g.snapshots.push_back(file);
     return writePlayerObservations(ctx, g_snapshotLua, g_snapshotDb, name);
 }
@@ -1218,6 +1226,16 @@ static bool playAITurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
 static bool bigSample(ICvGameContext1* ctx, int turn, DWORD elapsed, std::string& err) {
     std::string name = "turn_" + num(turn);
     if (!snapshot(ctx, name.c_str())) { err = "R4 checkpoint write failed"; return false; }
+#ifdef CIV5_HOST_X64
+    if (perfEnabled()) {
+        FILE* f = fopen((std::string(g.arg("out")) + "\\perf.jsonl").c_str(), "ab");
+        if (!f) { err = "cannot open performance measurements"; return false; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"engine_s\":%.9f,\"state_hash_s\":%.9f,\"projection_s\":%.9f,\"snapshot_io_s\":%.9f,\"journals\":%s}\n",
+            turn, perfEngine, perfSerialization, perfProjection, perfSnapshotIO, r1_perf_json().c_str());
+        int closed = fclose(f);
+        if (wrote < 0 || closed) { err = "cannot write performance measurements"; return false; }
+    }
+#endif
     // The stand samples the paused process at every boundary, then acknowledges; sampling is outside simulation time.
     printf("R4_SAMPLE %d %lu %s\n", turn, elapsed, name.c_str());
     if (!strcmp(g.arg("turn-ack"), "stdio")) {
@@ -1473,8 +1491,13 @@ static int runHost(int argc, char** argv) {
     int completedAITurn = -1;
     for (int t = 0; go && mode != "init" && t < turns; ++t) {
         stageBegin("turn");
+#ifdef CIV5_HOST_X64
+        if (perfEnabled()) { perfSerialization = perfProjection = perfSnapshotIO = 0; r1_perf_reset(); }
+#endif
         DWORD started = GetTickCount();
+        double perfStarted = perfEnabled() ? perfNow() : 0;
         bool played = big ? playAITurn(ctx, engine, err) : activateHuman(ctx, engine, err) && playTurn(ctx, engine, err);
+        if (perfEnabled()) perfEngine = perfNow() - perfStarted;
         DWORD elapsed = GetTickCount() - started;
         if (played && big) played = bigSample(ctx, ctx->GetGame()->GetGameTurn(), elapsed, err);
         if (played && big) completedAITurn = ctx->GetGame()->GetGameTurn();

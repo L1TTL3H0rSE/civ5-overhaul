@@ -1,3 +1,14 @@
+# R7 opt-in timing
+
+`stand/run_big_game.py --perf` sets `CIV5_R7_PERF=1`, records per-round QPC measurements
+in `perf.jsonl`, times Python hashing and records process-name/PID inventories without command
+lines or environment values. Timing is absent from semantic snapshots. Engine, serialization
+and projection include adapter journaling; the journal timings overlap those components.
+The five groups are Database, FLua, Localization, other F-prefixed FireWorks calls, and other
+host calls (including script/args callbacks). The instrumentation itself has per-call overhead.
+The baseline policy still serializes every snapshot. Native refusal controls are reproducible
+with `host/check_r7_journal.py --build-dir <build> --out <new-kept-directory>`.
+
 # Headless host: run contract
 
 ## R4 Huge AI batch profile

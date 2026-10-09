@@ -16,6 +16,7 @@ import time
 import pins
 import run as stand
 import snapdiff
+import perf
 from bench.run_episode import is_x64, x86_slot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,11 +116,14 @@ def run(args):
     manifest = json.loads((directory/'manifest.json').read_text())
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
                     summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
+    manifest['perf'] = args.perf
     write(directory/'manifest.json', manifest)
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2')
+    env['CIV5_R7_PERF'] = '1' if args.perf else '0'
     for name in ('CIV5_P15_TRACE','CIV5_STATE_DUMP','CIV5_STATE_TRACE'):
         env.pop(name, None)
     curve, samples, paths = [], [], {}
+    inventories = [dict(wall_s=0, processes=perf.inventory())] if args.perf else []
     guard = x86_slot(ROOT/'host/work/r4/x86-slot.jsonl') if args.x86 else nullcontext()
     print('R4 run:', directory, flush=True)
     with guard, (directory/'host.log').open('w', encoding='utf-8') as log:
@@ -144,6 +148,10 @@ def run(args):
                         if proc.poll() is None:
                             raise
                     next_sample = now + 1
+                    if args.perf:
+                        inventory = perf.inventory()
+                        if inventory != inventories[-1]['processes']:
+                            inventories.append(dict(wall_s=now-started, processes=inventory))
                 if now >= next_progress:
                     print(f'{args.label}: {max(len(curve)-1,0)} completed turns, {now-started:.1f}s; '
                           f'private={samples[-1]["private_bytes"]/2**20:.1f} MiB' if samples else args.label+': starting', flush=True)
@@ -159,16 +167,22 @@ def run(args):
                     snapshot = json.loads((directory/f'snap_{checkpoint}.json').read_text())
                     if snapshot['turn'] != int(turn):
                         raise ValueError('sample turn and snapshot disagree')
+                    hashing_started = time.perf_counter()
+                    paths[turn] = semantic(snapshot)
+                    hashing_s = time.perf_counter() - hashing_started
                     measured = memory(proc._handle, args.x86)
                     item = dict(turn=int(turn), simulation_s=int(ms)/1000, wall_s=time.perf_counter()-started,
                                 rng=snapdiff.get_path(snapshot,'diagnostics.rng.sync'), **measured, **cpu_times(proc._handle))
+                    if args.perf:
+                        item.update(json.loads((directory/'perf.jsonl').read_text().splitlines()[-1]))
+                        item['python_hash_s'] = hashing_s
                     item['turn_wall_s'] = item['wall_s'] - curve[-1]['wall_s'] if curve else None
                     item['boundary_s'] = item['turn_wall_s']-item['simulation_s'] if curve else None
                     if curve:
                         total = item['system_total_s']-curve[-1]['system_total_s']
                         item['machine_cpu_percent'] = 100*(1-(item['system_idle_s']-curve[-1]['system_idle_s'])/total) if total else None
                         item['process_cpu_delta_s'] = item['process_cpu_s']-curve[-1]['process_cpu_s']
-                    curve.append(item); paths[turn] = semantic(snapshot)
+                    curve.append(item)
                     write(directory/'curve.json', curve)
                     write(directory/'paths.json', paths)
                     proc.stdin.write('continue\n'); proc.stdin.flush()
@@ -202,6 +216,8 @@ def run(args):
               ('working_set','private_bytes','commit','commit_peak','working_set_peak')},
         last_live_sample=samples[-1] if samples else None, unsupported=unsupported, result=result,
         semantic_paths=paths, manifest=manifest)
+    if args.perf:
+        report['inventories'] = inventories
     write(directory/'measurement.json', report)
     write(directory/'memory-samples.json', samples)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -221,6 +237,7 @@ def main():
     p.add_argument('--runs-dir', type=Path, default=ROOT/'stand/runs')
     p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')
+    p.add_argument('--perf', action='store_true', help='R7 component timings and process inventories')
     args = p.parse_args()
     if not args.runs_dir.resolve().is_relative_to((ROOT/'stand/runs').resolve()):
         p.error('R4 run directories must stay under the existing D: runs junction')
