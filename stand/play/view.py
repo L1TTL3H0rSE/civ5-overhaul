@@ -55,6 +55,17 @@ def policy_choices(obs):
     return sorted(obs['choices']['policy_branches']) + sorted(obs['choices']['policies'])
 
 
+ACTIVITY = ('awake', 'hold(skip)', 'sleep/fortify', 'heal', 'sentry', 'intercept', 'mission')  # CvEnums.h ActivityTypes
+
+
+def order_text(order, unit):
+    """Human/model-readable unit orders; says whether the unit still needs an order this turn (probe round 2 lesson)."""
+    activity = ACTIVITY[order['activity']] if 0 <= order['activity'] < len(ACTIVITY) else f"activity={order['activity']}"
+    needs = order['activity'] == 0 and not order['automated'] and order['mission'] is None and unit['moves'] > 0
+    mission = '' if order['mission'] is None else f" mission={order['mission']['type']}"
+    return f"{activity}{' automated' if order['automated'] else ''}{mission} needs_order={'yes' if needs else 'no'}"
+
+
 def render(obs, selection, names):
     agent.validate_observation(obs)
     if obs['version'] != 2:
@@ -117,7 +128,7 @@ def render(obs, selection, names):
         lines.append(f" {'>' if selection == ('units', u['id']) else ' '} {u['id']} {names(u['type'])} [{u['type']}] "
                      f"({u['x']},{u['y']}) moves={u['moves']}/60 HP={u['max_hp']-u['damage']}/{u['max_hp']} "
                      f"level={u['level']} promote={'ready' if u['promotion_ready'] else 'no'} orders="
-                     + (plain(orders[u['id']]) if details else '?'))
+                     + (order_text(orders[u['id']], u) if details else '?'))
     economy = obs['own']['economy']['players'][0]
     lines.append('Own cities:')
     for c in sorted(obs['own']['cities'], key=lambda c: c['id']):

@@ -49,7 +49,7 @@ class DisplayDetails(unittest.TestCase):
         obs = values[2][0]
         self.assertEqual(agent.decide(obs), agent.decide(views_v2()[2][0]))
         text = render(obs, ('units', 10), Names())
-        for value in ('gold=12.34', 'gross income=4.5', 'expenses=2', 'food=7/20', 'YIELD_FOOD=3.5', "'mission': None"):
+        for value in ('gold=12.34', 'gross income=4.5', 'expenses=2', 'food=7/20', 'YIELD_FOOD=3.5', 'orders=awake needs_order=yes'):
             self.assertIn(value, text)
 
     def test_foreign_missing_or_invented_fields_fail(self):

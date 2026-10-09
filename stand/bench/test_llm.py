@@ -473,10 +473,12 @@ class B2Tests(unittest.TestCase):
             response('move', 1001, x=5, y=3),
             response('end_turn', 1001), response('end_turn', extra='x'),
             '{"command":{"type":"move","unit":1001,"params":{"x":NaN,"y":3}},"why":"bad"}',
-            '{"command":{},"command":{},"why":"x"}', response().replace('canned local test', 'x' * 201)]
+            '{"command":{},"command":{},"why":"x"}']
         for text in bad:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 llm.parse_response(text, obs)
+        # An overlong why is truncated for humans, never a refused step (probe round 2 lesson).
+        self.assertEqual(len(llm.parse_response(response().replace('canned local test', 'x' * 201), obs)['why']), 200)
         self.assertEqual(llm.parse_response(response('research', tech='TECH_POTTERY'), obs)['command']['type'], 'research')
 
     def test_worker_isolated_empty_directory_minimal_env_key_only_in_env(self):
