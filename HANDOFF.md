@@ -1,3 +1,31 @@
+**R2 — DONE в объёме итерации 3, 9 октября, `codex/R2`.** Начальный чистый HEAD = main:
+`8737a60`; реализация `e66cf00`, только локальные коммиты. Austria: batch **3/3** и Rust session **3/3**
+на финальном `host/out/x64-save-final`: execution, все девять semantic PATHS, callback-журналы,
+required original-client projection и P15 trace/conformance/repeatability — PASS.
+Map и support побайтно равны оригинальным сейвам на 9/9 checkpoints каждый; game/teams/players
+и whole-state original conformance остаются **PARTIAL**, категория 4, без обещания полного равенства.
+
+Свой save v1 готов: `--save-out <new-file>` на final checkpoint; `--mode load --save <file>` читает
+v1 либо прежний `.Civ5Save`. Header фиксирует версии/хеши runtime, host, DLL, DB, text, fixture,
+правила/моды, ход/игрока и ссылку на commands journal; payload — настоящие потоки DLL + zlib.
+Три независимые тройки save на ходу 1 → load и ход 2 → непрерывный ход 2 (**9 свежих процессов**):
+все девять semantic PATHS равны сразу после загрузки и после хода; resave/ancestry PASS.
+24 native decoder + 4 publication + 20 stream checks, 9 pure stand tests и живой отказ при неверном
+ходе в корректно checksummed header — PASS. Найдены и исправлены uint32/size_t64 counts в pregame
+и 14 espionage writers (категория 2); прежние неудачные попытки сохранены.
+
+Оставшийся блокер итерации: **нет**. Ограничения: проверен названный turn-1/turn-2 сценарий, без
+предшествующей combat/city-damage истории host; cross-build/architecture migration не поддержана,
+journal/parent saves нужны для replay. Шесть new-game сценариев предыдущей итерации остаются
+квалификацией их записанного бинарного профиля, а не новыми прогонами этого профиля.
+VC90 x64 CRT (`MSVCR90.dll`, `MSVCP90.dll`) — Windows WinSxS 9.0.30729.9635, не поставляется сборкой;
+актуальные пути/хеши проверены. Документация: `host/CONTRACT.md`, `host/save_format.md`.
+
+Начало 06:13:37 UTC, квалификация завершена 06:54:36 UTC, лимит 09:13:37 UTC. Игра/x86 engine/Cargo
+не запускались; 3,090 защищённых файлов, исходные бинарники и main не менялись. Compile jobs: 1,
+скачиваний/push/merge нет. Evidence: `stand/evidence/r2-save-v1.json`, верх `host/REPORT.md`;
+внешний `host/work/pipeline/R2/impl-status.md` содержит итоговые локальные коммиты. Это self-check.
+
 **R2 — PARTIAL; iteration 2 DONE, 9 октября, `codex/R2`.** Начальный HEAD = main: `c02216fe`.
 Коммиты реализации: `d7ea9df`, `c8dcf44`, `b3a8501`, `e24a1ce`, `fd2728e`, `0a34c20`, `4aa90a4`, `ed67377`; только локальные.
 

@@ -1,3 +1,91 @@
+# R2 iteration 3 — DONE (2026-10-09)
+
+**Austria is repeatable on AMD64 in batch and Rust sessions; runtime save v1 restores and continues a real game.**
+Verified start: clean `codex/R2`, HEAD = main = `8737a6033e257a609835fd26db836f94e461b0a0`.
+Implementation commit `e66cf00`; local only. Started 06:13:37 UTC; qualification complete 06:54:36 UTC,
+well within the 09:13:37 UTC deadline. No remaining blocker in the requested iteration.
+Previous iterations' six new-game scenario triples remain historical qualification on their recorded
+binary profiles; they are not relabelled as fresh runs of the new save build.
+
+| Austria transport | Fresh final-build processes | Execution / nine-path pins | Snapshot / callback repeatability | Required original projection | P15 conformance / trace repeatability |
+|---|---:|---|---|---|---|
+| Batch | 3/3 | PASS / PASS | PASS / PASS | PASS | PASS / PASS |
+| Rust session | 3/3 | PASS / PASS | PASS / PASS | PASS | PASS / PASS |
+
+The unchanged stand `run_once`, `pins.check`, `compare_snapshots`, `compare_combat_journals` and
+`assess` perform the checks. `--reference-dir` resolves to
+`C:/Dev/_Personal/_Mods/civ5/stand/runs/p15-reference-bundle`, provenance
+`independent-original-client`; the reference is read-only. `CIV5_P15_TRACE=1` enables the existing
+`host/vp_trace.patch` path in the AMD64 DLL. Each of the six processes has the same complete ordered
+P15 decision and matches the reference; no x86 execution was needed. The source Austria fixture
+was copied read-only and verified as `664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d`.
+
+| Original-client block | Direct byte comparisons: 3 batch processes × 3 checkpoints | Classification / limit |
+|---|---:|---|
+| Map | **9/9 identical** | PASS; 1,572,756 bytes at initial/after_human, 1,573,016 at final |
+| Supporting class data | **9/9 identical** | PASS; 5,316 bytes at every checkpoint |
+| Game | 0/9 identical; **PARTIAL** | §3 category 4: raw layout/volatile bytes are outside the semantic gate |
+| Teams | 0/9 identical; **PARTIAL** | Required team getters match; complete raw bytes do not |
+| Players | 0/9 identical; **PARTIAL** | Pinned players and required AI getters match; complete raw bytes do not |
+
+The byte checks compare actual AMD64 state dumps with inflated original-client saves, using the
+preserved decoder logs for block boundaries. Rust also matches the unchanged map/support hashes
+at all nine checkpoints. Reference snapshots share the existing save decoder; direct P15 decisions
+are independent. Hidden AI caches, other RNG streams and Lua hooks remain unobserved. Therefore
+**whole-state original-client conformance remains PARTIAL**, not a full-state PASS or an original
+`.Civ5Save` byte-round-trip promise. Exact raw hashes, byte lengths and coverage gaps are retained.
+
+| Runtime save v1 check | Final result |
+|---|---|
+| Fresh save-at-turn-1 → load-to-turn-2 → uninterrupted-to-turn-2 triplets | **3/3 PASS; 9 fresh AMD64 processes** |
+| Immediately restored checkpoint, all nine semantic PATHS | 3/3 equal to the saved checkpoint |
+| Continued checkpoint, all nine semantic PATHS | 3/3 equal to uninterrupted play; repeated results identical |
+| Producer legacy CLI pins / callback journals | 3/3 PASS; pins unchanged |
+| Continued save identity / parent-save SHA256 / original fixture identity | 3/3 PASS |
+| Native envelope decoder / publication checks | 24 / 4 PASS; no VP loaded |
+| Existing stream/import checks, including new count regressions | 20 PASS; no VP loaded |
+| Well-formed checksummed save with wrong turn metadata | Real engine read rejects it at load, exit 2; PASS |
+| Pure pin / P15 trace tests | 9 PASS |
+
+`--save-out <new-file>` writes the final active-player checkpoint; `--mode load --save <file>`
+detects the new `C5RTSAVE` envelope or the unchanged legacy import. Header: format/runtime version,
+runtime/host/DLL/DB/text/fixture SHA256, rules and assembled-mod identity, turn/player, command-journal
+reference and hash, parent-save hash. Payload: the DLL's pregame and complete existing FDataStream
+serialization, compressed with finished zlib; envelope SHA256 covers header and payload. The host
+checks identities before deserializing state, preserves bounds and strict boolean reads, validates
+stream consumption and turn/player, and flushes/publishes without overwriting saves or temporary files.
+Runtime hashing uses the actual loaded DLL path and CRT modules. Use fresh matching input DB copies;
+the engine writes computed data to each run's private copies.
+
+Two genuine writer/read mismatches were exposed by the new round trip and fixed in
+`host/vp_x64_save_counts.patch` (§3 category 2): `WriteTypeArray` and its two pregame callers wrote
+native 64-bit lengths against 32-bit readers; fourteen hand-written espionage count writes did the
+same. Counts now have checked 32-bit wire widths. The before-fix native pregame regression fails
+with exit 32; the later player failure was traced field-by-field to espionage before fixing it.
+Both refusals and the diagnostic attempts remain in evidence. No validation was disabled.
+
+Qualified final profile: `host/out/x64-save-final/`:
+- `civ5host64.exe`: `9ca05e1b6f11d8636c44fcc670fd20056997542da93f8e799a4545dc9f6d919d`
+- `CvGameCore_Expansion2.dll`: `33fc89b018d7777e239cba63857856fdcb53c36325d99f6503218a0f66fd16c7`
+
+The DLL contains the prior final P15/plot/team/trait/localization fixes plus these count corrections.
+Builds used one compiler job at a time (limit four), with no downloads. The host/VP require
+`MSVCR90.dll` and `MSVCP90.dll` from the installed **VC90 x64 CRT**, WinSxS version 9.0.30729.9635;
+the manifest requests 9.0.21022.8 and Windows policy redirects it. These libraries are not bundled.
+Live module paths and SHA256 are in evidence. zlib remains the local Git 1.3.1 copy, SHA256
+`cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443`.
+
+Save qualification is the named turn-1/turn-2 fixture. Cross-build/architecture migrations are
+unsupported; host-only combat/city-damage observation history stays in process journals, and the
+qualified fixture has empty prior histories. Retain journals and parent saves for replay. Details:
+[wire format](save_format.md), [contract](CONTRACT.md), [iteration evidence](../stand/evidence/r2-save-v1.json).
+
+3,090 protected files, initial binary profiles and `main` are unchanged. No game, x86 engine, Cargo,
+push or merge was run. Only the requested pipeline `R2/impl-status.md` is written outside this worktree.
+Ponytail/source/consumer self-review completed; this is not independent acceptance.
+
+---
+
 # R2 — PARTIAL; iteration 2 DONE (2026-10-09)
 
 Iteration 2 scope: **DONE**. Full R2 remains **PARTIAL** until its own save format v1 is implemented and qualified.
