@@ -1605,6 +1605,9 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         let mut next = response(&rx, log_file, out, deadline, pid, reply_id, status, &action.phase, interactive)
             .map_err(|e| format!("{} {}: {e}", action.kind, action.id))?;
         let mut next_observations = observation::load(out, &format!("step_{}", reply_id), observers, next.turn, observation_version)?;
+        if next.phase=="diplomacy" && next.refusal.is_some() {
+            return Err("initial end_turn rejection cannot enter a pending dialogue".into());
+        }
         // The original pre-turn state and every existing effect check stay live across this sub-dialog.
         // No end_turn success is acknowledged until those checks run on the fully completed turn.
         while next.phase=="diplomacy" {

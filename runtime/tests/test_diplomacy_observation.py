@@ -38,5 +38,11 @@ class PendingTurnGuards(unittest.TestCase):
                 record=self.finish(run,2)
                 self.assertIn(reason,record['error'])
 
+    def test_rejection_cannot_change_phase_into_a_dialogue(self):
+        run=self.start(mutation="    global phase\n    if seq>0: phase='diplomacy'; status='rejected'; error='not applicable'",flags=['--observe-players','0,1','--observation-version','2'])
+        self.reply(run)
+        self.send(run,interactive.action(1,'end_turn',phase='human_active',symbol='-'))
+        self.assertIn('initial end_turn rejection cannot enter',self.finish(run,2)['error'])
+
 
 if __name__=='__main__':unittest.main()

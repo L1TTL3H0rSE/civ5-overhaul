@@ -3271,7 +3271,250 @@
         }
       ],
       "guards": "Original end_turn before-state, AI/movement evidence and all Rust full-turn guards remain on the stack until the actual answer completes the turn.",
-      "limits": "Other diplomacy states unsupported; state12 measured after Congress. Pending close/save refused until a real answer. B1 has no automatic diplomacy rule; live budget exhaustion during a pending turn is not a clean-save path."
+      "limits": "Other diplomacy states unsupported; state12 measured after Congress. Pending close/save refused until a real answer. B1 has no automatic diplomacy rule; live budget exhaustion during a pending turn is not a clean-save path.",
+      "loaded_state_checks": [
+        {
+          "checks": {
+            "path": "host/work/r6/loaded-diplomacy-accept/checks.json",
+            "sha256": "1359bbabfb0400f5374ec0b4aaf9c2ff12f3537ba47d054481c25902dede38bb"
+          },
+          "status": "PASS",
+          "skipped_prefix": 200,
+          "refusal": {
+            "error": "diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2",
+            "id": 20,
+            "status": "rejected"
+          },
+          "completed_turn": 53,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 28368,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\loaded-diplomacy-accept\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "35f256fe00a55797175468e3d27e47d7821e29cca733b04ad1376f91efb711ba",
+            "size": 168559,
+            "mtime_utc": "2026-10-09T16:44:45.380968+00:00"
+          },
+          "save_header": {
+            "numbers": [
+              53,
+              0,
+              13461,
+              11996443,
+              167367
+            ],
+            "fields": {
+              "checkpoint": "final",
+              "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\loaded-diplomacy-accept\\sessions\\episode-interactive-1\\commands.jsonl",
+              "commands_sha256": "74ad02c2a4d8899c38a7157079588796c12baaae7b830b2a13e2841499c61888",
+              "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "dll_sha256": "db0cee221e790142af19010341a6cdca43ef8de89186fb1613ba16856385f515",
+              "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+              "host_sha256": "97a62db8eac2ed09bb227a211726e60116beed5802566e5ec9882beaf448ba76",
+              "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+              "parent_save_sha256": "fcdab94d22090d2d899c26a358d4be6ee22403f843ade62a380dc7fad9c2db90",
+              "rules": "VP-5.4.6-43;dll-sha256=db0cee221e790142af19010341a6cdca43ef8de89186fb1613ba16856385f515",
+              "runtime_sha256": "443b92074bfd68ff15615318a8c02c9abc46c6c1dcfe4479a2ce99970f411701",
+              "runtime_version": "civ5-x64-save-v1",
+              "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+            }
+          },
+          "acknowledgments": [
+            {
+              "turn": 52,
+              "from": 1,
+              "choice": 1,
+              "friendship_before": [
+                0,
+                0
+              ],
+              "friendship_after": [
+                1,
+                1
+              ],
+              "message": "Great!"
+            }
+          ],
+          "audit": "PASS"
+        },
+        {
+          "checks": {
+            "path": "host/work/r6/loaded-diplomacy-decline/checks.json",
+            "sha256": "0b4ea8a248c081d3b9dca097723928022d1fcc67154df5ca27ff15894651a8a9"
+          },
+          "status": "PASS",
+          "skipped_prefix": 200,
+          "refusal": {
+            "error": "diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2",
+            "id": 20,
+            "status": "rejected"
+          },
+          "completed_turn": 53,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 7512,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "save": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\loaded-diplomacy-decline\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "f4bccc11f0bbdf8028cec624a86e38b27add3a3ba8235328017767dc5f437cdc",
+            "size": 168555,
+            "mtime_utc": "2026-10-09T16:44:36.924263+00:00"
+          },
+          "save_header": {
+            "numbers": [
+              53,
+              0,
+              13461,
+              11996443,
+              167362
+            ],
+            "fields": {
+              "checkpoint": "final",
+              "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\loaded-diplomacy-decline\\sessions\\episode-interactive-1\\commands.jsonl",
+              "commands_sha256": "b79c305e3f8c7ae087fb4e07de4fa80bbf3ea40559e984a2b00edf35468213a5",
+              "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "dll_sha256": "db0cee221e790142af19010341a6cdca43ef8de89186fb1613ba16856385f515",
+              "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+              "host_sha256": "97a62db8eac2ed09bb227a211726e60116beed5802566e5ec9882beaf448ba76",
+              "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+              "parent_save_sha256": "fcdab94d22090d2d899c26a358d4be6ee22403f843ade62a380dc7fad9c2db90",
+              "rules": "VP-5.4.6-43;dll-sha256=db0cee221e790142af19010341a6cdca43ef8de89186fb1613ba16856385f515",
+              "runtime_sha256": "443b92074bfd68ff15615318a8c02c9abc46c6c1dcfe4479a2ce99970f411701",
+              "runtime_version": "civ5-x64-save-v1",
+              "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+            }
+          },
+          "acknowledgments": [
+            {
+              "turn": 52,
+              "from": 1,
+              "choice": 2,
+              "friendship_before": [
+                0,
+                0
+              ],
+              "friendship_after": [
+                0,
+                0
+              ],
+              "message": "I am saddened by your decision."
+            }
+          ],
+          "audit": "PASS"
+        }
+      ],
+      "fresh_saved_state_resumes": [
+        {
+          "path": "host/work/r6/diplomacy-accept-resume/result.json",
+          "sha256": "3a5bff43866c43335ede81bb2174b209c14faf349cf8ed42dcb468f780844c30",
+          "result": {
+            "commands": 1,
+            "end_reason": "save",
+            "journal_sha256": "dc3460009bd2d8f1f1f2f4a226191a1a467942d73bce40d1ca9b703b9a62201e",
+            "last_observed_turn": 53,
+            "observation_audit": "PASS",
+            "owner_playtest": "NOT_ASSESSED",
+            "refused_commands": 1,
+            "save": {
+              "mtime_utc": "2026-10-09T16:35:54.688898+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-accept-resume\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "a408af5e88a0e576826c2324fdd652e594aa8cd869cf9aa6f2c977ce2cc9daa7",
+              "size": 168622
+            },
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 5060,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 0,
+            "version": 1
+          },
+          "stdin": "skip\nsave\n"
+        },
+        {
+          "path": "host/work/r6/diplomacy-decline-resume/result.json",
+          "sha256": "a3ea363e22b87a0a2306fbe34a8d4e43ae14063f417a9fdc1ad6636914bae20a",
+          "result": {
+            "commands": 1,
+            "end_reason": "save",
+            "journal_sha256": "dc3460009bd2d8f1f1f2f4a226191a1a467942d73bce40d1ca9b703b9a62201e",
+            "last_observed_turn": 53,
+            "observation_audit": "PASS",
+            "owner_playtest": "NOT_ASSESSED",
+            "refused_commands": 1,
+            "save": {
+              "mtime_utc": "2026-10-09T16:35:45.238722+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\diplomacy-decline-resume\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "2e5cfbdd8d0d8c5b232f766eebab1ab76c166e1bbc4f75a87559253ccc17edfb",
+              "size": 168619
+            },
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 27728,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 0,
+            "version": 1
+          },
+          "stdin": "skip\nsave\n"
+        }
+      ],
+      "rejection_guard": "An initial end_turn rejection cannot change phase to diplomacy; adversarial regression PASS"
     }
   },
   "commands": [
