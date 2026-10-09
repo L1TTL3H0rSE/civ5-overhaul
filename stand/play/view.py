@@ -154,6 +154,19 @@ def render(obs, selection, names):
         lines.append(label + ': ' + ('; '.join(f'{i}={names(s)} [{s}]' for i, s in enumerate(values, 1)) or '(none)'))
 
     choices('research choices', sorted(obs['choices']['research']))
+    for dialog in obs['choices'].get('diplomacy', []):
+        lines.append(f"Mandatory diplomacy from player {dialog['from']} (state {dialog['state']}): {plain(dialog['message'])}")
+        for option in dialog['options']:
+            lines.append(f"  diplomacy_choice {dialog['from']} {option['id']}: {plain(option['text'])}")
+    for league in obs['choices'].get('congress', []):
+        lines.append(f"Congress {league['id']}: {league['remaining']} mandatory proposal(s)")
+        for option in league['options']:
+            command = f"league_enact {option['id']} {option['choice']}" if option['enact'] else f"league_repeal {option['id']}"
+            lines.append(f"  {command}: {plain(option['description'])} / {plain(option['choice_text'])} — {plain(option['help'])}")
+    for event in obs['choices'].get('events', []):
+        lines.append(f"Event {event['id']} [{event['type']}]: {plain(event['description'])} — {plain(event['help'])}")
+        for option in event['options']:
+            lines.append(f"  event_choice {event['id']} {option['id']}: {plain(option['description'])} — {plain(option['help'])}")
     for c in obs['choices']['production']:
         choices(f"production {c['city']} choices", production_choices(obs, c['city']))
     choices('policy choices' if 'promotions' in obs['choices'] else 'policy choices (individual policies unsupported)', policy_choices(obs))

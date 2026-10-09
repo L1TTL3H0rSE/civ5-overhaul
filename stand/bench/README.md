@@ -1,5 +1,25 @@
 # B1 interactive episodes (R3)
 
+R6 extends the exact schema/allowlist with `choices.events` and `event_choice`
+(`event` and `choice` numeric IDs); the LLM command schema stays flat. Event texts
+come from native TXT_KEY localization, help from the native scaled-value getter.
+The sole added B1 decision rule chooses the first listed legal option of the first
+event with options, only when blocking type 26 makes an event mandatory. All other
+B1 rules are unchanged. The loaded input pair passes the turn-5 event, matches its
+journals through 14 turns, then stops for mandatory promotion (type 9). This is
+repeatability evidence, not the requested 30-turn acceptance.
+
+Congress proposal choices are available as `choices.congress`, with `league_enact`
+and `league_repeal` commands in the flat schema. Native proposal readiness/counts
+and candidate legality are checked. B1 has no new Congress selection rule.
+
+`choices.diplomacy` and flat `diplomacy_choice` expose the measured friendship
+dialog. `pending` means the enclosing end_turn is not yet completed; a following
+response uses phase `diplomacy`. Save/close requires that choice to finish first.
+B1 has no default diplomatic response. The live runner may submit the model's
+listed response while ordinary turn commands are inactive; model decision rules
+and budgets remain unchanged. Budget exhaustion during a pending dialog is not
+a clean-save path and remains a limitation of the bounded bench runner.
 ## B4 states
 
 **BLOCKED (9 October 2026): native library NOT RUN.** This branch's x64 build has two

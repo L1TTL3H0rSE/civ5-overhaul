@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import shutil
 import subprocess
 import threading
 import time
@@ -16,6 +17,7 @@ import time
 import pins
 import run as stand
 import snapdiff
+import perf
 from bench.run_episode import is_x64, x86_slot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,7 +106,7 @@ def run(args):
         *(['--post-load','water'] if args.save else []),
         *(['--mods',str(args.mods)] if args.mods else []),
         '--runs-dir',str(args.runs_dir),'--turns',str(args.turns),'--seed','430020',
-        '--command','none','--repeat','1','--timeout','0'])
+        '--command','none','--repeat','1','--timeout','0','--state-hash-every',str(args.state_hash_every)])
     a.experiment_data = None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S') + '-r4-' + args.label
     directory, cmd = stand.prepare_run(a, 1, stamp, stand.git_state(), stand.build_defines())
@@ -114,12 +116,22 @@ def run(args):
         cmd += ['--save-out',str(directory/('continued.c5rt' if args.save else 'checkpoint.c5rt'))]
     manifest = json.loads((directory/'manifest.json').read_text())
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
-                    summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
+                    summary_journal=2 if args.journal_mode == 'summary' else 0,
+                    journal_io=args.journal_io, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
+    manifest['perf'] = args.perf
+    manifest['state_hash_every'] = args.state_hash_every
+    if args.perf_profile:
+        copy = directory/'perf-profile.json'
+        shutil.copyfile(args.perf_profile, copy)
+        manifest['perf_profile'] = dict(source=stand.file_info(args.perf_profile), copy=stand.file_info(copy))
     write(directory/'manifest.json', manifest)
-    env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2')
+    env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY=str(manifest['summary_journal']),
+               CIV5_R1_JOURNAL_PERSISTENT='1' if args.journal_io == 'persistent' else '0')
+    env['CIV5_R7_PERF'] = '1' if args.perf else '0'
     for name in ('CIV5_P15_TRACE','CIV5_STATE_DUMP','CIV5_STATE_TRACE'):
         env.pop(name, None)
     curve, samples, paths = [], [], {}
+    inventories = [dict(wall_s=0, processes=perf.inventory())]
     guard = x86_slot(ROOT/'host/work/r4/x86-slot.jsonl') if args.x86 else nullcontext()
     print('R4 run:', directory, flush=True)
     with guard, (directory/'host.log').open('w', encoding='utf-8') as log:
@@ -144,6 +156,9 @@ def run(args):
                         if proc.poll() is None:
                             raise
                     next_sample = now + 1
+                    inventory = perf.inventory()
+                    if inventory != inventories[-1]['processes']:
+                        inventories.append(dict(wall_s=now-started, processes=inventory))
                 if now >= next_progress:
                     print(f'{args.label}: {max(len(curve)-1,0)} completed turns, {now-started:.1f}s; '
                           f'private={samples[-1]["private_bytes"]/2**20:.1f} MiB' if samples else args.label+': starting', flush=True)
@@ -159,16 +174,22 @@ def run(args):
                     snapshot = json.loads((directory/f'snap_{checkpoint}.json').read_text())
                     if snapshot['turn'] != int(turn):
                         raise ValueError('sample turn and snapshot disagree')
+                    hashing_started = time.perf_counter()
+                    paths[turn] = semantic(snapshot)
+                    hashing_s = time.perf_counter() - hashing_started
                     measured = memory(proc._handle, args.x86)
                     item = dict(turn=int(turn), simulation_s=int(ms)/1000, wall_s=time.perf_counter()-started,
                                 rng=snapdiff.get_path(snapshot,'diagnostics.rng.sync'), **measured, **cpu_times(proc._handle))
+                    if args.perf:
+                        item.update(json.loads((directory/'perf.jsonl').read_text().splitlines()[-1]))
+                        item['python_hash_s'] = hashing_s
                     item['turn_wall_s'] = item['wall_s'] - curve[-1]['wall_s'] if curve else None
                     item['boundary_s'] = item['turn_wall_s']-item['simulation_s'] if curve else None
                     if curve:
                         total = item['system_total_s']-curve[-1]['system_total_s']
                         item['machine_cpu_percent'] = 100*(1-(item['system_idle_s']-curve[-1]['system_idle_s'])/total) if total else None
                         item['process_cpu_delta_s'] = item['process_cpu_s']-curve[-1]['process_cpu_s']
-                    curve.append(item); paths[turn] = semantic(snapshot)
+                    curve.append(item)
                     write(directory/'curve.json', curve)
                     write(directory/'paths.json', paths)
                     proc.stdin.write('continue\n'); proc.stdin.flush()
@@ -202,6 +223,7 @@ def run(args):
               ('working_set','private_bytes','commit','commit_peak','working_set_peak')},
         last_live_sample=samples[-1] if samples else None, unsupported=unsupported, result=result,
         semantic_paths=paths, manifest=manifest)
+    report['inventories'] = inventories
     write(directory/'measurement.json', report)
     write(directory/'memory-samples.json', samples)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -221,7 +243,28 @@ def main():
     p.add_argument('--runs-dir', type=Path, default=ROOT/'stand/runs')
     p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')
+    p.add_argument('--perf', action='store_true', help='R7 component timings and process inventories')
+    p.add_argument('--state-hash-every', type=stand.positive_interval,
+                   help='full serialization every N turns plus initial/final (default 1)')
+    p.add_argument('--perf-profile', type=Path, help='explicit R7 performance policy; separate from historical pins')
+    p.add_argument('--journal-mode', choices=('full', 'summary'), help='default summary (R4 mode 2)')
+    p.add_argument('--journal-io', choices=('open-close', 'persistent'), help='default open-close; persistent keeps the destination fixed')
     args = p.parse_args()
+    profile = {}
+    if args.perf_profile:
+        profile = json.loads(args.perf_profile.read_text(), object_pairs_hook=stand.unique_object)
+        stand.exact_keys(profile, 'version name state_hash_every' + ''.join(' '+k for k in ('journal_mode', 'journal_io') if k in profile), 'performance profile')
+        if type(profile['version']) is not int or profile['version'] != 1 or not isinstance(profile['name'], str) or not profile['name']:
+            p.error('invalid performance profile')
+        if type(profile['state_hash_every']) is not int:
+            p.error('state_hash_every must be an integer')
+    args.state_hash_every = stand.positive_interval(str(args.state_hash_every or profile.get('state_hash_every', 1)))
+    for key, choices, default in (('journal_mode', ('full', 'summary'), 'summary'),
+                                  ('journal_io', ('open-close', 'persistent'), 'open-close')):
+        value = getattr(args, key) or profile.get(key, default)
+        if value not in choices:
+            p.error('invalid '+key+' in performance profile')
+        setattr(args, key, value)
     if not args.runs_dir.resolve().is_relative_to((ROOT/'stand/runs').resolve()):
         p.error('R4 run directories must stay under the existing D: runs junction')
     if args.x86 and (args.save or args.save_out):

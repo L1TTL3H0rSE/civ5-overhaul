@@ -214,7 +214,7 @@ def action_text(actions):
         p = c['params']
         symbol = (f'{p["target_player"]}:{p["target_unit"]}' if c['type'] in ('attack', 'ranged_attack') else
                   next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build', 'promotion', 'policy', 'project', 'process') if k in p), '-'))
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), symbol)))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('from_player', p.get('event', p.get('resolution', p.get('x', -1)))), p.get('choice', p.get('y', -1)), symbol)))
     return '\n'.join(lines) + '\n'
 
 
@@ -533,7 +533,7 @@ def validate_terminal(terminal, team):
 
 
 def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None):
-    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else ''), 'choices')
+    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else '') + (' congress' if 'congress' in choices else '') + (' diplomacy' if 'diplomacy' in choices else ''), 'choices')
     exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
     if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
             or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
@@ -586,6 +586,57 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
             expected['promotions'].append(dict(unit=row['unit'], promotions=candidates(row['promotions'], 'PROMOTION_')))
         if unit_ids is None or units != unit_ids:
             raise Refused('promotion choices omit or add an own unit')
+    if 'diplomacy' in choices:
+        dialogs = choices['diplomacy']; expected['diplomacy'] = dialogs
+        if not isinstance(dialogs,list) or len(dialogs)>1: raise Refused('invalid diplomacy dialog list')
+        for dialog in dialogs:
+            exact_keys(dialog,'from state message options','diplomacy')
+            if type(dialog['from']) is not int or dialog['from']<0 or type(dialog['state']) is not int or dialog['state']!=28 or type(dialog['message']) is not str or not dialog['message']:
+                raise Refused('invalid pending diplomacy identity')
+            if [o.get('id') for o in dialog['options']] != [1,2]: raise Refused('invalid native diplomacy buttons')
+            for option in dialog['options']:
+                exact_keys(option,'id text_key text','diplomacy option')
+                if type(option['id']) is not int or type(option['text_key']) is not str or not option['text_key'].startswith('TXT_KEY_') or type(option['text']) is not str or not option['text']:
+                    raise Refused('invalid native diplomacy text')
+    if 'congress' in choices:
+        expected['congress'] = []
+        if not isinstance(choices['congress'], list) or len(choices['congress']) > 1:
+            raise Refused('invalid active league list')
+        for league in choices['congress']:
+            exact_keys(league, 'id remaining can_propose options', 'league')
+            if type(league['id']) is not int or league['id'] < 0 or type(league['remaining']) is not int or league['remaining'] < 0 or type(league['can_propose']) is not bool:
+                raise Refused('invalid native proposal budget')
+            options = []; seen = set()
+            for row in league['options']:
+                exact_keys(row, 'id choice enact type description choice_text help' + (' allowed' if audit else ''), 'league option')
+                if any(type(row[k]) is not int for k in ('id', 'choice')) or type(row['enact']) is not bool or row['id'] < 0 or row['choice'] < -1 or not row['enact'] and row['choice'] != -1:
+                    raise Refused('invalid league option identity')
+                key = row['enact'], row['id'], row['choice']
+                if key in seen or any(type(row[k]) is not str for k in ('type', 'description', 'choice_text', 'help')) or audit and type(row['allowed']) is not bool:
+                    raise Refused('invalid/duplicate league option metadata')
+                seen.add(key)
+                if not audit or row['allowed']: options.append({k:v for k,v in row.items() if k != 'allowed'})
+            if not league['can_propose'] and options: raise Refused('league options without native proposal readiness')
+            expected['congress'].append(dict(id=league['id'], remaining=league['remaining'], can_propose=league['can_propose'], options=options))
+    if 'events' in choices:
+        expected['events'] = []; event_ids = set()
+        for event in choices['events']:
+            exact_keys(event, 'id type description_key description help_key help options' + (' active' if audit else ''), 'event')
+            if type(event['id']) is not int or event['id'] < 0 or event['id'] in event_ids or audit and type(event['active']) is not bool:
+                raise Refused('invalid/duplicate event identity or activity')
+            event_ids.add(event['id']); options = []; option_ids = set()
+            for row in [event] + event['options']:
+                if row is not event:
+                    exact_keys(row, 'id type description_key description help_key help' + (' allowed' if audit else ''), 'event option')
+                    if type(row['id']) is not int or row['id'] < 0 or row['id'] in option_ids or audit and type(row['allowed']) is not bool:
+                        raise Refused('invalid/duplicate event option identity or legality')
+                    option_ids.add(row['id'])
+                if type(row['type']) is not str or any(row[k] is not None and type(row[k]) is not str for k in ('description_key', 'description', 'help_key', 'help')):
+                    raise Refused('invalid event metadata')
+                if row is not event and (not audit or row['allowed']):
+                    options.append({k: v for k, v in row.items() if k != 'allowed'})
+            if not audit or event['active']:
+                expected['events'].append(dict({k: v for k, v in event.items() if k not in ('active', 'options')}, options=options))
     return expected
 
 
@@ -913,6 +964,8 @@ def compare_observations(run_dirs, viewers, first_diffs=None, *, snapshot_files=
 
 def prepare_experiment(a):
     a.experiment_data, a.pins = None, None
+    if a.state_hash_every != 1 and (a.experiment or a.session_client or a.observe_players):
+        raise Refused('sparse state hashes require --scenario without session/player observations')
     if a.session_client and not a.experiment:
         raise Refused('--session-client requires --experiment')
     if not a.experiment:
@@ -1183,6 +1236,8 @@ def prepare_run(a, n, stamp, git, defines, *, interactive=False):
     for key in ('turns', 'command', 'inject', 'seed', 'post_load', 'diagnostics'):
         if getattr(a, key) is not None:
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
+    if a.state_hash_every != 1:
+        cmd += ['--state-hash-every', str(a.state_hash_every)]
     if a.observe_players:
         cmd += ['--observe-players', ','.join(map(str, a.observe_players))]
     if a.observation_version is not None:
@@ -1475,6 +1530,16 @@ def parse_observe_players(value):
     return players
 
 
+def positive_interval(value):
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a positive 32-bit integer')
+    if not 1 <= number <= 2147483647:
+        raise argparse.ArgumentTypeError('expected a positive 32-bit integer')
+    return number
+
+
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     source = p.add_mutually_exclusive_group(required=True)
@@ -1492,6 +1557,8 @@ def parse(argv):
     p.add_argument('--seed', type=int)
     p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
+    p.add_argument('--state-hash-every', type=positive_interval, default=1,
+                   help='serialize every Nth turn plus initial/final; batch only, default 1')
     p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games or explicit v2 load')
     p.add_argument('--observation-version', type=int, choices=(1, 2))
     p.add_argument('--command', choices=['move', 'none'])

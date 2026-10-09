@@ -49,14 +49,15 @@ class NativeEpisode(unittest.TestCase):
                 code, baseline, result = run('b1')
             self.assertEqual((code, result['turns_completed']), (0, 3), result)
             rows = [json.loads(line) for line in (baseline / 'steps.jsonl').read_bytes().splitlines()]
-            first = json.loads((baseline / rows[0]['observation']['path']).read_bytes())
-            unit = first['own']['units'][0]
-            # An adjacent occupied destination reaches the real host's movement applicability check.
-            target = next(u for u in first['own']['units'] if u['id'] != unit['id'] and agent.adjacent(unit, u))
-            canned = [(429, dict(error=dict(type='rate_limit_error'))), (200, message('{')),
-                (200, message(response('move', unit['id'], x=target['x'], y=target['y']))),
-                (200, message(response('research', tech='TECH_NOT_A_CHOICE')))]
-            canned += [(200, message(json.dumps(dict(command=row['agent_response']['command'], why='recorded B1 command')))) for row in rows]
+            # Use two adjacent combat units after the first ordinary B1 move.
+            later = json.loads((baseline / rows[4]['observation']['path']).read_bytes())
+            unit = next(u for u in later['own']['units'] if u['type']=='UNIT_SHOSHONE_PATHFINDER')
+            target = next(u for u in later['own']['units'] if u['type']=='UNIT_WARRIOR')
+            self.assertTrue(agent.adjacent(unit, target))
+            canned = [(429, dict(error=dict(type='rate_limit_error'))), (200, message('{'))]
+            legal = [(200, message(json.dumps(dict(command=row['agent_response']['command'], why='recorded B1 command')))) for row in rows]
+            canned += legal[:4] + [(200, message(response('move', unit['id'], x=target['x'], y=target['y']))),
+                (200, message(response('research', tech='TECH_NOT_A_CHOICE')))] + legal[4:]
             with patch.dict(os.environ, {'CLAUDE_API_KEY': key}), fake_server(canned, key) as (base, requests, pending):
                 options = dict(model='claude-haiku-5-5', effort='medium', max_usd='2', base=base)
                 code, recorded, result = run('fake', options)

@@ -27,11 +27,13 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack")) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
-    if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
+    if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
+    else if (a.type == "event_choice") parameters = a.unit == -1 && a.x >= 0 && a.y >= 0 && a.checkpoint == "-";
+    else if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
     else if (a.type == "policy_branch") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_BRANCH_");
     else if (a.type == "policy") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_");
     else if (a.type == "project" || a.type == "process") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, a.type == "project" ? "PROJECT_" : "PROCESS_");
@@ -169,6 +171,29 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
         if (!allowed) { err = "research/production/policy branch command not applicable"; return false; }
     }
+    if (a.type == "event_choice") {
+        Database::Results row;
+        std::string sql = "SELECT c.ID FROM EventChoices c JOIN Event_ParentEvents p ON p.EventChoiceType=c.Type JOIN Events e ON e.Type=p.EventType WHERE e.ID=" + num(a.x) + " AND c.ID=" + num(a.y);
+        int allowed = -1;
+        if (!engine.db->Execute(row, sql.c_str()) || !row.Step()
+            || !readOnlyScalar(engine.script.state(), lp + ":IsEventActive(" + num(a.x) + ") and " + lp + ":IsEventChoiceValid(" + num(a.y) + "," + num(a.x) + ")", allowed) || allowed != 1) {
+            err = "event choice not applicable: native event activity, parent or legality check refused"; return false;
+        }
+    }
+    if (a.type == "league_enact" || a.type == "league_repeal") {
+        int allowed = -1;
+        if (a.type == "league_enact") {
+            Database::Results row;
+            std::string sql = "SELECT ID FROM Resolutions WHERE ID=" + num(a.x);
+            if (!engine.db->Execute(row, sql.c_str()) || !row.Step()) { err = "league proposal not applicable: unknown resolution ID"; return false; }
+        }
+        std::string league = "Game.GetActiveLeague()";
+        std::string predicate = league + "~=nil and " + league + ":CanPropose(" + num(a.player) + ") and " + league
+            + (a.type == "league_enact" ? ":CanProposeEnact(" + num(a.x) + "," + num(a.player) + "," + num(a.y) + ")" : ":CanProposeRepeal(" + num(a.x) + "," + num(a.player) + ")");
+        if (!readOnlyScalar(engine.script.state(), predicate, allowed) || allowed != 1) {
+            err = "league proposal not applicable: native CanPropose/CanProposeEnact/CanProposeRepeal refused"; return false;
+        }
+    }
     if (promotionAction(a.type)) {
         ICvUnit1* u = pl->GetUnit(a.unit); int id = actionInfo(ctx, a, engine.db), allowed = 0;
         if (!u || u->IsBusy() || id < 0 || !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanPromote(" + num(id) + ",-1)", allowed) || !allowed) {
@@ -238,6 +263,16 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
                 ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
                 bool adjacent = from->IsAdjacent(to); from->Destroy();
                 if (!adjacent) { to->Destroy(); err = "session move requires an adjacent destination"; return false; }
+#ifdef CIV5_HOST_X64
+                int firstPlot = -2;
+                if (!readOnlyScalar(engine.script.state(), lu + ":GetMoveMissionFirstPlot(Map.GetPlot(" + num(a.x) + "," + num(a.y) + "))", firstPlot)) {
+                    to->Destroy(); err = "native move path preview unavailable"; return false;
+                }
+                if (firstPlot != a.y * ctx->GetMap()->GetGridWidth() + a.x) {
+                    to->Destroy(); err = "move mission refused: native path first plot=" + num(firstPlot)
+                        + " differs from adjacent destination=" + num(a.y * ctx->GetMap()->GetGridWidth() + a.x); return false;
+                }
+#endif
             }
             to->Destroy();
         }
@@ -275,6 +310,31 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         std::string lp = "Players[" + num(a.player) + "]";
         if (!readOnlyScalar(engine.script.state(), lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":HasPolicy(" + num(infoType(ctx, opener.c_str())) + ")", applied) || !applied) {
             err = "policy branch/opener was not applied by VP"; return false;
+        }
+    } else if (a.type == "league_enact" || a.type == "league_repeal") {
+        int league = -1, before = -1, after = -1; lua_State* L = engine.script.state();
+        std::string count = "Game.GetActiveLeague():GetRemainingProposalsForMember(" + num(a.player) + ")";
+        if (!readOnlyScalar(L, "Game.GetActiveLeague():GetID()", league) || !readOnlyScalar(L, count, before) || before < 1) { err = "native proposal budget unavailable"; return false; }
+        ICvNetMessageHandler3* net = ctx->GetNetMessageHandler()->QueryInterface<ICvNetMessageHandler3>();
+        if (!net) { err = "unsupported: ICvNetMessageHandler3 league proposal interface unavailable"; return false; }
+        if (!journal(ctx, a.phase.c_str(), a.player, -1, a.type.c_str(), "{\"resolution\":" + num(a.x) + ",\"choice\":" + num(a.y) + "}")) { net->Destroy(); return false; }
+        if (a.type == "league_enact") net->ResponseLeagueProposeEnact((LeagueTypes)league, (ResolutionTypes)a.x, (PlayerTypes)a.player, a.y);
+        else net->ResponseLeagueProposeRepeal((LeagueTypes)league, a.x, (PlayerTypes)a.player);
+        net->Destroy();
+        engine.update(game);
+        if (!readOnlyScalar(L, count, after) || after != before - 1) { err = "native league proposal did not consume exactly one proposal"; return false; }
+    } else if (a.type == "event_choice") {
+        if (!journal(ctx, a.phase.c_str(), a.player, -1, "event_choice", "{\"event\":" + num(a.x) + ",\"choice\":" + num(a.y) + "}")) return false;
+        lua_State* L = engine.script.state(); int top = lua_gettop(L);
+        std::string lp = "Players[" + num(a.player) + "]";
+        std::string code = lp + ":DoEventChoice(" + num(a.y) + "," + num(a.x) + ")";
+        bool called = luaL_loadstring(L, code.c_str()) == 0 && lua_pcall(L, 0, 0, 0) == 0;
+        if (!called) err = std::string("event choice native call failed: ") + lua_tostring(L, -1);
+        lua_settop(L, top); if (!called) return false;
+        engine.update(game);
+        int active = -1;
+        if (!readOnlyScalar(L, lp + ":IsEventActive(" + num(a.x) + ")", active) || active != 0) {
+            err = "event choice did not consume the native active event"; return false;
         }
     } else if (a.type == "research" || productionAction(a.type)) {
         int id = actionInfo(ctx, a, engine.db);

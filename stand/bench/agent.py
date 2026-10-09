@@ -9,6 +9,10 @@ import sys
 
 
 COMMANDS = [
+    {"type": "diplomacy_choice", "unit": -1, "params": {"from_player": "integer", "choice": "integer"}},
+    {"type": "league_enact", "unit": -1, "params": {"resolution": "integer", "choice": "integer"}},
+    {"type": "league_repeal", "unit": -1, "params": {"resolution": "integer"}},
+    {"type": "event_choice", "unit": -1, "params": {"event": "integer", "choice": "integer"}},
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
     {"type": "skip", "unit": "own_unit_id", "params": {}},
@@ -76,6 +80,13 @@ ECONOMY_ACTIONS = dict(ECONOMY_RETAINED, project_counts=[dict(id=int, type=str, 
     policies=dict(ECONOMY_RETAINED['policies'], finishers=[dict(type=str, policies=[str])]))
 SHAPE_V2_ACTIONS = dict(SHAPE_V2_RETAINED, own=dict(SHAPE_V2_RETAINED['own'], economy=dict(version=int, players=[ECONOMY_ACTIONS])),
     choices=dict(SHAPE_V2_RETAINED['choices'], promotions=[dict(unit=int, promotions=[str])]))
+EVENT_TEXT = dict(id=int, type=str, description_key=(str, type(None)), description=(str, type(None)), help_key=(str, type(None)), help=(str, type(None)))
+EVENT = dict(EVENT_TEXT, options=[EVENT_TEXT])
+SHAPE_V2_EVENTS = dict(SHAPE_V2_ACTIONS, choices=dict(SHAPE_V2_ACTIONS['choices'], events=[EVENT]))
+LEAGUE_OPTION = dict(id=int, choice=int, enact=bool, type=str, description=str, choice_text=str, help=str)
+SHAPE_V2_CONGRESS = dict(SHAPE_V2_EVENTS, choices=dict(SHAPE_V2_EVENTS['choices'], congress=[dict(id=int, remaining=int, can_propose=bool, options=[LEAGUE_OPTION])]))
+DIALOG = dict(**{'from':int}, state=int, message=str, options=[dict(id=int,text_key=str,text=str)])
+SHAPE_V2_DIPLOMACY = dict(SHAPE_V2_CONGRESS, choices=dict(SHAPE_V2_CONGRESS['choices'], diplomacy=[DIALOG]))
 
 
 def unique_object(pairs):
@@ -108,7 +119,7 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    check_shape(obs, (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -139,8 +150,21 @@ def validate_observation(obs):
             rows = obs['choices']['promotions']
             if len(rows) != len(obs['own']['units']) or {r['unit'] for r in rows} != {u['id'] for u in obs['own']['units']}:
                 raise ValueError('foreign or missing promotion unit')
+        for rows in [obs['choices'].get('events', [])] + [e['options'] for e in obs['choices'].get('events', [])]:
+            if len({r['id'] for r in rows}) != len(rows) or any(r['id'] < 0 or not r['type'] for r in rows):
+                raise ValueError('invalid/duplicate event identity')
+        leagues = obs['choices'].get('congress', [])
+        if len(leagues) > 1 or any(l['id'] < 0 or l['remaining'] < 0 or not l['can_propose'] and l['options'] for l in leagues):
+            raise ValueError('invalid league or proposal budget')
+        for league in leagues:
+            keys = [(o['enact'], o['id'], o['choice']) for o in league['options']]
+            if len(keys) != len(set(keys)) or any(o['id'] < 0 or o['choice'] < -1 or not o['type'].startswith('RESOLUTION_') or not o['enact'] and o['choice'] != -1 for o in league['options']):
+                raise ValueError('invalid/duplicate league options')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
+    dialogs = obs.get('choices',{}).get('diplomacy',[])
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state']!=28 or not d['message'] or [o['id'] for o in d['options']]!=[1,2] or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+        raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:
             raise ValueError('hidden current plot data or unknown owner')
@@ -214,6 +238,10 @@ def decide(obs):
                 return command('train', x=city['x'], y=city['y'], unit_type=min(options['units']))
         if required['policy'] and choices['policy_branches']:
             return command('policy_branch', branch=min(choices['policy_branches']))
+        if required['blocking_type'] == 26:
+            for event in choices.get('events', []):
+                if event['options']:
+                    return command('event_choice', event=event['id'], choice=event['options'][0]['id'])
     if obs['version'] == 1 and economy['blocking_type'] == 0:
         branches = [b['type'] for b in policy['branches'] if not b['unlocked'] and b['opener']
                     and b['opener'] not in policy['owned']]

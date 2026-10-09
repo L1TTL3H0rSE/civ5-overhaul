@@ -1,4 +1,159 @@
+# R7 build variants
+
+`host/build_x64.py --opt O1|O2` defaults to O1 (unchanged flags). O2 uses a separate
+`host/out/x64[-43]-o2` directory. `--reuse-vp` requires a completed matching optimization
+manifest and every VP object. `build.json` records exact compiler flags, linker response
+contents, source identity and completion. `--host-source PATH` selects an explicit isolated
+host source; its default is the tracked `host.cpp`. It does not patch observation/action code.
+
+R7 measurements use the preserved R4 host with R7 timing/policy hunks because inherited
+main has duplicate `GameplayEraChanged` definitions outside R7's allowed edit scope.
+`host/r7_commit_id.inc` is the R4 binary's verified compatibility identifier, copied explicitly
+to the isolated patched VP tree. The manifest records its hash and actual source separately.
+
+Reproduce an already prepared R7 measurement tree (all paths are private to this worktree):
+
+```powershell
+Copy-Item host/r7_commit_id.inc host/work/r7/vp43/commit_id.inc
+python host/build_x64.py --vp host/work/r7/vp43 --major-civs 43 --host-source host/work/r7/host-r4.cpp --opt O2
+python stand/run_big_game.py --host host/out/x64-43-o2/civ5host64.exe --dll host/out/x64-43-o2/CvGameCore_Expansion2.dll --db host/work/modded.db --text host/work/localization.db --mods host/fixtures/r4_mods.json --turns 50 --label r7-new --output host/work/r7/new.json --perf-profile stand/scenarios/r7_big_43_ai.profile.json
+```
+
+Add `--perf` for the instrumented component split; omit it for throughput. Source-copy and
+patch provenance, including the isolated R4 host's hash, are in `stand/evidence/r7-perf.json`.
+Use new run/report names; frozen measurement builds must not be overwritten.
+
+# R7 opt-in timing
+
+`stand/run_big_game.py --perf` sets `CIV5_R7_PERF=1`, records per-round QPC measurements
+in `perf.jsonl`, times Python hashing and records process-name/PID inventories without command
+lines or environment values. Timing is absent from semantic snapshots. Engine, serialization
+and projection include adapter journaling; the journal timings overlap those components.
+Each journal timer is inclusive of `r1_record`: a pending summary flush is charged to the
+call that triggers it. These are caller-group costs, not exclusive physical-write attribution.
+The five groups are Database, FLua, Localization, other F-prefixed FireWorks calls, and other
+host calls (including script/args callbacks). The instrumentation itself has per-call overhead.
+The default policy still serializes every snapshot. Native refusal controls are reproducible
+with `host/check_r7_journal.py --build-dir <build> --out <new-kept-directory>`.
+
+## R7 serialization policy
+
+`--state-hash-every N` is a positive 32-bit interval in the host, `stand/run.py` and
+`stand/run_big_game.py`. Default 1 preserves existing snapshots and fixed profiles. Initial and
+final snapshots always serialize; other snapshots serialize when the actual game turn is a
+multiple of N. Others contain `"state_hash": null` and an empty `volatile` hash object, never a
+cached earlier hash. Diagnostic projection and all nine semantic PATHS remain present every turn.
+The host refuses N != 1 with actions, sessions or player observations; the stand also refuses it
+for fixed experiments. Historical pins are neither weakened nor regenerated.
+
+`stand/run_big_game.py --perf-profile stand/scenarios/r7_big_43_ai.profile.json` explicitly selects
+the new big-game interval 10. `--state-hash-every` can override the profile for paired controls;
+resolved settings and profile identity are recorded in each run's manifest.
+
+## R7 journal I/O and modes
+
+The R7 profile selects `--journal-mode summary --journal-io persistent`. The runner also accepts
+`--journal-mode full` and `--journal-io open-close` for paired controls. Without the R7 profile,
+defaults remain R4 summary mode 2 and the original open/close-per-record I/O.
+
+`CIV5_R1_JOURNAL_PERSISTENT=1` holds the append handle for the process lifetime, with the
+journal destination fixed at the first actual write. It adds no userspace buffering: each existing
+physical record still uses checked `WriteFile`, and `unsupported` still calls checked
+`FlushFileBuffers` after draining pending summary calls on the normal refusal path. Failed opens/writes/flushes retain exit 74;
+refusals retain exit 78. Windows closes the handle on process exit. Native controls require exact
+journal byte equality across both I/O policies, normal exit and refusal. Existing callers opt out
+unless they explicitly set the new environment variable.
+
+Full mode stores every call. Summary mode 2 replaces consecutive argumentless calls with symbol
+counts and an ordered FNV fingerprint, flushing at 65536 calls and before a non-summary record.
+It loses the individually replayable order of argumentless calls; the fingerprint detects changes
+but cannot reconstruct that sequence. Argument-bearing calls and refusal arguments remain individual.
+An abrupt crash can lose a pending summary tail, as before; the normal refusal path flushes it.
+The existing cross-thread summary guard records refusal immediately without draining the other
+thread's pending tail. Multi-thread journaling remains unsupported; R7 does not change that policy.
+Performance profiles are copied into new run directories with source/copy hashes.
+
 # Headless host: run contract
+
+## R6 mandatory diplomacy during end_turn
+
+DiploUI state 28 is `DISCUSS_WORK_WITH_US`, not an end-turn blocking-type value.
+The reproduced R5 tiny-map turn-52 request arrives after the human becomes inactive,
+inside `end_turn`. In x64 stdio mode the host retains that turn's stack, AI evidence
+and movement checks, publishes `pending` / phase `diplomacy`, and waits without engine
+updates. `choices.diplomacy` contains only the addressed viewer's real message and
+the two localized DiscussionDialog buttons. `diplomacy_choice PLAYER_ID BUTTON_ID`
+uses `ResponseDiplomacyFromUI(...WORK_WITH_US_RESPONSE, button, 0)`.
+
+Rust retains the original pre-turn state and all original effect checks across the
+sub-dialog. `pending` is never a completed-turn acknowledgment; final `ok` is emitted
+only after the same full-turn checks pass. Identity, actual inactive human state and
+observed legal button are required. Refused requests preserve the pending snapshot
+and both player observations. Close/save is refused until the decision completes.
+The native `BLANK_DISCUSSION` response has only Back; its message is journaled and
+that acknowledgment closes without selecting another gameplay decision.
+
+Both answers complete 52→53 through Rust and the independent fog auditor. Accept
+changes both `IsDoF` getters from 0 to 1; decline keeps both at 0. An attempted close
+is refused, the valid response still works, then skip/save/exit0 pass. No default
+diplomatic answer was added to B1. Other leader states retain the existing unsupported
+policy; the measured state-12 objection after a Congress proposal is still a gap.
+
+## R6 Congress proposals
+
+Proposer decision `RESOLUTION_DECISION_NONE` uses the real UI's `CHOICE_NONE=-1`,
+even though `GetChoicesForDecision` returns an empty list. These candidates still
+require `CanProposeEnact`; an empty list for any other decision is not replaced.
+
+`choices.congress` exposes the active league to its member: native `CanPropose`,
+remaining proposal count, and legal enact/repeal options with localized resolution,
+choice and help text. The audit retains the native legality flag for every candidate.
+`league_enact RESOLUTION_ID CHOICE_ID` (database type ID) and
+`league_repeal RESOLUTION_ID` (active resolution's unique ID) use
+`ICvNetMessageHandler3::ResponseLeagueProposeEnact/Repeal`. Preflight checks native
+readiness and legality; native and Rust postconditions require exactly one proposal
+consumed. A zero remaining count is read explicitly, not inferred from absence.
+
+The reproduced R5 blocking type 20 is the separate Industrial-start scenario at
+turn 253, not the loaded Austria-labelled save. Selecting resolution 5 / choice -1
+clears it; next skip, fog audit, save and clean exit pass. A subsequent end_turn in
+the exploratory run encountered diplomacy state 12 (objection to the proposal),
+still unsupported. No automatic Congress decision rule was added to B1.
+Successful repeal is qualified in a separate native scenario: the public
+`Game.DoEnactResolution` API activates Global Peace Accords, the observation lists
+its legal active resolution ID 1, and the ordinary `league_repeal` command consumes
+one proposal. The next command, save and fog audit pass. The setup does not qualify
+an ordinary voting cycle.
+
+## R6 player event choices
+
+The x64 v2 observation adds `choices.events`: active own event IDs/types, TXT_KEY
+description/help keys and their native localized text, and native legal options.
+Database NULL metadata stays explicit null. `GetScaledEventChoiceValue` supplies
+the option help with actual game-speed quantities. The full audit retains activity
+and legality flags per viewer; foreign and illegal choices fail the fog comparison.
+`event_choice EVENT_ID CHOICE_ID` uses the existing flat nine-field wire format
+(`unit=-1`, x=event ID, y=choice ID, symbol `-`). Parent membership, native event
+activity and `IsEventChoiceValid` are checked before `CvPlayer::DoEventChoice`.
+Success requires the event to become inactive. Inactive, illegal and repeated choices
+are structured refusals, with unchanged observations, next-command and save checks.
+
+B1 adds only one rule: for mandatory blocking type 26, choose the first listed option
+of the first event with legal options. The two fresh loaded-input runs currently
+match byte-for-byte through 14 turns, then stop at mandatory promotion type 9.
+The requested 30-turn result has not passed; no promotion rule was silently added.
+
+## R6 mission refusal
+
+Live `executeAction` effect failures now produce a structured `rejected` response;
+engine errors still fail closed. The unchanged snapshot/observation refusal guards remain.
+For x64 adjacent moves, `GetMoveMissionFirstPlot` asks VP's ordinary flags=0 pathfinder
+without changing the unit's cached route. A detour is refused before mission dispatch.
+The copied Sonnet step 80 produced `UnitAttackWithMove=-5` (NO_TARGET), then
+`UnitPathTo=-2` (CANCEL) after moving to (10,4), not the requested (9,4).
+Preflight now reports native first plot 74 versus destination 73. A subsequent skip
+and v1 save pass with host exit 0. Unknown partial effects remain a verifier error;
+there is no rollback, state masking, or promise to recover from every engine failure.
 
 ## R4 Huge AI batch profile
 

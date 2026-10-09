@@ -6,7 +6,7 @@ static bool sessionHuman = false, sessionClosing = false;
 static bool sessionReply(const char* status, const char* file, const std::string& error = "") {
     std::string j = "{\"version\":1,\"id\":" + num(sessionId) + ",\"status\":" + jstr(status);
     j += ",\"pid\":" + num(GetCurrentProcessId()) + ",\"turn\":" + num(sessionTurn);
-    j += ",\"active_player\":" + num(sessionPlayer) + ",\"phase\":" + jstr(sessionTurn < 0 ? "unavailable" : sessionHuman ? "human_active" : "initial");
+    j += ",\"active_player\":" + num(sessionPlayer) + ",\"phase\":" + jstr(sessionTurn < 0 ? "unavailable" : g.diplomacyFrom >= 0 ? "diplomacy" : sessionHuman ? "human_active" : "initial");
     j += ",\"snapshot\":" + (file ? jstr(file) : "null") + ",\"error\":" + (error.empty() ? "null" : jstr(error)) + "}\n";
     for (size_t at = 0; at < j.size();) {
         DWORD wrote = 0;
@@ -39,6 +39,47 @@ static bool requestId(const std::string& token, int& id) {
     return (in >> id) && id > 0;
 }
 
+// Keep the enclosing end_turn stack and its AI/movement guards until the player's real answer arrives.
+static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err) {
+    if (sessionOutput == INVALID_HANDLE_VALUE) { err = "unsupported: diplomacy state 28 requires an interactive player response"; return false; }
+    std::string disposition = "pending", reason;
+    for (;;) {
+        std::string name = "step_" + num(sessionId), file = "snap_" + name + ".json";
+        if (!snapshot(ctx, name.c_str())) { err = "diplomacy snapshot failed"; return false; }
+        sessionState(ctx);
+        if (!sessionReply(disposition.c_str(), file.c_str(), reason)) { err = "diplomacy response write failed"; return false; }
+        std::string line, version, idToken, phase, type, symbol, extra; int id=0, turn=-1, player=-1, unit=-2, from=-1, choice=-1;
+        if (!sessionLine(line,err)) return false;
+        std::istringstream in(line);
+        if (!(in >> version >> idToken) || !requestId(idToken,id) || id != sessionId+1) { err = "invalid diplomacy request id"; return false; }
+        sessionId=id;
+        bool valid = version=="1" && (in >> turn >> phase >> player >> unit >> type >> from >> choice >> symbol) && !(in >> extra)
+            && turn==sessionTurn && phase=="diplomacy" && player==g.diplomacyTo && unit==-1 && type=="diplomacy_choice"
+            && from==g.diplomacyFrom && (choice==1 || choice==2) && symbol=="-";
+        if (!valid) { disposition="rejected"; reason="diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2"; continue; }
+        int beforeHuman=-1, beforeAI=-1, afterHuman=-1, afterAI=-1;
+        std::string humanFriend="Players["+num(player)+"]:IsDoF("+num(from)+")", aiFriend="Players["+num(from)+"]:IsDoF("+num(player)+")";
+        if (!readOnlyScalar(engine.script.state(),humanFriend,beforeHuman) || !readOnlyScalar(engine.script.state(),aiFriend,beforeAI)) { err="native friendship state unavailable"; return false; }
+        if (!journal(ctx,"diplomacy",player,-1,"diplomacy_choice","{\"player\":" + num(from) + ",\"choice\":" + num(choice) + "}")) return false;
+        g.diplomacyResponding=true; g.diplomacyReply.clear();
+        ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);
+        g.diplomacyResponding=false;
+        if (!g.errMsg.empty()) { err=g.errMsg; return false; }
+        if (g.diplomacyReply.empty()) { err="native diplomacy response did not produce its acknowledgment"; return false; }
+        if (!readOnlyScalar(engine.script.state(),humanFriend,afterHuman) || !readOnlyScalar(engine.script.state(),aiFriend,afterAI)
+            || (choice==1 ? afterHuman!=1 || afterAI!=1 : afterHuman!=beforeHuman || afterAI!=beforeAI)) { err="native diplomacy friendship effect mismatch"; return false; }
+        // BLANK_DISCUSSION offers only Back: close this acknowledgment, selecting no further game decision.
+        FILE* log=fopen((std::string(g.arg("out"))+"\\diplomacy.jsonl").c_str(),"a");
+        if (!log) { err="cannot write diplomacy acknowledgment"; return false; }
+        std::string row="{\"turn\":"+num(sessionTurn)+",\"from\":"+num(from)+",\"choice\":"+num(choice)+",\"friendship_before\":["+num(beforeHuman)+","+num(beforeAI)+"],\"friendship_after\":["+num(afterHuman)+","+num(afterAI)+"],\"message\":"+jstr(g.diplomacyReply)+"}\n";
+        bool wrote=fwrite(row.data(),1,row.size(),log)==row.size(); int closed=fclose(log);
+        if (!wrote || closed) { err="diplomacy acknowledgment write failed"; return false; }
+        ICvPlayer1* human=ctx->GetGame()->GetPlayer((PlayerTypes)player); human->ActiveDiplomacyRequestComplete(); human->Destroy();
+        g.diplomacyFrom=-1; g.diplomacyTo=-1; g.diplomacyMessage.clear(); engine.ui.diploActive=false;
+        return true;
+    }
+}
+
 static bool runSession(ICvGameContext1* ctx, Engine& engine, std::string& err) {
     sessionState(ctx);
     if (!sessionReply("ready", "snap_initial.json")) { err = "ready response write failed"; return false; }
@@ -69,11 +110,16 @@ static bool runSession(ICvGameContext1* ctx, Engine& engine, std::string& err) {
         if (!g.errMsg.empty()) { err = g.errMsg; return false; }
         if (valid) {
             stageBegin(a.type == "end_turn" ? "turn" : "command");
-            if (!stageEnd(executeAction(ctx, engine, a, err), err)) return false;
-            sessionHuman = sessionHuman || a.phase == "human_active";
-            history.push_back(a);
+            valid = executeAction(ctx, engine, a, err);
+            if (!g.errMsg.empty()) return stageEnd(false, g.errMsg);
+            // A refusal completes the request, not its effect; Rust still requires unchanged state.
+            if (!stageEnd(true)) return false;
+            if (valid) {
+                sessionHuman = sessionHuman || a.phase == "human_active";
+                history.push_back(a);
+            }
         }
-        const std::string name = "step_" + num(id), file = "snap_" + name + ".json";
+        const std::string name = "step_" + num(sessionId), file = "snap_" + name + ".json";
         if (!snapshot(ctx, name.c_str())) { err = "session snapshot write failed"; return false; }
         if (!g.errMsg.empty()) { err = g.errMsg; return false; }
         sessionState(ctx);

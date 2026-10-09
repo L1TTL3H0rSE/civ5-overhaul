@@ -1,3 +1,211 @@
+# R7 speed — PARTIAL: measurements complete, integration blocked, raw-state finding unresolved (2026-10-09)
+
+Fresh 50-turn Huge / 43-civ processes, fixed fixture/seed, window 41–50. Thirteen performance
+processes and teardown PASS. Every run matches baseline and preserved R4 at all 51 nine-PATH
+checkpoints. Historical pins pass for six scenarios, three fresh processes each, on both O2 and
+the rejected cache candidate (36 AMD64 fixture processes, zero skips). No pins were changed. Full-state repeatability is not established: R7-01 below occurs in the
+original O1 baseline and one cache trial despite equal nine-PATH projections.
+
+Recommended O1 profile throughput without detailed per-call timers: 10.208 → 2.611 s/turn (3.91x observed).
+Runs are sequential but external load differs; the table and evidence retain the measured load.
+
+| Variant | Engine | Boundary | Total s/turn | Machine CPU |
+|---|---:|---:|---:|---:|
+| O1, every turn, original I/O | 5.329 | 4.879 | 10.208 | 39.4–59.8% |
+| O1, R7 profile | 1.936 | 0.675 | 2.611 | 24.3–37.9% |
+| O2, R7 profile | 1.850 | 0.640 | 2.490 | 23.1–42.1% |
+| O2 + cache, trial A | 2.008 | 0.597 | 2.605 | 41.2–46.2% |
+| O2 + cache, trial B | 1.914 | 0.586 | 2.501 | 27.7–42.3% |
+| O2, R7 profile, repeat | 2.008 | 0.706 | 2.714 | 37.4–48.6% |
+
+Instrumented split (per-call QPC adds overhead; do not use these as uninstrumented throughput):
+
+| Variant | Engine | Serialization | Projection | Python hash | Total s/turn | Machine CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| O1, every turn, original I/O | 5.948 | 6.013 | 0.334 | 0.003 | 12.352 | 41.9–60.3% |
+| O1, every 10, process A | 5.029 | 0.490 | 0.258 | 0.002 | 5.838 | 23.9–36.5% |
+| O1, every 10, process B | 4.948 | 0.502 | 0.263 | 0.002 | 5.764 | 33.0–47.2% |
+| O1, summary + persistent | 1.866 | 0.474 | 0.243 | 0.002 | 2.628 | 13.9–33.7% |
+| O1, full + persistent | 2.863 | 5.041 | 0.279 | 0.002 | 8.229 | 24.2–39.0% |
+| O2, summary + persistent | 1.725 | 0.421 | 0.232 | 0.002 | 2.420 | 14.3–22.1% |
+| O2 + counter cache (rejected) | 1.743 | 0.362 | 0.229 | 0.002 | 2.375 | 14.1–25.3% |
+
+Adapter journal seconds per turn below overlap the engine, serialization and projection above.
+They must not be added again. A summary flush is charged to its triggering caller group.
+FLua=0 means that adapter was unused in this window; host Lua script/args callbacks still occur in Other. Python JSON loading and stand I/O are in the boundary.
+
+| Variant | FireWorks | Database | FLua | Localization | Other |
+|---|---:|---:|---:|---:|---:|
+| O1, every turn, original I/O | 5.427 | 0.024 | 0.000 | 3.231 | 0.110 |
+| O1, every 10, process B | 0.451 | 0.020 | 0.000 | 2.799 | 0.088 |
+| O1, summary + persistent | 0.424 | 0.012 | 0.000 | 0.073 | 0.077 |
+| O1, full + persistent | 4.975 | 0.075 | 0.000 | 0.044 | 0.829 |
+| O2, summary + persistent | 0.376 | 0.012 | 0.000 | 0.069 | 0.073 |
+| O2 + counter cache (rejected) | 0.314 | 0.011 | 0.000 | 0.070 | 0.066 |
+
+Default state-hash interval remains 1. The explicit R7 profile uses every 10 plus initial/final;
+projection and nine PATHS still run every turn, omitted hashes are null. Two fresh sparse processes
+match at all checkpoints; kept raw map/support/bytes also match baseline at 0/10/20/30/40/50.
+Fixed experiments, sessions and player observations refuse sparse hashing. Final-at-turn-1 control PASS.
+
+Summary mode 2 was already R4's default; the R7 profile additionally keeps the append handle.
+Full versus summary under the same persistent I/O costs 8.229 versus 2.628 s/turn instrumented and writes 6,558,900,509 versus
+73,389,666 bytes. Original full/open-close engine timing is NOT RUN. Summary loses the reconstructable
+per-call order of argumentless calls (counts plus ordered FNV remain); argument/refusal records remain.
+Normal refusal flushes its pending summary. Crash and cross-thread pending-tail limits are unchanged.
+Native journal bytes, refusal exit 78, invalid-open exit 74, arguments and rollover checks PASS.
+
+Opt-in `--opt O2` compiled all 173 VP units with exact recipes recorded; default flags stay O1.
+All 51 nine-PATH checkpoints equal O1: no O1/O2 difference in that projection.
+The separate category-5 raw-state finding R7-01 is described below. The isolated source lacked
+its generated version header; the failed first build is retained. A tracked header preserves the
+identifier verified in the R4 DLL; the retry completed. Actual source hashes are recorded separately.
+
+The additional experiment caches the last summary symbol counter (REJECTED; patch retained separately). FireWorks journal time falls
+0.376 → 0.314 s/turn and serialization 0.421 → 0.362. All 51 checkpoints and the entire 73,389,666-byte
+journal are identical in the first instrumented cache comparison; later raw repeatability FAILS (R7-01). Fourteen native journal controls, including 65536-call rollover, are byte-equal.
+The native cache probe initially lacked the host's VC90 abort shim; its explicit failed link and corrected
+retry are retained. No success stub was introduced.
+
+Uninstrumented repeats reverse the cache comparison: ordinary O2 2.490 / 2.714 s/turn;
+cache 2.605 / 2.501. The serialization gain is visible but a stable whole-turn benefit is unconfirmed.
+The cache is removed from production code; its [exact patch](r7_journal_counter_candidate.patch) and both timing outcomes remain.
+The saved zero-context experiment patch requires `git apply --unidiff-zero`; it is not applied by default.
+
+Recommend the explicit R7 profile with the existing O1 default: 2.611 s/turn in its plain run.
+O2 is semantically qualified and stays opt-in; promote it only after a less noisy paired speed check.
+Its initial 2.490 result beats O1, but the repeated 2.714 result shows the practical uncertainty.
+Next candidates are internal VP CPU attribution and diagnostic projection (0.232 s/turn on O2 without cache). DB journal
+cost is only 0.012 s/turn and query execution is not isolated; Lua round-trip cost is not isolated either.
+Do not infer a further optimization from those incomplete attributions.
+
+R7-01, category 5, UNRESOLVED (not accepted divergence): `plain-baseline` and `plain-cache-b`
+pass all nine PATHS but each makes 17 lookups for `XT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI`
+instead of `TXT_KEY_...`; localization displays the key fallback instead of Giovanni Balzoni.
+The latter journal differs in 85 rows; kept serialized size is one byte smaller at turns 40 and 50
+in both affected runs. Map/support remain equal. This also occurs without the cache or O2, so
+causation is unknown. One hypothesis is a lifetime/heap-sensitive name input before Lookup;
+tracing owned key bytes/lifetime is the next bounded check, NOT RUN. No normalization or pin change.
+The finding limits full-state qualification and is another reason to stop the cache candidate.
+Raw differences and run/binary identities are preserved in the evidence; speed figures remain
+observed measurements of the stated nine-PATH slice, not proof of complete state equivalence.
+
+Integration blocker: inherited main contains two `Engine::GameplayEraChanged` definitions outside
+R7's allowed timing/policy edit scope. Builds explicitly use `4ce224a`'s R4 host with only R7 hunks,
+via `--host-source`. Approval for a narrow merge repair remains unanswered. R6 observation/action
+integration is NOT RUN. The 3043 copied VP files and 24 protected files are unchanged; only the
+tracked compatibility version header was added to the isolated tree.
+
+Evidence: [r7-perf.json](../stand/evidence/r7-perf.json), including each turn, inventories, CPU,
+source/build recipes, binary hashes and failed setup attempts. AMD Ryzen 5 5600X, 6 cores/12 threads,
+Windows 11 Pro 10.0.26200. R4's historical quiet x64 8.496 and x86 1.836 s/turn are context only.
+No game/x86 launch, downloads, deletion, push or merge. Long-game save/reload determinism, disk-full/
+flush fault injection and full engine-state conformance are NOT RUN / NOT ESTABLISHED.
+Artifacts remain under D: via the junction; `host/work/r7/cleanup.json` lists disposable paths for owner review.
+# R6 — PARTIAL (2026-10-09, codex/R6 from 8e45df3)
+
+The requested >=30-turn B1 acceptance is not met: two identical fresh-process
+journals stop at mandatory promotion on turn 14. Only the authorized event rule was
+added. All six historical scenarios pass in the final run (46 gated x86 processes;
+2 test methods, no skips). Full stand discovery: 90 PASS / 34 gated skips in that
+invocation; the required native paths are exercised separately. All 31 play tests,
+Rust 4 unit + 94 protocol tests, big-game/pins 12, and native B3 frozen-state 7 pass.
+The standard and explicit 43-civ profiles were fully rebuilt (173 TUs each), followed
+by final host/header rebuilds after the Congress option-list correction.
+
+The unchanged `stand.bench.test_llm_native` fault test is FAIL: it assumes a settler
+moving onto a warrior must refuse. Native civilian/combat stacking is legal on this
+merged profile, including the frozen Commit-0 control. The successful move changes
+the state expected by its later canned commands. No historical assertion, fixture,
+pin or native stacking behavior was changed to make that test green. The separate
+B3 frozen-state test passes and makes no game commands or real provider calls.
+A private diagnostic moves the fault injection after the first ordinary B1 move,
+using two adjacent combat units. It preserves all the historical assertions and
+passes 3 turns, 2 invalid replies, 1 native refusal, byte-equal replay, zero commands
+at budget 0 and the canary scan. This is supplementary evidence; it does not replace
+the unchanged historical FAIL. The reviewable diagnostic diff is retained under
+`host/work/r6/b3-proposed-fault2.diff`.
+
+Diplomacy state 28: PASS for both real friendship answers. At R5 tiny-map turn 52
+the human is already inactive; the new pending sub-dialog preserves the enclosing
+`end_turn` and Rust's original pre-turn state. All previous completion guards run
+after the answer. Native `IsDoF` values are 0/0→1/1 for accept, 0/0→0/0 for decline.
+Both complete turn 53, refuse premature close without changing either observation,
+then accept skip and save with host exit 0 and full fog audit PASS. This is a DiploUI
+state, not blocking type 28, and this reproduced R5 state is not the Austria load.
+Both answers also pass after loading a turn-49 v1 checkpoint; both resulting
+friendship saves have been loaded in fresh processes. Budget exhaustion while a
+dialog is pending remains a bounded-bench limitation; it is not a clean-save path.
+
+Congress type 20: PASS for the requested decision boundary. The reproduced R5
+Industrial-start state at turn 253 offers real legal proposals, including resolutions
+whose native proposer decision is `NONE` (`CHOICE_NONE=-1`). Enact resolution 5,
+choice -1 consumes one proposal and clears the blocker through the native net handler.
+The earlier sanction-only observation omitted those choices; its execution check
+passed but it was not a complete option-list qualification. The corrected native run
+includes them and passes. A separate controlled native scenario enacts Global Peace
+Accords through `Game.DoEnactResolution`, then exposes its real legal repeal option.
+`league_repeal 1`, subsequent skip, save, fog audit and clean exit pass. This tests the
+repeal boundary, not an organically completed Congress voting cycle.
+The next skip, v1 save, both-viewer fog audit and host exit 0 pass. The exploratory
+next turn separately exposed diplomacy state 12; it remains unsupported. This R5
+Congress state belongs to a new Industrial scenario, not the loaded Austria copy.
+
+R5 turn-41 article transform: requalified against the original x86 localization
+library and the rebuilt x64 library (11/11 exact text and byte-length matches).
+R4 already contains the needed uppercase article grammar. TXT_KEY metadata chooses
+`An Austrian`, `The Alhambra`, and unprefixed `Palace of Westminster`; literal
+`Austrian` remains `A Austrian`, matching x86. The actual Worker/Askia capture string
+is `A Worker was captured by Askia!`. No new formatter special-case was necessary.
+
+R-H1-02 previously-zero display coverage: PASS in a controlled native scenario.
+A founded city grows to population 40, receives native war-weariness input, and has
+each yield source changed through `ChangeBaseYieldRateFromMisc`. Native unhappiness
+is 13; all 17 yield rates are nonzero. The existing independent getter probe matches
+430 values and both-viewer fog audit passes. This covers projection, not a claim that
+all JFD yields occur naturally under the ordinary B1 policy. No display cache is assigned.
+
+R-H1-06 event boundary: native PASS, 30-turn B1 acceptance still PARTIAL. The loaded
+SHA664f4120 input reaches Comet event 0 at turn 5, offering choices 1 and 2 with
+native text and scaled help. Illegal choice 3, inactive and repeated choices refuse;
+next command, v1 save, both-viewer fog audit and exit 0 pass. Two fresh B1 processes
+produce identical journals (3a3f03f9...) through 14 turns / 77 commands, then stop on
+mandatory promotion type 9. Only the authorized event rule was added. The outer save
+header says Rome/Augustus; "Austria" remains the inherited task/input label.
+The actual terminal client also loads a v1 checkpoint at the mandatory event,
+renders the legal options, accepts `event_choice 0 1`, saves and exits cleanly.
+Its loaded friendship path similarly renders the pending dialog, accepts the real
+answer, completes 52→53, accepts a subsequent skip and saves, with fog audit PASS.
+
+Casimir import: **category 2 / unsupported older save layout**. CP 112 / VP 16 in
+its header versus CP 151 / VP 17 in the B1 input. Source-instrumented x64 identifies
+a four-byte shift before the pregame art-style vector; byte 64 is its element count,
+misread as `s_autorun`. A diagnostic extra-word read completes pregame, then the game
+block refuses at `[188,255]`; the x86 control throws during load. No guard or reader
+change was promoted. Exact old-field identity and the rest of that format remain unknown.
+
+R-H1-07 exact copied Sonnet step-80 reproduction and regression: PASS on rebuilt x64.
+`VerifyCachedPath=1`, `UnitAttackWithMove=-5` (NO_TARGET), `UnitPathTo=-2` (CANCEL),
+after movement to (10,4). Read-only native first-path-plot preflight rejects that detour
+before mutation; the unchanged-state guard passes, next skip and save succeed, exit 0.
+Mission effect failures now return a host refusal. Unexplained partial mutations still
+fail the unchanged-state Rust guard; universal failure recovery is not established.
+
+Commit 0 repairs an actual R4/R5 merge compilation error: duplicate `GameplayEraChanged`
+overrides. One native era readback now retains both `era_changed.jsonl` (R4) and
+`era_art.jsonl` plus its call counter (R5). No gameplay state is assigned.
+Both full 173-TU x64 builds (`x64` and explicit `--major-civs 43`) use a clean VP
+snapshot plus all eight tracked patches in their original apply order. The shared dirty
+VP tree is preserved. The private archive needed its generated `commit_id.inc` restored.
+
+Historical six-scenario checks retain all pins and assertions, with a fresh process gate
+before each x86 launch. The first Austria attempt lacked its copied input and was refused
+before engine startup; the separate repeat uses verified SHA256 `664f4120…67020d`.
+Measured commands, hashes, results and remaining work: [R6 evidence](../stand/evidence/r6-loaded-play.json)
+and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provider calls.
+An early read-only history query on the reference partial clone attempted an implicit
+Git promisor fetch; DNS failed and nothing downloaded. Subsequent history reads use
+`GIT_NO_LAZY_FETCH=1`. Protected source/fixture/pin/policy files remain unchanged.
 # B4 — BLOCKED (2026-10-09): frozen single-decision states
 
 The unchanged branch host does not compile: `GameplayEraChanged` is defined twice at
