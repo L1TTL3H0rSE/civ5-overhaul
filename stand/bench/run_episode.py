@@ -257,7 +257,7 @@ def is_x64(host):
     return machine == 0x8664
 
 
-def run_episode(name, n=30, k=12, overrides=()):
+def run_episode(name, n=30, k=12, overrides=(), load=None):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
     out = HERE / name
@@ -289,9 +289,13 @@ def run_episode(name, n=30, k=12, overrides=()):
                     raise ValueError(f'pinned input changed: {path}')
         else:
             stand.prepare_experiment(args)
+        if load is not None:
+            if not Path(load).is_file():
+                raise ValueError('loaded episode requires an existing copied save')
+            args.scenario, args.save, args.map = 'load', str(Path(load).resolve()), None
         args.experiment_data = dict(args.experiment_data, name='interactive', actions=[])
         versions = {key: stand.file_info(path) for key, path in dict(host=args.host, dll=args.dll,
-            db=args.db_source, localization=args.text_source, fixture=args.map, rust=args.session_client,
+            db=args.db_source, localization=args.text_source, fixture=args.save or args.map, rust=args.session_client,
             agent=HERE / 'agent.py', controller=HERE / 'run_episode.py',
             runtime_source=ROOT / 'runtime/src/main.rs', observation_source=ROOT / 'runtime/src/observation.rs').items()}
         environment = dict(version=2, git=stand.git_state(), inputs=versions, protocol='runtime-interactive-v1',
@@ -371,9 +375,17 @@ def main():
     parser.add_argument('episode')
     parser.add_argument('--turns', type=int, default=30)
     parser.add_argument('--commands-per-turn', type=int, default=12)
+    parser.add_argument('--load', help='copied original or matching-profile v1 save; keeps B1 decision rules')
+    for option in ('host', 'dll', 'game', 'db-source', 'text-source', 'session-client'):
+        parser.add_argument('--' + option)
     args = parser.parse_args()
     try:
-        return run_episode(args.episode, args.turns, args.commands_per_turn)
+        overrides = []
+        for option in ('host', 'dll', 'game', 'db-source', 'text-source', 'session-client'):
+            value = getattr(args, option.replace('-', '_'))
+            if value is not None:
+                overrides += ['--' + option, value]
+        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, args.load)
     except (ValueError, OSError) as error:
         print(f'bench: {error}', file=sys.stderr)
         return 2

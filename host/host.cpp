@@ -933,7 +933,8 @@ static int runHost(int argc, char** argv) {
 #endif
     if (g.args.count("observe-players")) {
         std::string raw = g.arg("observe-players"), part;
-        if (mode != "new" || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game and a nonempty player list");
+        if ((mode != "new" && !(mode == "load" && !strcmp(g.arg("observation-version"), "2")))
+            || raw.empty() || raw[raw.size()-1] == ',') return usage("observe-players requires new game or load v2 and a nonempty player list");
         std::istringstream input(raw);
         while (std::getline(input, part, ',')) {
             if (part.empty() || part.size() > 2 || strspn(part.c_str(), "0123456789") != part.size()

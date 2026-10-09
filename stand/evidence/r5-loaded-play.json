@@ -1,0 +1,19 @@
+{
+  "task": "R5",
+  "base": "01ae171",
+  "status": "PARTIAL",
+  "requests": {
+    "R-H1-01": {
+      "status": "PARTIAL",
+      "implemented": "Explicit loaded v2 negotiation; shared fog audit; play --load and reload; bench --load with unchanged decision rules",
+      "checks": [{"command": "python -m unittest stand.play.test_loaded stand.play.test_play stand.bench.test_bench stand.test_observation", "result": "PASS", "tests": 43, "skipped_real": 3}],
+      "real_load_and_roundtrip": "NOT RUN"
+    },
+    "R-H1-02": {"status": "NOT RUN"},
+    "R-H1-03": {"status": "NOT RUN"},
+    "R-H1-04": {"status": "NOT RUN"},
+    "R-H1-05": {"status": "NOT RUN"}
+  },
+  "owner_acceptance": "NOT_CHECKED",
+  "downloads": []
+}

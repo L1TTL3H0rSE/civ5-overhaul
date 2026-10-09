@@ -12,7 +12,8 @@ policy NUMBER|POLICY_BRANCH_*     listed branch (individual policies unsupported
 attack PLAYER:UNIT_ID       melee against an adjacent visible enemy at war
 promote shock|drill         supported first-level promotion; host decides legality
 end / end_turn             end turn after mandatory choices and unit orders
-save                       save v1 and close (x64); reload awaits R-H1-01
+save                       save v1 and close (x64)
+reload                     save v1, reload it and keep playing in this client
 quit / q                   clean close; x64 also retains a recovery save
 help / ?                   controls; look refreshes the same observation'''
 
@@ -23,7 +24,7 @@ def parse(line, obs, selection):
         return 'look', None
     op, *args = words
     op = {'n': 'next', 'q': 'quit', '?': 'help', 'end': 'end_turn'}.get(op.lower(), op.lower())
-    if op in ('next', 'quit', 'save', 'help', 'look'):
+    if op in ('next', 'quit', 'save', 'reload', 'help', 'look'):
         if args:
             raise ValueError(f'{op} takes no arguments')
         return op, None

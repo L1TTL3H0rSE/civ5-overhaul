@@ -353,7 +353,12 @@ or claim equality with any earlier fixture or original-client reference.
 
 ## Artifacts in `--out`
 
-P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs, new games only.
+P2.6 adds optional `--observe-players 0,1`: ordered unique decimal player IDs.
+R-H1-01 permits `--mode load` only with explicit `--observation-version 2`; v1 retains its
+new-game restriction. Original imports and matching-profile v1 saves use the unchanged post-load
+lifecycle and the same player projection, private fog audit and Rust state/effect guards as new games.
+The human client's `reload` cleanly saves/closes the engine, then loads that copy in a fresh guarded
+engine session without exiting the client. Each segment retains its own audit/journal and save ancestry.
 R3 adds opt-in `--observation-version 2` (default 1). Version 1 preserves its exact output bytes.
 Version 2 adds `choices` and `mandatory` from actual per-viewer engine legality/readiness getters.
 The engine's loaded `GameInfoTypes` registry supplies symbols, not a database-derived availability
@@ -387,8 +392,8 @@ of every command; VP still checks the actual request.
 
 Debug games, observer teams (including an observer teammate), missing getters, and databases
 with nonzero HiddenNationality/AlwaysHostile promotions are explicitly unsupported by this
-bounded projection. Those metadata flags are all zero in the pinned database. Loading arbitrary
-saves is unsupported in observation mode. No whole-engine/client observation equivalence is
+bounded projection. Those metadata flags are all zero in the pinned database. Loaded v2 games
+remain subject to all these restrictions and the pinned rules/mods/save contract. No whole-engine/client observation equivalence is
 claimed. Audit and debug snapshots must never be passed as player context. Details and getter
 sources: [diagnostics.md](diagnostics.md).
 

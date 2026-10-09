@@ -789,13 +789,13 @@ def prepare_experiment(a):
     if a.session_client and not a.experiment:
         raise Refused('--session-client requires --experiment')
     if not a.experiment:
-        if a.observe_players and a.scenario != 'new':
-            raise Refused('--observe-players requires a new game')
+        if a.observe_players and a.scenario != 'new' and not (a.scenario == 'load' and a.observation_version == 2):
+            raise Refused('--observe-players requires a new game or load with explicit version 2')
         a.repeat = 1 if a.repeat is None else a.repeat
         return
     exp = read_experiment(a.experiment)
-    if a.observe_players and exp['mode'] != 'new':
-        raise Refused('--observe-players requires a new game')
+    if a.observe_players and exp['mode'] != 'new' and not (exp['mode'] == 'load' and a.observation_version == 2):
+        raise Refused('--observe-players requires a new game or load with explicit version 2')
     if a.diagnostics == 'final':
         raise Refused('--experiment requires its checkpoints; use --scenario for final-only observation controls')
     if a.turns is not None or a.command is not None or a.seed is not None or a.inject is not None:

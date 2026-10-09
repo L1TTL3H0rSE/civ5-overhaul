@@ -320,9 +320,10 @@ pub fn players(args: &[String]) -> Result<Vec<i64>> {
     let flags: Vec<_> = args.iter().enumerate().filter(|(_, s)| s.starts_with("--observe-players")).collect();
     if flags.is_empty() { return Ok(Vec::new()); }
     if flags.len() != 1 || flags[0].1 != "--observe-players" { return Err("duplicate/invalid --observe-players option".into()); }
-    if args.windows(2).filter(|w| w[0] == "--mode" && w[1] == "new").count() != 1
+    let loaded_v2 = args.windows(2).filter(|w| w[0] == "--observation-version" && w[1] == "2").count() == 1;
+    if args.windows(2).filter(|w| w[0] == "--mode" && (w[1] == "new" || (w[1] == "load" && loaded_v2))).count() != 1
         || args.iter().filter(|a| *a == "--mode").count() != 1 {
-        return Err("player observations require --mode new".into());
+        return Err("player observations require --mode new, or load with explicit version 2".into());
     }
     let list = args.get(flags[0].0 + 1).ok_or("missing --observe-players value")?;
     let mut result = Vec::new();
