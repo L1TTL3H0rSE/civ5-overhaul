@@ -70,6 +70,30 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual((code, result['end_reason']), (2, 'budget'))
         self.assertEqual([p for p, _ in requests], ['/v1/messages/count_tokens'])
         self.assertEqual(float(result['total_usd']), 0)
+        self.assertEqual(result['models']['claude-haiku-5-5']['responses'], 0)
+        self.assertIsNone(result['models']['claude-haiku-5-5']['legality_rate'])
+
+    def test_shared_budget_after_first_model_and_partial_api_accounting(self):
+        code, result, requests, _ = self.run_probe([(200, message(response()))], ['--samples', '1', '--max-usd', '.002'])
+        self.assertEqual((code, result['end_reason']), (2, 'budget'))
+        self.assertEqual(sum(p == '/v1/messages' for p, _ in requests), 1)
+        self.assertEqual(result['total_usd'], llm.usd(llm.cost(result['samples'][0]['usage'], llm.prices()['models']['claude-haiku-5-5'])))
+        self.assertIsNone(result['models']['claude-sonnet-5-5']['legality_rate'])
+
+    def test_interrupted_probe_retains_already_paid_usage(self):
+        original = llm.Session.choose
+        calls = 0
+        def interrupted(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise KeyboardInterrupt()
+            return original(*args, **kwargs)
+        with patch.object(llm.Session, 'choose', side_effect=interrupted, autospec=True):
+            code, result, _, _ = self.run_probe([(200, message(response()))])
+        self.assertEqual((code, result['status']), (2, 'PARTIAL'))
+        self.assertGreater(float(result['total_usd']), 0)
+        self.assertEqual(result['models']['claude-haiku-5-5']['responses'], 1)
 
     def test_modified_state_fails_before_http(self):
         (self.source / 'obs.json').write_bytes(b'{}')

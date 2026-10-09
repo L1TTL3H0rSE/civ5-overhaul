@@ -76,10 +76,11 @@ def frozen_observation(args, out):
 def model_table(rows):
     commands = Counter(llm.encoded(row['command']).decode() for row in rows if isinstance(row['command'], dict))
     valid = sum(row['legal'] for row in rows)
-    return dict(samples=len(rows), distinct_commands=len(commands),
+    responses = sum(row['response_received'] for row in rows)
+    return dict(samples=len(rows), responses=responses, distinct_commands=len(commands),
                 commands=[dict(command=json.loads(command), count=count) for command, count in sorted(commands.items())],
-                legality_rate=valid / len(rows) if rows else None,
-                agreement=max(commands.values(), default=0) / len(rows) if rows else None)
+                legality_rate=valid / responses if responses else None,
+                agreement=max(commands.values(), default=0) / responses if responses else None)
 
 
 def run_probe(args):
@@ -95,7 +96,7 @@ def run_probe(args):
     result = dict(version=1, status='PARTIAL', end_reason='error', read_only=True,
                   engine_commands_dispatched=0, samples_per_model=args.samples, max_usd=llm.usd(limit),
                   total_usd=llm.usd(Decimal(0)), models={}, samples=[])
-    total = Decimal(0)
+    sessions = []
     try:
         obs, frozen = frozen_observation(args, out)
         result.update(frozen)
@@ -106,9 +107,10 @@ def run_probe(args):
             path = model_out / 'observation.json'
             path.write_bytes((out / 'observation.json').read_bytes())
             (model_out / 'steps.jsonl').touch()
+            total = sum((s.total for s in sessions), Decimal(0))
             session = llm.Session(model_out, model=model, effort=args.effort, max_usd=llm.usd(limit - total),
                                   env_file=args.env_file, base=args.api_base)
-            samples = []
+            sessions.append(session)
             for sample in range(1, args.samples + 1):
                 session.history, session.previous, session.refused = [], None, set()
                 session.plan = ''
@@ -120,25 +122,28 @@ def run_probe(args):
                     row = json.loads((model_out / 'steps.jsonl').read_bytes().splitlines()[-1])
                 entry = dict(model=model, sample=sample, command=row['parsed_command'],
                              why=row['why'], legal=answer is not None,
+                             response_received=row['model_response'] is not None,
                              reason=detail, usage=row['usage'], usd=row['usd'], latency_seconds=row['latency_seconds'],
                              observation_sha256=frozen['observation_sha256'], rendered_sha256=frozen['rendered_sha256'],
                              prompt_version=frozen['prompt_version'],
                              request_body_sha256=row['request_body_sha256'])
-                samples.append(entry)
                 result['samples'].append(entry)
                 if reason not in (None, 'stuck'):
                     stop = reason
                     break
-            total += session.total
-            result['total_usd'] = llm.usd(total)
-            result['models'][model] = dict(model_table(samples), **session.summary(obs))
             if stop:
                 break
         result.update(status='PARTIAL' if stop else 'PASS', end_reason=stop or 'samples_complete')
     except (Exception, KeyboardInterrupt) as error:
-        # Exact provider errors are already safely retained by Session; never echo credentials here.
-        result['error'] = type(error).__name__ + ': probe failed; inspect local artifacts'
+        detail = f'{type(error).__name__}: {error}'
+        for session in sessions:
+            detail = detail.replace(session.key, '[credential omitted]') if session.key else detail
+        result['error'] = detail
     finally:
+        result['total_usd'] = llm.usd(sum((s.total for s in sessions), Decimal(0)))
+        for session in sessions:
+            samples = [r for r in result['samples'] if r['model'] == session.model]
+            result['models'][session.model] = dict(model_table(samples), **session.summary(obs))
         bench.write_json(out / 'result.json', result)
     print(json.dumps(result, indent=2))
     return 0 if result['status'] == 'PASS' else 2
@@ -163,7 +168,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         return run_probe(args)
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, ArithmeticError) as error:
         print(f'probe: {error}', file=sys.stderr)
         return 2
 
