@@ -1,3 +1,5 @@
+# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
+
 **R5 iteration 2 — PARTIAL, 9 октября, `codex/R5` от `2571892`.** x64 и Rust реально собраны;
 R-H1-03/04/05 прошли native проверки: измеренная замена research/production, точный delayed decay,
 individual policy, project/process, Survivalism I из legal list, ranged attack и structured refusal
@@ -15,7 +17,6 @@ H1: 10 ходов/63 команды, побайтно равные журнал�
 Точная выполненная команда, профильные хеши и ограничения: верх `host/REPORT.md`,
 `stand/evidence/r5-loaded-play.json`; внешний статус —
 `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R5/impl-status.md`. Owner acceptance NOT_ASSESSED.
-# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
 
 **B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки
 через `host/build_x64.py`, шесть существующих VP-патчей reverse-check PASS; toolchain и Lua cache

@@ -163,8 +163,10 @@ def system_prompt():
         'though its moves still show; give each unit at most one order per turn (a move with moves left may continue). '
         '"unit" is the integer id from the own-units list (not a string). '
         'Moves and melee attacks are one adjacent hex on an odd-row map, north increases Y; '
-        'avoid occupied destinations. Individual policies, projects and processes have no command. '
-        'Unfinished research/production cannot be replaced. '
+        'avoid occupied destinations. Commands policy (adopt one of choices.policies), project and process '
+        '(from that city\'s production choices), promotion (from choices.promotions for that unit; the old promote '
+        'command only knows Shock I/Drill I) and ranged_attack exist; research and production may be replaced, '
+        'the engine keeps per-item progress banks. '
         'The view is the human client renderer with literal symbols and no localization database. '
         'Mandatory "end_turn blocking_type=N" means end_turn is refused until resolved: 0 policy, 1 research, '
         '2 production, 3 or 8 a unit with moves left needs an order (move or skip), 7 stacked units must separate, '
@@ -226,7 +228,18 @@ def parse_response(text, obs):
         field, param = ('buildings', 'building') if kind == 'production' else ('units', 'unit_type')
         if options is None or params[param] not in options[field]:
             raise ValueError('production outside current own city choices')
-    if kind == 'attack' and not any(
+    if kind == 'policy' and params['policy'] not in choices.get('policies', []):
+        raise ValueError('policy outside current policy choices')
+    if kind in ('project', 'process'):
+        city = next((c for c in obs['own']['cities'] if (c['x'], c['y']) == (params['x'], params['y'])), None)
+        options = next((c for c in choices['production'] if city and c['city'] == city['id']), None)
+        if options is None or params[kind] not in options[kind + 'es' if kind == 'process' else kind + 's']:
+            raise ValueError(f'{kind} outside current own city choices')
+    if kind == 'promotion':
+        legal = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == command['unit']), None)
+        if legal is not None and params['promotion'] not in legal:
+            raise ValueError('promotion outside that unit\'s legal list')
+    if kind in ('attack', 'ranged_attack') and not any(
             (u['owner'], u['id'], u['x'], u['y']) ==
             (params['target_player'], params['target_unit'], params['x'], params['y'])
             and any(c['player'] == u['owner'] and c['at_war'] for c in obs['contacts'])
@@ -234,7 +247,7 @@ def parse_response(text, obs):
         raise ValueError('attack requires a currently visible identified enemy at war')
     if kind == 'promote' and params['promotion'] not in schema['params']['promotion'].split('|'):
         raise ValueError('promotion outside supported schema')
-    if kind in ('move', 'attack') and not (0 <= params['x'] < obs['map']['width'] and 0 <= params['y'] < obs['map']['height']):
+    if kind in ('move', 'attack', 'ranged_attack') and not (0 <= params['x'] < obs['map']['width'] and 0 <= params['y'] < obs['map']['height']):
         raise ValueError('target outside map')
     if kind == 'end_turn' and agent.mandatory(obs):
         raise ValueError('mandatory: ' + '; '.join(agent.mandatory(obs)))

@@ -63,7 +63,29 @@ Ponytail/source-boundary self-review is not independent review or owner acceptan
 
 ---
 
-# H1 — PARTIAL (2026-10-09, historical qualification)
+# B2, раунд 1 живых моделей (9 октября, промпт v1) — Fable
+
+Три реальных эпизода через `stand/bench/run_episode.py --agent llm` на x64-профиле worktree `civ5-b2` (хост `07d87023…`,
+DLL `a135caf6…`), `tiny_map.lua`, игрок 0, K=4 шага истории, потолки $1/$3/$5. Ключ — `.env` корня репо, в evidence не попадает.
+Evidence: `stand/evidence/b2-live-round1.json`; полные каталоги эпизодов — `host/work/b2-round1/` (ignored).
+
+| Эпизод | Модель | Effort | Ходов | Шагов | invalid | Отказов | Конец | USD | Город/нас./техн./юнитов |
+|---|---|---|---:|---:|---:|---:|---|---:|---|
+| b2-haiku-3 | Haiku 5.5 | medium | 10 | 51 | 3 | 8 | 3 отказа подряд | 0.05 | 1/2/2/3 |
+| b2-sonnet-2 | Sonnet 5.5 | medium | 9 | 58 | 7 | 9 | 3 отказа подряд | 1.02 | 1/2/1/2 |
+| b2-opus-2 | Opus 5.5 | low | 25 | 129 | 3 | 13 | 3 отказа подряд | 4.53 | 1/3/3/1 |
+| B1 (детерминированный) | — | — | 10 | 63 | 0 | 0 | лимит ходов | — | — |
+
+Все три закончились тремя отказами хоста подряд, ни один — по бюджету или лимиту ходов. Общий тупик Sonnet и Opus: Pathfinder
+получил уровень, `blocking_type=9` (повышение) блокирует end_turn, а поддержанные повышения Shock I / Drill I разведчику
+не подходят — это R-H1-04 (реальный список повышений), закрывается в R5. Тупик Haiku: повторная команда юниту после `skip`,
+в наблюдении ходы ещё показаны, состояние приказов отсутствует — R-H1-02; промпт v2 (`8077719`) объясняет `skip`. Модели
+тянутся к многоклеточным ходам и строковым id — allowlist отклонил локально, скрытое состояние до моделей не доходило,
+fog-аудит PASS. Стоимость за ход: Haiku ≈ $0.005, Sonnet ≈ $0.11, Opus low ≈ $0.18; 7–10 с на шаг (два HTTP-вызова).
+Прерванные попытки (`b2-haiku`, `b2-sonnet`, `b2-haiku-2`, `b2-opus`): сетевой обрыв без повтора (исправлено `65065be`) и
+строгий JSON-парсер (исправлено `5f07776`); суммарно ≈ $1. Раунд 2 на промпте v2 — после слияния R5.
+
+
 # B2 iteration 2 — DONE, fake-server qualification (2026-10-09)
 
 The branch-built x64 host and unchanged Rust boundary now pass the real B2 qualification. Real
@@ -128,7 +150,7 @@ measurements. [Owner commands and limits](../stand/bench/README.md#b2-live-model
 Full unrelated R2 regression and real-model acceptance remain NOT RUN. H1/R3 limitations still apply.
 No `.env` was read, dependencies/downloads added, game/save installation touched, or push/merge done.
 
-# H1 — PARTIAL (2026-10-09)
+# H1 — PARTIAL (2026-10-09, historical qualification; superseded by R5)
 
 The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a
 city, choose idle research/production and policy branches, end turns, and save v1 on clean x64 close.
@@ -1529,28 +1551,6 @@ Five additional callbacks are source-verified presentation only (combat animatio
 and messages); UI combat focus retains its actual state. Simulation damage is resolved synchronously
 by VP. No AI, policy requirement, RNG call or new hash field is bypassed. Preflight policy applicability
 can invoke a GameEvent, but this host has no mod Lua listeners; this is not a universal hook contract.
-
-## B2, раунд 1 живых моделей (9 октября, промпт v1) — Fable
-
-Три реальных эпизода через `stand/bench/run_episode.py --agent llm` на x64-профиле worktree `civ5-b2` (хост `07d87023…`,
-DLL `a135caf6…`), `tiny_map.lua`, игрок 0, K=4 шага истории, потолки $1/$3/$5. Ключ — `.env` корня репо, в evidence не попадает.
-Evidence: `stand/evidence/b2-live-round1.json`; полные каталоги эпизодов — `host/work/b2-round1/` (ignored).
-
-| Эпизод | Модель | Effort | Ходов | Шагов | invalid | Отказов | Конец | USD | Город/нас./техн./юнитов |
-|---|---|---|---:|---:|---:|---:|---|---:|---|
-| b2-haiku-3 | Haiku 5.5 | medium | 10 | 51 | 3 | 8 | 3 отказа подряд | 0.05 | 1/2/2/3 |
-| b2-sonnet-2 | Sonnet 5.5 | medium | 9 | 58 | 7 | 9 | 3 отказа подряд | 1.02 | 1/2/1/2 |
-| b2-opus-2 | Opus 5.5 | low | 25 | 129 | 3 | 13 | 3 отказа подряд | 4.53 | 1/3/3/1 |
-| B1 (детерминированный) | — | — | 10 | 63 | 0 | 0 | лимит ходов | — | — |
-
-Все три закончились тремя отказами хоста подряд, ни один — по бюджету или лимиту ходов. Общий тупик Sonnet и Opus: Pathfinder
-получил уровень, `blocking_type=9` (повышение) блокирует end_turn, а поддержанные повышения Shock I / Drill I разведчику
-не подходят — это R-H1-04 (реальный список повышений), закрывается в R5. Тупик Haiku: повторная команда юниту после `skip`,
-в наблюдении ходы ещё показаны, состояние приказов отсутствует — R-H1-02; промпт v2 (`8077719`) объясняет `skip`. Модели
-тянутся к многоклеточным ходам и строковым id — allowlist отклонил локально, скрытое состояние до моделей не доходило,
-fog-аудит PASS. Стоимость за ход: Haiku ≈ $0.005, Sonnet ≈ $0.11, Opus low ≈ $0.18; 7–10 с на шаг (два HTTP-вызова).
-Прерванные попытки (`b2-haiku`, `b2-sonnet`, `b2-haiku-2`, `b2-opus`): сетевой обрыв без повтора (исправлено `65065be`) и
-строгий JSON-парсер (исправлено `5f07776`); суммарно ≈ $1. Раунд 2 на промпте v2 — после слияния R5.
 
 ## New stock-DLL defect and isolated fix
 

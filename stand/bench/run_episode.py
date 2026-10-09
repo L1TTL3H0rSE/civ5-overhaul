@@ -257,8 +257,7 @@ def is_x64(host):
     return machine == 0x8664
 
 
-def run_episode(name, n=30, k=12, overrides=(), load=None):
-def run_episode(name, n=30, k=12, overrides=(), llm_options=None):
+def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
     out = HERE / name
@@ -444,16 +443,8 @@ def main(argv=None):
     parser.add_argument('--turns', type=int, default=30)
     parser.add_argument('--commands-per-turn', type=int, default=12)
     parser.add_argument('--load', help='copied original or matching-profile v1 save; keeps B1 decision rules')
-    for option in ('host', 'dll', 'game', 'db-source', 'text-source', 'session-client'):
+    for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
         parser.add_argument('--' + option)
-    args = parser.parse_args()
-    try:
-        overrides = []
-        for option in ('host', 'dll', 'game', 'db-source', 'text-source', 'session-client'):
-            value = getattr(args, option.replace('-', '_'))
-            if value is not None:
-                overrides += ['--' + option, value]
-        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, args.load)
     parser.add_argument('--agent', choices=('deterministic', 'llm'), default='deterministic')
     parser.add_argument('--model', default='claude-haiku-5-5')
     parser.add_argument('--effort', choices=('low', 'medium', 'high', 'xhigh', 'max'))
@@ -473,8 +464,12 @@ def main(argv=None):
     if args.host:
         host = args.host.resolve()
         overrides = ['--host', str(host), '--dll', str(host.parent / 'CvGameCore_Expansion2.dll'), '--game', str(host.parent)]
+    for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
+        value = getattr(args, option.replace('-', '_'))
+        if value is not None:  # explicit R5 options win over the host-derived defaults
+            overrides += ['--' + option, value]
     try:
-        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, options)
+        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, options, load=args.load)
     except (ValueError, OSError) as error:
         print(f'bench: {error}', file=sys.stderr)
         return 2
