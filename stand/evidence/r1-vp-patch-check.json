@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "hunks": 7,
+  "working_tree_clean": true,
+  "patch_sha256": "b39bedb294551f5c6279ccb50d278e2b08fecfe68b9bfedf89722ba4754e3a2c",
+  "normalizations": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvGameCoreDLL.cpp",
+      "observed_before_crlf": 55,
+      "observed_before_lf": 59,
+      "after_crlf": 59,
+      "after_lf": 59,
+      "canonical_git_blob_sha256": "6a58f523f6e3ebcf63e8c8600d1ba1f97611eba6ebe364c55fdd53de55f03aa2",
+      "after_sha256": "f0e545c94d11f59fc6237b1e2240e2a43c9e7162c188d83930f62274cad3494e",
+      "change": "Normalize mixed working-tree line endings to CRLF; committed contents unchanged; git index refreshed without a staged content change."
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2\\CvWorldBuilderMapLoader.cpp",
+      "observed_before_crlf": 2248,
+      "observed_before_lf": 2262,
+      "after_crlf": 2262,
+      "after_lf": 2262,
+      "canonical_git_blob_sha256": "e3915bc2678a2280ad37bad3ce79319608ea3e7a459c448646aee4d02598fc32",
+      "after_sha256": "06e7c27f2fdf75fae3fb4ad269e52140872ce2a5118ed1542122eaccf915c430",
+      "change": "Normalize mixed working-tree line endings to CRLF; committed contents unchanged; git index refreshed without a staged content change."
+    }
+  ]
+}

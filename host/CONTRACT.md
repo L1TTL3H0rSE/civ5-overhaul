@@ -7,6 +7,7 @@ Manual build, with a separate source tree containing `host/vp_x64.patch`:
     $env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
     $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
     python host/build.py --target AMD64 --vp C:\Dev\_Personal\_Mods\civ5-vp-x64 --jobs 4
+    $env:CIV5_R1_JOURNAL_SUMMARY='1'
     host/out/x64/civ5host64.exe --mode new --fixture tiny_map.lua --out <new-directory>
 
 The output's parent must exist. The host copies both private databases from `host/work/` into the
@@ -14,6 +15,8 @@ new run directory. `--db`, `--text` and `--dll` can select explicit inputs. No i
 Firaxis library is used. R1 rejects load, turns, session and action options and stops at DoGameStarted
 or the first refusal. The unchanged first-argument `--db-read` / `--db-bind` controls use the same source-built
 r1_sqlite.dll shared by the host and VP; their required `--game` argument is ignored in this target.
+Host and VP also share r1_lua.dll and the AMD64 VC90 /MD CRT (already installed on this machine).
+All VP objects must be rebuilt when changing CRT linkage; `--reuse-vp` is only for unchanged build inputs.
 
 Unknown closed functions capture Windows x64 argument slots and terminate immediately with exit 78;
 exit 74 indicates journal I/O/capture failure. `calls.jsonl` is flushed before termination, including
@@ -23,15 +26,20 @@ ordered call-prefix repeatability, not a state/gameplay determinism claim. The r
 `result.json` can remain `init=running` on loader-time refusal; exit 78 plus the final journal event
 must be read together. No destructor/teardown is attempted after unsupported state.
 
-Current R1: PARTIAL. The observed prefix passes DLL loading, both databases, the narrow en_US
-Localization bootstrap and CvGlobals::Init, then refuses at Bind(int) during CacheResults. Bind(int)
-is now implemented/native-tested; the current build has not had a further VP run or the required
-pair of equal fresh-process journals because mandate §0.3 forbids runs during the owner's game.
-The next unsupported symbol is therefore NOT_OBSERVED, not the already implemented Bind symbol.
-WorldBuilder globals are excluded, and actual ICvWorldBuilderMapLoader::Preload for .civ5map reaches
-an explicit logged exit-78 thunk. Lookup/composition/ICU, streams and archive registration/serialization
-remain unsupported. See [REPORT.md](REPORT.md) and [evidence](../stand/evidence/r1-x64-init.json), which
-separate the last runtime binary hashes from the current build. The complete x86 contract follows.
+Current R1, iteration 4: DONE through DoGameStarted on tiny_map.lua, exit 0, with two identical
+fresh-process summary journals. Mandate §0.9 permits isolated x64 runs during the owner's game;
+the x86 engine restriction remains. Missing named Database getters follow the measured x86 contract:
+case-sensitive names, numeric zero/false/NULL with error 25; lookup-only operations preserve the
+previous error. Every missing-column read is journaled. Localization supports measured form-1 named
+references; numeric arguments, other forms and unobserved closed methods still refuse. WorldBuilder
+maps remain excluded with explicit refusal. R2 turns and saved-game import are not qualified.
+
+Summary mode groups argumentless Database, FLua and FCRC calls into counts and ordered FNV fingerprints;
+arguments, missing columns, Localization keys/results, ICv/host events and refusals stay individual.
+Unset CIV5_R1_JOURNAL_SUMMARY for the full journal, which remains the default. Summary byte identity
+does not claim cryptographic identity of an unmaterialized full trace. See [REPORT.md](REPORT.md) and
+[evidence](../stand/evidence/r1-x64-init.json) for current binaries, measurements and remaining abort-only
+symbols. The complete x86 contract follows.
 
 One run = one process of `civ5host.exe` on private copies of its inputs, writing everything into `--out`.
 

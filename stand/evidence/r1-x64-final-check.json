@@ -1,31 +1,12 @@
 {
   "schema": 1,
-  "milestone": "R1 iteration 3 final repeatability check",
-  "date_local": "2026-10-09",
-  "status": "BLOCKED",
-  "code_commit": "aeab181f7bc7e2196a32cb48b5faf9f343bf9ba8",
-  "vp_commit": "69d6eb99f0c1a460e3f3d29cbd728c817d73e0e9",
-  "command": [
-    "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
-    "--mode",
-    "new",
-    "--fixture",
-    "tiny_map.lua",
-    "--out",
-    "<fresh dir>"
-  ],
-  "environment": {
-    "CIV5_R1_JOURNAL_SUMMARY": "1"
-  },
-  "condition": "Two fresh sequential isolated x64 processes on the final binaries; owner decision 9 Oct permits x64 during play.",
-  "binaries_sha256": {
-    "civ5host64.exe": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-    "CvGameCore_Expansion2.dll": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-    "r1_sqlite.dll": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560"
-  },
+  "milestone": "R1 iteration 4 final repeatability",
+  "status": "DONE",
+  "code_commit": "b7e08f13832a8e8f7f17b4286d991fb974385cb2",
+  "vp_commit": "91fe5e6c57b72a68772a9487e3a4a1b7c998c658",
   "runs": [
     {
-      "pid": 21460,
+      "pid": 38760,
       "argv": [
         "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
         "--mode",
@@ -33,34 +14,28 @@
         "--fixture",
         "tiny_map.lua",
         "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\localization-final-1"
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-1"
       ],
-      "exit": 78,
-      "started_utc": "2026-10-08T22:28:45.330449+00:00",
-      "wall_time_seconds": 13.785,
+      "exit": 0,
+      "started_utc": "2026-10-09T00:05:21.438428+00:00",
+      "wall_time_seconds": 104.843,
       "journal_mode": "summary",
-      "underlying_entries": 1018826,
+      "underlying_entries": 3625768,
       "timed_out": false,
-      "journal": "host/work/r1/localization-final-1/calls.jsonl",
-      "records": 8391,
-      "sha256": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-      "first_unsupported": {
-        "event": "unsupported",
-        "symbol": "Database::Results::ColumnPosition.missing",
-        "args": [
-          "RouteBuilderCostMod"
-        ]
-      },
+      "journal": "host/work/r1/iteration4-final-1/calls.jsonl",
+      "records": 65720,
+      "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+      "first_unsupported": null,
       "binaries": {
-        "civ5host64.exe": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-        "CvGameCore_Expansion2.dll": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-        "r1_sqlite.dll": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560"
+        "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+        "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+        "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+        "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
       },
-      "disposition": "Final-build repeatability process 1; same explicit blocked boundary.",
       "journal_sha256_verified": true
     },
     {
-      "pid": 24284,
+      "pid": 30340,
       "argv": [
         "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
         "--mode",
@@ -68,46 +43,41 @@
         "--fixture",
         "tiny_map.lua",
         "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\localization-final-2"
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-2"
       ],
-      "exit": 78,
-      "started_utc": "2026-10-08T22:28:59.229166+00:00",
-      "wall_time_seconds": 13.204,
+      "exit": 0,
+      "started_utc": "2026-10-09T00:08:26.520812+00:00",
+      "wall_time_seconds": 106.039,
       "journal_mode": "summary",
-      "underlying_entries": 1018826,
+      "underlying_entries": 3625768,
       "timed_out": false,
-      "journal": "host/work/r1/localization-final-2/calls.jsonl",
-      "records": 8391,
-      "sha256": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-      "first_unsupported": {
-        "event": "unsupported",
-        "symbol": "Database::Results::ColumnPosition.missing",
-        "args": [
-          "RouteBuilderCostMod"
-        ]
-      },
+      "journal": "host/work/r1/iteration4-final-2/calls.jsonl",
+      "records": 65720,
+      "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+      "first_unsupported": null,
       "binaries": {
-        "civ5host64.exe": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-        "CvGameCore_Expansion2.dll": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-        "r1_sqlite.dll": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560"
+        "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+        "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+        "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+        "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
       },
-      "disposition": "Final-build repeatability process 2; byte-identical summary journal and same blocked boundary.",
       "journal_sha256_verified": true
     }
   ],
   "journals_identical": true,
-  "journal_sha256": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-  "records": 8391,
-  "underlying_entries": 1018826,
-  "first_unsupported": {
-    "event": "unsupported",
-    "symbol": "Database::Results::ColumnPosition.missing",
-    "args": [
-      "RouteBuilderCostMod"
-    ]
+  "journal_sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+  "records": 65720,
+  "underlying_entries": 3625768,
+  "binaries_sha256": {
+    "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+    "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+    "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+    "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
   },
-  "do_game_started": false,
-  "previous_final_check_commit": "cf8dc82",
-  "previous_first_unsupported": "Localization::Lookup(const char*)",
-  "notes": "Implementation self-check, not independent review. Summary journal identity is not a claim of cryptographic identity of the unmaterialized full trace; FNV is diagnostic. Full mode remains the default."
+  "do_game_started": true,
+  "first_unsupported": null,
+  "environment": {
+    "CIV5_R1_JOURNAL_SUMMARY": "1"
+  },
+  "notes": "Two fresh isolated x64 processes. Byte identity applies to summary bytes; ordered FNV fingerprints are diagnostic, not cryptographic proof of an unmaterialized full trace. Self-check, not independent review."
 }

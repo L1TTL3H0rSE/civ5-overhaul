@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "code_commit": "aeab181f7bc7e2196a32cb48b5faf9f343bf9ba8",
+  "code_commit": "b7e08f13832a8e8f7f17b4286d991fb974385cb2",
   "exit_code": 78,
   "modules": {
     "civ5host64": [
@@ -163,18 +163,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "??0Value@FLua@@QEAA@PEAUlua_State@@H@Z",
-        "signature": "public: __cdecl FLua::Value::Value(struct lua_State *,int)",
-        "argument_kinds": "ppi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??0Value@FLua@@QEAA@XZ",
-        "signature": "public: __cdecl FLua::Value::Value(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "??1FAutoVariableBase@@UEAA@XZ",
         "signature": "public: virtual __cdecl FAutoVariableBase::~FAutoVariableBase(void)",
         "argument_kinds": "p",
@@ -189,12 +177,6 @@
       {
         "symbol": "??1SingleFormString@Localization@@UEAA@XZ",
         "signature": "public: virtual __cdecl Localization::SingleFormString::~SingleFormString(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "??1Value@FLua@@QEAA@XZ",
-        "signature": "public: __cdecl FLua::Value::~Value(void)",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -949,12 +931,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Analyze@Connection@Database@@QEBAXXZ",
-        "signature": "public: void __cdecl Database::Connection::Analyze(void)const",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?Bind@Results@Database@@QEAA_NHM@Z",
         "signature": "public: bool __cdecl Database::Results::Bind(int,float)",
         "argument_kinds": "pif",
@@ -970,24 +946,6 @@
         "symbol": "?BindNULL@Results@Database@@QEAA_NH@Z",
         "signature": "public: bool __cdecl Database::Results::BindNULL(int)",
         "argument_kinds": "pi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?CCallWithErrorHandling@Details@FLua@@YA_NPEAUlua_State@@P6AH0@ZPEAX@Z",
-        "signature": "bool __cdecl FLua::Details::CCallWithErrorHandling(struct lua_State *,int (__cdecl*)(struct lua_State *),void *)",
-        "argument_kinds": "ppp",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?CalculateMemoryStats@Connection@Database@@QEAAPEBDXZ",
-        "signature": "public: char const * __cdecl Database::Connection::CalculateMemoryStats(void)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?ClearCountCache@Connection@Database@@QEAAXXZ",
-        "signature": "public: void __cdecl Database::Connection::ClearCountCache(void)",
-        "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
       {
@@ -1009,27 +967,9 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?Count@Connection@Database@@QEAAHPEBD_N@Z",
-        "signature": "public: int __cdecl Database::Connection::Count(char const *,bool)",
-        "argument_kinds": "ppb",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?EnableCallStacks@FAutoArchive@@SAX_N@Z",
         "signature": "public: static void __cdecl FAutoArchive::EnableCallStacks(bool)",
         "argument_kinds": "b",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?FireFreeAlignedNoTracking@@YAXPEAX@Z",
-        "signature": "void __cdecl FireFreeAlignedNoTracking(void *)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?FireMallocAlignedNoTracking@@YAPEAX_K0PEBDH@Z",
-        "signature": "void * __cdecl FireMallocAlignedNoTracking(unsigned __int64,unsigned __int64,char const *,int)",
-        "argument_kinds": "qqpi",
         "disposition": "abort: exit 78"
       },
       {
@@ -1075,12 +1015,6 @@
         "disposition": "abort: exit 78"
       },
       {
-        "symbol": "?GetValue@Results@Database@@QEAAXPEBDAEAH@Z",
-        "signature": "public: void __cdecl Database::Results::GetValue(char const *,int &)",
-        "argument_kinds": "ppp",
-        "disposition": "abort: exit 78"
-      },
-      {
         "symbol": "?InitMap@CvWorldBuilderMapLoader@@SA_NXZ",
         "signature": "public: static bool __cdecl CvWorldBuilderMapLoader::InitMap(void)",
         "argument_kinds": "",
@@ -1107,18 +1041,6 @@
       {
         "symbol": "?PreviewPlayableCivCount@CvWorldBuilderMapLoader@@SAIPEB_W@Z",
         "signature": "public: static unsigned int __cdecl CvWorldBuilderMapLoader::PreviewPlayableCivCount(wchar_t const *)",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Push@Table@FLua@@QEBA_NXZ",
-        "signature": "public: bool __cdecl FLua::Table::Push(void)const",
-        "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Push@Value@FLua@@QEBA_NXZ",
-        "signature": "public: bool __cdecl FLua::Value::Push(void)const",
         "argument_kinds": "p",
         "disposition": "abort: exit 78"
       },
@@ -1264,24 +1186,6 @@
         "symbol": "?ScatterResources@CvWorldBuilderMapLoader@@SAHPEAUlua_State@@@Z",
         "signature": "public: static int __cdecl CvWorldBuilderMapLoader::ScatterResources(struct lua_State *)",
         "argument_kinds": "p",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBD1H@Z",
-        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,char const *,int)",
-        "argument_kinds": "ppppi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?SelectAt@Connection@Database@@QEAA_NAEAVResults@2@PEBDH@Z",
-        "signature": "public: bool __cdecl Database::Connection::SelectAt(class Database::Results &,char const *,int)",
-        "argument_kinds": "pppi",
-        "disposition": "abort: exit 78"
-      },
-      {
-        "symbol": "?Set@Value@FLua@@QEAAXPEAUlua_State@@H@Z",
-        "signature": "public: void __cdecl FLua::Value::Set(struct lua_State *,int)",
-        "argument_kinds": "ppi",
         "disposition": "abort: exit 78"
       },
       {
@@ -1452,237 +1356,313 @@
     {
       "symbol": "host.CvAssertDlg",
       "source": "host/host.cpp:78",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::Open.flags",
       "source": "host/db_x64.cpp:31",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Database::Connection::Count.arguments",
+      "source": "host/db_x64.cpp:60",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Database::Connection::Analyze.failed",
+      "source": "host/db_x64.cpp:92",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Database::Connection::CalculateMemoryStats.failed",
+      "source": "host/db_x64.cpp:99",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::BeginTransaction.failed",
-      "source": "host/db_x64.cpp:57",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:108",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::EndTransaction.failed",
-      "source": "host/db_x64.cpp:61",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:112",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::SelectAll.arguments",
-      "source": "host/db_x64.cpp:65",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:116",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::SelectAt.arguments",
-      "source": "host/db_x64.cpp:74",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:125",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Database::Connection::SelectAt.arguments",
+      "source": "host/db_x64.cpp:134",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Connection::SelectWhere.arguments",
-      "source": "host/db_x64.cpp:83",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:148",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Results::ColumnPosition.null",
-      "source": "host/db_x64.cpp:166",
-      "disposition": "logged refusal: exit 78"
-    },
-    {
-      "symbol": "Database::Results::ColumnPosition.missing",
-      "source": "host/db_x64.cpp:169",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:224",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Database::Results::HasColumn.null",
-      "source": "host/db_x64.cpp:174",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/db_x64.cpp:235",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FireMallocAlignedNoTracking.arguments",
+      "source": "host/fireworks_x64.h:19",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FireMallocAlignedNoTracking.allocation_failed",
+      "source": "host/fireworks_x64.h:21",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FLua::Value::Set.stack.arguments",
+      "source": "host/fireworks_x64.h:38",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FLua::Value::Push.stack",
+      "source": "host/fireworks_x64.h:57",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FLua::Table::Push.not_table",
+      "source": "host/fireworks_x64.h:64",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.length",
-      "source": "host/fireworks_x64.h:17",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:71",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.invalid_utf8",
-      "source": "host/fireworks_x64.h:19",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:73",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "CvStringUtils::FromUTF8ToUTF16.convert",
-      "source": "host/fireworks_x64.h:22",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:76",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Msg.closed",
-      "source": "host/fireworks_x64.h:35",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:89",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Msg.flags",
-      "source": "host/fireworks_x64.h:36",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:90",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Msg.timestamp",
-      "source": "host/fireworks_x64.h:40",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:94",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Msg.write",
-      "source": "host/fireworks_x64.h:43",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:97",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::DebugMsg",
-      "source": "host/fireworks_x64.h:46",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:100",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::WarningMsg",
-      "source": "host/fireworks_x64.h:47",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:101",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::ErrorMsg",
-      "source": "host/fireworks_x64.h:48",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:102",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::SetBufSize",
-      "source": "host/fireworks_x64.h:51",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:105",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Close.io",
-      "source": "host/fireworks_x64.h:55",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:109",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Open.path",
-      "source": "host/fireworks_x64.h:64",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:118",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Open.directory",
-      "source": "host/fireworks_x64.h:67",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:121",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Open.io",
-      "source": "host/fireworks_x64.h:70",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:124",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFile::Archive",
-      "source": "host/fireworks_x64.h:72",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:126",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::EnableLogging",
-      "source": "host/fireworks_x64.h:76",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:130",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::DisableLogging",
-      "source": "host/fireworks_x64.h:77",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:131",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::GetLog.arguments",
-      "source": "host/fireworks_x64.h:80",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:134",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::GetLog.filename",
-      "source": "host/fireworks_x64.h:88",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:142",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::DeleteLog",
-      "source": "host/fireworks_x64.h:91",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:145",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::DeleteLog",
-      "source": "host/fireworks_x64.h:92",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:146",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FILogFileMgr::IsLoggingEnabled",
-      "source": "host/fireworks_x64.h:93",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:147",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FTimer::Read.QueryPerformanceCounter",
-      "source": "host/fireworks_x64.h:126",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:180",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "FCRC::Calc.invalid_buffer",
-      "source": "host/fireworks_x64.h:158",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/fireworks_x64.h:212",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::Initialize.profile",
       "source": "host/r1_closed_data.cpp:12",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::SharedString.null",
       "source": "host/r1_closed_data.cpp:30",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::String.null",
       "source": "host/r1_closed_data.cpp:51",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.reference_depth",
+      "source": "host/r1_closed_data.cpp:78",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::String::toUTF8.composition",
-      "source": "host/r1_closed_data.cpp:83",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_closed_data.cpp:81",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.composition",
+      "source": "host/r1_closed_data.cpp:85",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.composition",
+      "source": "host/r1_closed_data.cpp:88",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.reference_size",
+      "source": "host/r1_closed_data.cpp:92",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.reference_size",
+      "source": "host/r1_closed_data.cpp:95",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "Localization::String::toUTF8.composition",
+      "source": "host/r1_closed_data.cpp:104",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::Lookup.arguments",
-      "source": "host/r1_closed_data.cpp:92",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_closed_data.cpp:119",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::Lookup.query",
-      "source": "host/r1_closed_data.cpp:95",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_closed_data.cpp:122",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::Lookup.step",
-      "source": "host/r1_closed_data.cpp:97",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_closed_data.cpp:124",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "Localization::Lookup.null_text",
-      "source": "host/r1_closed_data.cpp:103",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_closed_data.cpp:130",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FLua::Details::CCallWithErrorHandling.arguments",
+      "source": "host/r1_varargs.cpp:11",
+      "disposition": "journal and exit 78"
+    },
+    {
+      "symbol": "FLua::Details::CCallWithErrorHandling.error",
+      "source": "host/r1_varargs.cpp:14",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "?Error@Details@FLua@@YAXPEBDZZ",
-      "source": "host/r1_varargs.cpp:16",
-      "disposition": "logged refusal: exit 78"
+      "source": "host/r1_varargs.cpp:25",
+      "disposition": "journal and exit 78"
     },
     {
       "symbol": "r1.journal.summary.multiple_threads",
       "source": "host/r1_journal.cpp:66",
-      "disposition": "logged refusal: exit 78"
+      "disposition": "journal and exit 78"
     }
   ],
+  "success_stubs": 0,
   "dynamic_refusals": [
-    "host unsupported(name): logged ICv method and exit 78",
-    "FLua::Details::Error: captured printf arguments and exit 78"
-  ],
-  "data_globals": "WorldBuilder x64 globals remain excluded. Localization::String::Empty and returned strings own the real public-header members.",
-  "capture": {
-    "pointers": "presence in canonical journal; exact slots in per-run .raw diagnostics when an assembly thunk fires",
-    "scalars": "declared widths and floating-point bits"
-  },
-  "success_stubs": 0
+    "host unsupported(name)",
+    "FLua::Details::Error captures printf arguments",
+    "protected Lua errors capture Lua error text"
+  ]
 }

@@ -1,3 +1,93 @@
+# R1 iteration 4 — DONE through DoGameStarted, 2026-10-09
+
+Current code `b7e08f1` on `codex/R1`, isolated VP `91fe5e6`.
+**The AMD64 host and VP completed `DoGameStarted` on the unchanged `tiny_map.lua`, exit 0.**
+No unsupported call remains on this R1 path. This qualifies initialization, not R2 turns or saved-game import.
+The first successful attempt was `iteration4-15`; two additional fresh final processes confirm the result.
+
+| Final current-build check | Result |
+|---|---|
+| Fresh final processes | 2, sequential x64, both exit 0 with `host.DoGameStarted.completed` |
+| Summary journals | Byte-identical; 65,720 records representing 3,625,768 recorded events |
+| Journal SHA256 | `f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a` |
+| Library entries / ICv callbacks / host markers | 3,620,423 / 2,011 / 8 |
+| Missing-column read markers | 15,603, every name retained individually |
+| Native checks / final --db-read | 6 passed / two equal passes, closed and exclusively reopened, private input unchanged |
+| Remaining abort-only symbols | 223 unique; no success stubs; none reached on this R1 path |
+| Protected inputs | 3,063 reference VP files and fixtures/pins/engine_policy unchanged |
+
+**Measured missing-column contract (mandate §3 category 2).** The original x86 Firaxis Database DLL was
+called through fixed `--db-bind named_columns` sequences on private copies of the real Policies rows.
+For `RouteBuilderCostMod`, lowercase `routebuildercostmod`, and the case-mismatched `id`:
+GetInt=0, GetBool=false, GetFloat=+0.0, GetText=NULL, GetValue(name,int&) writes 0. These getters set
+error **25 / `bind or column index out of range`**. HasColumn=false and ColumnPosition=-1 preserve
+the preceding error. Existing `ID` returns row value 1 and preserves error 100 from Step.
+Names are case-sensitive. The current row stays ID=1; Step reaches ID=2 and DONE. Immediate Reset
+succeeds, clears the error to 0 and restarts at ID=1. All **56 cases / 566 steps** match x86/x64 after
+excluding only module path and pointer width. The shared adapter preserves this contract and keeps
+`Database::Results::ColumnPosition.missing` for every missing read. The old ASCII folding was removed.
+[Measured trace and provenance](../stand/evidence/r1-db-named-columns.json).
+
+Further measured refusals: named Localization references (8 identical x86/x64 cases, including nested,
+repeated and missing references); Count/ClearCountCache (35 steps); integer SelectAt/default-ID overloads
+(8 cases, 50 steps). Numeric SelectAt retains its filter after Reset, so it uses a numeric SQL literal.
+Analyze executes real ANALYZE, verified by sqlite_stat1. CalculateMemoryStats reports actual SQLite
+allocator/cache/statement bytes; legacy diagnostic wording is a documented category-4 difference.
+FLua protected calls and owning Value/Table references follow public headers and have native checks;
+unmeasured error handlers, numeric Localization arguments and alternate forms still refuse.
+
+Three real AMD64 failures were reproduced and fixed: separate embedded Lua runtimes shared a lua_State
+with runtime-specific table sentinels; separate /MT CRT heaps corrupted cross-module STL ownership;
+redirectImport truncated function pointers to DWORD. Host/VP now share `r1_lua.dll` and the installed
+VC90 /MD CRT; the x64 IAT stores ULONG_PTR. EXE/DLL and exact-import reproducers fail before and pass after.
+All 173 VP translation units were rebuilt /MD with at most four jobs. Final host/adapters/Lua/SQLite
+were rebuilt with those VP objects. CvAStar's real 64-byte-aligned allocations use paired
+`_aligned_malloc/_aligned_free`, tested for alignment, usable storage and release.
+
+The shared consumer's existing **672,137 x86 tokens** and host's **1,489,075 x86 tokens** are identical
+to iteration baseline `6dc5815` (only the three added probe paths are excluded from the consumer comparison).
+No x86 VP engine, game or Rust session was launched. x86 executions were library-only Database probes
+and a separate Database/Localization probe that rejects a loaded VP DLL. No installed game, save,
+fixture, pin, Austria reference, engine_policy or reference VP changes; no downloads, push or merge.
+Only the explicitly requested ignored impl-status.md was written in the main checkout.
+
+**VP patch:** seven hunks with one-line reasons; the obsolete TradeRouteInvulnerable guard was removed
+because the measured shared missing-column contract handles it. Reverse application against isolated VP
+passed. No gameplay patch was added. [Patch](vp_x64.patch).
+Two mixed-EOL working files were normalized to CRLF for the check; their committed contents are unchanged.
+Both final localization copies differ from the protected source only at SQLite header bytes 27 and 95;
+all other bytes match, and the two private copies are identical.
+
+Summary mode now also includes argumentless FLua calls. Every argument-bearing call, missing column,
+Localization key/result, ICv/host marker and refusal stays explicit. Full mode is still the default.
+`iteration4-11` was deliberately stopped to change journal mode coverage, not counted as a success.
+The initial 63,102 records and first changed 65,536-call batch counts match the preceding trace; its
+merged ordered hash was not reconstructed. Native full/summary checks verify order and counts.
+Final repeatability means byte identity of summary journals; FNV fingerprints are diagnostic, not a
+cryptographic claim about an unmaterialized full trace. All crashes and interrupted attempts are retained.
+
+Local commits:
+
+```
+4e1e913 R1: measure named-column contract and advance database initialization
+4d23e52 R1: share Lua runtime across host and VP state boundary
+8a87cbc R1: share the AMD64 CRT across container ownership boundaries
+8a4d3c1 R1: implement Lua protected calls and owned table references
+929d2b9 R1: preserve measured integer SelectAt reset semantics
+b7e08f1 R1: preserve AMD64 import addresses and aligned allocation
+```
+
+[Canonical R1 evidence](../stand/evidence/r1-x64-init.json),
+[final pair](../stand/evidence/r1-x64-final-check.json),
+[all iteration-4 attempts](../stand/evidence/r1-x64-iteration4-runs.json).
+Combined Ponytail scope/refusal/complexity self-review only; no independent review.
+R2 turns, save import, original-client conformance and pointer-width warnings outside the observed R1 path remain unqualified.
+
+---
+
+Historical reports below describe earlier iterations. Iteration 3's artifacts can be read at `6dc5815`;
+the canonical R1 artifact paths now describe iteration 4.
+
 # R1 iteration 3 — BLOCKED at an unspecified numeric-column read, 2026-10-09
 
 Local code `aeab181` on `codex/R1` (from `cf8dc82`), isolated VP `69d6eb9`.

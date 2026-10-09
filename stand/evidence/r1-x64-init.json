@@ -1,229 +1,385 @@
 {
   "schema": 1,
   "milestone": "R1",
-  "status": "BLOCKED",
-  "initialization": "STOPPED_AT_UNSPECIFIED_MISSING_NUMERIC_COLUMN",
-  "baseline": "a91c6aceb1d30f18db950bb689c17953063ab46d",
-  "iteration_baseline": "cf8dc82",
-  "code_commit": "aeab181f7bc7e2196a32cb48b5faf9f343bf9ba8",
-  "vp_commit": "69d6eb99f0c1a460e3f3d29cbd728c817d73e0e9",
-  "authorization": "Owner R1 continuation, mandate sections 0/4/7; isolated x64 runs explicitly allowed during play. No pipeline, game, x86 engine or Rust session launched.",
-  "started_utc": "2026-10-08 21:35:26 UTC",
-  "deadline_utc": "2026-10-09 00:35:26 UTC",
-  "finished_utc": "2026-10-08T22:32:17.329077+00:00",
+  "iteration": 4,
+  "status": "DONE",
+  "initialization": "DoGameStarted completed",
+  "iteration_baseline": "6dc5815",
+  "code_commit": "b7e08f13832a8e8f7f17b4286d991fb974385cb2",
+  "vp_commit": "91fe5e6c57b72a68772a9487e3a4a1b7c998c658",
+  "started_utc": "2026-10-08 22:41:41 UTC",
+  "deadline_utc": "2026-10-09 01:41:41 UTC",
+  "finished_utc": "2026-10-09T00:13:16.788417+00:00",
+  "authorization": "Owner iteration 4 request and mandate sections 0.9/3/7; isolated x64 runs allowed during owner play; no x86 engine, game or Rust session launched.",
   "build": {
     "status": "PASS",
     "vp_translation_units": 173,
-    "compiler_bridge": "Existing db_x64.cpp supplies __std_terminate; x86-only toolchain/clang.cpp is not compiled.",
-    "command": "python host/build_x64.py --vp C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64 --reuse-vp",
-    "source_tree": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64",
-    "reference_tree": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src",
-    "vp_reference_commit": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
-    "independent_copy_commit": "69d6eb99f0c1a460e3f3d29cbd728c817d73e0e9",
-    "compiler": "clang-cl LLVM 19; SDK7.0 / VC9 AMD64 libraries",
-    "runtime": "/MT; _SECURE_SCL=0; _HAS_ITERATOR_DEBUGGING=0; same settings in host and VP",
-    "outputs": {
-      "civ5host64.exe": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-      "CvGameCore_Expansion2.dll": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-      "r1_sqlite.dll": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560"
-    },
     "max_parallel_jobs": 4,
-    "sqlite": {
-      "sha256": {
-        "sqlite-amalgamation-3071700.zip": "022ef41bd83a1333faf40dc8f1f8469205f4a18c30dc5e137889ba7ea924ef30",
-        "sqlite3.c": "38286d912279110582e1eb2dcc3758e8eec504c613dee1c739d77bd3b84c110b",
-        "sqlite3.h": "d00d21c50f6a13582182106be5cc35f563b6ed392c9da7b567e3f5fdeda07ee6"
+    "source_tree": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-x64",
+    "reference_tree": "C:/Dev/_Personal/_Mods/civ5/vp-src",
+    "runtime": "/MD; shared installed VC90 CRT; _SECURE_SCL=0 and _HAS_ITERATOR_DEBUGGING=0",
+    "outputs": {
+      "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+      "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+      "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+      "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+    },
+    "pe": {
+      "civ5host64.exe": {
+        "sha256": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+        "imports": [
+          "MSVCP90.dll",
+          "MSVCR90.dll",
+          "KERNEL32.dll",
+          "r1_sqlite.dll",
+          "r1_lua.dll"
+        ],
+        "report": "host/work/r1/iteration4/civ5host64.exe-final-pe.txt",
+        "report_sha256": "c6f71288413d3bd978b2e0034312d4420c2d00c6b2b7962319dc2295454a8a43"
       },
-      "defines": [
-        "SQLITE_OMIT_AUTHORIZATION",
-        "SQLITE_OMIT_AUTOINIT",
-        "SQLITE_OMIT_DEPRECATED",
-        "SQLITE_OMIT_PROGRESS_CALLBACK",
-        "SQLITE_OMIT_TCL_VARIABLE",
-        "SQLITE_TEMP_STORE=2",
-        "SQLITE_THREADSAFE=1"
-      ]
+      "CvGameCore_Expansion2.dll": {
+        "sha256": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+        "imports": [
+          "MSVCR90.dll",
+          "MSVCP90.dll",
+          "KERNEL32.dll",
+          "ole32.dll",
+          "WINMM.dll",
+          "ADVAPI32.dll",
+          "USER32.dll",
+          "r1_sqlite.dll",
+          "r1_lua.dll"
+        ],
+        "report": "host/work/r1/iteration4/CvGameCore_Expansion2.dll-final-pe.txt",
+        "report_sha256": "395fb0042b99da9a0a0e8d5a8c3f02c84618146e173cd13775a89b6226d99aae"
+      },
+      "r1_sqlite.dll": {
+        "sha256": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+        "imports": [
+          "MSVCR90.dll",
+          "KERNEL32.dll"
+        ],
+        "report": "host/work/r1/iteration4/r1_sqlite.dll-final-pe.txt",
+        "report_sha256": "e0a16437212236d72c31878345801cffaab70f8f877df7ebff2241ddc8c9291d"
+      },
+      "r1_lua.dll": {
+        "sha256": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad",
+        "imports": [
+          "MSVCR90.dll",
+          "KERNEL32.dll"
+        ],
+        "report": "host/work/r1/iteration4/r1_lua.dll-final-pe.txt",
+        "report_sha256": "d192d070aeb234722ef4f272bd208b41fd159c305b59982bf7fde87acef03471"
+      }
     },
-    "lua": {
-      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz",
-      "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
-    },
-    "lua_source_files_verified": 102,
-    "compiler_version": "clang version 19.1.7\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin",
-    "toolchain_inputs_sha256": {
-      "llvm19/bin/clang-cl.exe": "56ef1abd0df11a3b1b77822193e927c6345078c24511567ae10b3afd803d03a3",
-      "llvm19/bin/clang.exe": "56ef1abd0df11a3b1b77822193e927c6345078c24511567ae10b3afd803d03a3",
-      "llvm19/bin/lld-link.exe": "5db15319c74b694483a7c1f8b6a31e9d468c5d4243c700656cbc9f6d6754f9f4",
-      "build_vp_clang_local.py": "b0bbcd8da0bfb32bacb7221a59d9079a039a7ecc74adbcdc6d1acd2ba73e72bc",
-      "sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/lib/amd64/libcmt.lib": "390b3434c18a3d09607a6fe125c52b33d96575801df571d2e0c9102c1c39878d",
-      "sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/lib/amd64/libcpmt.lib": "23460c5285ace6876cdad03682daee81cb11a4773d9d1a6602e6506f10b3ad54"
-    },
-    "imports_by_output": {
-      "civ5host64.exe": [
-        "KERNEL32.dll",
-        "r1_sqlite.dll"
-      ],
-      "CvGameCore_Expansion2.dll": [
-        "KERNEL32.dll",
-        "ole32.dll",
-        "WINMM.dll",
-        "ADVAPI32.dll",
-        "USER32.dll",
-        "r1_sqlite.dll"
-      ],
-      "r1_sqlite.dll": [
-        "KERNEL32.dll"
-      ]
-    },
-    "independent_copy_base_commit": "170fdbe64ab60bc7148b3f7afeb62ee21a60ad54",
-    "sqlite_linkage": "One own r1_sqlite.dll shared by host and VP; no Firaxis binary imports.",
-    "no_new_downloads": true,
-    "rebuild_scope": "Final host/adapters/SQLite/Lua rebuild with --reuse-vp; CvBuildingClasses rebuilt separately after its one guarded source hunk. Other VP objects/PCH retain the prior full-build inputs.",
-    "host_export": "r1_record centralizes journal state for host and VP; no new binary dependency."
+    "full_vp_rebuild": "host/work/r1/iteration4/shared-crt-build.json",
+    "final_build": "host/work/r1/iteration4/final-build.json",
+    "lua": "One shared r1_lua.dll built from the previously pinned Lua 5.1.5 sources",
+    "sqlite": "One shared r1_sqlite.dll using previously pinned SQLite 3.7.17",
+    "downloads": "None"
   },
   "progress": {
-    "last_completed": "CvGlobals::Init; CacheResults through buildings and handicap entries, now CvPolicyEntry::CacheResults",
-    "load_library_returned": true,
-    "dll_get_game_context": true,
-    "gameplay_database_opened": true,
-    "localization_database_opened": true,
-    "localization_dictionary_bootstrap": true,
-    "cv_globals_init": true,
-    "cache_game_database_data": false,
-    "do_game_started": false,
-    "icv_callback_entries": 4,
+    "do_game_started": true,
+    "host_milestones": {
+      "host.CvGlobals.Init.completed": 1,
+      "host.DllGetGameContext.completed": 1,
+      "host.DoGameStarted.completed": 1,
+      "host.LoadLibrary": 1,
+      "host.LoadLibrary.completed": 1,
+      "host.Localization.Initialize.completed": 1,
+      "host.gameplay_database.opened": 1,
+      "host.localization_database.opened": 1
+    },
+    "icv_callback_entries": 2011,
     "icv_symbols": {
-      "engine.GetCacheFolderPath": 1,
+      "args.Count": 86,
+      "args.Push": 192,
+      "engine.DoMapSetup": 1,
+      "engine.GameplayMetTeam": 47,
+      "engine.GameplayTechAcquired": 2,
+      "engine.GameplayUnitShouldDimFlag": 6,
+      "engine.GameplayWarStateChanged": 46,
+      "engine.GameplayYieldMightHaveChanged": 189,
+      "engine.GetAudioTagIndex": 13,
+      "engine.GetCacheFolderPath": 2,
+      "engine.GetGameCoreLock": 87,
+      "engine.GetScriptSystem": 264,
+      "engine.HasGameCoreLock": 409,
       "engine.InitGlobals": 1,
       "engine.QueryInterface": 1,
-      "engine.ShouldValidateGameDatabase": 1
+      "engine.ReleaseGameCoreLock": 86,
+      "engine.ShouldValidateGameDatabase": 1,
+      "engine.openSlot": 3,
+      "script.CallCFunction": 3,
+      "script.CallFunction": 2,
+      "script.CallHook": 58,
+      "script.CallTestAll": 28,
+      "script.CreateArgs": 86,
+      "script.CreateLuaThread": 2,
+      "script.DestroyArgs": 86,
+      "script.FreeLuaThread": 2,
+      "script.LoadFile": 1,
+      "ui.GetHeadSelectedUnit": 218,
+      "ui.GetLengthSelectionList": 1,
+      "ui.IsUnitSelected": 16,
+      "ui.PublishActivePlayerTurnStart": 1,
+      "ui.PublishEndTurnDirty": 1,
+      "ui.PublishPlayerTurnStatus": 1,
+      "ui.SetDontShowPopups": 6,
+      "ui.getSelectionPlot": 6,
+      "ui.setCycleSelectionCounter": 1,
+      "ui.setDirty": 56
     },
-    "library_call_entries": 1018076,
-    "host_loader_and_milestone_entries": 7,
-    "localization_resolution_entries": 738,
-    "unsupported_calls": 1,
-    "underlying_journal_events": 1018826,
-    "counting_contract": "Summary counters expand argumentless method entries. Resolution markers are counted separately; entries do not claim successful completion."
+    "library_call_entries": 3620423,
+    "localization_resolution_entries": 3326,
+    "underlying_journal_events": 3625768,
+    "unsupported_calls": 0,
+    "counting_contract": "Call entries are entries, not claims that the operation completed; summary counters expanded for counts."
   },
-  "first_unsupported": {
-    "event": "unsupported",
-    "symbol": "Database::Results::ColumnPosition.missing",
-    "args": [
-      "RouteBuilderCostMod"
-    ]
-  },
-  "remaining_first_unsupported": "Database::Results::ColumnPosition.missing [RouteBuilderCostMod]",
-  "last_observed_refusal": {
-    "event": "unsupported",
-    "symbol": "Database::Results::ColumnPosition.missing",
-    "args": [
-      "RouteBuilderCostMod"
-    ],
-    "exit_code": 78,
-    "run": {
-      "pid": 24284,
-      "argv": [
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
-        "--mode",
-        "new",
-        "--fixture",
-        "tiny_map.lua",
-        "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\localization-final-2"
-      ],
-      "exit": 78,
-      "started_utc": "2026-10-08T22:28:59.229166+00:00",
-      "wall_time_seconds": 13.204,
-      "journal_mode": "summary",
-      "underlying_entries": 1018826,
-      "timed_out": false,
-      "journal": "host/work/r1/localization-final-2/calls.jsonl",
-      "records": 8391,
-      "sha256": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-      "first_unsupported": {
-        "event": "unsupported",
-        "symbol": "Database::Results::ColumnPosition.missing",
-        "args": [
-          "RouteBuilderCostMod"
-        ]
-      },
-      "binaries": {
-        "civ5host64.exe": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-        "CvGameCore_Expansion2.dll": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-        "r1_sqlite.dll": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560"
-      },
-      "disposition": "Final-build repeatability process 2; byte-identical summary journal and same blocked boundary.",
-      "journal_sha256_verified": true
-    },
-    "disposition": "BLOCKED; see r1-x64-blocker.json. No absent-numeric zero fallback or gameplay patch."
-  },
+  "first_unsupported": null,
+  "remaining_first_unsupported": null,
   "repeatability": {
-    "status": "PASS",
-    "fresh_processes": 2,
-    "byte_identical": true,
-    "canonical_journal": "stand/evidence/r1-x64-calls.jsonl",
-    "canonical_scope": "Final current-build summary; both processes have identical binaries and journals.",
-    "mode": "summary",
-    "records": 8391,
-    "underlying_entries": 1018826,
-    "sha256": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-    "contract": "All Localization keys/resolutions, arguments, ICv/host events and refusals remain individual records. Argumentless Database/FCRC calls have counts and ordered FNV-1a64 fingerprints. Fingerprints are not cryptographic proof of full-trace identity.",
-    "full_mode": "Unset CIV5_R1_JOURNAL_SUMMARY (default); no calls are summarized.",
-    "full_prefix_check": "stand/evidence/r1-x64-summary-check.json"
+    "schema": 1,
+    "milestone": "R1 iteration 4 final repeatability",
+    "status": "DONE",
+    "code_commit": "b7e08f13832a8e8f7f17b4286d991fb974385cb2",
+    "vp_commit": "91fe5e6c57b72a68772a9487e3a4a1b7c998c658",
+    "runs": [
+      {
+        "pid": 38760,
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--fixture",
+          "tiny_map.lua",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-1"
+        ],
+        "exit": 0,
+        "started_utc": "2026-10-09T00:05:21.438428+00:00",
+        "wall_time_seconds": 104.843,
+        "journal_mode": "summary",
+        "underlying_entries": 3625768,
+        "timed_out": false,
+        "journal": "host/work/r1/iteration4-final-1/calls.jsonl",
+        "records": 65720,
+        "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+        "first_unsupported": null,
+        "binaries": {
+          "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+          "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+          "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+          "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+        },
+        "journal_sha256_verified": true
+      },
+      {
+        "pid": 30340,
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--fixture",
+          "tiny_map.lua",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\work\\r1\\iteration4-final-2"
+        ],
+        "exit": 0,
+        "started_utc": "2026-10-09T00:08:26.520812+00:00",
+        "wall_time_seconds": 106.039,
+        "journal_mode": "summary",
+        "underlying_entries": 3625768,
+        "timed_out": false,
+        "journal": "host/work/r1/iteration4-final-2/calls.jsonl",
+        "records": 65720,
+        "sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+        "first_unsupported": null,
+        "binaries": {
+          "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+          "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+          "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+          "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+        },
+        "journal_sha256_verified": true
+      }
+    ],
+    "journals_identical": true,
+    "journal_sha256": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+    "records": 65720,
+    "underlying_entries": 3625768,
+    "binaries_sha256": {
+      "civ5host64.exe": "4ff68acbbf6aa36d871a7adffcb2cb6e4bfab67e4e2965ccd9dea71542cb1bc7",
+      "CvGameCore_Expansion2.dll": "1781d413afac05fd41b04b3c496e821aabd39ad6be55c681b49210bebe39ca0b",
+      "r1_sqlite.dll": "2b3de66ffb27520ab304870e1d347ba5c4cc45f0f5694d40b0c9d7f870ca9c07",
+      "r1_lua.dll": "852073940e16af889b59239417decd7f97eb9ecfb02028e89d447657dd69b5ad"
+    },
+    "do_game_started": true,
+    "first_unsupported": null,
+    "environment": {
+      "CIV5_R1_JOURNAL_SUMMARY": "1"
+    },
+    "notes": "Two fresh isolated x64 processes. Byte identity applies to summary bytes; ordered FNV fingerprints are diagnostic, not cryptographic proof of an unmaterialized full trace. Self-check, not independent review."
   },
-  "execution_gate": {
-    "status": "X64_AUTHORIZED; X86_NOT_RUN",
-    "source": "civ5-plan.md mandate section 0 point 9 and current owner request",
-    "x86_gate_observation": {
-      "checked_utc": "2026-10-08 22:25:40 UTC",
-      "command": "tasklist /FI \"IMAGENAME eq CivilizationV_DX11.exe\" /FO CSV /NH",
-      "owner_game_pid": 34140,
-      "action": "No x86 engine/probe process launched; only isolated x64 execution used."
-    }
+  "missing_column_contract": {
+    "missing_getters": "GetInt=0, GetBool=false, GetFloat=+0.0, GetText=NULL, GetValue(name,int&) writes 0; error 25 / bind or column index out of range.",
+    "lookup": "Case-sensitive: ID exists; id, RouteBuilderCostMod and routebuildercostmod do not. HasColumn=false, ColumnPosition=-1 leave error state unchanged.",
+    "state": "Getters leave the current ID=1 row intact. Step yields ID=2, then DONE. Immediate Reset returns true with error 0 and restarts at ID=1; reset after drain also succeeds.",
+    "category": "Mandate 3 category 2: preserved VP code depends on this library contract."
   },
-  "vp_patches": [
-    "CvEspionageClasses.cpp hunk: match vector::size size_t without narrowing the container length.",
-    "CvTacticalAI.cpp hunk: evaluate the branch bound as size_t so max has equal-width operands.",
-    "CvWorldBuilderMapLoader.cpp hunk 1: exclude WorldBuilder operations and eager sg_kSave/sg_kMapTypeDesc from x64; unresolved entry points abort with symbols.",
-    "CvWorldBuilderMapLoader.cpp hunk 2: retain open-source terrain/coast validation also used by script-generated maps.",
-    "CvWorldBuilderMapLoader.cpp hunk 3: exclude the remaining WorldBuilder operations and eager preview sg_kTempMap from x64.",
-    "CvWorldBuilderMapLoader.cpp hunk 4: close the x64 WorldBuilder exclusion; the x86 source path is unchanged.",
-    "CvGameCoreDLL.cpp hunk: omit optional closed PDB preloading in x64 DllMain; host-side diagnostics remain active and simulation has no read-back.",
-    "CvBuildingClasses.cpp hunk: the pinned Buildings table lacks the unused TradeRouteInvulnerable flag; x64 preserves its public constructor default false and reads real data if the column exists."
+  "missing_column_reads": {
+    "total": 15603,
+    "names": {
+      "AdditionalUnits": 48,
+      "AltDown": 8,
+      "AltDownAlt": 8,
+      "BuilderCost": 54,
+      "BuilderStrength": 215,
+      "CaptureDefeatedEnemyChance": 419,
+      "Civilopedia": 2253,
+      "CtrlDown": 8,
+      "CtrlDownAlt": 8,
+      "Description": 566,
+      "DisabledHelp": 2773,
+      "EurekaPerMillion": 82,
+      "FullyConvertedHappiness": 85,
+      "GGFromBarbarians": 419,
+      "Help": 1477,
+      "HotKey": 16,
+      "HotKeyAlt": 8,
+      "HotKeyPriority": 8,
+      "HotKeyPriorityAlt": 8,
+      "IsConvertUnit": 419,
+      "MaxCorporations": 116,
+      "OrderPriority": 56,
+      "RequiresXAdjacentWater": 48,
+      "RouteBuilderCostMod": 116,
+      "ShiftDown": 8,
+      "ShiftDownAlt": 8,
+      "Strategy": 2676,
+      "SubType": 11,
+      "Text": 3390,
+      "Texture": 8,
+      "TradeRouteInvulnerable": 284
+    },
+    "journal_event": "Database::Results::ColumnPosition.missing"
+  },
+  "measurements": [
+    "stand/evidence/r1-db-named-columns.json",
+    "stand/evidence/r1-db-count.json",
+    "stand/evidence/r1-db-select-int.json",
+    "stand/evidence/r1-localization-references.json"
   ],
-  "vp_patch_sha256": "337736f3222b01d76af07929672e812bea477bb16d18417c17eee60219afd037",
-  "worldbuilder": {
-    "artifact": "stand/evidence/r1-x64-worldbuilder.json",
-    "status": "PASS_ON_PRIOR_BUILD_SAME_WB_SOURCE",
-    "symbol": "?Preload@CvWorldBuilderMapLoader@@SA_NPEB_W_N@Z",
-    "exit_code": 78
-  },
-  "continuation_sequence": {
-    "prior_refusal": "Localization::Lookup(const char*)",
-    "attempts": 9,
-    "artifact": "stand/evidence/r1-x64-localization-runs.json",
-    "prior_iteration_artifact": "stand/evidence/r1-x64-continuation-runs.json"
-  },
-  "localization": {
-    "artifact": "stand/evidence/r1-x64-localization.json",
-    "requests": 738,
-    "unique_keys": 510,
-    "missing_key_requests": 61,
-    "observed_placeholder_forms": []
-  },
+  "resolved": [
+    {
+      "boundary": "Database::Results::ColumnPosition.missing [RouteBuilderCostMod]",
+      "contract": "Measured original x86 named getters return numeric zero / false / NULL and set SQLITE_RANGE (25); HasColumn=false and ColumnPosition=-1 preserve the prior error. Name matching is case-sensitive; current row and Step/Reset remain usable.",
+      "evidence": "stand/evidence/r1-db-named-columns.json",
+      "category": 2
+    },
+    {
+      "boundary": "Localization::String::toUTF8.composition",
+      "contract": "Measured form-1 named references, nested/repeated references and missing-key fallback against the original x86 Localization DLL; numeric arguments and other forms still refuse.",
+      "evidence": "stand/evidence/r1-localization-references.json",
+      "category": 2
+    },
+    {
+      "boundary": "Database::Connection::Count / ClearCountCache",
+      "contract": "Measured real count, missing-table error, changes-sensitive value cache and statement retention; x86 disassembly confirms sqlite3_changes gate.",
+      "evidence": "stand/evidence/r1-db-count.json",
+      "category": 2
+    },
+    {
+      "boundary": "Database::Connection::Analyze",
+      "contract": "Public method and x86 disassembly/string show ANALYZE; adapter executes real SQL and native check reads resulting sqlite_stat1.",
+      "evidence": "host/work/r1/iteration4/analyze-disassembly.txt",
+      "category": 2
+    },
+    {
+      "boundary": "Database::Connection::CalculateMemoryStats",
+      "contract": "CvDllDatabaseUtility only logs this diagnostic. Report actual SQLite allocator/cache/statement bytes; legacy diagnostic wording is not retained.",
+      "evidence": "host/test_r1.py",
+      "category": 4
+    },
+    {
+      "boundary": "Access violation crossing two embedded Lua runtimes",
+      "contract": "The public Lua state contains per-runtime table sentinel addresses. Host and VP now use one r1_lua.dll; small EXE/DLL reproducer fails before and passes after.",
+      "evidence": "stand/evidence/r1-lua-boundary.json",
+      "category": 1
+    },
+    {
+      "boundary": "Heap corruption crossing private /MT CRT heaps",
+      "contract": "Host and VP share owning STL containers. All 173 VP translation units plus host/Lua/SQLite rebuilt /MD against installed VC90 CRT; growing and freeing the real TR1 map type passes across EXE/DLL.",
+      "evidence": "stand/evidence/r1-crt-boundary.json",
+      "category": 1
+    },
+    {
+      "boundary": "FLua::Details::CCallWithErrorHandling",
+      "contract": "Public FLuaCommon.h protected-call success path uses lua_cpcall. Callback/userdata/stack effects are tested; unmeasured Lua error handling records the error text and refuses.",
+      "evidence": "host/test_r1.py",
+      "category": 2
+    },
+    {
+      "boundary": "FLua::Value constructors, Set, Push, Unref/destructor and FLua::Table::Push",
+      "contract": "Public FLuaTypes.h owns a Lua registry ref; public StackValue::Reference supplies the ref/pop sequence. Copy retains its own reference; Set replaces ownership; Table pushes a checked real table. Native check reads an actual field written through Table::Field.",
+      "evidence": "host/test_r1.py",
+      "category": 2
+    },
+    {
+      "boundary": "Database::Connection::SelectAt integer and default-ID overloads",
+      "contract": "Measured Results versus SingleResult, matching/missing rows and Reset. The integer filter survives Reset, implemented as a numeric SQL literal instead of a bind cleared by Reset.",
+      "evidence": "stand/evidence/r1-db-select-int.json",
+      "category": 2
+    },
+    {
+      "boundary": "Access violation at a truncated AMD64 imported callback",
+      "contract": "redirectImport now writes ULONG_PTR for x64. Exact-function probe reproduces original CoCreateGuid crash and passes after; x86 preprocessed tokens remain identical.",
+      "evidence": "stand/evidence/r1-import-boundary.json",
+      "category": 1
+    },
+    {
+      "boundary": "FireMallocAlignedNoTracking / FireFreeAlignedNoTracking",
+      "contract": "CvAStar.cpp:190 requests 128 bytes aligned to 64. The public paired allocator contract uses shared CRT _aligned_malloc/_aligned_free; zero-size, invalid alignment and allocation failure refuse visibly.",
+      "evidence": "host/test_r1.py",
+      "category": 2
+    }
+  ],
+  "vp_patches": [
+    "Reason CvEspionageClasses.cpp hunk: match vector::size size_t without narrowing the container length.",
+    "Reason CvTacticalAI.cpp hunk: evaluate the branch bound as size_t so max has equal-width operands.",
+    "Reason CvWorldBuilderMapLoader.cpp hunk 1: exclude WorldBuilder operations and eager sg_kSave/sg_kMapTypeDesc from x64; unresolved entry points abort with symbols.",
+    "Reason CvWorldBuilderMapLoader.cpp hunk 2: retain open-source terrain/coast validation also used by script-generated maps.",
+    "Reason CvWorldBuilderMapLoader.cpp hunk 3: exclude the remaining WorldBuilder operations and eager preview sg_kTempMap from x64.",
+    "Reason CvWorldBuilderMapLoader.cpp hunk 4: close the x64 WorldBuilder exclusion; the x86 source path is unchanged.",
+    "Reason CvGameCoreDLL.cpp hunk: omit optional closed PDB preloading in x64 DllMain; host-side diagnostics remain active and simulation has no read-back."
+  ],
+  "vp_patch_hunks": 7,
+  "vp_patch_sha256": "b39bedb294551f5c6279ccb50d278e2b08fecfe68b9bfedf89722ba4754e3a2c",
   "abort_stubs": {
     "artifact": "stand/evidence/r1-x64-abort-stubs.json",
     "per_module": {
       "civ5host64": 22,
-      "CvGameCore_Expansion2": 218
+      "CvGameCore_Expansion2": 202
     },
-    "unique_assembly_symbols": 239,
+    "unique_assembly_symbols": 223,
     "success_stubs": 0
   },
+  "continuation_sequence": {
+    "attempts": 17,
+    "artifact": "stand/evidence/r1-x64-iteration4-runs.json"
+  },
   "checks": {
-    "native_self_checks": "PASS: four tests, CIV5_R1_NATIVE=1, final objects; native probe does not load VP.",
-    "native_details": "String text/Unicode/ownership/copy, stored empty versus NULL, missing/case/quoted key fallback, named boolean/case-insensitive columns, SingleResult count/no-row selection, summary/full native equivalence, existing CRC/Lua/abort controls.",
-    "db_read": "PASS: final host, two equal reads, closed, unchanged input.",
+    "native_tests": {
+      "status": "PASS",
+      "count": 6,
+      "path": "host/work/r1/iteration4/native-tests-final.log",
+      "sha256": "a52f74775de59425b3f7730842e31210898c53cc153daaf4b99873a79f93a289"
+    },
+    "db_read": {
+      "status": "PASS",
+      "path": "host/work/r1/iteration4/final-db-control.json",
+      "sha256": "23230ceacc2d8313efbb3d9a935db5238c8da2cdb0146308bb2df21b662b76e6"
+    },
     "protected_inputs": {
       "status": "PASS",
       "vp_reference_files": 3063,
@@ -234,83 +390,100 @@
         "host/fixtures/tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
         "host/engine_policy.txt": "908f172e45ebf325a1304876931e9f241f0b6538f1d5ebf279f5242ccda137c3"
       },
-      "private_localization_copies_unchanged": true,
-      "protected_tracked_paths": ""
-    },
-    "x86": "NOT_RUN: host-only conditional adapters and guarded VP hunk; no x86 engine/library process launched.",
-    "vp_patch_reverse_check": "PASS",
-    "pe": {
-      "civ5host64.exe": {
-        "path": "host\\out\\x64\\civ5host64.exe",
-        "sha256": "30257ba86cc08609093be153c4acd01d049e3a7fc1c22c79a30443641c0706ed",
-        "machine": "AMD64",
-        "imports": [
-          "KERNEL32.dll",
-          "r1_sqlite.dll"
-        ]
-      },
-      "CvGameCore_Expansion2.dll": {
-        "path": "host\\out\\x64\\CvGameCore_Expansion2.dll",
-        "sha256": "5d77a775fa9c84d3cae96fe88cbb708682700fcf290ce2a67717db19b88aed4e",
-        "machine": "AMD64",
-        "imports": [
-          "KERNEL32.dll",
-          "ole32.dll",
-          "WINMM.dll",
-          "ADVAPI32.dll",
-          "USER32.dll",
-          "r1_sqlite.dll"
-        ]
-      },
-      "r1_sqlite.dll": {
-        "path": "host\\out\\x64\\r1_sqlite.dll",
-        "sha256": "6e9e1481857ccf483d6d6f321722cbb2f372bb57326c09dc8c110112982d8560",
-        "machine": "AMD64",
-        "imports": [
-          "KERNEL32.dll"
-        ]
+      "protected_tracked_paths": "",
+      "x86_engine_sources_unchanged": "",
+      "host_x86_tokens": {
+        "status": "PASS",
+        "tokens": 1489075,
+        "sha256": "5447d74d05383946e8832c1664114a20fd762320d0ef1bd9e37186418f644d18"
       }
     },
-    "summary_prefix": {
+    "x86_tokens": {
       "status": "PASS",
-      "full_records": 348951,
-      "verified_prefix_entries": 347341,
-      "verified_summary_groups": 1509,
-      "tail_not_compared": 1610,
-      "full_sha256": "63edf6c5f6ed562f92904052dbe9752b3ea0d8c276cb43c858de9b809152faac",
-      "summary_sha256": "acf46faee6385de8a744bf0ff5212bddc25e3bcb7302b189bb4f9faa3b302349",
-      "contract": "Every nonsummarized record and every complete summarized batch matches the full prefix, including per-symbol counts and the ordered FNV-1a64 fingerprint. FNV is diagnostic, not cryptographic full-trace identity."
+      "baseline": "6dc5815",
+      "tokens": 672137,
+      "existing_path_token_sha256": "84938d3812a7046a24865a710a625a70b78d644bc6b55d293592b4c43ba488d1",
+      "excluded_additions": [
+        "namedColumns/countRows/selectInt fixed probe functions",
+        "new case recognition",
+        "new case dispatch and enclosing else braces"
+      ],
+      "host_x86": {
+        "status": "PASS",
+        "tokens": 1489075,
+        "sha256": "5447d74d05383946e8832c1664114a20fd762320d0ef1bd9e37186418f644d18"
+      },
+      "source_sha256": {
+        "host.cpp": "702ce67cb0ee5e9e4e22966f541feefe84793a4248d8e9298429dd13d6bbe8ef",
+        "fireworks.cpp": "1eba14fdbc9a77c65109650fa672249da7ba22fcab84a7c73d59073db57ea9c1",
+        "save.cpp": "7d88195d2683748af6f7ef826fbf4df5a2852b921c678f7f31aa71925b050377"
+      },
+      "command": [
+        "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/clang-cl.exe",
+        "-m32",
+        "/MD",
+        "/EHsc",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/Od",
+        "/Oy-",
+        "-msse3",
+        "/DFXS_IS_DLL",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/DEXTERNAL_PAUSING",
+        "/DFINAL_RELEASE",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DSTRONG_ASSUMPTIONS",
+        "/DNDEBUG",
+        "/DVPRELEASE_ERRORMSG",
+        "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLL_Expansion2",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvWorldBuilderMap/include",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameCoreDLLUtil/include",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvLocalization/include",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/CvGameDatabase/include",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/FirePlace/include/FireWorks",
+        "/IC:/Dev/_Personal/_Mods/civ5/vp-src/ThirdPartyLibs/Lua51/include",
+        "-Xclang",
+        "-dump-tokens",
+        "-fsyntax-only",
+        "/TP",
+        "-"
+      ]
     },
-    "review": "Combined Ponytail scope/complexity self-review; no independent review.",
-    "engine_policy": "Unchanged.",
-    "toolchain_and_lua_inputs": "PASS: recorded toolchain hashes and all 102 Lua files reverified; no downloads."
+    "vp_patch_reverse_check": "PASS",
+    "x86_engine": "NOT RUN; library-only Database and Localization probes only",
+    "review": "Combined Ponytail scope, refusal and complexity self-review; no independent review"
   },
   "limitations": [
-    "DoGameStarted not reached; absent live policy field RouteBuilderCostMod has no documented numeric missing-column contract. Constructor zero alone is not evidence for the mandatory read result.",
-    "No placeholder forms or PushArgument calls were observed in 738 requests. Full composition/ICU/plurality/other languages remain unsupported.",
-    "Summary mode was prepared when the growing full trace projected roughly one million calls; the next process measured 1000889 events. The full process was deliberately stopped at 348951 entries and is not a successful run.",
-    "347341 entries of the preceding full trace were matched against complete summary batches; the final 1610-entry partial batch was not compared. This is a prefix check, not full legacy conformance.",
-    "One native test initially used reserved SQL alias On and failed; corrected before passing. First db-read invocation lacked its required --game argument and produced no artifact; corrected checks passed.",
-    "Pointer-width warnings, gameplay beyond this prefix and original-client conformance remain unqualified.",
-    "No installed game, saves, fixtures, pins, reference, engine_policy or main changes except the explicitly requested ignored impl-status.md; no push/merge or download."
+    "No x86 engine/original-client or R2 gameplay qualification.",
+    "Numeric Localization arguments, alternate forms and unobserved FLua behavior remain refusal-only.",
+    "Diagnostic CalculateMemoryStats formatting uses actual SQLite metrics; original diagnostic wording is not preserved.",
+    "iteration4-05 AV, iteration4-06 heap corruption and iteration4-13 AV are retained as failed attempts; shared Lua, shared CRT and full-width import addresses have reproducing tests.",
+    "iteration4-11 was intentionally stopped to include argumentless FLua events in existing summary mode. It is not a successful initialization. Engine-prefix comparison checks counts only; native full/summary comparison checks order and counts.",
+    "No installed game, saves, fixtures, pins, Austria reference, engine_policy, vp-src or other worktrees changed; main only receives the explicitly requested ignored impl-status.md; no push/merge."
   ],
   "artifacts": {
-    "host/vp_x64.patch": "337736f3222b01d76af07929672e812bea477bb16d18417c17eee60219afd037",
-    "host/out/x64/build.json": "c02fc032f544640ad495c136c7fb9d91297fb97bbe625fe0ebdaf66400d64302",
-    "host/work/r1/localization-final-tests.log": "e19b730f6a16f885eebed3cfabdf215ff5e0adde2434b8259be8f2a97c88df90",
-    "host/work/r1/localization-final-build.log": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925",
-    "host/work/r1/localization-final-db-control.json": "23230ceacc2d8313efbb3d9a935db5238c8da2cdb0146308bb2df21b662b76e6",
-    "host/work/r1/localization-final-pe.json": "4cd479132aae8a8fca3fd5198142a757902c01b4c01058d3478a5d79ac96b8e7",
-    "host/work/r1/localization-final-protected.json": "a35db486547d4a004399136845e9c0b1853a6fc29921bd38b2aba907655664c1",
-    "host/work/r1/localization-final-1/calls.jsonl": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-    "host/work/r1/localization-final-2/calls.jsonl": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-    "stand/evidence/r1-x64-calls.jsonl": "259a485905489ff0e8e3ec368a7854129f0470212016d5d0ed460e17c8490377",
-    "stand/evidence/r1-x64-localization.json": "2aea38e237797322532300cd4fb8e8b0a970fb35dab341ecf1db2bc01eb4a365",
-    "stand/evidence/r1-x64-localization-runs.json": "668589ddd49f382bde45ae99e8aa55c72c310d9fc576f557444af37602fc961a",
-    "stand/evidence/r1-x64-summary-check.json": "144a95d4c2a0d773a17cf18aec3f2ca70154a402bd90e417ed87d764a2e28801",
-    "stand/evidence/r1-x64-blocker.json": "c084addb47498209e5f71342fe5571ce885a3211066e39a32f2aeb3e2c24c90e",
-    "stand/evidence/r1-x64-abort-stubs.json": "de3dab0d3cccd43773ce77efd799cd8f483d277ab4cd898ac3c2a63492752370",
-    "stand/evidence/r1-x64-final-check.json": "65aa5aaf467c936ca621ae105267b3336ad0414c6f65b19d60d93cb5d2d05f65",
-    "stand/evidence/r1-x64-raw-arguments.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    "stand/evidence/r1-x64-calls.jsonl": "f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a",
+    "stand/evidence/r1-x64-iteration4-runs.json": "5bd2bf6bdc3939af217a425d2b5306c57c8f5ccb0fd8330eea8018d846e0f0f3",
+    "stand/evidence/r1-x64-blocker.json": "317170d18e400486ba64d02fe1a154e11e311eaffbe671a8fd7a64d11ec66a62",
+    "stand/evidence/r1-x64-localization.json": "d9e3af8051c6c6b6efae7f169bb3a21486bf184f377b4fa094ab8c7155fc5e51",
+    "stand/evidence/r1-x64-final-check.json": "8756cb9abbac3712efd2acac8c9b09d150d45e3465d866e4bd87e30742c85e69",
+    "stand/evidence/r1-x64-abort-stubs.json": "a303ced8f20bbbe795b7c190d029a46b6aee9933860026a513e8e072a63dc9d6",
+    "stand/evidence/r1-lua-boundary.json": "0d870679e45ada15a9a53f76859ceae6954a52418086017ebdf1e36b90388c2a",
+    "stand/evidence/r1-crt-boundary.json": "d619e334073d5772b9e538faad5d5efcf23ba5a704bfecf52b723fba95e9886a",
+    "stand/evidence/r1-import-boundary.json": "351bd01062f0038d9f7eb4bba51f49a19416ef04c0975b9b1d6e49bdd80f1a53",
+    "stand/evidence/r1-flua-summary-check.json": "6694e16ebfd938835c9281d30ab3c7a4ed436aa055f2eb53be477c02a2debdde",
+    "stand/evidence/r1-db-named-columns.json": "d80019259417cbd7c14ae5143ee6f6ce01516af587b9b1ffb32c190c15ef1b14",
+    "stand/evidence/r1-db-count.json": "31e153395350ca3804ef36979fe032fc0160fd5b101c8a9ac2dc9e2e62d11138",
+    "stand/evidence/r1-db-select-int.json": "1f555060a2ac03d5c5ba4375afc06b69ad399d129d25d5e860caeb8ae9c0d3d8",
+    "stand/evidence/r1-localization-references.json": "b670a61af2068c29441cc317c05fa2cf2ba9a27d6ee7a4b8014960411be9d711",
+    "host/work/r1/iteration4/final-build.json": "68a72cbe77b26615c7b2d7c1ba9839029617dd624efc9c53b2b83ae021ecd116",
+    "host/work/r1/iteration4/shared-crt-build.json": "a326812b99166fb606ff9f11e30d33f8d080c8584c9ad598304f2fc66d929b2e",
+    "stand/evidence/r1-vp-patch-check.json": "8b35ea2cb12a741374c5d6bf8c9e2452324fe057a518524b803232ad1308f93c",
+    "stand/evidence/r1-private-inputs-final.json": "8659577367a214c6ad4c298f9e021f6a0341c6c1c4a8880a8993264c37d7d81d"
   }
 }
