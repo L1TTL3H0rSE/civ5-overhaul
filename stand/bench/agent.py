@@ -22,6 +22,11 @@ COMMANDS = [
         "x": "integer", "y": "integer", "target_player": "visible_enemy_player", "target_unit": "visible_enemy_unit_id"}},
     {"type": "promote", "unit": "own_unit_id", "params": {"promotion": "PROMOTION_SHOCK_1|PROMOTION_DRILL_1"}},
     {"type": "end_turn", "unit": -1, "params": {}},
+    {"type": "policy", "unit": -1, "params": {"policy": "POLICY_*"}},
+    {"type": "project", "unit": -1, "params": {"x": "integer", "y": "integer", "project": "PROJECT_*"}},
+    {"type": "process", "unit": -1, "params": {"x": "integer", "y": "integer", "process": "PROCESS_*"}},
+    {"type": "promotion", "unit": "own_unit_id", "params": {"promotion": "PROMOTION_*"}},
+    {"type": "ranged_attack", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer", "target_player": "visible_enemy_player", "target_unit": "visible_enemy_unit_id"}},
 ]
 
 # Exact player_v1 keys/types, from runtime/src/observation.rs. Nullable != absent.
@@ -67,6 +72,10 @@ STORED_PROGRESS = dict(id=int, type=str, progress100=int)
 ECONOMY_RETAINED = dict(SHAPE['own']['economy']['players'][0], research_bank=[STORED_PROGRESS],
     cities=[dict(SHAPE['own']['economy']['players'][0]['cities'][0], production_bank=[STORED_PROGRESS])])
 SHAPE_V2_RETAINED = dict(SHAPE_V2, own=dict(SHAPE_V2['own'], economy=dict(version=int, players=[ECONOMY_RETAINED])))
+ECONOMY_ACTIONS = dict(ECONOMY_RETAINED, project_counts=[dict(id=int, type=str, count=int)],
+    policies=dict(ECONOMY_RETAINED['policies'], finishers=[dict(type=str, policies=[str])]))
+SHAPE_V2_ACTIONS = dict(SHAPE_V2_RETAINED, own=dict(SHAPE_V2_RETAINED['own'], economy=dict(version=int, players=[ECONOMY_ACTIONS])),
+    choices=dict(SHAPE_V2_RETAINED['choices'], promotions=[dict(unit=int, promotions=[str])]))
 
 
 def unique_object(pairs):
@@ -99,7 +108,7 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    check_shape(obs, (SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -126,6 +135,10 @@ def validate_observation(obs):
                 if (len(details[kind]) != len(obs['own'][kind])
                         or {e['id'] for e in details[kind]} != {e['id'] for e in obs['own'][kind]}):
                     raise ValueError('foreign or missing display entity')
+        if 'promotions' in obs['choices']:
+            rows = obs['choices']['promotions']
+            if len(rows) != len(obs['own']['units']) or {r['unit'] for r in rows} != {u['id'] for u in obs['own']['units']}:
+                raise ValueError('foreign or missing promotion unit')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     for plot in obs['plots']:

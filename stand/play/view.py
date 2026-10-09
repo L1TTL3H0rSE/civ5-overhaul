@@ -145,7 +145,11 @@ def render(obs, selection, names):
     choices('research choices', sorted(obs['choices']['research']))
     for c in obs['choices']['production']:
         choices(f"production {c['city']} choices", production_choices(obs, c['city']))
-    choices('policy choices (individual policies unsupported)', policy_choices(obs))
+    choices('policy choices' if 'promotions' in obs['choices'] else 'policy choices (individual policies unsupported)', policy_choices(obs))
+    if 'promotions' in obs['choices'] and selection and selection[0] == 'units':
+        row = next((r for r in obs['choices']['promotions'] if r['unit'] == selection[1]), None)
+        if row is not None:
+            choices('promotion choices', sorted(row['promotions']))
     lines.append('Met players: ' + (', '.join(f"{c['player']} team={c['team']} {'WAR' if c['at_war'] else 'peace'}"
         for c in obs['contacts']) or 'none'))
     lines.append('Visible foreign units: ' + ('; '.join(f"{u['owner']}:{u['id']} {names(u['type'])} "

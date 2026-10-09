@@ -13,11 +13,17 @@ from stand.test_stand import run
 import build
 
 
-def build_probe(base, out, rules=False):
+def build_probe(base, out, rules=False, start_era=None):
     recipe_dir = ROOT / 'host/out/x64'
     recipe = json.loads((recipe_dir / 'build.json').read_text())
     out.mkdir(parents=True)
     source = (ROOT / 'host/host.cpp').read_text()
+    if start_era:
+        assert start_era == 'ERA_INDUSTRIAL'
+        # A separate real new-game setup; existing map fixtures and scenario expectations stay intact.
+        marker = 'pre->setEra((EraTypes)infoType(ctx, "ERA_ANCIENT"));'
+        assert source.count(marker) == 1
+        source = source.replace(marker, 'pre->setEra((EraTypes)infoType(ctx, "ERA_INDUSTRIAL"));')
     source = source.replace('#include "observation.h"',
         'static bool r5ReadGetters(ICvGameContext1*, lua_State*, Database::Connection*, const char*);\n#include "observation.h"')
     source = source.replace('return writePlayerObservations(ctx, g_snapshotLua, g_snapshotDb, name);',
@@ -25,7 +31,7 @@ def build_probe(base, out, rules=False):
     source = source.replace('#include "session.h"', '#include "session.h"\n#include "r5_getter_probe.h"')
     marker = '    if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);'
     assert source.count(marker) == 1
-    source = source.replace(marker, marker + '\n    if (go && mode == "new") go = stageEnd(r5AutomateWorker(ctx, engine, err), err);')
+    source = source.replace(marker, marker + '\n    if (go && mode == "new" && !*g.arg("session")) go = stageEnd(r5AutomateWorker(ctx, engine, err), err);')
     if rules:
         source = source.replace('#include "r5_getter_probe.h"', '#include "r5_getter_probe.h"\n#include "r5_rules_probe.h"').replace('r5AutomateWorker(ctx, engine, err)', 'r5MeasureRules(ctx, engine, err)')
     (out / 'probe.cpp').write_text(source)
@@ -41,7 +47,7 @@ def build_probe(base, out, rules=False):
     link = [next(c['argv'][0] for c in recipe['commands'] if c['name'] == 'civ5host64-link-final'), '@' + str(out / 'probe.rsp'), str(recipe_dir / 'civ5host64-abort.obj')]
     with (out / 'link.log').open('wb') as log:
         subprocess.run(link, stdout=log, stderr=subprocess.STDOUT, check=True)
-    (out / 'build.json').write_text(json.dumps(dict(compile=cmd, link=link, base=str(base)), indent=2) + '\n')
+    (out / 'build.json').write_text(json.dumps(dict(compile=cmd, link=link, base=str(base), start_era=start_era), indent=2) + '\n')
 
 
 def compare(directory):

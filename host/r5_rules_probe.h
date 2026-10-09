@@ -33,5 +33,26 @@ static bool r5MeasureRules(ICvGameContext1* ctx, Engine& engine, std::string& er
         out += "}";
         if (!snapshot(ctx, ("replacement_" + num(step)).c_str())) return false;
     }
-    return writeObservationFile("replacement-measurements.json", out + "]\n");
+    if (!writeObservationFile("replacement-measurements.json", out + "]\n")) return false;
+    out = "[";
+    for (int step = 0; step <= 11; ++step) {
+        if (step) {
+            int current = -1;
+            if (!readOnlyScalar(L, "Players[0]:GetCurrentResearch()", current)) return false;
+            if (current < 0) {
+                for (int tech = 0; tech < ctx->GetNumTechInfos(); ++tech) {
+                    int legal = 0;
+                    if (!readOnlyScalar(L, "Players[0]:CanResearch(" + num(tech) + ",0)", legal)) return false;
+                    if (legal) { ctx->GetNetMessageHandler()->ResponseResearch((PlayerTypes)0, (TechTypes)tech, 0, false); break; }
+                }
+            }
+            if (!playTurn(ctx, engine, err, true)) return false;
+        }
+        int amount = -1, turns = -1;
+        if (!readOnlyScalar(L, c + ":GetOrderProductionTimes100(0," + num(warrior) + ")", amount)
+            || !readOnlyScalar(L, c + ":GetOrderProductionDecayTurns(0," + num(warrior) + ")", turns)) return false;
+        out += std::string(step ? "," : "") + "{\"step\":" + num(step) + ",\"turn\":" + num(ctx->GetGame()->GetGameTurn()) + ",\"warrior100\":" + num(amount) + ",\"inactive_turns\":" + num(turns) + "}";
+        if (!snapshot(ctx, ("decay_" + num(step)).c_str())) return false;
+    }
+    return writeObservationFile("decay-measurements.json", out + "]\n");
 }

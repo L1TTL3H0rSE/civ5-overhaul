@@ -96,5 +96,23 @@ static bool r5AutomateWorker(ICvGameContext1* ctx, Engine& engine, std::string& 
     }
     ctx->GetNetMessageHandler()->ResponseDoCommand((PlayerTypes)0, id, COMMAND_AUTOMATE, AUTOMATE_BUILD, -1, false);
     engine.update(ctx->GetGame());
-    return snapshot(ctx, "automated");
+    if (!snapshot(ctx, "automated")) return false;
+    ctx->GetNetMessageHandler()->ResponseDoCommand((PlayerTypes)0, id, COMMAND_STOP_AUTOMATION, -1, -1, false);
+    ctx->GetNetMessageHandler()->ResponseDoCommand((PlayerTypes)0, id, COMMAND_CANCEL_ALL, -1, -1, false);
+    const int mission = infoType(ctx, "MISSION_MOVE_TO"), flags = CvUnit::MOVEFLAG_IGNORE_DANGER;
+    std::string unit = "Players[0]:GetUnitByID(" + num(id) + ")";
+    for (int y = 0; y < 7; ++y) for (int x = 0; x < 8; ++x) {
+        int allowed = 0;
+        std::string predicate = "Map.GetPlot(" + num(x) + "," + num(y) + "):IsVisible(0,false) and " + unit
+            + ":CanStartMission(" + num(mission) + "," + num(x) + "," + num(y) + ",nil,0)";
+        if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "flagged mission preflight unavailable"; return false; }
+        if (!allowed) continue;
+        ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)0, id, (MissionTypes)mission, x, y, flags, false);
+        ICvPlayer1* owner = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+        ICvUnit1* worker = owner->GetUnit(id); ICvMissionData1* head = worker->GetHeadMissionData();
+        bool queued = head && (head->GetFlags() & flags) == flags;
+        if (head) head->Destroy(); worker->Destroy(); owner->Destroy();
+        if (queued) return snapshot(ctx, "flagged_mission");
+    }
+    err = "no legal flagged mission remained queued"; return false;
 }

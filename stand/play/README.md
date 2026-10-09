@@ -1,18 +1,32 @@
-# R5 branch status: PARTIAL
+# R5 loaded terminal play
 
-This worktree adds audited `--load <copied .Civ5Save or matching-profile v1 save>` and `reload`
-(save/close, then load in a fresh engine segment without exiting the client). The current v2 host
-also emits own orders/food/growth/economy/yields/happiness and visible-only TYPE names. Destination
-legality is checked by the host before a move mission; its effect guard remains unchanged.
+R5 supports audited `--load <private .Civ5Save or matching-profile v1 save>` and `reload`
+(save/close, then load in a fresh engine segment without exiting the client). The x64 host and
+Rust executable were built and executed locally. Current acceptance and exact hashes are in
+[host/REPORT.md](../../host/REPORT.md) and [R5 evidence](../evidence/r5-loaded-play.json).
 
-**Native qualification is NOT RUN.** The required new build/run artifacts exceed the task's literal
-1 MiB new-file limit; clarification is pending. R-H1-03/04 replacements and expanded actions are
-still unsupported. See the current status, planned load command and check results at the top of
-[host/REPORT.md](../../host/REPORT.md). Do not use a previous worktree's executable as this branch's build.
+The v2 view adds native own orders, food/growth, economy/yields/happiness and visible plot TYPE
+names. Research and production replacement preserve the engine's measured per-type progress.
+Host preflight returns structured refusals; every real reply passes the shared fog auditor.
 
-The H1 instructions and qualification below are historical. R5's `play` additionally calls the
-stand fog auditor at every real prepared reply and validates all saved observations at close;
-private audit/debug files are never passed to the renderer or agent.
+Additional controls:
+
+| Command | Effect |
+|---|---|
+| `reload` | Save v1, load it in a fresh host, keep playing in this client |
+| `policy POLICY_ARISTOCRACY` | Adopt the current legal individual policy; branch symbols still unlock branches |
+| `production CITY_ID PROJECT_PUBLIC_WORKS` | Select a currently legal project |
+| `production CITY_ID PROCESS_FOOD` | Select a currently legal process |
+| `promote NUMBER` / `promote PROMOTION_*` | Select from this own unit's engine legal list |
+| `ranged PLAYER:UNIT_ID` | Request a ranged attack on an identified visible enemy at war |
+
+Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
+a rebuild is not a save migration. Event choices, non-greeting diplomacy and unsupported engine
+callbacks can still stop play. In particular unchanged B1 stops at the loaded Austria event choice
+on turn 5; its 30-turn acceptance has not passed. Owner acceptance remains separate.
+
+The H1 instructions and qualification below are historical. The current R5 implementation and
+per-action native coverage are described in the linked report and contract.
 
 # H1 terminal playtest (historical)
 
