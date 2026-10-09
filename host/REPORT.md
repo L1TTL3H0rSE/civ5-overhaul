@@ -1,3 +1,65 @@
+# H1 — PARTIAL (2026-10-09)
+
+The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a
+city, choose idle research/production and policy branches, end turns, and save v1 on clean x64 close.
+Rendering uses only guarded `player_v1` v2 plus the session's read-only en_US localization copy.
+The implementation shares B1's Rust transport, action serialization and journal; it introduces no
+host/VP/Rust guard change, private-state UI fallback, graphics, DSL or second engine runner.
+
+From `C:/Dev/_Personal/_Mods/civ5-h1`:
+
+```powershell
+python stand/play/play.py --host host/out/x64-final-trace/civ5host64.exe --fixture tiny_map.lua --player 0
+```
+
+| Check | Result |
+|---|---|
+| B1 reference -> scripted client, same fresh x64 profile | **PASS**, 10 turns, 63 commands, no refusals |
+| Exact `steps.jsonl` byte comparison | **PASS**, SHA256 `a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048` |
+| Recorded actions | 1 found, 1 research, 1 production, 50 moves, 10 end turns |
+| Save v1 from final client | **PASS** publication, checksum, complete zlib, turn 10/player 0, binary/journal identities; reload not claimed |
+| Real inapplicable water move | **PASS** reason shown, identical retry not sent, skip accepted, clean close/save |
+| Python renderer/parser/client and existing bench/choice tests | **36 PASS**, recorded observation fixtures in `stand/evidence/h1-observations.json` |
+| Existing Rust interactive fake suite | **9 PASS**; Rust source unchanged |
+| Owner playtest / five subjective answers | **NOT ASSESSED**; owner plays himself |
+| Austria/v1 player-observation load and continuation | **BLOCKED**, R-H1-01 |
+
+The final client artifacts are `host/work/h1/scripted-accepted/`; reference is
+`stand/bench/h1-reference-final/`. `latency.jsonl` retains measured time separately from reproducible
+step bytes; raw terminal input/local refusals are in `input.jsonl`. The shared command schema now
+also describes attack/promote; B1's deterministic decision rules are unchanged. Live attack/promotion
+and the x86 fallback were not qualified in H1. Full `stand.test_real` was not rerun: host behavior,
+Rust guards and pins were not changed; the x64 rebuild and affected interactive path were tested.
+
+**Required R boundary work (no guard loosening):** R-H1-01 allows audited `player_v1 v2` after load;
+R-H1-02 adds own orders/growth/treasury/yields and safe plot-name metadata; R-H1-03 verifies replacement
+of unfinished research/production; R-H1-04 adds actions for listed individual policies/projects/processes.
+Existing slots allow idle/after-completion selections, not replacement of active selections. Missing
+values are shown as unavailable, never filled from diagnostics. `--load` refuses before starting an engine.
+
+**R-H1-05, preserved real failure:** a friendly occupied-tile move passed host `CanMoveInto` preflight
+then failed `move did not reach requested plot and spend moves`; session ended with no save. Evidence:
+`host/work/h1/refusal/`. The client now refuses observed occupied unit/foreign-city destinations before
+dispatch, including some otherwise legal stacking; the regression and final ten-turn run pass. R must
+make this a nonfatal legality rejection before dispatch while retaining its movement-effect guard.
+Other unsupported actions can still terminate a session. Save writes only on clean close; keep the whole
+session folder and matching binaries/DBs. Save/reload acceptance is incomplete until R-H1-01 is qualified.
+
+`host/build_x64.py --vp host/work/h1/vp --jobs 2` rebuilt the isolated profile from this branch, over
+VP `dcb33a6` with the existing x64/save-count/P15/localization/team/trait patches. No new VP patch was
+added. The output profile is named `x64-final-trace` and includes the branch's later R2 save fixes.
+The Rust executable is a private reference copy with identical source files, not a claimed rebuild.
+Build/input/source hashes, download URL+SHA256, save identity and preserved attempts are in
+[h1-play.json](../stand/evidence/h1-play.json). Lua 5.1.5 was downloaded with its pinned SHA256; zlib
+was copied from installed Git. Main is read-only except the explicitly requested H1 status file.
+No original game or x86 engine was launched; installed game, saves, fixtures, pins, reference bundle,
+VP reference and Rust guards were not changed. Local commits only, no push/merge.
+
+[Controls and limits](../stand/play/README.md); [owner questions](../stand/play/PLAYTEST.md).
+Ponytail/source/boundary self-review completed; this is not independent or owner acceptance.
+
+---
+
 # R2 iteration 3 — DONE (2026-10-09)
 
 **Austria is repeatable on AMD64 in batch and Rust sessions; runtime save v1 restores and continues a real game.**

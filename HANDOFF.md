@@ -1,3 +1,21 @@
+**H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
+клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.
+Запуск из `C:/Dev/_Personal/_Mods/civ5-h1`:
+`python stand/play/play.py --host host/out/x64-final-trace/civ5host64.exe --fixture tiny_map.lua --player 0`.
+x64 пересобран из источников ветки с существующими R2-патчами. B1 и финальный scripted stdin:
+10 ходов, 63 команды, побайтно равный журнал `a6eab066…`, город/выбор research/production/end turn
+и save v1 PASS; checksum/сжатие/turn/player/identity проверены, reload не заявлен. Реальный отказ
+движения в воду показан с причиной, повтор не отправлен, следующая команда и clean close/save PASS.
+36 Python + 9 Rust interactive fake PASS. Владелец ещё не играл; каждому сеансу копируется пять
+вопросов из `PLAYTEST.md`, ответы не вычисляются. R-H1-01 блокирует Austria/v1 load в observation mode;
+R-H1-02 — отсутствующие orders/growth/economy поля; R-H1-03 — смену незавершённых research/production;
+R-H1-04 — individual policy/project/process actions. R-H1-05: реальный ход на занятую клетку завершил
+host ошибкой effect-check без сейва; клиент теперь отказывает занятым целям до отправки, нужен
+nonfatal preflight в R без ослабления guards. Полная приёмка H1 не завершена. Ничего не установлено
+в игру; host/VP/Rust guards, fixtures/pins/reference не менялись, game/x86 не запускались, push/merge нет.
+Evidence: `stand/evidence/h1-play.json`, верх `host/REPORT.md`; controls/limits: `stand/play/README.md`.
+Итоговый локальный коммит и заявки — `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/H1/impl-status.md`.
+
 **R2 — DONE в объёме итерации 3, 9 октября, `codex/R2`.** Начальный чистый HEAD = main:
 `8737a60`; реализация `e66cf00`, только локальные коммиты. Austria: batch **3/3** и Rust session **3/3**
 на финальном `host/out/x64-save-final`: execution, все девять semantic PATHS, callback-журналы,
