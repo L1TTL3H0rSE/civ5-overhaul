@@ -188,6 +188,7 @@ def extract_json(text):
 
 
 def parse_response(text, obs):
+    from . import agent
     value = extract_json(text)
     if not isinstance(value, dict) or set(value) != {'command', 'why'}:
         raise ValueError('expected exactly command and why')
