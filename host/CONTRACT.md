@@ -1,3 +1,78 @@
+# R7 build variants
+
+`host/build_x64.py --opt O1|O2` defaults to O1 (unchanged flags). O2 uses a separate
+`host/out/x64[-43]-o2` directory. `--reuse-vp` requires a completed matching optimization
+manifest and every VP object. `build.json` records exact compiler flags, linker response
+contents, source identity and completion. `--host-source PATH` selects an explicit isolated
+host source; its default is the tracked `host.cpp`. It does not patch observation/action code.
+
+R7 measurements use the preserved R4 host with R7 timing/policy hunks because inherited
+main has duplicate `GameplayEraChanged` definitions outside R7's allowed edit scope.
+`host/r7_commit_id.inc` is the R4 binary's verified compatibility identifier, copied explicitly
+to the isolated patched VP tree. The manifest records its hash and actual source separately.
+
+Reproduce an already prepared R7 measurement tree (all paths are private to this worktree):
+
+```powershell
+Copy-Item host/r7_commit_id.inc host/work/r7/vp43/commit_id.inc
+python host/build_x64.py --vp host/work/r7/vp43 --major-civs 43 --host-source host/work/r7/host-r4.cpp --opt O2
+python stand/run_big_game.py --host host/out/x64-43-o2/civ5host64.exe --dll host/out/x64-43-o2/CvGameCore_Expansion2.dll --db host/work/modded.db --text host/work/localization.db --mods host/fixtures/r4_mods.json --turns 50 --label r7-new --output host/work/r7/new.json --perf-profile stand/scenarios/r7_big_43_ai.profile.json
+```
+
+Add `--perf` for the instrumented component split; omit it for throughput. Source-copy and
+patch provenance, including the isolated R4 host's hash, are in `stand/evidence/r7-perf.json`.
+Use new run/report names; frozen measurement builds must not be overwritten.
+
+# R7 opt-in timing
+
+`stand/run_big_game.py --perf` sets `CIV5_R7_PERF=1`, records per-round QPC measurements
+in `perf.jsonl`, times Python hashing and records process-name/PID inventories without command
+lines or environment values. Timing is absent from semantic snapshots. Engine, serialization
+and projection include adapter journaling; the journal timings overlap those components.
+Each journal timer is inclusive of `r1_record`: a pending summary flush is charged to the
+call that triggers it. These are caller-group costs, not exclusive physical-write attribution.
+The five groups are Database, FLua, Localization, other F-prefixed FireWorks calls, and other
+host calls (including script/args callbacks). The instrumentation itself has per-call overhead.
+The default policy still serializes every snapshot. Native refusal controls are reproducible
+with `host/check_r7_journal.py --build-dir <build> --out <new-kept-directory>`.
+
+## R7 serialization policy
+
+`--state-hash-every N` is a positive 32-bit interval in the host, `stand/run.py` and
+`stand/run_big_game.py`. Default 1 preserves existing snapshots and fixed profiles. Initial and
+final snapshots always serialize; other snapshots serialize when the actual game turn is a
+multiple of N. Others contain `"state_hash": null` and an empty `volatile` hash object, never a
+cached earlier hash. Diagnostic projection and all nine semantic PATHS remain present every turn.
+The host refuses N != 1 with actions, sessions or player observations; the stand also refuses it
+for fixed experiments. Historical pins are neither weakened nor regenerated.
+
+`stand/run_big_game.py --perf-profile stand/scenarios/r7_big_43_ai.profile.json` explicitly selects
+the new big-game interval 10. `--state-hash-every` can override the profile for paired controls;
+resolved settings and profile identity are recorded in each run's manifest.
+
+## R7 journal I/O and modes
+
+The R7 profile selects `--journal-mode summary --journal-io persistent`. The runner also accepts
+`--journal-mode full` and `--journal-io open-close` for paired controls. Without the R7 profile,
+defaults remain R4 summary mode 2 and the original open/close-per-record I/O.
+
+`CIV5_R1_JOURNAL_PERSISTENT=1` holds the append handle for the process lifetime, with the
+journal destination fixed at the first actual write. It adds no userspace buffering: each existing
+physical record still uses checked `WriteFile`, and `unsupported` still calls checked
+`FlushFileBuffers` after draining pending summary calls on the normal refusal path. Failed opens/writes/flushes retain exit 74;
+refusals retain exit 78. Windows closes the handle on process exit. Native controls require exact
+journal byte equality across both I/O policies, normal exit and refusal. Existing callers opt out
+unless they explicitly set the new environment variable.
+
+Full mode stores every call. Summary mode 2 replaces consecutive argumentless calls with symbol
+counts and an ordered FNV fingerprint, flushing at 65536 calls and before a non-summary record.
+It loses the individually replayable order of argumentless calls; the fingerprint detects changes
+but cannot reconstruct that sequence. Argument-bearing calls and refusal arguments remain individual.
+An abrupt crash can lose a pending summary tail, as before; the normal refusal path flushes it.
+The existing cross-thread summary guard records refusal immediately without draining the other
+thread's pending tail. Multi-thread journaling remains unsupported; R7 does not change that policy.
+Performance profiles are copied into new run directories with source/copy hashes.
+
 # Headless host: run contract
 
 ## R6 mandatory diplomacy during end_turn

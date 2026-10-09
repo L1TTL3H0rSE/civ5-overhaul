@@ -1,0 +1,21 @@
+diff --git a/host/r1_journal.cpp b/host/r1_journal.cpp
+index 16eebec..70bbf64 100644
+--- a/host/r1_journal.cpp
++++ b/host/r1_journal.cpp
+@@ -50 +50,3 @@ struct Summary {
+-    Summary() : calls(0), orderHash(14695981039346656037ULL) {}
++    std::string lastSymbol;
++    unsigned __int64* lastCount;
++    Summary() : calls(0), orderHash(14695981039346656037ULL), lastCount(NULL) {}
+@@ -65 +67,2 @@ static void flush_summary(Summary& summary) {
+-    summary.counts.clear(); summary.calls = 0; summary.orderHash = 14695981039346656037ULL;
++    summary.counts.clear(); summary.lastCount = NULL;
++    summary.calls = 0; summary.orderHash = 14695981039346656037ULL;
+@@ -85 +88,6 @@ static void record_impl(const char* event, const char* symbol, const char* args)
+-        ++summary->counts[symbol]; ++summary->calls;
++        // Scalar serialization repeats one symbol millions of times between other calls.
++        if (!summary->lastCount || summary->lastSymbol != symbol) {
++            summary->lastSymbol = symbol;
++            summary->lastCount = &summary->counts[summary->lastSymbol];
++        }
++        ++*summary->lastCount; ++summary->calls;

@@ -4,6 +4,7 @@
 #include <cstring>
 #include <map>
 #include "r1_journal.h"
+#include "perf.h"
 
 std::string r1_quote(const char* text) {
     if (!text) return "null";
@@ -18,19 +19,29 @@ std::string r1_quote(const char* text) {
 }
 
 static void write_record(const char* event, const char* symbol, const char* args) {
-    char path[32768];
-    DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);
-    if (!n) return; // --db-read is a separate database-only control.
-    if (n >= sizeof path) TerminateProcess(GetCurrentProcess(), 74);
-    HANDLE file = CreateFileA(path, FILE_APPEND_DATA, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (file == INVALID_HANDLE_VALUE) TerminateProcess(GetCurrentProcess(), 74);
+    static int persistent = -1;
+    static HANDLE kept = INVALID_HANDLE_VALUE;
+    if (persistent < 0) {
+        char value[2];
+        persistent = GetEnvironmentVariableA("CIV5_R1_JOURNAL_PERSISTENT", value, 2) == 1 && value[0] == '1';
+    }
+    HANDLE file = kept;
+    if (file == INVALID_HANDLE_VALUE) {
+        char path[32768];
+        DWORD n = GetEnvironmentVariableA("CIV5_R1_JOURNAL", path, sizeof path);
+        if (!n) return; // --db-read is a separate database-only control.
+        if (n >= sizeof path) TerminateProcess(GetCurrentProcess(), 74);
+        file = CreateFileA(path, FILE_APPEND_DATA, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+        if (file == INVALID_HANDLE_VALUE) TerminateProcess(GetCurrentProcess(), 74);
+        if (persistent) kept = file; // Opt-in fixed destination; Windows closes the handle on process exit.
+    }
     char line[65536];
     // Symbols are C++ names supplied by the build, never caller-controlled JSON.
     int length = _snprintf(line, sizeof line, "{\"event\":\"%s\",\"symbol\":\"%s\",\"args\":%s}\n", event, symbol, args);
     DWORD wrote = 0;
     if (length < 0 || !WriteFile(file, line, length, &wrote, NULL) || wrote != (DWORD)length || (!strcmp(event, "unsupported") && !FlushFileBuffers(file)))
         TerminateProcess(GetCurrentProcess(), 74);
-    CloseHandle(file);
+    if (!persistent) CloseHandle(file);
 }
 
 struct Summary {
@@ -55,7 +66,7 @@ static void flush_summary(Summary& summary) {
 }
 
 // Exported by the host: host and VP must flush the same pending calls before any refusal.
-extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
+static void record_impl(const char* event, const char* symbol, const char* args) {
     char mode[2];
     bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && (mode[0] == '1' || mode[0] == '2');
     if (!compact) { write_record(event, symbol, args); return; }
@@ -81,6 +92,32 @@ extern "C" void r1_record(const char* event, const char* symbol, const char* arg
         flush_summary(*summary);
         write_record(event, symbol, args);
     }
+}
+
+static double journalSeconds[5] = {};
+static unsigned __int64 journalCalls[5] = {};
+void r1_perf_reset() {
+    memset(journalSeconds, 0, sizeof journalSeconds);
+    memset(journalCalls, 0, sizeof journalCalls);
+}
+std::string r1_perf_json() {
+    const char* names[] = {"database", "lua", "localization", "fireworks", "other"};
+    std::string result = "{";
+    for (int i = 0; i < 5; ++i) {
+        char row[160];
+        sprintf(row, "%s\"%s\":{\"seconds\":%.9f,\"calls\":%I64u}", i ? "," : "", names[i], journalSeconds[i], journalCalls[i]);
+        result += row;
+    }
+    return result + "}";
+}
+extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
+    if (!perfEnabled()) { record_impl(event, symbol, args); return; }
+    int group = !strncmp(symbol, "Database::", 10) ? 0 : !strncmp(symbol, "FLua::", 6) ? 1 :
+        !strncmp(symbol, "Localization::", 14) ? 2 : symbol[0] == 'F' ? 3 : 4;
+    double started = perfNow();
+    record_impl(event, symbol, args);
+    journalSeconds[group] += perfNow() - started;
+    ++journalCalls[group];
 }
 
 static void record(const char* event, const char* symbol, const char* args) {

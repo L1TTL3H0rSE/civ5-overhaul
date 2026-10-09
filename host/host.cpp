@@ -985,6 +985,9 @@ struct ById { template <class T> bool operator()(T* a, T* b) const { return a->G
 static lua_State* g_snapshotLua = NULL;
 static Database::Connection* g_snapshotDb = NULL;
 #include "observation.h"
+#include "perf.h"
+static double perfSerialization = 0, perfProjection = 0, perfSnapshotIO = 0, perfEngine = 0;
+static int stateHashEvery = 1;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
@@ -993,9 +996,15 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     ICvMap1* map = ctx->GetMap();
     std::string j = "{\"version\": 2, \"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
     j += ", \"active_player\": " + num(game->GetActivePlayer());
-    StateHashes sh = stateHash(ctx, name);                 // the DLL's own serialization (VP's RNG state is in the game block)
-    j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
-    j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"},\n \"players\": [";
+    double perfStarted = perfEnabled() ? perfNow() : 0;
+    if (stateHashEvery == 1 || game->GetGameTurn() % stateHashEvery == 0 || !strcmp(name, "initial") || !strcmp(name, "final")) {
+        StateHashes sh = stateHash(ctx, name);             // the DLL's own serialization
+        j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
+        j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"}";
+        if (perfEnabled()) perfSerialization += perfNow() - perfStarted;
+    } else j += ",\n \"state_hash\": null,\n \"volatile\": {}";
+    perfStarted = perfEnabled() ? perfNow() : 0;
+    j += ",\n \"players\": [";
     bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
@@ -1031,11 +1040,14 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     j += ",\n \"diagnostics\": " + diagnostics(ctx, g_snapshotLua, g_snapshotDb);
     j += ",\n \"excluded\": [\"religion\", \"policies\", \"deals\", \"notifications\", \"espionage\", \"replay\", \"tactical AI state\", \"city yields and production beyond current human selection\"]}\n";
     std::string file = std::string("snap_") + name + ".json";
+    if (perfEnabled()) perfProjection += perfNow() - perfStarted;
+    perfStarted = perfEnabled() ? perfNow() : 0;
     FILE* f = fopen((std::string(g.arg("out")) + "\\" + file).c_str(), "wb");
     if (!f) return false;
     size_t wrote = fwrite(j.data(), 1, j.size(), f);
     int closed = fclose(f);
     if (wrote != j.size() || closed) return false;
+    if (perfEnabled()) perfSnapshotIO += perfNow() - perfStarted;
     g.snapshots.push_back(file);
     return writePlayerObservations(ctx, g_snapshotLua, g_snapshotDb, name);
 }
@@ -1228,6 +1240,16 @@ static bool playAITurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
 static bool bigSample(ICvGameContext1* ctx, int turn, DWORD elapsed, std::string& err) {
     std::string name = "turn_" + num(turn);
     if (!snapshot(ctx, name.c_str())) { err = "R4 checkpoint write failed"; return false; }
+#ifdef CIV5_HOST_X64
+    if (perfEnabled()) {
+        FILE* f = fopen((std::string(g.arg("out")) + "\\perf.jsonl").c_str(), "ab");
+        if (!f) { err = "cannot open performance measurements"; return false; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"engine_s\":%.9f,\"state_hash_s\":%.9f,\"projection_s\":%.9f,\"snapshot_io_s\":%.9f,\"journals\":%s}\n",
+            turn, perfEngine, perfSerialization, perfProjection, perfSnapshotIO, r1_perf_json().c_str());
+        int closed = fclose(f);
+        if (wrote < 0 || closed) { err = "cannot write performance measurements"; return false; }
+    }
+#endif
     // The stand samples the paused process at every boundary, then acknowledges; sampling is outside simulation time.
     printf("R4_SAMPLE %d %lu %s\n", turn, elapsed, name.c_str());
     if (!strcmp(g.arg("turn-ack"), "stdio")) {
@@ -1248,7 +1270,7 @@ static int runHost(int argc, char** argv) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
-        bool known = key == "profile" || key == "turn-ack" || key == "mods";
+        bool known = key == "profile" || key == "turn-ack" || key == "mods" || key == "state-hash-every";
 #ifdef CIV5_HOST_X64
         known |= key == "fixture" || key == "save-out";
 #endif
@@ -1318,6 +1340,12 @@ static int runHost(int argc, char** argv) {
     int turns = 0;
     std::istringstream turnInput(g.arg("turns", "0"));
     if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
+    const char* hashEvery = g.arg("state-hash-every", "1");
+    std::istringstream hashInput(hashEvery);
+    if (!*hashEvery || strspn(hashEvery, "0123456789") != strlen(hashEvery) || !(hashInput >> stateHashEvery) || stateHashEvery < 1)
+        return usage("state-hash-every must be a positive integer");
+    if (stateHashEvery != 1 && (*g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+        return usage("sparse state hashes require batch without actions or player observations");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
     bool big = !strcmp(g.arg("profile"), "big-43");
     if (g.args.count("profile") && (!big || (mode != "new" && mode != "load") || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
@@ -1483,8 +1511,13 @@ static int runHost(int argc, char** argv) {
     int completedAITurn = -1;
     for (int t = 0; go && mode != "init" && t < turns; ++t) {
         stageBegin("turn");
+#ifdef CIV5_HOST_X64
+        if (perfEnabled()) { perfSerialization = perfProjection = perfSnapshotIO = 0; r1_perf_reset(); }
+#endif
         DWORD started = GetTickCount();
+        double perfStarted = perfEnabled() ? perfNow() : 0;
         bool played = big ? playAITurn(ctx, engine, err) : activateHuman(ctx, engine, err) && playTurn(ctx, engine, err);
+        if (perfEnabled()) perfEngine = perfNow() - perfStarted;
         DWORD elapsed = GetTickCount() - started;
         if (played && big) played = bigSample(ctx, ctx->GetGame()->GetGameTurn(), elapsed, err);
         if (played && big) completedAITurn = ctx->GetGame()->GetGameTurn();
