@@ -1,4 +1,6 @@
 # Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
+
+**B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки
 через `host/build_x64.py`, шесть существующих VP-патчей reverse-check PASS; toolchain и Lua cache
 использованы без скачиваний. Native unittest PASS: 3 хода реального B1 + malformed/out-of-choices,
 HTTP 429, настоящий отказ `move destination not applicable`, byte-exact replay и budget stop.
@@ -94,8 +96,6 @@ Stopped at the reserved manual execution deadline (03:15:32 UTC), within the thr
 соседнего `civ5-p2-rust`; tracked дерево осталось чистым, дальнейших сборок с этим CARGO_HOME нет.
 Evidence: `stand/evidence/r2-x64-play.json`, верх `host/REPORT.md`; это self-check, не независимая приёмка.
 
-# Handoff, 2026-10-09 (V1 и R3 слиты; R1 итерация 4; DLL V1 ждёт установки)
-
 **V1, 9 октября — DONE, `codex/V1`.** Разобраны 149 кандидатов: 115 без явной инициализации,
 18 хвостов массивов, 16 несериализуемых предупреждений; 10 исправлены, 135 категория 4,
 четыре сетевых/replay-поля категория 5 с отдельными следующими пробами. Аудит: 141 класс,
@@ -146,7 +146,7 @@ Host/VP/Rust, фикстуры и пины не менялись; перед к�
 Доказательства и полные SHA — `stand/evidence/b1-bench.json`, ограничения — `stand/bench/README.md`, верх
 `host/REPORT.md`. Политика отказа: завершить эпизод, без повторов/случайного автодействия. Живой LLM не запускался.
 
-# Handoff, 2026-10-09 (R1 iteration 4: локальная, DONE)
+## История: handoff 2026-10-09 (R1 iteration 4: локальная, DONE)
 
 **R1, итерация 4 — DONE до DoGameStarted; локально codex/R1, код b7e08f1, VP 91fe5e6.** Реальный x86 Database-пробник установил контракт отсутствующего именованного столбца: numeric=0, bool=false, text=NULL, GetValue(int&) пишет 0; геттеры ставят error 25, HasColumn=false/ColumnPosition=-1 не меняют ошибку. Имена чувствительны к регистру, Step/Reset не ломаются; 56 случаев / 566 шагов x86/x64 совпали. Адаптер сохраняет каждый missing-column marker; удалены недоказанное folding и лишний VP guard TradeRouteInvulnerable. Также измерены named Localization references, Count и integer SelectAt; реализованы реальные Analyze/memory stats, FLua references/protected calls и aligned allocation. Общие Lua DLL и /MD CRT устранили воспроизведённые межмодульные аварии; x64 IAT больше не обрезает адрес callback. Два свежих финальных процесса: exit 0, DoGameStarted, побайтно одинаковые summary-журналы (65,720 записей, 3,625,768 событий, SHA256 f11c34a7891cc996563857a05bf29235cc9ee689df69a721f05594699b55909a). Следующего unsupported на пути R1 нет; 223 оставшихся символов сохраняют abort-only поведение. Шесть native-проверок и финальный --db-read PASS; 672137 consumer и 1489075 host x86-токенов совпали с baseline. Семь VP hunks с причинами, reverse-check PASS. Игра/x86-движок/Rust не запускались; x86 были только библиотечные пробы. Защищённые входы и другие worktree не менялись, main — только заказанный ignored impl-status.md. Evidence/все отказы и аварии — верх host/REPORT.md и stand/evidence/r1-x64-init.json. Без push/merge. Следующая веха — отдельный R2: настоящий ход и импорт сейва; сейчас они не проверены.
 
@@ -179,7 +179,8 @@ Host/VP/Rust, фикстуры и пины не менялись; перед к�
   `CvPlot::m_iFreeMoveAcross`, `CvPlayer::m_iTotalArtsyAid`, три флага `CvPlayerTraits`, `CvPlayerCulture`
   opinion/ideology ×3, два поля уведомлений), 135 — категория 4 с причинами, 4 — категория 5. С DLL V1 все 8 сценариев
   × 3 процесса повторяемы по сырым `state_hash.map` **и** `players`; полный `test_real` PASS. DLL:
-  `C:\Dev\_Personal\_Mods\civ5-v1\host\out1\CvGameCore_Expansion2.dll` (`08310d63…`), дерево `civ5-vp-v1`,
+  `C:\Dev\_Personal\_Mods\civ5-v1\host\out
+1\CvGameCore_Expansion2.dll` (`08310d63…`), дерево `civ5-vp-v1`,
   PR-текст `mods/upstream/vp_state_init.md`. Архив аудита — `host/work/v1-state-audit.zip` (`3adbd3e5…`, вне git).
   **Установка в игру — по явному слову владельца** (§0 п.8): одной заменой вместо plot-init.
 - **R1 (x64-ядро)** — итерация 4 идёт (`codex/R1`, не слита): инициализация прошла `CvGlobals::Init`, здания,
