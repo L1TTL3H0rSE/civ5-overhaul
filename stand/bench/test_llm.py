@@ -184,13 +184,14 @@ class B2Tests(unittest.TestCase):
         self.assertTrue(bodies[0]['messages'][0]['content'].startswith(expected_view))
         for body in bodies:
             self.assertLessEqual(len(body['messages']), 7)
-            self.assertEqual(body['cache_control'], dict(type='ephemeral'))
+            self.assertNotIn('cache_control', body)
+            self.assertEqual(body['system'][-1]['cache_control'], dict(type='ephemeral'))
             self.assertEqual(body['output_config']['effort'], 'medium')
             self.assertEqual(body['output_config']['format']['type'], 'json_schema')
             self.assertEqual(body['output_config']['format']['schema'], llm.command_schema())
             self.assertEqual(body['max_tokens'], 2048)
             self.assertNotIn('temperature', body)
-            self.assertEqual(body['system'], llm.system_prompt())
+            self.assertEqual(body['system'], llm.system_blocks())
         with patch.object(llm, 'call_http', side_effect=AssertionError('network during replay')), \
                 patch.object(llm, 'read_key', side_effect=AssertionError('key read during replay')):
             code, replay, repeated, requests = self.run_fake('replay', replay=out)
@@ -214,6 +215,23 @@ class B2Tests(unittest.TestCase):
         _, replay, result, _ = self.run_fake('budget-replay', max_usd='0.00001', replay=out)
         self.assertEqual(result['end_reason'], 'budget')
         self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
+
+    def test_static_cache_prefix_bytes_and_input_billing(self):
+        _, _, result, requests = self.run_fake('cache', [(200, message(response()))] * 3)
+        bodies = [json.loads(raw) for path, raw in requests if path == '/v1/messages']
+        self.assertEqual(len({llm.encoded(b['system']) for b in bodies}), 1)
+        self.assertEqual(len({llm.encoded(b['messages']) for b in bodies}), 3)
+        for body in bodies:
+            self.assertNotIn('tools', body)
+            self.assertNotIn('cache_control', body)
+            self.assertEqual(body['system'], llm.system_blocks())
+            self.assertNotIn('cache_control', json.dumps(body['messages']))
+        billing = result['input_billing']
+        self.assertEqual([billing[k]['tokens'] for k in ('plain', 'cache_write', 'cache_read')], [3000, 600, 900])
+        self.assertAlmostEqual(billing['cache_write']['token_share'], 200 / 1500)
+        self.assertAlmostEqual(billing['cache_read']['usd_share'], .003 / .128)
+        self.assertAlmostEqual(sum(b['usd_share'] for b in billing.values()), 1)
+        self.assertEqual(llm.input_billing(dict.fromkeys(llm.TOKEN_KEYS, 0), llm.prices()['models']['claude-haiku-5-5'])['plain']['token_share'], 0)
 
     def test_budget_after_paid_responses_includes_invalid_usage(self):
         reserve = llm.cost(dict(input_tokens=0, cache_creation_input_tokens=1500, cache_read_input_tokens=0,

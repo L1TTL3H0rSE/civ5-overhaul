@@ -23,7 +23,7 @@ def text_size(text):
 
 def prompt_size(raw):
     body = json.loads(raw)
-    parts = [text_size(body['system']), *(text_size(m['content']) for m in body['messages'])]
+    parts = [*(text_size(b['text']) for b in body['system']), *(text_size(m['content']) for m in body['messages'])]
     return {key: sum(part[key] for part in parts) for key in parts[0]}
 
 
@@ -78,7 +78,7 @@ def main():
             view = render(obs, select_default(obs), Names())
             body = json.loads(raw)
             assert body['messages'][-1]['content'].startswith(view + '\nPrevious command result: ')
-            assert body['system'] == llm.system_prompt()
+            assert body['system'] == llm.system_blocks()
             assert len(body['messages']) <= 2 * llm.HISTORY - 1
             text = json.dumps(dict(command=row['agent_response']['command'],
                                    why=(row['agent_response']['reason'] or 'B1 deterministic command')[:200]))

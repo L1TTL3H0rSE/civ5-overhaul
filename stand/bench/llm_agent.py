@@ -45,6 +45,16 @@ def usd(value):
     return format(value, '.12f')
 
 
+def input_billing(usage, rates):
+    buckets = dict(plain='input_tokens', cache_write='cache_creation_input_tokens', cache_read='cache_read_input_tokens')
+    tokens = sum(usage[k] for k in buckets.values())
+    charges = {name: Decimal(usage[k]) * Decimal(str(rates[k])) / 1000000 for name, k in buckets.items()}
+    total = sum(charges.values())
+    return {name: dict(tokens=usage[k], token_share=usage[k] / tokens if tokens else 0,
+                       usd=usd(charges[name]), usd_share=float(charges[name] / total) if total else 0)
+            for name, k in buckets.items()}
+
+
 def api_base(value):
     url = urllib.parse.urlsplit(value)
     if (url.username or url.password or url.query or url.fragment or url.path not in ('', '/')
@@ -190,6 +200,10 @@ def command_schema():
                 required=['command', 'why'], additionalProperties=False)
 
 
+def system_blocks():
+    return [dict(type='text', text=system_prompt(), cache_control=dict(type='ephemeral'))]
+
+
 def reject_constant(_):
     raise ValueError('non-finite JSON number')
 
@@ -285,7 +299,7 @@ class Session:
         self.out, self.replay, self.base = Path(out), Path(replay).resolve() if replay else None, api_base(base)
         self.model, self.effort, self.rates = model, effort, table['models'][model]
         self.key = None if replay else read_key(os.environ, env_file or HERE.parents[1] / '.env')
-        self.config = dict(version=1, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY,
+        self.config = dict(version=2, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY,
             max_tokens=MAX_TOKENS, max_prompt_tokens=table['max_prompt_tokens'], prices=self.rates,
             turns=turns, commands_per_turn=commands_per_turn, system_sha256=digest(system_prompt().encode()))
         self.expected = []
@@ -363,8 +377,7 @@ class Session:
                 current += '\nValidation error: ' + error + '\nReturn one corrected JSON object.'
             user = dict(role='user', content=current)
             messages = [m for pair in self.history[-(HISTORY - 1):] for m in pair] + [user]
-            body = dict(model=self.model, max_tokens=MAX_TOKENS, system=system_prompt(), messages=messages,
-                        cache_control=dict(type='ephemeral'))
+            body = dict(model=self.model, max_tokens=MAX_TOKENS, system=system_blocks(), messages=messages)
             # Structured output: the API guarantees the JSON shape; choices/legality are still validated locally.
             body['output_config'] = dict(format=dict(type='json_schema', schema=command_schema()))
             if self.effort is not None:
@@ -459,6 +472,7 @@ class Session:
     def summary(self, obs):
         return dict(model=self.model, effort=self.effort, steps=self.steps, invalid=self.invalid,
             refusals=self.refusals, total_usd=usd(self.total), usage_tokens=self.usage,
+            input_billing=input_billing(self.usage, self.rates),
             usage_complete=self.usage_complete,
             mean_latency_seconds=round(sum(self.latencies) / len(self.latencies), 6) if self.latencies else 0,
             max_latency_seconds=max(self.latencies, default=0), final_score=score(obs) if obs is not None else None)
