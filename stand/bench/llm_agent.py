@@ -23,6 +23,28 @@ TOKEN_KEYS = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_t
 MAX_TOKENS = 2048
 MAX_FILE = 1024 * 1024
 HISTORY = 4
+PROMPT_VERSION = 'b3-v3'
+CACHE_MODE = 'system-explicit-ephemeral-5m'
+OPERATING_KEYS = ('response_format_version', 'effort', 'max_tokens', 'cache_mode', 'prompt_version',
+                  'system_sha256', 'history_steps')
+
+# Prefixes describe harness/runtime reasons, never provider prose. Unknown reasons stay unclassified.
+REASON_PREFIXES = {
+    'model': ('no JSON object', 'Expecting ', 'Unterminated ', 'Invalid ', 'duplicate key:',
+              'non-finite JSON', 'structured output refusal', 'expected command', 'why must', 'plan must', 'command must',
+              'unknown command', 'command params', 'wrong parameter', 'non-unit commands',
+              'unit must', 'target outside map', 'session move requires an adjacent',
+              'attack requires a currently visible identified enemy', 'promotion outside supported schema', 'same refused command',
+              'observed unit has no movement', 'observed founding unit is not',
+              'observed move has no position effect', 'observed own unit is missing'),
+    'boundary': ('runtime action failed', 'host error', 'host exit', 'unsupported action',
+                 'unsupported engine call', 'event choice', 'legal promotion list missing'),
+    'choice': ('tech outside', 'branch outside', 'policy outside', 'production outside', 'project outside',
+               'process outside', 'promotion outside that unit', 'promotion absent from real legal list',
+               'promotion not applicable', 'research not applicable', 'production not applicable',
+               'policy not applicable', 'policy branch not applicable', 'research/production/policy branch command not applicable'),
+    'mandatory': ('mandatory:', 'end_turn is not applicable', 'explicit end_turn was cancelled'),
+}
 
 
 def encoded(value):
@@ -43,6 +65,16 @@ def cost(usage, rates):
 
 def usd(value):
     return format(value, '.12f')
+
+
+def input_billing(usage, rates):
+    buckets = dict(plain='input_tokens', cache_write='cache_creation_input_tokens', cache_read='cache_read_input_tokens')
+    tokens = sum(usage[k] for k in buckets.values())
+    charges = {name: Decimal(usage[k]) * Decimal(str(rates[k])) / 1000000 for name, k in buckets.items()}
+    total = sum(charges.values())
+    return {name: dict(tokens=usage[k], token_share=usage[k] / tokens if tokens else 0,
+                       usd=usd(charges[name]), usd_share=float(charges[name] / total) if total else 0)
+            for name, k in buckets.items()}
 
 
 def api_base(value):
@@ -78,14 +110,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def http_exchange(base, endpoint, body, key):
+def http_exchange(base, endpoint, body, key, *, retry=True):
     """At most five tries, no redirects, proxy environment or raw exception strings."""
     if endpoint not in ('/v1/messages', '/v1/messages/count_tokens'):
         raise ValueError('unsupported endpoint')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     attempts = []
     started = time.perf_counter()
-    for attempt in range(5):
+    tries = 5 if retry else 1
+    for attempt in range(tries):
         request = urllib.request.Request(api_base(base) + endpoint, data=body, method='POST', headers={
             'Content-Type': 'application/json', 'anthropic-version': '2023-06-01', 'x-api-key': key})
         try:
@@ -112,12 +145,12 @@ def http_exchange(base, endpoint, body, key):
         except OSError:
             # Transient network failure (DNS flap, reset, timeout): retry like an overloaded server.
             attempts.append(dict(status=None, body=None))
-            if attempt == 4:
+            if attempt == tries - 1:
                 break
             time.sleep(2 ** attempt)
             continue
         attempts.append(dict(status=status, body=text))
-        if status not in (429, 529) or attempt == 4:
+        if status not in (429, 529) or attempt == tries - 1:
             break
         time.sleep(2 ** attempt)
     return dict(attempts=attempts, latency_seconds=round(time.perf_counter() - started, 6))
@@ -131,18 +164,19 @@ def worker():
         body = sys.stdin.buffer.read(MAX_FILE + 1)
         if len(body) > MAX_FILE or key.encode() in body:
             raise ValueError('unsafe request')
-        result = http_exchange(base, endpoint, body, key)
+        result = http_exchange(base, endpoint, body, key, retry=sys.argv[1] != '--http-once')
     except Exception:
         result = dict(attempts=[dict(status=None, body=None)], latency_seconds=0.0)
     sys.stdout.buffer.write(encoded(result) + b'\n')
 
 
-def call_http(base, endpoint, body, key):
+def call_http(base, endpoint, body, key, *, retry=True):
     env = {k: v for k, v in os.environ.items() if k.upper() in ('SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP')}
     env['CLAUDE_API_KEY'] = key
     with tempfile.TemporaryDirectory(prefix='civ5-b2-agent-') as cwd:
         try:
-            completed = subprocess.run([sys.executable, '-I', str(HERE / 'llm_agent.py'), '--http', base, endpoint],
+            completed = subprocess.run([sys.executable, '-I', str(HERE / 'llm_agent.py'),
+                '--http' if retry else '--http-once', base, endpoint],
                 input=body, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd, env=env, timeout=330)
         except (OSError, subprocess.TimeoutExpired):
             raise ValueError('isolated HTTP worker failed') from None
@@ -172,7 +206,8 @@ def system_prompt():
         '2 production, 3 or 8 a unit with moves left needs an order (move or skip), 7 stacked units must separate, '
         '9 promotion, 6 free tech, 11 free policy; otherwise resolve the listed choices. '
         'Answer with one command object and a short "why" (at most 200 characters; the output format is '
-        'enforced by the API). Command meanings (literal -1 for non-unit commands):\n' +
+        'enforced by the API). You may add "plan", a note to yourself of at most 300 characters, '
+        'which will be shown after the next observation. Command meanings (literal -1 for non-unit commands):\n' +
         json.dumps(agent.COMMANDS, sort_keys=True))
 
 
@@ -186,8 +221,19 @@ def command_schema():
             params=dict(type='object', properties={k: param(v) for k, v in c['params'].items()},
                         required=sorted(c['params']), additionalProperties=False)),
         required=['type', 'unit', 'params'], additionalProperties=False) for c in agent.COMMANDS]
-    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'}),
+    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'},
+                plan={'type': 'string', 'description': 'Optional note for the next step, at most 300 characters.'}),
                 required=['command', 'why'], additionalProperties=False)
+
+
+def system_blocks():
+    return [dict(type='text', text=system_prompt(), cache_control=dict(type='ephemeral'))]
+
+
+def operating_point(config):
+    if config.get('version') != 2 or not all(k in config for k in OPERATING_KEYS):
+        raise ValueError('B3 config version 2 required; old live episodes are not comparable/replayable')
+    return {key: config[key] for key in OPERATING_KEYS}
 
 
 def reject_constant(_):
@@ -208,10 +254,13 @@ def extract_json(text):
 def parse_response(text, obs):
     from . import agent
     value = extract_json(text)
-    if not isinstance(value, dict) or set(value) != {'command', 'why'}:
-        raise ValueError('expected exactly command and why')
+    if not isinstance(value, dict) or not {'command', 'why'} <= value.keys() or value.keys() - {'command', 'why', 'plan'}:
+        raise ValueError('expected command, why and optional plan')
     if not isinstance(value['why'], str) or len(value['why']) > 200:
         raise ValueError('why must be text of at most 200 characters')
+    if not isinstance(value.get('plan', ''), str):
+        raise ValueError('plan must be text')
+    value['plan'] = value.get('plan', '')[:300]
     command = value['command']
     if not isinstance(command, dict) or set(command) != {'type', 'unit', 'params'}:
         raise ValueError('command must contain exactly type, unit, params')
@@ -250,7 +299,9 @@ def parse_response(text, obs):
             raise ValueError(f'{kind} outside current own city choices')
     if kind == 'promotion':
         legal = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == command['unit']), None)
-        if legal is not None and params['promotion'] not in legal:
+        if legal is None:
+            raise ValueError('legal promotion list missing')
+        if params['promotion'] not in legal:
             raise ValueError('promotion outside that unit\'s legal list')
     if kind in ('attack', 'ranged_attack') and not any(
             (u['owner'], u['id'], u['x'], u['y']) ==
@@ -262,6 +313,10 @@ def parse_response(text, obs):
         raise ValueError('promotion outside supported schema')
     if kind in ('move', 'attack', 'ranged_attack') and not (0 <= params['x'] < obs['map']['width'] and 0 <= params['y'] < obs['map']['height']):
         raise ValueError('target outside map')
+    if kind in ('move', 'attack'):
+        unit = next(u for u in obs['own']['units'] if u['id'] == command['unit'])
+        if not agent.adjacent(unit, params):
+            raise ValueError('session move requires an adjacent destination')
     if kind == 'end_turn' and agent.mandatory(obs):
         raise ValueError('mandatory: ' + '; '.join(agent.mandatory(obs)))
     return value
@@ -273,9 +328,115 @@ def score(obs):
         known_techs=len(obs['own']['economy']['players'][0]['known_techs']), own_units=len(obs['own']['units']))
 
 
+def render_observation(obs):
+    from . import agent
+    from stand.play.view import Names, render, select_default
+    agent.request_bytes(obs)
+    return render(obs, select_default(obs), Names())
+
+
+def choice_context(obs, command):
+    """Return offered options, chosen value and whether this choice is mandatory."""
+    kind, params = command['type'], command['params']
+    choices, required = obs['choices'], obs['mandatory']
+    if kind == 'research':
+        return choices['research'], params.get('tech'), required['research'] or required['blocking_type'] == 6
+    if kind in ('policy', 'policy_branch'):
+        return choices['policies'] + choices['policy_branches'], params.get('policy', params.get('branch')), required['policy']
+    if kind in ('production', 'train', 'project', 'process'):
+        city = next((c for c in obs['own']['cities'] if (c['x'], c['y']) == (params.get('x'), params.get('y'))), None)
+        options = next((c for c in choices['production'] if city and c['city'] == city['id']), {})
+        return ([v for field in ('buildings', 'units', 'projects', 'processes') for v in options.get(field, [])],
+                next(iter(v for k, v in params.items() if k not in ('x', 'y')), None),
+                bool(city and city['id'] in required['production']))
+    if kind in ('promotion', 'promote'):
+        unit = next((u for u in obs['own']['units'] if u['id'] == command['unit']), None)
+        options = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == command['unit']), [])
+        return options, params.get('promotion'), bool(unit and unit['promotion_ready'] and required['blocking_type'] == 9)
+    return [], None, False
+
+
+def mandatory_gap(obs):
+    required = obs['mandatory']
+    if required['blocking_type'] not in (-1, 0, 1, 2, 3, 7, 8, 9, 11):
+        return True  # Includes event 26 and unsupported free-tech/diplomacy/congress choices.
+    commands = [dict(type=k, unit=-1, params={}) for k in ('research', 'policy')]
+    commands += [dict(type='production', unit=-1, params=dict(x=c['x'], y=c['y'])) for c in obs['own']['cities']]
+    commands += [dict(type='promotion', unit=u['id'], params={}) for u in obs['own']['units']]
+    return any(required and not options for options, _, required in (choice_context(obs, c) for c in commands))
+
+
+def refusal_class(reason, status, obs, command):
+    if status == 'error' or reason.startswith(REASON_PREFIXES['boundary']):
+        return 'boundary'
+    if reason.startswith(REASON_PREFIXES['model']):
+        return 'model'
+    if reason.startswith(REASON_PREFIXES['mandatory']):
+        return 'boundary' if mandatory_gap(obs) else 'model'
+    if reason.startswith(REASON_PREFIXES['choice']) and isinstance(command, dict):
+        options, chosen, required = choice_context(obs, command)
+        if required and not options or status == 'rejected' and chosen in options:
+            return 'boundary'
+        return 'model'
+    return None
+
+
+def refusal_summary(out):
+    counts = dict(model=0, boundary=0, unclassified=0)
+    reasons = {key: {} for key in counts}
+    for line in (Path(out) / 'steps.jsonl').read_bytes().splitlines():
+        row = json.loads(line)
+        ack = row.get('host_result') or {}
+        if ack.get('status') in ('invalid', 'rejected', 'error'):
+            category = row.get('refusal_class') or 'unclassified'
+            counts[category] += 1
+            reason = ack['error']
+            reasons[category][reason] = reasons[category].get(reason, 0) + 1
+    return dict(refusal_classes=counts, refusal_reasons=reasons)
+
+
+def loop_metrics(out):
+    """Descriptive command repetition, measured offline from the decision journal."""
+    counts = {name: dict(count=0, opportunities=0) for name in
+              ('identical_unit_commands', 'unit_back_and_forth', 'repeated_refused_commands')}
+    units, moves, refused = {}, {}, set()
+    for line in (Path(out) / 'steps.jsonl').read_bytes().splitlines():
+        row = json.loads(line)
+        command = row.get('parsed_command')
+        if not isinstance(command, dict) or set(command) != {'type', 'unit', 'params'}:
+            continue
+        unit = command['unit']
+        if type(unit) is not int or not isinstance(command['type'], str) or not isinstance(command['params'], dict):
+            continue
+        key = encoded(command)
+        status = (row.get('host_result') or {}).get('status')
+        if unit >= 0:
+            metric = counts['identical_unit_commands']
+            if unit in units:
+                metric['opportunities'] += 1
+                metric['count'] += units[unit] == key
+            units[unit] = key
+            before, after = row.get('unit_position'), row.get('next_unit_position')
+            if command['type'] == 'move' and status == 'ok' and before is not None and after is not None and before != after:
+                metric = counts['unit_back_and_forth']
+                metric['opportunities'] += 1
+                previous = moves.get(unit)
+                if previous and row['step'] - previous[0] <= 3 and before == previous[2] and after == previous[1]:
+                    metric['count'] += 1
+                moves[unit] = (row['step'], before, after)
+        if status in ('invalid', 'rejected'):
+            metric = counts['repeated_refused_commands']
+            metric['opportunities'] += 1
+            metric['count'] += key in refused
+            refused.add(key)
+    for metric in counts.values():
+        metric['share'] = metric['count'] / metric['opportunities'] if metric['opportunities'] else None
+    return counts
+
+
 class Session:
     def __init__(self, out, *, model, effort=None, max_usd='2', env_file=None,
-                 base=API_BASE, replay=None, turns=30, commands_per_turn=12):
+                 base=API_BASE, replay=None, turns=30, commands_per_turn=12, preflight=False):
         table = prices()
         if model not in table['models'] or effort is not None and effort not in EFFORTS:
             raise ValueError('unsupported model or effort')
@@ -284,9 +445,11 @@ class Session:
             raise ValueError('--max-usd must be finite and nonnegative')
         self.out, self.replay, self.base = Path(out), Path(replay).resolve() if replay else None, api_base(base)
         self.model, self.effort, self.rates = model, effort, table['models'][model]
+        self.preflight = preflight
         self.key = None if replay else read_key(os.environ, env_file or HERE.parents[1] / '.env')
-        self.config = dict(version=1, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY,
+        self.config = dict(version=2, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY, preflight=preflight,
             max_tokens=MAX_TOKENS, max_prompt_tokens=table['max_prompt_tokens'], prices=self.rates,
+            response_format_version=digest(encoded(command_schema())), cache_mode=CACHE_MODE, prompt_version=PROMPT_VERSION,
             turns=turns, commands_per_turn=commands_per_turn, system_sha256=digest(system_prompt().encode()))
         self.expected = []
         if self.replay:
@@ -296,6 +459,7 @@ class Session:
         (self.out / 'llm').mkdir()
         self.save('llm/config.json', encoded(self.config))
         self.history, self.previous, self.refused = [], None, set()
+        self.plan = ''
         self.total = Decimal(0)
         self.usage = dict.fromkeys(TOKEN_KEYS, 0)
         self.usage_complete = True
@@ -325,7 +489,7 @@ class Session:
         else:
             try:
                 endpoint = '/v1/messages' + ('/count_tokens' if label == 'count' else '')
-                record = call_http(self.base, endpoint, data, self.key)
+                record = call_http(self.base, endpoint, data, self.key, retry=not self.preflight)
             except ValueError:
                 record = dict(attempts=[dict(status=None, body=None)], latency_seconds=0.0)
         self.save(request_name, data)
@@ -339,6 +503,17 @@ class Session:
             return None, record
 
     def record(self, row):
+        ack = row.get('host_result') or {}
+        obs = json.loads((self.out / row['observation']['path']).read_bytes())
+        command = row.get('parsed_command')
+        unit = command.get('unit') if isinstance(command, dict) else None
+        def position(observation):
+            return next(([u['x'], u['y']] for u in observation['own']['units'] if type(unit) is int and u['id'] == unit), None)
+        row['unit_position'] = position(obs)
+        row['next_unit_position'] = position(json.loads((self.out / row['next_observation']['path']).read_bytes())) if row.get('next_observation') else None
+        row['refusal_class'] = None
+        if ack.get('status') in ('invalid', 'rejected', 'error'):
+            row['refusal_class'] = refusal_class(ack['error'], ack['status'], obs, row['parsed_command'])
         self.steps += 1
         line = encoded(row) + b'\n'
         self.safe(line)
@@ -348,23 +523,24 @@ class Session:
             journal.write(line)
         self.latencies.append(row['latency_seconds'])
 
-    def choose(self, obs, obs_path):
+    def choose(self, obs, obs_path, *, retry_invalid=True):
         from . import agent
-        from stand.play.view import Names, render, select_default
         # This unchanged allowlist runs before rendering or invoking the subprocess.
         payload = agent.request_bytes(obs)
         self.safe(payload)
-        view = render(obs, select_default(obs), Names())
+        view = render_observation(obs)
         error = None
-        for attempt in range(2):
+        for attempt in range(2 if retry_invalid else 1):
             index = self.steps + 1
-            current = view + '\nPrevious command result: ' + json.dumps(self.previous, sort_keys=True)
+            current = view
+            if self.plan:
+                current += '\nYour plan: ' + self.plan
+            current += '\nPrevious command result: ' + json.dumps(self.previous, sort_keys=True)
             if error:
                 current += '\nValidation error: ' + error + '\nReturn one corrected JSON object.'
             user = dict(role='user', content=current)
             messages = [m for pair in self.history[-(HISTORY - 1):] for m in pair] + [user]
-            body = dict(model=self.model, max_tokens=MAX_TOKENS, system=system_prompt(), messages=messages,
-                        cache_control=dict(type='ephemeral'))
+            body = dict(model=self.model, max_tokens=MAX_TOKENS, system=system_blocks(), messages=messages)
             # Structured output: the API guarantees the JSON shape; choices/legality are still validated locally.
             body['output_config'] = dict(format=dict(type='json_schema', schema=command_schema()))
             if self.effort is not None:
@@ -373,14 +549,14 @@ class Session:
             row = dict(step=index, turn=obs['turn'], observation=dict(path=obs_path.relative_to(self.out).as_posix(),
                 sha256=digest(obs_path.read_bytes())), agent_input_sha256=digest(payload),
                 request_body_sha256=digest(encoded(body)), request=f'llm/{index:04d}-message-request.json',
-                model_response=None, parsed_command=None, command=None, host_result=None, next_observation=None,
+                model_response=None, parsed_command=None, why=None, plan='', command=None, host_result=None, next_observation=None,
                 usage=dict.fromkeys(TOKEN_KEYS, 0), usd=usd(Decimal(0)), latency_seconds=0.0, validation_error=None)
             # Retain the exact intended body even when the preflight prevents generation.
             self.save(row['request'], encoded(body))
             self.files.add(row['request'])
             if self.replay and (self.replay / row['request']).read_bytes() != encoded(body):
                 raise ValueError(f'replay divergence: request at step {index}')
-            count, record = self.exchange(index, 'count', {k: body[k] for k in ('model', 'system', 'messages')})
+            count, record = self.exchange(index, 'count', {k: body[k] for k in ('model', 'system', 'messages', 'output_config')})
             row['latency_seconds'] = record['latency_seconds']
             end, detail = None, None
             if not isinstance(count, dict) or type(count.get('input_tokens')) is not int or count['input_tokens'] < 0:
@@ -428,11 +604,17 @@ class Session:
             self.history.append([user, dict(role='assistant', content=row['model_response'] or '(empty response)')])
             self.history = self.history[-(HISTORY - 1):]
             try:
+                if answer.get('stop_reason') == 'refusal':
+                    raise ValueError('structured output refusal')
                 parsed = extract_json(row['model_response'])
                 row['parsed_command'] = parsed.get('command') if isinstance(parsed, dict) else None
+                row['why'] = parsed.get('why') if isinstance(parsed, dict) and isinstance(parsed.get('why'), str) else None
+                row['plan'] = parsed['plan'][:300] if isinstance(parsed, dict) and isinstance(parsed.get('plan'), str) else ''
                 response = parse_response(row['model_response'], obs)
                 if (digest(payload), encoded(response['command'])) in self.refused:
                     raise ValueError('same refused command and unchanged observation')
+                self.plan = response['plan']
+                self.history[-1][1]['content'] = encoded(response).decode('utf-8')
                 return response, row, None, None
             except (ValueError, TypeError) as failure:
                 # Validation messages contain no response snippets or private state.
@@ -441,7 +623,7 @@ class Session:
                 row['host_result'] = dict(status='invalid', error=error)
                 self.invalid += 1
                 self.record(row)
-        return None, None, 'stuck', 'second invalid model response: ' + error
+        return None, None, 'stuck', ('second invalid model response: ' if retry_invalid else 'invalid model response: ') + error
 
     def disposition(self, row, ack, next_path, obs):
         from . import agent
@@ -458,7 +640,10 @@ class Session:
 
     def summary(self, obs):
         return dict(model=self.model, effort=self.effort, steps=self.steps, invalid=self.invalid,
+            operating_point=operating_point(self.config),
+            **refusal_summary(self.out),
             refusals=self.refusals, total_usd=usd(self.total), usage_tokens=self.usage,
+            input_billing=input_billing(self.usage, self.rates),
             usage_complete=self.usage_complete,
             mean_latency_seconds=round(sum(self.latencies) / len(self.latencies), 6) if self.latencies else 0,
             max_latency_seconds=max(self.latencies, default=0), final_score=score(obs) if obs is not None else None)
@@ -470,7 +655,7 @@ class Session:
         if self.steps != len(self.expected) or expected_files != self.files:
             raise ValueError('replay divergence: unconsumed steps or HTTP records')
         previous = json.loads((self.replay / 'result.json').read_bytes())
-        for key in (*self.summary(None).keys(), 'end_reason', 'turns_completed'):
+        for key in (*self.summary(None).keys(), 'end_reason', 'turns_completed', 'loop_metrics'):
             if result[key] != previous[key]:
                 raise ValueError('replay divergence: result.' + key)
 

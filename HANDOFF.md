@@ -19,6 +19,20 @@ policy и fake_host не изменены; скачиваний/push/merge не�
 `host/work/v2-inputs.zip (ignored, sha256 f8bf4583a02c5b5f…)`, верх `host/REPORT.md`; локальные коммиты — в
 `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/V2/impl-status.md`. Это self-review, не независимая приёмка.
 
+**B3 — DONE (fake-server qualification), 9 октября, `codex/B3` от `6f9afa4`.** Семь пунктов —
+отдельными локальными коммитами: статический cache breakpoint, frozen probes без отправки команд,
+plan до 300 символов при K=4, model/boundary с исходными причинами, метрики повторов, operating point
+и обязательный `--mixed` для разных настроек, `--preflight` с одним count/messages и clean close.
+62 pure/fake теста PASS; одна загрузка копии v1 на скопированном R5 x64 — audit PASS, host exit 0,
+0 игровых команд, сейв и наблюдение не изменились. Финальный probe CLI: три model ID × три canned
+ответа, 18 loopback запросов, одинаковые байты входа/префикса, canary scan PASS, без нового движка.
+Реальные модели/экономия кэша/native preflight — NOT RUN, расходы провайдера $0; `.env` не читался.
+B1/guard/engine/VP/fixtures/pins не изменены, игра/x86/download/push/merge не запускались.
+Неоднозначные отказы остаются unclassified; local legality не обещает принятие движком. Старый
+round-1/2 replay не поддерживается новым config v2. Команды и пределы: B3 в `stand/bench/README.md`,
+`stand/evidence/b3-harness.json`, верх `host/REPORT.md`; подробный статус с коммитами —
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B3/impl-status.md`. Приёмка владельцем NOT_ASSESSED.
+
 **R5 iteration 2 — PARTIAL, 9 октября, `codex/R5` от `2571892`.** x64 и Rust реально собраны;
 R-H1-03/04/05 прошли native проверки: измеренная замена research/production, точный delayed decay,
 individual policy, project/process, Survivalism I из legal list, ranged attack и structured refusal

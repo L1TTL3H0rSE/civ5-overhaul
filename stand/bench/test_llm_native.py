@@ -51,9 +51,8 @@ class NativeEpisode(unittest.TestCase):
             rows = [json.loads(line) for line in (baseline / 'steps.jsonl').read_bytes().splitlines()]
             first = json.loads((baseline / rows[0]['observation']['path']).read_bytes())
             unit = first['own']['units'][0]
-            # A nonadjacent observed destination is schema-valid but refused by host preflight.
-            target = next(p for p in first['plots'] if p['visible']
-                          and (p['x'], p['y']) != (unit['x'], unit['y']) and not agent.adjacent(unit, p))
+            # An adjacent occupied destination reaches the real host's movement applicability check.
+            target = next(u for u in first['own']['units'] if u['id'] != unit['id'] and agent.adjacent(unit, u))
             canned = [(429, dict(error=dict(type='rate_limit_error'))), (200, message('{')),
                 (200, message(response('move', unit['id'], x=target['x'], y=target['y']))),
                 (200, message(response('research', tech='TECH_NOT_A_CHOICE')))]

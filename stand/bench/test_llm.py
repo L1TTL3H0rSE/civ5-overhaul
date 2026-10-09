@@ -60,7 +60,7 @@ def fake_server(responses, key, count=1500):
                     raise AssertionError('key in body')
                 requests.append((self.path, raw))
                 if self.path == '/v1/messages/count_tokens':
-                    code, value = 200, dict(input_tokens=count(raw) if callable(count) else count)
+                    code, value = count if isinstance(count, tuple) else (200, dict(input_tokens=count(raw) if callable(count) else count))
                 elif self.path == '/v1/messages':
                     code, value = pending.pop(0)
                     if callable(value):
@@ -134,7 +134,7 @@ class B2Tests(unittest.TestCase):
         path.write_bytes(llm.encoded(obs))
         return llm.Session(out, model='claude-haiku-5-5', **kwargs), obs, path
 
-    def run_fake(self, name, responses=(), max_usd='2', replay=None, count=1500):
+    def run_fake(self, name, responses=(), max_usd='2', replay=None, count=1500, preflight=False):
         fake = self.root / 'fake_runtime.py'
         fake.write_text(FAKE_RUNTIME)
         obs = obs_v2()
@@ -156,7 +156,7 @@ class B2Tests(unittest.TestCase):
                 patch.object(runner.stand, 'check_observation_run', return_value=[]), \
                 patch.object(runner, 'audit_reply', side_effect=runner.observation_reply), redirect_stdout(io.StringIO()):
             code = runner.run_episode(name, 3, 12, llm_options=dict(model='claude-haiku-5-5', effort='medium',
-                max_usd=max_usd, base=base, replay=replay))
+                max_usd=max_usd, base=base, replay=replay), preflight=preflight)
         out = self.root / name
         result = json.loads((out / 'result.json').read_bytes())
         result['qualification_scope'] = 'synthetic runtime + loopback HTTP only; Rust/engine NOT RUN'
@@ -184,13 +184,14 @@ class B2Tests(unittest.TestCase):
         self.assertTrue(bodies[0]['messages'][0]['content'].startswith(expected_view))
         for body in bodies:
             self.assertLessEqual(len(body['messages']), 7)
-            self.assertEqual(body['cache_control'], dict(type='ephemeral'))
+            self.assertNotIn('cache_control', body)
+            self.assertEqual(body['system'][-1]['cache_control'], dict(type='ephemeral'))
             self.assertEqual(body['output_config']['effort'], 'medium')
             self.assertEqual(body['output_config']['format']['type'], 'json_schema')
             self.assertEqual(body['output_config']['format']['schema'], llm.command_schema())
             self.assertEqual(body['max_tokens'], 2048)
             self.assertNotIn('temperature', body)
-            self.assertEqual(body['system'], llm.system_prompt())
+            self.assertEqual(body['system'], llm.system_blocks())
         with patch.object(llm, 'call_http', side_effect=AssertionError('network during replay')), \
                 patch.object(llm, 'read_key', side_effect=AssertionError('key read during replay')):
             code, replay, repeated, requests = self.run_fake('replay', replay=out)
@@ -215,6 +216,45 @@ class B2Tests(unittest.TestCase):
         self.assertEqual(result['end_reason'], 'budget')
         self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
 
+    def test_static_cache_prefix_bytes_and_input_billing(self):
+        _, _, result, requests = self.run_fake('cache', [(200, message(response()))] * 3)
+        bodies = [json.loads(raw) for path, raw in requests if path == '/v1/messages']
+        self.assertEqual(len({llm.encoded(b['system']) for b in bodies}), 1)
+        self.assertEqual(len({llm.encoded(b['messages']) for b in bodies}), 3)
+        for body in bodies:
+            self.assertNotIn('tools', body)
+            self.assertNotIn('cache_control', body)
+            self.assertEqual(body['system'], llm.system_blocks())
+            self.assertNotIn('cache_control', json.dumps(body['messages']))
+        billing = result['input_billing']
+        self.assertEqual([billing[k]['tokens'] for k in ('plain', 'cache_write', 'cache_read')], [3000, 600, 900])
+        self.assertAlmostEqual(billing['cache_write']['token_share'], 200 / 1500)
+        self.assertAlmostEqual(billing['cache_read']['usd_share'], .003 / .128)
+        self.assertAlmostEqual(sum(b['usd_share'] for b in billing.values()), 1)
+        self.assertEqual(llm.input_billing(dict.fromkeys(llm.TOKEN_KEYS, 0), llm.prices()['models']['claude-haiku-5-5'])['plain']['token_share'], 0)
+
+    def test_plan_round_trip_absence_and_truncation_keep_static_prefix_and_k(self):
+        replies = [json.dumps(dict(json.loads(response()), plan=plan)) for plan in ('Scout east', '\u03bb' * 350)]
+        replies += [response('research', tech='TECH_POTTERY'), response()]
+        _, out, result, requests = self.run_fake('plans', [(200, message(t)) for t in replies])
+        self.assertEqual(result['invalid'], 0)
+        rows = [json.loads(line) for line in (out / 'steps.jsonl').read_bytes().splitlines()]
+        self.assertEqual([r['plan'] for r in rows], ['Scout east', '\u03bb' * 300, '', ''])
+        bodies = [json.loads(raw) for path, raw in requests if path == '/v1/messages']
+        self.assertNotIn('Your plan:', bodies[0]['messages'][-1]['content'])
+        self.assertIn('Your plan: Scout east', bodies[1]['messages'][-1]['content'])
+        self.assertIn('Your plan: ' + '\u03bb' * 300, bodies[2]['messages'][-1]['content'])
+        self.assertNotIn('\u03bb' * 301, json.dumps(bodies[2]['messages'], ensure_ascii=False))
+        self.assertNotIn('Your plan:', bodies[3]['messages'][-1]['content'])
+        self.assertEqual(len({llm.encoded(b['system']) for b in bodies}), 1)
+        self.assertEqual(llm.HISTORY, 4)
+        self.assertNotIn('plan', llm.command_schema()['required'])
+        self.assertEqual(llm.parse_response(response(), obs_v2())['plan'], '')
+        with patch.object(llm, 'call_http', side_effect=AssertionError('replay network')):
+            code, replay, _, _ = self.run_fake('plans-replay', replay=out)
+        self.assertEqual(code, 0)
+        self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
+
     def test_budget_after_paid_responses_includes_invalid_usage(self):
         reserve = llm.cost(dict(input_tokens=0, cache_creation_input_tokens=1500, cache_read_input_tokens=0,
                                 output_tokens=2048), llm.prices()['models']['claude-haiku-5-5'])
@@ -233,13 +273,128 @@ class B2Tests(unittest.TestCase):
             llm.parse_response(response(), obs)
 
     def test_three_consecutive_refusals_and_repetition_never_sent(self):
-        canned = [(200, message(response('move', 1001, x=x, y=3))) for x in (4, 5, 6)]
+        canned = [(200, message(response('move', 1001, x=x, y=y))) for x, y in ((4, 3), (3, 4), (3, 2))]
         _, _, result, _ = self.run_fake('refused', canned)
         self.assertEqual((result['end_reason'], result['refusals']), ('refused', 3))
         canned = [(200, message(response('move', 1001, x=4, y=3)))] * 3
         _, out, result, _ = self.run_fake('repeat', canned)
         self.assertEqual((result['end_reason'], result['refusals'], result['invalid']), ('stuck', 1, 2))
         self.assertEqual(result['agent_commands_dispatched'], 1)
+
+    def test_refusal_classes_keep_raw_reasons_and_observed_choice_context(self):
+        cases = [
+            ('schema', '{', None, None, 'model'),
+            ('adjacency', response('move', 1001, x=6, y=3), None, None, 'model'),
+            ('outside', response('research', tech='BAD'), None, None, 'model'),
+            ('required', response(), dict(research=True, blocking_type=1), None, 'model'),
+            ('empty', response('research', tech='BAD'), dict(research=True, blocking_type=1), dict(research=[]), 'boundary'),
+            ('event', response(), dict(blocking_type=26), None, 'boundary'),
+            ('unsupported', response('skip', 1001), None, None, 'boundary'),
+            ('host-exit', response('skip', 1001), None, None, 'boundary'),
+            ('inapplicable', response('research', tech='TECH_POTTERY'), None, None, 'boundary'),
+            ('unknown', response('skip', 1001), None, None, None),
+        ]
+        for name, text, mandatory, choices, expected in cases:
+            with self.subTest(name=name), fake_server([(200, message(text))], self.key) as (base, _, _):
+                session, obs, path = self.session(name, base=base)
+                obs['mandatory'].update(mandatory or {})
+                obs['choices'].update(choices or {})
+                path.write_bytes(llm.encoded(obs))
+                answer, row, reason, _ = session.choose(obs, path, retry_invalid=False)
+                if row is not None:
+                    errors = {'unsupported': 'unsupported action: test', 'host-exit': 'host exit 2',
+                              'inapplicable': 'research/production/policy branch command not applicable',
+                              'unknown': 'unmapped refusal'}
+                    row['host_result'] = dict(status='error' if name == 'host-exit' else 'rejected', error=errors[name])
+                    session.record(row)
+                recorded = json.loads((session.out / 'steps.jsonl').read_bytes())
+                self.assertEqual(recorded['refusal_class'], expected)
+                summary = session.summary(obs)
+                self.assertEqual(summary['refusal_classes'][expected or 'unclassified'], 1)
+                self.assertIn(recorded['host_result']['error'], summary['refusal_reasons'][expected or 'unclassified'])
+        _, out, result, _ = self.run_fake('classes-table', [(200, message('{')), (200, message(response()))] + [(200, message(response()))] * 2)
+        self.assertEqual(result['refusal_classes'], dict(model=1, boundary=0, unclassified=0))
+        self.assertIn('model/boundary/?', table([out]))
+
+    def test_loop_metrics_from_fake_journal_and_bounded_observed_movement(self):
+        canned = [(200, message(response('move', 1001, x=4, y=3)))] * 3
+        _, out, result, _ = self.run_fake('loop-metrics', canned)
+        metrics = llm.loop_metrics(out)
+        self.assertEqual(metrics, result['loop_metrics'])
+        self.assertEqual(metrics['identical_unit_commands'], dict(count=2, opportunities=2, share=1))
+        self.assertEqual(metrics['repeated_refused_commands'], dict(count=2, opportunities=3, share=2 / 3))
+        self.assertIsNone(metrics['unit_back_and_forth']['share'])  # refused targets never became positions
+        self.assertIn('A-B-A', table([out]))
+        rows = []
+        def move(step, unit, before, after, status='ok'):
+            rows.append(dict(step=step, parsed_command=dict(type='move', unit=unit,
+                params=dict(x=after[0], y=after[1])), unit_position=before, next_unit_position=after,
+                host_result=dict(status=status)))
+        move(1, 1, [3, 3], [4, 3])
+        move(2, 2, [8, 3], [9, 3])  # another unit does not count as a return
+        move(4, 1, [4, 3], [3, 3])  # inclusive three-step window
+        move(8, 1, [3, 3], [4, 3])  # four steps is outside the window
+        move(9, 1, [4, 3], [3, 3], 'rejected')
+        folder = self.root / 'offline'
+        folder.mkdir()
+        (folder / 'steps.jsonl').write_bytes(b'\n'.join(llm.encoded(r) for r in rows) + b'\n')
+        self.assertEqual(llm.loop_metrics(folder)['unit_back_and_forth'], dict(count=1, opportunities=4, share=.25))
+
+    def test_operating_point_records_request_and_comparison_requires_mixed(self):
+        _, first, result, requests = self.run_fake('operating', [(200, message(response()))] * 3)
+        config = json.loads((first / 'llm/config.json').read_bytes())
+        body = json.loads(next(raw for path, raw in requests if path == '/v1/messages'))
+        self.assertEqual(config['response_format_version'], llm.digest(llm.encoded(body['output_config']['format']['schema'])))
+        self.assertEqual(config['effort'], body['output_config']['effort'])
+        self.assertEqual(config['max_tokens'], body['max_tokens'])
+        self.assertEqual((config['version'], config['prompt_version'], config['cache_mode']), (2, llm.PROMPT_VERSION, llm.CACHE_MODE))
+        self.assertEqual(result['operating_point'], llm.operating_point(config))
+        second = self.root / 'different'
+        (second / 'llm').mkdir(parents=True)
+        (second / 'result.json').write_bytes((first / 'result.json').read_bytes())
+        for field, value in dict(effort='low', max_tokens=4096, cache_mode='other', prompt_version='other',
+                                 response_format_version='0' * 64, system_sha256='0' * 64, history_steps=5).items():
+            (second / 'llm/config.json').write_bytes(llm.encoded(dict(config, **{field: value})))
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, '--mixed'):
+                table([first, second])
+            self.assertIn('operating point', table([first, second], mixed=True))
+        (second / 'llm/config.json').write_bytes(llm.encoded(dict(config, version=1)))
+        with self.assertRaisesRegex(ValueError, 'version 2'):
+            table([first, second], mixed=True)
+
+    def test_preflight_exact_production_body_once_then_clean_close_no_dispatch(self):
+        _, _, _, production = self.run_fake('production-body', [(200, message(response()))] * 3)
+        code, out, result, requests = self.run_fake('preflight', [(200, message(response()))], preflight=True)
+        self.assertEqual((code, result['end_reason'], result['steps'], result['agent_commands_dispatched']), (0, 'preflight', 1, 0))
+        self.assertEqual(requests, production[:2])
+        count, body = [json.loads(raw) for _, raw in requests]
+        self.assertEqual(count, {k: v for k, v in body.items() if k != 'max_tokens'})
+        self.assertEqual(result['session']['host_exit_code'], 0)
+        self.assertEqual((result['turns_completed'], result['acceptance_30_turns']), (0, False))
+        measured = result['preflight']
+        self.assertEqual((measured['parsed_command'], measured['usage']), (json.loads(response())['command'], USAGE))
+        self.assertGreater(float(measured['usd']), 0)
+        self.assertGreater(measured['latency_seconds'], 0)
+        rows = [json.loads(line) for line in (out / 'steps.jsonl').read_bytes().splitlines()]
+        self.assertEqual((rows[0]['command'], rows[0]['host_result']['status']), (None, 'not_dispatched'))
+        with patch.object(llm, 'call_http', side_effect=AssertionError('replay network')):
+            code, replay, _, _ = self.run_fake('preflight-replay', replay=out, preflight=True)
+        self.assertEqual(code, 0)
+        self.assertEqual((out / 'steps.jsonl').read_bytes(), (replay / 'steps.jsonl').read_bytes())
+
+    def test_preflight_api_and_schema_errors_never_retry_and_close(self):
+        for name, canned, count in (
+                ('schema-error', [(200, message('{'))], 1500),
+                ('schema-refusal', [(200, dict(message(response()), stop_reason='refusal'))], 1500),
+                ('api-error', [(400, dict(error=dict(type='invalid_request_error')))], 1500),
+                ('rate-limit', [(429, dict(error=dict(type='rate_limit_error')))], 1500),
+                ('count-error', [], (400, dict(error=dict(type='invalid_request_error'))))):
+            with self.subTest(name=name):
+                code, out, result, requests = self.run_fake('preflight-' + name, canned, count=count, preflight=True)
+                self.assertEqual((code, result['steps'], result['agent_commands_dispatched']), (2, 1, 0))
+                self.assertEqual(len(requests), 1 if name == 'count-error' else 2)
+                self.assertEqual(result['session']['host_exit_code'], 0)
+                self.assertEqual(result['end_reason'], 'stuck' if name.startswith('schema-') else 'api_error')
 
     def test_over_100k_never_generates(self):
         _, _, result, requests = self.run_fake('large', count=100001)
@@ -315,6 +470,7 @@ class B2Tests(unittest.TestCase):
             response('promote', 1001, promotion='PROMOTION_SECRET'),
             response('attack', 1001, x=3, y=3, target_player=63, target_unit=999),
             response('move', 1001, x=True, y=3), response('move', 1001, x=999, y=3),
+            response('move', 1001, x=5, y=3),
             response('end_turn', 1001), response('end_turn', extra='x'),
             '{"command":{"type":"move","unit":1001,"params":{"x":NaN,"y":3}},"why":"bad"}',
             '{"command":{},"command":{},"why":"x"}', response().replace('canned local test', 'x' * 201)]

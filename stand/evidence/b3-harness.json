@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "date": "2026-10-09",
+  "task": "B3",
+  "status": "DONE",
+  "baseline": "6f9afa444739e259aa0cdd1328f40da0cc69cb39",
+  "qualified_code_commit": "818e1d01246ac8f5f9ac3229415c95164c28b300",
+  "commits": [
+    "f833b42 bench(B3-1): cache only the static system prefix and report input billing",
+    "f3ff087 bench(B3-2): sample frozen observations without dispatching game commands",
+    "96ed089 bench(B3-3): carry bounded optional self-notes after each observation",
+    "2bebaad bench(B3-4): classify visible model mistakes and runtime boundary refusals",
+    "5041e2d bench(B3-5): report offline unit repetition and refused-command metrics",
+    "424ee34 bench(B3-6): pin operating points and require explicit mixed comparisons",
+    "63f5925 bench(B3-7): preflight one production request and close without dispatch",
+    "57009cd bench(B3): retain partial probe costs and separate missing responses",
+    "f110e41 docs(B3): record fake qualification, owner commands and explicit limits",
+    "818e1d0 bench(B3): update native size helper self-check for system blocks"
+  ],
+  "real_models": "NOT RUN",
+  "actual_provider_spend_usd": 0,
+  "downloads": [],
+  "env_files_read": [],
+  "unit_tests": {
+    "status": "PASS",
+    "count": 62,
+    "seconds": 46.572,
+    "command": "python -m unittest stand.bench.test_llm stand.bench.test_probe.ProbeTests stand.bench.test_bench stand.play.test_play stand.test_choices -v",
+    "log": "host/work/b3/unit-tests.log",
+    "log_sha256": "6077886cdc4e82625e095b3ad669dea6b66ab0ae1712ca432594c2ca6e308c96"
+  },
+  "native_state": {
+    "status": "PASS",
+    "count": 1,
+    "seconds": 38.275,
+    "source_worktree": "C:/Dev/_Personal/_Mods/civ5-r5 (read-only copies)",
+    "artifact": "stand\\bench\\probes\\b3-native-3100f6ab",
+    "engine_commands": 0,
+    "initial_final_observation_equal": true,
+    "original_save_unchanged": true,
+    "audit": "PASS",
+    "host_exit_code": 0,
+    "inputs": {
+      "client": {
+        "mtime_utc": "2026-10-09T13:26:45.643232+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\play\\play.py",
+        "sha256": "9bae32d46361b7ff543db85a1400cd6c4124143bd0cb1d56036884a50428eda6",
+        "size": 12826
+      },
+      "commands": {
+        "mtime_utc": "2026-10-09T13:26:45.642232+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\play\\commands.py",
+        "sha256": "4441e5bfc6e5c41f4c7c7f95ecf8c974f5ebae3d0a9dad15be4ddec90bda861b",
+        "size": 8212
+      },
+      "db": {
+        "mtime_utc": "2026-10-07T14:18:13.619434+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\work\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "size": 7582720
+      },
+      "dll": {
+        "mtime_utc": "2026-10-09T12:25:52.841526+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+        "sha256": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+        "size": 17254912
+      },
+      "fixture": {
+        "mtime_utc": "2026-10-09T13:33:49.774016+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\bench\\probes\\b3-native-3100f6ab\\input.c5rt",
+        "sha256": "af654af64983e399b872c65e52cb34d344c20e97a68a02794ed951b912289785",
+        "size": 162806
+      },
+      "host": {
+        "mtime_utc": "2026-10-09T12:25:54.282157+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\out\\x64\\civ5host64.exe",
+        "sha256": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+        "size": 823296
+      },
+      "localization": {
+        "mtime_utc": "2026-10-07T14:18:13.671980+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\work\\localization.db",
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "size": 53306368
+      },
+      "r1_lua.dll": {
+        "mtime_utc": "2026-10-09T12:25:51.303901+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\out\\x64\\r1_lua.dll",
+        "sha256": "833ef1c98af38c58706345f36da2678d3014e02325e882cdf7aa9fea85c5640a",
+        "size": 126464
+      },
+      "r1_sqlite.dll": {
+        "mtime_utc": "2026-10-09T12:25:50.905687+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\out\\x64\\r1_sqlite.dll",
+        "sha256": "900cf8f235b37446c3293bb57d9faf0ce7517a29fa4d16979f18a39487efac0d",
+        "size": 477184
+      },
+      "renderer": {
+        "mtime_utc": "2026-10-09T13:26:45.647232+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\play\\view.py",
+        "sha256": "a081330a6340bece16324cddb24273cdf01a6957a44854f5eabb9d02078fb32e",
+        "size": 8972
+      },
+      "rust": {
+        "mtime_utc": "2026-10-09T12:13:52.254783+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\runtime\\target\\debug\\civ5-runtime.exe",
+        "sha256": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+        "size": 26271263
+      },
+      "transport": {
+        "mtime_utc": "2026-10-09T13:26:45.556418+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\bench\\run_episode.py",
+        "sha256": "c77f38ac01bc55cf0321845db073fb67f284b494a73243b852fd77af7770bb2e",
+        "size": 25495
+      },
+      "zlib1.dll": {
+        "mtime_utc": "2025-08-19T05:52:04+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\host\\out\\x64\\zlib1.dll",
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "size": 120814
+      }
+    },
+    "save_sha256": "af654af64983e399b872c65e52cb34d344c20e97a68a02794ed951b912289785"
+  },
+  "final_fake_cli": {
+    "status": "PASS",
+    "scope": "public CLI + real frozen player observation + loopback fake; no engine start",
+    "command": [
+      "C:\\Python313\\python.exe",
+      "stand/bench/probe.py",
+      "b3-final-9e65213b",
+      "--state",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\bench\\probes\\b3-native-3100f6ab\\claude-haiku-5-5",
+      "--step",
+      "1",
+      "--models",
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5",
+      "claude-opus-5-5",
+      "--effort",
+      "medium",
+      "--samples",
+      "3",
+      "--max-usd",
+      "1",
+      "--api-base",
+      "http://127.0.0.1:55091"
+    ],
+    "real_models": "NOT RUN",
+    "actual_provider_spend_usd": 0,
+    "requests": 18,
+    "canary_scan": "PASS",
+    "identical_sample_messages": true,
+    "identical_static_prefix": true,
+    "count_includes_output_config": true,
+    "output": "C:\\Dev\\_Personal\\_Mods\\civ5-b3\\stand\\bench\\probes\\b3-final-9e65213b"
+  },
+  "frozen_observation_sha256": "1a21711b70473c257f731aa548381007f0e0c4d629396812a2ec1c9680b08041",
+  "rendered_sha256": "9807a712837884fcb6c3243f6c497d1327a713108b92dc005cca2a7ac3dd89f1",
+  "operating_point": {
+    "cache_mode": "system-explicit-ephemeral-5m",
+    "effort": "medium",
+    "history_steps": 4,
+    "max_tokens": 2048,
+    "prompt_version": "b3-v3",
+    "response_format_version": "8dbd8637c6c344fc290ebae7d6b339cee9d97380807ec195e53a61a84184cb79",
+    "system_sha256": "289c9bffc6de62486ccfe051c2e2487370c86381e7ed92b124d6d444d2d96ccb"
+  },
+  "read_only_examples": {
+    "round1_sha256": "cf48c35b5a253dbc633de3f6727096151999a022b4e6c468f11e93ae1522927d",
+    "round2_journals": {
+      "host\\work\\b2-round2\\b2r2-haiku\\steps.jsonl": "f7aea12f4c891554803e01af271a535232c1ce75a45a75ee29a94434f8d6eca1",
+      "host\\work\\b2-round2\\b2r2-opus\\steps.jsonl": "4ac979ff129b5e425c0d4233e9cc170582b596042d2962291c88ce8e0bd9891f",
+      "host\\work\\b2-round2\\b2r2-sonnet\\steps.jsonl": "eb4170ec4c4c48c030cebf890ca3679a3eb00cfd9a63cfe4e7b935e12e6ac31d"
+    }
+  },
+  "item_tests": {
+    "1_static_cache": "B2Tests.test_static_cache_prefix_bytes_and_input_billing",
+    "2_frozen_probe": "ProbeTests (6 fake/pure cases), NativeFrozenState (one x64 load), final public CLI",
+    "3_self_notes": "B2Tests.test_plan_round_trip_absence_and_truncation_keep_static_prefix_and_k",
+    "4_refusal_classification": "B2Tests.test_refusal_classes_keep_raw_reasons_and_observed_choice_context",
+    "5_loop_metrics": "B2Tests.test_loop_metrics_from_fake_journal_and_bounded_observed_movement",
+    "6_operating_point": "B2Tests.test_operating_point_records_request_and_comparison_requires_mixed",
+    "7_preflight": "B2Tests.test_preflight_exact_production_body_once_then_clean_close_no_dispatch; test_preflight_api_and_schema_errors_never_retry_and_close"
+  },
+  "protected_sources": "UNCHANGED: diff paths checked against the B3 allowlist; agent.py untouched",
+  "additional_checks": {
+    "native_size_helper": "PASS: import-time assertions and current system-block byte-count assertion; no engine",
+    "note": "Final helper check initially exposed its old string-system fixture; corrected in 818e1d0 and rechecked successfully."
+  },
+  "limits": [
+    "Real provider cache hits, token counts, USD and behavior NOT RUN; fake usage is canned.",
+    "Native preflight and full B2 native episodes NOT RUN; only one real v1 load/close was authorized for this qualification.",
+    "Probe legality is local schema/choice/adjacency validation, not engine acceptance.",
+    "Ambiguous/unmapped refusal prefixes are unclassified, with raw reasons retained.",
+    "Old config-v1 episode replay/comparison unsupported; old observations remain probe inputs.",
+    "No game/x86 launch, installed-game/user-save mutation, protected-file changes, dependency additions, push or merge."
+  ]
+}
