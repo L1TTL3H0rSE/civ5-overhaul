@@ -15,6 +15,12 @@ merged profile, including the frozen Commit-0 control. The successful move chang
 the state expected by its later canned commands. No historical assertion, fixture,
 pin or native stacking behavior was changed to make that test green. The separate
 B3 frozen-state test passes and makes no game commands or real provider calls.
+A private diagnostic moves the fault injection after the first ordinary B1 move,
+using two adjacent combat units. It preserves all the historical assertions and
+passes 3 turns, 2 invalid replies, 1 native refusal, byte-equal replay, zero commands
+at budget 0 and the canary scan. This is supplementary evidence; it does not replace
+the unchanged historical FAIL. The reviewable diagnostic diff is retained under
+`host/work/r6/b3-proposed-fault2.diff`.
 
 Diplomacy state 28: PASS for both real friendship answers. At R5 tiny-map turn 52
 the human is already inactive; the new pending sub-dialog preserves the enclosing
@@ -62,6 +68,10 @@ next command, v1 save, both-viewer fog audit and exit 0 pass. Two fresh B1 proce
 produce identical journals (3a3f03f9...) through 14 turns / 77 commands, then stop on
 mandatory promotion type 9. Only the authorized event rule was added. The outer save
 header says Rome/Augustus; "Austria" remains the inherited task/input label.
+The actual terminal client also loads a v1 checkpoint at the mandatory event,
+renders the legal options, accepts `event_choice 0 1`, saves and exits cleanly.
+Its loaded friendship path similarly renders the pending dialog, accepts the real
+answer, completes 52→53, accepts a subsequent skip and saves, with fog audit PASS.
 
 Casimir import: **category 2 / unsupported older save layout**. CP 112 / VP 16 in
 its header versus CP 151 / VP 17 in the B1 input. Source-instrumented x64 identifies

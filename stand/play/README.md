@@ -1,9 +1,9 @@
-# R5 loaded terminal play
+# R6 loaded terminal play (partial acceptance)
 
 R5 supports audited `--load <private .Civ5Save or matching-profile v1 save>` and `reload`
 (save/close, then load in a fresh engine segment without exiting the client). The x64 host and
 Rust executable were built and executed locally. Current acceptance and exact hashes are in
-[host/REPORT.md](../../host/REPORT.md) and [R5 evidence](../evidence/r5-loaded-play.json).
+[host/REPORT.md](../../host/REPORT.md) and [R6 evidence](../evidence/r6-loaded-play.json).
 
 The v2 view adds native own orders, food/growth, economy/yields/happiness and visible plot TYPE
 names. Replacement preserves the engine's measured per-type progress; later inactive unit/building
@@ -27,12 +27,12 @@ Additional controls:
 Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
 a rebuild is not a save migration. A pending diplomatic request must be answered
 before saving or closing; the client displays its real buttons. R6 displays active player events and their localized
-legal options, including the loaded input's turn-5 Comet. Non-greeting diplomacy and
+legal options, including the loaded input's turn-5 Comet. Other diplomatic states and
 unsupported engine callbacks can still stop play. With only the mandatory-event rule
 added, B1 now reaches turn 14 and stops for promotion; 30-turn acceptance has not passed.
 Owner acceptance remains separate.
 
-The H1 instructions and qualification below are historical. The current R5 implementation and
+The H1 instructions and qualification below are historical. The current implementation and
 per-action native coverage are described in the linked report and contract.
 
 # H1 terminal playtest (historical)

@@ -1319,6 +1319,19 @@
       "final_native_checks": {
         "path": "host/work/r6/final-event-native-refusals/checks.json",
         "sha256": "8bbaf332930979d7077b9b8ac48be2144e4792b8da78465f8e52072a3a29b647"
+      },
+      "promotion_frontier": {
+        "turn": 14,
+        "unit": 1003,
+        "unit_type": "UNIT_SHOSHONE_PATHFINDER",
+        "damage": 97,
+        "legal_options": [
+          "PROMOTION_SURVIVALISM_1",
+          "PROMOTION_TRAILBLAZER_1"
+        ],
+        "observation_path": "stand/bench/r6-austria-events-e/sessions/episode-interactive-1/obs_final_p0.json",
+        "additional_B1_rule": "NOT AUTHORIZED / NOT IMPLEMENTED: mandatory promotion -> first listed legal option",
+        "owner_question": "Asked asynchronously; no answer received"
       }
     },
     "R-H1-07": {
@@ -5943,6 +5956,939 @@
       "exit": 0,
       "end": "2026-10-09T16:29:54.238011+00:00",
       "log_sha256": "042fdc23cfd9f13c3796cb7bd717c4433c0a428cfdcc7bf117d03c95cb1b2500"
+    },
+    {
+      "name": "final-rust-unit",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:08.740773+00:00",
+      "pid": 19472,
+      "exit": 0,
+      "end": "2026-10-09T16:34:13.388029+00:00",
+      "log_sha256": "d7cc075dfea067b4cf0329e28e0f3990034a413e9d70fa5178744d3bea3fc9e3"
+    },
+    {
+      "name": "final-stand-discovery",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:33:58.295766+00:00",
+      "pid": 27284,
+      "exit": 0,
+      "end": "2026-10-09T16:34:18.304105+00:00",
+      "log_sha256": "2375db60ec11dee513f79eb29c51ef77830c0e0b0046cd2c29d1dac0d210c09d"
+    },
+    {
+      "name": "final-runtime-test_action_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_action_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:45.296918+00:00",
+      "pid": 36072,
+      "exit": 0,
+      "end": "2026-10-09T16:34:48.340185+00:00",
+      "log_sha256": "ac73f2faf57fd045b494356b95bf748e705c7c20baa230cd1ae9fbcbaab4410c"
+    },
+    {
+      "name": "final-runtime-test_congress_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_congress_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:48.347884+00:00",
+      "pid": 35304,
+      "exit": 0,
+      "end": "2026-10-09T16:34:50.123336+00:00",
+      "log_sha256": "5913ab6b8f137f6ab78a96de5ed238d16df3d905e7157fc5cffc08ebd102f63f"
+    },
+    {
+      "name": "final-runtime-test_diplomacy_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_diplomacy_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:50.130437+00:00",
+      "pid": 30588,
+      "exit": 0,
+      "end": "2026-10-09T16:34:52.019757+00:00",
+      "log_sha256": "bdb3476c10acba0ded7e0308db4d7f89a5251aecec06e2e912c6a1139b0879af"
+    },
+    {
+      "name": "final-runtime-test_display_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_display_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:52.027241+00:00",
+      "pid": 17256,
+      "exit": 0,
+      "end": "2026-10-09T16:34:53.621620+00:00",
+      "log_sha256": "fecc265dea4d2a900dc72f82a4f3cd773a2f93d4c358bf2980bb37f75c9c1768"
+    },
+    {
+      "name": "final-runtime-test_event_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_event_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:53.629185+00:00",
+      "pid": 19328,
+      "exit": 0,
+      "end": "2026-10-09T16:34:55.407962+00:00",
+      "log_sha256": "f30d621ad855401ef4f2aa64e2fb56387229437eb3d3b2658927871293eaf32d"
+    },
+    {
+      "name": "final-runtime-test_interactive",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_interactive.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:55.414641+00:00",
+      "pid": 29876,
+      "exit": 0,
+      "end": "2026-10-09T16:34:59.207521+00:00",
+      "log_sha256": "675d0ad5cf12ad0606eba08d479b80c7ab08d27f21c57c8c418c0e55c12fce6f"
+    },
+    {
+      "name": "final-runtime-test_loaded_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_loaded_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:59.215025+00:00",
+      "pid": 36656,
+      "exit": 0,
+      "end": "2026-10-09T16:34:59.906975+00:00",
+      "log_sha256": "042f1a3c2983dc6d69e6664f8ef4cce47dee3737b67d958b6e77db0196e20ee2"
+    },
+    {
+      "name": "final-runtime-test_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:59.914565+00:00",
+      "pid": 25972,
+      "exit": 0,
+      "end": "2026-10-09T16:35:08.619768+00:00",
+      "log_sha256": "a6ebd15bd63332170b95fd838bef47860e7616de299f9e103bb6ffec33faadd4"
+    },
+    {
+      "name": "final-runtime-test_observation_v2",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_observation_v2.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:35:08.626303+00:00",
+      "pid": 29336,
+      "exit": 0,
+      "end": "2026-10-09T16:35:13.191959+00:00",
+      "log_sha256": "4d2ccb4c67b166782a2222f22f7ef639778cdfe983507c7a5120d469f7f71413"
+    },
+    {
+      "name": "diplomacy-decline-resume",
+      "argv": [
+        "python",
+        "stand/play/play.py",
+        "--host",
+        "host/out/r6-diplomacy-qualified/civ5host64.exe",
+        "--load",
+        "host/work/r6/diplomacy-decline/sessions/episode-interactive-1/checkpoint.c5rt",
+        "--out",
+        "host/work/r6/diplomacy-decline-resume"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:55.566251+00:00",
+      "pid": 5788,
+      "exit": 0,
+      "end": "2026-10-09T16:35:45.925176+00:00",
+      "log_sha256": "47dacdc5d4eb4ede9d6274685d1b80445d2a746ec1ba54816c4f97eef12532ca"
+    },
+    {
+      "name": "diplomacy-accept-resume",
+      "argv": [
+        "python",
+        "stand/play/play.py",
+        "--host",
+        "host/out/r6-diplomacy-qualified/civ5host64.exe",
+        "--load",
+        "host/work/r6/diplomacy-accept/sessions/episode-interactive-1/checkpoint.c5rt",
+        "--out",
+        "host/work/r6/diplomacy-accept-resume"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:35:06.033534+00:00",
+      "pid": 13516,
+      "exit": 0,
+      "end": "2026-10-09T16:35:55.325361+00:00",
+      "log_sha256": "2d20696bbbe51021a8ed9bb9d0137a26f46c7491fb29c68eb77bcbb5bf62c321"
+    },
+    {
+      "name": "final-x64-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:33:48.042894+00:00",
+      "pid": 17568,
+      "exit": 0,
+      "end": "2026-10-09T16:36:22.649269+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "final-runtime-test_session",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_session.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:35:13.199435+00:00",
+      "pid": 30428,
+      "exit": 0,
+      "end": "2026-10-09T16:36:39.166134+00:00",
+      "log_sha256": "a6def825ed6a368668dd837cc7a09b8c8e6ccc0bb42fd7eabf6bb4257d9a17a0"
+    },
+    {
+      "name": "final-runtime-test_state_guard",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_state_guard.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:36:39.173503+00:00",
+      "pid": 6740,
+      "exit": 0,
+      "end": "2026-10-09T16:37:05.959899+00:00",
+      "log_sha256": "a91f52eb719fe9cc1be4d7b3ea518dd30a4d14e37281c70099ba2aa6d9344858"
+    },
+    {
+      "name": "final-runtime-protocols",
+      "argv": [
+        "python",
+        "host/work/r6/runtime_suites.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:34:45.233420+00:00",
+      "pid": 18588,
+      "exit": 0,
+      "end": "2026-10-09T16:37:05.971883+00:00",
+      "log_sha256": "c0b0008bae1dfb55d2aa76da1093ae416590a307df52dc6c6f3158c6f12c590a"
+    },
+    {
+      "name": "final-rust-build-guard",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:39:17.680311+00:00",
+      "pid": 22032,
+      "exit": 0,
+      "end": "2026-10-09T16:39:19.823153+00:00",
+      "log_sha256": "8236ab64709b7e54881262f050ea001cbf9967d4403c55e0af0ce621f030c403"
+    },
+    {
+      "name": "loaded-diplomacy49",
+      "argv": [
+        "python",
+        "host/work/r6/prefill49.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:39:31.026774+00:00",
+      "pid": 36628,
+      "exit": 0,
+      "end": "2026-10-09T16:40:03.470460+00:00",
+      "log_sha256": "d1e9995899a6fc317e30d91b114f06acc5126a5b7e580705f16b8f0172b57a84"
+    },
+    {
+      "name": "final2-runtime-test_action_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_action_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:29.648423+00:00",
+      "pid": 4072,
+      "exit": 0,
+      "end": "2026-10-09T16:40:32.507438+00:00",
+      "log_sha256": "a323ed7e9a5a08cf34d911a85a35591c387b4bd826a735e2ae66a0e4fd36011d"
+    },
+    {
+      "name": "final2-runtime-test_congress_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_congress_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:32.514786+00:00",
+      "pid": 20584,
+      "exit": 0,
+      "end": "2026-10-09T16:40:34.281054+00:00",
+      "log_sha256": "9aad4e242a7bab28543a9c8112a382165f36f2abe68ca6cc7c756f62e5629b05"
+    },
+    {
+      "name": "final2-runtime-test_diplomacy_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_diplomacy_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:34.287350+00:00",
+      "pid": 31064,
+      "exit": 0,
+      "end": "2026-10-09T16:40:36.234842+00:00",
+      "log_sha256": "9bb1b370bd31586aeae489ab3f1cc28f803bad0ba5c227aebdbc1b13297280e2"
+    },
+    {
+      "name": "final2-runtime-test_display_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_display_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:36.240899+00:00",
+      "pid": 6628,
+      "exit": 0,
+      "end": "2026-10-09T16:40:37.799726+00:00",
+      "log_sha256": "4534a854c6d304b729708f508f1ee30bea2b559a12e6c1765db66363b2c507c4"
+    },
+    {
+      "name": "final2-runtime-test_event_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_event_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:37.805951+00:00",
+      "pid": 23644,
+      "exit": 0,
+      "end": "2026-10-09T16:40:39.610699+00:00",
+      "log_sha256": "eb97c8e6d2a54242eebc300431c54e89c9bfd7a83be25adb1d7967db407fc3bc"
+    },
+    {
+      "name": "final2-runtime-test_interactive",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_interactive.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:39.617376+00:00",
+      "pid": 23960,
+      "exit": 0,
+      "end": "2026-10-09T16:40:43.301034+00:00",
+      "log_sha256": "f7bc5f7e0cfc7c463f85c6a37c6d2e36040f807d1f76483656709c6e18f1c366"
+    },
+    {
+      "name": "final2-runtime-test_loaded_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_loaded_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:43.308996+00:00",
+      "pid": 39304,
+      "exit": 0,
+      "end": "2026-10-09T16:40:43.948836+00:00",
+      "log_sha256": "51f017cb158d0ff9f9944b75d16c37d202c4dc9781b78e6673b584b5109afce2"
+    },
+    {
+      "name": "final2-runtime-test_observation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_observation.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:43.954388+00:00",
+      "pid": 22504,
+      "exit": 0,
+      "end": "2026-10-09T16:40:52.025502+00:00",
+      "log_sha256": "c6873a78e79268e388f3fba2df5a8cb01c0a2b1b63bd97d27d9a060d8ebb5eff"
+    },
+    {
+      "name": "final2-runtime-test_observation_v2",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_observation_v2.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:52.032647+00:00",
+      "pid": 2892,
+      "exit": 0,
+      "end": "2026-10-09T16:40:56.419653+00:00",
+      "log_sha256": "dc9f95a48d17d61c8623d128ac19fd1469ffecbee0e43bf7e5997c07b13ddd1f"
+    },
+    {
+      "name": "final-x64-43-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--major-civs",
+        "43"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:39:20.572515+00:00",
+      "pid": 9496,
+      "exit": 0,
+      "end": "2026-10-09T16:42:01.302232+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "final2-runtime-test_session",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_session.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:56.427035+00:00",
+      "pid": 26212,
+      "exit": 0,
+      "end": "2026-10-09T16:42:05.306798+00:00",
+      "log_sha256": "6ea3819350e562b8b1db13bd8b01504704e28dc96edb1b0c5212024dc2eb01d3"
+    },
+    {
+      "name": "final2-runtime-test_state_guard",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\tests\\test_state_guard.py",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:42:05.313526+00:00",
+      "pid": 24828,
+      "exit": 0,
+      "end": "2026-10-09T16:42:20.495084+00:00",
+      "log_sha256": "103b3e7ddb0b477a50f3247df1f282738a54fe83647f085bf09ecc98d84b7f58"
+    },
+    {
+      "name": "final2-runtime-protocols",
+      "argv": [
+        "python",
+        "host/work/r6/runtime_suites.py",
+        "final2"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:29.577431+00:00",
+      "pid": 23412,
+      "exit": 0,
+      "end": "2026-10-09T16:42:20.509454+00:00",
+      "log_sha256": "1dd73add9d2faa9446512c54e330d074d30f90902077d9c0b6f3ea7aab61e428"
+    },
+    {
+      "name": "final-b3-native",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.bench.test_llm_native",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:39.846900+00:00",
+      "pid": 21456,
+      "exit": 1,
+      "end": "2026-10-09T16:43:20.700034+00:00",
+      "log_sha256": "211e481f915d74d31d1922914af7498cd28d415241cbcd7fbe8ee57d32b20f34"
+    },
+    {
+      "name": "congress-none-build",
+      "argv": [
+        "python",
+        "host/work/r6/build_congress.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:43:43.791407+00:00",
+      "pid": 8576,
+      "exit": 0,
+      "end": "2026-10-09T16:43:58.956109+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-play-suites",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_play",
+        "stand.play.test_loaded",
+        "stand.play.test_details",
+        "stand.play.test_replacement",
+        "stand.play.test_actions_r5",
+        "stand.play.test_events",
+        "stand.play.test_congress",
+        "stand.play.test_diplomacy",
+        "stand.play.test_r5_real",
+        "stand.play.test_r6_missions",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:40:50.279290+00:00",
+      "pid": 35020,
+      "exit": 0,
+      "end": "2026-10-09T16:44:23.178934+00:00",
+      "log_sha256": "585c559f78697b1d58b7f0379fc598d9b4dcf7b7b25c44f1053cd9c88c254f1b"
+    },
+    {
+      "name": "loaded-diplomacy-decline",
+      "argv": [
+        "python",
+        "host/check_r6_diplomacy.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "host/work/r6/loaded-diplomacy49/checkpoint.c5rt",
+        "--skip-commands",
+        "200",
+        "--choice",
+        "2",
+        "--out",
+        "host/work/r6/loaded-diplomacy-decline"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:43:22.920810+00:00",
+      "pid": 17520,
+      "exit": 0,
+      "end": "2026-10-09T16:44:38.390913+00:00",
+      "log_sha256": "05dc4f7735816e9ff454b2a58fc46095360534bc16d773be24fce9b761ebb925"
+    },
+    {
+      "name": "loaded-diplomacy-accept",
+      "argv": [
+        "python",
+        "host/check_r6_diplomacy.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "host/work/r6/loaded-diplomacy49/checkpoint.c5rt",
+        "--skip-commands",
+        "200",
+        "--choice",
+        "1",
+        "--out",
+        "host/work/r6/loaded-diplomacy-accept"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:43:33.308025+00:00",
+      "pid": 24804,
+      "exit": 0,
+      "end": "2026-10-09T16:44:46.435085+00:00",
+      "log_sha256": "c229bd577f6743358d350cdce61dd97be19711affa3cbb5b6c727cb32f61872b"
+    },
+    {
+      "name": "b3-commit0-control",
+      "argv": [
+        "python",
+        "stand/play/play.py",
+        "--host",
+        "host/out/r6-commit0/civ5host64.exe",
+        "--out",
+        "host/work/r6/b3-commit0-control"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:47:52.587555+00:00",
+      "pid": 24820,
+      "exit": 0,
+      "end": "2026-10-09T16:48:27.969325+00:00",
+      "log_sha256": "71de34d69c23c55a4beb741dc3ea3988ce89556c1f30a72a60da692c19050c09"
+    },
+    {
+      "name": "congress-none-native",
+      "argv": [
+        "python",
+        "host/check_r6_congress.py",
+        "--host",
+        "host/work/r6/congress-none-bin/civ5host64.exe",
+        "--runtime",
+        "runtime/target/debug/civ5-runtime.exe",
+        "--out",
+        "host/work/r6/congress-none-native"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:47:42.198253+00:00",
+      "pid": 27016,
+      "exit": 0,
+      "end": "2026-10-09T16:50:56.888928+00:00",
+      "log_sha256": "246cbbaf4e4bce7be7db56bac40a8c131590c8004c90d0999d986898a360685d"
+    },
+    {
+      "name": "final2-x64-host-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:51:35.193303+00:00",
+      "pid": 28696,
+      "exit": 0,
+      "end": "2026-10-09T16:52:43.439115+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "final-bench-pure",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.bench.test_bench",
+        "stand.bench.test_llm",
+        "stand.bench.test_probe",
+        "stand.play.test_congress",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:52:49.468484+00:00",
+      "pid": 9188,
+      "exit": 0,
+      "end": "2026-10-09T16:53:38.352732+00:00",
+      "log_sha256": "2936f5043ddbf5ca5b2fb8c0bb5e67767d9300a518759a3eae738d3cbfc49c91"
+    },
+    {
+      "name": "final2-x64-43-host-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--major-civs",
+        "43",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:53:28.477512+00:00",
+      "pid": 14976,
+      "exit": 0,
+      "end": "2026-10-09T16:54:42.133902+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "final-biggame-pins",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.test_big_game",
+        "stand.test_pins",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:55:34.235988+00:00",
+      "pid": 30500,
+      "exit": 0,
+      "end": "2026-10-09T16:55:36.113670+00:00",
+      "log_sha256": "66c277c4f20ce7d5450989cc229a16f3ff3efbee8317a7237df60f12df42cbf0"
+    },
+    {
+      "name": "final2-rust-unit",
+      "argv": [
+        "../civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:55:34.700517+00:00",
+      "pid": 1036,
+      "exit": 0,
+      "end": "2026-10-09T16:55:36.668947+00:00",
+      "log_sha256": "d1617105a6399ef6dbe9967ed3febe06528c8af53fd8efe3de1d7c2f25a48d9c"
+    },
+    {
+      "name": "congress-repeal-build",
+      "argv": [
+        "python",
+        "host/work/r6/build_repeal.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:56:02.027650+00:00",
+      "pid": 34780,
+      "exit": 1,
+      "end": "2026-10-09T16:56:02.089504+00:00",
+      "log_sha256": "7bc0454b757d3fc325e01eeb7555974f9b2ef51e5efd28b527e1187bdf789a64"
+    },
+    {
+      "name": "final-event-native-refusals",
+      "argv": [
+        "python",
+        "host/check_r6_events.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--out",
+        "host/work/r6/final-event-native-refusals"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:54:26.209451+00:00",
+      "pid": 34632,
+      "exit": 0,
+      "end": "2026-10-09T16:56:05.173272+00:00",
+      "log_sha256": "8bbaf332930979d7077b9b8ac48be2144e4792b8da78465f8e52072a3a29b647"
+    },
+    {
+      "name": "congress-repeal-build2",
+      "argv": [
+        "python",
+        "host/work/r6/build_repeal.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:56:20.225636+00:00",
+      "pid": 21224,
+      "exit": 0,
+      "end": "2026-10-09T16:56:34.718193+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "b3-freeze-current",
+      "argv": [
+        "python",
+        "host/work/r6/freeze_b3.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:57:09.577335+00:00",
+      "pid": 2556,
+      "exit": 0,
+      "end": "2026-10-09T16:57:31.935946+00:00",
+      "log_sha256": "4ae28a43938fdd74b417fad34e0aadd797a267c9293c30144085d5b4cf7e3830"
+    },
+    {
+      "name": "final-six-real",
+      "argv": [
+        "python",
+        "host/work/r6/real_suite.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:51:24.827519+00:00",
+      "pid": 13836,
+      "exit": 0,
+      "end": "2026-10-09T16:59:25.755073+00:00",
+      "log_sha256": "24f52f71199da368ccab7b71f989d78136e27bf9437e8da1682d630588bb544c"
+    },
+    {
+      "name": "final-b3-frozen",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.bench.test_probe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:59:39.693584+00:00",
+      "pid": 31096,
+      "exit": 0,
+      "end": "2026-10-09T17:00:29.809314+00:00",
+      "log_sha256": "f40092f8c1954d281295980e1e65b65ae79898b9ab45010a2957062583478ae6"
+    },
+    {
+      "name": "b3-combat-fault-diagnostic",
+      "argv": [
+        "python",
+        "host/work/r6/b3-combat-fault.py",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:59:39.926234+00:00",
+      "pid": 33872,
+      "exit": 1,
+      "end": "2026-10-09T17:02:00.447385+00:00",
+      "log_sha256": "98e79b667ceedf57c7467f1f1ad3270cf914828d15b8bc1c071727674682e3ed"
+    },
+    {
+      "name": "congress-repeal-native",
+      "argv": [
+        "python",
+        "host/check_r6_congress.py",
+        "--host",
+        "host/work/r6/repeal-bin/civ5host64.exe",
+        "--runtime",
+        "runtime/target/debug/civ5-runtime.exe",
+        "--out",
+        "host/work/r6/congress-repeal-native",
+        "--repeal"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:59:40.163498+00:00",
+      "pid": 25404,
+      "exit": 0,
+      "end": "2026-10-09T17:03:17.519797+00:00",
+      "log_sha256": "ec4e83201998eac41dc0e7873a3b4f6705866a2408601e88c8c92e6270e89d45"
+    },
+    {
+      "name": "b3-combat-fault2-diagnostic",
+      "argv": [
+        "python",
+        "host/work/r6/b3-combat-fault2.py",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:03:20.287820+00:00",
+      "pid": 33528,
+      "exit": 0,
+      "end": "2026-10-09T17:07:58.208864+00:00",
+      "log_sha256": "857aaff007ce0d45a14d25a219ff8f150dc7969075a16d1db3380390ad114c3c"
+    },
+    {
+      "name": "human-event-prefix",
+      "argv": [
+        "python",
+        "host/work/r6/human_event_prefix.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:09:15.205996+00:00",
+      "pid": 22956,
+      "exit": 1,
+      "end": "2026-10-09T17:09:15.835593+00:00",
+      "log_sha256": "b2d134c9535ae81a8cb2743150fb7dc331da81921a126cf7557bb28845aeaddb"
+    },
+    {
+      "name": "human-event-prefix2",
+      "argv": [
+        "python",
+        "host/work/r6/human_event_prefix2.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:09:31.739058+00:00",
+      "pid": 27580,
+      "exit": 0,
+      "end": "2026-10-09T17:09:57.908360+00:00",
+      "log_sha256": "f7decabd45f359adbb36192b2c1a0a29ce4533005fbcc70e8393b731a6c88759"
+    },
+    {
+      "name": "human-event-client",
+      "argv": [
+        "python",
+        "host/work/r6/human_clients.py",
+        "event"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:10:50.853373+00:00",
+      "pid": 29528,
+      "exit": 0,
+      "end": "2026-10-09T17:11:40.711880+00:00",
+      "log_sha256": "f7e6abbb897c414815039a2f77ad4bac0c98e12f49fd9fabe82de8aa5247e543"
+    },
+    {
+      "name": "human-diplomacy-client",
+      "argv": [
+        "python",
+        "host/work/r6/human_clients.py",
+        "diplomacy"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:10:27.018829+00:00",
+      "pid": 16872,
+      "exit": 0,
+      "end": "2026-10-09T17:12:14.992034+00:00",
+      "log_sha256": "2ae6d49376ea71e0e73864c79160c7812dc0cf0075b38f7a41f97740905c6a0c"
+    },
+    {
+      "name": "human-event-terminal2",
+      "argv": [
+        "python",
+        "host/work/r6/human_clients.py",
+        "event",
+        "event2"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:13:09.724927+00:00",
+      "pid": 38884,
+      "exit": 0,
+      "end": "2026-10-09T17:14:00.541462+00:00",
+      "log_sha256": "85b5c14547140f32b8193515c70a86b75ad403be30f5f9555033f80de00d090e"
+    },
+    {
+      "name": "human-diplomacy-terminal2",
+      "argv": [
+        "python",
+        "host/work/r6/human_clients.py",
+        "diplomacy",
+        "diplomacy2"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T17:13:09.941124+00:00",
+      "pid": 18816,
+      "exit": 0,
+      "end": "2026-10-09T17:14:55.474587+00:00",
+      "log_sha256": "28370c0aa27bd27dd9560c8ef77c3ac0b1b61cb9ef57c2fa60a4f9cce4ee706d"
     }
   ],
   "binary_analysis": "NOT USED",
@@ -5983,7 +6929,8 @@
       ],
       "skipped": [],
       "failures": [],
-      "errors": []
+      "errors": [],
+      "engine_processes": 46
     },
     "real_six_processes": 46,
     "real_six_log": "host/work/r6/final-six-real.log",
@@ -6012,7 +6959,472 @@
         "stdin": "select 1001\nmove 3 4\nsave\n"
       },
       "frozen_failed_profile": "host/out/r6-b3-failed-profile",
-      "private_corrected_fault": "PENDING diagnostic only; does not supersede the unchanged historical FAIL"
+      "private_corrected_fault": {
+        "status": "PASS diagnostic only; historical test remains FAIL",
+        "native": {
+          "byte_equal_replay": true,
+          "canary_scan": "PASS: all episode files",
+          "episodes": {
+            "b1": {
+              "directory": "stand/bench/b2-c69cf92d-b1",
+              "result": {
+                "acceptance_30_turns": false,
+                "agent_commands_dispatched": 21,
+                "agent_decisions": 21,
+                "detail": "N reached",
+                "end_reason": "turn_limit",
+                "environment": "environment.json",
+                "journal_sha256": "737773751e7de25c3c044eee0990a884b51d245f6065b0afd4eee120258e6ee3",
+                "last_observed_turn": 3,
+                "limits": {
+                  "commands_per_turn": 12,
+                  "turns": 3
+                },
+                "observation_audit": "PASS",
+                "refused_by_reason": {},
+                "refused_commands": 0,
+                "session": {
+                  "error": null,
+                  "host_exit_code": 0,
+                  "host_pid": 36840,
+                  "observation_mode": "player_v1",
+                  "observe_players": [
+                    0,
+                    1
+                  ],
+                  "status": "pass",
+                  "version": 1
+                },
+                "session_errors": [],
+                "status": "PASS",
+                "terminal": {
+                  "reason": {
+                    "alive": true,
+                    "game_state": 0,
+                    "observer": false,
+                    "victory": null,
+                    "winner_team": -1
+                  },
+                  "state": "alive"
+                },
+                "turns_completed": 3,
+                "version": 2
+              }
+            },
+            "budget": {
+              "directory": "stand/bench/b2-c69cf92d-budget",
+              "result": {
+                "acceptance_30_turns": false,
+                "agent_commands_dispatched": 0,
+                "agent_decisions": 1,
+                "detail": "next request worst-case cost exceeds remaining budget",
+                "effort": "medium",
+                "end_reason": "budget",
+                "environment": "environment.json",
+                "final_score": {
+                  "cities": 0,
+                  "known_techs": 1,
+                  "own_units": 3,
+                  "total_pop": 0,
+                  "turn": 0
+                },
+                "input_billing": {
+                  "cache_read": {
+                    "token_share": 0,
+                    "tokens": 0,
+                    "usd": "0.000000000000",
+                    "usd_share": 0
+                  },
+                  "cache_write": {
+                    "token_share": 0,
+                    "tokens": 0,
+                    "usd": "0.000000000000",
+                    "usd_share": 0
+                  },
+                  "plain": {
+                    "token_share": 0,
+                    "tokens": 0,
+                    "usd": "0.000000000000",
+                    "usd_share": 0
+                  }
+                },
+                "invalid": 0,
+                "journal_sha256": "7983640f7b9f59fdefb123ea4bf178c1047a17689711bfb6648ac9b67b03e003",
+                "last_observed_turn": 0,
+                "limits": {
+                  "commands_per_turn": 12,
+                  "turns": 3
+                },
+                "loop_metrics": {
+                  "identical_unit_commands": {
+                    "count": 0,
+                    "opportunities": 0,
+                    "share": null
+                  },
+                  "repeated_refused_commands": {
+                    "count": 0,
+                    "opportunities": 0,
+                    "share": null
+                  },
+                  "unit_back_and_forth": {
+                    "count": 0,
+                    "opportunities": 0,
+                    "share": null
+                  }
+                },
+                "max_latency_seconds": 0.00419,
+                "mean_latency_seconds": 0.00419,
+                "model": "claude-haiku-5-5",
+                "observation_audit": "PASS",
+                "operating_point": {
+                  "cache_mode": "system-explicit-ephemeral-5m",
+                  "effort": "medium",
+                  "history_steps": 4,
+                  "max_tokens": 2048,
+                  "prompt_version": "b3-v3",
+                  "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+                  "system_sha256": "b4ac4858be9ce2caea14911077c201546fdd6013e5f6b5fdace16b6610ed3db0"
+                },
+                "refusal_classes": {
+                  "boundary": 0,
+                  "model": 0,
+                  "unclassified": 0
+                },
+                "refusal_reasons": {
+                  "boundary": {},
+                  "model": {},
+                  "unclassified": {}
+                },
+                "refusals": 0,
+                "refused_by_reason": {},
+                "refused_commands": 0,
+                "session": {
+                  "error": null,
+                  "host_exit_code": 0,
+                  "host_pid": 31592,
+                  "observation_mode": "player_v1",
+                  "observe_players": [
+                    0,
+                    1
+                  ],
+                  "status": "pass",
+                  "version": 1
+                },
+                "session_errors": [],
+                "status": "PARTIAL",
+                "steps": 1,
+                "terminal": {
+                  "reason": {
+                    "alive": true,
+                    "game_state": 0,
+                    "observer": false,
+                    "victory": null,
+                    "winner_team": -1
+                  },
+                  "state": "alive"
+                },
+                "total_usd": "0.000000000000",
+                "turns_completed": 0,
+                "usage_complete": true,
+                "usage_tokens": {
+                  "cache_creation_input_tokens": 0,
+                  "cache_read_input_tokens": 0,
+                  "input_tokens": 0,
+                  "output_tokens": 0
+                },
+                "version": 2
+              }
+            },
+            "fake": {
+              "directory": "stand/bench/b2-c69cf92d-fake",
+              "result": {
+                "acceptance_30_turns": false,
+                "agent_commands_dispatched": 22,
+                "agent_decisions": 24,
+                "detail": "N reached",
+                "effort": "medium",
+                "end_reason": "turn_limit",
+                "environment": "environment.json",
+                "final_score": {
+                  "cities": 1,
+                  "known_techs": 1,
+                  "own_units": 2,
+                  "total_pop": 1,
+                  "turn": 3
+                },
+                "input_billing": {
+                  "cache_read": {
+                    "token_share": 0.2,
+                    "tokens": 7200,
+                    "usd": "0.000072000000",
+                    "usd_share": 0.0234375
+                  },
+                  "cache_write": {
+                    "token_share": 0.13333333333333333,
+                    "tokens": 4800,
+                    "usd": "0.000600000000",
+                    "usd_share": 0.1953125
+                  },
+                  "plain": {
+                    "token_share": 0.6666666666666666,
+                    "tokens": 24000,
+                    "usd": "0.002400000000",
+                    "usd_share": 0.78125
+                  }
+                },
+                "invalid": 2,
+                "journal_sha256": "1cc1a3f44d41d2d6dfdb2015342b3ab46aae70250461303a887451ece6c85c49",
+                "last_observed_turn": 3,
+                "limits": {
+                  "commands_per_turn": 12,
+                  "turns": 3
+                },
+                "loop_metrics": {
+                  "identical_unit_commands": {
+                    "count": 0,
+                    "opportunities": 14,
+                    "share": 0.0
+                  },
+                  "repeated_refused_commands": {
+                    "count": 0,
+                    "opportunities": 2,
+                    "share": 0.0
+                  },
+                  "unit_back_and_forth": {
+                    "count": 5,
+                    "opportunities": 15,
+                    "share": 0.3333333333333333
+                  }
+                },
+                "max_latency_seconds": 1.011141,
+                "mean_latency_seconds": 0.051137,
+                "model": "claude-haiku-5-5",
+                "observation_audit": "PASS",
+                "operating_point": {
+                  "cache_mode": "system-explicit-ephemeral-5m",
+                  "effort": "medium",
+                  "history_steps": 4,
+                  "max_tokens": 2048,
+                  "prompt_version": "b3-v3",
+                  "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+                  "system_sha256": "b4ac4858be9ce2caea14911077c201546fdd6013e5f6b5fdace16b6610ed3db0"
+                },
+                "refusal_classes": {
+                  "boundary": 0,
+                  "model": 2,
+                  "unclassified": 1
+                },
+                "refusal_reasons": {
+                  "boundary": {},
+                  "model": {
+                    "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)": 1,
+                    "tech outside current research choices": 1
+                  },
+                  "unclassified": {
+                    "move destination not applicable: cannot end movement on target": 1
+                  }
+                },
+                "refusals": 1,
+                "refused_by_reason": {
+                  "move destination not applicable: cannot end movement on target": 1
+                },
+                "refused_commands": 1,
+                "session": {
+                  "error": null,
+                  "host_exit_code": 0,
+                  "host_pid": 4084,
+                  "observation_mode": "player_v1",
+                  "observe_players": [
+                    0,
+                    1
+                  ],
+                  "status": "pass",
+                  "version": 1
+                },
+                "session_errors": [],
+                "status": "PASS",
+                "steps": 24,
+                "terminal": {
+                  "reason": {
+                    "alive": true,
+                    "game_state": 0,
+                    "observer": false,
+                    "victory": null,
+                    "winner_team": -1
+                  },
+                  "state": "alive"
+                },
+                "total_usd": "0.004032000000",
+                "turns_completed": 3,
+                "usage_complete": true,
+                "usage_tokens": {
+                  "cache_creation_input_tokens": 4800,
+                  "cache_read_input_tokens": 7200,
+                  "input_tokens": 24000,
+                  "output_tokens": 1920
+                },
+                "version": 2
+              }
+            },
+            "replay": {
+              "directory": "stand/bench/b2-c69cf92d-replay",
+              "result": {
+                "acceptance_30_turns": false,
+                "agent_commands_dispatched": 22,
+                "agent_decisions": 24,
+                "detail": "N reached",
+                "effort": "medium",
+                "end_reason": "turn_limit",
+                "environment": "environment.json",
+                "final_score": {
+                  "cities": 1,
+                  "known_techs": 1,
+                  "own_units": 2,
+                  "total_pop": 1,
+                  "turn": 3
+                },
+                "input_billing": {
+                  "cache_read": {
+                    "token_share": 0.2,
+                    "tokens": 7200,
+                    "usd": "0.000072000000",
+                    "usd_share": 0.0234375
+                  },
+                  "cache_write": {
+                    "token_share": 0.13333333333333333,
+                    "tokens": 4800,
+                    "usd": "0.000600000000",
+                    "usd_share": 0.1953125
+                  },
+                  "plain": {
+                    "token_share": 0.6666666666666666,
+                    "tokens": 24000,
+                    "usd": "0.002400000000",
+                    "usd_share": 0.78125
+                  }
+                },
+                "invalid": 2,
+                "journal_sha256": "1cc1a3f44d41d2d6dfdb2015342b3ab46aae70250461303a887451ece6c85c49",
+                "last_observed_turn": 3,
+                "limits": {
+                  "commands_per_turn": 12,
+                  "turns": 3
+                },
+                "loop_metrics": {
+                  "identical_unit_commands": {
+                    "count": 0,
+                    "opportunities": 14,
+                    "share": 0.0
+                  },
+                  "repeated_refused_commands": {
+                    "count": 0,
+                    "opportunities": 2,
+                    "share": 0.0
+                  },
+                  "unit_back_and_forth": {
+                    "count": 5,
+                    "opportunities": 15,
+                    "share": 0.3333333333333333
+                  }
+                },
+                "max_latency_seconds": 1.011141,
+                "mean_latency_seconds": 0.051137,
+                "model": "claude-haiku-5-5",
+                "observation_audit": "PASS",
+                "operating_point": {
+                  "cache_mode": "system-explicit-ephemeral-5m",
+                  "effort": "medium",
+                  "history_steps": 4,
+                  "max_tokens": 2048,
+                  "prompt_version": "b3-v3",
+                  "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+                  "system_sha256": "b4ac4858be9ce2caea14911077c201546fdd6013e5f6b5fdace16b6610ed3db0"
+                },
+                "refusal_classes": {
+                  "boundary": 0,
+                  "model": 2,
+                  "unclassified": 1
+                },
+                "refusal_reasons": {
+                  "boundary": {},
+                  "model": {
+                    "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)": 1,
+                    "tech outside current research choices": 1
+                  },
+                  "unclassified": {
+                    "move destination not applicable: cannot end movement on target": 1
+                  }
+                },
+                "refusals": 1,
+                "refused_by_reason": {
+                  "move destination not applicable: cannot end movement on target": 1
+                },
+                "refused_commands": 1,
+                "replay": "PASS: byte-identical steps.jsonl and matching final result",
+                "session": {
+                  "error": null,
+                  "host_exit_code": 0,
+                  "host_pid": 37956,
+                  "observation_mode": "player_v1",
+                  "observe_players": [
+                    0,
+                    1
+                  ],
+                  "status": "pass",
+                  "version": 1
+                },
+                "session_errors": [],
+                "status": "PASS",
+                "steps": 24,
+                "terminal": {
+                  "reason": {
+                    "alive": true,
+                    "game_state": 0,
+                    "observer": false,
+                    "victory": null,
+                    "winner_team": -1
+                  },
+                  "state": "alive"
+                },
+                "total_usd": "0.004032000000",
+                "turns_completed": 3,
+                "usage_complete": true,
+                "usage_tokens": {
+                  "cache_creation_input_tokens": 4800,
+                  "cache_read_input_tokens": 7200,
+                  "input_tokens": 24000,
+                  "output_tokens": 1920
+                },
+                "version": 2
+              }
+            }
+          },
+          "fake_usage_per_message": {
+            "cache_creation_input_tokens": 200,
+            "cache_read_input_tokens": 300,
+            "input_tokens": 1000,
+            "output_tokens": 80
+          },
+          "real_models": "NOT RUN",
+          "scope": "real x64 engine + local fake HTTP only",
+          "status": "PASS",
+          "usage_scope": "Canned fault-test usage only; real-renderer text measurements belong to check_llm_native.py"
+        },
+        "checks": {
+          "path": "host/work/r6/b3-combat-fault2.json",
+          "sha256": "b3f1f67f8c82ad04469d4d00bde7cdc9e2f48a723989fc164f3fe5e21a80d335"
+        },
+        "proposal": {
+          "path": "host/work/r6/b3-proposed-fault2.diff",
+          "sha256": "39e135401944fe03b6294f0b059de1299431d46baecc65b19ae4d43c69d2fba8"
+        },
+        "unchanged_assertions": "3 turns; 2 invalid responses; 1 host refusal; byte-identical journal replay; zero dispatch at budget0; canary absent from all episode files"
+      },
+      "first_private_diagnostic": {
+        "status": "FAIL",
+        "path": "host/work/r6/b3-combat-fault.json",
+        "reason": "Diagnostic setup put malformed JSON and invalid research consecutively; unchanged second-invalid policy stopped cleanly before any command, host exit0"
+      }
     },
     "b3_frozen_state": {
       "status": "PASS",
@@ -6281,5 +7693,266 @@
   "runtime_profile": {
     "path": "runtime/target/debug/civ5-runtime.exe",
     "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76"
+  },
+  "scope_audit": {
+    "status": "PASS",
+    "branch": "codex/R6",
+    "head": "6095f1b50f7a0111688916f1d8af5b3837cd8a5d",
+    "protected_changed": [],
+    "new_files": [
+      "host/check_r6_congress.py",
+      "host/check_r6_details.py",
+      "host/check_r6_diplomacy.py",
+      "host/check_r6_events.py",
+      "host/check_r6_missions.py",
+      "host/observation_congress.h",
+      "host/observation_events.h",
+      "host/r6_details_probe.h",
+      "runtime/tests/test_congress_observation.py",
+      "runtime/tests/test_diplomacy_observation.py",
+      "runtime/tests/test_event_observation.py",
+      "stand/evidence/r6-diplomacy52.json",
+      "stand/evidence/r6-loaded-play.json",
+      "stand/evidence/r6-sonnet80.json",
+      "stand/play/test_congress.py",
+      "stand/play/test_diplomacy.py",
+      "stand/play/test_events.py",
+      "stand/play/test_r6_missions.py"
+    ],
+    "oversized": [],
+    "tracked_files_changed": [
+      "HANDOFF.md",
+      "host/CONTRACT.md",
+      "host/REPORT.md",
+      "host/actions.h",
+      "host/check_r6_congress.py",
+      "host/check_r6_details.py",
+      "host/check_r6_diplomacy.py",
+      "host/check_r6_events.py",
+      "host/check_r6_missions.py",
+      "host/host.cpp",
+      "host/observation.h",
+      "host/observation_choices.h",
+      "host/observation_congress.h",
+      "host/observation_events.h",
+      "host/r6_details_probe.h",
+      "host/save_format.md",
+      "host/session.h",
+      "host/vp_x64.patch",
+      "runtime/README.md",
+      "runtime/src/main.rs",
+      "runtime/src/observation.rs",
+      "runtime/tests/test_congress_observation.py",
+      "runtime/tests/test_diplomacy_observation.py",
+      "runtime/tests/test_event_observation.py",
+      "stand/bench/README.md",
+      "stand/bench/agent.py",
+      "stand/bench/llm_agent.py",
+      "stand/bench/run_episode.py",
+      "stand/evidence/r6-diplomacy52.json",
+      "stand/evidence/r6-loaded-play.json",
+      "stand/evidence/r6-sonnet80.json",
+      "stand/play/README.md",
+      "stand/play/commands.py",
+      "stand/play/test_congress.py",
+      "stand/play/test_diplomacy.py",
+      "stand/play/test_events.py",
+      "stand/play/test_r6_missions.py",
+      "stand/play/view.py",
+      "stand/run.py"
+    ],
+    "patch_apply": {
+      "status": "PASS",
+      "order": [
+        "vp_x64.patch",
+        "vp_plot_init.patch",
+        "vp_state_init.patch",
+        "vp_x64_save_counts.patch",
+        "vp_x64_localization.patch",
+        "vp_team_flags.patch",
+        "vp_trait_yield_flags.patch",
+        "vp_trace.patch"
+      ]
+    },
+    "self_review": "Ponytail + final scope/guard/fog review; no independent review"
+  },
+  "ledger_limits": {
+    "superseded_logs_with_mismatched_recorded_hash": [
+      "casimir-measure-compile"
+    ],
+    "note": "Early retries reused these log names. Old ledger entries are retained; their original output bytes are not all preserved. Later command names are unique."
+  },
+  "launch_gates": [
+    {
+      "path": "host/work/r6/x86-gate/launch-gate.jsonl",
+      "size": 101044,
+      "sha256": "aba84365f93a3e8d2de3ea53b363157b8eaa35378d4b62d726e2029bc4ded3ec"
+    },
+    {
+      "path": "host/work/r6/x86-gate/process-gate.jsonl",
+      "size": 10159,
+      "sha256": "3dc601ec836efc9658c769ff5abdf162c634f7c310592dc8bd08afb1e458857b"
+    }
+  ],
+  "human_client_checks": [
+    {
+      "checks": {
+        "path": "host/work/r6/human-event2/human-checks.json",
+        "sha256": "d4785566f5a687ef67241f48fd26c2f7106d260d4cdad45d0b7b43aea2ebccb1"
+      },
+      "status": "PASS",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\play\\play.py",
+        "--host",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+        "--load",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-event-prefix2\\checkpoint.c5rt",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-event2"
+      ],
+      "stdin": "event_choice 0 1\nsave\n",
+      "stdout": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-event2-console.log",
+        "sha256": "16d79e2ebba65a981d837a24c046bc1c33ef482cf6f516bb9a65d073347d3536"
+      },
+      "result": {
+        "commands": 1,
+        "end_reason": "save",
+        "journal_sha256": "374206a2e4f3aab97dd1faaa3a33cff7466fe1e9811c565d651d32c4271b7a52",
+        "last_observed_turn": 5,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T17:13:59.608626+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-event2\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "81dc533b157134f93efdaddb663924c254301461caa3b554a2566f2f1f5b1b65",
+          "size": 230449
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 38504,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      }
+    },
+    {
+      "checks": {
+        "path": "host/work/r6/human-diplomacy2/human-checks.json",
+        "sha256": "397612e60f7313dad2712d1c25d135fe710433da2d816db7a0330df032aa808b"
+      },
+      "status": "PASS",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\play\\play.py",
+        "--host",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-b3-failed-profile\\civ5host64.exe",
+        "--load",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\loaded-diplomacy49\\checkpoint.c5rt",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-diplomacy2"
+      ],
+      "stdin": "policy POLICY_ARISTOCRACY\nproduction 1007 PROCESS_FOOD\nproduction 1007 BUILDING_GRANARY\nselect 1002\nskip\nselect 1003\nskip\nselect 1017\nskip\nend_turn\nselect 1002\nskip\nselect 1003\nskip\nselect 1017\nskip\nend_turn\nselect 1002\nskip\nselect 1003\nskip\nselect 1017\nskip\nend_turn\nselect 1002\nskip\nselect 1003\nskip\nselect 1017\nskip\nend_turn\ndiplomacy_choice 1 2\nselect 1002\nskip\nsave\n",
+      "stdout": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-diplomacy2-console.log",
+        "sha256": "d3aa004e432aa8c92566608af5b8ff560c340332e586b1991189630233b9b267"
+      },
+      "result": {
+        "commands": 21,
+        "end_reason": "save",
+        "journal_sha256": "2421fe7a351b122da0063af19ece6ae8aaa8a78224d62ed5397bd071fe3ad253",
+        "last_observed_turn": 53,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T17:14:54.382699+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\human-diplomacy2\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "06ae92ce188a7a80aceaf9f1c7b0904e5a3c7f39aa7a0b9b5b7ec487d3ffee10",
+          "size": 168547
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 1912,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 4,
+        "version": 1
+      }
+    }
+  ],
+  "human_capture_limit": "The initial successful human checks shared a console/ledger filename, so later wrapper output overwrote its prefix. Complete clean captures are human-event-terminal2 and human-diplomacy-terminal2; those stdout hashes are verified.",
+  "qualification_completed_utc": "2026-10-09T17:15:58.632925+00:00",
+  "time_limit": "Four-hour maximum not exhausted. Acceptance remains PARTIAL: only the mandatory-event B1 rule is authorized; unchanged historical native fault test remains FAIL. No extra rule or test edit was inferred from silence.",
+  "implementation_commits": [
+    "6095f1b50f7a0111688916f1d8af5b3837cd8a5d test(host): qualify native Congress repeal and frozen-state B3",
+    "62d72c5faafb78e52da9ad1785cdfef1e799a64b test(r6): qualify final refusals and preserve regression results",
+    "122d762be6cdad3621a5c0bf639ca342b4117e44 test(runtime): retain refusal guards across loaded diplomacy",
+    "a6ccc1ae4ce11e8e19b722421a5ad3232c2c4781 fix(host): include native no-target Congress proposals",
+    "02ac5339ce3d19909ba229bab67cb6ee41566714 R6: answer native friendship requests without bypassing turn guards",
+    "dfcd040cdd41a10e7bf3e4d82c02aa4c1db19c91 R6: expose and submit native Congress proposal choices",
+    "eaf357ccb6bda941f5dc1a708c342cfe6c2750f7 R6: requalify the turn-41 article against x86 localization",
+    "d9558d726b5dfd3d28ea2126a428b276be2616fd R6: measure positive unhappiness and every native yield display",
+    "fed4c8d0d07bbe96af1d47691a93ea44f87530a0 R6: expose and execute native player event choices",
+    "9fb4c48197de3adfaf273f6376469983b0ccd73c R6: classify Casimir import as an older serialized layout",
+    "d8c7ae51b2f09cf0c9e58d7cf85bc0a99413e02b R6: refuse the reproduced Sonnet move before native detour",
+    "fd6501d04992c6ab3e8bf50f1b8347121444fb6e R6 C0: repair merged era callback and qualify R4/R5 builds"
+  ],
+  "self_review": {
+    "status": "COMPLETE within stated scope",
+    "independent": false,
+    "findings_fixed": [
+      "Congress NONE resolutions omitted from options",
+      "Initial end_turn rejection changing into pending diplomacy phase"
+    ],
+    "not_claimed": [
+      ">=30 turn B1 acceptance",
+      "Original-client causal equivalence from preserved-reference agreement",
+      "Universal recovery after unexplained partial mission mutation",
+      "Organic Congress voting cycle",
+      "Other diplomacy decisions",
+      "Clean budget/EOF stop during pending diplomacy"
+    ]
   }
 }
