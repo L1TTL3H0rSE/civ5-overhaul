@@ -146,11 +146,12 @@ static std::string trimText(const std::string& text) {
     return begin == std::string::npos ? "" : text.substr(begin, end - begin + 1);
 }
 static std::string argumentText(const Localization::ParameterArgument& arg, const std::string& transform) {
-    if (transform == "gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};" &&
+    bool upperArticle = transform == "gender *:an?An {1}; *:the?The {1}; *:no_article?{1}; other?A {1};";
+    if ((upperArticle || transform == "gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};") &&
         arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING) {
-        const char* article = arg.m_str->HasFormByGender("*:an", 4, 0) ? "an " :
-            arg.m_str->HasFormByGender("*:the", 5, 0) ? "the " :
-            arg.m_str->HasFormByGender("*:no_article", 12, 0) ? "" : "a ";
+        const char* article = arg.m_str->HasFormByGender("*:an", 4, 0) ? (upperArticle ? "An " : "an ") :
+            arg.m_str->HasFormByGender("*:the", 5, 0) ? (upperArticle ? "The " : "the ") :
+            arg.m_str->HasFormByGender("*:no_article", 12, 0) ? "" : (upperArticle ? "A " : "a ");
         return std::string(article) + arg.m_str->toUTF8();
     }
     if (transform.compare(0, 7, "plural ") == 0) {

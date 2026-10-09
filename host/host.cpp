@@ -30,7 +30,7 @@ std::string g_logDir;                                   // where fireworks.cpp p
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
 #ifdef CIV5_HOST_X64
 bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, const char*, std::string&);
-bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&);
+bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&, int completedAITurn);
 #endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 
@@ -1440,12 +1440,14 @@ static int runHost(int argc, char** argv) {
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, engine, err) && moveCommand(ctx, engine, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
     if (go && big && !bigSample(ctx, ctx->GetGame()->GetGameTurn(), 0, err)) { fail(err); go = false; }
+    int completedAITurn = -1;
     for (int t = 0; go && mode != "init" && t < turns; ++t) {
         stageBegin("turn");
         DWORD started = GetTickCount();
         bool played = big ? playAITurn(ctx, engine, err) : activateHuman(ctx, engine, err) && playTurn(ctx, engine, err);
         DWORD elapsed = GetTickCount() - started;
         if (played && big) played = bigSample(ctx, ctx->GetGame()->GetGameTurn(), elapsed, err);
+        if (played && big) completedAITurn = ctx->GetGame()->GetGameTurn();
         go = stageEnd(played, err);
     }
     // The legacy --turns loop needs the same readiness refresh as an explicit end_turn action.
@@ -1455,7 +1457,7 @@ static int runHost(int argc, char** argv) {
         bool saved = snapshot(ctx, "final");
         err = "snapshot failed";
 #ifdef CIV5_HOST_X64
-        if (saved && *g.arg("save-out")) saved = writeRuntimeSave(ctx, g.arg("save-out"), err);
+        if (saved && *g.arg("save-out")) saved = writeRuntimeSave(ctx, g.arg("save-out"), err, completedAITurn);
 #endif
         go = stageEnd(saved, err);
     }
@@ -1463,7 +1465,9 @@ static int runHost(int argc, char** argv) {
 
     // ---- teardown
     stageBegin("teardown");
+    printf("teardown: context Uninit\n");
     ctx->Uninit();
+    printf("teardown: localization Shutdown\n");
 #ifdef CIV5_HOST_X64
     typedef bool (*ShutdownText)();
     ShutdownText shutdownText = (ShutdownText)GetProcAddress(h, "?Shutdown@Localization@@YA_NXZ");
@@ -1471,8 +1475,11 @@ static int runHost(int argc, char** argv) {
 #else
     Localization::Shutdown();
 #endif
+    printf("teardown: text Close\n");
     text.Close();
+    printf("teardown: database Close\n");
     db.Close();
+    printf("teardown: FreeLibrary\n");
     FreeLibrary(h);
     stageEnd(true);
     if (g.status == "running") g.status = "pass";

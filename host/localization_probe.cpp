@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural") && strcmp(argv[4], "plural_is") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "article_upper") && strcmp(argv[4], "plural") && strcmp(argv[4], "plural_is") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -76,17 +76,22 @@ int main(int argc, char** argv) {
 #endif
         return out ? 0 : 3;
     }
-    if (argc == 5 && !strcmp(argv[4], "composition")) {
+    if (argc == 5 && (!strcmp(argv[4], "composition") || !strcmp(argv[4], "article_upper"))) {
+        bool upper = !strcmp(argv[4], "article_upper");
         const char* values[] = {"TXT_KEY_CIV_BARBARIAN_ADJECTIVE", "TXT_KEY_CIV_AUSTRIA_ADJECTIVE", "Barbarian", "Austrian", "English", "", "TXT_KEY_CIV_NETHERLANDS_ADJECTIVE", "TXT_KEY_BUILDING_ALHAMBRA", "TXT_KEY_BUILDING_BIG_BEN", "TXT_KEY_LEADER_BOUDICCA"};
-        for (int i=0; i<10; ++i) {
-            Localization::String text = Localization::Lookup("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED");
-            text.PushArgument("TXT_KEY_UNIT_SHOSHONE_PATHFINDER");
-            text.PushArgument("TXT_KEY_UNIT_BRUTE");
-            text.PushArgument(values[i]);
-            text.PushArgument(7);
+        for (int i=0; i<(upper ? 11 : 10); ++i) {
+            Localization::String text = Localization::Lookup(i == 10 ? "TXT_KEY_UNIT_CAPTURED_DETAILED" :
+                upper ? "TXT_KEY_GRAMMAR_UPPER_A_AN" : "TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED");
+            if (!upper) {
+                text.PushArgument("TXT_KEY_UNIT_SHOSHONE_PATHFINDER");
+                text.PushArgument("TXT_KEY_UNIT_BRUTE");
+            }
+            if (i == 10) { text.PushArgument("TXT_KEY_UNIT_WORKER"); text.PushArgument("TXT_KEY_LEADER_ASKIA"); }
+            else text.PushArgument(values[i]);
+            if (!upper) text.PushArgument(7);
             size_t bytes=0;
             const char* result=text.toUTF8(bytes);
-            out << "{\"argument\":" << quote(values[i]) << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
+            out << "{\"argument\":" << quote(i == 10 ? "actual Worker/Askia capture" : values[i]) << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
             out.flush();
         }
 #ifndef CIV5_HOST_X64

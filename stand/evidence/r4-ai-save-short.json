@@ -1,0 +1,84 @@
+{
+  "restore": [
+    {
+      "path": "turn",
+      "difference": null
+    },
+    {
+      "path": "active_player",
+      "difference": null
+    },
+    {
+      "path": "players",
+      "difference": null
+    },
+    {
+      "path": "map",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.rng.sync",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.economy",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.work",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.combat.events",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.city_health",
+      "difference": null
+    }
+  ],
+  "continued": [
+    {
+      "path": "turn",
+      "difference": null
+    },
+    {
+      "path": "active_player",
+      "difference": null
+    },
+    {
+      "path": "players",
+      "difference": null
+    },
+    {
+      "path": "map",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.rng.sync",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.economy",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.work",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.combat.events",
+      "difference": null
+    },
+    {
+      "path": "diagnostics.city_health",
+      "difference": null
+    }
+  ],
+  "source_save": "D:\\civ5-runs\\20261009-125006-r4-i2-ai-save-after2-new-1\\checkpoint.c5rt",
+  "producer_exit": 3221226356,
+  "load_exit": 0,
+  "scope": "All nine restored and continued paths equal at turns 1 and 2; fresh producer/control teardown crashes remain a separate failure.",
+  "crash_stack": "exception 80000003 chance=1 address=00007FFF17FC3AB0 thread=24536\nexception 80000003 chance=1 address=00007FFF17F36BA4 thread=14944\nexception c0000374 chance=1 address=00007FFF17FB7EB5 thread=14944\nsymbols 1 error 0\n00 00007fff17fb7eb5 RtlpMuiRegCreateRegistryInfo+0x1b5\n01 00007fff17f36be5 LdrResSearchResource+0x835\n02 00007fff17f01262 RtlSetProcessPreferredUILanguages+0xba2\n03 00007fff17fc058a RtlLengthCurrentClearRunForwardEx+0x41a\n04 00007fff17ebd313 RtlFreeHeap+0x733\n05 000000006075cabc free+0x1c\n06 00007ffe8e6993b8 CvTreasury::~CvTreasury+0x2a\n07 00007ffe8e69c4ce CvTreasury::~CvTreasury+0x10\n08 00007ffe8e2bbf1f CvPlayer::~CvPlayer+0x39b\n09 00007ffe8e556e34 CvPlayerAI::~CvPlayerAI+0x10\n10 00007ffe8e54df9b CvEnumMap<PlayerTypes,CvPlayerAI,1>::uninit+0x61\n11 00007ffe8e1e948c CvGlobals::uninit+0xe\n12 00007ff6d079527f runHost+0x2e80\n13 00007ff6d0806fee __tmainCRTStartup+0x11a\n14 00007fff1645cd87 BaseThreadInitThunk+0x17\n15 00007fff17f4caec RtlUserThreadStart+0x2c\nexception c0000374 chance=0 address=00007FFF17FB7EB5 thread=14944\n00 00007fff17fb7eb5 RtlpMuiRegCreateRegistryInfo+0x1b5\n01 00007fff17f36be5 LdrResSearchResource+0x835\n02 00007fff17f01262 RtlSetProcessPreferredUILanguages+0xba2\n03 00007fff17fc058a RtlLengthCurrentClearRunForwardEx+0x41a\n04 00007fff17ebd313 RtlFreeHeap+0x733\n05 000000006075cabc free+0x1c\n06 00007ffe8e6993b8 CvTreasury::~CvTreasury+0x2a\n07 00007ffe8e69c4ce CvTreasury::~CvTreasury+0x10\n08 00007ffe8e2bbf1f CvPlayer::~CvPlayer+0x39b\n09 00007ffe8e556e34 CvPlayerAI::~CvPlayerAI+0x10\n10 00007ffe8e54df9b CvEnumMap<PlayerTypes,CvPlayerAI,1>::uninit+0x61\n11 00007ffe8e1e948c CvGlobals::uninit+0xe\n12 00007ff6d079527f runHost+0x2e80\n13 00007ff6d0806fee __tmainCRTStartup+0x11a\n14 00007fff1645cd87 BaseThreadInitThunk+0x17\n15 00007fff17f4caec RtlUserThreadStart+0x2c\nexit c0000374\n",
+  "stack_collector_source_sha256": "d0987e656670331998227574188b02634a9b1167d9504b03455cf6d7e44b989a"
+}

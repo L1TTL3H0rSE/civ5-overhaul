@@ -110,7 +110,7 @@ def run(args):
     directory = Path(directory)
     cmd += ['--profile','big-43','--turn-ack','stdio']
     if args.save_out:
-        cmd += ['--save-out',str(directory/'checkpoint.c5rt')]
+        cmd += ['--save-out',str(directory/('continued.c5rt' if args.save else 'checkpoint.c5rt'))]
     manifest = json.loads((directory/'manifest.json').read_text())
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
                     summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')

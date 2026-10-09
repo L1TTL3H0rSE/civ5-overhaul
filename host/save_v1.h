@@ -160,13 +160,32 @@ static void writeNewRuntimeSave(const char* path, const std::vector<unsigned cha
     }
 }
 
-bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error) {
+bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error, int completedAITurn) {
     try {
         if (runtimeSaveIdentity.size() != 9) throw std::runtime_error("runtime save identity unavailable");
         ICvGame1* game = ctx->GetGame();
         int turn = game->GetGameTurn(), player = game->GetActivePlayer();
-        if (turn < 0 || player < 0 || player >= MAX_PLAYERS || !game->GetPlayer((PlayerTypes)player)->IsTurnActive())
-            throw std::runtime_error("runtime save requires an active player checkpoint");
+        if (turn < 0 || player < 0 || player >= MAX_PLAYERS)
+            throw std::runtime_error("runtime save checkpoint is invalid");
+        if (completedAITurn >= 0) {
+            // The caller certifies TURN_END checks; Update has handed the next round to a real AI player.
+            if (completedAITurn != turn || turn == 0 || game->GetNumGameTurnActive() != 1)
+                throw std::runtime_error("runtime save requires a completed AI round");
+            int activeCount = 0;
+            for (int p = 0; p < MAX_PLAYERS; ++p) {
+                ICvPlayer1* participant = game->GetPlayer((PlayerTypes)p);
+                bool alive = participant->IsAlive(), active = participant->IsTurnActive();
+                bool invalid = (alive && participant->IsHuman()) || (active && !alive);
+                if (active) ++activeCount;
+                participant->Destroy();
+                if (invalid) throw std::runtime_error("runtime save AI boundary has an invalid participant");
+            }
+            if (activeCount != 1) throw std::runtime_error("runtime save AI turn-active count disagrees");
+        } else {
+            ICvPlayer1* active = game->GetPlayer((PlayerTypes)player);
+            bool ready = active->IsTurnActive(); active->Destroy();
+            if (!ready) throw std::runtime_error("runtime save requires an active player checkpoint");
+        }
         RuntimeSaveStream s;
         ctx->GetPreGame()->write(s);
         unsigned preSize = s.GetPosition();
