@@ -78,6 +78,10 @@ selected DLL unit. It does not move the unit or draw the original client's minim
 AI gold-tribute requests dispatch `ICvNetMessageHandler2::ResponseMinorCivBullyGold` with the supplied
 arguments. `minor_bully_gold.jsonl` records eligibility and before/after treasury; an eligible request
 must produce a real increase. VP applies tribute scaling, yields and diplomatic consequences.
+`GameplayWallCreated` records the actual city and its building defense when VP refreshes wall graphics,
+including removal. `AddUnitMessage` records unit/player/text and display metadata in `unit_messages.jsonl`,
+returning the durable message's assigned ID. Core callers discard that handle; parent-event links remain
+unsupported. These headless presentation records do not mutate buildings, units or treasury.
 
 The legacy x86 `--command move --turns 1` boundary now calls the same `UpdateTestEndTurn` readiness
 refresh as the action path and x64. Pre-R4 `01ae171` reproduces its stale `blocking_type=-1`; the actual

@@ -378,12 +378,33 @@ struct ScriptSystem : ScriptSystemStubs {
 struct UserInterface : UserInterfaceStubs {
     ICvGameContext1* ctx;
     int selectedPlayer, selectedUnit;
+    unsigned unitMessageSequence;
     bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
     int cycle;
     bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    uint AddUnitMessage(uint parent, const IDInfo& unit, PlayerTypes player, bool force, int length, const char* text,
+                        LPCTSTR sound, InterfaceMessageTypes type, LPCSTR icon, ColorTypes color, int x, int y,
+                        bool offscreen, bool onscreen) override {
+        R1_ICV("ui.AddUnitMessage")
+        // All reached core callers discard the handle; return the durable headless message's real ID.
+        if (parent || !text || player < 0 || player >= MAX_PLAYERS || unit.eOwner < 0 || unit.eOwner >= MAX_PLAYERS ||
+            unit.iID < 0 || length < 0 || unitMessageSequence == UINT_MAX) {
+            engineUnsupported("ui.AddUnitMessage.arguments"); return 0;
+        }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\unit_messages.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write unit message"); return 0; }
+        unsigned id = unitMessageSequence + 1;
+        int wrote = fprintf(f, "{\"id\":%u,\"parent\":%u,\"turn\":%d,\"player\":%d,\"unit_owner\":%d,\"unit\":%d,\"force\":%s,\"length\":%d,\"text\":%s,\"sound\":%s,\"type\":%d,\"icon\":%s,\"color\":%d,\"x\":%d,\"y\":%d,\"offscreen\":%s,\"onscreen\":%s}\n",
+            id, parent, ctx->GetGame()->GetGameTurn(), player, unit.eOwner, unit.iID, force ? "true" : "false", length,
+            jstr(text).c_str(), sound ? jstr(sound).c_str() : "null", type, icon ? jstr(icon).c_str() : "null", color,
+            x, y, offscreen ? "true" : "false", onscreen ? "true" : "false");
+        if (fclose(f) || wrote < 0) { fail("unit message write failed"); return 0; }
+        unitMessageSequence = id;
+        return id;
+    }
     bool IsSelectedUnitRevealingNewPlots() const override { R1_ICV("ui.IsSelectedUnitRevealingNewPlots") return selectedUnitRevealing; }
     void SetSelectedUnitRevealingNewPlots(bool value) override { R1_ICV("ui.SetSelectedUnitRevealingNewPlots") selectedUnitRevealing = value; }
     bool selectionEvent(const char* operation, ICvUnit1* unit) {
