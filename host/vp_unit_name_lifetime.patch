@@ -1,0 +1,12 @@
+--- a/CvGameCoreDLL_Expansion2/CvUnitClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvUnitClasses.cpp
+@@ -1640,7 +1640,8 @@
+ {
+ 	PRECONDITION(i < GetNumUnitNames(), "Index out of bounds");
+ 	PRECONDITION(i > -1, "Index out of bounds");
+-	return (m_paszUnitNames) ? m_paszUnitNames[i] : NULL;
++	// Keep both arms pointer-typed: a CvString arm creates a destroyed temporary.
++	return (m_paszUnitNames) ? m_paszUnitNames[i].c_str() : NULL;
+ }
+ 
+ /// Unique great works created by individual units.

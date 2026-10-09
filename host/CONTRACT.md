@@ -283,7 +283,8 @@ Manual build, with a separate source tree containing `host/vp_x64.patch`, the es
 `host/vp_x64_save_counts.patch` (legacy container and path-cache lengths stay unsigned 32-bit),
 `host/vp_x64_localization.patch` (friend access for form metadata; no layout change), plus
 `host/vp_team_flags.patch` (consume and clear unused legacy team flag padding) and
-`host/vp_trait_yield_flags.patch` (initialize and reconstruct three derived trait caches):
+`host/vp_trait_yield_flags.patch` (initialize and reconstruct three derived trait caches), and
+`host/vp_unit_name_lifetime.patch` (R9: borrow unique-name bytes from their live table entry):
 
 V2 keeps the patches disjoint: apply each once to clean Release-5.4.6. Plot initialization
 is no longer duplicated in `vp_x64.patch` or `vp_state_init.patch`; the three trait resets
@@ -342,6 +343,23 @@ and the earlier 58-case corpus match byte for byte. Other invocation/transform s
 The reached pantheon transform `plural 1?has; 2?have;` is also supported, with ten paired
 x86/native library cases recorded in the R2 iteration 2 evidence.
 Native regression can select the isolated binary profile with `CIV5_R1_NATIVE_OUT`.
+
+R9 makes the name-key ownership boundary explicit. `CvUnitEntry::GetUnitNames` returns the
+selected table entry's `c_str()` (or NULL for an absent table), valid while that entry is alive
+and unchanged. It must not return a temporary `CvString`'s buffer. The class/integer conditional
+in the old getter created and destroyed such a temporary before returning its pointer; this was
+measured in an AMD64 process, including the matching `RtlFreeHeap` call. No key normalization is
+permitted. `Localization::Lookup` borrows a valid NUL-terminated input for the duration of the call;
+the returned `String` owns its copied text through `SharedString`. A `toUTF8` result is borrowed
+from that `String` and must not outlive or survive mutation of its owner.
+
+`CIV5_R9_NAME_TRACE=1` records each Lookup before and after journaling in `calls.jsonl.names.raw`:
+pointer, strlen, first 32 bytes, caller-buffer/adapter-temporary origin, and stack addresses with
+module-relative offsets. This opt-in address diagnostic is separate from the deterministic
+journal, flushes each record, and is qualified for the existing single-thread engine profile.
+`host/check_r9_name_lifetime.py --vp <copy> --build-dir <AMD64-build> --out <new-directory>`
+compiles the exact getter body with the real `CvString` type and checks table-pointer identity
+for short/long keys and the absent-table branch without dereferencing a dangling result.
 
 Summary mode groups argumentless Database, FLua, FDataStream and FCRC calls into counts and ordered FNV fingerprints;
 arguments, missing columns, Localization keys/results, ICv/host events and refusals stay individual.
