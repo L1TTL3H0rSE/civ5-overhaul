@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "date": "2026-10-09",
+  "round": 2,
+  "code": "main d1f6d64 (R5 profile, prompt v2, no structured output yet)",
+  "caps": "truncated replicates by owner decision 15: runs stop at their USD caps",
+  "episodes": {
+    "b2r2-haiku": {
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "end_reason": "turn_limit",
+      "detail": "N reached",
+      "turns_completed": 30,
+      "steps": 123,
+      "invalid": 3,
+      "refusals": 0,
+      "total_usd": "0.145475010000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 1069904,
+        "cache_read_input_tokens": 11981,
+        "input_tokens": 492,
+        "output_tokens": 23136
+      },
+      "mean_latency_seconds": 6.277249,
+      "max_latency_seconds": 46.991086,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 4,
+        "own_units": 4,
+        "total_pop": 3,
+        "turn": 30
+      },
+      "observation_audit": "PASS",
+      "journal_sha256": "f7aea12f4c891554803e01af271a535232c1ce75a45a75ee29a94434f8d6eca1",
+      "system_prompt_sha256": "7cdfd0f3c1bd72d8d5ccf5bbd724f5647615b81f78d62b2ff42ea9f18517e161",
+      "step_statuses": {
+        "ok": 120,
+        "invalid": 3
+      },
+      "failure_reasons": {
+        "production outside current own city choices": 1,
+        "command params differ from schema": 1,
+        "mandatory: end_turn blocking_type=3": 1
+      },
+      "inputs": {
+        "agent": "9a672b9cba77549318a968e31add28f2b0a1b4689117e5eaea5826ee75311db8",
+        "controller": "c77f38ac01bc55cf0321845db073fb67f284b494a73243b852fd77af7770bb2e",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+        "llm_agent": "ab3700093832cc44da2943822ac893875fb2336396a581d63ba4a8cd50bb6355",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "833ef1c98af38c58706345f36da2678d3014e02325e882cdf7aa9fea85c5640a",
+        "observation_source": "de781ab6a8d826a147cb3c80d15a1e2b0a597516335b6da4dc38a85988b23e44",
+        "prices": "38cd46eac1fc02adaaf5f70ad648386848a85dd7ff9eaea023d6ab059c36ef2c",
+        "renderer": "838253f31b215b61868e8867f21a3c7629a1b3f36e10ca0e6dcabb8288ac2a87",
+        "runtime_source": "bd1249fd88d2d7c0b5587c582bf19f3ce923cce5a1840d17269e54bbd83f2c63",
+        "rust": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+        "sqlite": "900cf8f235b37446c3293bb57d9faf0ce7517a29fa4d16979f18a39487efac0d",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    },
+    "b2r2-sonnet": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "end_reason": "error",
+      "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+      "turns_completed": 10,
+      "steps": 80,
+      "invalid": 10,
+      "refusals": 10,
+      "total_usd": "1.738581500000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 663143,
+        "cache_read_input_tokens": 11940,
+        "input_tokens": 320,
+        "output_tokens": 7889
+      },
+      "mean_latency_seconds": 6.225186,
+      "max_latency_seconds": 47.400492,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 2,
+        "own_units": 3,
+        "total_pop": 2,
+        "turn": 10
+      },
+      "observation_audit": null,
+      "journal_sha256": "eb4170ec4c4c48c030cebf890ca3679a3eb00cfd9a63cfe4e7b935e12e6ac31d",
+      "system_prompt_sha256": "7cdfd0f3c1bd72d8d5ccf5bbd724f5647615b81f78d62b2ff42ea9f18517e161",
+      "step_statuses": {
+        "ok": 59,
+        "rejected": 10,
+        "invalid": 10,
+        "error": 1
+      },
+      "failure_reasons": {
+        "session move requires an adjacent destination": 7,
+        "unit missing or command not applicable": 1,
+        "command must contain exactly type, unit, params": 7,
+        "no JSON object in the response": 1,
+        "unknown command type or non-integer unit": 1,
+        "promotion not applicable to the owned unit": 2,
+        "promotion outside that unit's legal list": 1,
+        "runtime action failed; see session_result.json": 1
+      },
+      "inputs": {
+        "agent": "9a672b9cba77549318a968e31add28f2b0a1b4689117e5eaea5826ee75311db8",
+        "controller": "c77f38ac01bc55cf0321845db073fb67f284b494a73243b852fd77af7770bb2e",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+        "llm_agent": "ab3700093832cc44da2943822ac893875fb2336396a581d63ba4a8cd50bb6355",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "833ef1c98af38c58706345f36da2678d3014e02325e882cdf7aa9fea85c5640a",
+        "observation_source": "de781ab6a8d826a147cb3c80d15a1e2b0a597516335b6da4dc38a85988b23e44",
+        "prices": "38cd46eac1fc02adaaf5f70ad648386848a85dd7ff9eaea023d6ab059c36ef2c",
+        "renderer": "838253f31b215b61868e8867f21a3c7629a1b3f36e10ca0e6dcabb8288ac2a87",
+        "runtime_source": "bd1249fd88d2d7c0b5587c582bf19f3ce923cce5a1840d17269e54bbd83f2c63",
+        "rust": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+        "sqlite": "900cf8f235b37446c3293bb57d9faf0ce7517a29fa4d16979f18a39487efac0d",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    },
+    "b2r2-opus": {
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "end_reason": "refused",
+      "detail": "three consecutive host refusals",
+      "turns_completed": 16,
+      "steps": 97,
+      "invalid": 2,
+      "refusals": 11,
+      "total_usd": "4.318679800000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 824284,
+        "cache_read_input_tokens": 11939,
+        "input_tokens": 388,
+        "output_tokens": 9666
+      },
+      "mean_latency_seconds": 9.926898,
+      "max_latency_seconds": 49.392598,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 2,
+        "own_units": 2,
+        "total_pop": 2,
+        "turn": 16
+      },
+      "observation_audit": "PASS",
+      "journal_sha256": "4ac979ff129b5e425c0d4233e9cc170582b596042d2962291c88ce8e0bd9891f",
+      "system_prompt_sha256": "7cdfd0f3c1bd72d8d5ccf5bbd724f5647615b81f78d62b2ff42ea9f18517e161",
+      "step_statuses": {
+        "ok": 84,
+        "rejected": 11,
+        "invalid": 2
+      },
+      "failure_reasons": {
+        "move destination not applicable: cannot end movement on target": 5,
+        "session move requires an adjacent destination": 1,
+        "promotion not applicable to the owned unit": 4,
+        "wrong parameter type: target_player": 1,
+        "mandatory: end_turn blocking_type=9": 1,
+        "unit missing or command not applicable": 1
+      },
+      "inputs": {
+        "agent": "9a672b9cba77549318a968e31add28f2b0a1b4689117e5eaea5826ee75311db8",
+        "controller": "c77f38ac01bc55cf0321845db073fb67f284b494a73243b852fd77af7770bb2e",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "dd07394e66832561e5a60258dba7c9d11214ee31e9761c3a296c301d4f40af6b",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "389180803150b34f3e9743fa9d643c972e4eb479cdcde6d28c470c2e1bafc456",
+        "llm_agent": "ab3700093832cc44da2943822ac893875fb2336396a581d63ba4a8cd50bb6355",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "833ef1c98af38c58706345f36da2678d3014e02325e882cdf7aa9fea85c5640a",
+        "observation_source": "de781ab6a8d826a147cb3c80d15a1e2b0a597516335b6da4dc38a85988b23e44",
+        "prices": "38cd46eac1fc02adaaf5f70ad648386848a85dd7ff9eaea023d6ab059c36ef2c",
+        "renderer": "838253f31b215b61868e8867f21a3c7629a1b3f36e10ca0e6dcabb8288ac2a87",
+        "runtime_source": "bd1249fd88d2d7c0b5587c582bf19f3ce923cce5a1840d17269e54bbd83f2c63",
+        "rust": "eb1a3eb470287157a11133376f9b7587dabf3d9ae721be69e1b0d26972296a11",
+        "sqlite": "900cf8f235b37446c3293bb57d9faf0ce7517a29fa4d16979f18a39487efac0d",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    }
+  }
+}
