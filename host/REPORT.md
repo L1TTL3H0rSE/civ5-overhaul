@@ -55,7 +55,7 @@ closed: rename the saved V2 `.bak-v2-07c7374c` back to `CvGameCore_Expansion2.dl
 V3 created no installed backup and changed no installed file.
 
 [Evidence](../stand/evidence/v3-name-lifetime.json), [build](../stand/evidence/v3-build.json),
-[apply checks](../stand/evidence/v3-apply-check.json), [input hashes](../stand/evidence/v3-inputs.zip),
+[apply checks](../stand/evidence/v3-apply-check.json), input hashes `host/work/v3-inputs.zip` (kept out of git, sha256 a9d2fda509e45d4966391e26e4c7af9fc85854a8f1383e04d5aaa3d2fe6bb3b6),
 [upstream PR text](../mods/upstream/unit_name_lifetime.md). Exact commands and local commits:
 `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/V3/impl-status.md`.
 Ponytail self-review only; independent acceptance remains with Fable.
