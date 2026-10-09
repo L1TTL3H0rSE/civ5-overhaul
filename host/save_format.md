@@ -83,7 +83,9 @@ by two fresh processes on the exact same profile, and the original UTF-8 bytes o
 PATHS match the producer. No identity rebinding or history reconstruction is used. Production
 DLL continuation still diverges. Research cache layouts and the separate
 `host-events-r8-selection` marker are experimental and are rejected by the normal v1 decoder;
-they are not a migration or a promoted save-format change.
+they are not a migration or a promoted save-format change. The research-only native-cache rollup
+likewise does not change this production v1 contract: nine-PATH continuation can agree while
+raw builder/player state still differs. Full raw equality remains a separate mandatory gate.
 
 Bounds remain 64 MiB on disk and 256 MiB inflated. Publication uses a new `<file>.tmp`, checks
 write/flush/close, then renames on the same volume without replacement. Existing destinations

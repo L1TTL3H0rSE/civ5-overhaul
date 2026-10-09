@@ -1,0 +1,10 @@
+--- a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
+@@ -78,6 +78,7 @@
+ 	m_iNaturalWonderHappinessModifier(0),
+ 	m_iNearbyImprovementCombatBonus(0),
+ 	m_iNearbyImprovementBonusRange(0),
++	m_eCombatBonusImprovement(NO_IMPROVEMENT),
+ 	m_iCultureBuildingYieldChange(0),
+ 	m_iWarWearinessModifier(0),
+ 	m_iEnemyWarWearinessModifier(0),

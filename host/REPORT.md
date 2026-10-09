@@ -26,15 +26,28 @@ Measured category2 dependencies and controlled results:
 - Wonder AI latest flavor values differ in63 players; preserving the real field removes
   WonderProductionAI and CitySpecializationAI serialized differences at101.
 - Host selection is player0/unit4721 before save, absent after reload; at101 the unit
-  cycle starts4721 versus2804. Selection restoration is an isolated experiment.
+  cycle starts4721 versus2804. Restoring the actual selection removes that cycle difference.
+- Culture boredom value/turn is omitted: player0 has5/99, explicit loss control has0/0.
+  Real-field preservation removes all four-player influence differences at101; the same-profile
+  loss control restores them. Both culture reloads still pass all nine PATHS100..105.
 
 The espionage append reader is category3. R8 also measures leading-NUL/truncated
 name bytes; R9 independently proved a dangling temporary in GetUnitNames. Its exact
 tracked lifetime patch is a research dependency, not a merge or an R8 binary-analysis claim.
+Another category3 defect is measured at player31 Traits byte594: `m_eCombatBonusImprovement`
+is0 versus16903516. Its entry constructor omits initialization; a NULL DB field leaves it
+unwritten and `InitPlayerTraits` copies it. A one-line `NO_IMPROVEMENT` constructor candidate
+is retained separately. The source and both fresh reloads contain-1 at the measured field,
+with all other44223 bytes of the uniquely matched Traits record equal. Both reloads still
+have the same turn101 builder difference; the trait fix does not explain that divergence.
 
 No DLL cache candidate is promoted. Nine-PATH continuation passes in isolated trade,
 lifecycle and flavor profiles, but raw game/player continuation still fails. Remaining
-city/culture/builder dependencies are under explicit experiments, not accepted differences.
+builder divergence is measured, not accepted: at101 the first remaining byte24479951 is
+`CvBuilderTaskingAI::m_bestRouteTypeAndValue` for player22; player38 also differs, with worker
+`m_eHomelandMove`0/10 in both players. Full raw bytes at100 are equal. Preserving the actual
+Homeland `m_bNeedsUpdate` flag does not remove these differences. Exact route-map entries
+and the next measurement are in `host/work/r8/builder-field-proof.json`; category5 remains.
 Official x86 save/load is NOT RUN; no category4 acceptance. R4 map water-refresh behavior
 is preserved. Full DLL serialization is byte-covered; AStar secondary partial-move nodes
 and scratch are outside the cache probe. Nested ranges and repeated global-cache rows
@@ -44,6 +57,13 @@ are not distinct fields. Projection/save writing have zero measured side effects
 Evidence/current gates: [r8-reload.json](../stand/evidence/r8-reload.json).
 Reproduction, candidate order and retained failed controls: [R8 tools](r8/README.md).
 Only validated diagnostic-history persistence is production code at this point.
+Both probe-free reloads match all nine PATHS100..105. Complete DLL bytes match at100 and
+102..105; only turn101 player bytes differ, while raw game/team hashes match throughout.
+The diagnostic Homeland profile has the same checkpoint pattern. This narrows the failure
+but does not pass the mandatory all-checkpoint gate or prove an official-client transient.
+Probe-free rollup and trait-control outcomes are recorded separately in the evidence. Their
+private selection format is rejected by the normal decoder. Native DLL integration and full
+raw continuation qualification are unfinished; the four-hour task status remains PARTIAL.
 
 # R8 commit 0 — PASS (2026-10-09); reload investigation pending
 

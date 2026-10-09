@@ -864,7 +864,7 @@
   },
   "first_differing_field": "CvGame::m_listReplayMessages; byte 5712, count 769 -> 770",
   "classification": "Category 2: omitted native continuation state/history and native loader lifecycle; category 3: seven espionage vectors append on read. Raw-state gate remains FAIL; no category-4 acceptance.",
-  "reload_qualification": "FAIL; candidate investigation continues",
+  "reload_qualification": "FAIL: full raw continuation unqualified; normal DLL cache integration unfinished",
   "native_representation": {
     "status": "PASS bounded immediate projection",
     "scope": "Huge43 turn100; two fresh processes, all nine PATHS original UTF-8 bytes; continuation separately FAIL in history-only profile",
@@ -1092,8 +1092,18 @@
     "protected_changed": [],
     "cleanup": {
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\cleanup.json",
-      "bytes": 405,
-      "sha256": "f3d8e6d000b203a6db28ccdcdb581e18e817f1c0706b72877f23e7e3746a4fe4"
+      "bytes": 37231,
+      "sha256": "d13d85346014250b508f7c825716b6a5e9e779356cdb7864bfe2fcf2302ddfcc"
+    },
+    "protected_final": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\protected-final.json",
+      "bytes": 6036,
+      "sha256": "b092fc600193e27e6d111a8d6a285b016390244c0f7101b5c1bdda5bf1b41275"
+    },
+    "file_sizes": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\file-size-check.json",
+      "bytes": 1998,
+      "sha256": "c76fdf6123ed67f26b4fbd8068d31bc7cf4b5bbe4bab8acffbfd744c70c6af47"
     }
   },
   "history": {
@@ -3012,7 +3022,7 @@
       }
     ],
     "official_x86_control": "NOT RUN; no category-4 acceptance",
-    "candidate_status": "source-only hypotheses in isolated profiles; none promoted",
+    "candidate_status": "Measured category2/3 controls and unresolved category5 builder scores; all DLL candidates research-only",
     "summary": {
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\measurement-summary.json",
       "bytes": 8334,
@@ -3106,6 +3116,95 @@
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\worked-order-proof.json",
       "bytes": 42023,
       "sha256": "979cab1babb2b09ae6c4a66c8777128de21d5a8449c3ce34821a14b030d19d95"
+    },
+    "stateless_rng_seeds": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\pregame-seed-proof.json",
+      "bytes": 770,
+      "sha256": "95f042fa156a255c1c3964da24b63aa1f970521902a1976e3c8a691af68bf394"
+    },
+    "traits_field": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\traits-field-proof.json",
+      "bytes": 28869,
+      "sha256": "f8d925e5ba2608fded50e60e38eb8a97090a793d4564f78b76106bb3523be18e"
+    },
+    "full_raw_byte_series": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trade-raw-bytes.json",
+        "bytes": 7507,
+        "sha256": "fda50eb967593e068f91bd2ce3eb31afa02e703399826b5e9467afa846a28eb4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\lifecycle-raw-bytes.json",
+        "bytes": 7585,
+        "sha256": "10bc85673863af3aa65696e294576ac81f9565902bcb168c0cfd48491d8fa39f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\flavor-raw-bytes.json",
+        "bytes": 7513,
+        "sha256": "61b8b0230545057b16b02fcc1ab59b7bb3e4041ea4d2878ae1d76c506630b7ca"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\flavorfix-raw-bytes.json",
+        "bytes": 7585,
+        "sha256": "06821cbbbc7aa7f579867c7048caa6d37aefd617954042f2b88090dd7a26f884"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-raw-bytes.json",
+        "bytes": 7505,
+        "sha256": "9d401c13bc9041abdd7bdaf85b3e4a6078ec54eeef15b80c0d3ae43b4bb6995a"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-raw-bytes.json",
+        "bytes": 7537,
+        "sha256": "1072c18199595310ff18320a3016638ac4a09ad0a1682120c61fcff1a1d77323"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-raw-bytes.json",
+        "bytes": 7561,
+        "sha256": "9511b2f7cf7697b2cadc9a337f0e63ac675e8aa755ebb18e83279bac31de3b0b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\clean-raw-bytes.json",
+        "bytes": 7489,
+        "sha256": "b0174abe6742191e0025342f3d1aa7e267ba9c002abe91d8862c1c258f5c7265"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trait-raw-bytes.json",
+        "bytes": 7489,
+        "sha256": "6573dec346ec8d6e90c634715a78d3f8db5487fbf0448a387cbc15565264019b"
+      }
+    ],
+    "culture_loss_control": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-loss.json",
+        "bytes": 5527442,
+        "sha256": "4a8ed77de74db6eae0d60d60e5146cc70e684ec128466f13119a283ce15f1e92"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-loss-initial-fields.json",
+        "bytes": 3346053,
+        "sha256": "b987a4e3b26746f5eb2841cf496d8eca64c4a2dc631ed4e3b8a8e9b443332905"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-loss-turn101-fields.json",
+        "bytes": 15822,
+        "sha256": "927bf7d629943e727e498aa257ea488620bc8c2ef383523aa0ded8898e72c000"
+      }
+    ],
+    "remaining_builder_field": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\builder-field-proof.json",
+      "bytes": 3648,
+      "sha256": "1d5557ec5ce50fde7f16e928aca665e12f6abb9927dbdda0fbfbb57750f8ddac"
+    },
+    "probe_removal_control": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\clean-vs-homeland-source-paths.json",
+      "bytes": 24484,
+      "sha256": "bf77f144f13cfcec874f3617b51d8e7c54603a5432be27a1285cb011a49f836d"
+    },
+    "trait_init_regression": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trait-init-regression.json",
+      "bytes": 2844,
+      "sha256": "914de7d086107a1b67c6bdf5ac6ce6d588cdeda04d6278d34869f6d70b128abb"
     }
   },
   "ablations": {
@@ -4819,6 +4918,846 @@
         "different_cache_rows": 3,
         "note": "Nested serialized ranges and repeated global caches are not distinct fields."
       }
+    },
+    "rng": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\rng-source.json",
+        "bytes": 18112798,
+        "sha256": "0347ef43074c4edf1a7ec322735aef75a59a300ecefd0ca1d3cad6a92c2a7bf3"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-203134-r4-r8-rng-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\rng-reload1-paths.json",
+            "bytes": 24453,
+            "sha256": "6db42b3483be06c9d7386e4be9a9d514deb755d34eb1c8886890468b1c2cd968"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\rng-reload2-paths.json",
+            "bytes": 24453,
+            "sha256": "db4f5571e8b45d8c4877bd95b8ab374da6135893f782d96bb1946b1b6f7832a5"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            }
+          ]
+        }
+      ],
+      "initial_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\rng-initial-fields.json",
+          "bytes": 3397719,
+          "sha256": "d8b81ea9e308dc433b74fc27b810e5383094ca2ca5f639970fa5c15ee4070c65"
+        },
+        "raw_equal": true,
+        "first_raw_byte": null,
+        "first_fields": [],
+        "different_serialized_rows": 0,
+        "different_cache_rows": 5121,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      },
+      "turn101_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\rng-turn101-fields.json",
+          "bytes": 15789,
+          "sha256": "2a3d09d7b1fbee7c6253f7d3a36460ac614963b233c325bf388762a7f47e241d"
+        },
+        "raw_equal": false,
+        "first_raw_byte": 14636604,
+        "first_fields": [
+          {
+            "field": "S:player.m_kUnitCycle#1",
+            "left": {
+              "start": 14636600,
+              "end": 14636668,
+              "bytes": 68,
+              "sha256": "28a0f3572d38dd036f9ad11337f3a5153e28da32342e76ad622135985398a67b",
+              "prefix_hex": "100000007112000038140000720e00009208000048090000520f0000530f0000"
+            },
+            "right": {
+              "start": 14636600,
+              "end": 14636668,
+              "bytes": 68,
+              "sha256": "36cf2f0bfa19b213d6c4133116e1630fbd431fa05234b194ab56a9df7e32cbef",
+              "prefix_hex": "10000000f40a0000b10b0000530f0000520f00004809000092080000720e0000"
+            },
+            "first_byte": 4
+          }
+        ],
+        "different_serialized_rows": 19,
+        "different_cache_rows": 3,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      }
+    },
+    "city": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-source.json",
+        "bytes": 20420162,
+        "sha256": "27ad24a5867f61c69cbe4a97e3a12b2b9e4bdd44d90319b2a0ab7d2899e0a4a9"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-203607-r4-r8-city-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-reload1-paths.json",
+            "bytes": 24465,
+            "sha256": "f02b470639f596e7d2c1f8bb47f2a4a1be092e52f61edd69352136cc0bea23e0"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-reload2-paths.json",
+            "bytes": 24465,
+            "sha256": "58fe7e7540e6fe59e0ee459d1a02a5b52e1f518d69a6bdc5b1ab548641b6cc81"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            }
+          ]
+        }
+      ],
+      "initial_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-initial-fields.json",
+          "bytes": 3293450,
+          "sha256": "73a91adbe6593417d12ade89d91dbec87ee17b9c1f1839f9922d56aa7bd6559a"
+        },
+        "raw_equal": true,
+        "first_raw_byte": null,
+        "first_fields": [],
+        "different_serialized_rows": 0,
+        "different_cache_rows": 4960,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      },
+      "turn101_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\city-turn101-fields.json",
+          "bytes": 16468,
+          "sha256": "fb2da1e667efd598ad949eceb1de3e86c625226361cad1464199696a1baf704d"
+        },
+        "raw_equal": false,
+        "first_raw_byte": 15246289,
+        "first_fields": [
+          {
+            "field": "S:playerCulture.m_aiCulturalInfluenceTimes100#3",
+            "left": {
+              "start": 15246285,
+              "end": 15246457,
+              "bytes": 172,
+              "sha256": "7b67465bbad189eff4d3d8a2bba54fc99e7eca6fb31a0b5a9c65277251deb799",
+              "prefix_hex": "00000000640300000000000000000000000000007c0400000000000000000000"
+            },
+            "right": {
+              "start": 15246285,
+              "end": 15246457,
+              "bytes": 172,
+              "sha256": "4413adda2a20c09cd500e1ecbf8bbea3fa3bd763bd0f2e847fe58b4b95bfd4dc",
+              "prefix_hex": "0000000066030000000000000000000000000000700400000000000000000000"
+            },
+            "first_byte": 4
+          },
+          {
+            "field": "S:*player.m_pCulture#3",
+            "left": {
+              "start": 15246269,
+              "end": 15246859,
+              "bytes": 590,
+              "sha256": "3425c8945273cd44669ea554e1b13dd2f1fa8387381a3d848ab4e73d6824e06c",
+              "prefix_hex": "000000006ce8000000000000d007000000000000640300000000000000000000"
+            },
+            "right": {
+              "start": 15246269,
+              "end": 15246859,
+              "bytes": 590,
+              "sha256": "3fc0f448d9685761b82af7d8b56f5548540664c98c9a16524e3fe0e179d59fb4",
+              "prefix_hex": "000000006ce8000000000000d007000000000000660300000000000000000000"
+            },
+            "first_byte": 20
+          }
+        ],
+        "different_serialized_rows": 19,
+        "different_cache_rows": 3,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      }
+    },
+    "culture": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-source.json",
+        "bytes": 24513978,
+        "sha256": "b5eb900b970b9247d0e9494817bf4a8e403cbf7b4f90905363b26f3bceccb8d7"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-204111-r4-r8-culture-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-reload1-paths.json",
+            "bytes": 24497,
+            "sha256": "f3d991206373708a6ea4e6301cb7c8baea19cbde1913e7914ad0d016353721ff"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-reload2-paths.json",
+            "bytes": 24497,
+            "sha256": "a28f5675d3cfcda1c7e543992f300e7c47297b09e6c9af6f745ef91e1233fcff"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        }
+      ],
+      "initial_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-initial-fields.json",
+          "bytes": 3293506,
+          "sha256": "1fe7289973931a7e4fc872bfbabcf734747cbe924f5c8c399ee48998314c34f9"
+        },
+        "raw_equal": true,
+        "first_raw_byte": null,
+        "first_fields": [],
+        "different_serialized_rows": 0,
+        "different_cache_rows": 4960,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      },
+      "turn101_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\culture-turn101-fields.json",
+          "bytes": 7226,
+          "sha256": "a92377ec3da149abacdb61ccfe34393cf29878ed88b3577dc4dd7d86c63866c4"
+        },
+        "raw_equal": false,
+        "first_raw_byte": 24479951,
+        "first_fields": [
+          {
+            "field": "S:*player.m_pBuilderTaskingAI#23",
+            "left": {
+              "start": 24479867,
+              "end": 24480719,
+              "bytes": 852,
+              "sha256": "f9533a3e550646edb9933cedb02fbae1ddb9fbc1efdf1a7fdfa7eaf441536772",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "right": {
+              "start": 24479867,
+              "end": 24480719,
+              "bytes": 852,
+              "sha256": "92de72e904695b64bb5a90ed92eeb22c6ce2c2995b6e16be65771f7823cdef74",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "first_byte": 84
+          }
+        ],
+        "different_serialized_rows": 6,
+        "different_cache_rows": 3,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      }
+    },
+    "homeland": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-source.json",
+        "bytes": 19550541,
+        "sha256": "cf80a4da9e3987b9189aec92e39e99e4b2b88a004806690fe633423e8b3b7533"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-205159-r4-r8-homeland-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-reload1-paths.json",
+            "bytes": 24509,
+            "sha256": "8295dea707823df82fb72de49c02d2bc23f6c8da5e67bffc1e5816ccccd83da6"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-reload2-paths.json",
+            "bytes": 24509,
+            "sha256": "26054c0919c7cb5282f5a344ade0f121c2a05ff1a6ee68c2cf00e0c9a04b2a92"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        }
+      ],
+      "initial_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-initial-fields.json",
+          "bytes": 3305358,
+          "sha256": "95ce66b2c7b5d44de7b10509d29bf51d01f44fafb46cc7ee20bfad4a27f2ff76"
+        },
+        "raw_equal": true,
+        "first_raw_byte": null,
+        "first_fields": [],
+        "different_serialized_rows": 0,
+        "different_cache_rows": 4978,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      },
+      "turn101_fields": {
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\homeland-turn101-fields.json",
+          "bytes": 9229,
+          "sha256": "220f667f529da902415a1dffdb045675a31fc044354d5101c54fbcf9c1e0a23d"
+        },
+        "raw_equal": false,
+        "first_raw_byte": 24479951,
+        "first_fields": [
+          {
+            "field": "S:builderTaskingAI.m_bestRouteTypeAndValue#23",
+            "left": {
+              "start": 24479867,
+              "end": 24480075,
+              "bytes": 208,
+              "sha256": "1c3536774684a1335ddf88c9213d0ea7587484e6553031c589da159707293d32",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "right": {
+              "start": 24479867,
+              "end": 24480075,
+              "bytes": 208,
+              "sha256": "3249290bd5a61f666ec4b8976fb121d26bf44d83d1225019fa9b27252a5ff702",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "first_byte": 84
+          },
+          {
+            "field": "S:*player.m_pBuilderTaskingAI#23",
+            "left": {
+              "start": 24479867,
+              "end": 24480719,
+              "bytes": 852,
+              "sha256": "f9533a3e550646edb9933cedb02fbae1ddb9fbc1efdf1a7fdfa7eaf441536772",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "right": {
+              "start": 24479867,
+              "end": 24480719,
+              "bytes": 852,
+              "sha256": "92de72e904695b64bb5a90ed92eeb22c6ce2c2995b6e16be65771f7823cdef74",
+              "prefix_hex": "110000001a1f00000000000097020000971f0000000000004a020000981f0000"
+            },
+            "first_byte": 84
+          }
+        ],
+        "different_serialized_rows": 8,
+        "different_cache_rows": 3,
+        "note": "Nested serialized ranges and repeated global caches are not distinct fields."
+      }
+    },
+    "clean": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\clean-source.json",
+        "bytes": 12520713,
+        "sha256": "d8ead4d1bff75b47005bc18e3d38d26a47f24c14ef22cd8b683f8c3b74c6ee2f"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-210222-r4-r8-clean-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\clean-reload1-paths.json",
+            "bytes": 24473,
+            "sha256": "6fa0b44536bbd74ba109f81a82c4833388dd426699a86ef005c612317c2486c3"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\clean-reload2-paths.json",
+            "bytes": 24473,
+            "sha256": "a4df97ab8ee5d58447eb6cf9badc0553fae297915dfde42932461c96a2c80dcc"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        }
+      ]
+    },
+    "trait": {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trait-source.json",
+        "bytes": 10252050,
+        "sha256": "7529ec16f70cb842fb5ea283c7a423c0e445ad9d2e7b5ccff83b311e64fbbba9"
+      },
+      "source_run": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-210649-r4-r8-trait-source-new-1",
+      "reloads": [
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trait-reload1-paths.json",
+            "bytes": 24473,
+            "sha256": "82bf444268720670d8a806eddc38b000c656033477033983f33c213ec9f3d849"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        },
+        {
+          "report": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\trait-reload2-paths.json",
+            "bytes": 24473,
+            "sha256": "efe6a3b1d78ccf1ce056becc63bb56f537c28a9d935b1a9d0af18f93ab91af57"
+          },
+          "paths_status": "PASS",
+          "raw_status": "FAIL",
+          "checkpoints": [
+            {
+              "turn": 100,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 101,
+              "paths": "PASS",
+              "raw": "FAIL",
+              "differences": []
+            },
+            {
+              "turn": 102,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 103,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 104,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            },
+            {
+              "turn": 105,
+              "paths": "PASS",
+              "raw": "PASS",
+              "differences": []
+            }
+          ]
+        }
+      ]
     }
   },
   "baseline_note": "7df24d5 is the plan-only successor of launch merge 4445b72; no implementation difference.",
@@ -5134,6 +6073,92 @@
           "sha256": "b4e031562e87a0c19f45a550aa4d842868e5bc17ce1c62616dff2aaa9e946ead"
         }
       ]
+    },
+    "r8-homeland-probe": {
+      "completed": true,
+      "source": "D:\\civ5-r8-work\\r8\\r8-homeland-probe\\vp",
+      "artifacts": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-homeland-probe\\build.json",
+          "bytes": 553399,
+          "sha256": "8177494441908467bdd9256d28539a6acb5545ac541c42d6c789c1f11be4b17f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-homeland-probe\\r8-build.json",
+          "bytes": 67212,
+          "sha256": "b9f6dc9647ae09b68455dac0d5361e50482a2031ac902abead17efc8d443bc70"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-homeland-probe\\CvGameCore_Expansion2.dll",
+          "bytes": 17384960,
+          "sha256": "83600139a9e773550ab19552826ce4d8d94a69ab4299368db241b5e0cb891e08"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-homeland-probe\\civ5host64.exe",
+          "bytes": 967168,
+          "sha256": "bfe11ced03250a0d1e95d09604634a2d925df60174460187d2534286b9859adf"
+        }
+      ]
+    },
+    "r8-clean-probe": {
+      "completed": true,
+      "source": "D:\\civ5-r8-work\\r8\\r8-clean-probe\\vp",
+      "artifacts": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-clean-probe\\build.json",
+          "bytes": 552383,
+          "sha256": "1a45ae020a2c6dcf7ed07df9e6134afaed1bf1dcf7a81bb83b7d693625121136"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-clean-probe\\r8-build.json",
+          "bytes": 66243,
+          "sha256": "b52edadabbedd74bc55ecdd524bfde02ad6efe6dbaecfbd2c3bd77056b7ddaf1"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-clean-probe\\CvGameCore_Expansion2.dll",
+          "bytes": 17265152,
+          "sha256": "afde6e62987242e5c2b51d46f6a310d69f2fb99124396c5e7d29226e80636620"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-clean-probe\\civ5host64.exe",
+          "bytes": 966656,
+          "sha256": "eb80605a90e7961345ce9c16fca68b6bdb1e45f53f043aacca758a6e27813af4"
+        }
+      ]
+    },
+    "r8-trait-probe": {
+      "completed": true,
+      "source": "D:\\civ5-r8-work\\r8\\r8-clean-probe\\vp",
+      "artifacts": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-trait-probe\\build.json",
+          "bytes": 555396,
+          "sha256": "b66546a6ae915332d810b0223ec64797f312fdfe1c7c5d4017057dadcf356385"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-trait-probe\\r8-build.json",
+          "bytes": 2794,
+          "sha256": "ec7eef94afe08b6a6cde06efa3cfff49bcbc7fb9086f72867194ce8cbc0c834c"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-trait-probe\\CvGameCore_Expansion2.dll",
+          "bytes": 17265152,
+          "sha256": "832eb083d651b58d07b66820728f5f552b1084737eee259350335a6fae3c9ee7"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-trait-probe\\civ5host64.exe",
+          "bytes": 966656,
+          "sha256": "eb80605a90e7961345ce9c16fca68b6bdb1e45f53f043aacca758a6e27813af4"
+        }
+      ],
+      "parent_profile": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\r8-clean-probe",
+      "source_overrides": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\r8-trait-probe\\vp\\CvGameCoreDLL_Expansion2\\CvTraitClasses.cpp",
+          "bytes": 293564,
+          "sha256": "8a478afc23affa66838c2a37210d1d504b0bacf79748edefadae46e9d2bf12a7"
+        }
+      ]
     }
   },
   "research_patches": [
@@ -5168,6 +6193,11 @@
       "sha256": "f27537751ac8c4707c123c574d6e1b5d20702c632438d0cf0b12a9c3c86d56a0"
     },
     {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_homeland_candidate.patch",
+      "bytes": 2855,
+      "sha256": "3270d81bbe0a673eaf7a480a1f9a2168c3ddb94bbb531876e795cb7b1eeed913"
+    },
+    {
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_lifecycle_candidate.patch",
       "bytes": 3733,
       "sha256": "7fa860a940c0cd654c891f382b0681ea7670971d9e9ef92e432625a51b6eba5e"
@@ -5178,6 +6208,11 @@
       "sha256": "5aa272cbdb4520d0885f2828b6a29cadc19b5688b7db7a7d0ce5927743f76fce"
     },
     {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_native_complete_candidate.patch",
+      "bytes": 13604,
+      "sha256": "ddab756dce1c7b8b36db8375f3cf80e2108f1554c22234b8120a6f7da7b89e51"
+    },
+    {
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_rng_probe.patch",
       "bytes": 3164,
       "sha256": "7773c2e3667c38d4fc31778ac056407b74afb8982fd46d033ff79275de607295"
@@ -5186,6 +6221,11 @@
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_trade_candidate.patch",
       "bytes": 891,
       "sha256": "a2e746f0fac6462a0b7fbec5c5c4719a72c8baf591773fff1f916084d746f854"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_trait_candidate.patch",
+      "bytes": 389,
+      "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3"
     },
     {
       "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_r8_worked_candidate.patch",
@@ -5245,7 +6285,7 @@
       "id": "R8-08",
       "field": "UserInterface selectedPlayer / selectedUnit",
       "category": 2,
-      "proof": "Source selection journal last entry turn92 player0 unit4721, loaded constructor -1/-1, turn101 serialized unit cycle starts4721 versus2804. Selection-restoring candidate pending."
+      "proof": "Source selection journal last entry turn92 player0 unit4721, loaded constructor -1/-1, turn101 serialized unit cycle starts4721 versus2804. Selection-restoring city profile removes the measured turn101 cycle difference."
     },
     {
       "id": "R8-09",
@@ -5261,19 +6301,64 @@
     },
     {
       "id": "R8-10",
-      "field": "Remaining city/culture/builder caches and raw continuation",
+      "field": "CvPlayerCulture::m_iBoredomCache / m_iBoredomCacheTurn",
+      "category": 2,
+      "proof": "Actual player0 value5 and turn99 reset to0 in explicit loss control. Preserving real fields removes all four-player cultural-influence differences at101; loss control restores them. Full raw continuation still has builder/Homeland differences."
+    },
+    {
+      "id": "R8-11",
+      "field": "CvHomelandAI::m_bNeedsUpdate",
       "category": 5,
-      "proof": "NOT ACCEPTED_DIVERGENCE. City/cache and culture probes in progress; no official x86 save/load proof."
+      "proof": "Preserving the actual flag leaves the same two-player builder/worker divergence at101. First field is m_bestRouteTypeAndValue at raw byte24479951, player22 plot8344 score2171 versus2161; player38 plot1189 score1535 versus1525. The flag hypothesis is insufficient; causal input remains unresolved."
+    },
+    {
+      "id": "R8-12",
+      "field": "CvTraitEntry::m_eCombatBonusImprovement",
+      "category": 3,
+      "proof": "Player31 Traits byte594 maps to this32-bit enum:0 versus16903516 in the city control. Entry constructor omits initialization; NULL DB column leaves it unwritten and InitPlayerTraits copies it. The isolated constructor patch produces -1 in the source and both fresh turn101 loads; all other44223 bytes of the unique tagged Traits record match. Builder divergence remains; this field fix is not promoted."
     }
   ],
   "qualification": {
     "commit0": "PASS",
     "native_history_immediate_nine_paths": "PASS (two fresh Huge43 loads plus combat fixture)",
-    "nine_paths_continuation": "PASS in isolated trade/lifecycle/flavor candidates only",
+    "nine_paths_continuation": "PASS in isolated trade/lifecycle/flavor/city/culture candidates; final profile outcomes are per-ablation",
     "raw_continuation": "FAIL",
     "promoted_dll_cache_patch": false,
     "official_x86_save_load": "NOT RUN",
-    "accepted_category4": false
+    "accepted_category4": false,
+    "probe_free_two_reload_summary": "All nine PATHS PASS100..105; actual complete DLL bytes PASS100 and102..105, FAIL101 players only; raw game/team hashes PASS all six checkpoints. No gate exclusion or category4 acceptance.",
+    "trait_field_regression": "PASS: source and two fresh reloads have -1 at measured field; full native continuation remains FAIL",
+    "final_profile_results": "homeland, clean and trait: each has two fresh105 reloads; all nine PATHS PASS12/12; complete DLL bytes PASS10/12 and FAIL only turn101 in both processes."
   },
-  "updated_utc": "2026-10-09T20:43:16.786729+00:00"
+  "updated_utc": "2026-10-09T21:24:45.101116+00:00",
+  "research_only_rollup": {
+    "patch": "host/vp_r8_native_complete_candidate.patch",
+    "bytes": 13604,
+    "status": "applies after all eight normal patches; source-merge/probe-removal and clean build PASS; engine outcomes recorded in clean/trait ablations",
+    "not_in_normal_build": true
+  },
+  "commits": [
+    "2e860bee88ef8f3704ff86824c45d64212ea8748",
+    "0e2776c8d180b941918116818b0ab916768cd081",
+    "81da0b4"
+  ],
+  "self_review": {
+    "type": "Ponytail full self-review, not independent review",
+    "production_scope": "Strict validated diagnostic-history persistence only; identity and publication failure behavior retained",
+    "research_scope": "Normal eight-patch order unchanged; candidate layouts only in isolated build tool; no raw hash exclusions",
+    "checks": [
+      "Python syntax and byte-comparator boundary assertions",
+      "diff whitespace excluding exact patch context",
+      "all 27 protected file hashes",
+      "new tracked files <= 1 MiB"
+    ],
+    "unresolved": "Builder-score causal input, native cache integration, official x86 save/load",
+    "outcome": "No production DLL cache promotion. All planned final engine controls exited0 and all failed raw comparisons are retained. Remaining category5 and production integration prevent DONE."
+  },
+  "remaining_work": [
+    "Trace the first builder score inputs before AddRouteOrRepairDirective for player22 plot8344 and player38 plot1189; preserve the measured causal real field or obtain official x86 save/load proof.",
+    "Qualify all raw game/player checkpoints100..105 in two fresh processes; later convergence does not pass.",
+    "Integrate only proven necessary native DLL fields and UI selection with an explicit supported native layout, then rerun production qualification."
+  ],
+  "finished_measurements_utc": "2026-10-09T21:25:19.299331+00:00"
 }

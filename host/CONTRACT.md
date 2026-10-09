@@ -19,6 +19,15 @@ Unresolved losses remain category5. Category2/3 causal findings and scope are re
 every nonserialized cache; AStar secondary partial-move nodes/scratch are explicitly outside
 the current cache probe.
 
+The remaining measured turn101 category5 fields are builder route scores for players22/38
+and their workers' Homeland move state. Boredom-cache preservation has a positive and an
+explicit loss control; preserving the Homeland update flag does not fix the remaining split.
+These research findings do not change the production continuation guarantee. The private
+selection schema and native-cache rollup remain unpromoted, even when nine PATHS agree.
+In both final probe-free reloads, complete DLL bytes agree at100 and102..105, but player
+bytes differ at101. Game/team hashes agree at all six checkpoints. Later convergence is
+not an accepted category4 difference and does not waive the raw checkpoint requirement.
+
 # R7 build variants
 
 `host/build_x64.py --opt O1|O2` defaults to O1 (unchanged flags). O2 uses a separate

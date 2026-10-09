@@ -4,13 +4,15 @@ from pathlib import Path
 ROOT=Path(__file__).absolute().parents[2]
 W=ROOT/'host/work/r8'
 selection = '--selection' in sys.argv
-sys.argv = [a for a in sys.argv if a != '--selection']
+raw_only = '--raw-only' in sys.argv
+sys.argv = [a for a in sys.argv if a not in ('--selection', '--raw-only')]
 label=sys.argv[1] if len(sys.argv)>1 else 'r8-probe'
 base=ROOT/'host/out/x64-43';out=ROOT/'host/out'/label
 vp=W/label/'vp';vp.parent.mkdir();shutil.copytree(W/'vp43',vp)
 patch=ROOT/'host/vp_r8_diagnostic.patch'
 assert subprocess.run(['git','ls-files','--error-unmatch',str(patch)],cwd=ROOT,capture_output=True).returncode==0
-subprocess.run(['git','apply','--whitespace=nowarn',str(patch)],cwd=vp,check=True)
+if not raw_only:
+    subprocess.run(['git','apply','--whitespace=nowarn',str(patch)],cwd=vp,check=True)
 for candidate in sys.argv[2:]:
     path=ROOT/candidate
     assert subprocess.run(['git','ls-files','--error-unmatch',str(path)],cwd=ROOT,capture_output=True).returncode==0
@@ -37,6 +39,10 @@ source=source.replace(anchor,r'''
     ctx->GetGame()->Write(s);
     r.game = s.take();''')
 source=source.replace('    r.support = s.take();','    r.support = s.take();\n    if (traceR8) traceR8(NULL, NULL);')
+if raw_only:
+    source=source.replace('        traceR8 = (R8Trace)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"), "Civ5R8Trace");', '')
+    source=source.replace('        if (!traceR8) { fail("R8 source trace export absent"); return r; }', '')
+    source=source.replace('        traceR8(prefix.c_str(), &s);', '')
 anchor='if (stateHashEvery == 1 || game->GetGameTurn() % stateHashEvery == 0 || !strcmp(name, "initial") || !strcmp(name, "final"))'
 assert source.count(anchor)==1
 source=source.replace(anchor,anchor[:-1]+' || (getenv("CIV5_R8_TRACE") && game->GetGameTurn() >= atoi(getenv("CIV5_R8_TRACE"))))')
@@ -84,7 +90,7 @@ save_header=(ROOT/'host/save_v1.h').read_text()
 anchor='DWORD n = GetFullPathNameA((g_logDir + "\\\\commands.jsonl").c_str(), MAX_PATH, commands, NULL);'
 assert save_header.count(anchor)==1
 save_header=save_header.replace(anchor,'const char* midpointJournal = getenv("CIV5_R8_JOURNAL");\n        DWORD n = GetFullPathNameA(midpointJournal ? midpointJournal : (g_logDir + "\\\\commands.jsonl").c_str(), MAX_PATH, commands, NULL);')
-if any('native_candidate' in p for p in sys.argv[2:]):
+if any('native_candidate' in p or 'native_complete_candidate' in p for p in sys.argv[2:]):
     guard='''struct R8NativeGuard {
     typedef void (*SetMode)(bool); SetMode mode;
     R8NativeGuard() { mode=(SetMode)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5R8NativeSave"); if (!mode) throw std::runtime_error("R8 native save export absent"); mode(true); }
@@ -111,7 +117,7 @@ def call(name,args):
     if p.returncode:raise RuntimeError(name+' failed: '+(p.stdout+p.stderr).decode(errors='replace')[-3500:])
     print(name,'PASS',flush=True)
 def rewrite(s):return s.replace(str(base),str(out)).replace(oldvp,newvp)
-changed=['CvGameCoreDLL','CvGame','CvMap','CvPlot','CvTeam','CvPlayer','CvTreasury','CvCity','CvDangerPlots','CvTacticalAI','CvTradeClasses','CvUnit','CvRandom','CvCityConnections','CvCityCitizens','CvCityStrategyAI','CvEconomicAI','CvMilitaryAI','CvMinorCivAI','CvEspionageClasses','CvWonderProductionAI','CvCultureClasses','CvCitySpecializationAI','CvUnitClasses']
+changed=['CvGameCoreDLL','CvGame','CvMap','CvPlot','CvTeam','CvPlayer','CvTreasury','CvCity','CvDangerPlots','CvTacticalAI','CvTradeClasses','CvUnit','CvRandom','CvCityConnections','CvCityCitizens','CvCityStrategyAI','CvEconomicAI','CvMilitaryAI','CvMinorCivAI','CvEspionageClasses','CvWonderProductionAI','CvCultureClasses','CvCitySpecializationAI','CvUnitClasses','CvHomelandAI','CvBuilderTaskingAI','CvTraitClasses']
 try:
     recipe=next(c['argv'] for c in meta['commands'] if c['name']=='vp-_precompile')
     call('vp-_precompile',[rewrite(a) for a in recipe])
@@ -127,7 +133,7 @@ try:
     for stem in ('CvGameCore_Expansion2','civ5host64'):
         rsp=out/(stem+'.rsp');rsp.write_text(rewrite((base/(stem+'.rsp')).read_text()))
         call(stem+'-link-final',[str(tc/'llvm19/bin/lld-link.exe'),'@'+str(rsp),str(out/(stem+'-abort.obj'))])
-    meta.update(vp=newvp,completed=True,diagnostic_patch_sha256=hashlib.sha256(patch.read_bytes()).hexdigest(),diagnostic_commands=commands,
+    meta.update(vp=newvp,completed=True,raw_only=raw_only,diagnostic_patch_sha256=None if raw_only else hashlib.sha256(patch.read_bytes()).hexdigest(),diagnostic_commands=commands,
         host_source=dict(path=str(host),sha256=hashlib.sha256(host.read_bytes()).hexdigest()),
         save_sources=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in (save,W/label/'save_v1.h')])
 finally:

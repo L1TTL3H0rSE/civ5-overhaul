@@ -35,6 +35,7 @@ The later cumulative order, after the automatically applied diagnostic patch, is
     host/vp_r8_city_candidate.patch
     host/vp_r8_culture_candidate.patch
     host/vp_unit_name_lifetime.patch
+    host/vp_r8_homeland_candidate.patch
 
 Pass these paths as build arguments. `--selection` additionally stores the actual host UI
 selected player/unit in a private history layout, marked `host-events-r8-selection` and
@@ -44,6 +45,23 @@ The city profile omits the culture patch; the flavor profiles omit city/selectio
 The culture patch has an explicit `CIV5_R8_DROP_BOREDOM` loss control. Qualification
 reloads must leave it unset. A loss-control run is evidence of the hypothesis, never PASS
 for determinism. The RNG probe records actual name-choice inputs using `CIV5_R8_CHOICES`.
+The Homeland patch also has `CIV5_R8_DROP_HOMELAND`; qualification runners explicitly
+remove both loss-control variables. Preserving the Homeland flag did not fix the
+remaining builder scores. The exact map entries are in `host/work/r8/builder-field-proof.json`.
+
+The probe-free candidate combines the real native-state changes, preserving the normal
+eight-patch order. It has no diagnostic visitors or loss controls. Reproduce in a new profile:
+
+    python host/r8/build_probe.py r8-clean-reproduce --raw-only --selection host/vp_r8_native_complete_candidate.patch host/vp_unit_name_lifetime.patch
+    python host/r8/run_probe.py clean-reproduce r8-clean-reproduce
+
+Append `host/vp_r8_trait_candidate.patch` to that build command for the isolated trait
+constructor fix. The retained trait profile reused the clean profile's unchanged objects,
+compiled only `CvTraitClasses.cpp`, and linked to a new output directory; its build manifest
+records the parent, exact source/patch and commands. An initial response-file guard refused
+before linking; the corrected derivative is `host/work/r8/trait_recover.py`. No parent binary
+was overwritten. The full build command above recompiles that translation unit as well.
+Neither rollup nor trait patch is promoted into the normal builder.
 
 The runner uses the R7 sparse profile through turn 99, then records full raw hashes
 and tagged fields at 100..105. One uninterrupted process writes a real save at 100,
@@ -52,9 +70,12 @@ load that same save and each continue five turns. No process timeout kills an en
 
     python host/r8/compare_fields.py LEFT save_boundary_100 RIGHT turn_100 OUTPUT.json
     python host/r8/compare_paths.py LEFT RIGHT OUTPUT.json
+    python host/r8/compare_raw.py SOURCE RELOAD1 RELOAD2 OUTPUT.json
 
 `compare_paths.py` compares the original UTF-8 JSON bytes of all nine PATHS and all
 raw state components, without sorting/canonicalizing or excluding game/player hashes.
+`compare_raw.py` additionally compares actual complete DLL bytes at all 12 checkpoints,
+including lengths, SHA256 and the first differing byte; its boundary self-checks run at import.
 `compare_fields.py` checks every stream byte and aligns source-tagged field keys in
 order; it refuses to hide a changed field order. Its small self-checks run at import.
 The TSVs contain nested ranges and repeated global-cache observations, not millions
