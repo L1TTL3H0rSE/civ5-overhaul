@@ -99,3 +99,29 @@ index 21e2e22..b47688b 100644
  	return 0;
  }
 +#endif // !CIV5_HOST_X64
+
+R5 reason CvUnitCombat::ResolveCombat: quick-combat skips graphical callbacks; emit the computed pre-resolution combat info to the x64 headless verifier without visual locks or rule changes. Nuclear and civilian-capture paths remain outside this bounded combat contract.
+
+diff --git a/CvGameCoreDLL_Expansion2/CvUnitCombat.cpp b/CvGameCoreDLL_Expansion2/CvUnitCombat.cpp
+index 552fce5..846ffa5 100644
+--- a/CvGameCoreDLL_Expansion2/CvUnitCombat.cpp
++++ b/CvGameCoreDLL_Expansion2/CvUnitCombat.cpp
+@@ -3266,6 +3266,18 @@ void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID
+ 	
+ 	if (!MOD_EVENTS_RED_COMBAT_ABORT || bCanAttack)
+ 	{
++#if defined(CIV5_HOST_X64)
++		// Quick combat skips animation callbacks; the headless verifier still needs the real pre-resolution combat info.
++		if (CvPreGame::quickCombat() && !kInfo.getAttackIsNuclear()
++			&& (kInfo.getCity(BATTLE_UNIT_DEFENDER) || (pDefender && pDefender->IsCanDefend())))
++		{
++			CvInterfacePtr<ICvCombatInfo1> pDllCombatInfo(new CvDllCombatInfo(const_cast<CvCombatInfo*>(&kInfo)));
++			if (kInfo.getCity(BATTLE_UNIT_ATTACKER) || kInfo.getCity(BATTLE_UNIT_DEFENDER))
++				gDLL->GameplayCityCombat(pDllCombatInfo.get());
++			else
++				gDLL->GameplayUnitCombat(pDllCombatInfo.get());
++		}
++#endif
+ 		// Nuclear Mission
+ 		if(kInfo.getAttackIsNuclear())
+ 		{

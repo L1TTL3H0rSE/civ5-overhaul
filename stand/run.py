@@ -1107,7 +1107,8 @@ def prepare_run(a, n, stamp, git, defines, *, interactive=False):
         src = os.path.abspath(src)
         dst = src                                       # a missing fixture goes through as is: the host must say exit 3
         if os.path.isfile(src):
-            dst = os.path.join(run_dir, os.path.basename(src))
+            # Keep a loaded checkpoint separate from the next save written by the client.
+            dst = os.path.join(run_dir, ('input-' if key == 'save' else '') + os.path.basename(src))
             shutil.copy2(src, dst)
         cmd += [f'--{key}', dst]
         inputs[key] = {'source': file_info(src), 'copy': file_info(dst)}

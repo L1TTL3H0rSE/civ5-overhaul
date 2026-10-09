@@ -366,6 +366,14 @@ new-game restriction. Original imports and matching-profile v1 saves use the unc
 lifecycle and the same player projection, private fog audit and Rust state/effect guards as new games.
 The human client's `reload` cleanly saves/closes the engine, then loads that copy in a fresh guarded
 engine session without exiting the client. Each segment retains its own audit/journal and save ancestry.
+Loaded input copies have an `input-` filename prefix so the new `checkpoint.c5rt` never collides
+with its parent. R5 measured Austria -> v1 -> reload -> three turns with both audits passing.
+The imported game's quick-combat option skips the graphical combat callback. The R5 AMD64 VP
+patch forwards real pre-resolution combat info for unit/city combat also in that mode, without
+animation locks or changes to combat rules; the Rust damage/event guard remains unchanged.
+Nuclear and civilian-capture paths remain outside that callback extension. The unchanged B1
+agent stops at the loaded game's mandatory event choice (blocking type 26) on turn 5; thirty
+loaded turns are not qualified and no automatic event choice or option change is made.
 R3 adds opt-in `--observation-version 2` (default 1). Version 1 preserves its exact output bytes.
 R-H1-02 extends v2 with `own.details` version 1 (its `player` must equal the viewer, and unit/city
 IDs must exactly cover the own rosters), plus `plots[].current.symbols`. Legacy v2 recordings

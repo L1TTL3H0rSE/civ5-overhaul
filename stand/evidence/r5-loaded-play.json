@@ -14,8 +14,9 @@
           "skipped_real": 3
         }
       ],
-      "real_load_and_roundtrip": "NOT RUN",
-      "commit": "b3c79d0"
+      "real_load_and_roundtrip": "PASS",
+      "commit": "b3c79d0",
+      "remaining": "Unchanged B1 stops at mandatory event choice on turn 5; 30-turn acceptance not reached."
     },
     "R-H1-02": {
       "status": "PARTIAL",
@@ -110,13 +111,13 @@
     "native_build": "PASS",
     "rust_tests": "PASS: 83 executed checks",
     "stand_test_real": "RUNNING; x64 historical-profile attempt FAIL, pinned x86 waiting/running",
-    "original_load_audit": "NOT RUN",
-    "v1_save_reload_audit": "NOT RUN",
-    "loaded_b1_30_turns_two_processes": "NOT RUN",
-    "h1_scripted_byte_match": "NOT RUN"
+    "original_load_audit": "PASS",
+    "v1_save_reload_audit": "PASS: 3 continued turns",
+    "loaded_b1_30_turns_two_processes": "PARTIAL: 2 fresh processes, identical journals, 5 turns, event-choice blocker",
+    "h1_scripted_byte_match": "PASS: 10 turns, 63 commands, identical journals"
   },
-  "play_command": "python stand/play/play.py --host host/out/x64/civ5host64.exe --load \"host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save\" --db-source C:/Dev/_Personal/_Mods/civ5/host/work/modded.db --text-source C:/Dev/_Personal/_Mods/civ5/host/work/localization.db --out host/work/r5/austria-play",
-  "play_command_status": "NOT RUN: branch executable not built",
+  "play_command": "python stand/play/play.py --host host/out/x64-step1/civ5host64.exe --load \"host/work/r5/AutoSave_Initial_0000 BC-4000.Civ5Save\" --out host/work/r5/austria-play-fixed --timeout 3600",
+  "play_command_status": "RUN: stdin host/work/r5/austria-play-stdin.txt; original load, reload and 3 turns PASS",
   "source_sha256": {
     "HANDOFF.md": "c5a3f1f18b5be8013c34114de739412e8806c0bac0b80af9f2b91b4c901cd7fc",
     "host/CONTRACT.md": "160bde75e808d0c9925494b5ab66993cd2c71cb2ec2250729002a160b6bceefe",
@@ -343,6 +344,520 @@
         "x64_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-initial.log",
         "x86": "Branch x86 host rebuilt. Unmodified assertions on four original scenarios/pinned DLLs, gated serial execution; waits for foreign runtime/host processes.",
         "x86_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-x86.log"
+      }
+    },
+    "step2": {
+      "status": "PARTIAL",
+      "load_save_reload": {
+        "status": "PASS",
+        "results": [
+          {
+            "commands": 0,
+            "continuation": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-fixed\\reload",
+            "end_reason": "reload",
+            "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "last_observed_turn": 0,
+            "observation_audit": "PASS",
+            "owner_playtest": "NOT_ASSESSED",
+            "refused_commands": 0,
+            "save": {
+              "mtime_utc": "2026-10-09T10:15:54.666531+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-fixed\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "bfbbf09cd7312d9b68aa496a257a795c99c9ff5cb86124361eecb07c8b88ed5c",
+              "size": 197498
+            },
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 35892,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 0,
+            "version": 1
+          },
+          {
+            "commands": 12,
+            "end_reason": "save",
+            "journal_sha256": "8854b6ecdbd07f02fe471d8ecdbd5e41e7765ac0f52d485c918bf7b0a71d02ed",
+            "last_observed_turn": 3,
+            "observation_audit": "PASS",
+            "owner_playtest": "NOT_ASSESSED",
+            "refused_commands": 0,
+            "save": {
+              "mtime_utc": "2026-10-09T10:17:26.560288+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-fixed\\reload\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "5c8d83d261e58d17135b65c7176722ad0d653a27c9b18c7b75cea34cf3e39167",
+              "size": 223909
+            },
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 4084,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 3,
+            "version": 1
+          }
+        ],
+        "headers": [
+          {
+            "version": 1,
+            "fields": {
+              "checkpoint": "final",
+              "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-fixed\\sessions\\episode-interactive-1\\commands.jsonl",
+              "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "dll_sha256": "d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+              "fixture_sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+              "host_sha256": "099ce7affb4686f260350466b9780a26cf5bb2e35197793a5b732412eb562723",
+              "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+              "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "rules": "VP-5.4.6-43;dll-sha256=d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+              "runtime_sha256": "72206f8649ff2d2fbe75fcbba82cfbc3d38da33c53289c886868d628a2499c53",
+              "runtime_version": "civ5-x64-save-v1",
+              "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+            },
+            "numbers": [
+              0,
+              0,
+              12484,
+              13238180,
+              196311
+            ]
+          },
+          {
+            "version": 1,
+            "fields": {
+              "checkpoint": "final",
+              "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-fixed\\reload\\sessions\\episode-interactive-1\\commands.jsonl",
+              "commands_sha256": "69ff998f57cb930789bc8d3e539c20fd2a9d7fb8dcac451f341d3d971a78154a",
+              "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+              "dll_sha256": "d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+              "fixture_sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+              "host_sha256": "099ce7affb4686f260350466b9780a26cf5bb2e35197793a5b732412eb562723",
+              "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+              "parent_save_sha256": "bfbbf09cd7312d9b68aa496a257a795c99c9ff5cb86124361eecb07c8b88ed5c",
+              "rules": "VP-5.4.6-43;dll-sha256=d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+              "runtime_sha256": "72206f8649ff2d2fbe75fcbba82cfbc3d38da33c53289c886868d628a2499c53",
+              "runtime_version": "civ5-x64-save-v1",
+              "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+            },
+            "numbers": [
+              3,
+              0,
+              12834,
+              13577439,
+              222715
+            ]
+          }
+        ],
+        "command": {
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "stand/play/play.py",
+            "--host",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\civ5host64.exe",
+            "--load",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+            "--out",
+            "host/work/r5/austria-play-fixed",
+            "--timeout",
+            "3600"
+          ],
+          "stdin": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\austria-play-stdin.txt",
+            "sha256": "fd4338ab7dd37e5f014a6bfc1eb2046629467520cfde41f853e1ae9c50d9ae89",
+            "size": 200,
+            "mtime_utc": "2026-10-09T10:15:09.291611+00:00"
+          },
+          "exit": 0
+        }
+      },
+      "bench": {
+        "status": "PARTIAL",
+        "requested_turns": 30,
+        "reached_turns": 5,
+        "identical_journals": true,
+        "results": [
+          {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 26,
+            "agent_decisions": 27,
+            "detail": "end_turn blocking_type=26",
+            "end_reason": "stuck",
+            "environment": "environment.json",
+            "journal_sha256": "c177745028ba3b2d8001c141de2e449357644ef45a0c8b79c0faf53b0eb44ee8",
+            "last_observed_turn": 5,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 30
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 36180,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PARTIAL",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 5,
+            "version": 2
+          },
+          {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 26,
+            "agent_decisions": 27,
+            "detail": "end_turn blocking_type=26",
+            "end_reason": "stuck",
+            "environment": "environment.json",
+            "journal_sha256": "c177745028ba3b2d8001c141de2e449357644ef45a0c8b79c0faf53b0eb44ee8",
+            "last_observed_turn": 5,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 30
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 16968,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PARTIAL",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 5,
+            "version": 2
+          }
+        ],
+        "blocker": "Real mandatory event choice at turn 5 (ENDTURN_BLOCKING_EVENT_CHOICE=26); unchanged B1 has no event-choice rule."
+      },
+      "quick_combat": {
+        "status": "PASS",
+        "vp_commit": "77be150",
+        "event": {
+          "seq": 1,
+          "turn": 3,
+          "phase": "engine_callback",
+          "type": "combat",
+          "attacker": {
+            "kind": "unit",
+            "player": 63,
+            "id": 1030
+          },
+          "defender": {
+            "kind": "unit",
+            "player": 0,
+            "id": 1002
+          },
+          "plot": {
+            "x": 37,
+            "y": 10
+          },
+          "ranged": false,
+          "attacker_advances": true,
+          "defender_retaliates": true,
+          "attacker_inflicts": 17,
+          "defender_inflicts": 42,
+          "attacker_before_damage": 0,
+          "defender_before_damage": 0,
+          "attacker_final_damage": 42,
+          "defender_final_damage": 17
+        },
+        "original_failure": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 21,
+          "agent_decisions": 21,
+          "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+          "end_reason": "error",
+          "environment": "environment.json",
+          "journal_sha256": "6e173b790b373885f467f6d43a0d2b419add9dc955aa6f5a59fa8d53edbbe2cf",
+          "last_observed_turn": 3,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": "end_turn: own unit (0, 1002) damage increased without combat event",
+            "host_exit_code": 1,
+            "host_pid": 3032,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "fail",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PARTIAL",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 3,
+          "version": 2
+        },
+        "patch": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\vp_x64.patch",
+          "sha256": "55ec14aebd3adf64cf9bcc0a93563b7f42f6379818cd0ca5bb83ee3c44454cef",
+          "bytes": 6864
+        },
+        "recipe": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\relink.json",
+          "sha256": "f2e1ed9d107c85153c8c5d61a14712e7e94ea0ab2f83cef5cb78bdebadea1e0b",
+          "bytes": 5157
+        },
+        "profile": [
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\civ5host64.exe",
+            "sha256": "7e0c894fe8145d9608311b12680b42d69c32843437387f82080be695db19320a",
+            "bytes": 761856
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\CvGameCore_Expansion2.dll",
+            "sha256": "a378887561207ab423458faaf94fea20883b68841292aa2cfc84aac3d10bb449",
+            "bytes": 17254400
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\r1_lua.dll",
+            "sha256": "d3ed6740aa8cb8875b43b71ec41dec2436ca5a1915d9bcf3d3e4b1931ea234fb",
+            "bytes": 126464
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\r1_sqlite.dll",
+            "sha256": "d6cc82f55a8f63d4b202ad379cbe3a1d44c79335c0aaae9f12b8bc3d38de6ace",
+            "bytes": 477184
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step2\\zlib1.dll",
+            "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+            "bytes": 120814
+          }
+        ]
+      },
+      "scripted": {
+        "bench": "stand\\bench\\r5-h1-reference",
+        "bench_result": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 63,
+          "agent_decisions": 63,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "9223cfd6281fe49bcf2a29a4f5d225fd7ef8a4c4905ee1091cf063edbd97abb4",
+          "last_observed_turn": 10,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 10
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 17844,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 10,
+          "version": 2
+        },
+        "client": "host\\work\\r5\\h1-scripted",
+        "client_result": {
+          "commands": 63,
+          "end_reason": "save",
+          "journal_sha256": "9223cfd6281fe49bcf2a29a4f5d225fd7ef8a4c4905ee1091cf063edbd97abb4",
+          "last_observed_turn": 10,
+          "observation_audit": "PASS",
+          "owner_playtest": "NOT_ASSESSED",
+          "refused_commands": 0,
+          "save": {
+            "mtime_utc": "2026-10-09T10:24:18.794248+00:00",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "bde1e63993ef44c30b2326364fd52e04bbe956b804d24ea6b48c5a4f396d93f2",
+            "size": 156110
+          },
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 35516,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 10,
+          "version": 1
+        },
+        "commands": {
+          "end_turn": 10,
+          "found": 1,
+          "move": 50,
+          "production": 1,
+          "research": 1
+        },
+        "exact_journal_equal": true,
+        "journal_sha256": "9223cfd6281fe49bcf2a29a4f5d225fd7ef8a4c4905ee1091cf063edbd97abb4",
+        "rendering": {
+          "mtime_utc": "2026-10-09T10:24:20.156649+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted.log",
+          "sha256": "177333ef864fee9f1fb579a75d8b2c511a0ae0ff482d956f455a2c158b4a2a70",
+          "size": 298555
+        },
+        "status": "PASS",
+        "stdin": {
+          "mtime_utc": "2026-10-09T10:20:01.628493+00:00",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\h1-scripted-stdin.txt",
+          "sha256": "aa9929f8e05e1cc9cf874b5c04b1a2719a253f56bee5e48f888b002796dd7f54",
+          "size": 1343
+        }
+      },
+      "copy_regression": {
+        "status": "PASS",
+        "tests": 26,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\reload-copy-tests-fixed.log",
+          "sha256": "263ec31fb91b6f6b4118de1724709b63c49ad8638ffe03dac1a320da0bc1ba99",
+          "bytes": 37440
+        }
+      },
+      "first_reload_failure": {
+        "commands": 0,
+        "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+        "end_reason": "error",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "session": {
+          "error": "ready: host error: host failed with exit code 3",
+          "host_exit_code": 3,
+          "host_pid": 20260,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "fail",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PARTIAL",
+        "turns_completed": 0,
+        "version": 1
       }
     }
   }
