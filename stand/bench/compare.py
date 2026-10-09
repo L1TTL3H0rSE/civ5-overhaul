@@ -5,14 +5,16 @@ from pathlib import Path
 
 
 def table(directories):
-    rows = [('episode', 'model', 'effort', 'turns', 'steps', 'invalid', 'refused', 'end', 'USD', 'mean/max s', 'cities/pop/tech/units')]
+    rows = [('episode', 'model', 'effort', 'turns', 'steps', 'invalid', 'refused', 'model/boundary/?', 'end', 'USD', 'mean/max s', 'cities/pop/tech/units')]
     for directory in directories:
         path = Path(directory)
         r = json.loads((path / 'result.json').read_text(encoding='utf-8'))
         score = r.get('final_score') or {}
         rows.append((path.name, r.get('model', 'B1'), r.get('effort') or 'default', str(r['turns_completed']),
             str(r.get('steps', r.get('agent_decisions', '?'))), str(r.get('invalid', 0)),
-            str(r.get('refusals', r.get('refused_commands', 0))), r['end_reason'], r.get('total_usd', '-'),
+            str(r.get('refusals', r.get('refused_commands', 0))),
+            '/'.join(str(r.get('refusal_classes', {}).get(k, '?')) for k in ('model', 'boundary', 'unclassified')),
+            r['end_reason'], r.get('total_usd', '-'),
             f"{r['mean_latency_seconds']:.3f}/{r['max_latency_seconds']:.3f}" if 'mean_latency_seconds' in r else '-',
             '/'.join(str(score.get(k, '?')) for k in ('cities', 'total_pop', 'known_techs', 'own_units'))))
     widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]

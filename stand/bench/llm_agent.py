@@ -24,6 +24,24 @@ MAX_TOKENS = 2048
 MAX_FILE = 1024 * 1024
 HISTORY = 4
 
+# Prefixes describe harness/runtime reasons, never provider prose. Unknown reasons stay unclassified.
+REASON_PREFIXES = {
+    'model': ('no JSON object', 'Expecting ', 'Unterminated ', 'Invalid ', 'duplicate key:',
+              'non-finite JSON', 'expected command', 'why must', 'plan must', 'command must',
+              'unknown command', 'command params', 'wrong parameter', 'non-unit commands',
+              'unit must', 'target outside map', 'session move requires an adjacent',
+              'attack requires a currently visible identified enemy', 'promotion outside supported schema', 'same refused command',
+              'observed unit has no movement', 'observed founding unit is not',
+              'observed move has no position effect', 'observed own unit is missing'),
+    'boundary': ('runtime action failed', 'host error', 'host exit', 'unsupported action',
+                 'unsupported engine call', 'event choice', 'legal promotion list missing'),
+    'choice': ('tech outside', 'branch outside', 'policy outside', 'production outside', 'project outside',
+               'process outside', 'promotion outside that unit', 'promotion absent from real legal list',
+               'promotion not applicable', 'research not applicable', 'production not applicable',
+               'policy not applicable', 'policy branch not applicable', 'research/production/policy branch command not applicable'),
+    'mandatory': ('mandatory:', 'end_turn is not applicable', 'explicit end_turn was cancelled'),
+}
+
 
 def encoded(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False).encode('utf-8')
@@ -269,7 +287,9 @@ def parse_response(text, obs):
             raise ValueError(f'{kind} outside current own city choices')
     if kind == 'promotion':
         legal = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == command['unit']), None)
-        if legal is not None and params['promotion'] not in legal:
+        if legal is None:
+            raise ValueError('legal promotion list missing')
+        if params['promotion'] not in legal:
             raise ValueError('promotion outside that unit\'s legal list')
     if kind in ('attack', 'ranged_attack') and not any(
             (u['owner'], u['id'], u['x'], u['y']) ==
@@ -301,6 +321,66 @@ def render_observation(obs):
     from stand.play.view import Names, render, select_default
     agent.request_bytes(obs)
     return render(obs, select_default(obs), Names())
+
+
+def choice_context(obs, command):
+    """Return offered options, chosen value and whether this choice is mandatory."""
+    kind, params = command['type'], command['params']
+    choices, required = obs['choices'], obs['mandatory']
+    if kind == 'research':
+        return choices['research'], params.get('tech'), required['research'] or required['blocking_type'] == 6
+    if kind in ('policy', 'policy_branch'):
+        return choices['policies'] + choices['policy_branches'], params.get('policy', params.get('branch')), required['policy']
+    if kind in ('production', 'train', 'project', 'process'):
+        city = next((c for c in obs['own']['cities'] if (c['x'], c['y']) == (params.get('x'), params.get('y'))), None)
+        options = next((c for c in choices['production'] if city and c['city'] == city['id']), {})
+        return ([v for field in ('buildings', 'units', 'projects', 'processes') for v in options.get(field, [])],
+                next(iter(v for k, v in params.items() if k not in ('x', 'y')), None),
+                bool(city and city['id'] in required['production']))
+    if kind in ('promotion', 'promote'):
+        unit = next((u for u in obs['own']['units'] if u['id'] == command['unit']), None)
+        options = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == command['unit']), [])
+        return options, params.get('promotion'), bool(unit and unit['promotion_ready'] and required['blocking_type'] == 9)
+    return [], None, False
+
+
+def mandatory_gap(obs):
+    required = obs['mandatory']
+    if required['blocking_type'] not in (-1, 0, 1, 2, 3, 7, 8, 9, 11):
+        return True  # Includes event 26 and unsupported free-tech/diplomacy/congress choices.
+    commands = [dict(type=k, unit=-1, params={}) for k in ('research', 'policy')]
+    commands += [dict(type='production', unit=-1, params=dict(x=c['x'], y=c['y'])) for c in obs['own']['cities']]
+    commands += [dict(type='promotion', unit=u['id'], params={}) for u in obs['own']['units']]
+    return any(required and not options for options, _, required in (choice_context(obs, c) for c in commands))
+
+
+def refusal_class(reason, status, obs, command):
+    if status == 'error' or reason.startswith(REASON_PREFIXES['boundary']):
+        return 'boundary'
+    if reason.startswith(REASON_PREFIXES['model']):
+        return 'model'
+    if reason.startswith(REASON_PREFIXES['mandatory']):
+        return 'boundary' if mandatory_gap(obs) else 'model'
+    if reason.startswith(REASON_PREFIXES['choice']) and isinstance(command, dict):
+        options, chosen, required = choice_context(obs, command)
+        if required and not options or status == 'rejected' and chosen in options:
+            return 'boundary'
+        return 'model'
+    return None
+
+
+def refusal_summary(out):
+    counts = dict(model=0, boundary=0, unclassified=0)
+    reasons = {key: {} for key in counts}
+    for line in (Path(out) / 'steps.jsonl').read_bytes().splitlines():
+        row = json.loads(line)
+        ack = row.get('host_result') or {}
+        if ack.get('status') in ('invalid', 'rejected', 'error'):
+            category = row.get('refusal_class') or 'unclassified'
+            counts[category] += 1
+            reason = ack['error']
+            reasons[category][reason] = reasons[category].get(reason, 0) + 1
+    return dict(refusal_classes=counts, refusal_reasons=reasons)
 
 
 class Session:
@@ -370,6 +450,11 @@ class Session:
             return None, record
 
     def record(self, row):
+        ack = row.get('host_result') or {}
+        row['refusal_class'] = None
+        if ack.get('status') in ('invalid', 'rejected', 'error'):
+            obs = json.loads((self.out / row['observation']['path']).read_bytes())
+            row['refusal_class'] = refusal_class(ack['error'], ack['status'], obs, row['parsed_command'])
         self.steps += 1
         line = encoded(row) + b'\n'
         self.safe(line)
@@ -494,6 +579,7 @@ class Session:
 
     def summary(self, obs):
         return dict(model=self.model, effort=self.effort, steps=self.steps, invalid=self.invalid,
+            **refusal_summary(self.out),
             refusals=self.refusals, total_usd=usd(self.total), usage_tokens=self.usage,
             input_billing=input_billing(self.usage, self.rates),
             usage_complete=self.usage_complete,

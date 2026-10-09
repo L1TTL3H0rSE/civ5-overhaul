@@ -281,6 +281,41 @@ class B2Tests(unittest.TestCase):
         self.assertEqual((result['end_reason'], result['refusals'], result['invalid']), ('stuck', 1, 2))
         self.assertEqual(result['agent_commands_dispatched'], 1)
 
+    def test_refusal_classes_keep_raw_reasons_and_observed_choice_context(self):
+        cases = [
+            ('schema', '{', None, None, 'model'),
+            ('adjacency', response('move', 1001, x=6, y=3), None, None, 'model'),
+            ('outside', response('research', tech='BAD'), None, None, 'model'),
+            ('required', response(), dict(research=True, blocking_type=1), None, 'model'),
+            ('empty', response('research', tech='BAD'), dict(research=True, blocking_type=1), dict(research=[]), 'boundary'),
+            ('event', response(), dict(blocking_type=26), None, 'boundary'),
+            ('unsupported', response('skip', 1001), None, None, 'boundary'),
+            ('host-exit', response('skip', 1001), None, None, 'boundary'),
+            ('inapplicable', response('research', tech='TECH_POTTERY'), None, None, 'boundary'),
+            ('unknown', response('skip', 1001), None, None, None),
+        ]
+        for name, text, mandatory, choices, expected in cases:
+            with self.subTest(name=name), fake_server([(200, message(text))], self.key) as (base, _, _):
+                session, obs, path = self.session(name, base=base)
+                obs['mandatory'].update(mandatory or {})
+                obs['choices'].update(choices or {})
+                path.write_bytes(llm.encoded(obs))
+                answer, row, reason, _ = session.choose(obs, path, retry_invalid=False)
+                if row is not None:
+                    errors = {'unsupported': 'unsupported action: test', 'host-exit': 'host exit 2',
+                              'inapplicable': 'research/production/policy branch command not applicable',
+                              'unknown': 'unmapped refusal'}
+                    row['host_result'] = dict(status='error' if name == 'host-exit' else 'rejected', error=errors[name])
+                    session.record(row)
+                recorded = json.loads((session.out / 'steps.jsonl').read_bytes())
+                self.assertEqual(recorded['refusal_class'], expected)
+                summary = session.summary(obs)
+                self.assertEqual(summary['refusal_classes'][expected or 'unclassified'], 1)
+                self.assertIn(recorded['host_result']['error'], summary['refusal_reasons'][expected or 'unclassified'])
+        _, out, result, _ = self.run_fake('classes-table', [(200, message('{')), (200, message(response()))] + [(200, message(response()))] * 2)
+        self.assertEqual(result['refusal_classes'], dict(model=1, boundary=0, unclassified=0))
+        self.assertIn('model/boundary/?', table([out]))
+
     def test_over_100k_never_generates(self):
         _, _, result, requests = self.run_fake('large', count=100001)
         self.assertEqual(result['end_reason'], 'prompt_limit')
