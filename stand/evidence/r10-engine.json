@@ -1,0 +1,1605 @@
+{
+  "task": "R10",
+  "status": "PARTIAL",
+  "branch": "codex/R10",
+  "baseline": "b0c275b345b3482fbcaf0ff1da3759b37077fa01",
+  "started_utc": "2026-10-09T21:31:18Z",
+  "deadline_utc": "2026-10-10T02:31:18Z",
+  "commit0": {
+    "status": "PASS",
+    "commands": [
+      {
+        "label": "journal",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r7_journal.py",
+          "--build-dir",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\journal"
+        ],
+        "exit": 0,
+        "pid": 23356,
+        "wall_s": 2.7414286136627197,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\journal.log",
+          "bytes": 103,
+          "sha256": "854d6ed11a1465a57bd8683f2b910544b4b2887028f0cfb357c635ea25d92f3c"
+        }
+      },
+      {
+        "label": "ownership",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r9_name_lifetime.py",
+          "--vp",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\vp43",
+          "--build-dir",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\ownership"
+        ],
+        "exit": 0,
+        "pid": 23960,
+        "wall_s": 1.5003118515014648,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\ownership.log",
+          "bytes": 274,
+          "sha256": "09f5f616e50091bd535258ae2d954d95f488b10ff5b4c288124021225768036f"
+        }
+      },
+      {
+        "label": "events",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_events.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--load",
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-162151-load-1\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\events"
+        ],
+        "exit": 1,
+        "pid": 34412,
+        "wall_s": 1.5745861530303955,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\events.log",
+          "bytes": 675,
+          "sha256": "9f0c90a37c982f4ede6edade5afd920389b81e29c61c8f00c7ec7b49660d7769"
+        }
+      },
+      {
+        "label": "events2",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_events.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--load",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-events\\input.Civ5Save",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\events2"
+        ],
+        "exit": 0,
+        "pid": 39688,
+        "wall_s": 110.25027275085449,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\events2.log",
+          "bytes": 15169,
+          "sha256": "d11c32c8671d5f42ccb4f3cc90c94b6c875cecb2fdbf5ead4822ba3151ffa995"
+        }
+      },
+      {
+        "label": "missions",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_missions.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\missions"
+        ],
+        "exit": 0,
+        "pid": 37828,
+        "wall_s": 181.16232323646545,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\missions.log",
+          "bytes": 4117,
+          "sha256": "16f21f56ee11c9c5334b19490b9a249661b9833469dbf4f38b29f47f8bdab9d6"
+        }
+      },
+      {
+        "label": "details",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_details.py",
+          "--base",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\details"
+        ],
+        "exit": 0,
+        "pid": 38324,
+        "wall_s": 33.040364027023315,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\details.log",
+          "bytes": 11513,
+          "sha256": "9a241eff59fe4ed8b5b356282dd49b5b763bc2ef6f756a5880b837ccf069d977"
+        }
+      },
+      {
+        "label": "huge-source",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "stand/run_big_game.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\fixtures\\r4_mods.json",
+          "--perf-profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\r7_big_43_ai.profile.json",
+          "--save-out",
+          "--label",
+          "r10-commit0-source",
+          "--turns",
+          "100",
+          "--output",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-source.json"
+        ],
+        "exit": 0,
+        "pid": 5256,
+        "wall_s": 626.2629086971283,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-source.log",
+          "bytes": 990,
+          "sha256": "49b6846d167da9f149fbe2af4dc4690c127c8b5f481df110a79732329d6fd6e9"
+        }
+      },
+      {
+        "label": "huge-load1",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "stand/run_big_game.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\fixtures\\r4_mods.json",
+          "--perf-profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\r7_big_43_ai.profile.json",
+          "--save-out",
+          "--label",
+          "r10-commit0-load1",
+          "--turns",
+          "1",
+          "--save",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224114-r4-r10-commit0-source-new-1\\checkpoint.c5rt",
+          "--output",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-load1.json"
+        ],
+        "exit": 0,
+        "pid": 11652,
+        "wall_s": 66.36782670021057,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-load1.log",
+          "bytes": 384,
+          "sha256": "0510231d53476af77c1d71572c202a1d537559ece8ace598b8de126abcf0fef8"
+        }
+      },
+      {
+        "label": "huge-load2",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "stand/run_big_game.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
+          "--mods",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\fixtures\\r4_mods.json",
+          "--perf-profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\r7_big_43_ai.profile.json",
+          "--save-out",
+          "--label",
+          "r10-commit0-load2",
+          "--turns",
+          "1",
+          "--save",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224114-r4-r10-commit0-source-new-1\\checkpoint.c5rt",
+          "--output",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-load2.json"
+        ],
+        "exit": 0,
+        "pid": 13580,
+        "wall_s": 67.25134086608887,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\huge-load2.log",
+          "bytes": 384,
+          "sha256": "143e86aeff58196ba9e1001015cd6ff801ccf5332b8722a9cd80014c4f3c41cb"
+        }
+      }
+    ],
+    "huge_immediate": [
+      {
+        "left": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224114-r4-r10-commit0-source-new-1\\snap_final.json",
+        "right": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-225142-r4-r10-commit0-load1-load-1\\snap_initial.json",
+        "paths": [
+          {
+            "path": "turn",
+            "byte_equal": true,
+            "left_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+            "right_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+            "first_difference": null
+          },
+          {
+            "path": "active_player",
+            "byte_equal": true,
+            "left_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "right_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "first_difference": null
+          },
+          {
+            "path": "players",
+            "byte_equal": true,
+            "left_sha256": "ff402a1488131e8eee1222e7e25e873cfa77f208197f571a01fc43aff81be74e",
+            "right_sha256": "ff402a1488131e8eee1222e7e25e873cfa77f208197f571a01fc43aff81be74e",
+            "first_difference": null
+          },
+          {
+            "path": "map",
+            "byte_equal": true,
+            "left_sha256": "c561daf03ba23e526f76c3fa12bdbf6aaa05bfec3a4b1462be3906ff7b567cda",
+            "right_sha256": "c561daf03ba23e526f76c3fa12bdbf6aaa05bfec3a4b1462be3906ff7b567cda",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.rng.sync",
+            "byte_equal": true,
+            "left_sha256": "2fd6a8371b4fe184ef89c5c4e31a26bf631d01eeffaf0ccf80d7f40be081f37c",
+            "right_sha256": "2fd6a8371b4fe184ef89c5c4e31a26bf631d01eeffaf0ccf80d7f40be081f37c",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.economy",
+            "byte_equal": true,
+            "left_sha256": "5dee11bdfe6b0a5017c6546faaf9647925ba8fab4a65ec6a70e40679bdb2b981",
+            "right_sha256": "5dee11bdfe6b0a5017c6546faaf9647925ba8fab4a65ec6a70e40679bdb2b981",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.work",
+            "byte_equal": true,
+            "left_sha256": "dbb72a800f03fabfdabc696825c4caffcd65411fb50cd7685e9eae17949cfe60",
+            "right_sha256": "dbb72a800f03fabfdabc696825c4caffcd65411fb50cd7685e9eae17949cfe60",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "byte_equal": true,
+            "left_sha256": "ff69806c66eebb8f4eb8e1612ef89864660a335f246de73ca794b4fe27299efa",
+            "right_sha256": "ff69806c66eebb8f4eb8e1612ef89864660a335f246de73ca794b4fe27299efa",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.city_health",
+            "byte_equal": true,
+            "left_sha256": "309420c79ec048d6df4775464edcfeaf0303435c3ab15c96a78f483540ff51fa",
+            "right_sha256": "309420c79ec048d6df4775464edcfeaf0303435c3ab15c96a78f483540ff51fa",
+            "first_difference": null
+          }
+        ],
+        "paths_status": "PASS",
+        "raw_status": "FAIL",
+        "raw": {
+          "state_hash": {
+            "left": {
+              "map": "5c8cfd7a582ae100",
+              "support": "59fbc967b47d97bf",
+              "bytes": 40464123
+            },
+            "right": {
+              "map": "5c8cfd7a582ae100",
+              "support": "59fbc967b47d97bf",
+              "bytes": 40541219
+            },
+            "equal": false
+          },
+          "volatile": {
+            "left": {
+              "state_hash_game": "da81e195150e9c7a",
+              "state_hash_teams": "a8640ab21d22e4f9",
+              "state_hash_players": "86f0cd6353851259"
+            },
+            "right": {
+              "state_hash_game": "68f4956d3633ecb4",
+              "state_hash_teams": "a8640ab21d22e4f9",
+              "state_hash_players": "d93d32ad5647b64f"
+            },
+            "equal": false
+          }
+        }
+      },
+      {
+        "left": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224114-r4-r10-commit0-source-new-1\\snap_final.json",
+        "right": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-225249-r4-r10-commit0-load2-load-1\\snap_initial.json",
+        "paths": [
+          {
+            "path": "turn",
+            "byte_equal": true,
+            "left_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+            "right_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+            "first_difference": null
+          },
+          {
+            "path": "active_player",
+            "byte_equal": true,
+            "left_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "right_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "first_difference": null
+          },
+          {
+            "path": "players",
+            "byte_equal": true,
+            "left_sha256": "ff402a1488131e8eee1222e7e25e873cfa77f208197f571a01fc43aff81be74e",
+            "right_sha256": "ff402a1488131e8eee1222e7e25e873cfa77f208197f571a01fc43aff81be74e",
+            "first_difference": null
+          },
+          {
+            "path": "map",
+            "byte_equal": true,
+            "left_sha256": "c561daf03ba23e526f76c3fa12bdbf6aaa05bfec3a4b1462be3906ff7b567cda",
+            "right_sha256": "c561daf03ba23e526f76c3fa12bdbf6aaa05bfec3a4b1462be3906ff7b567cda",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.rng.sync",
+            "byte_equal": true,
+            "left_sha256": "2fd6a8371b4fe184ef89c5c4e31a26bf631d01eeffaf0ccf80d7f40be081f37c",
+            "right_sha256": "2fd6a8371b4fe184ef89c5c4e31a26bf631d01eeffaf0ccf80d7f40be081f37c",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.economy",
+            "byte_equal": true,
+            "left_sha256": "5dee11bdfe6b0a5017c6546faaf9647925ba8fab4a65ec6a70e40679bdb2b981",
+            "right_sha256": "5dee11bdfe6b0a5017c6546faaf9647925ba8fab4a65ec6a70e40679bdb2b981",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.work",
+            "byte_equal": true,
+            "left_sha256": "dbb72a800f03fabfdabc696825c4caffcd65411fb50cd7685e9eae17949cfe60",
+            "right_sha256": "dbb72a800f03fabfdabc696825c4caffcd65411fb50cd7685e9eae17949cfe60",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "byte_equal": true,
+            "left_sha256": "ff69806c66eebb8f4eb8e1612ef89864660a335f246de73ca794b4fe27299efa",
+            "right_sha256": "ff69806c66eebb8f4eb8e1612ef89864660a335f246de73ca794b4fe27299efa",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.city_health",
+            "byte_equal": true,
+            "left_sha256": "309420c79ec048d6df4775464edcfeaf0303435c3ab15c96a78f483540ff51fa",
+            "right_sha256": "309420c79ec048d6df4775464edcfeaf0303435c3ab15c96a78f483540ff51fa",
+            "first_difference": null
+          }
+        ],
+        "paths_status": "PASS",
+        "raw_status": "FAIL",
+        "raw": {
+          "state_hash": {
+            "left": {
+              "map": "5c8cfd7a582ae100",
+              "support": "59fbc967b47d97bf",
+              "bytes": 40464123
+            },
+            "right": {
+              "map": "5c8cfd7a582ae100",
+              "support": "59fbc967b47d97bf",
+              "bytes": 40541219
+            },
+            "equal": false
+          },
+          "volatile": {
+            "left": {
+              "state_hash_game": "da81e195150e9c7a",
+              "state_hash_teams": "a8640ab21d22e4f9",
+              "state_hash_players": "86f0cd6353851259"
+            },
+            "right": {
+              "state_hash_game": "68f4956d3633ecb4",
+              "state_hash_teams": "a8640ab21d22e4f9",
+              "state_hash_players": "d93d32ad5647b64f"
+            },
+            "equal": false
+          }
+        }
+      }
+    ],
+    "r9": {
+      "status": "PASS",
+      "processes": 1,
+      "turns": 100,
+      "normal": 24,
+      "truncated": 0,
+      "lookups": 212467
+    },
+    "r7_sparse": {
+      "status": "PASS",
+      "checkpoints": 11
+    },
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\setup.json",
+      "bytes": 2708,
+      "sha256": "5fe84cee1a62d49f8bc1c107c49a4fc367852ab54fd4ef7c616307679e5b843c"
+    },
+    "builds": {
+      "x64": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\build.json",
+          "bytes": 480684,
+          "sha256": "e4b68ca42217efbb38e1d8207c7592addc25948743de33bbf5581425cb16da0f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\civ5host64.exe",
+          "bytes": 961536,
+          "sha256": "dc0f016fe1c81c76d4e84ae3377329948288325b33770edd1a18fee5e8c011b7"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "bytes": 17257472,
+          "sha256": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "f9dd1ade63fe517bb303c65c44f01eea7baaf875493ba024abd84ddf1caf5c3c"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "8eca9231149bb5ef1f2c592d2c9918b44e58c9baced8ec8b007ec303131352cf"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "x64-43": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\build.json",
+          "bytes": 483150,
+          "sha256": "ada87c80433431d3a0df64a30dd5a4e8630728a0384ccf3f9626d884ea61a947"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "bytes": 961536,
+          "sha256": "c16cce8444fe58684d5e84068f3b60c84b112092db654c9c313debd5cced35ed"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "bytes": 17257472,
+          "sha256": "9b4673e969db8a501c8a3b8eb9619849b8664866e6e80e496ea77b6c9b79126d"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "b8ff79a2c98d5a48122e7b50c1dff3d5c23c88a6ed78f86eef4c5d08b6422c77"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "cd75655e526df7ac4f08f28d8f05f0cd0bc19bab037c65284f45913f24f988f0"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ]
+    },
+    "scope": "Remaining Commit 0 controls; overall gate also requires real-x64.json and extra-controls.json.",
+    "repairs": [
+      "R6 getter probe now replaces the exact build-manifest object/executable paths, avoiding relinking its parent when a junction resolves from C: to D:. Both direct R6 native checks set their private run directory as cwd.",
+      "Bench CLI retains the absolute worktree host path, satisfying its existing default/override contract across junctions. No test assertion changed."
+    ],
+    "pure_covered": 17,
+    "native_controls": {
+      "events": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\events2\\checks.json",
+          "bytes": 15169,
+          "sha256": "d11c32c8671d5f42ccb4f3cc90c94b6c875cecb2fdbf5ead4822ba3151ffa995"
+        },
+        "host_pid": null
+      },
+      "missions": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\missions\\checks.json",
+          "bytes": 9482,
+          "sha256": "88110295a7db580c87d4029f9a8fd129461c468594c5afb3ac37f359a6adb383"
+        },
+        "host_pid": 22564
+      },
+      "details": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\details\\checks.json",
+          "bytes": 11513,
+          "sha256": "9a241eff59fe4ed8b5b356282dd49b5b763bc2ef6f756a5880b837ccf069d977"
+        },
+        "host_pid": null
+      },
+      "journal": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\journal\\checks.json",
+          "bytes": 13078,
+          "sha256": "b334ab663ff31d5be865c84e6d04caadfc13d1ab079a638918addcc4734bccd0"
+        },
+        "host_pid": null
+      },
+      "ownership": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\ownership\\result.json",
+          "bytes": 3254,
+          "sha256": "84751df25231c91ecf683b18cee64b03e62b26a901f3ebcfa28579f70dfbd788"
+        },
+        "host_pid": null
+      },
+      "congress": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\congress\\checks.json",
+          "bytes": 299004,
+          "sha256": "9dfdf9a350e78af8da7f719546704e2e4b104bb9ff115fc47e2fc43a1035eb8f"
+        },
+        "host_pid": 9784
+      },
+      "diplomacy-1": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\diplomacy-1\\checks.json",
+          "bytes": 4515,
+          "sha256": "9186bff34094fafedc8f2f946889906d0ef41c8e662153592174bb089037161f"
+        },
+        "host_pid": 28020
+      },
+      "diplomacy-2": {
+        "status": "PASS",
+        "evidence": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\diplomacy-2\\checks.json",
+          "bytes": 4540,
+          "sha256": "b5b23881540fa50b16a71549cf637e3d28d4440561a086a3b30d4ac2bc3ed2c3"
+        },
+        "host_pid": 11544
+      }
+    },
+    "journal_probe_processes": 15,
+    "ownership_probe_processes": 1,
+    "required_engine_processes": 57,
+    "required_engine_breakdown": {
+      "fixtures": 48,
+      "events": 1,
+      "missions": 1,
+      "details": 1,
+      "congress": 1,
+      "diplomacy": 2,
+      "huge_source_and_loads": 3
+    },
+    "extra_r6": [
+      {
+        "name": "congress",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_congress.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\congress-bin\\civ5host64.exe",
+          "--runtime",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\congress"
+        ],
+        "exit": 0,
+        "pid": 33524,
+        "wall_s": 232.3825705051422
+      },
+      {
+        "name": "diplomacy-1",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_diplomacy.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--choice",
+          "1",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\diplomacy-1"
+        ],
+        "exit": 0,
+        "pid": 34996,
+        "wall_s": 565.6798663139343
+      },
+      {
+        "name": "diplomacy-2",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "host/check_r6_diplomacy.py",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64-43\\civ5host64.exe",
+          "--choice",
+          "2",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\r10-commit0-extra\\diplomacy-2"
+        ],
+        "exit": 0,
+        "pid": 21460,
+        "wall_s": 567.0439383983612
+      }
+    ],
+    "real_command": {
+      "command": [
+        "C:/Python313/python.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\real_x64.py"
+      ],
+      "pid": 37928,
+      "log": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\real-x64.log",
+        "bytes": 28398,
+        "sha256": "87edf2e6c6a2386e9cb4622f21ae3944eb9698d40091d0303e8918129d3e819b"
+      }
+    },
+    "real": {
+      "status": "PASS",
+      "tests": 2,
+      "scenarios": [
+        "tiny_map_move_turn",
+        "tiny_map_city_five_turns",
+        "tiny_map_worker_farm",
+        "tiny_map_combat_promotion",
+        "tiny_map_policy_completion",
+        "tiny_map_policy_completion_plot_init"
+      ],
+      "profiles": [
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_city_five_turns.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_city_five_turns.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_combat_promotion.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_combat_promotion.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_move_turn.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_move_turn.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_policy_completion.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_policy_completion.json",
+          "historical": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_policy_completion_plot_init.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_policy_completion_plot_init.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_worker_farm.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        },
+        {
+          "experiment": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\scenarios\\tiny_map_worker_farm.json",
+          "historical": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+          "actual": "b753e1a09c6dfa925c98220f61b3d4245d0f3f6ee185ad082d433f4755fc1a8e"
+        }
+      ],
+      "skipped": [],
+      "failures": [],
+      "errors": []
+    },
+    "real_engine_processes": 48,
+    "fixture_records": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214005-tiny_map_city_five_turns-1\\verdict.json",
+        "pid": 20092,
+        "sha256": "a485ab71136d8a6f2520494ca4c3799241e6fe40bc05cd282feebe47f0f06194"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214005-tiny_map_city_five_turns-2\\verdict.json",
+        "pid": 13688,
+        "sha256": "9545301927a7442f30e2b8b659151e00b3943d4f4b39b5f4edb0a0a6798350a7"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214005-tiny_map_city_five_turns-3\\verdict.json",
+        "pid": 20000,
+        "sha256": "dab928d2acdb019323dc8fad660b5a3f081d50d0c3063b4d0874187efe5546f3"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214115-tiny_map_city_five_turns-1\\verdict.json",
+        "pid": 17728,
+        "sha256": "dcacd2b2c40a48d521d3e70f6a6530ba6c49701c8d580c9a449543bf676a7bc2"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214115-tiny_map_city_five_turns-2\\verdict.json",
+        "pid": 26308,
+        "sha256": "02d8db27cf1ecf5e58903ffc0d27bff26009c6e0abcf7f216f37e06faf015ff0"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214115-tiny_map_city_five_turns-3\\verdict.json",
+        "pid": 18012,
+        "sha256": "db03c0faf385d8f9d31540e6d01e044971f8017e656df709ef54084755cb021b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214427-tiny_map_combat_promotion-1\\verdict.json",
+        "pid": 32508,
+        "sha256": "5d8e663006bd64c9531cdb9373af2c0b663c0b2728be2ea04f36a84b76cbd1a1"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214427-tiny_map_combat_promotion-2\\verdict.json",
+        "pid": 33588,
+        "sha256": "26e1c139d886140ce83195bd758ed18994c275a72b104bbefb99049f91bff220"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214427-tiny_map_combat_promotion-3\\verdict.json",
+        "pid": 35000,
+        "sha256": "08c203e9a06b85cf08585690cee4b534f28e6e7882ac467d1d024055142d285f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214920-tiny_map_combat_promotion-1\\verdict.json",
+        "pid": 25132,
+        "sha256": "48fadf141f25989caaad469c70909cb90a5421b2f6a3a7c5a70f280e208086bd"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214920-tiny_map_combat_promotion-2\\verdict.json",
+        "pid": 37400,
+        "sha256": "9155b3dc90409c8dbdfd56ff4babf3ac43b24906da30002f2a4008f7e1b3797b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-214920-tiny_map_combat_promotion-3\\verdict.json",
+        "pid": 29528,
+        "sha256": "e3de9257add3274b0a56bbd00dc171ce8f5332a6a43f65fc1f8a60189df5bb53"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220704-tiny_map_move_turn-1\\verdict.json",
+        "pid": 32580,
+        "sha256": "2fb4a95325efca5c06a27c3e21918fe2d4552de3e9b63c622b6625c157c3649f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220704-tiny_map_move_turn-2\\verdict.json",
+        "pid": 33900,
+        "sha256": "5cbed1fb9276da5abd5af50c0c37b9394beaa454000a7d74ee2fe46f92923ed1"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220704-tiny_map_move_turn-3\\verdict.json",
+        "pid": 14968,
+        "sha256": "8684eefae3f905a246920639acf2bcd427f9dd107b93c258b5d61243b38382fe"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220751-tiny_map_move_turn-1\\verdict.json",
+        "pid": 21076,
+        "sha256": "0f7d428f14fd8d6d4c9a35cd1adf2c361d2aa3fea31080753acafded5a213279"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220751-tiny_map_move_turn-2\\verdict.json",
+        "pid": 704,
+        "sha256": "bd561469ff65442fbaff0e7e522bb496032fba4d5daaffa20e75d18e13190dfc"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220751-tiny_map_move_turn-3\\verdict.json",
+        "pid": 28540,
+        "sha256": "75af4872f54dd890dd31966413e6ca259e07bdf95310711191c0ab56f44acc28"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220910-tiny_map_policy_completion-1\\verdict.json",
+        "pid": 37812,
+        "sha256": "052932ae2ca15a16d1e91fbe8bce71acefe085e8eea7c89e9324666bed31a3ef"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220910-tiny_map_policy_completion-2\\verdict.json",
+        "pid": 36240,
+        "sha256": "5276fc190d99b267f3ae318dd4c2433a763f764b3ee7dc598dbab3eed3a23965"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-220910-tiny_map_policy_completion-3\\verdict.json",
+        "pid": 32596,
+        "sha256": "bc4a1bcec501f045b3f6633326985efa48ce69b4c75baf79ecfc7ceab8e0f3c6"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-221255-tiny_map_policy_completion-1\\verdict.json",
+        "pid": 18836,
+        "sha256": "8d803bac068c4fd5852aa504ef95bac35981af1433dd76e64915b55f0576bf7b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-221255-tiny_map_policy_completion-2\\verdict.json",
+        "pid": 31924,
+        "sha256": "f1ffad6775e4b50db96ee3ccb9e8d9c2bc0c4d4517865e3dd178969c4aceae16"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-221255-tiny_map_policy_completion-3\\verdict.json",
+        "pid": 36488,
+        "sha256": "7b3289a41f7feda5b686f450b65aaef265b38eef0b6fe633158596b778922e3c"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-222710-tiny_map_policy_completion_plot_init-1\\verdict.json",
+        "pid": 9600,
+        "sha256": "fa6dc8965dfb9e8abcf6b46ae6e1e05bab8f81b1838bfa861168b9695302a23e"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-222710-tiny_map_policy_completion_plot_init-2\\verdict.json",
+        "pid": 37940,
+        "sha256": "6482c40c74ad2013f614d1af2c19feb7b1df9b13160a154bc0646eea96440ad4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-222710-tiny_map_policy_completion_plot_init-3\\verdict.json",
+        "pid": 19316,
+        "sha256": "0903e332a2a3df45104462182b6e4e3d83bd7d21d22bc1789a12b8d3439314b4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-223058-tiny_map_policy_completion_plot_init-1\\verdict.json",
+        "pid": 33088,
+        "sha256": "f6a07d1890c121e1e81012fc6e73e9400c8ff3cac7ee36447f6d10f492d1434b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-223058-tiny_map_policy_completion_plot_init-2\\verdict.json",
+        "pid": 25060,
+        "sha256": "0a9137e687092d3382453f4c6a61f33d5dc4f09fa3b1d742dc083295cb7cc52a"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-223058-tiny_map_policy_completion_plot_init-3\\verdict.json",
+        "pid": 36696,
+        "sha256": "d05801e0c23bf9f983297816f7b5b8d7f8efec136ffcbb059436405122694cff"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224614-tiny_map_worker_farm-1\\verdict.json",
+        "pid": 36256,
+        "sha256": "1426dc68ecad028a4235160df23262086ea23debde79cd5938f5c577baca6328"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224614-tiny_map_worker_farm-2\\verdict.json",
+        "pid": 4756,
+        "sha256": "c2303efbf287fb8863b26f53b784449084f771fa0a4171c3a013a8755da7d6b1"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224614-tiny_map_worker_farm-3\\verdict.json",
+        "pid": 2648,
+        "sha256": "5c075ebc7b98af14a987f28942684bc03febe2bff63d6d0161c116272b45bfed"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224951-tiny_map_worker_farm-1\\verdict.json",
+        "pid": 15752,
+        "sha256": "49aba45548b4e63ef15198a76c8d2b14529f91d44cdc9c48a8e2fedef4096658"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224951-tiny_map_worker_farm-2\\verdict.json",
+        "pid": 35496,
+        "sha256": "c755a8d2c9cd73b749f79dc6fdeb6c212a4b4c43b1a16eaf5dfb8d2a91303f3c"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-224951-tiny_map_worker_farm-3\\verdict.json",
+        "pid": 34144,
+        "sha256": "9463778258c79159a15793d049b45a03ceb0a460819d83c97a016a2b4514c96b"
+      }
+    ],
+    "final_diagnostic_records": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final\\result.json",
+        "bytes": 2182,
+        "sha256": "7f762c35fec7d9748ff6c147b5974bb942e8903a07496eec670c8ac8564cf0bf"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full\\result.json",
+        "bytes": 2379,
+        "sha256": "91d4c7b5e506a8246ec6080b2fea636d7db42107ef4fe7a039edbb040d1d66b8"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final\\result.json",
+        "bytes": 2385,
+        "sha256": "200f59b5ef78c68bee9aa39216072fce311bea630721becfa732d1df154ad810"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full\\result.json",
+        "bytes": 3484,
+        "sha256": "8bfbeb28dc4fd84c5f7572ff4a520182fafbd66ffae60e57fe85c6242152c05c"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final\\result.json",
+        "bytes": 1910,
+        "sha256": "a0736311489830babe5a687151a926f250b8e5e210a65377bf033c7bf4515c36"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full\\result.json",
+        "bytes": 2004,
+        "sha256": "397fbe405dc72d90651bc862bbd09e9716f8ecce3e7b68c625fcbf6f74ceb384"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final\\result.json",
+        "bytes": 2357,
+        "sha256": "0f46a9bcf1e355fd54480f3183b76f0ddd214993a700ef656d31783015038211"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full\\result.json",
+        "bytes": 3199,
+        "sha256": "f16c35b80312b75877a98ab3555d196d6bdb1c9e1209d62bdb5640bf9f6107db"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final\\result.json",
+        "bytes": 2397,
+        "sha256": "7d6a201d7e41915b4615481cde23ed6b9d331285292ce2f707e307cf8556a3f0"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full\\result.json",
+        "bytes": 3239,
+        "sha256": "e7ca8c6395814d9896c0a50d6ab902628d8e5daf69a8f262100535025f8b25b9"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final\\result.json",
+        "bytes": 2362,
+        "sha256": "4f83b9da402d9991b2bddbb7a6f1f5bbf6a2c33accef496ef022d7554781dc72"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full\\result.json",
+        "bytes": 3237,
+        "sha256": "a351e57e8ae3a9e1898efebbea8cb87e933c34dc967475fdf9d6a8a0091a0385"
+      }
+    ],
+    "process_monitor": {
+      "observed_host_processes": 56,
+      "host_processes": [
+        {
+          "pid": 20092,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582007.5149171,
+          "last_seen": 1791582029.148475
+        },
+        {
+          "pid": 13688,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582031.1999536,
+          "last_seen": 1791582051.7505515
+        },
+        {
+          "pid": 20000,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582053.8130095,
+          "last_seen": 1791582074.8886085
+        },
+        {
+          "pid": 17728,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582077.969003,
+          "last_seen": 1791582136.6625364
+        },
+        {
+          "pid": 26308,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582139.232737,
+          "last_seen": 1791582203.7234833
+        },
+        {
+          "pid": 18012,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582206.318116,
+          "last_seen": 1791582266.5436695
+        },
+        {
+          "pid": 32508,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582269.6306744,
+          "last_seen": 1791582360.0086837
+        },
+        {
+          "pid": 33588,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582363.1072567,
+          "last_seen": 1791582468.1706128
+        },
+        {
+          "pid": 35000,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582470.2362134,
+          "last_seen": 1791582558.7503273
+        },
+        {
+          "pid": 25132,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582562.3678179,
+          "last_seen": 1791582907.2091703
+        },
+        {
+          "pid": 15216,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582645.999272,
+          "last_seen": 1791582652.7990842
+        },
+        {
+          "pid": 22504,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582653.3196142,
+          "last_seen": 1791582653.319617
+        },
+        {
+          "pid": 33636,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582653.839965,
+          "last_seen": 1791582653.8399682
+        },
+        {
+          "pid": 37400,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791582910.8170247,
+          "last_seen": 1791583261.1983557
+        },
+        {
+          "pid": 29528,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583264.818086,
+          "last_seen": 1791583620.8666008
+        },
+        {
+          "pid": 32580,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583627.057013,
+          "last_seen": 1791583640.5041518
+        },
+        {
+          "pid": 33900,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583642.5736942,
+          "last_seen": 1791583655.4736354
+        },
+        {
+          "pid": 14968,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583657.534883,
+          "last_seen": 1791583670.44793
+        },
+        {
+          "pid": 21076,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583673.042615,
+          "last_seen": 1791583697.3002965
+        },
+        {
+          "pid": 704,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583699.3627326,
+          "last_seen": 1791583723.6295137
+        },
+        {
+          "pid": 28540,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583725.6948862,
+          "last_seen": 1791583749.9637196
+        },
+        {
+          "pid": 37812,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583752.541727,
+          "last_seen": 1791583820.7597954
+        },
+        {
+          "pid": 36240,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583823.3527775,
+          "last_seen": 1791583897.132842
+        },
+        {
+          "pid": 32596,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583899.7274795,
+          "last_seen": 1791583974.3865318
+        },
+        {
+          "pid": 18836,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791583977.4921384,
+          "last_seen": 1791584269.48216
+        },
+        {
+          "pid": 31924,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791584273.095997,
+          "last_seen": 1791584554.733271
+        },
+        {
+          "pid": 36488,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791584558.8654459,
+          "last_seen": 1791584826.4181347
+        },
+        {
+          "pid": 9600,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791584832.1040785,
+          "last_seen": 1791584900.50524
+        },
+        {
+          "pid": 37940,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791584903.102547,
+          "last_seen": 1791584975.8048177
+        },
+        {
+          "pid": 19316,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791584979.9940324,
+          "last_seen": 1791584997.7971356
+        },
+        {
+          "pid": 11544,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64-43\\civ5host64.exe",
+          "first_seen": 1791585680.4361916,
+          "last_seen": 1791585952.2809088
+        },
+        {
+          "pid": 17880,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64-43\\civ5host64.exe",
+          "first_seen": 1791585680.436262,
+          "last_seen": 1791586298.950061
+        },
+        {
+          "pid": 28020,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64-43\\civ5host64.exe",
+          "first_seen": 1791585680.4363315,
+          "last_seen": 1791585950.7299285
+        },
+        {
+          "pid": 36696,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791585680.4364698,
+          "last_seen": 1791585970.9402263
+        },
+        {
+          "pid": 36256,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791585976.6281216,
+          "last_seen": 1791586045.3740296
+        },
+        {
+          "pid": 4756,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586047.9600723,
+          "last_seen": 1791586116.4402096
+        },
+        {
+          "pid": 2648,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586119.012176,
+          "last_seen": 1791586189.8257298
+        },
+        {
+          "pid": 15752,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586193.4450943,
+          "last_seen": 1791586463.4515612
+        },
+        {
+          "pid": 26148,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64-43\\civ5host64.exe",
+          "first_seen": 1791586304.123725,
+          "last_seen": 1791586367.7324295
+        },
+        {
+          "pid": 35120,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64-43\\civ5host64.exe",
+          "first_seen": 1791586370.8360822,
+          "last_seen": 1791586436.0365238
+        },
+        {
+          "pid": 35496,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586467.06323,
+          "last_seen": 1791586718.4968846
+        },
+        {
+          "pid": 23912,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586683.3161466,
+          "last_seen": 1791586688.4931774
+        },
+        {
+          "pid": 37460,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586689.011041,
+          "last_seen": 1791586689.0110443
+        },
+        {
+          "pid": 34144,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586722.1225083,
+          "last_seen": 1791586984.7010322
+        },
+        {
+          "pid": 36476,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791586989.8689437,
+          "last_seen": 1791587010.5335782
+        },
+        {
+          "pid": 39400,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587012.0891752,
+          "last_seen": 1791587018.8443694
+        },
+        {
+          "pid": 5896,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587020.9086025,
+          "last_seen": 1791587102.5146194
+        },
+        {
+          "pid": 8040,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587104.5782447,
+          "last_seen": 1791587112.3321295
+        },
+        {
+          "pid": 5512,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587113.8836143,
+          "last_seen": 1791587126.8328328
+        },
+        {
+          "pid": 36244,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587128.9256923,
+          "last_seen": 1791587135.124875
+        },
+        {
+          "pid": 19640,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587137.288891,
+          "last_seen": 1791587202.9067953
+        },
+        {
+          "pid": 10392,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587204.9748054,
+          "last_seen": 1791587213.2395773
+        },
+        {
+          "pid": 20688,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587214.844736,
+          "last_seen": 1791587280.5031385
+        },
+        {
+          "pid": 13848,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587282.5662003,
+          "last_seen": 1791587290.3238666
+        },
+        {
+          "pid": 21728,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587292.4331336,
+          "last_seen": 1791587359.031462
+        },
+        {
+          "pid": 28852,
+          "name": "civ5host64.exe",
+          "path": "D:\\civ5-r10\\out\\x64\\civ5host64.exe",
+          "first_seen": 1791587361.1020114,
+          "last_seen": 1791587368.8595998
+        }
+      ],
+      "non_engine_database_selftest_pids": [
+        15216,
+        22504,
+        33636
+      ],
+      "gap": "Process inventory stopped on WinError1455 at 22:29:57 UTC, restarted at 22:41:20 UTC. Required scenario count is verified from 36 verdicts and 12 native diagnostic results, not inferred from this incomplete monitor."
+    },
+    "apply_check": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\v3\\apply-check.json",
+      "bytes": 6599,
+      "sha256": "c91aa3d1f3b444e57b7fa2b68f48ed5ee3cd30d9771b1b46312023e276f45b6d"
+    },
+    "junction_proof": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\junction-proof.json",
+      "bytes": 192,
+      "sha256": "824150ab8ecee74893665ad187bc95a8fbc0358c87f558b5c9bd2505da3e286b"
+    }
+  },
+  "baseline_suites": {
+    "stand": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\stand-baseline.log",
+      "bytes": 37598,
+      "sha256": "c0acc33333a8d8bb817d200ecbcf0b2c1037f01c2215ef2f0a0febc9f033be88"
+    },
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\host-baseline.log",
+      "bytes": 265,
+      "sha256": "1f341331fc6ea7b63abf6b3ccccf43854d8d4fcaee4f7453b169b0fc5a638515"
+    },
+    "bench_before_path_repair": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\bench-baseline.log",
+      "bytes": 1029,
+      "sha256": "deb77fb7ed127458d27bbb77635e03eb6509774e0f2cebb02f6dcb2407fac5ed"
+    },
+    "bench_path_repair": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\bench-junction.log",
+      "bytes": 257,
+      "sha256": "217bbfd692cc46915209b7481316cd40ef5d614097776e8952d76dd779f8b633"
+    },
+    "bench_after_repair": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\bench-after-repair.log",
+      "bytes": 201,
+      "sha256": "0a1058ac5495d945bf1253742ebe24e0c89a3ef13a31a1fd38eec6859dc56cdd"
+    },
+    "play": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\play-baseline.log",
+      "bytes": 147,
+      "sha256": "cbbdbf89561b9986dad05ffca4f4c8f6fc6257b400539e1972c618224f5cde90"
+    },
+    "rust": {
+      "unit_tests": 4,
+      "protocol_tests": 94,
+      "commands": [
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_action_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_congress_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_diplomacy_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_display_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_event_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_interactive.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_loaded_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_observation.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_observation_v2.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_session.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "C:\\Python313\\python.exe",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\tests\\test_state_guard.py",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\runtime\\target\\debug\\civ5-runtime.exe"
+          ],
+          "exit": 0
+        }
+      ]
+    },
+    "host_extended_native": [
+      {
+        "check": "CIV5_R1_NATIVE=1 python -m unittest host.test_r1 -v",
+        "status": "FAIL",
+        "test": "test_native_arguments_and_crc",
+        "line": 412,
+        "expected_exit": 78,
+        "actual_exit": 41,
+        "cause": "Historical R1 test requires refusal for SQL NULL Text. R4 documented/native-proved behavior returns an empty String; probe returns 41 because it expects the key string. Existing test and measured production behavior preserved.",
+        "unrun_tail": "four subsequent unsupported-composition cases in this method",
+        "supplemental_control": {
+          "status": "PASS",
+          "tests": 6,
+          "skipped": [],
+          "scope": "Supplemental exact R4 empty-NULL oracle plus all original native refusal checks. Does not replace the unchanged historical R1 FAIL.",
+          "source_sha256": "df71978f48236514ffaa8eced01d109a98e2c7deb41d7acadf5aa1a44e3b3124",
+          "derived_sha256": "caab8fd026502262d700928f4bc4ec4b2050c24fc3adae0d6c596c9f3183a471",
+          "replacements": [
+            [
+              "if (argc > 3) { return strcmp(Localization::Lookup(argv[3]).toUTF8(), argv[3]) ? 41 : 0; }",
+              "if (argc > 3) { const char* expected = !strcmp(argv[3], \"TXT_KEY_NULL\") ? \"\" : argv[3]; return strcmp(Localization::Lookup(argv[3]).toUTF8(), expected) ? 41 : 0; }"
+            ],
+            [
+              "78 if key == 'TXT_KEY_NULL' else 0",
+              "0"
+            ],
+            [
+              "'null_text' if key == 'TXT_KEY_NULL'",
+              "'null_text_empty' if key == 'TXT_KEY_NULL'"
+            ]
+          ]
+        },
+        "supplemental_log": "D:\\civ5-r10\\work\\r4-null-supplement2.log"
+      }
+    ]
+  },
+  "items": {
+    "1": {
+      "status": "NOT RUN"
+    },
+    "2": {
+      "status": "NOT RUN"
+    },
+    "3": {
+      "status": "NOT RUN"
+    },
+    "4": {
+      "status": "NOT RUN"
+    },
+    "5": {
+      "status": "NOT RUN"
+    }
+  },
+  "constraints": {
+    "game_launches": 0,
+    "x86_engine_runs": 0,
+    "engine_processes_killed": 0,
+    "downloads": [],
+    "binary_analysis": "NOT RUN",
+    "protected_changed": [],
+    "cleanup": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\cleanup.json",
+      "bytes": 516,
+      "sha256": "cf9760cc1c231efe722a18651e082f25d4b0ec5b6d3ea8474bfbddee504276ab"
+    },
+    "push": false,
+    "merge": false
+  },
+  "self_review": "Ponytail self-review, not independent acceptance"
+}

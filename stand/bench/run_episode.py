@@ -477,7 +477,7 @@ def main(argv=None):
         options = dict(model=args.model, effort=args.effort, max_usd=args.max_usd,
             env_file=args.env_file, base=args.api_base, replay=args.replay)
     if args.host:
-        host = args.host.resolve()
+        host = args.host.absolute()
         overrides = ['--host', str(host), '--dll', str(host.parent / 'CvGameCore_Expansion2.dll'), '--game', str(host.parent)]
     for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
         value = getattr(args, option.replace('-', '_'))

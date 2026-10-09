@@ -25,7 +25,7 @@ def main():
          '--command','none','--session','stdio','--intro-greeting','close','--observe-players','0,1','--observation-version','2','--save-out',str(out/'checkpoint.c5rt')]
     report=dict(status='RUNNING',command=cmd,steps=[])
     with (out/'host.log').open('wb') as log:
-        proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,env=dict(os.environ,CIV5_R1_JOURNAL_SUMMARY='2'))
+        proc=subprocess.Popen(cmd,cwd=out,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,env=dict(os.environ,CIV5_R1_JOURNAL_SUMMARY='2'))
         reply=json.loads(proc.stdout.readline()); assert reply['status']=='ready'; seq=0
         def view(reply,player=0):
             suffix=Path(reply['snapshot']).stem.removeprefix('snap_')

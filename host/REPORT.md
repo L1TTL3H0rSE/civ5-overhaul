@@ -1,3 +1,35 @@
+# R10 commit 0 — PASS for the required merge controls (2026-10-10)
+
+Both complete 173-TU O1 x64 builds pass from merged `b0c275b`, including explicit
+`--major-civs 43`; all nine tracked patches apply. The six historical scenarios pass
+both unchanged `stand.test_real` methods on the explicit x64 identity profile: 36
+batch/Rust processes plus 12 full/final diagnostics. All 17 perf/big-game/pins checks,
+R6 event/refusal/save, exact Sonnet mission and native details controls, R7 journal
+and sparse-ten-turn controls pass. Congress and both diplomacy branches also pass. A fresh Huge43 save at 100 loads in two fresh
+processes with byte-identical original JSON for all nine PATHS immediately. The
+100-turn R9 control has 24 correct and zero truncated target-name Lookups; exact ownership passes.
+The immediate native stream remains unequal: 40,464,123 versus 40,541,219 bytes
+(+77,096), with differing game/player hashes. This is retained as raw FAIL, not
+reload-determinism acceptance or a category-4 classification.
+
+Two path repairs are required by this checkout's D: junctions: use the recorded
+linker object/output paths for the isolated R6 probe, and retain the CLI's absolute
+worktree host path. Direct R6 checks also set their private run directory as cwd.
+Existing tests and engine behavior are unchanged.
+
+Baseline stand/host/bench/play suites and Rust 4+94 pass (opt-in skips remain explicit).
+The additionally enabled historical R1 native test FAILS: it still expects exit78
+for SQL NULL Text, whereas the R4 contract returns an empty String; its old probe
+returns41. Neither that historical test nor the measured R4 behavior was weakened.
+The exact R4 empty-NULL oracle and all four subsequent refusal cases pass in a
+separate derived control; the original test is unchanged. This known contract
+mismatch is not counted as a passing historical host-native suite.
+
+R10 items 1–5 are NOT RUN at this commit. No category-4 reload acceptance, game/x86
+engine launch, installed-file change, download, binary analysis, push or merge.
+Exact commands, hashes, process counts and raw/immediate distinction:
+[R10 evidence](../stand/evidence/r10-engine.json), `host/work/r10/`.
+
 # V3 unit-name lifetime — DONE: verified x86 V1+V2+V3 candidate (2026-10-09)
 
 Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll` (I386, LLVM19 Release, 43 civs, 16,983,552 bytes).

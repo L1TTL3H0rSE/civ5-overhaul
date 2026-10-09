@@ -1,5 +1,14 @@
 # Handoff, 10 октября (R1–R9, V1–V3, U1–U2, B2–B5, A1–A3 слиты; R8 слита как PARTIAL; CL0 идёт; установлена DLL V1+V2+V3 `4e861bb0…`)
 
+**R10 — IN PROGRESS, Commit 0 qualified.** Both merged x64 builds, the six historical
+fixture scenarios (48 native processes), R6/R7 controls and the two Huge43 immediate
+nine-PATH reload comparisons pass. R9 target-name truncation is zero in the new
+100-turn control. Two junction-path harness repairs preserve the historical tests.
+The additionally enabled R1 native NULL-Text expectation conflicts with the measured
+R4 contract and remains FAIL, explicitly retained. R10 reload/VP/B4 work follows;
+no category-4 acceptance or x86 run yet. [Evidence](stand/evidence/r10-engine.json).
+
+
 **V3 — DONE, 9 October, `codex/V3`: verified V1+V2+V3 x86 installation candidate, not installed.**
 Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll`; SHA256 `4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37`.
 VP `8b854145820fb2317dd708da78350f06d9eb37dd` adds only the R9 unit-name getter fix to V2: `.c_str()` of the live table entry or NULL.
