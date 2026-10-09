@@ -1,15 +1,20 @@
-**R5 — PARTIAL, 9 октября, `codex/R5` от `01ae171`.** Коммиты `b3c79d0` (R-H1-01: load v2,
-аудит, `play --load`/`reload`, bench load), `698bb16` (R-H1-02: own display fields/visible TYPE),
-`426601d` (R-H1-05: destination/mission preflight и регрессия H1). R-H1-03/04 не реализованы;
-правила замены ещё не измерены. Python discover: 85 passed, 32 skipped; целевые Python проверки
-новой границы PASS; C++ AMD64 syntax и Rust metadata/type check PASS. Бинарники не собраны,
-все Rust/engine/load/round-trip/30-turn/scripted acceptance — NOT RUN. Причина: запрошено уточнение
-буквального запрета новых файлов >1 MiB, поскольку обязательные DLL и приватные БД больше лимита.
-Исходный Austria save скопирован в `host/work/r5/`, SHA `664f4120…67020d` проверен.
-Точная будущая команда, границы и evidence — верх `host/REPORT.md` и `stand/evidence/r5-loaded-play.json`.
-Внешний статус: `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R5/impl-status.md`.
-Игра/движок не запускались; защищённые тесты/пины/fixtures/guards эффекта, VP и установленные файлы
-не менялись; только локальные коммиты, без push/merge. Это незавершённая реализация, не готовый playtest.
+**R5 iteration 2 — PARTIAL, 9 октября, `codex/R5` от `2571892`.** x64 и Rust реально собраны;
+R-H1-03/04/05 прошли native проверки: измеренная замена research/production, точный delayed decay,
+individual policy, project/process, Survivalism I из legal list, ranged attack и structured refusal
+на занятую клетку с последующим skip/save. Austria v2/shared audit и play save → reload → 3 хода PASS;
+H1: 10 ходов/63 команды, побайтно равные журналы. B1 с неизменённым `decide`: два свежих процесса,
+по 5 ходов/26 команд, одинаковые журналы и clean close; обязательное событие 26 не даёт выполнить
+30-ходовую приёмку. R-H1-02: 6979 native getter comparisons PASS, но ненулевое unhappiness ещё
+не получено; часть yield entries тоже оставалась нулевой. Rust 4 + 86 PASS, Python 85/32 skipped,
+целевые 46 PASS, точная real H1 regression PASS; gated `stand.test_real` — шесть сценариев PASS.
+Коммиты: `5921eb7`, `886f910`, `cc9308d`, `6005b44`, `70f9708`, `7d824b4`. Ограничение x86 было
+нарушено автозапуском legacy unittest без gate и остановкой собственного host в hang-тесте;
+этот запуск исключён из приёмки, последующая real suite прошла с gate. Чужие процессы не тронуты.
+Два дополнительных x64 запуска с полным trace завершены runtime по таймауту; успешная пара B1
+отдельна. Игра не запускалась, protected fixtures/pins/tests не ослаблены, push/merge/download нет.
+Точная выполненная команда, профильные хеши и ограничения: верх `host/REPORT.md`,
+`stand/evidence/r5-loaded-play.json`; внешний статус —
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R5/impl-status.md`. Owner acceptance NOT_ASSESSED.
 
 **H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
 клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.

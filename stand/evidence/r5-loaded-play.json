@@ -3,7 +3,7 @@
   "iteration": 2,
   "status": "PARTIAL",
   "start_head": "2571892",
-  "generated_utc": "2026-10-09T12:45:30.773203+00:00",
+  "generated_utc": "2026-10-09T12:51:00.537399+00:00",
   "deadline_utc": "2026-10-09T13:58:44Z",
   "requests": {
     "R-H1-01": {
@@ -817,7 +817,100 @@
           "value": "IMPROVEMENT_FARM"
         }
       },
-      "remaining": "No nonzero unhappiness sample. Other new fields have nontrivial native samples, including automated=true and mission flags=16777472."
+      "remaining": "No nonzero unhappiness sample; several yield entries also remained zero. Automation and non-null mission subfields are exercised, including flags=16777472.",
+      "zero_or_null_samples": {
+        "economy/unhappiness": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "economy/unhappiness",
+          "getter": "Players[0]:GetUnhappiness()",
+          "value": 0
+        },
+        "units/mission": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "units/1002/mission",
+          "getter": "ICvUnit1::GetHeadMissionData",
+          "value": null
+        },
+        "cities/yields/YIELD_FAITH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_FAITH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+          "value": 0
+        },
+        "cities/yields/YIELD_TOURISM": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_TOURISM",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+          "value": 0
+        },
+        "cities/yields/YIELD_POPULATION": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_POPULATION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_HEALTH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_DISEASE": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_CRIME": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_CRIME",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_LOYALTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+          "value": 0
+        }
+      }
     },
     "R-H1-03": {
       "status": "PASS",
@@ -2253,7 +2346,54 @@
       "sha256": "255e66988cda1b572a854a5d098c5ae35d61799b75a30e18a9031ac4fc65ddf2",
       "size": 25132
     },
-    "historical_gate": "host/work/r5/check_x86_real_final.py; vp_state_regression.install_guard; serial six scenarios with original three pinned DLLs."
+    "historical_gate": "host/work/r5/check_x86_real_final.py; vp_state_regression.install_guard; serial six scenarios with original three pinned DLLs.",
+    "real_h1_move": {
+      "path": "host/work/r5/h1-move-regression-final.log",
+      "sha256": "d6a43a2071b14923a96459bab3b710dfe3f66d153d61a1b8b533905e721dd2eb",
+      "size": 241
+    },
+    "rust_suite_logs": [
+      {
+        "path": "host/work/r5/test_action_observation-replacement.log",
+        "sha256": "7dd050f0ba3833012d7130ee65f01afa8a76716b3bc6636dc1f879b871208d91",
+        "size": 106
+      },
+      {
+        "path": "host/work/r5/test_display_observation-replacement.log",
+        "sha256": "bd91360b7b9198560488ddd4131ca563b2a4b5601055413eccfc68d5126f145d",
+        "size": 105
+      },
+      {
+        "path": "host/work/r5/test_interactive-replacement.log",
+        "sha256": "148104f1920fed062c50f727ea5fc0508f7e83649a892b5b688a1013d6eb34f8",
+        "size": 112
+      },
+      {
+        "path": "host/work/r5/test_loaded_observation-replacement.log",
+        "sha256": "84d63e60f976b13a3c5afe03d0918ed0ba2569ef216241daf625abbacaf34d64",
+        "size": 103
+      },
+      {
+        "path": "host/work/r5/test_observation-replacement.log",
+        "sha256": "10fce5a69bb237d44c9fca59b11cf3ecd94b2bd15254808cb36ad56c99afac23",
+        "size": 115
+      },
+      {
+        "path": "host/work/r5/test_observation_v2-replacement.log",
+        "sha256": "1904bbcd575c8e21ae850ac7dac9cb200d4c53deda41c6237532ac7e8c1101a3",
+        "size": 108
+      },
+      {
+        "path": "host/work/r5/test_session-replacement.log",
+        "sha256": "7f2f2cd5913f7cb8dfad300fff3cd8c50f3e59823384fe6504d0f83959dbdb75",
+        "size": 6902
+      },
+      {
+        "path": "host/work/r5/test_state_guard-replacement.log",
+        "sha256": "511be9b2da58570bca0e86f0dc8d9301bc9f808cd9c62e26fd7f0c9e3cab8bde",
+        "size": 1129
+      }
+    ]
   },
   "native_getters": {
     "checks": [
@@ -2918,6 +3058,7 @@
     ]
   },
   "implementation_commits": [
+    "7d824b4 R-H1-05: pass exact occupied-tile refusal, continuation and verified save on real x64",
     "70f9708 R-H1-04: qualify native policies, projects, processes, legal promotions and ranged combat",
     "6005b44 R-H1-03: measure and verify retained progress through real queue replacement",
     "cc9308d R-H1-02: compare 6799 real observation values with native getters",
@@ -2925,6 +3066,22 @@
     "5921eb7 R5 step 1: rebuild native profile and execute Rust guards; fix move Lua argument"
   ],
   "owner_acceptance": "NOT_ASSESSED",
+  "step1": {
+    "status": "PASS",
+    "commit": "5921eb7",
+    "full_build_logs": [
+      {
+        "path": "host/work/r5/build-initial.log",
+        "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+        "size": 314
+      },
+      {
+        "path": "host/work/r5/build-final.log",
+        "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+        "size": 314
+      }
+    ]
+  },
   "build": {
     "status": "PASS",
     "full_compile_log": {

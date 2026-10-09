@@ -6,7 +6,8 @@ Rust executable were built and executed locally. Current acceptance and exact ha
 [host/REPORT.md](../../host/REPORT.md) and [R5 evidence](../evidence/r5-loaded-play.json).
 
 The v2 view adds native own orders, food/growth, economy/yields/happiness and visible plot TYPE
-names. Research and production replacement preserve the engine's measured per-type progress.
+names. Replacement preserves the engine's measured per-type progress; later inactive unit/building
+production decay is checked against native clocks and rounding rules.
 Host preflight returns structured refusals; every real reply passes the shared fog auditor.
 
 Additional controls:

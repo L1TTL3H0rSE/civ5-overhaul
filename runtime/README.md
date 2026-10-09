@@ -3,6 +3,7 @@
 R5 supports explicit loaded v2 observations, real retained research/production banks, individual
 policies, projects/processes, engine-listed promotions and ranged unit attacks. Legacy v1 and old
 v2 records retain their prior boundary checks. Replacement verifies exact retained hundredths;
+suspended unit/building production can decay only with the exact native timer, rule and amount.
 policy, production and combat effects require native identity/progress/ownership/event evidence.
 The shared fog audit remains separate from player input.
 

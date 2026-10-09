@@ -1,5 +1,11 @@
 # Headless host: run contract
 
+R5 iteration-2 qualification is recorded in [REPORT.md](REPORT.md) and
+[r5-loaded-play.json](../stand/evidence/r5-loaded-play.json). Loaded v2/save/reload and the new
+actions have real x64 evidence; this is not whole-game acceptance. Unchanged B1 reaches the Austria
+event-choice blocker at turn 5, and nonzero unhappiness coverage remains incomplete. The exact H1
+occupied-tile regression now refuses before mutation, preserves observation, and permits skip/save.
+
 ## AMD64 host (R1/R2, separate from the x86 binary below)
 
 Manual build, with a separate source tree containing `host/vp_x64.patch`, the established
