@@ -1,18 +1,4 @@
-**R4 — PARTIAL, 9 октября, `codex/R4` от `01ae171`.** Два свежих x64-процесса: **57/57 ходов**,
-Huge 128×80, 43 AI majors + 20 городов-государств + варвары. Девять PATHS равны на всех 58
-границах; x86 совпадает на 58. Пики x64 private 310.49/315.77 МиБ,
-commit 338.87/339.05 МиБ; секунды хода 1/50/100:
-8.625/6.562/NOT RUN (второй: 8.766/6.266/NOT RUN).
-Оба x64 и x86 остановлены реальным отсутствующим `IsModActivated` GUID DLC-06 при продвижении после хода 57:
-нужен реестр активированных модов, связанный с БД; false/пустой список не подставлялись.
-Исправлены реальные embark/pledge/era callbacks и SQL NULL localization (четыре пробы оригинала = x64).
-Изолированный build variant 43, генератор/55 416-байтная фикстура и новый partial RNG/PATHS профиль готовы;
-define меняет сериализуемые массивы (кат. 2), старые 22-civ сборки/пины не менялись. x86: 57 ходов,
-commit peak 307.05 МиБ, свободный крупнейший блок 1106.56 МиБ;
-OOM **не было**, снятие потолка x86 **не доказано**, 100 ходов **NOT RUN**. Ранний teardown heap-error
-остаётся кат. 5; краткий x86 baseline имеет одно несовпадение существующего пина (кат. 5). Evidence: `stand/evidence/r4-big-game.json`,
-полная классификация/команды/кривые — верх `host/REPORT.md`. Коммиты реализации: `63f9a3d`, `ae46958`, `27265f9`;
-итоговый commit/status — `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R4/impl-status.md`. Только local, без push/merge.
+**R4 iteration 2 — PARTIAL, 9 October, `codex/R4`.** Fresh repaired x64 runs reach 100/105 with clean exits; all nine paths match each other and official x86 at 101 checkpoints (0–100). Registry input is derived and hashed. R4-09 was a pre-existing x86 readiness-refresh omission, fixed without repinning. The x64 turn-zero treasury underflow is fixed as category 3 with a separate profile. Save100 → load →105 executes, and two reloads repeat exactly, but gameplay diverges from uninterrupted play at 101; deterministic save/reload remains FAIL. Official x86 completes 105 then crashes in teardown; no OOM or turn ceiling was established. Isolated 41–50 means: x64 8.50 s versus x86 1.84 s, with flags unchanged. Full tables, classifications and evidence: top [host/REPORT.md](host/REPORT.md) and [r4-big-game.json](stand/evidence/r4-big-game.json). Commits and remaining work: owner's `host/work/pipeline/R4/impl-status.md`. No deletions; cleanup retains the final three runs. Local commits only.
 
 **H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
 клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.
