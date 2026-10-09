@@ -277,7 +277,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
         if llm_options is not None:
             # Package import also works when this file is invoked as a script.
             sys.path.insert(0, str(ROOT))
-            from stand.bench.llm_agent import Session
+            from stand.bench.llm_agent import Session, loop_metrics
             live = Session(out, turns=n, commands_per_turn=k, **llm_options)
         # Reuse only this scenario's pinned inputs and setup; no fixture commands reach the agent.
         source = ROOT / 'stand/scenarios/tiny_map_policy_completion_plot_init.json'
@@ -410,7 +410,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
         result['status'] = 'PASS' if result['end_reason'] == 'turn_limit' else 'PARTIAL'
         result['acceptance_30_turns'] = result['status'] == 'PASS' and result['turns_completed'] >= 30
         if live:
-            result.update(live.summary(obs))
+            result.update(live.summary(obs), loop_metrics=loop_metrics(out))
             live.verify_replay(result)
             if live.replay:
                 result['replay'] = 'PASS: byte-identical steps.jsonl and matching final result'
@@ -431,7 +431,7 @@ def run_episode(name, n=30, k=12, overrides=(), llm_options=None, load=None):
         result['refused_commands'] = sum(result['refused_by_reason'].values())
         result['journal_sha256'] = stand.sha256(out / 'steps.jsonl')
         if live:
-            result.update(live.summary(obs))
+            result.update(live.summary(obs), loop_metrics=loop_metrics(out))
         write_json(out / 'result.json', result)
     print(json.dumps(result, indent=2), flush=True)
     return 0 if result['status'] == 'PASS' else 2

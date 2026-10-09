@@ -316,6 +316,30 @@ class B2Tests(unittest.TestCase):
         self.assertEqual(result['refusal_classes'], dict(model=1, boundary=0, unclassified=0))
         self.assertIn('model/boundary/?', table([out]))
 
+    def test_loop_metrics_from_fake_journal_and_bounded_observed_movement(self):
+        canned = [(200, message(response('move', 1001, x=4, y=3)))] * 3
+        _, out, result, _ = self.run_fake('loop-metrics', canned)
+        metrics = llm.loop_metrics(out)
+        self.assertEqual(metrics, result['loop_metrics'])
+        self.assertEqual(metrics['identical_unit_commands'], dict(count=2, opportunities=2, share=1))
+        self.assertEqual(metrics['repeated_refused_commands'], dict(count=2, opportunities=3, share=2 / 3))
+        self.assertIsNone(metrics['unit_back_and_forth']['share'])  # refused targets never became positions
+        self.assertIn('A-B-A', table([out]))
+        rows = []
+        def move(step, unit, before, after, status='ok'):
+            rows.append(dict(step=step, parsed_command=dict(type='move', unit=unit,
+                params=dict(x=after[0], y=after[1])), unit_position=before, next_unit_position=after,
+                host_result=dict(status=status)))
+        move(1, 1, [3, 3], [4, 3])
+        move(2, 2, [8, 3], [9, 3])  # another unit does not count as a return
+        move(4, 1, [4, 3], [3, 3])  # inclusive three-step window
+        move(8, 1, [3, 3], [4, 3])  # four steps is outside the window
+        move(9, 1, [4, 3], [3, 3], 'rejected')
+        folder = self.root / 'offline'
+        folder.mkdir()
+        (folder / 'steps.jsonl').write_bytes(b'\n'.join(llm.encoded(r) for r in rows) + b'\n')
+        self.assertEqual(llm.loop_metrics(folder)['unit_back_and_forth'], dict(count=1, opportunities=4, share=.25))
+
     def test_over_100k_never_generates(self):
         _, _, result, requests = self.run_fake('large', count=100001)
         self.assertEqual(result['end_reason'], 'prompt_limit')

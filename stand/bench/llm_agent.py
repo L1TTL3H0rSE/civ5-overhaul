@@ -383,6 +383,45 @@ def refusal_summary(out):
     return dict(refusal_classes=counts, refusal_reasons=reasons)
 
 
+def loop_metrics(out):
+    """Descriptive command repetition, measured offline from the decision journal."""
+    counts = {name: dict(count=0, opportunities=0) for name in
+              ('identical_unit_commands', 'unit_back_and_forth', 'repeated_refused_commands')}
+    units, moves, refused = {}, {}, set()
+    for line in (Path(out) / 'steps.jsonl').read_bytes().splitlines():
+        row = json.loads(line)
+        command = row.get('parsed_command')
+        if not isinstance(command, dict) or set(command) != {'type', 'unit', 'params'}:
+            continue
+        unit = command['unit']
+        if type(unit) is not int or not isinstance(command['type'], str) or not isinstance(command['params'], dict):
+            continue
+        key = encoded(command)
+        status = (row.get('host_result') or {}).get('status')
+        if unit >= 0:
+            metric = counts['identical_unit_commands']
+            if unit in units:
+                metric['opportunities'] += 1
+                metric['count'] += units[unit] == key
+            units[unit] = key
+            before, after = row.get('unit_position'), row.get('next_unit_position')
+            if command['type'] == 'move' and status == 'ok' and before is not None and after is not None and before != after:
+                metric = counts['unit_back_and_forth']
+                metric['opportunities'] += 1
+                previous = moves.get(unit)
+                if previous and row['step'] - previous[0] <= 3 and before == previous[2] and after == previous[1]:
+                    metric['count'] += 1
+                moves[unit] = (row['step'], before, after)
+        if status in ('invalid', 'rejected'):
+            metric = counts['repeated_refused_commands']
+            metric['opportunities'] += 1
+            metric['count'] += key in refused
+            refused.add(key)
+    for metric in counts.values():
+        metric['share'] = metric['count'] / metric['opportunities'] if metric['opportunities'] else None
+    return counts
+
+
 class Session:
     def __init__(self, out, *, model, effort=None, max_usd='2', env_file=None,
                  base=API_BASE, replay=None, turns=30, commands_per_turn=12):
@@ -451,9 +490,15 @@ class Session:
 
     def record(self, row):
         ack = row.get('host_result') or {}
+        obs = json.loads((self.out / row['observation']['path']).read_bytes())
+        command = row.get('parsed_command')
+        unit = command.get('unit') if isinstance(command, dict) else None
+        def position(observation):
+            return next(([u['x'], u['y']] for u in observation['own']['units'] if type(unit) is int and u['id'] == unit), None)
+        row['unit_position'] = position(obs)
+        row['next_unit_position'] = position(json.loads((self.out / row['next_observation']['path']).read_bytes())) if row.get('next_observation') else None
         row['refusal_class'] = None
         if ack.get('status') in ('invalid', 'rejected', 'error'):
-            obs = json.loads((self.out / row['observation']['path']).read_bytes())
             row['refusal_class'] = refusal_class(ack['error'], ack['status'], obs, row['parsed_command'])
         self.steps += 1
         line = encoded(row) + b'\n'
@@ -593,7 +638,7 @@ class Session:
         if self.steps != len(self.expected) or expected_files != self.files:
             raise ValueError('replay divergence: unconsumed steps or HTTP records')
         previous = json.loads((self.replay / 'result.json').read_bytes())
-        for key in (*self.summary(None).keys(), 'end_reason', 'turns_completed'):
+        for key in (*self.summary(None).keys(), 'end_reason', 'turns_completed', 'loop_metrics'):
             if result[key] != previous[key]:
                 raise ValueError('replay divergence: result.' + key)
 
