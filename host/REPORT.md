@@ -1,3 +1,26 @@
+# B3 harness — DONE, fake-server qualification (2026-10-09, codex/B3 from 6f9afa4)
+
+All seven approved harness items are implemented in separate local commits: static system-block
+caching with input billing shares; read-only frozen probes; bounded optional plans; explicit refusal
+classification; offline loop metrics; recorded operating points with `--mixed`; one-decision preflight.
+B1 decisions/allowlist, engine/VP code, guards, fixtures and pins are unchanged. No dependencies added.
+
+**62 pure/fake tests PASS** (46.572 s), plus **one real x64 v1 load/close test PASS** (38.275 s).
+The R5 profile, databases, runtime and save were copied into this checkout without changing their
+sources. Save SHA256 `af654af64983e399b872c65e52cb34d344c20e97a68a02794ed951b912289785`;
+zero game commands, unchanged initial/final observation, independent audit PASS, host exit 0.
+Final public probe CLI reused that frozen observation with three model IDs × three canned replies:
+18 loopback requests, identical observation/system bytes, full structured-output token count,
+one deliberately illegal reply counted, canary scan PASS. No additional engine load was needed.
+
+Real models, real cache savings, native preflight and full B2 native episode regressions: **NOT RUN**.
+Actual provider spend $0; no `.env` read, game/x86 launch, download, push or merge. Unknown refusal
+prefixes remain unclassified, and probe legality means local validation, not engine acceptance.
+Old round-1/2 replay is intentionally incompatible with config v2. Current-version fake replay passes.
+Commands, metric definitions and limits: `stand/bench/README.md` B3; recorded hashes and tests:
+`stand/evidence/b3-harness.json`. Detailed owner status:
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B3/impl-status.md`.
+
 # R5 iteration 2 — PARTIAL (2026-10-09, codex/R5 from 2571892)
 
 The branch-built x64 host and Rust runtime execute loaded play, real queue replacement,

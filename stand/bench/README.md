@@ -56,6 +56,9 @@ The initial B1 blocked evidence remains in `stand/evidence/b1-bench.json`; R3 re
 
 ## B2 live model
 
+This section records the B2 implementation and qualification. The B3 section below supersedes
+its cache placement, response schema, config/replay version and comparison behavior.
+
 The B2 qualification uses a branch-built x64 host, real Rust observations and a local HTTP fake.
 The 1 MiB new-file limit applies to additions to git; ignored builds, private DBs and episode artifacts
 are required. No real models were called. See the measured results below and `stand/evidence/b2-live.json`.
@@ -213,3 +216,116 @@ Measured ten-turn trajectory: 63 decisions; 30-turn proxy totals are
 full K=4 prompt and scripted reply UTF-8 sizes plus `ceil(bytes/4)` estimates. No cache hits are assumed.
 Actual Claude tokenization, protocol framing, thinking, output length, cache use and model decision count
 remain unmeasured. The 2048-output scenario is a sensitivity calculation, not a hard cost ceiling.
+
+## B3 harness (9 October 2026)
+
+Seven separately committed changes are qualified against loopback fake HTTP. **Real models NOT RUN;
+actual provider spend $0; no `.env` read.** One copied v1 state was loaded on the copied R5 x64
+profile through `play.py`, audited and closed with zero game commands. The source save and the
+initial/final player observations were unchanged; host exit 0. No game, x86 host, downloads or
+installed-game changes were used. See `stand/evidence/b3-harness.json` for inputs and test evidence.
+
+The system is now a content-block list with `cache_control: {"type":"ephemeral"}` on its last
+static block. There is no top-level automatic cache control and no observation, history, previous
+result or self-note before the breakpoint. Fake tests compare the cached prefix bytes across
+changing episode steps. Per-step `usage` retains plain input, cache creation, cache read and output
+separately. `result.json.input_billing` reports each input bucket's tokens, token share, USD and share
+of input USD (output costs are excluded from those shares).
+
+Expected real effect, **NOT MEASURED**: write the roughly 1.6k-token static system once, then read it
+while observations/history remain plain input, provided the provider's minimum length and cache TTL
+conditions hold. Cache expiry or a changed schema/operating point can cause another write. The code
+uses [explicit cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/prompt-caching),
+[structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), and
+[count_tokens with output_config](https://platform.claude.com/docs/en/api/messages/count_tokens)
+as documented on 2026-10-09. The count request is the Messages body without `max_tokens`.
+
+The structured envelope is `{"command": {...}, "why": "...", "plan": "optional self-note"}`.
+`plan` is optional, truncated locally to 300 Unicode characters and persisted on every journal row
+(empty when absent). A valid note appears as `Your plan: ...` after the next observation and is also
+bounded in retained assistant history. It never changes the static prefix. `why` remains limited to
+200 characters; K remains four decision steps. The plan limit is described in the API schema and
+enforced locally because the documented API does not support `maxLength`. B1's decision rules and
+observation allowlist are unchanged. LLM moves/melee attacks now reject non-adjacent targets locally;
+remaining engine legality is still the engine's responsibility.
+
+Frozen probes use either a **copied, matching-profile v1 save**, or an episode directory plus
+`--step N` (the observation **before decision N**, including invalid decisions). A saved observation
+is hash-checked and rendered through the same `Names()`/H1 renderer as an episode; that route needs
+no engine. A v1 save uses `play.py` with only `quit` on stdin and closes before sampling. Its private
+state-load directory retains the usual environment, audit and newly written checkpoint artifacts.
+The original state is never modified and no sampled command is dispatched.
+
+Each model gets `--samples` independent requests: no preceding sample, previous result or plan is
+carried between them. One reply per sample, with no corrective re-ask; ordinary bounded HTTP
+transport retries still apply. `--max-usd` is a **global** cap across all models and samples, checked
+using the same conservative reserve as episodes. Budget/API stops produce PARTIAL with retained
+usage, including on interruption. A missing response does not count as an illegal model answer.
+
+`stand/bench/probes/<name>/result.json` contains the immutable observation/rendered-byte hashes,
+prompt version, each sample's command/why/usage/USD/latency and a per-model table. `samples` counts
+attempts; `responses` counts received model texts. `distinct_commands` includes parsed command
+objects even if illegal; `legality_rate` is locally accepted replies / received replies; `agreement`
+is the largest identical parsed-command group / received replies. No replies gives null rates.
+These are local schema/choice/adjacency checks, **not proof that the engine would accept a command**.
+Model directories retain the full HTTP and decision journals. Existing output names are refused.
+
+Owner commands from this checkout, with fresh output names and an owner-provided key;
+**these real-provider commands were NOT RUN during B3**:
+
+```powershell
+python stand/bench/probe.py b3-owner-v1 --state host/work/b3/frozen.c5rt --host host/out/x64/civ5host64.exe --models claude-haiku-5-5 claude-sonnet-5-5 --effort medium --samples 3 --max-usd 1
+python stand/bench/probe.py b3-owner-sonnet80 --state host/work/b2-round2/b2r2-sonnet --step 80 --models claude-haiku-5-5 claude-sonnet-5-5 --effort medium --samples 3 --max-usd 1
+python stand/bench/run_episode.py b3-owner-preflight --agent llm --preflight --load host/work/b3/frozen.c5rt --host host/out/x64/civ5host64.exe --model claude-sonnet-5-5 --effort medium --max-usd 1
+```
+
+`--preflight` uses the production body and validation path for exactly one decision: count_tokens,
+then Messages if the count/budget checks pass, then clean engine close without dispatch. It prints
+the parsed command, note, usage, cost and combined HTTP latency in `result.json.preflight` as well as
+stdout. Exit 0 requires a valid response and clean close/audit; API errors, provider/schema refusals
+and budget/prompt limits return 2. Preflight performs no HTTP retries or corrective re-asks, so a
+429 also fails immediately. Fake tests assert byte equality with the first production request and
+clean close on every failure. Native preflight itself is **NOT RUN**; the single native load/close
+test covers the frozen-state path.
+
+Refusal classification is an explicit `REASON_PREFIXES` table in `llm_agent.py`, with observation
+context for mandatory choices. `model` covers visible schema/choice/adjacency violations; `boundary`
+covers empty mandatory lists, rejected offered choices, unsupported/event choices and host errors.
+Unmapped or ambiguous applicability reasons remain `unclassified`, not a guess about model fault.
+`refusal_class` accompanies each failed row; `refusal_classes` and `refusal_reasons` retain counts
+and original reasons in the result. API failures remain separate from model/host refusals.
+
+Offline `loop_metrics` uses only `steps.jsonl`, including recorded observed positions. Every metric
+stores count, opportunities and share (null with no opportunities). Definitions:
+
+- `identical_unit_commands`: identical successive parsed commands for each unit, ignoring commands
+  for other units between them; denominator is all successive pairs for that unit. Invalid/refused
+  commands with a complete command shape are included.
+- `unit_back_and_forth`: successful A→B→A moves by the same unit with the two move decisions at most
+  three journal steps apart; denominator is all successful moves that changed observed position.
+  Rejected targets and unchanged positions cannot create a return.
+- `repeated_refused_commands`: invalid/rejected parsed commands already invalid/rejected earlier in
+  the episode; denominator is invalid/rejected decisions with complete parsed commands. Comparison
+  ignores turn/sequence/why; it can include a legitimate retry after a changed state.
+
+These and the model/boundary counts are descriptive comparison columns, without a ranking.
+`llm/config.json` version **2** pins `response_format_version` (SHA256 of the exact command schema),
+the effort actually sent (`null` means omitted), max_tokens, cache mode, prompt version, system hash
+and K. `compare.py` displays that operating point and rejects differences unless `--mixed` is given.
+Model identity is a separate column, so different models with the same operating point can share
+a table. Runtime/rules/input/limit comparability still requires the owner's review of environment
+metadata. For example, Sonnet medium and Opus low require `--mixed`.
+
+```powershell
+python stand/bench/compare.py stand/bench/b3-sonnet stand/bench/b3-haiku
+python stand/bench/compare.py --mixed stand/bench/b3-sonnet stand/bench/b3-opus
+python -m unittest stand.bench.test_llm stand.bench.test_probe.ProbeTests stand.bench.test_bench stand.play.test_play stand.test_choices -v
+```
+
+**Old round-1/round-2 episode replay is intentionally not supported by config version 2**, and the
+comparison rejects old live configs. Their hash-verified observations may still be inputs to frozen
+probes. Current-version offline replay remains byte-checked, including plans and descriptive metrics.
+Full B2 native episodes, real cache-hit/token/cost behavior, real models and gameplay acceptance are
+NOT RUN for B3. The opt-in `CIV5_B3_NATIVE_STATE=1` test expects `host/work/b3/frozen.c5rt` and the
+matching x64 profile; run `python -m unittest stand.bench.test_probe.NativeFrozenState -v` to repeat
+that single-load qualification when authorized. The old native B2 suite is not part of the command above.
