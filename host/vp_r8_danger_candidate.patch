@@ -1,0 +1,47 @@
+--- a/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp
++++ b/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp
+@@ -563,6 +563,22 @@
+ 	m_DangerPlots[pPlot->GetPlotIndex()].m_apCities.push_back( std::make_pair(pCity->getOwner(),pCity->GetID()) );
+ }
+ 
++// R8 isolated hypothesis: preserve the real cache, including its update mode.
++FDataStream& operator<<(FDataStream& s, const CvDangerPlotContents& p) {
++    s << (p.m_pPlot ? p.m_pPlot->GetPlotIndex() : -1);
++    s << p.m_bFlatPlotDamage << p.m_iImprovementDamage << p.m_iFogCount;
++    s << p.m_apUnits << p.m_apCities << p.m_apCaptureUnits;
++    return s;
++}
++FDataStream& operator>>(FDataStream& s, CvDangerPlotContents& p) {
++    int plot = -1; s >> plot;
++    if (plot < -1 || plot >= GC.getMap().numPlots()) throw std::runtime_error("invalid saved danger plot");
++    p.m_pPlot = plot < 0 ? NULL : GC.getMap().plotByIndexUnchecked(plot);
++    s >> p.m_bFlatPlotDamage >> p.m_iImprovementDamage >> p.m_iFogCount;
++    s >> p.m_apUnits >> p.m_apCities >> p.m_apCaptureUnits;
++    return s;
++}
++
+ ///
+ template<typename DangerPlots, typename Visitor>
+ void CvDangerPlots::Serialize(DangerPlots& dangerPlots, Visitor& visitor)
+@@ -570,6 +586,9 @@
+ 	r8Visit(visitor, dangerPlots.m_ePlayer, "dangerPlots.m_ePlayer");
+ 	r8Visit(visitor, dangerPlots.m_knownUnits, "dangerPlots.m_knownUnits");
+ 	r8Visit(visitor, dangerPlots.m_vanishedUnits, "dangerPlots.m_vanishedUnits");
++	visitor(dangerPlots.m_bDirty);
++	visitor(dangerPlots.m_iTurnBuilt);
++	visitor(dangerPlots.m_DangerPlots);
+ }
+ 
+ /// reads in danger plots info
+@@ -578,10 +597,7 @@
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	CvDangerPlots::Serialize(*this, serialVisitor);
+ 
+-	//need to update, after all only the known units were serialized
+-	m_bDirty = true;
+-	//use this as a marker for the update mode
+-	m_iTurnBuilt = -1;
++
+ }
+ 
+ /// writes out danger plots info

@@ -1,0 +1,63 @@
+--- a/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
+@@ -6,6 +6,9 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvR8Probe.h"
++#include "CvEnumMapSerialization.h"
++extern bool r8NativeSave;
+ #include "CvGameCoreUtils.h"
+ #include "CvHomelandAI.h"
+ #include "CvBuilderTaskingAI.h"
+@@ -66,8 +69,13 @@
+ 
+ ///
+ template<typename HomelandAI, typename Visitor>
+-void CvHomelandAI::Serialize(HomelandAI& /*homelandAI*/, Visitor& /*visitor*/)
+-{
++void CvHomelandAI::Serialize(HomelandAI& homelandAI, Visitor& visitor)
++{
++    r8Value("CvHomelandAI.m_bNeedsUpdate", homelandAI.m_pPlayer->GetID(), homelandAI.m_bNeedsUpdate);
++    r8Value("CvHomelandAI.m_CurrentTurnUnits", homelandAI.m_pPlayer->GetID(), homelandAI.m_CurrentTurnUnits);
++    r8Value("CvHomelandAI.m_workedPlots", homelandAI.m_pPlayer->GetID(), homelandAI.m_workedPlots);
++    r8Value("CvHomelandAI.m_greatPeopleForImprovements", homelandAI.m_pPlayer->GetID(), homelandAI.m_greatPeopleForImprovements);
++    if (r8NativeSave) visitor(homelandAI.m_bNeedsUpdate);
+ }
+ 
+ /// Serialization read
+@@ -75,6 +83,7 @@
+ {
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	CvHomelandAI::Serialize(*this, serialVisitor);
++	if (r8NativeSave && getenv("CIV5_R8_DROP_HOMELAND")) m_bNeedsUpdate = true;
+ }
+ 
+ /// Serialization write
+--- a/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
+@@ -6,6 +6,7 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvR8Probe.h"
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvBuilderTaskingAI.h"
+@@ -96,11 +97,11 @@
+ template<typename BuilderTaskingAI, typename Visitor>
+ void CvBuilderTaskingAI::Serialize(BuilderTaskingAI& builderTaskingAI, Visitor& visitor)
+ {
+-	visitor(builderTaskingAI.m_bestRouteTypeAndValue);
+-	visitor(builderTaskingAI.m_plotRoutePurposes);
+-	visitor(builderTaskingAI.m_anyRoutePlanned);
+-	visitor(builderTaskingAI.m_canalWantedPlots);
+-	visitor(builderTaskingAI.m_uniqueImprovements);
++	r8Visit(visitor, builderTaskingAI.m_bestRouteTypeAndValue, "builderTaskingAI.m_bestRouteTypeAndValue");
++	r8Visit(visitor, builderTaskingAI.m_plotRoutePurposes, "builderTaskingAI.m_plotRoutePurposes");
++	r8Visit(visitor, builderTaskingAI.m_anyRoutePlanned, "builderTaskingAI.m_anyRoutePlanned");
++	r8Visit(visitor, builderTaskingAI.m_canalWantedPlots, "builderTaskingAI.m_canalWantedPlots");
++	r8Visit(visitor, builderTaskingAI.m_uniqueImprovements, "builderTaskingAI.m_uniqueImprovements");
+ }
+ 
+ /// Serialization read

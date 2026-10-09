@@ -1,0 +1,20 @@
+--- a/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
+@@ -6,7 +6,8 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
+-#include "CvR8Probe.h" 
++#include "CvR8Probe.h"
++extern bool r8NativeSave; 
+ #include "CvGameCoreDLLUtil.h" 
+ #include "ICvDLLUserInterface.h" 
+ #include "CvGameCoreUtils.h" 
+@@ -2404,6 +2405,7 @@
+ 	r8Visit(visitor, gameTrade.m_aaiTechDifference, "gameTrade.m_aaiTechDifference");
+ 	r8Visit(visitor, gameTrade.m_aaiPolicyDifference, "gameTrade.m_aaiPolicyDifference");
+ 	r8Visit(visitor, gameTrade.m_iNextID, "gameTrade.m_iNextID");
++	if (r8NativeSave) visitor(gameTrade.m_aiLongestPotentialTradeRoute);
+ }
+ 
+ //	--------------------------------------------------------------------------------

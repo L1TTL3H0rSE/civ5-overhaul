@@ -1,0 +1,18 @@
+--- a/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp
+@@ -141,6 +141,7 @@
+ {
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
++	kStream >> m_vWorkedPlots; return;
+ 
+ 	m_vWorkedPlots.clear();
+ 	for (int i = 0; i<MAX_CITY_PLOTS; i++)
+@@ -199,6 +200,7 @@
+     if (r8Tracing) r8Value("CvCityCitizens.m_vWorkedPlots", m_pCity->GetID(), m_vWorkedPlots);
+ 	CvStreamSaveVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
++	kStream << m_vWorkedPlots;
+ }
+ 
+ FDataStream& operator>>(FDataStream& stream, CvCityCitizens& cityCitizens)

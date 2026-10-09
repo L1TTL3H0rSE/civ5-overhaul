@@ -40,7 +40,7 @@ def inspect_save(data):
         return value
 
     version, count = u32(), u32()
-    assert version == 1 and count == 13
+    assert version == 1 and count in (13, 14)
     pairs = [(string(), string()) for _ in range(count)]
     fields = dict(pairs)
     assert len(fields) == count
@@ -52,7 +52,26 @@ def inspect_save(data):
     assert inflater.eof and not inflater.unused_data and not inflater.unconsumed_tail
     assert len(payload) == compressed_size and len(raw) == raw_size and 0 < pre_size < raw_size
     assert player < 64 and turn < 2**31
-    return dict(version=version, fields=fields, numbers=numbers, payload=payload, raw=raw, payload_offset=offset)
+    engine_end = len(raw)
+    history = dict(status='absent', combat=0, city_damage=0)
+    if count == 14:
+        assert fields['diagnostic_history'] == 'host-events-v1'
+        history_size, = struct.unpack_from('<I', raw, len(raw)-4)
+        engine_end = len(raw)-4-history_size
+        assert pre_size < engine_end and 8 <= history_size <= (16 << 20)+8
+        at = engine_end
+        history['status'] = 'present'
+        for kind in ('combat', 'city_damage'):
+            count, = struct.unpack_from('<I', raw, at); at += 4
+            assert count <= 100000
+            history[kind] = count
+            for _ in range(count):
+                size, = struct.unpack_from('<I', raw, at); at += 4
+                assert 0 < size <= 4096 and at+size <= len(raw)-4
+                json.loads(raw[at:at+size]); at += size
+        assert at == len(raw)-4
+    return dict(version=version, fields=fields, numbers=numbers, payload=payload, raw=raw, payload_offset=offset,
+                engine_end=engine_end, history=history)
 
 
 def encode(fields, numbers, payload, version=1):
@@ -79,10 +98,12 @@ def main():
     assert fields['commands_sha256'] == sha(Path(fields['commands_path']).read_bytes())
     for key, file in [('host_sha256', 'civ5host64.exe'), ('dll_sha256', 'CvGameCore_Expansion2.dll')]:
         assert fields[key] == sha((args.build_dir / file).read_bytes()), key
-    identity = {k: v for k, v in fields.items() if k not in ('commands_path', 'commands_sha256', 'parent_save_sha256', 'checkpoint')}
+    identity = {k: v for k, v in fields.items() if k not in ('commands_path', 'commands_sha256', 'parent_save_sha256', 'checkpoint', 'diagnostic_history')}
     source = check_r2_import.SOURCE.split('int main(int argc, char** argv)')[0]
     # These two functions are unused by this decoder-only probe.
     source = source.replace('// R2_PATH_SERIALIZERS', '')
+    source += 'RuntimeSaveHistory captureRuntimeSaveHistory() { abort(); }\n'
+    source += 'void restoreRuntimeSaveHistory(const RuntimeSaveHistory&) { abort(); }\n'
     source += 'int main(int argc, char** argv) {\ntry {\n'
     for key, value in identity.items():
         source += f'runtimeSaveIdentity[{json.dumps(key)}] = {json.dumps(value)};\n'
@@ -148,7 +169,25 @@ def main():
     pairs = list(fields.items())
     cases['duplicate'] = (encode([pairs[1]] + pairs[1:], numbers, payload), 2, 'duplicate')
     cases['unknown'] = (encode([('unknown', pairs[0][1])] + pairs[1:], numbers, payload), 2, 'missing runtime save field')
-    cases['field_count'] = (encode(pairs[:-1], numbers, payload), 2, 'field count')
+    cases['field_count'] = (encode(pairs[:12], numbers, payload), 2, 'field count')
+    if 'diagnostic_history' in fields:
+        cases['history_version'] = (encode(list(dict(fields, diagnostic_history='unknown').items()), numbers, payload), 2, 'diagnostic history')
+        def history_case(name, changed_raw, expected):
+            changed_payload = zlib.compress(changed_raw)
+            changed_numbers = numbers.copy(); changed_numbers[3:] = [len(changed_raw), len(changed_payload)]
+            cases[name] = (encode(pairs, changed_numbers, changed_payload), 2, expected)
+        changed_raw = bytearray(saved['raw']); struct.pack_into('<I', changed_raw, len(changed_raw)-4, 0)
+        history_case('history_length', changed_raw, 'history lengths')
+        changed_raw = bytearray(saved['raw']); struct.pack_into('<I', changed_raw, saved['engine_end'], 100001)
+        history_case('history_count', changed_raw, 'history count')
+        if saved['history']['combat']:
+            changed_raw = bytearray(saved['raw']); changed_raw[saved['engine_end']+8+7] = ord('2')
+            history_case('history_sequence', changed_raw, 'sequence/turn')
+            changed_raw = bytearray(saved['raw']); changed_raw[saved['engine_end']+8] = ord('[')
+            history_case('history_json', changed_raw, 'history JSON')
+        legacy_raw = saved['raw'][:saved['engine_end']]; legacy_payload = zlib.compress(legacy_raw)
+        legacy_numbers = numbers.copy(); legacy_numbers[3:] = [len(legacy_raw), len(legacy_payload)]
+        cases['history_absent_declared'] = (encode([(k,v) for k,v in pairs if k != 'diagnostic_history'], legacy_numbers, legacy_payload), 0, 'SAVE_OK')
     for index, value in [(0, 0xffffffff), (1, 64), (2, numbers[3]), (3, 256 * 1024 * 1024 + 1), (4, numbers[4] - 1)]:
         changed = numbers.copy(); changed[index] = value
         cases[f'length_or_checkpoint_{index}'] = (encode(pairs, changed, payload), 2, 'lengths or checkpoint')
@@ -164,7 +203,8 @@ def main():
         output = (result.stdout + result.stderr).decode()
         assert result.returncode == expected and message in output, (name, result.returncode, output)
         if not expected:
-            assert result.stdout.decode().strip() == 'SAVE_OK ' + ' '.join(map(str, numbers[:4])) + ' ' + sha(saved['raw'])
+            accepted = inspect_save(content)
+            assert result.stdout.decode().strip() == 'SAVE_OK ' + ' '.join(map(str, accepted['numbers'][:4])) + ' ' + sha(accepted['raw'])
         rows.append(dict(case=name, exit=result.returncode, output=output.strip()))
     path = out / 'published.c5rt'
     assert call('publish', [out / 'probe.exe', 'publish', path]).returncode == 0
@@ -176,7 +216,7 @@ def main():
     assert temporary.read_bytes() == b'keep' and not reserved.exists()
     assert call('missing-parent', [out / 'probe.exe', 'publish', out / 'missing/save.c5rt'], required=False).returncode == 2
     report = dict(status='PASS', artifact=str(args.save.resolve()), sha256=sha(data), header=fields, checkpoint=numbers[:2],
-                  raw_sha256=sha(saved['raw']), decoder_cases=rows, publication=['new file', 'overwrite refused', 'reserved temp retained', 'missing parent refused'],
+                  raw_sha256=sha(saved['raw']), history=saved['history'], decoder_cases=rows, publication=['new file', 'overwrite refused', 'reserved temp retained', 'missing parent refused'],
                   commands=commands, engine_loaded=False)
     (out / 'checks.json').write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS: {len(rows)} native decoder cases, 4 publication checks; {out / "checks.json"}')

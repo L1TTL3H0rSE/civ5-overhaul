@@ -1,0 +1,39 @@
+--- a/CvGameCoreDLL_Expansion2/CvCity.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCity.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "CvGameCoreDLLPCH.h"
+ #include "CvR8Probe.h"
++extern bool r8NativeSave;
+ #include "CvGlobals.h"
+ #include "CvCity.h"
+ #include "CvArea.h"
+@@ -32198,6 +32199,7 @@
+ template<typename City, typename Visitor>
+ void CvCity::Serialize(City& city, Visitor& visitor)
+ {
++	if (r8NativeSave) visitor(city.m_GwYieldCache);
+ 	const bool bLoading = visitor.isLoading();
+ 	const bool bSaving = visitor.isSaving();
+ 
+--- a/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp
+@@ -7,6 +7,7 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
+ #include "CvR8Probe.h"
++extern bool r8NativeSave;
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvInternalGameCoreUtils.h"
+@@ -318,6 +319,10 @@
+ template<typename CityStrategyAI, typename Visitor>
+ void CvCityStrategyAI::Serialize(CityStrategyAI& cityStrategyAI, Visitor& visitor)
+ {
++	if (r8NativeSave) {
++		for (int i = 0; i < NUM_YIELD_TYPES; ++i) visitor(cityStrategyAI.m_aiYieldModifier[i]);
++		visitor(cityStrategyAI.m_eMostAbundantYield); visitor(cityStrategyAI.m_eMostDeficientYield);
++	}
+ 	r8Visit(visitor, cityStrategyAI.m_piLatestFlavorValues, "cityStrategyAI.m_piLatestFlavorValues");
+ 
+ 	r8Visit(visitor, cityStrategyAI.m_pabUsingCityStrategy, "cityStrategyAI.m_pabUsingCityStrategy");

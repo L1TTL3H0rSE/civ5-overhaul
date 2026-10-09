@@ -25,14 +25,15 @@ All integers are unsigned little-endian 32-bit. `str` is a length followed by by
 terminator; lengths are 1..4096. Keys and identities are ASCII; the journal path uses the host's
 Windows ANSI filename encoding. The v1 envelope is:
 
-1. Eight bytes `C5RTSAVE`, format version `1`, field count `13`.
-2. Thirteen `(str key, str value)` pairs, written in lexical key order. Keys must be unique and
+1. Eight bytes `C5RTSAVE`, format version `1`, field count `14` (`13` declares absent host history).
+2. `(str key, str value)` pairs, written in lexical key order. Keys must be unique and
    exactly those below; future/unknown versions and fields refuse.
 3. Turn, active player, pregame byte length, total inflated byte length, compressed byte length.
 4. One **finished** zlib stream (Z_FINISH, including Adler-32). Its inflated bytes are the DLL's
    `ICvPreGame1::write` stream followed by `Game::Write`, `Map::Write`, 64 `Team::Write` calls,
-   64 `Player::Write` calls, and `WriteSupportingClassData`, in the existing order. No object
-   memory images or invented engine fields are added by the host.
+   64 `Player::Write` calls, and `WriteSupportingClassData`, in the existing order. With the
+   fourteenth field, exact host callback history and its u32 byte-length footer follow the DLL
+   stream. No object memory images or invented engine fields are added by the host.
 5. 64 lowercase ASCII hex characters: SHA256 of every preceding byte, including the header.
 
 | Header field | Meaning |
@@ -47,6 +48,7 @@ Windows ANSI filename encoding. The v1 envelope is:
 | `checkpoint` | `final` |
 | `commands_path`, `commands_sha256` | Absolute command-journal reference and exact bytes at the checkpoint; no commands produces an empty journal |
 | `parent_save_sha256` | SHA256 of the entire loaded v1 save, or 64 zeroes for a new game/original import |
+| `diagnostic_history` | `host-events-v1`; omitted only in the original 13-field representation, which explicitly means absent history |
 
 The bundle hash input is ASCII `civ5-x64-save-v1\n<host hash>\n<DLL hash>` followed by newline
 and the SHA256 of each library, in this order: `r1_sqlite.dll`, `r1_lua.dll`, `zlib1.dll`,
@@ -58,9 +60,32 @@ The loader verifies the envelope checksum, exact runtime/rules/mods/host/DLL/DB/
 field and size bounds, full zlib consumption, full pregame/state consumption, and agreement of
 the header's turn/player with the DLL. Fixture and journal hashes are provenance, not requests
 to open paths from the save. Loading is self-contained given the matching binaries and DBs;
-replay additionally requires the referenced journals and parent saves to be retained. Host-only
-combat/city-damage observation histories are process journals, not engine serialization; save
-qualification here covers the stated turn-1/turn-2 fixture, with empty prior combat histories.
+replay additionally requires the referenced journals and parent saves to be retained.
+
+R8 stores host observation history as two lists: u32 combat count, length-prefixed exact combat
+event JSON strings, u32 city-damage count, and their exact JSON strings. A final u32 gives the
+combined list bytes (excluding the footer). The decoder splits this section before the DLL
+reader, validates both lists before calling the engine, then restores event sequences before
+the first loaded snapshot. Limits: 100,000 events per list, 4,096 bytes per event, 16 MiB for
+strings plus their lengths, and the existing total inflated limit. Canonical JSON keys/types,
+integer bounds, consecutive sequences and nondecreasing turns through the save turn are checked.
+The 13-field layout reads with empty, explicitly absent history; exact binary identity checks
+remain in force, so this is not cross-build migration.
+
+The original R2 qualification covered turn 1/2 with empty combat history. R8 adds three fresh
+R2 triplets, two fresh-process immediate byte comparisons on all nine PATHS after the existing
+30-turn combat fixture, and 30 native decoder / four publication checks. Big-game continuation
+qualification is recorded separately in `stand/evidence/r8-reload.json`; storing history alone
+does not establish DLL reload determinism.
+
+R8 also qualifies immediate representation on Huge/43: a real turn-100 v1 save is loaded
+by two fresh processes on the exact same profile, and the original UTF-8 bytes of all nine
+PATHS match the producer. No identity rebinding or history reconstruction is used. Production
+DLL continuation still diverges. Research cache layouts and the separate
+`host-events-r8-selection` marker are experimental and are rejected by the normal v1 decoder;
+they are not a migration or a promoted save-format change. The research-only native-cache rollup
+likewise does not change this production v1 contract: nine-PATH continuation can agree while
+raw builder/player state still differs. Full raw equality remains a separate mandatory gate.
 
 Bounds remain 64 MiB on disk and 256 MiB inflated. Publication uses a new `<file>.tmp`, checks
 write/flush/close, then renames on the same volume without replacement. Existing destinations

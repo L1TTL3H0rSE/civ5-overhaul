@@ -1,0 +1,45 @@
+--- a/CvGameCoreDLL_Expansion2/CvGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGame.cpp
+@@ -11108,6 +11108,8 @@
+         }
+     }
+     if (r8Tracing) r8Value("CvGlobals.asyncRand", 0, GC.getASyncRand());
++    r8Value("CvPreGame.mapRandomSeed", 0, CvPreGame::mapRandomSeed());
++    r8Value("CvPreGame.syncRandomSeed", 0, CvPreGame::syncRandomSeed());
+     if (r8Tracing) r8Value("CvGame.m_mapRand", 0, m_mapRand);
+     if (r8Tracing) r8Value("CvGame.m_jonRand", 0, m_jonRand);
+     if (r8Tracing) r8Value("CvGame.m_lastTurnAICivsProcessed", 0, m_lastTurnAICivsProcessed);
+--- a/CvGameCoreDLL_Expansion2/CvUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/CvUnit.cpp
+@@ -634,6 +634,15 @@
+ 		{
+ 			uint uRoll = GC.getGame().urandLimitExclusive(vfPossibleUnits.size(), CvSeeder(iID));
+ 			strName = getUnitInfo().GetUnitNames(vfPossibleUnits[uRoll]);
++            if (GC.getGame().getGameTurn() >= 100 && getenv("CIV5_R8_CHOICES")) {
++                FILE* trace = fopen(getenv("CIV5_R8_CHOICES"), "ab");
++                if (!trace) throw std::runtime_error("R8 name trace open failed");
++                fprintf(trace, "turn=%d owner=%d id=%d type=%d era=%d mapseed=%u rand=%u count=%u roll=%u chosen=%s candidates=", GC.getGame().getGameTurn(), (int)getOwner(), iID, (int)eUnit, (int)kPlayer.GetCurrentEra(), CvPreGame::mapRandomSeed(), GC.getGame().randCore(CvSeeder(iID)), (unsigned)vfPossibleUnits.size(), uRoll, strName.c_str());
++                for (size_t r8i=0; r8i<vfPossibleUnits.size(); ++r8i) fprintf(trace, "%d:%s,", vfPossibleUnits[r8i], getUnitInfo().GetUnitNames(vfPossibleUnits[r8i]));
++                fprintf(trace, "\n");
++                if (fclose(trace)!=0) throw std::runtime_error("R8 name trace close failed");
++            }
++
+ 			setName(strName);
+ 			SetGreatWork(getUnitInfo().GetGreatWorks(vfPossibleUnits[uRoll]));
+ 			GC.getGame().addGreatPersonBornName(strName);
+@@ -658,6 +667,15 @@
+ 			{
+ 				uint uRoll = GC.getGame().urandLimitExclusive(vfPossibleUnits.size(), CvSeeder(iID));
+ 				strName = getUnitInfo().GetUnitNames(vfPossibleUnits[uRoll]);
++            if (GC.getGame().getGameTurn() >= 100 && getenv("CIV5_R8_CHOICES")) {
++                FILE* trace = fopen(getenv("CIV5_R8_CHOICES"), "ab");
++                if (!trace) throw std::runtime_error("R8 name trace open failed");
++                fprintf(trace, "turn=%d owner=%d id=%d type=%d era=%d mapseed=%u rand=%u count=%u roll=%u chosen=%s candidates=", GC.getGame().getGameTurn(), (int)getOwner(), iID, (int)eUnit, (int)kPlayer.GetCurrentEra(), CvPreGame::mapRandomSeed(), GC.getGame().randCore(CvSeeder(iID)), (unsigned)vfPossibleUnits.size(), uRoll, strName.c_str());
++                for (size_t r8i=0; r8i<vfPossibleUnits.size(); ++r8i) fprintf(trace, "%d:%s,", vfPossibleUnits[r8i], getUnitInfo().GetUnitNames(vfPossibleUnits[r8i]));
++                fprintf(trace, "\n");
++                if (fclose(trace)!=0) throw std::runtime_error("R8 name trace close failed");
++            }
++
+ 				setName(strName);
+ 				SetGreatWork(getUnitInfo().GetGreatWorks(vfPossibleUnits[uRoll]));
+ 				GC.getGame().addGreatPersonBornName(strName);

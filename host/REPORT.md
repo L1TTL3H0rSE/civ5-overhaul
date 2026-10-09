@@ -192,6 +192,91 @@ state equivalence, x86, original-game play and live models are NOT RUN.
 Full sources, command ledger, input provenance, results, refusal reasons and
 reproduction helpers: [b5-loaded-b1.json](../stand/evidence/b5-loaded-b1.json).
 This is a scoped implementation/self-review, not independent acceptance.
+# R8 - PARTIAL: measured reload losses; native history qualified (2026-10-09)
+
+Commit0 passes both merged x64 builds and the required R6/R7 checks. Native v1 now
+carries validated exact combat/city-damage history, or explicitly declares it absent.
+Two fresh Huge43 loads and two combat-fixture loads match all nine PATHS byte-for-byte
+immediately; three R2 triplets and 30 decoder/four publication controls also pass.
+
+Retained R4 production artifacts and a new R7-sparse105 producer reproduce the first
+GAMEPLAY split at101: player8 unit x=117 versus118. The gold8/7 case is the turn105
+ timing-only danger control. First RAW byte:5712, CvGame::m_listReplayMessages
+(769 ->770); sessions change1 ->2. Seven espionage vectors append43 entries onto43
+initialized entries in all64 players: exactly77056 of the77096 extra bytes. Three RNG
+objects and832 treasury-field occurrences are initially equal.
+
+Measured category2 dependencies and controlled results:
+- Full real danger cache/dirty/build-turn preservation removes movement divergence
+  through104 in both reloads; gold105 still differs.
+- Longest potential trade-route map: insert retains historical values. Player10,
+  city3945, DOMAIN2: distance1426/1476 -> yield268/260 hundredths at101 -> gold808/776
+  hundredths at105. Preserve it: both fresh reloads match all nine PATHS at100..105.
+- 129 exploration maps contain equal entries in different iteration order;140 worked
+  vectors contain equal sets in different order. Original VC90 bucket counts plus
+  reverse insertion restore serialization order. Worked-order-only does not fix gold.
+- Load lifecycle changes serialized military statistics and unit cycle. Native-only
+  preservation restores EVERY raw component and complete DLL bytes immediately100.
+- Wonder AI latest flavor values differ in63 players; preserving the real field removes
+  WonderProductionAI and CitySpecializationAI serialized differences at101.
+- Host selection is player0/unit4721 before save, absent after reload; at101 the unit
+  cycle starts4721 versus2804. Restoring the actual selection removes that cycle difference.
+- Culture boredom value/turn is omitted: player0 has5/99, explicit loss control has0/0.
+  Real-field preservation removes all four-player influence differences at101; the same-profile
+  loss control restores them. Both culture reloads still pass all nine PATHS100..105.
+
+The espionage append reader is category3. R8 also measures leading-NUL/truncated
+name bytes; R9 independently proved a dangling temporary in GetUnitNames. Its exact
+tracked lifetime patch is a research dependency, not a merge or an R8 binary-analysis claim.
+Another category3 defect is measured at player31 Traits byte594: `m_eCombatBonusImprovement`
+is0 versus16903516. Its entry constructor omits initialization; a NULL DB field leaves it
+unwritten and `InitPlayerTraits` copies it. A one-line `NO_IMPROVEMENT` constructor candidate
+is retained separately. The source and both fresh reloads contain-1 at the measured field,
+with all other44223 bytes of the uniquely matched Traits record equal. Both reloads still
+have the same turn101 builder difference; the trait fix does not explain that divergence.
+
+No DLL cache candidate is promoted. Nine-PATH continuation passes in isolated trade,
+lifecycle and flavor profiles, but raw game/player continuation still fails. Remaining
+builder divergence is measured, not accepted: at101 the first remaining byte24479951 is
+`CvBuilderTaskingAI::m_bestRouteTypeAndValue` for player22; player38 also differs, with worker
+`m_eHomelandMove`0/10 in both players. Full raw bytes at100 are equal. Preserving the actual
+Homeland `m_bNeedsUpdate` flag does not remove these differences. Exact route-map entries
+and the next measurement are in `host/work/r8/builder-field-proof.json`; category5 remains.
+Official x86 save/load is NOT RUN; no category4 acceptance. R4 map water-refresh behavior
+is preserved. Full DLL serialization is byte-covered; AStar secondary partial-move nodes
+and scratch are outside the cache probe. Nested ranges and repeated global-cache rows
+are not distinct fields. Projection/save writing have zero measured side effects across
+6497909 tagged entries at the baseline100 boundary.
+
+Evidence/current gates: [r8-reload.json](../stand/evidence/r8-reload.json).
+Reproduction, candidate order and retained failed controls: [R8 tools](r8/README.md).
+Only validated diagnostic-history persistence is production code at this point.
+Both probe-free reloads match all nine PATHS100..105. Complete DLL bytes match at100 and
+102..105; only turn101 player bytes differ, while raw game/team hashes match throughout.
+The diagnostic Homeland profile has the same checkpoint pattern. This narrows the failure
+but does not pass the mandatory all-checkpoint gate or prove an official-client transient.
+Probe-free rollup and trait-control outcomes are recorded separately in the evidence. Their
+private selection format is rejected by the normal decoder. Native DLL integration and full
+raw continuation qualification are unfinished; the four-hour task status remains PARTIAL.
+
+# R8 commit 0 — PASS (2026-10-09); reload investigation pending
+
+Rebuilt the merged R6+R7 host and all 173 VP translation units for both O1 x64 and
+explicit `--major-civs 43`. Two encoding-only copyright hunks in `vp_x64.patch`
+failed on the pinned source archive; removing only those hunks restores the eight-patch
+application order. The merged `GameplayEraChanged` compiles without another repair.
+
+All 17 perf/big-game/pins checks are covered, including the separately enabled native
+journal test. Both unchanged `stand.test_real` test methods pass on an explicit x64
+qualification profile: six historical fixtures, batch and Rust sessions, three each,
+plus full/final diagnostic pairs. Historical inputs and pins remain unchanged; the
+actual x64 identity is recorded separately. R6 native event choice/refusals/audit/save
+pass. R7 sparse 10-turn smoke passes and matches all nine PATHS at 11 checkpoints
+against preserved R7 O1. Native R7 journal controls also pass.
+
+Reload determinism and extended save representation are **NOT RUN** at this commit.
+Evidence: [r8-reload.json](../stand/evidence/r8-reload.json). Run/build artifacts remain
+under private D: junctions; `host/work/r8/cleanup.json` lists disposable directories.
 
 # R7 speed — PARTIAL: measurements complete, integration blocked, raw-state finding unresolved (2026-10-09)
 
