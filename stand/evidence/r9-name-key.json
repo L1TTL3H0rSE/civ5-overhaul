@@ -1,0 +1,5812 @@
+{
+  "schema": 1,
+  "task": "R9",
+  "status": "DONE",
+  "started_utc": "2026-10-09T17:29:06Z",
+  "updated_utc": "2026-10-09T18:57:49.513701+00:00",
+  "deadline_utc": "2026-10-09T20:29:06Z",
+  "branch": "codex/R9",
+  "base_commit": "7df24d58e6c9beb944c9d3506b1185264c292bb0",
+  "r7_merge": "4445b72",
+  "method": "Fresh AMD64 /O1 43-civ Huge processes, seed 430020, 50 turns, R7 sparse/summary/persistent profile. Full proof overrides only journal_mode=full. Timings are not performance claims; other x64 tasks ran concurrently.",
+  "cause": {
+    "status": "MEASURED",
+    "source": "CvUnitEntry::GetUnitNames, CvUnitClasses.cpp:1643 (before)",
+    "original_expression": "return (m_paszUnitNames) ? m_paszUnitNames[i] : NULL;",
+    "ownership": "The conditional creates a temporary CvString. Its destructor frees the buffer before the getter returns that same pointer. Table-owned bytes remain intact. The consumer copies from a dangling pointer; affected copies contain leading NUL at stored length 43. Engine::stripSpecialCharacters removes that NUL, leaving length 42 and XT_KEY_. Lookup receives the already truncated unit-owned name.",
+    "attribution": "VP source lifetime defect exposed by this x64 build; the R7 adapter-side hypothesis is rejected. Original x86 behavior NOT RUN.",
+    "patch_exception": "Owner-authorized tracked VP patch after measuring a dangling pointer returned by the DLL getter.",
+    "causal_trace": {
+      "pid": 27344,
+      "run": "before-09",
+      "observer": "name_watch4.exe",
+      "trace_file": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch4-pid-27344.txt",
+      "table": [
+        "GetUnitNames.table_owner object=000001e3a1548940 pointer=000001e3a4969600 length=43 capacity=47 bytes=5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e4e495f42414c5a4f4e49 text=TXT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI"
+      ],
+      "temporary": [
+        "GetUnitNames.temporary_object=000000b25075dbb8",
+        "GetUnitNames.temporary.before_destructor object=000000b25075dbb8 pointer=000001e3abad4de0 length=43 capacity=47 bytes=5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e4e495f42414c5a4f4e49 text=TXT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI"
+      ],
+      "free": [
+        "RtlFreeHeap.FREED_RETURN_BUFFER pointer=000001e3abad4de0 heap=000001e39d990000"
+      ],
+      "returned": [
+        "GetUnitNames.after_destructor returning=000001e3abad4de0 first=54 table_object=000001e3a1548940"
+      ],
+      "writes": [
+        "RETURN_BUFFER_WRITE pointer=000001e3abad4de0 first=00 rip=00000000606326df rax=000001e3abad4de0 rcx=000000007ffe0380 rdx=000000000632025f r8=03f7c105a7f82000"
+      ],
+      "strip_entry": [
+        "strip.entry.after_GetUnitNames object=000000b25075dd20 pointer=000001e3abad41a0 length=43 capacity=47 bytes=0058545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e4e495f42414c5a4f4e49 text="
+      ],
+      "explanation": "Same temporary heap address is freed inside GetUnitNames, returned, and written with NUL by std::string::_Copy while CvString(const char*) constructs CvUnit::initWithNameOffset local strName from that dangling pointer. A copied parameter arrives at stripSpecialCharacters with length 43 and first byte NUL. The sanitizer removes the NUL; Lookup later sees XT_KEY_ at length 42.",
+      "frame_resolution": "DbgHelp DLL labels in this observer fell back to export offsets after the output PDB was rebuilt. Addresses are resolved against the frozen r9-trace DLL/PDB using LLVM, retained under host/work/analysis/r9/causal-frames.txt.",
+      "write_stack": [
+        "RETURN_BUFFER_WRITE pointer=000001e3abad4de0 first=00 rip=00000000606326df rax=000001e3abad4de0 rcx=000000007ffe0380 rdx=000000000632025f r8=03f7c105a7f82000",
+        "FRAME 00000000606326df std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Copy+133",
+        "FRAME 0000000060632cee std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign+92",
+        "FRAME 00000000606344cf std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string<char,std::char_traits<char>,std::allocator<char> >+37",
+        "FRAME 00007ffe8ba2f09a ?+0",
+        "FRAME 00007ffe8c37ebd0 DllGetGameContext+4cfbe4",
+        "FRAME 00007ffe8c37e516 DllGetGameContext+4cf52a",
+        "FRAME 00007ffe8bfa159e DllGetGameContext+f25b2",
+        "FRAME 00007ffe8bfa0c92 DllGetGameContext+f1ca6",
+        "FRAME 00007ffe8c317186 DllGetGameContext+46819a",
+        "FRAME 00007ffe8c2ff8bf DllGetGameContext+4508d3",
+        "FRAME 00007ffe8c32c4d2 DllGetGameContext+47d4e6",
+        "FRAME 00007ffe8bfd9d2b DllGetGameContext+12ad3f",
+        "strip.entry.after_GetUnitNames object=000000b25075dd20 pointer=000001e3abad41a0 length=43 capacity=47 bytes=0058545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e4e495f42414c5a4f4e49 text=",
+        "EXIT 0"
+      ]
+    },
+    "raw_traces": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch-pid-20436.txt",
+        "sha256": "8a79bde0cf8e9ade919edeba510eca2de727f91f550321d7543313faaa217e82",
+        "bytes": 79713
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch-pid-22172.txt",
+        "sha256": "b955eb04f3d1ff737f12c9dd12eee9e3e48fbe7e2124b7603f0238f2dc895d8b",
+        "bytes": 79667
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch-pid-24600.txt",
+        "sha256": "efd140e990688a37c668b16225b7dafbf3c503c989958680c2f21e176dd86939",
+        "bytes": 79667
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch-pid-5752.txt",
+        "sha256": "478965001a18e8b8103d42440269be29a7118f7a83cacce1bfc09ecfe61dc9aa",
+        "bytes": 79712
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch3-pid-32564.txt",
+        "sha256": "a74c3805cdbe171e8dc6756054d6c1350769a900a24051adf9e896f728600155",
+        "bytes": 3049
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch4-pid-27344.txt",
+        "sha256": "03f9c7ac8d54d3056c0090ff018b5383a42031de359865f482c3fe261edeaaa7",
+        "bytes": 3289
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch4-pid-28092.txt",
+        "sha256": "c4cef3f3031080ee2f3c1a23c1df7f38d1ae6153bb5ba277b5d5c136af971ddb",
+        "bytes": 3376
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name-watch4-pid-38644.txt",
+        "sha256": "bb0bbb1caf89f7408c753753d554404fff5dcf0d46a8558474d906705435fefd",
+        "bytes": 8340
+      }
+    ]
+  },
+  "fix": {
+    "patch": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\vp_unit_name_lifetime.patch",
+      "sha256": "0764a8fd45ee541304ec8c4056dbd7a6d72f78a5b7d534d1f8f62ed73fcf604e",
+      "bytes": 491
+    },
+    "expression": "return (m_paszUnitNames) ? m_paszUnitNames[i].c_str() : NULL;",
+    "scope": "One VP getter in an isolated source copy; opt-in host Localization diagnostics. No normalization, save/load changes, pin changes, or installation.",
+    "source_integrity": {
+      "changed_vp_files": [
+        "CvGameCoreDLL_Expansion2\\CvUnitClasses.cpp"
+      ],
+      "files": {
+        "host/vp_unit_name_lifetime.patch": {
+          "sha256": "0764a8fd45ee541304ec8c4056dbd7a6d72f78a5b7d534d1f8f62ed73fcf604e",
+          "bytes": 491
+        },
+        "host/r1_closed_data.cpp": {
+          "sha256": "034b67635f0a9af5b418334bb67bf0c5b2c9097d5d9a1a95c60e9853526f079f",
+          "bytes": 18232
+        },
+        "host/r1_localization_trace.h": {
+          "sha256": "f0fbdbae2f288877a26a3205aaa667f9f692535c5762cba0e20ce63355606045",
+          "bytes": 1991
+        },
+        "host/check_r9_name_lifetime.py": {
+          "sha256": "7431f9512e23e688b83cb0b7c5d9a4a0f0899c19393cae040119961e44d1b1eb",
+          "bytes": 3853
+        },
+        "host/host.cpp": {
+          "sha256": "49681b253ae1d5251eced777e27050df7ba192f988a04b10e29c34a93012a482",
+          "bytes": 107237
+        },
+        "host/r1_journal.cpp": {
+          "sha256": "95f5de952e167f4db51172d6fdc3936b7272ec49cb0d665d968b50ae7389bc04",
+          "bytes": 8756
+        },
+        "host/out/r9-fixed/civ5host64.exe": {
+          "sha256": "86cd5db7f18eee6693dafeb1d25e153fd3da90c26b0533e4cbbaed17f7868985",
+          "bytes": 951296
+        },
+        "host/out/r9-fixed/CvGameCore_Expansion2.dll": {
+          "sha256": "02c44dbacd71876c9e2148b72105dca495a428212caf4d959e58977bbaa43edd",
+          "bytes": 17258496
+        },
+        "host/out/r9-fixed/build.json": {
+          "sha256": "eea81c210beb3bc2f10aec03b1abf43a167e6f8122b76db5eb56232802bb22ea",
+          "bytes": 541982
+        },
+        "host/work/r9/vp43/CvGameCoreDLL_Expansion2/CvUnitClasses.cpp": {
+          "sha256": "94ca79073493697e51d1b65bb42c91ae35e0e18159093caf33d9cfd8599b0ed2",
+          "bytes": 62466
+        }
+      }
+    }
+  },
+  "before": {
+    "status": "MEASURED",
+    "processes": 13,
+    "affected_processes": 3,
+    "truncated_lookups": 51,
+    "normal_lookups": 170,
+    "build": {
+      "civ5host64.exe": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-trace\\civ5host64.exe",
+        "bytes": 951296,
+        "sha256": "25b9c2d790dffa6ef399f1dfed6e2af99b7d9bd8a23128e7b23bd936a8363299"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-trace\\CvGameCore_Expansion2.dll",
+        "bytes": 17258496,
+        "sha256": "5641f142b51cef83fae8f7f30a515d807143df1dcf1cdc0991a1533708893de0"
+      },
+      "build.json": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-trace\\build.json",
+        "bytes": 541982,
+        "sha256": "eea81c210beb3bc2f10aec03b1abf43a167e6f8122b76db5eb56232802bb22ea"
+      }
+    },
+    "runs": [
+      {
+        "pid": 2856,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 223.793536400015,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-01.json",
+          "bytes": 5436829,
+          "sha256": "a3eb57f0f83dbe271ef31f133cad4760809b305f0b2cc0941c694a0597d5bb1d"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "69fbaaf26da68099cb00007585c7eb797bf04f3d4b13b5d481aff264abf7ab2c"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001A81E2F6D20",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8B444BB8",
+                "00007FFE8A8E0000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8B27056A",
+                "00007FFE8A8E0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8AD5BC74",
+                "00007FFE8A8E0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8AD5A37B",
+                "00007FFE8A8E0000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 5752,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 178.5343704999541,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-02.json",
+          "bytes": 2400633,
+          "sha256": "3e2277651cc8f5153b2c21f54c61098f346f7c35aaf054c428aab82b8cf3b9e9"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "420abfd6bdf11ac0e74c07eea95f43dd92ddd2321fee1d5207359a58330d34fb"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000020B64EC4EA0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8B894BB8",
+                "00007FFE8AD30000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8B6C056A",
+                "00007FFE8AD30000",
+                "99056a"
+              ],
+              [
+                "00007FFE8B1ABC74",
+                "00007FFE8AD30000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8B1AA37B",
+                "00007FFE8AD30000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 20436,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 194.23750649997965,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-03.json",
+          "bytes": 3234306,
+          "sha256": "c05347a8edf53098b89be469f91b650c50a2c25f62cfbcc594a460b51c8a56d2"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "f8298c1372a01e988e1d23b0c47001dd0f87393c11f5c3dd24b1b44b95666688"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001BDF1CF6A60",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 24600,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 250.15721079998184,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1\\calls.jsonl",
+          "bytes": 73389513,
+          "sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+        },
+        "normal": 0,
+        "truncated": 17,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826432
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725328
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-04.json",
+          "bytes": 6608771,
+          "sha256": "6e2261093463b183b5121102510cc6a4e931c89b3b31706f7d8e39195da3b19a"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "2635ef66ddde81c3ad76bc090ddbdd2a3d5f89a8e1ec93c22ef5590a193a69e7"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001FAD11B3AE0",
+            "length": 42,
+            "first32": "58545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 22172,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 254.94304919999558,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1\\calls.jsonl",
+          "bytes": 73389513,
+          "sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+        },
+        "normal": 0,
+        "truncated": 17,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826432
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725328
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-05.json",
+          "bytes": 4602092,
+          "sha256": "239d703b1619a4901abd59b46cc3ee0018cacd9437e915a5e4bc3a13d2a2275b"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "a5fa42fa5ac7d3098da3b69ec965d9608cd4f9b9c5df736fb507351725587f4d"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001DE336B3A30",
+            "length": 42,
+            "first32": "58545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 32564,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 258.74368559999857,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-06.json",
+          "bytes": 6489033,
+          "sha256": "752657d9633db9fc6b26da0d0719948e406b18d58137d9e1f6294030fe7aeb4f"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "8c80cfd7c33d148326f683118c4fdb5e7c8e30286fa57c31444405480baa3c63"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001CFA4587120",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 28092,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 314.0139902999508,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-07.json",
+          "bytes": 6725876,
+          "sha256": "010e02cd6725eb70c2045fe659fc74d80a0394f26bf534743633e9226aa3bb14"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "e692ae94cef86856622d0a270c58ccbe75a0c49bc760f90c511f2c5630c6bdee"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "00000191EE514AA0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 38644,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 346.73782989999745,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-08.json",
+          "bytes": 5258017,
+          "sha256": "3cd423f1950b50e0093b5d87b77c16548748960481179947553830d8a8085724"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "d7ebfc1369b5b0f50f66223c598e0ff62c4e9f862ec33501f9465473e0a4d916"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000020533D06F20",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 27344,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 361.8526576999575,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1\\calls.jsonl",
+          "bytes": 73389513,
+          "sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+        },
+        "normal": 0,
+        "truncated": 17,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826432
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725328
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-09.json",
+          "bytes": 5983269,
+          "sha256": "3a1b264d6688c0cd91222a0df68484e0ed35e98cae319207bc7544fb41594a5e"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "8b43c8340db639234bbc1fae57460449daa00aa13fce3bdb484f0c66f9cac388"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001E3ABAD5020",
+            "length": 42,
+            "first32": "58545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f56414e",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 12848,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 334.6633203999954,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-10.json",
+          "bytes": 5899156,
+          "sha256": "a504b9180feb186bd71f9b679d5a767e4234866aa309a280450991cfca8250b4"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "fca5e0451ca8deceb5883b6ea2a4017a4fefe3cfa88a25283ed2cc6937a01b87"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000020F946D56A0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564BB8",
+                "00007FFE8BA00000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 18320,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 399.0629114000476,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-11.json",
+          "bytes": 7683507,
+          "sha256": "c5860bfa20f4953efcc694262619014d74b686740ba1ecc68420050b9414d137"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "5f2d8fc07932b6a684a8fb2bb8f766cf586422d7d83e5a500f38bb74cab88670"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000022BA6CA3820",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8F054BB8",
+                "00007FFE8E4F0000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8EE8056A",
+                "00007FFE8E4F0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8E96BC74",
+                "00007FFE8E4F0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8E96A37B",
+                "00007FFE8E4F0000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 10224,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 257.2259367000079,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-12.json",
+          "bytes": 3361809,
+          "sha256": "d229fe2a9608f299c3d6126e0ac97ff762fe1b90c214e64b284f8937ce22fdb9"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "8d6a44c5a8b9a9241356cc99dd66d30aa0c65addad6dbb1040731f8a8f83e72b"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001B9CC8C42E0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8F054BB8",
+                "00007FFE8E4F0000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8EE8056A",
+                "00007FFE8E4F0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8E96BC74",
+                "00007FFE8E4F0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8E96A37B",
+                "00007FFE8E4F0000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 28784,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 210.00798799999757,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-13.json",
+          "bytes": 1831909,
+          "sha256": "11fe842f869548700df2182365d3d7f950e226658e4888992634a81c53cb2151"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "8125a9002fa216cd603ed74c4e5dcba7d35a11fd97fe756b9e2fb637a96f50d3"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000002661B0C64E0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8F054BB8",
+                "00007FFE8E4F0000",
+                "b64bb8"
+              ],
+              [
+                "00007FFE8EE8056A",
+                "00007FFE8E4F0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8E96BC74",
+                "00007FFE8E4F0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8E96A37B",
+                "00007FFE8E4F0000",
+                "47a37b"
+              ],
+              [
+                "00007FF696AFEAB9",
+                "00007FF696A80000",
+                "7eab9"
+              ],
+              [
+                "00007FF696A98866",
+                "00007FF696A80000",
+                "18866"
+              ],
+              [
+                "00007FF696A85463",
+                "00007FF696A80000",
+                "5463"
+              ],
+              [
+                "00007FF696B12EEE",
+                "00007FF696A80000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "acquisition": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\before-series.json",
+      "sha256": "708b7d292a3dae67a121f07d11be876e3a74049ca07845ee2e1cbcf9493e37c4",
+      "bytes": 794378
+    }
+  },
+  "after": {
+    "status": "MEASURED",
+    "processes": 13,
+    "affected_processes": 0,
+    "truncated_lookups": 0,
+    "normal_lookups": 221,
+    "build": {
+      "civ5host64.exe": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\civ5host64.exe",
+        "bytes": 951296,
+        "sha256": "86cd5db7f18eee6693dafeb1d25e153fd3da90c26b0533e4cbbaed17f7868985"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\CvGameCore_Expansion2.dll",
+        "bytes": 17258496,
+        "sha256": "02c44dbacd71876c9e2148b72105dca495a428212caf4d959e58977bbaa43edd"
+      },
+      "build.json": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\build.json",
+        "bytes": 541982,
+        "sha256": "eea81c210beb3bc2f10aec03b1abf43a167e6f8122b76db5eb56232802bb22ea"
+      }
+    },
+    "runs": [
+      {
+        "pid": 10560,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 377.3823531999951,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-01.json",
+          "bytes": 5879230,
+          "sha256": "eb8fd921e7c66c86749d92cdfd291121606f443c1807d9a70b44a6116308856c"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "56830c15e8bb3f6f2925f2caf6dcb8fb6416fd1736a35cd6f481205077cd6c14"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000002AF173BCAE0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 17820,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 412.23558989999583,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-02.json",
+          "bytes": 6567706,
+          "sha256": "c8c750c162a5952ea378c2c6039d8753fc56b19ffbf207c35b6b6f5d19258328"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "4644f0bfe7be553768ecee73730a23405f35cf112818f98b17970c47f5b41da2"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001EC172F6020",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 33500,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 321.97736879996955,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-03.json",
+          "bytes": 5662682,
+          "sha256": "c2a768bce395612acff0b358ad600ba68f29b44319f11a8b7c9b43de6c2dff09"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "83ac920b2b861b70169d5eee79fb9a27e17674ed62100f032d80823ad333645e"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001685AC16AA0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 34568,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 390.19796280004084,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-04.json",
+          "bytes": 7323795,
+          "sha256": "29000c82a4aa080337fc16aee43a3e0103493f480bb38a9b1df851f74e4a76b9"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "0fa42cf5c5aaa826b8c0dbc7e126c82f53917b60727e2295862f99dffa2ae27d"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001C2AC09BBE0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 39920,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 247.47755090001738,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-05.json",
+          "bytes": 3205413,
+          "sha256": "d11c2af0233bb5e83ae665064bb74295190b2a3b8ae6e01c25bdd4158260457b"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "2df5db1623eb08f58a13ab3a4c636f0a9b45bce02f3e158d73e5c0a52bb31ad8"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000024EEFA43160",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 20336,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 207.36095619999105,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-06.json",
+          "bytes": 1901402,
+          "sha256": "b3c12b9f5f1cf44273ccfc527c37fb110f6f4d00799f38dbf8776e4bd66b1674"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "9edf2e3ea27d741443011eb9af19be2163617c1f2e56793d282e2394fd92bf25"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000014EA18E7DE0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 34184,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 187.52010520000476,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-07.json",
+          "bytes": 2019113,
+          "sha256": "858921641bda8106383f5fd53bc01f1b2cee69b6df7bb3f11f2171e4cdca4567"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "efcdd4bfb5821be10d681484a737777669aadc7bb4e020875db3404fad5449a5"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001CD658CBA20",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 11984,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 183.7166374999797,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-08.json",
+          "bytes": 2043695,
+          "sha256": "6ae575021766f77d2548444368cbd00a9ed22e549f1309a4c4f36f623d86d40f"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "c6e803efbaa9b8a56c9544e2b55c01b5ec304b1bfae35abe885848ad61381d9d"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000002146E65B3A0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE89204B98",
+                "00007FFE886A0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8903056A",
+                "00007FFE886A0000",
+                "99056a"
+              ],
+              [
+                "00007FFE88B1BC74",
+                "00007FFE886A0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE88B1A37B",
+                "00007FFE886A0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 7684,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 183.1702203999739,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-09.json",
+          "bytes": 1147566,
+          "sha256": "d53c3d4d6ab2b705cc97c8e5f4e0e67aca3180e193f8cabdb8bcbfe82a642ce7"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "414f1b1e49096d18aa5e821d86baa6f6a713956289acb6d89b739b0376b0d892"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001244E061AA0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564B98",
+                "00007FFE8BA00000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 29564,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 175.3329205000191,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-10.json",
+          "bytes": 1909946,
+          "sha256": "dcf5a54ee233649d4bb4cc60b0282b510d6c24e063534613af096bf07d653892"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "648aa023a92adb3e742b6b39f0c68ac80a81ee7670c3fbda87196b37aef48e19"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001EEC1D8B8A0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564B98",
+                "00007FFE8BA00000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 26192,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 172.6911871000193,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-11.json",
+          "bytes": 930675,
+          "sha256": "94e8acca1fe74c59c5304376341377667c6f54230a0111af1fceb029a4502243"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "0c5edc41f54fdbb84aae0e02a612ce78e7afde65f7057ae68663481429d3f3a1"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "0000023502116620",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8C564B98",
+                "00007FFE8BA00000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8C39056A",
+                "00007FFE8BA00000",
+                "99056a"
+              ],
+              [
+                "00007FFE8BE7BC74",
+                "00007FFE8BA00000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8BE7A37B",
+                "00007FFE8BA00000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 26236,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 173.1501575000002,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-12.json",
+          "bytes": 1495599,
+          "sha256": "67e1da9d4fbba6eb61ea3a242cffa3b03893acecf2ecb07224e5d54b785c352d"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "8fca9daef7812f7184a4896090a89f6087a3b8f8bd1cdb38e0e3e370e047b755"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "00000245E8966DE0",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8F054B98",
+                "00007FFE8E4F0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8EE8056A",
+                "00007FFE8E4F0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8E96BC74",
+                "00007FFE8E4F0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8E96A37B",
+                "00007FFE8E4F0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "pid": 33528,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 150.49050050001824,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1\\calls.jsonl",
+          "bytes": 73389666,
+          "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-13.json",
+          "bytes": 1874544,
+          "sha256": "0307ab31d00ef753926378b90069532fba8bef7cbb790a7581a51a516afe6330"
+        },
+        "trace": {
+          "file": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1\\calls.jsonl.names.raw",
+            "bytes": 90612504,
+            "sha256": "1807db70b9da1b31f806e093caf09d472ba327fd936aa53b96c4a5acbec53760"
+          },
+          "lookup_entries": 55767,
+          "after_journal": 55767,
+          "origins": {
+            "DLL caller buffer (borrowed)": 49283,
+            "adapter composeReferences local key": 12,
+            "adapter PushArgument local std::string": 6393,
+            "adapter composeReferences local name": 79
+          },
+          "first_target_entry": {
+            "stage": "Lookup.entry",
+            "origin": "DLL caller buffer (borrowed)",
+            "owner": "0000000000000000",
+            "pointer": "000001C582940C20",
+            "length": 43,
+            "first32": "5458545f4b45595f4d45524348414e545f4f465f56454e4943455f47494f5641",
+            "stack": [
+              [
+                "00007FFE8F054B98",
+                "00007FFE8E4F0000",
+                "b64b98"
+              ],
+              [
+                "00007FFE8EE8056A",
+                "00007FFE8E4F0000",
+                "99056a"
+              ],
+              [
+                "00007FFE8E96BC74",
+                "00007FFE8E4F0000",
+                "47bc74"
+              ],
+              [
+                "00007FFE8E96A37B",
+                "00007FFE8E4F0000",
+                "47a37b"
+              ],
+              [
+                "00007FF68A2DEAB9",
+                "00007FF68A260000",
+                "7eab9"
+              ],
+              [
+                "00007FF68A278866",
+                "00007FF68A260000",
+                "18866"
+              ],
+              [
+                "00007FF68A265463",
+                "00007FF68A260000",
+                "5463"
+              ],
+              [
+                "00007FF68A2F2EEE",
+                "00007FF68A260000",
+                "92eee"
+              ],
+              [
+                "00007FFF1645CD87",
+                "00007FFF16430000",
+                "2cd87"
+              ],
+              [
+                "00007FFF17F4CAEC",
+                "00007FFF17EA0000",
+                "acaec"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "acquisition": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\after-series.json",
+      "sha256": "5b1c9b5cd8f8e70cc9712b63c2244ed88e50430da8cefe88e06f1242a95fdd55",
+      "bytes": 794314
+    }
+  },
+  "full": {
+    "status": "MEASURED",
+    "processes": 2,
+    "affected_processes": 0,
+    "truncated_lookups": 0,
+    "normal_lookups": 34,
+    "build": {
+      "civ5host64.exe": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\civ5host64.exe",
+        "bytes": 951296,
+        "sha256": "86cd5db7f18eee6693dafeb1d25e153fd3da90c26b0533e4cbbaed17f7868985"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\CvGameCore_Expansion2.dll",
+        "bytes": 17258496,
+        "sha256": "02c44dbacd71876c9e2148b72105dca495a428212caf4d959e58977bbaa43edd"
+      },
+      "build.json": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\out\\r9-fixed\\build.json",
+        "bytes": 541982,
+        "sha256": "eea81c210beb3bc2f10aec03b1abf43a167e6f8122b76db5eb56232802bb22ea"
+      }
+    },
+    "runs": [
+      {
+        "pid": 19724,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181111-r4-r9-full-01-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 1097.4420161999878,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181111-r4-r9-full-01-new-1\\calls.jsonl",
+          "bytes": 6558900509,
+          "sha256": "69c3e0dfd4815bb6afbb4e7b0b672feaacf138cd2285a86600522e7e4b4c632a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181111-r4-r9-full-01-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\full-01.json",
+          "bytes": 17839646,
+          "sha256": "acf6af8b40911c238b0588f30ef39ce8c8b5f2750e60f52b88d8ea40d6541651"
+        }
+      },
+      {
+        "pid": 29972,
+        "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183003-r4-r9-full-02-new-1",
+        "execution": "PASS",
+        "exit_code": 0,
+        "turns": 50,
+        "wall_s": 733.6347182000172,
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183003-r4-r9-full-02-new-1\\calls.jsonl",
+          "bytes": 6558900509,
+          "sha256": "69c3e0dfd4815bb6afbb4e7b0b672feaacf138cd2285a86600522e7e4b4c632a"
+        },
+        "normal": 17,
+        "truncated": 0,
+        "lookups": 55767,
+        "kept": {
+          "40": {
+            "map": "f950f35352694be4",
+            "support": "e8e71d6eb59da2e9",
+            "bytes": 32826433
+          },
+          "50": {
+            "map": "e861ab3957973995",
+            "support": "e6a1876df26b4b7e",
+            "bytes": 33725329
+          }
+        },
+        "paths": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183003-r4-r9-full-02-new-1\\paths.json",
+          "bytes": 42784,
+          "sha256": "26bb30bc5bd64356897b14e9aee527042b4143f494f74b128c71d8b0b1fc685d"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\full-02.json",
+          "bytes": 7454518,
+          "sha256": "84c32f8bd4c8fbd7f4a511ab740440e42a26db35c1a20c31c7f2df67c200d7b0"
+        }
+      }
+    ],
+    "acquisition": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\full-series.json",
+      "sha256": "d8f949ef3863853e016a4b378ab11055c17eac06b0ca1ccd96b69456f6db2201",
+      "bytes": 4505
+    }
+  },
+  "checks": {
+    "ownership_negative_control": "PASS",
+    "ownership_fixed": "PASS",
+    "same_fresh_process_count": "PASS",
+    "reproduced_before": "PASS",
+    "no_truncated_keys_after": "PASS",
+    "full_journal_byte_comparison": {
+      "status": "PASS",
+      "journal_mode": "full",
+      "method": "Every byte compared in 8 MiB blocks; independent SHA256 accumulated during comparison; all Lookup rows scanned for any XT_KEY_ prefix.",
+      "bytes_compared": 6558900509,
+      "files": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181111-r4-r9-full-01-new-1\\calls.jsonl",
+          "bytes": 6558900509,
+          "sha256": "69c3e0dfd4815bb6afbb4e7b0b672feaacf138cd2285a86600522e7e4b4c632a",
+          "lookup_count": 55767,
+          "malformed_prefixes": {},
+          "pid": 19724
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183003-r4-r9-full-02-new-1\\calls.jsonl",
+          "bytes": 6558900509,
+          "sha256": "69c3e0dfd4815bb6afbb4e7b0b672feaacf138cd2285a86600522e7e4b4c632a",
+          "lookup_count": 55767,
+          "malformed_prefixes": {},
+          "pid": 29972
+        }
+      ],
+      "wall_s": 192.75306439999258
+    },
+    "nine_paths": "PASS",
+    "kept_serialized_sizes": "PASS",
+    "six_scenario_pins": "PASS",
+    "execution": "PASS",
+    "lookup_trace_coverage": "PASS",
+    "protected_and_frozen_inputs": "PASS",
+    "retained_r7_paths": "PASS"
+  },
+  "kept_sizes_after": {
+    "40": [
+      32826433
+    ],
+    "50": [
+      33725329
+    ]
+  },
+  "nine_path_comparisons": [
+    {
+      "pid": 2856,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 5752,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 20436,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 24600,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 22172,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 32564,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 28092,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 38644,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 27344,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 12848,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 18320,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 10224,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 28784,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 10560,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 17820,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 33500,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 34568,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 39920,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 20336,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 34184,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 11984,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 7684,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 29564,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 26192,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 26236,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 33528,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 19724,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181111-r4-r9-full-01-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    },
+    {
+      "pid": 29972,
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183003-r4-r9-full-02-new-1",
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "differences": [],
+      "left_only": [],
+      "right_only": []
+    }
+  ],
+  "ownership_controls": {
+    "before": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\ownership-before-retry\\result.json",
+      "sha256": "d885e26fbfd64e5bb27c2f283e040e72d4800adfd1e4f4eb8736a47c4e45b5d2",
+      "bytes": 3631
+    },
+    "after": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\ownership-after\\result.json",
+      "sha256": "e229871b58e6ec4e96d168887bef701184721e38135ef33e050d66db0e4ea3b8",
+      "bytes": 3693
+    }
+  },
+  "ownership_replay_on_D": {
+    "before": {
+      "status": "PASS",
+      "meaning": "expected failing pre-fix control",
+      "run_dir": "D:\\civ5-runs\\r9\\native-ownership-before",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "binary_sha256": "d6aab90d23c59bb9956e372cce3c3e9a99b517a8d4e54ac65c211628477567ed",
+      "build_result": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\ownership-before-retry\\result.json",
+      "stdout": "case=0 bytes=1 table_pointer=000000046D0FFA38 returned=000000046D0FF9C8 owned=0\ncase=1 bytes=13 table_pointer=000000046D0FFA38 returned=000000046D0FF9C8 owned=0\ncase=2 bytes=43 table_pointer=000001B2FB0A7AD0 returned=000001B2FB0A7C10 owned=0\nabsent_table_returns_null=0\n",
+      "stderr": ""
+    },
+    "after": {
+      "status": "PASS",
+      "meaning": "fixed ownership control",
+      "run_dir": "D:\\civ5-runs\\r9\\native-ownership-after",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "binary_sha256": "6dd2669d1bebf5f4438786d292f7fb0face09eece2cf9c6865e0405e3406854b",
+      "build_result": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\ownership-after\\result.json",
+      "stdout": "case=0 bytes=1 table_pointer=00000038C8AFF700 returned=00000038C8AFF700 owned=1\ncase=1 bytes=13 table_pointer=00000038C8AFF700 returned=00000038C8AFF700 owned=1\ncase=2 bytes=43 table_pointer=0000020E752C7B10 returned=0000020E752C7B10 owned=1\nabsent_table_returns_null=1\n",
+      "stderr": ""
+    }
+  },
+  "lookup_trace_checks": {
+    "runs": {
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173516-r4-r9-before-01-new-1": {
+        "pid": 2856,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "69fbaaf26da68099cb00007585c7eb797bf04f3d4b13b5d481aff264abf7ab2c",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-173905-r4-r9-before-02-new-1": {
+        "pid": 5752,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "420abfd6bdf11ac0e74c07eea95f43dd92ddd2321fee1d5207359a58330d34fb",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174207-r4-r9-before-03-new-1": {
+        "pid": 20436,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "f8298c1372a01e988e1d23b0c47001dd0f87393c11f5c3dd24b1b44b95666688",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174524-r4-r9-before-04-new-1": {
+        "pid": 24600,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {
+          "XT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI": 17
+        },
+        "trace_sha256": "2635ef66ddde81c3ad76bc090ddbdd2a3d5f89a8e1ec93c22ef5590a193a69e7",
+        "journal_sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-174939-r4-r9-before-05-new-1": {
+        "pid": 22172,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {
+          "XT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI": 17
+        },
+        "trace_sha256": "a5fa42fa5ac7d3098da3b69ec965d9608cd4f9b9c5df736fb507351725587f4d",
+        "journal_sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175358-r4-r9-before-06-new-1": {
+        "pid": 32564,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "8c80cfd7c33d148326f683118c4fdb5e7c8e30286fa57c31444405480baa3c63",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-175822-r4-r9-before-07-new-1": {
+        "pid": 28092,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "e692ae94cef86856622d0a270c58ccbe75a0c49bc760f90c511f2c5630c6bdee",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180340-r4-r9-before-08-new-1": {
+        "pid": 38644,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "d7ebfc1369b5b0f50f66223c598e0ff62c4e9f862ec33501f9465473e0a4d916",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180932-r4-r9-before-09-new-1": {
+        "pid": 27344,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {
+          "XT_KEY_MERCHANT_OF_VENICE_GIOVANNI_BALZONI": 17
+        },
+        "trace_sha256": "8b43c8340db639234bbc1fae57460449daa00aa13fce3bdb484f0c66f9cac388",
+        "journal_sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181539-r4-r9-before-10-new-1": {
+        "pid": 12848,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "fca5e0451ca8deceb5883b6ea2a4017a4fefe3cfa88a25283ed2cc6937a01b87",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180309-r4-r9-after-01-new-1": {
+        "pid": 10560,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "56830c15e8bb3f6f2925f2caf6dcb8fb6416fd1736a35cd6f481205077cd6c14",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-180931-r4-r9-after-02-new-1": {
+        "pid": 17820,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "4644f0bfe7be553768ecee73730a23405f35cf112818f98b17970c47f5b41da2",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-181628-r4-r9-after-03-new-1": {
+        "pid": 33500,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "83ac920b2b861b70169d5eee79fb9a27e17674ed62100f032d80823ad333645e",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182118-r4-r9-before-11-new-1": {
+        "pid": 18320,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "5f2d8fc07932b6a684a8fb2bb8f766cf586422d7d83e5a500f38bb74cab88670",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182802-r4-r9-before-12-new-1": {
+        "pid": 10224,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "8d6a44c5a8b9a9241356cc99dd66d30aa0c65addad6dbb1040731f8a8f83e72b",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182158-r4-r9-after-04-new-1": {
+        "pid": 34568,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "0fa42cf5c5aaa826b8c0dbc7e126c82f53917b60727e2295862f99dffa2ae27d",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-182832-r4-r9-after-05-new-1": {
+        "pid": 39920,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "2df5db1623eb08f58a13ab3a4c636f0a9b45bce02f3e158d73e5c0a52bb31ad8",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183224-r4-r9-before-13-new-1": {
+        "pid": 28784,
+        "phase": "before",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "8125a9002fa216cd603ed74c4e5dcba7d35a11fd97fe756b9e2fb637a96f50d3",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183246-r4-r9-after-06-new-1": {
+        "pid": 20336,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "9edf2e3ea27d741443011eb9af19be2163617c1f2e56793d282e2394fd92bf25",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183617-r4-r9-after-07-new-1": {
+        "pid": 34184,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "efcdd4bfb5821be10d681484a737777669aadc7bb4e020875db3404fad5449a5",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-183928-r4-r9-after-08-new-1": {
+        "pid": 11984,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "c6e803efbaa9b8a56c9544e2b55c01b5ec304b1bfae35abe885848ad61381d9d",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184234-r4-r9-after-09-new-1": {
+        "pid": 7684,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "414f1b1e49096d18aa5e821d86baa6f6a713956289acb6d89b739b0376b0d892",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184541-r4-r9-after-10-new-1": {
+        "pid": 29564,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "648aa023a92adb3e742b6b39f0c68ac80a81ee7670c3fbda87196b37aef48e19",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-184840-r4-r9-after-11-new-1": {
+        "pid": 26192,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "0c5edc41f54fdbb84aae0e02a612ce78e7afde65f7057ae68663481429d3f3a1",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185136-r4-r9-after-12-new-1": {
+        "pid": 26236,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "8fca9daef7812f7184a4896090a89f6087a3b8f8bd1cdb38e0e3e370e047b755",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      },
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\r9\\20261009-185432-r4-r9-after-13-new-1": {
+        "pid": 33528,
+        "phase": "after",
+        "lookup_count": 55767,
+        "all_journal_keys_match_entry_bytes": true,
+        "all_key_pointers_lengths_and_first_bytes_unchanged_by_journaling": true,
+        "malformed_prefixes": {},
+        "trace_sha256": "1807db70b9da1b31f806e093caf09d472ba327fd936aa53b96c4a5acbec53760",
+        "journal_sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a"
+      }
+    }
+  },
+  "final_integrity": {
+    "status": "PASS",
+    "branch": "codex/R9",
+    "protected_file_count": 16,
+    "protected_after": {
+      "host\\fixtures\\big_43.lua": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+      "host\\fixtures\\gen_big_map.py": "77e90cb525fa50797ce8b2d06d98988a110c7d060632afa667ac10c86734aa97",
+      "host\\fixtures\\r4_mods.json": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+      "host\\fixtures\\tiny_hill_capitals.lua": "bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af",
+      "host\\fixtures\\tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+      "host\\fixtures\\tiny_observation_resources.lua": "e04971237ec3daebcba7eb34db724c92f9b8d1379f082b61c6bbee4d164c592b",
+      "stand\\scenarios\\austria_skip_turn.pins.json": "2f623b8d203374e8cfb37254e3168343dae354065605c4679d2ca9648dda8de3",
+      "stand\\scenarios\\tiny_hill_two_city_fifty_turns.pins.json": "0d954ab03ecd7c3d5326492e90454462273241a1dd58dd7e0dda7d01186431f5",
+      "stand\\scenarios\\tiny_map_city_five_turns.pins.json": "dec1b172df59c69a1f58a0bba899700159f59f4ed84a5b7ab01bc9e62667b6cd",
+      "stand\\scenarios\\tiny_map_combat_promotion.pins.json": "9d39fa1b8e22fe7f2b816ad2f4f38adb3c9c5846b4c1115812554d65f68e6732",
+      "stand\\scenarios\\tiny_map_move_turn.pins.json": "2e796f4be4e5f4bf431fe0e1a68161af0763df6701a6f7a0d9becf56e6573595",
+      "stand\\scenarios\\tiny_map_policy_completion.pins.json": "318ac56ca51d247379ac5356da604d5b17489a0a67804057adbee53763fa03c2",
+      "stand\\scenarios\\tiny_map_policy_completion_plot_init.pins.json": "d0993106cfdfa342eed43c9d16fad7143440b53a5b8414a4c411817f4c69a306",
+      "stand\\scenarios\\tiny_map_worker_farm.pins.json": "092e6f083f0afbb61fd67bb76cf573da4088a625840f6b4b16874e012ae9ef50",
+      "runtime\\tests\\fake_host.py": "6e1b3fc6befd78765f3a165a4d048f306b502f37bf5df721e683ef53e25eb8c8",
+      "host\\engine_policy.txt": "908f172e45ebf325a1304876931e9f241f0b6538f1d5ebf279f5242ccda137c3"
+    },
+    "frozen_files": {
+      "host/vp_unit_name_lifetime.patch": "0764a8fd45ee541304ec8c4056dbd7a6d72f78a5b7d534d1f8f62ed73fcf604e",
+      "host/r1_closed_data.cpp": "034b67635f0a9af5b418334bb67bf0c5b2c9097d5d9a1a95c60e9853526f079f",
+      "host/r1_localization_trace.h": "f0fbdbae2f288877a26a3205aaa667f9f692535c5762cba0e20ce63355606045",
+      "host/check_r9_name_lifetime.py": "7431f9512e23e688b83cb0b7c5d9a4a0f0899c19393cae040119961e44d1b1eb",
+      "host/host.cpp": "49681b253ae1d5251eced777e27050df7ba192f988a04b10e29c34a93012a482",
+      "host/r1_journal.cpp": "95f5de952e167f4db51172d6fdc3936b7272ec49cb0d665d968b50ae7389bc04",
+      "host/out/r9-fixed/civ5host64.exe": "86cd5db7f18eee6693dafeb1d25e153fd3da90c26b0533e4cbbaed17f7868985",
+      "host/out/r9-fixed/CvGameCore_Expansion2.dll": "02c44dbacd71876c9e2148b72105dca495a428212caf4d959e58977bbaa43edd",
+      "host/out/r9-fixed/build.json": "eea81c210beb3bc2f10aec03b1abf43a167e6f8122b76db5eb56232802bb22ea",
+      "host/work/r9/vp43/CvGameCoreDLL_Expansion2/CvUnitClasses.cpp": "94ca79073493697e51d1b65bb42c91ae35e0e18159093caf33d9cfd8599b0ed2"
+    },
+    "baseline_frozen_files": {
+      "host/build_x64.py": "86471165c10b3be1c0856c85a7cd3c3ac37dc40264d873973dced39d4e3ac81d",
+      "host/out/r9-trace/civ5host64.exe": "25b9c2d790dffa6ef399f1dfed6e2af99b7d9bd8a23128e7b23bd936a8363299",
+      "host/out/r9-trace/CvGameCore_Expansion2.dll": "5641f142b51cef83fae8f7f30a515d807143df1dcf1cdc0991a1533708893de0",
+      "host/out/r9-trace/CvGameCore_Expansion2.pdb": "b8d3a0e366a6c51de752d514f0ba9fbea6f59ed4cad615284c950954f4fafc1b"
+    },
+    "pin_inputs_after": {
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_move_turn.json": "4c97d504078523c05844c9369b6dd1587e3aee48e48dda685a66674465b356e3",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_move_turn.pins.json": "2e796f4be4e5f4bf431fe0e1a68161af0763df6701a6f7a0d9becf56e6573595",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\fixtures\\tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_city_five_turns.json": "274f60e2b2710621021f3df1a1e7c2bf0a3bfa43db9efbcd2be4ee8dd0f75179",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_city_five_turns.pins.json": "dec1b172df59c69a1f58a0bba899700159f59f4ed84a5b7ab01bc9e62667b6cd",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_worker_farm.json": "bd28900e8fcd257a7dac009f529e4fd6f4fb3c32b0d95a31cc6462bd87f7979e",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_worker_farm.pins.json": "092e6f083f0afbb61fd67bb76cf573da4088a625840f6b4b16874e012ae9ef50",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_combat_promotion.json": "fd60c85fbebdc728beda499f3c984688e30f369a4ccc77ab4496ba48b596e67e",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_combat_promotion.pins.json": "9d39fa1b8e22fe7f2b816ad2f4f38adb3c9c5846b4c1115812554d65f68e6732",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_policy_completion.json": "db4513e837b0f21b8469ce584991abe7c683d54d9075c88c9ecbf937c1845b62",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_policy_completion.pins.json": "318ac56ca51d247379ac5356da604d5b17489a0a67804057adbee53763fa03c2",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_policy_completion_plot_init.json": "3a897c9f897a8df09f1ff695fd78828beacca9a35af27cd8f2ea075ea7ad2ca2",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\scenarios\\tiny_map_policy_completion_plot_init.pins.json": "d0993106cfdfa342eed43c9d16fad7143440b53a5b8414a4c411817f4c69a306"
+    },
+    "isolated_vp_files": 3044,
+    "changed_vp_files": [
+      "CvGameCoreDLL_Expansion2\\CvUnitClasses.cpp"
+    ],
+    "tracked_patch_reverse_apply_check": [
+      "git",
+      "apply",
+      "--reverse",
+      "--check",
+      "--directory=host/work/r9/vp43",
+      "host/vp_unit_name_lifetime.patch"
+    ]
+  },
+  "pins": {
+    "file": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\pins-fixed.json",
+      "sha256": "fef277c9cb822d892fd5832468efa648cd5acb834fec09d9ae5295658412d4b1",
+      "bytes": 9374
+    },
+    "status": "PASS",
+    "scenarios": [
+      {
+        "name": "tiny_map_move_turn",
+        "historical_dll": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180555-r7-pins-tiny_map_move_turn-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180555-r7-pins-tiny_map_move_turn-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180555-r7-pins-tiny_map_move_turn-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      },
+      {
+        "name": "tiny_map_city_five_turns",
+        "historical_dll": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180709-r7-pins-tiny_map_city_five_turns-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180709-r7-pins-tiny_map_city_five_turns-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180709-r7-pins-tiny_map_city_five_turns-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      },
+      {
+        "name": "tiny_map_worker_farm",
+        "historical_dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180856-r7-pins-tiny_map_worker_farm-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180856-r7-pins-tiny_map_worker_farm-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-180856-r7-pins-tiny_map_worker_farm-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      },
+      {
+        "name": "tiny_map_combat_promotion",
+        "historical_dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-181416-r7-pins-tiny_map_combat_promotion-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-181416-r7-pins-tiny_map_combat_promotion-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-181416-r7-pins-tiny_map_combat_promotion-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      },
+      {
+        "name": "tiny_map_policy_completion",
+        "historical_dll": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182038-r7-pins-tiny_map_policy_completion-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182038-r7-pins-tiny_map_policy_completion-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182038-r7-pins-tiny_map_policy_completion-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      },
+      {
+        "name": "tiny_map_policy_completion_plot_init",
+        "historical_dll": "eb49c2087c25118f929254d418cca371bc30969c1c6a041e0cd10e3a9c0a11c8",
+        "runs": [
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182558-r7-pins-tiny_map_policy_completion_plot_init-1",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182558-r7-pins-tiny_map_policy_completion_plot_init-2",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          },
+          {
+            "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\stand\\runs\\20261009-182558-r7-pins-tiny_map_policy_completion_plot_init-3",
+            "exit_code": 0,
+            "execution": "PASS",
+            "reasons": [],
+            "pin_problems": []
+          }
+        ],
+        "repeatability": "PASS",
+        "journal_problems": [],
+        "status": "PASS"
+      }
+    ]
+  },
+  "retained_r7": {
+    "plain-baseline": {
+      "path": "D:\\civ5-runs\\r7\\20261009-164758-r4-r7-plain-baseline-new-1\\calls.jsonl",
+      "sha256": "31dba56e9040d28256b90e0c2cfcb835a41a6ccce982132d6e82070f658d1adb",
+      "bytes": 74802249,
+      "matches_retained_R7": true
+    },
+    "plain-cache-b": {
+      "path": "D:\\civ5-runs\\r7\\20261009-171016-r4-r7-plain-cache-b-new-1\\calls.jsonl",
+      "sha256": "b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc",
+      "bytes": 73389513,
+      "matches_retained_R7": true
+    },
+    "plain-o1": {
+      "path": "D:\\civ5-runs\\r7\\20261009-165513-r4-r7-plain-o1-new-1\\calls.jsonl",
+      "sha256": "4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a",
+      "bytes": 73389666,
+      "matches_retained_R7": true
+    }
+  },
+  "retained_r7_path_comparison": {
+    "status": "PASS",
+    "checkpoints": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "differences": [],
+    "left_only": [],
+    "right_only": []
+  },
+  "baseline_inputs": {
+    "host/r1_closed_data.cpp": {
+      "sha256": "034b67635f0a9af5b418334bb67bf0c5b2c9097d5d9a1a95c60e9853526f079f",
+      "bytes": 18232
+    },
+    "host/r1_localization_trace.h": {
+      "sha256": "f0fbdbae2f288877a26a3205aaa667f9f692535c5762cba0e20ce63355606045",
+      "bytes": 1991
+    },
+    "host/r1_journal.cpp": {
+      "sha256": "95f5de952e167f4db51172d6fdc3936b7272ec49cb0d665d968b50ae7389bc04",
+      "bytes": 8756
+    },
+    "host/host.cpp": {
+      "sha256": "49681b253ae1d5251eced777e27050df7ba192f988a04b10e29c34a93012a482",
+      "bytes": 107237
+    },
+    "host/build_x64.py": {
+      "sha256": "86471165c10b3be1c0856c85a7cd3c3ac37dc40264d873973dced39d4e3ac81d",
+      "bytes": 11153
+    },
+    "host/work/r9/run_series.py": {
+      "sha256": "33349177e7835c0cf0069f6a13cb2373fff0e4534af3d3fa114dd96a301ce205",
+      "bytes": 4740
+    },
+    "host/work/r9/name_watch.cpp": {
+      "sha256": "39cda259dd2dcc96381bc6cb3ecd631d0f4d41c53377d8c7c73cd1b783b417fc",
+      "bytes": 5599
+    },
+    "host/work/r9/watch_series.py": {
+      "sha256": "877ee7922194c398dcf039f6fb5371b5f2118bae7a14d6fff54bdde5bcf7bd7d",
+      "bytes": 1575
+    },
+    "host/out/r9-trace/civ5host64.exe": {
+      "sha256": "25b9c2d790dffa6ef399f1dfed6e2af99b7d9bd8a23128e7b23bd936a8363299",
+      "bytes": 951296
+    },
+    "host/out/r9-trace/CvGameCore_Expansion2.dll": {
+      "sha256": "5641f142b51cef83fae8f7f30a515d807143df1dcf1cdc0991a1533708893de0",
+      "bytes": 17258496
+    },
+    "host/out/r9-trace/CvGameCore_Expansion2.pdb": {
+      "sha256": "b8d3a0e366a6c51de752d514f0ba9fbea6f59ed4cad615284c950954f4fafc1b",
+      "bytes": 88637440
+    }
+  },
+  "analysis": {
+    "scope": "Only the locally built AMD64 VP DLL/PDB to place source-level hardware breakpoints after adapter entry measurements could not locate the earlier NUL write. No original game executable/DLL analysis.",
+    "artifacts": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\analysis\\r9\\causal-frames.txt",
+        "sha256": "9b0c79b7b6f4939dc063dd508b38b70dcba51c134fdea4e546c89ff4e0a6a318",
+        "bytes": 959
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\analysis\\r9\\getunitnames-disasm.txt",
+        "sha256": "393ff02c64cb6ab95629e257b7fc50cde40417ec76cc81279c634cc18a541b1d",
+        "bytes": 6113
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\analysis\\r9\\name-copy-disasm.txt",
+        "sha256": "c14f83967bb83885d34261c0ca247e23a60f47dfb532030059ded29818a4542c",
+        "bytes": 3744
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\analysis\\r9\\setname-disasm.txt",
+        "sha256": "58394f443763c22f93b508c83e3ce2ff0ec054582995ec9cb013d7796afb4e8e",
+        "bytes": 5257
+      }
+    ]
+  },
+  "acquisition_tools": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\run_series.py",
+      "sha256": "33349177e7835c0cf0069f6a13cb2373fff0e4534af3d3fa114dd96a301ce205",
+      "bytes": 4740
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\verify_traces.py",
+      "sha256": "a4a9c9389583b3bb1bf52ebb75a2d1009d52b859c776374b8dd54d2cddb230cc",
+      "bytes": 2142
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\compare_full.py",
+      "sha256": "2a25c96f534a7cde3e9cfcffbc5f7f6a7d5886ab406f25f205c4738ced0fa567",
+      "bytes": 1959
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\final_integrity.py",
+      "sha256": "36d8a6c0f9c909a7f5e772766625d948ccf5db61a977e79f8abb70dd395ab919",
+      "bytes": 2073
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name_watch.cpp",
+      "sha256": "39cda259dd2dcc96381bc6cb3ecd631d0f4d41c53377d8c7c73cd1b783b417fc",
+      "bytes": 5599
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name_watch3-built.cpp",
+      "sha256": "6c007d263d4cebdf6c4b1e2331cebb04be44aede8ca842ecc20a4e7685a8db01",
+      "bytes": 7576
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\name_watch4.cpp",
+      "sha256": "963416aeb2785cfe30991966d458a75cdc4799007f4de3eff5e3c26c6d57666c",
+      "bytes": 7710
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\assemble.py",
+      "sha256": "d8a388c419218d840273810250805924f791eca97e36dd70a155f70dd50bf371",
+      "bytes": 9557
+    }
+  ],
+  "reproduction_commands": [
+    "python host/build_x64.py --vp host/work/r9/vp43 --major-civs 43 --jobs 4",
+    "python host/work/r9/run_series.py before --count 13 --build host/out/r9-trace --trace",
+    "python host/work/r9/run_series.py after --count 13 --build host/out/r9-fixed --trace",
+    "python host/work/r9/run_series.py full --count 2 --build host/out/r9-fixed --full",
+    "python stand/check_x64_pins.py --build-dir host/out/r9-fixed --output host/work/r9/pins-fixed.json",
+    "python host/work/r9/verify_traces.py",
+    "python host/work/r9/compare_full.py",
+    "python host/work/r9/final_integrity.py"
+  ],
+  "self_review": {
+    "kind": "Ponytail self-review; not independent acceptance",
+    "scope": "All six getter call sites immediately copy into CvString; the live table entry outlives those copies. One getter changes; diagnostics stay opt-in and separate from deterministic journals. No adapter data repair, save/load edits or new dependency.",
+    "regression": "Exact native getter body with the real CvString checks short/long buffer ownership and the absent-table branch. The old expression fails, the fixed expression passes; fresh engine processes and unchanged pins exercise real callers."
+  },
+  "limitations": [
+    "No game or x86 run; no original-client equivalence claim.",
+    "No save/load qualification; R8 owns that work.",
+    "Full call-journal identity and kept sizes do not prove all raw serialized bytes identical."
+  ],
+  "commits": [
+    "12a792ecd15f12f11bdaddd845d775ddea7e0eab"
+  ],
+  "cleanup": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r9\\host\\work\\r9\\cleanup.json",
+    "sha256": "1e4c121105c8ef63dcad94db16106b3df4ac0c7ca965797bbc33460c2cd06f8b",
+    "bytes": 3348
+  }
+}
