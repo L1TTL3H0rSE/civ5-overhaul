@@ -291,13 +291,6 @@ R6: read-only event activity and native Localization text getters.
 diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
 --- a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
 +++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
-@@ -1,5 +1,5 @@
- /*	-------------------------------------------------------------------------------------------------------
--	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
-+	Â© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
- 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
- 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
- 	All other marks and trademarks are the property of their respective owners.  
 @@ -1474,6 +1474,10 @@
  	static int lGetEventChoiceCooldown  (lua_State* L);
  	static int lSetEventChoiceCooldown  (lua_State* L);
@@ -314,13 +307,6 @@ R6: read-only event activity and native Localization text getters.
 diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
 --- a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
 +++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
-@@ -1,5 +1,5 @@
- /*	-------------------------------------------------------------------------------------------------------
--	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
-+	Â© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
- 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
- 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
- 	All other marks and trademarks are the property of their respective owners.  
 @@ -1475,6 +1475,10 @@
  	Method(GetEventChoiceCooldown);
  	Method(SetEventChoiceCooldown);
