@@ -185,7 +185,9 @@ class B2Tests(unittest.TestCase):
         for body in bodies:
             self.assertLessEqual(len(body['messages']), 7)
             self.assertEqual(body['cache_control'], dict(type='ephemeral'))
-            self.assertEqual(body['output_config'], dict(effort='medium'))
+            self.assertEqual(body['output_config']['effort'], 'medium')
+            self.assertEqual(body['output_config']['format']['type'], 'json_schema')
+            self.assertEqual(body['output_config']['format']['schema'], llm.command_schema())
             self.assertEqual(body['max_tokens'], 2048)
             self.assertNotIn('temperature', body)
             self.assertEqual(body['system'], llm.system_prompt())
@@ -340,7 +342,8 @@ class B2Tests(unittest.TestCase):
         self.assertEqual(answer['command']['type'], 'end_turn')
         self.assertEqual(seen, [True, True])
         body = json.loads((session.out / row['request']).read_bytes())
-        self.assertNotIn('output_config', body)
+        self.assertNotIn('effort', body['output_config'])  # structured output is always on; effort only when set
+        self.assertEqual(body['output_config']['format']['type'], 'json_schema')
 
     def test_cli_defaults_to_local_x64_and_keeps_host_overridable(self):
         with patch.object(runner, 'run_episode', return_value=0) as run:

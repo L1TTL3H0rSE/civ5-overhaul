@@ -171,10 +171,23 @@ def system_prompt():
         'Mandatory "end_turn blocking_type=N" means end_turn is refused until resolved: 0 policy, 1 research, '
         '2 production, 3 or 8 a unit with moves left needs an order (move or skip), 7 stacked units must separate, '
         '9 promotion, 6 free tech, 11 free policy; otherwise resolve the listed choices. '
-        'Return exactly one JSON object {"command": {...}, "why": "<at most 200 characters>"}, '
-        'without markdown or additional keys; text outside the object is ignored. '
-        'Command schema (literal -1 for non-unit commands):\n' +
+        'Answer with one command object and a short "why" (at most 200 characters; the output format is '
+        'enforced by the API). Command meanings (literal -1 for non-unit commands):\n' +
         json.dumps(agent.COMMANDS, sort_keys=True))
+
+
+def command_schema():
+    """JSON schema for output_config.format, derived from agent.COMMANDS (shape only; legality is checked locally)."""
+    from . import agent
+    def param(kind):
+        return {'type': 'integer'} if kind in ('integer', 'visible_enemy_player', 'visible_enemy_unit_id') else {'type': 'string'}
+    variants = [dict(type='object', properties=dict(
+            type={'const': c['type']}, unit={'type': 'integer'},
+            params=dict(type='object', properties={k: param(v) for k, v in c['params'].items()},
+                        required=sorted(c['params']), additionalProperties=False)),
+        required=['type', 'unit', 'params'], additionalProperties=False) for c in agent.COMMANDS]
+    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'}),
+                required=['command', 'why'], additionalProperties=False)
 
 
 def reject_constant(_):
@@ -352,8 +365,10 @@ class Session:
             messages = [m for pair in self.history[-(HISTORY - 1):] for m in pair] + [user]
             body = dict(model=self.model, max_tokens=MAX_TOKENS, system=system_prompt(), messages=messages,
                         cache_control=dict(type='ephemeral'))
+            # Structured output: the API guarantees the JSON shape; choices/legality are still validated locally.
+            body['output_config'] = dict(format=dict(type='json_schema', schema=command_schema()))
             if self.effort is not None:
-                body['output_config'] = dict(effort=self.effort)
+                body['output_config']['effort'] = self.effort
             self.safe(encoded(body))
             row = dict(step=index, turn=obs['turn'], observation=dict(path=obs_path.relative_to(self.out).as_posix(),
                 sha256=digest(obs_path.read_bytes())), agent_input_sha256=digest(payload),
