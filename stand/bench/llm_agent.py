@@ -163,8 +163,12 @@ def system_prompt():
         'avoid occupied destinations. Individual policies, projects and processes have no command. '
         'Unfinished research/production cannot be replaced. '
         'The view is the human client renderer with literal symbols and no localization database. '
+        'Mandatory "end_turn blocking_type=N" means end_turn is refused until resolved: 0 policy, 1 research, '
+        '2 production, 3 or 8 a unit with moves left needs an order (move or skip), 7 stacked units must separate, '
+        '9 promotion, 6 free tech, 11 free policy; otherwise resolve the listed choices. '
         'Return exactly one JSON object {"command": {...}, "why": "<at most 200 characters>"}, '
-        'without markdown or additional keys. Command schema (literal -1 for non-unit commands):\n' +
+        'without markdown or additional keys; text outside the object is ignored. '
+        'Command schema (literal -1 for non-unit commands):\n' +
         json.dumps(agent.COMMANDS, sort_keys=True))
 
 
@@ -172,9 +176,19 @@ def reject_constant(_):
     raise ValueError('non-finite JSON number')
 
 
-def parse_response(text, obs):
+def extract_json(text):
+    """First JSON object in the reply; prose, fences or tags around it are ignored (Sonnet/Haiku add them)."""
     from . import agent
-    value = json.loads(text, object_pairs_hook=agent.unique_object, parse_constant=reject_constant)
+    start = text.find('{')
+    if start < 0:
+        raise ValueError('no JSON object in the response')
+    decoder = json.JSONDecoder(object_pairs_hook=agent.unique_object, parse_constant=reject_constant)
+    value, _ = decoder.raw_decode(text, start)
+    return value
+
+
+def parse_response(text, obs):
+    value = extract_json(text)
     if not isinstance(value, dict) or set(value) != {'command', 'why'}:
         raise ValueError('expected exactly command and why')
     if not isinstance(value['why'], str) or len(value['why']) > 200:
@@ -382,7 +396,7 @@ class Session:
             self.history.append([user, dict(role='assistant', content=row['model_response'] or '(empty response)')])
             self.history = self.history[-(HISTORY - 1):]
             try:
-                parsed = json.loads(row['model_response'], object_pairs_hook=agent.unique_object, parse_constant=reject_constant)
+                parsed = extract_json(row['model_response'])
                 row['parsed_command'] = parsed.get('command') if isinstance(parsed, dict) else None
                 response = parse_response(row['model_response'], obs)
                 if (digest(payload), encoded(response['command'])) in self.refused:
