@@ -1,6 +1,6 @@
 # R7 speed — IN PROGRESS (2026-10-09, codex/R7)
 
-Fresh 50-turn Huge / 43-civ processes, window 41–50. All five performance processes and teardown PASS.
+Fresh 50-turn Huge / 43-civ processes, window 41–50. All six performance processes and teardown PASS.
 Nine PATHS equal baseline and the two sparse processes at all 51 checkpoints. Kept raw
 `state_hash` map/support/bytes equal baseline at 0/10/20/30/40/50. No historical pins changed.
 
@@ -11,6 +11,7 @@ Nine PATHS equal baseline and the two sparse processes at all 51 checkpoints. Ke
 | O1 every 10, process B | 4.948 | 0.502 | 0.263 | 0.002 | 5.764 | 33.0–47.2% |
 | O1 every 10, summary + persistent I/O | 1.866 | 0.474 | 0.243 | 0.002 | 2.628 | 13.9–33.7% |
 | O1 every 10, full + persistent I/O | 2.863 | 5.041 | 0.279 | 0.002 | 8.229 | 24.2–39.0% |
+| O2 every 10, summary + persistent I/O | 1.725 | 0.421 | 0.232 | 0.002 | 2.420 | 14.3–22.0% |
 
 Projection and semantic hashing still run every turn. Unserialized state hashes are explicitly
 null; initial/final always serialize. `--state-hash-every` defaults to 1 and fixed experiments,
@@ -28,6 +29,14 @@ legacy full/open-close timing is NOT RUN. Full and summary match all nine PATHS 
 Full writes 6,558,900,509 bytes versus summary's 73,389,666. The new R7 profile defaults to summary
 and persistent I/O; no-argument per-call order is represented by counts/fingerprint, not replayable
 records. All argument records and refusal evidence remain; see CONTRACT.md for pending-tail limits.
+
+Opt-in `--opt O2` builds all 173 VP translation units with `/O2`; the default remains `/O1`.
+The O2 run matches O1 at all 51 nine-PATH checkpoints: no category-5 difference observed.
+All six unchanged fixture scenarios pass historical pins and three-process repeatability
+(18 AMD64 processes, zero skips). Exact compiler/linker recipes and binary hashes are recorded.
+The isolated R4 source lacked its generated version header; the first O2 build failed explicitly.
+A tracked compatibility header preserves the identifier verified in the original R4 DLL; the
+retry completed. Actual source/flags are separately hashed; this identifier is not source provenance.
 
 Build blocker: inherited main contains two `Engine::GameplayEraChanged` definitions. The measured
 build uses `4ce224a`'s R4 host plus only R7 timing/policy hunks in an isolated source copy.

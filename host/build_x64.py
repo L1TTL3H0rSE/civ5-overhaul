@@ -38,12 +38,24 @@ def main(argv=None):
     parser.add_argument('--link-only', action='store_true')
     parser.add_argument('--reuse-vp', action='store_true', help='development only: reuse already compiled VP objects')
     parser.add_argument('--major-civs', type=int, choices=(22, 43), help='isolated variant; omitted preserves the existing x64 build')
+    parser.add_argument('--opt', choices=('O1', 'O2'), default='O1', help='explicit optimization variant; default flags stay O1')
+    parser.add_argument('--host-source', type=Path, help='explicit isolated host source for a preserved measurement profile')
     args = parser.parse_args(argv)
     vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
     if vp == reference or reference in vp.parents:
         parser.error('--vp must be separate from the read-only reference')
     here = Path(build.HERE)
+    host_source = (args.host_source or here/'host.cpp').resolve()
+    if not host_source.is_file():
+        parser.error('--host-source must be an existing C++ source file')
     out = here / ('out/x64' if args.major_civs is None else 'out/x64-' + str(args.major_civs))
+    if args.opt != 'O1':
+        out = out.with_name(out.name + '-' + args.opt.lower())
+    if args.reuse_vp or args.link_only:
+        previous = out / 'build.json'
+        prior = json.loads(previous.read_text()) if previous.exists() else {}
+        if not prior or not prior.get('completed', True) or prior.get('optimization', 'O1') != args.opt:
+            parser.error('reusing objects requires an existing build with the same optimization')
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / 'host-amd64.manifest'
     manifest.write_text((here / 'host.manifest').read_text().replace('processorArchitecture="x86"', 'processorArchitecture="amd64"'))
@@ -51,18 +63,23 @@ def main(argv=None):
     env = dict(os.environ, INCLUDE=str(Path(build.SDK) / 'Include') + ';' + str(Path(build.VC) / 'include'))
     commands = []
     sqlite_hashes = {}
+    completed = False
 
     def call(name, command, required=True):
         command = [str(x) for x in command]
+        response_files = {arg[1:]: Path(arg[1:]).read_text() for arg in command if arg.startswith('@')}
         p = subprocess.run(command, env=env, capture_output=True, text=True)
         log = p.stdout + p.stderr
         (out / (name + '.log')).write_text(log, encoding='utf-8')
-        commands.append(dict(name=name, argv=command, exit=p.returncode))
+        record = dict(name=name, argv=command, exit=p.returncode)
+        if response_files:
+            record['response_files'] = response_files
+        commands.append(record)
         if p.returncode and required:
             raise RuntimeError(name + ' failed: ' + log[-4000:])
         return p.returncode, log
 
-    cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O1', '/Ob2', '/Zi',
+    cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/' + args.opt, '/Ob2', '/Zi',
           '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/fp:precise',
           '/DCIV5_HOST_X64', '/DCIV5_DB_X64', '/DCvGameDatabaseAPI=', '/DCvLocalizationAPI=',
           *([] if args.major_civs == 22 else ['/DMOD_GLOBAL_MAX_MAJOR_CIVS=43']), '/D_SECURE_SCL=0', '/D_HAS_ITERATOR_DEBUGGING=0',
@@ -93,9 +110,11 @@ def main(argv=None):
                 package.extractall(lua.parent, filter='data')
         vp_sources = [config['PCH_CPP'], *config['CPP']]
         vp_objects = [out / ('vp-' + Path(s.replace('\\', '/')).stem + '.obj') for s in vp_sources]
+        if args.reuse_vp and not all(p.is_file() for p in vp_objects):
+            raise RuntimeError('--reuse-vp requires every VP object in the selected variant')
         lua_sources = sorted(p for p in (lua / 'src').glob('*.c') if p.name not in ('lua.c', 'luac.c', 'print.c'))
         lua_objects = [out / ('lua-' + p.stem + '.obj') for p in lua_sources]
-        host_sources = ['host.cpp', 'fireworks.cpp', 'save.cpp', 'db_read.cpp']
+        host_sources = [host_source, 'fireworks.cpp', 'save.cpp', 'db_read.cpp']
         common_sources = ['db_x64.cpp', 'r1_journal.cpp', 'r1_varargs.cpp']
         # Connections and Lua states cross modules; both libraries need one allocator/global state.
         common_objects = [out / (Path(s).stem + '.obj') for s in common_sources] + [out / 'r1_sqlite.lib', out / 'r1_lua.lib']
@@ -146,10 +165,14 @@ def main(argv=None):
                 call(name + '-abort', [tc / 'llvm19/bin/clang.exe', '-target', 'x86_64-pc-windows-msvc', '-c', assembly, '-o', obj])
                 call(name + '-link-final', [link[0], '@' + str(rsp), obj])
         print('built AMD64 VP DLL and civ5host64.exe', flush=True)
+        completed = True
         return 0
     finally:
         (out / 'build.json').write_text(json.dumps(dict(commands=sorted(commands, key=lambda c: c['name']),
             vp=str(vp), reference=str(reference), jobs=args.jobs, major_civs=args.major_civs or 43,
+            optimization=args.opt, compile_flags=[str(x) for x in cl], reuse_vp=args.reuse_vp, link_only=args.link_only,
+            host_source=dict(path=str(host_source), sha256=hashlib.sha256(host_source.read_bytes()).hexdigest()),
+            completed=completed, version_header_sha256=hashlib.sha256((vp/'commit_id.inc').read_bytes()).hexdigest() if (vp/'commit_id.inc').is_file() else None,
             sqlite=dict(sha256=sqlite_hashes, defines=SQLITE_DEFINES),
             lua=dict(url=LUA_URL, sha256=LUA_SHA256)), indent=2) + '\n')
 

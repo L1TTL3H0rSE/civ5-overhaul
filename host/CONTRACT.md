@@ -1,3 +1,16 @@
+# R7 build variants
+
+`host/build_x64.py --opt O1|O2` defaults to O1 (unchanged flags). O2 uses a separate
+`host/out/x64[-43]-o2` directory. `--reuse-vp` requires a completed matching optimization
+manifest and every VP object. `build.json` records exact compiler flags, linker response
+contents, source identity and completion. `--host-source PATH` selects an explicit isolated
+host source; its default is the tracked `host.cpp`. It does not patch observation/action code.
+
+R7 measurements use the preserved R4 host with R7 timing/policy hunks because inherited
+main has duplicate `GameplayEraChanged` definitions outside R7's allowed edit scope.
+`host/r7_commit_id.inc` is the R4 binary's verified compatibility identifier, copied explicitly
+to the isolated patched VP tree. The manifest records its hash and actual source separately.
+
 # R7 opt-in timing
 
 `stand/run_big_game.py --perf` sets `CIV5_R7_PERF=1`, records per-round QPC measurements

@@ -1,10 +1,23 @@
 """R7 pure/OS sampler checks; no engine or native fixture runs."""
 import os
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stderr
+import io
 from stand.test_big_game import r4
 
 
 class PerfTests(unittest.TestCase):
+    def test_fixture_checker_refuses_non_x64_before_running_anything(self):
+        from stand import check_x64_pins
+        with patch('sys.argv', ['check_x64_pins', '--build-dir', 'unused', '--output', 'unused.json']), \
+             patch.object(check_x64_pins, 'is_x64', return_value=False), \
+             patch.object(check_x64_pins.subprocess, 'run') as child, redirect_stderr(io.StringIO()), \
+             self.assertRaises(SystemExit) as stopped:
+            check_x64_pins.main()
+        self.assertEqual(stopped.exception.code, 2)
+        child.assert_not_called()
+
     def test_sparse_policy_cannot_weaken_historical_experiments(self):
         a = r4.stand.parse(['--experiment', 'unread', '--state-hash-every', '10'])
         with self.assertRaisesRegex(r4.stand.Refused, 'sparse state hashes'):
