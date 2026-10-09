@@ -1,3 +1,11 @@
+**R2, 9 октября — PARTIAL, `codex/R2`.** Код `7617cb8`, `b6ed37d`, `06f6738`, `5754697`.
+tiny_map_move_turn (batch): PASS; tiny_map_city_five_turns (batch): PASS; tiny_map_policy_completion_plot_init (batch): PASS; tiny_map_move_turn (Rust session): PASS; tiny_map_city_five_turns (Rust session): PASS; tiny_map_policy_completion_plot_init (Rust session): PARTIAL. Legacy CLI тоже 3/3 PASS. Полные тройки совпадают с неизменными x86 semantic pins;
+semantic snapshots и callback-журналы повторяются. Закрыты различия категорий 1/2/3; VP patch — 8 hunks.
+Stopped at the reserved manual execution deadline (03:15:32 UTC), within the three-hour limit. No additional scenario was launched. Rust policy has one complete PASS and one explicitly timed-out, unqualified repeat. Граница: Qualification/time boundary, not an unresolved code symbol: finish three fresh Rust policy processes, then worker_farm, combat_promotion and tiny_hill_two_city_fifty_turns. Austria import and save format v1 remain deferred. Austria и свой save format отложены.
+Игра/x86-движок не запускались. Нарушение границы: offline Cargo обновил ignored `.global-cache`
+соседнего `civ5-p2-rust`; tracked дерево осталось чистым, дальнейших сборок с этим CARGO_HOME нет.
+Evidence: `stand/evidence/r2-x64-play.json`, верх `host/REPORT.md`; это self-check, не независимая приёмка.
+
 # Handoff, 2026-10-09 (V1 и R3 слиты; R1 итерация 4; DLL V1 ждёт установки)
 
 **V1, 9 октября — DONE, `codex/V1`.** Разобраны 149 кандидатов: 115 без явной инициализации,

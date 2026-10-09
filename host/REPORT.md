@@ -1,3 +1,85 @@
+# R2 iteration 1 — PARTIAL (2026-10-09)
+
+**AMD64 plays real movement, city development and the 29-turn policy scenario.**
+Stopped at the reserved manual execution deadline (03:15:32 UTC), within the three-hour limit. No additional scenario was launched. Rust policy has one complete PASS and one explicitly timed-out, unqualified repeat.
+Branch `codex/R2`; code commits `7617cb8`, `b6ed37d`, `06f6738`, `5754697`.
+The requested fast-forward reached `3c4919b` (mandate documentation only beyond `04894f3`).
+
+| Scenario | Transport | Completed processes | Pinned checkpoints per process | Semantic / callback-byte repeatability |
+|---|---|---|---:|---|
+| `tiny_map_move_turn` | batch | 3/3; PASS | 4 | PASS / PASS |
+| `tiny_map_city_five_turns` | batch | 3/3; PASS | 9 | PASS / PASS |
+| `tiny_map_policy_completion_plot_init` | batch | 3/3; PASS | 38 | PASS / PASS |
+| `tiny_map_move_turn` | Rust session | 3/3; PASS | 4 | PASS / PASS |
+| `tiny_map_city_five_turns` | Rust session | 3/3; PASS | 9 | PASS / PASS |
+| `tiny_map_policy_completion_plot_init` | Rust session | 1/3; PARTIAL | 38 | NOT_ESTABLISHED / NOT_ESTABLISHED |
+| `tiny_map_move_turn`, legacy flags | `--command move --turns 1` | 3/3 PASS | 3 mapped | PASS / PASS |
+
+Named checkpoints use unchanged `stand/pins.py`: all nine PATHS and callback JOURNALS are checked.
+Legacy `after_command` maps to the action scenario's `after_move`, verified by `host/check_r2_cli.py`;
+the four-checkpoint action scenario is checked separately by pins.py. Extra Rust `step_*` snapshots
+are checked for semantic repeatability; no x86 pins exist for those intermediate snapshots, so no
+cross-architecture equality is claimed for them. Rust records the actual child host PID and exit code.
+The policy batch also passes the identical `tiny_map_policy_completion` semantic pins; no additional
+processes or separate x64 rules profile are claimed. Per-run manifests preserve actual binary hashes.
+The canonical `civ5host64.exe` is byte-identical to the three-process qualified readiness-fix binary.
+
+Remaining first blocker / boundary: Qualification/time boundary, not an unresolved code symbol: finish three fresh Rust policy processes, then worker_farm, combat_promotion and tiny_hill_two_city_fifty_turns. Austria import and save format v1 remain deferred.
+
+| Semantic path | Mandate classification | Evidence |
+|---|---|---|
+| `turn` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `active_player` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `players` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `map` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `diagnostics.rng.sync` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `diagnostics.economy` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `diagnostics.work` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `diagnostics.combat.events` | equal; no deviation | Every checkpoint in each completed passing triple |
+| `diagnostics.city_health` | equal; no deviation | Every checkpoint in each completed passing triple |
+
+| Difference / contract | Mandate category | Resolution / check |
+|---|---|---|
+| Legacy CLI final `diagnostics.economy.players[0].blocking_type`: -1 vs 3 | 1 | Actions refresh readiness after end_turn; legacy --turns did not. AMD64-only refresh in 5754697; actual before regression fails, all three fixed processes pass |
+| R1 batch rejection and exit at DoGameStarted | 1 | Shared actions, snapshots, turns and teardown; baseline three refusals retained |
+| FDataStream snapshot serialization | 2 | Real scalar/string/enum writes; literal bytes/RNG, short-write and endian regression |
+| Localization arguments, plurality, first form, textkey | 2 | 58 byte-identical paired x86/x64 library-only cases; native checks; unknown syntax still refuses |
+| Integer turn debug rendering | 2 | Signed decimal implementation; INT_MIN/INT_MAX checks; no accepted semantic deviation |
+| Localization dictionary teardown | 2 | Owning DLL clears borrowed binding before host closes database; double shutdown/lookup-after-shutdown checked |
+| Policy turn-7 onward snapshots and combat journal suffix absent after refusal | 2 | Earlier snapshots and combat prefix match; incomplete execution is retained as failed, not accepted |
+| `CvPlot::m_iFreeMoveAcross` | 3 | Accepted `vp_plot_init.patch` zero initialization included; all three 29-turn regressions pass |
+
+`host/vp_x64.patch` contains eight reasoned hunks; reverse application passes against isolated VP
+`91fe5e6` plus the CvPlot working diff. One VP translation unit was rebuilt for plot-init; later host
+adapter builds reused it. At most four compilation jobs. Per-run manifests retain actual binary hashes;
+the original x86 scenario DLL hashes remain reference identities. Raw serialized hashes are outside
+the cross-architecture semantic gate, and no original-client conformance or save-format readiness is claimed.
+
+11 native/pins tests passed with no skips; the added textkey regression also passed. The x86 host path
+matches 1,490,790 preprocessor tokens from the starting revision. No game or x86 engine was launched;
+x86 was used only for standalone library probes that reject a loaded VP DLL. No downloads or repinning.
+
+**Scope deviation:** the offline Rust build reused the sibling `civ5-p2-rust` CARGO_HOME and updated
+its ignored `.global-cache` at 03:28:10 +03:00. This violates the no-write-other-worktree constraint.
+The sibling tracked tree remained clean; no blind restoration was attempted. No further shared-cache
+Cargo runs are used. This deviation remains explicitly recorded for owner review.
+
+[Evidence](../stand/evidence/r2-x64-play.json), [paired text corpus](../stand/evidence/r2-localization-arguments.json).
+These are self-checks, not independent acceptance. Austria import, remaining scenarios and the new save
+format are not qualified by this result. The manual run ends no later than 03:19:32 UTC.
+
+R2 patch inventory (isolated unmodified Git base `170fdbe6`, R1 HEAD `91fe5e6`, CvPlot working diff):
+
+| VP file | Hunks | Reason |
+|---|---:|---|
+| `CvEspionageClasses.cpp` | 1 | R1: size_t-compatible vector bound |
+| `CvTacticalAI.cpp` | 1 | R1: equal-width size_t max operands |
+| `CvWorldBuilderMapLoader.cpp` | 4 | R1: exclude WorldBuilder operations/eager objects; retain script-map terrain/coast validation |
+| `CvGameCoreDLL.cpp` | 1 | R1: omit optional closed PDB preloading, without simulation read-back |
+| `CvPlot.cpp` | 1 | R2: accepted m_iFreeMoveAcross zero initialization |
+
+---
+
 # R1 iteration 4 — DONE through DoGameStarted, 2026-10-09
 
 Current code `b7e08f1` on `codex/R1`, isolated VP `91fe5e6`.
