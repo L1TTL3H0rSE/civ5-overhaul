@@ -1,3 +1,18 @@
+# R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
+
+Commit 0 repairs an actual R4/R5 merge compilation error: duplicate `GameplayEraChanged`
+overrides. One native era readback now retains both `era_changed.jsonl` (R4) and
+`era_art.jsonl` plus its call counter (R5). No gameplay state is assigned.
+Both full 173-TU x64 builds (`x64` and explicit `--major-civs 43`) use a clean VP
+snapshot plus all eight tracked patches in their original apply order. The shared dirty
+VP tree is preserved. The private archive needed its generated `commit_id.inc` restored.
+
+Historical six-scenario checks retain all pins and assertions, with a fresh process gate
+before each x86 launch. The first Austria attempt lacked its copied input and was refused
+before engine startup; the separate repeat uses verified SHA256 `664f4120…67020d`.
+Measured commands, hashes, results and remaining work: [R6 evidence](../stand/evidence/r6-loaded-play.json)
+and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provider calls.
+
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
 Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).

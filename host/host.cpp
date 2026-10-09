@@ -630,6 +630,8 @@ struct Engine : EngineStubs {
         if (!f) { fail("cannot write era callback"); return; }
         int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"era\":%d}\n", ctx->GetGame()->GetGameTurn(), player, era);
         if (fclose(f) || wrote < 0) fail("era callback write failed");
+        ++g.calls["engine.GameplayEraChanged"];
+        recordArtEvent("{\"type\":\"era\",\"player\":" + num(player) + ",\"era\":" + num(era) + ",\"observed\":" + num(era) + "}");
     }
 
     void recordArtEvent(const std::string& event) {
@@ -637,15 +639,6 @@ struct Engine : EngineStubs {
         if (!f) { fail("cannot write era artwork event"); return; }
         int wrote = fprintf(f, "%s\n", event.c_str());
         if (fclose(f) || wrote < 0) fail("era artwork event write failed");
-    }
-    void GameplayEraChanged(PlayerTypes playerID, EraTypes newEra) override { R1_ICV("engine.GameplayEraChanged")
-        // CvTeam::SetCurrentEra has already changed gameplay state; this callback maps artwork.
-        ICvPlayer1* player = playerID >= 0 && playerID < MAX_PLAYERS ? ctx->GetGame()->GetPlayer(playerID) : NULL;
-        if (!player) { fail("era callback player missing"); return; }
-        int observed = player->GetCurrentEra(); player->Destroy();
-        if (observed != newEra) { fail("era callback disagrees with native era"); return; }
-        ++g.calls["engine.GameplayEraChanged"];
-        recordArtEvent("{\"type\":\"era\",\"player\":" + num(playerID) + ",\"era\":" + num(newEra) + ",\"observed\":" + num(observed) + "}");
     }
     void GameplayBridgeChanged(bool bridge, unsigned char style) override { R1_ICV("engine.GameplayBridgeChanged")
         ICvPlayer1* player = ctx->GetGame()->GetPlayer(ctx->GetGame()->GetActivePlayer());

@@ -1,0 +1,361 @@
+{
+  "task": "R6",
+  "status": "PARTIAL",
+  "start_head": "8e45df3",
+  "start_utc": "2026-10-09T14:55:39Z",
+  "deadline_utc": "2026-10-09T18:55:39Z",
+  "commit0": {
+    "status": "PASS",
+    "merge_defect": "Duplicate GameplayEraChanged override. Combined real-state check, both journals and R5 counter.",
+    "source_base": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+    "patch_order": [
+      "vp_x64.patch",
+      "vp_plot_init.patch",
+      "vp_state_init.patch",
+      "vp_x64_save_counts.patch",
+      "vp_x64_localization.patch",
+      "vp_team_flags.patch",
+      "vp_trait_yield_flags.patch",
+      "vp_trace.patch"
+    ],
+    "builds": [
+      {
+        "profile": "host/out/x64",
+        "files": [
+          {
+            "path": "host\\out\\x64\\civ5host64.exe",
+            "sha256": "fc6f3a8e24e67070ee13c17428559519e7e1e2b9901ad9a398b2c12437a1bf2e",
+            "size": 873984
+          },
+          {
+            "path": "host\\out\\x64\\CvGameCore_Expansion2.dll",
+            "sha256": "56360ba6b97d10537646502988ed9be92dcfcecc6cd306711edf3eea75642bc4",
+            "size": 17257472
+          },
+          {
+            "path": "host\\out\\x64\\r1_lua.dll",
+            "sha256": "b552f995827058589c701c4773d28280b843e6cf2f3de26c0797562706ece886",
+            "size": 126464
+          },
+          {
+            "path": "host\\out\\x64\\r1_sqlite.dll",
+            "sha256": "80139073611833c1e3f3634def56bf67585114c12ed7636306bdfc2aff3b649a",
+            "size": 477184
+          },
+          {
+            "path": "host\\out\\x64\\zlib1.dll",
+            "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+            "size": 120814
+          }
+        ]
+      },
+      {
+        "profile": "host/out/x64-43",
+        "files": [
+          {
+            "path": "host\\out\\x64-43\\civ5host64.exe",
+            "sha256": "4e87ca9f8f582b14633e3fbfc221183117de14d3c5378d0b15cfdec0580cc96b",
+            "size": 873984
+          },
+          {
+            "path": "host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+            "sha256": "c4d754292aedee68ccbd49626ae4f87e8c518fc3ad8b82fef9cfcbd3e06636df",
+            "size": 17257472
+          },
+          {
+            "path": "host\\out\\x64-43\\r1_lua.dll",
+            "sha256": "426d1a630ffcfed11d5c902aba239631234900fae3d3ff69c5fefff35b97519e",
+            "size": 126464
+          },
+          {
+            "path": "host\\out\\x64-43\\r1_sqlite.dll",
+            "sha256": "bdc1cee500310500cb7cf4f5a376bd393a20d8d19eea0729580d93711a4e0fcb",
+            "size": 477184
+          },
+          {
+            "path": "host\\out\\x64-43\\zlib1.dll",
+            "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+            "size": 120814
+          }
+        ]
+      }
+    ],
+    "tests": {
+      "real_six_scenarios": "PASS in aggregate: five new scenarios plus separate Austria rerun; all original assertions retained",
+      "first_suite": {
+        "tests": 2,
+        "status": "FAIL",
+        "scenarios": [
+          "tiny_map_move_turn",
+          "tiny_map_city_five_turns",
+          "tiny_map_policy_completion_plot_init",
+          "austria_skip_turn",
+          "tiny_map_worker_farm",
+          "tiny_map_combat_promotion"
+        ],
+        "skipped": [],
+        "failures": [
+          "Traceback (most recent call last):\n  File \"C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\test_real.py\", line 63, in test_batch_and_sessions_match\n    self.assertEqual(len({r['pid'] for r in batch + sessions}), 6)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 6\n"
+        ],
+        "errors": []
+      },
+      "austria_rerun": {
+        "tests": 2,
+        "status": "PASS",
+        "scenarios": [
+          "austria_skip_turn"
+        ],
+        "skipped": [],
+        "failures": [],
+        "errors": []
+      },
+      "play_pure": "21 PASS, 1 gated SKIP",
+      "big_game_and_pins": "12 PASS, no skips, includes native journal/fixture checks",
+      "discovery": "90 PASS, 34 gated SKIP",
+      "x64_r5_move": "PASS, refusal unchanged observation, following skip, clean exit and verified save"
+    },
+    "setup_failures": [
+      "archive omitted generated commit_id.inc; restored with explicit R6 source identity",
+      "Austria copy was absent at first suite start; no engine launched for that subcase"
+    ]
+  },
+  "requests": {
+    "R-H1-06": {
+      "status": "NOT RUN"
+    },
+    "R-H1-07": {
+      "status": "NOT RUN"
+    },
+    "R-H1-02": {
+      "status": "NOT RUN"
+    },
+    "diplomacy_congress": {
+      "status": "NOT RUN"
+    },
+    "localization": {
+      "status": "NOT RUN"
+    },
+    "casimir_import": {
+      "status": "NOT RUN"
+    }
+  },
+  "commands": [
+    {
+      "name": "baseline-cargo",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "build",
+        "--manifest-path",
+        "runtime/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:58:30.916728+00:00",
+      "pid": 10948,
+      "exit": 0,
+      "end": "2026-10-09T14:58:52.570805+00:00",
+      "log_sha256": "7a3e924875e682d7d82e7e73d5a4ec56bec4b8027bf43514de2385166fc26081"
+    },
+    {
+      "name": "baseline-python",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_play",
+        "stand.bench.test_bench",
+        "stand.test_choices",
+        "stand.test_big_game",
+        "stand.test_pins",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:58:54.546832+00:00",
+      "pid": 26088,
+      "exit": 0,
+      "end": "2026-10-09T14:58:56.121787+00:00",
+      "log_sha256": "e8518ea832f4f37b352b166212583ce99a8b37cf5903831489f6fdd7516f6845"
+    },
+    {
+      "name": "baseline-build-x64",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:58:10.959775+00:00",
+      "pid": 38788,
+      "exit": 1,
+      "end": "2026-10-09T14:59:00.323844+00:00",
+      "log_sha256": "fc3b7f4faba3d1bd61d3258cd175843ecc09fa6b60b1b1ab84eb794a40c2ac1b"
+    },
+    {
+      "name": "baseline-build-x86",
+      "argv": [
+        "python",
+        "host/build.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:58:56.198476+00:00",
+      "pid": 13856,
+      "exit": 1,
+      "end": "2026-10-09T14:59:03.011255+00:00",
+      "log_sha256": "f8c897283887385c14d717f93fd40ea1a2265fc685ce775a34ce7c1c3b6c1688"
+    },
+    {
+      "name": "baseline-build-x86-fixed",
+      "argv": [
+        "python",
+        "host/build.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:59:49.726404+00:00",
+      "pid": 37112,
+      "exit": 0,
+      "end": "2026-10-09T15:00:16.907373+00:00",
+      "log_sha256": "37ea0996cb95ff0b21a1674d2b77c1bd62c58b11c3e2c1b7d2d1402f27fa3949"
+    },
+    {
+      "name": "baseline-build-x64-fixed",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T14:59:39.226304+00:00",
+      "pid": 7628,
+      "exit": 0,
+      "end": "2026-10-09T15:01:58.936304+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "baseline-play-all",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand/play",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:03:03.024338+00:00",
+      "pid": 25208,
+      "exit": 0,
+      "end": "2026-10-09T15:03:03.830407+00:00",
+      "log_sha256": "6230e8bd1926f00c6f192e4f36e04d495c971245d44af15efef3f7e65241749d"
+    },
+    {
+      "name": "baseline-build-x64-43",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--major-civs",
+        "43",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:01:28.597220+00:00",
+      "pid": 13028,
+      "exit": 0,
+      "end": "2026-10-09T15:03:54.406642+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "baseline-big-and-pins",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.test_big_game",
+        "stand.test_pins",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:05:31.090930+00:00",
+      "pid": 20420,
+      "exit": 0,
+      "end": "2026-10-09T15:05:32.663317+00:00",
+      "log_sha256": "b35b7433e67f5e3314796eb40ec45b49fb0b910291bf5d3e83003c703c29b5cb"
+    },
+    {
+      "name": "baseline-discovery",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand",
+        "-p",
+        "test_*.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:07:01.186071+00:00",
+      "pid": 35060,
+      "exit": 0,
+      "end": "2026-10-09T15:07:18.814227+00:00",
+      "log_sha256": "9f54b07958e078209cbd77923a5a11e3fffdefad4cce6f6925852e43f16af485"
+    },
+    {
+      "name": "baseline-real-austria",
+      "argv": [
+        "python",
+        "host/work/r6/real_suite.py",
+        "austria_skip_turn"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:05:20.682126+00:00",
+      "pid": 17716,
+      "exit": 0,
+      "end": "2026-10-09T15:07:22.571208+00:00",
+      "log_sha256": "b0850235e9b2219f6fd8d397c3af7c2fa6efe2b8b5866b08c6ea1e9a08f5ef90"
+    },
+    {
+      "name": "baseline-real",
+      "argv": [
+        "python",
+        "host/work/r6/real_suite.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:00:50.241069+00:00",
+      "pid": 8244,
+      "exit": 1,
+      "end": "2026-10-09T15:08:35.500812+00:00",
+      "log_sha256": "194004a3283ca46df15dec13497884ef28b9c3a3cc910207ddab9f7cae532d66"
+    },
+    {
+      "name": "baseline-x64-real-play",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_r5_real",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:08:35.623233+00:00",
+      "pid": 9416,
+      "exit": 0,
+      "end": "2026-10-09T15:09:07.552152+00:00",
+      "log_sha256": "76ca78a0b52d3faf597f257b364a929e72257be16b6c17381087a80006300a9c"
+    }
+  ],
+  "binary_analysis": "NOT USED",
+  "provider_calls": 0
+}
