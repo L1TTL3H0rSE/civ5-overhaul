@@ -17,7 +17,7 @@ class RefusalTools(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
     def test_native_module_boundaries(self):
         root = Path(__file__).resolve().parent.parent
-        out = root / 'host/out/x64'
+        out = Path(os.environ.get('CIV5_R1_NATIVE_OUT', root / 'host/out/x64'))
         tc = Path(os.environ['CIV5_TOOLCHAIN'])
         vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
         sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
@@ -95,7 +95,7 @@ class RefusalTools(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('CIV5_R1_NATIVE') == '1', 'explicit AMD64-only native check')
     def test_native_arguments_and_crc(self):
         root = Path(__file__).resolve().parent.parent
-        out = root / 'host/out/x64'
+        out = Path(os.environ.get('CIV5_R1_NATIVE_OUT', root / 'host/out/x64'))
         tc = Path(os.environ['CIV5_TOOLCHAIN'])
         vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
         sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
@@ -188,6 +188,14 @@ int main(int argc, char** argv) {
         if (strcmp(namedForm.toUTF8(), "Laborer rome")) return 72;
         Localization::String growth("{1_Name:textkey} has Grown!"); growth.PushArgument("TXT_KEY_FORMS");
         if (strcmp(growth.toUTF8(), "Laborer has Grown!")) return 75;
+        const char* keys[] = {"TXT_KEY_PROBE", "TXT_KEY_AN", "TXT_KEY_THE", "TXT_KEY_NO_ARTICLE"};
+        const char* expected[] = {"a Actual text", "an Austrian", "the Alhambra", "Broadway"};
+        for (int i=0; i<4; ++i) {
+            Localization::String article("{TXT_KEY_ARTICLE << {@1_Name}}"); article.PushArgument(keys[i]);
+            Localization::String copiedArticle(article), assignedArticle; assignedArticle = article;
+            article = "changed";
+            if (strcmp(copiedArticle.toUTF8(), expected[i]) || strcmp(assignedArticle.toUTF8(), expected[i])) return 76;
+        }
         return 0;
     }
     if (argc > 2 && !strcmp(argv[1], "database")) {
@@ -359,6 +367,11 @@ struct NativeArchiveOwner {'''))
                     "INSERT INTO Language_en_US(Tag,Text) VALUES('TXT_KEY_REFERENCE','Nested {TXT_KEY_PROBE}'),"
                     "('TXT_KEY_UNSUPPORTED','{1_Num:number}'),('TXT_KEY_CYCLE','{TXT_KEY_CYCLE}');"
                     "INSERT INTO Language_en_US VALUES('TXT_KEY_PLURAL','Many','2'),('TXT_KEY_FORMS','Laborer|Laborers','1|2');")
+                connection.executescript("ALTER TABLE Language_en_US ADD COLUMN Gender TEXT;"
+                    "INSERT INTO Language_en_US(Tag,Text,Gender) VALUES('TXT_KEY_AN','Austrian','neuter:an'),"
+                    "('TXT_KEY_THE','Alhambra','neuter:the'),('TXT_KEY_NO_ARTICLE','Broadway','neuter:no_article');"
+                    "INSERT INTO Language_en_US(Tag,Text) VALUES('TXT_KEY_ARTICLE','{1: gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};}'),"
+                    "('TXT_KEY_UNCLOSED','{TXT_KEY_ARTICLE << {1}'),('TXT_KEY_BAD_INVOCATION','{TXT_KEY_ARTICLE << {0}}');")
             journal = work / 'database.jsonl'
             run = subprocess.run([exe, 'database', database], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
             self.assertEqual(run.returncode, 0, run.stderr)
@@ -380,7 +393,7 @@ struct NativeArchiveOwner {'''))
                 records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]
                 reason = 'null_text' if key == 'TXT_KEY_NULL' else 'missing_key_fallback'
                 self.assertIn([key], [r['args'] for r in records if r['symbol'] == 'Localization::Lookup.' + reason])
-            for key, reason in [('TXT_KEY_UNSUPPORTED', 'argument'), ('TXT_KEY_CYCLE', 'reference_depth')]:
+            for key, reason in [('TXT_KEY_UNSUPPORTED', 'argument'), ('TXT_KEY_CYCLE', 'reference_depth'), ('TXT_KEY_UNCLOSED', 'composition'), ('TXT_KEY_BAD_INVOCATION', 'invocation_argument')]:
                 run = subprocess.run([exe, 'localization', database, key], env=dict(env, CIV5_R1_JOURNAL=str(journal)), capture_output=True, timeout=20)
                 self.assertEqual(run.returncode, 78, run.stderr)
                 records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()]

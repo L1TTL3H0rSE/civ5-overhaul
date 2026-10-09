@@ -1,0 +1,10 @@
+--- a/CvLocalization/include/CvLocalization.h
++++ b/CvLocalization/include/CvLocalization.h
+@@ -225,6 +225,7 @@
+ 	//It's only here so that the compiler can generate a proper size for String.
+ 	class SingleFormString
+ 	{
++		friend class String; // Native adapter preserves the public layout and form metadata.
+ 	public:
+ 		SingleFormString();
+ 		SingleFormString(const SharedString& baseString, size_t plurality = 0, Gender gender = GENDER_NEUTER);
