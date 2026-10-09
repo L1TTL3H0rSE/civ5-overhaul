@@ -1,38 +1,66 @@
-# B2 — PARTIAL (2026-10-09)
+# B2 iteration 2 — DONE, fake-server qualification (2026-10-09)
 
-The stdlib Claude adapter, CLI integration, cost accounting and exact-response replay are implemented
-on `codex/B2` from `01ae171`. It reuses B1's unchanged observation allowlist/command schemas and H1's
-text renderer. The actual HTTP worker runs with `-I`, an empty temporary directory, minimal environment
-and the key only in a header. No real API key or `.env` file was read, and no real provider call occurred.
+The branch-built x64 host and unchanged Rust boundary now pass the real B2 qualification. Real
+Haiku/Sonnet/Opus remain **NOT RUN**; the owner runs Haiku medium, Sonnet medium and Opus low. Fable
+is excluded from the owner's round. No game, x86 engine or real API was started; spend is $0.
 
 | Check | Result |
 |---|---|
-| Python B2 + existing B1/H1/choice tests | **49 PASS**, 1 explicit native-test skip |
-| Local HTTP + synthetic-runtime episode | **PASS**, 3 turns, 7 model responses, 2 invalid, 1 synthetic host refusal, one HTTP 429 |
-| Offline replay | **PASS**, byte-identical journal `b62b062a4d865e206c1fdf685331f50ccf10b9113f0a4ab8ad0a186e53aede10` |
-| Budget, >100k input refusal, 429/529 backoff, API errors, duplicate/refused actions | **PASS**, local tests only |
-| Canary key scan | **PASS**, all retained fake/replay/budget episode files |
-| B1 decisions, renderer, fixtures, pins, Rust guards, engine policy | Unchanged from base |
-| Branch x64 rebuild and fake HTTP against actual x64/Rust | **NOT RUN**, size-limit clarification pending |
-| Live Fable / Opus / Sonnet / Haiku | **NOT RUN**, owner runs these |
+| Full branch build, cached Lua, existing read-only toolchain | PASS, 173 VP translation units, all six patch reverse-checks |
+| Native unittest | PASS: 3-turn B1 baseline, 24 fake responses, 2 invalid, 1 actual host refusal, one HTTP 429 |
+| Native replay / zero budget | PASS: exact step bytes; budget before generation, zero dispatched actions |
+| CLI fake episode / offline replay | PASS: 10 turns, 63 decisions, zero invalid/refusals, byte-identical journals |
+| Actual observation audit / clean host exit | PASS in all seven fresh qualification processes |
+| Canary-key scan | PASS: every file in all seven episode directories |
+| Pure Python regressions | 49 PASS, no skipped tests |
 
-The prompt and journals contain only allowed player data, prior command disposition and bounded model
-history. Prices are pinned to the requested 2026-10-09 table. Count-token preflight checks 100k and reserves
-input at the cache-write price plus 2048 output tokens; actual usage charges every answer, including invalid
-ones. Replay regenerates requests and game commands, checks input identities, and compares journal bytes.
-HTTP/error semantics, current boundary limitations and owner commands are in [bench README](../stand/bench/README.md).
+Native refusal is `move destination not applicable`, returned by the real host. Native fake/replay
+journal SHA256 is `c129698712d809c5714ec18fabb98f3978bdeafbd747c854c0fbae66738965a2`; ten-turn fake/replay SHA256 is
+`aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7`. Two earlier helper-attempt processes are retained separately: a ten-turn
+B1 PASS and a fake stopped at step 1 by a helper assertion (api_error, clean host exit). Total starts:
+nine x64, zero x86. The correction only changes the helper's comparison of canonical B1 input and
+nullable reason; no production adapter/renderer/guard change. Qualification commands:
 
-The original task both mandates an x64 rebuild/private DB runs and forbids *new files >1 MiB* without an
-artifact exception. A runtime executable, VP DLL, PCH and private DB copies exceed that literal limit.
-Clarification was requested before creating them; no exception has been assumed. Consequently the pure
-tests use an explicitly synthetic runtime process, and their mocked audit is **not** engine/Rust/fog proof.
-`stand.bench.test_llm_native` is ready for the rebuilt profile, but skipped until that prerequisite is permitted.
-No engine of either architecture or original game was launched by B2 qualification.
+```powershell
+$env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
+$env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
+python host/build_x64.py --vp host/work/b2/vp --jobs 2
+$env:CIV5_B2_NATIVE_TESTS='1'
+python -m unittest stand.bench.test_llm_native -v
+Remove-Item Env:CIV5_B2_NATIVE_TESTS
+python stand/bench/check_llm_native.py --name b2-native-10-final
+```
 
-Artifacts: `stand/bench/b2-pure-{fake,replay,budget}/`, `host/work/b2/python-tests.log`,
-`host/work/b2/pure-qualification.json`; tracked evidence: [b2-live.json](../stand/evidence/b2-live.json).
-Synthetic 3-turn usage scaled by ten estimates 30 turns at Haiku $0.01176, Sonnet $0.23310,
-Opus $0.46620, Fable $1.16025. These are arithmetic examples from canned usage, not live-model forecasts.
+`host/out/x64-final-trace/` contains this build's profile. Host SHA256:
+`07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f`; VP DLL:
+`a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851`.
+They differ from `r2-x64-play.json`'s older final-trace candidate: current branch includes `e66cf00`
+save-v1 and save-count fixes. The build records new PE timestamps, CodeView identities/PDB paths and
+VP `__TIME__` strings. Host sources and 476 VP source files exactly match H1. Host/Lua/SQLite `.text`
+matches H1; every differing VP `.text` byte is in 189 RIP-relative string addresses: 187 identical
+strings and two build-time strings. Zlib is byte-identical to R2. No R2 binary equivalence is claimed.
+All existing final-trace patches, including save-counts and plot-init, are reverse-checked; no new
+patch, guard, pin, fixture, B1 decision or allowlist change was made.
+
+| Model | Owner effort | USD / 30 turns, short B1 replies | USD / 30 turns, 2048 output/step | Real run |
+|---|---|---:|---:|---|
+| claude-haiku-5-5 | medium | $0.067603 | $0.258616 | NOT RUN |
+| claude-sonnet-5-5 | medium | $1.352062 | $5.172322 | NOT RUN |
+| claude-opus-5-5 | low | $2.704125 | $10.344645 | NOT RUN |
+
+Measured ten-turn trajectory: 63 decisions; 30-turn proxy totals are
+520,641 input tokens charged at cache-write rate and
+5,046 output tokens. Each row in evidence retains real renderer,
+full K=4 prompt and scripted reply UTF-8 sizes plus `ceil(bytes/4)` estimates. No cache hits are assumed.
+Actual Claude tokenization, protocol framing, thinking, output length, cache use and model decision count
+remain unmeasured. The 2048-output scenario is a sensitivity calculation, not a hard cost ceiling.
+
+The 1 MiB rule applies only to files added to git. The required ignored binaries, PCH, private DBs and
+episodes are retained. `host/work/b2-native-tests.json`, `host/work/b2/b2-native-10-final.json` and build
+logs contain complete results; [b2-live.json](../stand/evidence/b2-live.json) embeds hashes and per-step
+measurements. [Owner commands and limits](../stand/bench/README.md#b2-live-model).
+Full unrelated R2 regression and real-model acceptance remain NOT RUN. H1/R3 limitations still apply.
+No `.env` was read, dependencies/downloads added, game/save installation touched, or push/merge done.
 
 # H1 — PARTIAL (2026-10-09)
 

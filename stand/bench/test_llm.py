@@ -60,9 +60,11 @@ def fake_server(responses, key, count=1500):
                     raise AssertionError('key in body')
                 requests.append((self.path, raw))
                 if self.path == '/v1/messages/count_tokens':
-                    code, value = 200, dict(input_tokens=count)
+                    code, value = 200, dict(input_tokens=count(raw) if callable(count) else count)
                 elif self.path == '/v1/messages':
                     code, value = pending.pop(0)
+                    if callable(value):
+                        value = value(raw)
                 else:
                     raise AssertionError('unexpected endpoint')
                 data = json.dumps(value).encode()

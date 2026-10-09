@@ -72,12 +72,9 @@ class NativeEpisode(unittest.TestCase):
                 code, budget, result = run('budget', dict(options, base=base, max_usd='0'))
             self.assertEqual((code, result['end_reason'], result['agent_commands_dispatched']), (2, 'budget', 0), result)
             self.assertEqual([p for p, _ in requests], ['/v1/messages/count_tokens'])
-            result = summary['episodes']['fake']['result']
-            usage30 = {k: v * 10 for k, v in result['usage_tokens'].items()}
             summary.update(status='PASS', byte_equal_replay=True, canary_scan='PASS: all episode files',
-                fake_usage_per_message=USAGE, estimated_30_turn_tokens=usage30,
-                estimated_30_turn_usd={model: llm.usd(llm.cost(usage30, rates)) for model, rates in llm.prices()['models'].items()},
-                estimate_scope='synthetic usage of the 3-turn fake run times 10, not measured real-model tokenization or quality')
+                fake_usage_per_message=USAGE,
+                usage_scope='Canned fault-test usage only; real-renderer text measurements belong to check_llm_native.py')
         finally:
             runner.write_json(runner.ROOT / 'host/work/b2-native-tests.json', summary)
 

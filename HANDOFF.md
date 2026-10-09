@@ -1,16 +1,18 @@
-**B2 — PARTIAL, 9 октября, `codex/B2` от `01ae171`.** Готовы stdlib Claude Messages агент,
-CLI `--agent llm`, H1-renderer без БД, K=4 история, валидация/один повтор, продолжение после отказа,
-лимит трёх отказов, preflight 100k/budget, usage/USD/latency, точный offline replay и `compare.py`.
-49 Python тестов PASS; x64 integration test отдельно NOT RUN. Fake HTTP + синтетический runtime:
-3 хода, 7 ответов, 2 invalid, 1 отказ, HTTP 429; replay побайтно совпадает (`b62b062a…`), canary-ключ
-не попал ни в один файл эпизода. Это не доказательство работы Rust/движка. Пересборка локального
-x64 и настоящий эпизод ожидают уточнения: запрет новых файлов >1 MiB несовместим с обязательными
-DLL/PCH/БД. Исключение для ignored build/run-артефактов запрошено, не предполагалось. B1 agent,
-renderer, host/VP/Rust guards, fixtures/pins/reference не менялись. `.env` не читались, ключа нет,
-реальных API-вызовов, game/x86/x64 запусков, скачиваний, push/merge нет. Все четыре реальные модели —
-**NOT RUN**, запускает владелец. Evidence: `stand/evidence/b2-live.json`, верх `host/REPORT.md`;
-точные команды, цены синтетического прогона, ограничения и коммиты —
-`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B2/impl-status.md`.
+**B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки
+через `host/build_x64.py`, шесть существующих VP-патчей reverse-check PASS; toolchain и Lua cache
+использованы без скачиваний. Native unittest PASS: 3 хода реального B1 + malformed/out-of-choices,
+HTTP 429, настоящий отказ `move destination not applicable`, byte-exact replay и budget stop.
+Отдельный CLI `--agent llm --api-base <fake>`: 10 реальных x64 ходов, 63 команды B1,
+replay побайтно равен (`aaef5e786a86af86…`). Все 7 зачётных x64 сессий прошли observation audit,
+host exit 0 и canary scan; 49 Python тестов PASS. Новые хеши отличаются от старого R2 final-trace:
+ветка включает save-v1/save-count `e66cf00`, сборочные PE/PDB/time поля; подробное сравнение в evidence.
+30-ходовая оценка по размерам реальных renderer/K=4 prompt текстов (`ceil(UTF-8 bytes/4)`, cache-write,
+без cache hits): Haiku $0.067603, Sonnet $1.352062,
+Opus $2.704125; это token proxy, точная Claude токенизация/мышление/кэш ещё
+не измерены. Реальные модели **NOT RUN**: команды владельца — Haiku medium, Sonnet medium, Opus low;
+Fable исключён. B1 rules/allowlist, guards/pins/fixtures неизменны; `.env`, game/x86/API не трогались,
+spend $0, push/merge нет. Evidence: `stand/evidence/b2-live.json`, верх `host/REPORT.md`, сохранён
+`host/work/b2-native-tests.json`; команды/лимиты/коммиты — reference `host/work/pipeline/B2/impl-status.md`.
 
 **H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
 клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.

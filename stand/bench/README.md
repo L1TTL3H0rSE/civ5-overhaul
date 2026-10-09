@@ -56,9 +56,9 @@ The initial B1 blocked evidence remains in `stand/evidence/b1-bench.json`; R3 re
 
 ## B2 live model
 
-Current status: **PARTIAL**. Fake HTTP and synthetic-runtime tests pass; actual x64/Rust qualification
-is **NOT RUN** pending clarification of the task's literal new-file limit of 1 MiB for build/run artifacts.
-No real models were called. The implementation and owner commands follow.
+The B2 qualification uses a branch-built x64 host, real Rust observations and a local HTTP fake.
+The 1 MiB new-file limit applies to additions to git; ignored builds, private DBs and episode artifacts
+are required. No real models were called. See the measured results below and `stand/evidence/b2-live.json`.
 
 `llm_agent.py` adds one provider through the same guarded Rust interactive session. Python stdlib
 only: `urllib`, JSON and the existing runner/renderer. B1's decisions and observation allowlist are
@@ -72,8 +72,7 @@ Owner commands (fresh episode names; **real models NOT RUN by the implementation
 ```powershell
 python stand/bench/run_episode.py b2-haiku --agent llm --model claude-haiku-5-5 --effort medium --turns 30 --max-usd 2
 python stand/bench/run_episode.py b2-sonnet --agent llm --model claude-sonnet-5-5 --effort medium --turns 30 --max-usd 2
-python stand/bench/run_episode.py b2-opus --agent llm --model claude-opus-5-5 --effort medium --turns 30 --max-usd 2
-python stand/bench/run_episode.py b2-fable --agent llm --model claude-fable-5-1 --effort medium --turns 30 --max-usd 2
+python stand/bench/run_episode.py b2-opus --agent llm --model claude-opus-5-5 --effort low --turns 30 --max-usd 2
 ```
 
 The owner supplies `CLAUDE_API_KEY`, then `ANTHROPIC_API_KEY` as fallback. If neither is set, the
@@ -150,13 +149,13 @@ they do not claim new provider performance.
 
 ```powershell
 python stand/bench/run_episode.py b2-haiku-replay --agent llm --model claude-haiku-5-5 --effort medium --turns 30 --max-usd 2 --replay stand/bench/b2-haiku
-python stand/bench/compare.py stand/bench/b2-haiku stand/bench/b2-sonnet stand/bench/b2-opus stand/bench/b2-fable
+python stand/bench/compare.py stand/bench/b2-haiku stand/bench/b2-sonnet stand/bench/b2-opus
 python -m unittest stand.bench.test_llm stand.bench.test_bench stand.play.test_play stand.test_choices -v
 ```
 
 The comparison is a one-screen table of model/effort, turns, steps, invalid/refusals, end reason, USD,
-latency and score vector. Compare equal runtime/rules/input identities and limits; fake-server usage
-is synthetic pricing evidence, not a forecast of live-model intelligence, tokenization or throughput.
+latency and score vector. Compare equal runtime/rules/input identities and limits. The owner's round
+is Haiku medium, Sonnet medium and Opus low. Fable is NOT RUN and is excluded from these commands.
 
 `test_llm_native` is a separate opt-in unittest using the rebuilt local x64 profile and the stdlib fake
 HTTP server. It records a 3-turn B1 baseline, converts those decisions to canned Claude responses,
@@ -175,3 +174,42 @@ toolchain and cached Lua archive (no downloads). The existing R2/final-trace pat
 including `vp_x64_save_counts.patch`; no new VP patch is needed. Publish that build's exe, gameplay/Lua/
 SQLite DLLs, zlib dependency and build manifest to this checkout's `host/out/x64-final-trace/`.
 See `stand/evidence/b2-live.json` for what was actually run, source/build hashes and limits.
+
+The separate ten-turn check invokes the public CLI for B1, `--agent llm --api-base <loopback>`,
+and offline replay. Fake replies use the real B1 decisions; each request is checked against the H1
+renderer of the corresponding real player observation. Replay runs with the server closed and both
+key variables absent. It requires byte-identical journals, equal B1 observations/actions and clean
+player-observation audits; all three episode directories are scanned for the generated canary key.
+
+```powershell
+python stand/bench/check_llm_native.py --name b2-native-10
+```
+
+Use a fresh `--name` to repeat. Evidence is `host/work/b2/<name>.json`; CLI logs and the full per-step
+real-renderer/prompt/reply measurements are retained. Offline token estimates use
+`ceil(UTF-8 bytes / 4)` for each text block, with the actual K=4 history. All prompt tokens are priced
+at cache-write rate, with no assumed cache hits; ten-turn totals are multiplied by three. These are
+measurements of real engine text with an explicit token proxy, not Claude tokenizer counts. Provider
+framing, thinking, actual cache usage and a model's longer replies remain unmeasured. The max-output
+scenario uses 2048 output tokens per decision; neither scenario guarantees 30 turns within $2.
+
+### B2 measured qualification (iteration 2)
+
+**DONE for fake-server qualification.** Branch build + native unittest PASS; real engine ten-turn
+fake/replay PASS (63 commands, no refusals, SHA256 `aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7`).
+All seven qualification sessions pass the actual player-observation audit and canary scan; 49 pure tests PASS.
+The native fault test separately exercises two invalid responses, 429, a real host refusal and budget.
+Real models remain NOT RUN. Real provider spend is $0.
+
+| Model | Owner effort | USD / 30 turns, short B1 replies | USD / 30 turns, 2048 output/step | Real run |
+|---|---|---:|---:|---|
+| claude-haiku-5-5 | medium | $0.067603 | $0.258616 | NOT RUN |
+| claude-sonnet-5-5 | medium | $1.352062 | $5.172322 | NOT RUN |
+| claude-opus-5-5 | low | $2.704125 | $10.344645 | NOT RUN |
+
+Measured ten-turn trajectory: 63 decisions; 30-turn proxy totals are
+520,641 input tokens charged at cache-write rate and
+5,046 output tokens. Each row in evidence retains real renderer,
+full K=4 prompt and scripted reply UTF-8 sizes plus `ceil(bytes/4)` estimates. No cache hits are assumed.
+Actual Claude tokenization, protocol framing, thinking, output length, cache use and model decision count
+remain unmeasured. The 2048-output scenario is a sensitivity calculation, not a hard cost ceiling.
