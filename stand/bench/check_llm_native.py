@@ -123,7 +123,7 @@ def main():
 
 assert text_size('abcde') == dict(utf8_bytes=5, estimated_tokens=2)
 assert text_size('\u00e9') == dict(utf8_bytes=2, estimated_tokens=1)
-assert prompt_size(b'{"system":"abcd","messages":[{"content":"e"}]}') == dict(utf8_bytes=5, estimated_tokens=2)
+assert prompt_size(b'{"system":[{"type":"text","text":"abcd"}],"messages":[{"content":"e"}]}') == dict(utf8_bytes=5, estimated_tokens=2)
 
 if __name__ == '__main__':
     main()
