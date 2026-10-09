@@ -70,6 +70,13 @@ def main():
     args = parser.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     v2.WORK, v2.OUT, v2.SAVE = WORK, OUT, WORK/'austria.Civ5Save'
+    retained = json.loads((ROOT/'stand/evidence/v2-state-fixes.json').read_text())
+    scenario_names = sorted({s['scenario'] for s in retained['scenarios']})
+    assert len(scenario_names) == 8
+    original_experiments = v2.experiments
+    def experiments(dll):
+        return original_experiments(dll, [ROOT/'stand/scenarios'/(name+'.json') for name in scenario_names])
+    v2.experiments = experiments
     original_arguments = v2.arguments
     def arguments(*a, **kw):
         return [str(ROOT/'stand/runs/v3') if x == str(ROOT/'stand/runs/v2') else x
