@@ -1,3 +1,39 @@
+# B2 — PARTIAL (2026-10-09)
+
+The stdlib Claude adapter, CLI integration, cost accounting and exact-response replay are implemented
+on `codex/B2` from `01ae171`. It reuses B1's unchanged observation allowlist/command schemas and H1's
+text renderer. The actual HTTP worker runs with `-I`, an empty temporary directory, minimal environment
+and the key only in a header. No real API key or `.env` file was read, and no real provider call occurred.
+
+| Check | Result |
+|---|---|
+| Python B2 + existing B1/H1/choice tests | **49 PASS**, 1 explicit native-test skip |
+| Local HTTP + synthetic-runtime episode | **PASS**, 3 turns, 7 model responses, 2 invalid, 1 synthetic host refusal, one HTTP 429 |
+| Offline replay | **PASS**, byte-identical journal `b62b062a4d865e206c1fdf685331f50ccf10b9113f0a4ab8ad0a186e53aede10` |
+| Budget, >100k input refusal, 429/529 backoff, API errors, duplicate/refused actions | **PASS**, local tests only |
+| Canary key scan | **PASS**, all retained fake/replay/budget episode files |
+| B1 decisions, renderer, fixtures, pins, Rust guards, engine policy | Unchanged from base |
+| Branch x64 rebuild and fake HTTP against actual x64/Rust | **NOT RUN**, size-limit clarification pending |
+| Live Fable / Opus / Sonnet / Haiku | **NOT RUN**, owner runs these |
+
+The prompt and journals contain only allowed player data, prior command disposition and bounded model
+history. Prices are pinned to the requested 2026-10-09 table. Count-token preflight checks 100k and reserves
+input at the cache-write price plus 2048 output tokens; actual usage charges every answer, including invalid
+ones. Replay regenerates requests and game commands, checks input identities, and compares journal bytes.
+HTTP/error semantics, current boundary limitations and owner commands are in [bench README](../stand/bench/README.md).
+
+The original task both mandates an x64 rebuild/private DB runs and forbids *new files >1 MiB* without an
+artifact exception. A runtime executable, VP DLL, PCH and private DB copies exceed that literal limit.
+Clarification was requested before creating them; no exception has been assumed. Consequently the pure
+tests use an explicitly synthetic runtime process, and their mocked audit is **not** engine/Rust/fog proof.
+`stand.bench.test_llm_native` is ready for the rebuilt profile, but skipped until that prerequisite is permitted.
+No engine of either architecture or original game was launched by B2 qualification.
+
+Artifacts: `stand/bench/b2-pure-{fake,replay,budget}/`, `host/work/b2/python-tests.log`,
+`host/work/b2/pure-qualification.json`; tracked evidence: [b2-live.json](../stand/evidence/b2-live.json).
+Synthetic 3-turn usage scaled by ten estimates 30 turns at Haiku $0.01176, Sonnet $0.23310,
+Opus $0.46620, Fable $1.16025. These are arithmetic examples from canned usage, not live-model forecasts.
+
 # H1 — PARTIAL (2026-10-09)
 
 The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a

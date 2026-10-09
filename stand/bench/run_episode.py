@@ -1,4 +1,4 @@
-"""B1 observation-only agent driven through the guarded Rust interactive session."""
+"""B1/B2 player-only agents driven through the guarded Rust interactive session."""
 import argparse
 from contextlib import contextmanager, nullcontext
 import csv
@@ -257,7 +257,7 @@ def is_x64(host):
     return machine == 0x8664
 
 
-def run_episode(name, n=30, k=12, overrides=()):
+def run_episode(name, n=30, k=12, overrides=(), llm_options=None):
     if not re.fullmatch('[a-z0-9_-]+', name) or n < 1 or k < 1:
         raise ValueError('episode name and positive N/K required')
     out = HERE / name
@@ -265,18 +265,28 @@ def run_episode(name, n=30, k=12, overrides=()):
     result = dict(version=2, status='PARTIAL', end_reason='error', detail='episode not completed',
                   limits=dict(turns=n, commands_per_turn=k), turns_completed=0, agent_commands_dispatched=0,
                   refused_commands=0, refused_by_reason={}, agent_decisions=0, acceptance_30_turns=False)
+    if llm_options is not None:
+        result.update(model=llm_options['model'], effort=llm_options.get('effort'), steps=0, invalid=0, refusals=0,
+            total_usd='0.000000000000', mean_latency_seconds=0, max_latency_seconds=0, final_score=None)
     write_json(out / 'result.json', result)
     (out / 'steps.jsonl').touch()
     (out / 'latency.jsonl').touch()
     (out / 'agent-inputs').mkdir()
-    proc = None
+    proc, live, obs = None, None, None
     try:
+        if llm_options is not None:
+            # Package import also works when this file is invoked as a script.
+            sys.path.insert(0, str(ROOT))
+            from stand.bench.llm_agent import Session
+            live = Session(out, turns=n, commands_per_turn=k, **llm_options)
         # Reuse only this scenario's pinned inputs and setup; no fixture commands reach the agent.
         source = ROOT / 'stand/scenarios/tiny_map_policy_completion_plot_init.json'
         args = stand.parse(['--experiment', str(source), '--dll', str(DLL),
             '--session-client', str(ROOT / 'runtime/target/debug/civ5-runtime.exe'),
             '--runs-dir', str(out / 'sessions'), '--observe-players', '0,1', '--observation-version', '2',
-            '--timeout', '600', *overrides])
+            '--timeout', '14400' if live else '600', *overrides])
+        if live and not is_x64(args.host):
+            raise ValueError('B2 requires an x64 host')
         if overrides:
             # Preserve the pinned setup; architecture-specific DLL identity is recorded below.
             exp = stand.read_experiment(str(source))
@@ -294,16 +304,32 @@ def run_episode(name, n=30, k=12, overrides=()):
             db=args.db_source, localization=args.text_source, fixture=args.map, rust=args.session_client,
             agent=HERE / 'agent.py', controller=HERE / 'run_episode.py',
             runtime_source=ROOT / 'runtime/src/main.rs', observation_source=ROOT / 'runtime/src/observation.rs').items()}
+        if live:
+            versions.update({key: stand.file_info(path) for key, path in dict(
+                llm_agent=HERE / 'llm_agent.py', prices=HERE / 'models.json',
+                renderer=ROOT / 'stand/play/view.py',
+                lua=Path(args.host).parent / 'r1_lua.dll', sqlite=Path(args.host).parent / 'r1_sqlite.dll',
+                zlib=Path(args.host).parent / 'zlib1.dll').items()})
         environment = dict(version=2, git=stand.git_state(), inputs=versions, protocol='runtime-interactive-v1',
                            observation='player_v1', observation_version=2, player=0, observe_players=[0, 1], seed=args.seed,
                            python=sys.version, downloads=[], limits=result['limits'])
         write_json(out / 'environment.json', environment)
+        if live and live.replay:
+            previous = json.loads((live.replay / 'environment.json').read_text(encoding='utf-8'))
+            if ({k: v.get('sha256') for k, v in versions.items()} !=
+                    {k: v.get('sha256') for k, v in previous['inputs'].items()}):
+                raise ValueError('replay divergence: environment input hashes')
         result['environment'] = 'environment.json'
         directory, cmd = stand.prepare_run(args, 1, 'episode', environment['git'], stand.build_defines(), interactive=True)
         directory = Path(directory)
         gate = nullcontext() if overrides and is_x64(args.host) else x86_slot(out / 'process-gate.jsonl')
         with gate, (directory / 'host.log').open('wb') as log:
-            proc = subprocess.Popen(cmd, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
+            env = None
+            if live:
+                env = {key: value for key, value in os.environ.items()
+                       if key.upper() not in ('CLAUDE_API_KEY', 'ANTHROPIC_API_KEY')}
+                env['CIV5_R1_JOURNAL_SUMMARY'] = '1'
+            proc = subprocess.Popen(cmd, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, env=env)
             transport = Transport(proc, args.timeout)
             reply = transport.receive()
             obs_path = audit_reply(directory, reply, 0, 'ready')
@@ -320,6 +346,33 @@ def run_episode(name, n=30, k=12, overrides=()):
                 if result['turns_completed'] >= n:
                     result.update(end_reason='turn_limit', detail='N reached')
                     break
+                if live:
+                    if commands >= k or not obs['viewer']['can_issue_commands']:
+                        result.update(end_reason='stuck', detail='K commands reached or player inactive')
+                        break
+                    response, row, reason, detail = live.choose(obs, obs_path)
+                    result['agent_decisions'] = live.steps + (1 if row else 0)
+                    if reason:
+                        result.update(end_reason=reason, detail=detail)
+                        break
+                    seq += 1
+                    result['agent_commands_dispatched'] += 1
+                    row['command'] = wire_command(response['command'], seq, obs)
+                    try:
+                        transport.send(row['command'])
+                        ack = transport.receive()
+                        next_path = audit_reply(directory, ack, seq)
+                    except Exception:
+                        row['host_result'] = dict(status='error', error='runtime action failed; see session_result.json')
+                        live.record(row)
+                        raise
+                    live.disposition(row, ack, next_path, obs)
+                    commands = 0 if ack['observation']['turn'] != obs['turn'] else commands + 1
+                    obs, obs_path = ack['observation'], next_path
+                    if live.streak >= 3:
+                        result.update(end_reason='refused', detail='three consecutive host refusals')
+                        break
+                    continue
                 started = time.perf_counter()
                 response, payload = call_agent(obs)
                 agent_seconds = time.perf_counter() - started
@@ -340,7 +393,11 @@ def run_episode(name, n=30, k=12, overrides=()):
                 commands = 0 if ack['observation']['turn'] != obs['turn'] else commands + 1
                 obs, obs_path = ack['observation'], next_path
             transport.send(dict(op='close', version=1, id=seq + 1, player=0))
-            audit_reply(directory, transport.receive(), seq + 1, 'closed')
+            closed = transport.receive()
+            audit_reply(directory, closed, seq + 1, 'closed')
+            if live:
+                obs = closed['observation']
+                result.update(turns_completed=obs['turn'] - initial_turn, last_observed_turn=obs['turn'], terminal=obs['terminal'])
             result['session'] = transport.finish(directory, [0, 1])
         problems = stand.check_observation_run(directory, [0, 1])
         if problems:
@@ -348,8 +405,16 @@ def run_episode(name, n=30, k=12, overrides=()):
         result['observation_audit'] = 'PASS'
         result['status'] = 'PASS' if result['end_reason'] == 'turn_limit' else 'PARTIAL'
         result['acceptance_30_turns'] = result['status'] == 'PASS' and result['turns_completed'] >= 30
+        if live:
+            result.update(live.summary(obs))
+            live.verify_replay(result)
+            if live.replay:
+                result['replay'] = 'PASS: byte-identical steps.jsonl and matching final result'
     except (Exception, KeyboardInterrupt) as error:
-        result.update(end_reason='error', detail=f'{type(error).__name__}: {error}')
+        detail = f'{type(error).__name__}: {error}'
+        if live and live.key:
+            detail = detail.replace(live.key, '[credential omitted]')
+        result.update(status='PARTIAL', acceptance_30_turns=False, end_reason='error', detail=detail)
     finally:
         if proc is not None and proc.poll() is None:
             stand.kill_tree(proc)
@@ -361,19 +426,39 @@ def run_episode(name, n=30, k=12, overrides=()):
         result['refused_by_reason'] = count_refusals(out)
         result['refused_commands'] = sum(result['refused_by_reason'].values())
         result['journal_sha256'] = stand.sha256(out / 'steps.jsonl')
+        if live:
+            result.update(live.summary(obs))
         write_json(out / 'result.json', result)
     print(json.dumps(result, indent=2), flush=True)
     return 0 if result['status'] == 'PASS' else 2
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('episode')
     parser.add_argument('--turns', type=int, default=30)
     parser.add_argument('--commands-per-turn', type=int, default=12)
-    args = parser.parse_args()
+    parser.add_argument('--agent', choices=('deterministic', 'llm'), default='deterministic')
+    parser.add_argument('--model', default='claude-haiku-5-5')
+    parser.add_argument('--effort', choices=('low', 'medium', 'high', 'xhigh', 'max'))
+    parser.add_argument('--max-usd', default='2')
+    parser.add_argument('--env-file', type=Path, default=ROOT / '.env')
+    parser.add_argument('--api-base', default='https://api.anthropic.com')
+    parser.add_argument('--replay', type=Path)
+    parser.add_argument('--host', type=Path)
+    args = parser.parse_args(argv)
+    if args.replay and args.agent != 'llm':
+        parser.error('--replay requires --agent llm')
+    overrides, options = [], None
+    if args.agent == 'llm':
+        args.host = args.host or ROOT / 'host/out/x64-final-trace/civ5host64.exe'
+        options = dict(model=args.model, effort=args.effort, max_usd=args.max_usd,
+            env_file=args.env_file, base=args.api_base, replay=args.replay)
+    if args.host:
+        host = args.host.resolve()
+        overrides = ['--host', str(host), '--dll', str(host.parent / 'CvGameCore_Expansion2.dll'), '--game', str(host.parent)]
     try:
-        return run_episode(args.episode, args.turns, args.commands_per_turn)
+        return run_episode(args.episode, args.turns, args.commands_per_turn, overrides, options)
     except (ValueError, OSError) as error:
         print(f'bench: {error}', file=sys.stderr)
         return 2

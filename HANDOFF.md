@@ -1,3 +1,17 @@
+**B2 — PARTIAL, 9 октября, `codex/B2` от `01ae171`.** Готовы stdlib Claude Messages агент,
+CLI `--agent llm`, H1-renderer без БД, K=4 история, валидация/один повтор, продолжение после отказа,
+лимит трёх отказов, preflight 100k/budget, usage/USD/latency, точный offline replay и `compare.py`.
+49 Python тестов PASS; x64 integration test отдельно NOT RUN. Fake HTTP + синтетический runtime:
+3 хода, 7 ответов, 2 invalid, 1 отказ, HTTP 429; replay побайтно совпадает (`b62b062a…`), canary-ключ
+не попал ни в один файл эпизода. Это не доказательство работы Rust/движка. Пересборка локального
+x64 и настоящий эпизод ожидают уточнения: запрет новых файлов >1 MiB несовместим с обязательными
+DLL/PCH/БД. Исключение для ignored build/run-артефактов запрошено, не предполагалось. B1 agent,
+renderer, host/VP/Rust guards, fixtures/pins/reference не менялись. `.env` не читались, ключа нет,
+реальных API-вызовов, game/x86/x64 запусков, скачиваний, push/merge нет. Все четыре реальные модели —
+**NOT RUN**, запускает владелец. Evidence: `stand/evidence/b2-live.json`, верх `host/REPORT.md`;
+точные команды, цены синтетического прогона, ограничения и коммиты —
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/B2/impl-status.md`.
+
 **H1 — PARTIAL, 9 октября, `codex/H1` от `d228245`.** Готов минимальный Python/stdlib терминальный
 клиент `stand/play/` на том же Rust transport/journal, только `player_v1` v2 и приватная en_US база.
 Запуск из `C:/Dev/_Personal/_Mods/civ5-h1`:

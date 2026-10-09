@@ -1,0 +1,153 @@
+{
+  "api_docs": {
+    "caching": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "effort": "https://platform.claude.com/docs/en/build-with-claude/effort",
+    "fetched": "2026-10-09",
+    "messages": "https://platform.claude.com/docs/en/api/messages/create",
+    "messages_index": "Requested index exceeded fetch size limit; create endpoint fetched instead",
+    "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "token_count": "https://platform.claude.com/docs/en/api/messages/count_tokens"
+  },
+  "base_commit": "01ae171e3ae8404577e80847328cdadc5e0331ef",
+  "branch": "codex/B2",
+  "constraints": {
+    "dependencies_added": [],
+    "downloads": [],
+    "env_files_read": false,
+    "game_launched": false,
+    "key_artifacts": false,
+    "main_only_write": "host/work/pipeline/B2/impl-status.md",
+    "no_new_files_over_1_mib": true,
+    "protected_tracked_paths_diff": [],
+    "push_or_merge": false,
+    "real_api_calls": false,
+    "real_key_read": false,
+    "x64_engine_runs": 0,
+    "x86_engine_runs": 0
+  },
+  "date": "2026-10-09",
+  "estimates": {
+    "scope": "Synthetic 3-turn usage times ten; pricing arithmetic only, not measured real-model tokenization, latency, gameplay or a forecast",
+    "token_counts_per_30_turns": {
+      "cache_creation_input_tokens": 14000,
+      "cache_read_input_tokens": 21000,
+      "input_tokens": 70000,
+      "output_tokens": 5600
+    },
+    "usd_per_30_turns": {
+      "claude-fable-5-1": "1.160250000000",
+      "claude-haiku-5-5": "0.011760000000",
+      "claude-opus-5-5": "0.466200000000",
+      "claude-sonnet-5-5": "0.233100000000"
+    }
+  },
+  "limits": [
+    "100000 input tokens on every model; count preflight before generation",
+    "Budget reserves counted input at cache-write rate plus 2048 output tokens; may stop below cap",
+    "Usage missing after a provider/transport failure is marked usage_complete=false; unreceived charges cannot be measured",
+    "H1 renderer shows selection-centered map and absent economy/order fields explicitly; no DB fallback",
+    "K=4 model decision steps, one re-ask, three consecutive host refusals, 12 commands per turn by default",
+    "B1-style trusted Python isolation, not an OS sandbox for malicious code",
+    "Runtime and H1/R3 boundary limitations remain; actual engine qualification is pending"
+  ],
+  "qualification": {
+    "actual_fog_audit": "NOT RUN",
+    "blocker": "Task requires rebuilding x64 and private DB runs but forbids new files over 1 MiB. Asked whether ignored build/run artifacts are exempt; no answer yet, no exception assumed.",
+    "pure_http": {
+      "actual_provider_spend_usd": 0,
+      "budget": {
+        "bytes": 1632,
+        "path": "stand/bench/b2-pure-budget/result.json",
+        "sha256": "f77595402025c6af527e62aab62442ed0f6c8031122b92323b4bc966f2bfa67c"
+      },
+      "canary_scan": "PASS: all files in each retained episode; value never recorded",
+      "invalid": 2,
+      "journal": {
+        "bytes": 7931,
+        "path": "stand/bench/b2-pure-fake/steps.jsonl",
+        "sha256": "b62b062a4d865e206c1fdf685331f50ccf10b9113f0a4ab8ad0a186e53aede10"
+      },
+      "rate_limit_retries": 1,
+      "refusals": 1,
+      "replay_byte_equal": true,
+      "replay_journal": {
+        "bytes": 7931,
+        "path": "stand/bench/b2-pure-replay/steps.jsonl",
+        "sha256": "b62b062a4d865e206c1fdf685331f50ccf10b9113f0a4ab8ad0a186e53aede10"
+      },
+      "result": {
+        "bytes": 1661,
+        "path": "stand/bench/b2-pure-fake/result.json",
+        "sha256": "34b2a84097ff01c36d857cade87e5976395fe15047eccc4d97c9f35f0e1e730e"
+      },
+      "scope": "synthetic runtime process, loopback HTTP server, actual isolated HTTP worker; no Rust or engine",
+      "status": "PASS",
+      "steps": 7,
+      "turns": 3
+    },
+    "python_tests": {
+      "command": "python -m unittest stand.bench.test_llm stand.bench.test_llm_native stand.bench.test_bench stand.play.test_play stand.test_choices -v",
+      "log": {
+        "bytes": 7738,
+        "path": "host/work/b2/python-tests.log",
+        "sha256": "1b8570c078c2b1c4875f8764c111827de3152c72ee310dbe8cac4a35a9256115"
+      },
+      "passed": 49,
+      "skipped": 1,
+      "status": "PASS"
+    },
+    "x64_build": "NOT RUN",
+    "x64_rust_fake_http_episode": "NOT RUN"
+  },
+  "real_models": {
+    "claude-fable-5-1": "NOT RUN: owner executes with own key",
+    "claude-haiku-5-5": "NOT RUN: owner executes with own key",
+    "claude-opus-5-5": "NOT RUN: owner executes with own key",
+    "claude-sonnet-5-5": "NOT RUN: owner executes with own key"
+  },
+  "sources": [
+    {
+      "bytes": 22295,
+      "path": "stand/bench/llm_agent.py",
+      "sha256": "0b3fe1dcb00040a5410f9df025bfe31dc784c8596e71f27d771499d3ecaf1e55"
+    },
+    {
+      "bytes": 24581,
+      "path": "stand/bench/run_episode.py",
+      "sha256": "d6ba726bbcc8815953dff57be4a63de74b6d25a6645efd27a74637255e9b9753"
+    },
+    {
+      "bytes": 1457,
+      "path": "stand/bench/compare.py",
+      "sha256": "39435cc57dc9ac217239dc8b44381327c096c541a0ceebdc07331aacfe9f07fd"
+    },
+    {
+      "bytes": 733,
+      "path": "stand/bench/models.json",
+      "sha256": "1bb96761d3228a2dc5bf69f1a1b52b3066d1edf7f3ec1b488d008fe76479996d"
+    },
+    {
+      "bytes": 20098,
+      "path": "stand/bench/test_llm.py",
+      "sha256": "a03ff7924524c7659a275ce25ed8bb12131251151a6a5156598caff029976361"
+    },
+    {
+      "bytes": 5540,
+      "path": "stand/bench/test_llm_native.py",
+      "sha256": "2b5400cab016c0eb0e334581144ab66ee80163eb82b0dcdd433a192fd22193c4"
+    },
+    {
+      "bytes": 12051,
+      "path": "stand/bench/agent.py",
+      "sha256": "6d62bc7a4c0e64295dbb7a6f25a00546fd11c4a554155526118cbf7b81d82df4"
+    },
+    {
+      "bytes": 7683,
+      "path": "stand/play/view.py",
+      "sha256": "bab42980d6a2f14d1648d9408773530748a0839b4b6cae2f85cd3706676313c6"
+    }
+  ],
+  "status": "PARTIAL",
+  "task": "B2",
+  "version": 1
+}
