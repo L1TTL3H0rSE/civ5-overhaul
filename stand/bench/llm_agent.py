@@ -216,12 +216,17 @@ def command_schema():
     from . import agent
     def param(kind):
         return {'type': 'integer'} if kind in ('integer', 'visible_enemy_player', 'visible_enemy_unit_id') else {'type': 'string'}
-    variants = [dict(type='object', properties=dict(
-            type={'const': c['type']}, unit={'type': 'integer'},
-            params=dict(type='object', properties={k: param(v) for k, v in c['params'].items()},
-                        required=sorted(c['params']), additionalProperties=False)),
-        required=['type', 'unit', 'params'], additionalProperties=False) for c in agent.COMMANDS]
-    return dict(type='object', properties=dict(command={'anyOf': variants}, why={'type': 'string'},
+    # Flat shape: one enum for the type and every parameter optional. A per-type anyOf of 15 variants made the
+    # API refuse the request ("compiled grammar is too large"); the exact parameter set is enforced locally.
+    params = {}
+    for c in agent.COMMANDS:
+        for k, v in c['params'].items():
+            params.setdefault(k, param(v))
+    command = dict(type='object', properties=dict(
+        type={'type': 'string', 'enum': [c['type'] for c in agent.COMMANDS]}, unit={'type': 'integer'},
+        params=dict(type='object', properties=params, additionalProperties=False)),
+        required=['type', 'unit', 'params'], additionalProperties=False)
+    return dict(type='object', properties=dict(command=command, why={'type': 'string'},
                 plan={'type': 'string', 'description': 'Optional note for the next step, at most 300 characters.'}),
                 required=['command', 'why'], additionalProperties=False)
 
