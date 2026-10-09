@@ -158,6 +158,13 @@ Host/VP/Rust, фикстуры и пины не менялись; перед к�
 
 ## Состояние
 
+**B2, раунд 1 живых моделей — сделан (9 октября, Fable).** Haiku 5.5 medium / Sonnet 5.5 medium / Opus 5.5 low сыграли
+10 / 9 / 25 ходов за $0.05 / $1.02 / $4.53 и все упёрлись в три отказа подряд: повышение разведчика вне поддержанного списка
+(R-H1-04) и повторные приказы после `skip` (R-H1-02). Fable 5.1 через API не запускается (решение владельца). Запуск:
+из worktree с x64-профилем `python stand/bench/run_episode.py <имя> --agent llm --model <id> --effort <уровень> --turns 30
+--max-usd <N> --env-file C:\Dev\_Personal\_Mods\civ5\.env`; ключ `CLAUDE_API_KEY` в `.env` (в `.gitignore`), replay —
+`--replay <каталог>`. Evidence `stand/evidence/b2-live-round1.json`; каталоги `host/work/b2-round1/`. Раунд 2 — после R5.
+
 - **Работа идёт вручную по мандату** (`civ5-plan.md`, «Мандат» §0–§10): Codex делает → Fable принимает → merge по
   результату. Конвейер/автослияние приостановлены; очередь пуста.
 - `main` = `origin/main` (9 октября ~02:30): слиты B1 (`901ca92`), U1 (`ef4b84a`), **V1** (`b6d9f49`), **R3** (`58cb224`).

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "date": "2026-10-09",
+  "round": 1,
+  "prompt": "v1 (system prompt sha in config of each episode)",
+  "operator": "Fable 5.1 (manual runs from the civ5-b2 worktree at main 65065be/d4c2eab)",
+  "models_decision": "owner: Fable 5.1 not run through the API",
+  "episodes": {
+    "b2-haiku-3": {
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "end_reason": "refused",
+      "detail": "three consecutive host refusals",
+      "turns_completed": 10,
+      "steps": 51,
+      "invalid": 3,
+      "refusals": 8,
+      "total_usd": "0.049248860000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 317582,
+        "cache_read_input_tokens": 8421,
+        "input_tokens": 204,
+        "output_tokens": 18893
+      },
+      "usage_complete": true,
+      "mean_latency_seconds": 8.06142,
+      "max_latency_seconds": 28.58617,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 2,
+        "own_units": 3,
+        "total_pop": 2,
+        "turn": 10
+      },
+      "observation_audit": "PASS",
+      "journal_sha256": "0106ff099948f859f3e8a5efdcd4858bf2fa44e51e451066301b52d88c55501c",
+      "system_prompt_sha256": "f1173c3c33c23c01d0e79e9e3c19d87c6a28be30665e26151439cf48b16f1011",
+      "step_statuses": {
+        "invalid": 3,
+        "ok": 40,
+        "rejected": 8
+      },
+      "refusal_reasons": {
+        "unit missing or command not applicable": 8
+      },
+      "inputs": {
+        "agent": "6d62bc7a4c0e64295dbb7a6f25a00546fd11c4a554155526118cbf7b81d82df4",
+        "controller": "d6ba726bbcc8815953dff57be4a63de74b6d25a6645efd27a74637255e9b9753",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f",
+        "llm_agent": "c6452c710eeff5d6a51f96f69abddaf76c28e0fb36f52f1104fa37d00a6538c0",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "67895e83ab9c779cade30ab37f944ce96637dd878e7002acdc30fd9ee0588720",
+        "observation_source": "c283cd15b97ffddfef8e7f451fbba50a88bd103ae34b867dc806eeb400749e27",
+        "prices": "1bb96761d3228a2dc5bf69f1a1b52b3066d1edf7f3ec1b488d008fe76479996d",
+        "renderer": "bab42980d6a2f14d1648d9408773530748a0839b4b6cae2f85cd3706676313c6",
+        "runtime_source": "60179a90292ad929be29135621d019f02e783fc7a75e9bad5e731b5fb81cef68",
+        "rust": "08ea580a2d4593085725aa8af95140272a863a5fb257d969af114953cd53b595",
+        "sqlite": "2926a35ab2092ab57a12fedc9f18ba3ac3a91560fdd57aa90561087faabb9ba8",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "last_model_response": "Skip for Warrior 1002 was also rejected, and the observation hasn't changed. I won't repeat that command. Pathfinder 1003 still has full moves, so I'll try moving it to the untried tile (3,1).\n\n{\"command\": {\"type\": \"move\", \"unit\": 1003, \"params\": {\"x\": 3, \"y\": 1}}, \"why\": \"Skip and moves for 1002 we"
+    },
+    "b2-sonnet-2": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "end_reason": "refused",
+      "detail": "three consecutive host refusals",
+      "turns_completed": 9,
+      "steps": 58,
+      "invalid": 7,
+      "refusals": 9,
+      "total_usd": "1.015845100000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 373222,
+        "cache_read_input_tokens": 9161,
+        "input_tokens": 232,
+        "output_tokens": 8141
+      },
+      "usage_complete": true,
+      "mean_latency_seconds": 9.612438,
+      "max_latency_seconds": 47.379769,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 1,
+        "own_units": 2,
+        "total_pop": 2,
+        "turn": 9
+      },
+      "observation_audit": "PASS",
+      "journal_sha256": "f21438cf3922dc75069ef7f2a5df2c2b41ce718acf1d353485d8f5cdd1e31dca",
+      "system_prompt_sha256": "f1173c3c33c23c01d0e79e9e3c19d87c6a28be30665e26151439cf48b16f1011",
+      "step_statuses": {
+        "ok": 42,
+        "invalid": 7,
+        "rejected": 9
+      },
+      "refusal_reasons": {
+        "session move requires an adjacent destination": 4,
+        "promotion not applicable to the owned unit": 4,
+        "unit missing or command not applicable": 1
+      },
+      "inputs": {
+        "agent": "6d62bc7a4c0e64295dbb7a6f25a00546fd11c4a554155526118cbf7b81d82df4",
+        "controller": "d6ba726bbcc8815953dff57be4a63de74b6d25a6645efd27a74637255e9b9753",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f",
+        "llm_agent": "c6452c710eeff5d6a51f96f69abddaf76c28e0fb36f52f1104fa37d00a6538c0",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "67895e83ab9c779cade30ab37f944ce96637dd878e7002acdc30fd9ee0588720",
+        "observation_source": "c283cd15b97ffddfef8e7f451fbba50a88bd103ae34b867dc806eeb400749e27",
+        "prices": "1bb96761d3228a2dc5bf69f1a1b52b3066d1edf7f3ec1b488d008fe76479996d",
+        "renderer": "bab42980d6a2f14d1648d9408773530748a0839b4b6cae2f85cd3706676313c6",
+        "runtime_source": "60179a90292ad929be29135621d019f02e783fc7a75e9bad5e731b5fb81cef68",
+        "rust": "08ea580a2d4593085725aa8af95140272a863a5fb257d969af114953cd53b595",
+        "sqlite": "2926a35ab2092ab57a12fedc9f18ba3ac3a91560fdd57aa90561087faabb9ba8",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "last_model_response": "{\"command\":{\"type\":\"move\",\"unit\":1003,\"params\":{\"x\":12,\"y\":5}},\"why\":\"Both promotions were rejected for the Pathfinder, so I'm moving it away from the barbarians toward Athens to see if the promotion block clears.\"}"
+    },
+    "b2-opus-2": {
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "end_reason": "refused",
+      "detail": "three consecutive host refusals",
+      "turns_completed": 25,
+      "steps": 129,
+      "invalid": 3,
+      "refusals": 13,
+      "total_usd": "4.525558400000",
+      "usage_tokens": {
+        "cache_creation_input_tokens": 839140,
+        "cache_read_input_tokens": 9172,
+        "input_tokens": 516,
+        "output_tokens": 16298
+      },
+      "usage_complete": true,
+      "mean_latency_seconds": 7.135412,
+      "max_latency_seconds": 46.764784,
+      "final_score": {
+        "cities": 1,
+        "known_techs": 3,
+        "own_units": 1,
+        "total_pop": 3,
+        "turn": 25
+      },
+      "observation_audit": "PASS",
+      "journal_sha256": "12a1a2d00b8c42fcb5e647427f6c28566fb03995427f56ce8bfb100e2152397f",
+      "system_prompt_sha256": "f1173c3c33c23c01d0e79e9e3c19d87c6a28be30665e26151439cf48b16f1011",
+      "step_statuses": {
+        "ok": 113,
+        "rejected": 13,
+        "invalid": 3
+      },
+      "refusal_reasons": {
+        "move destination not applicable": 7,
+        "session move requires an adjacent destination": 1,
+        "promotion not applicable to the owned unit": 4,
+        "unit missing or command not applicable": 1
+      },
+      "inputs": {
+        "agent": "6d62bc7a4c0e64295dbb7a6f25a00546fd11c4a554155526118cbf7b81d82df4",
+        "controller": "d6ba726bbcc8815953dff57be4a63de74b6d25a6645efd27a74637255e9b9753",
+        "db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "dll": "a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851",
+        "fixture": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host": "07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f",
+        "llm_agent": "c6452c710eeff5d6a51f96f69abddaf76c28e0fb36f52f1104fa37d00a6538c0",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "lua": "67895e83ab9c779cade30ab37f944ce96637dd878e7002acdc30fd9ee0588720",
+        "observation_source": "c283cd15b97ffddfef8e7f451fbba50a88bd103ae34b867dc806eeb400749e27",
+        "prices": "1bb96761d3228a2dc5bf69f1a1b52b3066d1edf7f3ec1b488d008fe76479996d",
+        "renderer": "bab42980d6a2f14d1648d9408773530748a0839b4b6cae2f85cd3706676313c6",
+        "runtime_source": "60179a90292ad929be29135621d019f02e783fc7a75e9bad5e731b5fb81cef68",
+        "rust": "08ea580a2d4593085725aa8af95140272a863a5fb257d969af114953cd53b595",
+        "sqlite": "2926a35ab2092ab57a12fedc9f18ba3ac3a91560fdd57aa90561087faabb9ba8",
+        "zlib": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "last_model_response": "{\"command\": {\"params\": {\"x\": 3, \"y\": 2}, \"type\": \"move\", \"unit\": 1003}, \"why\": \"Both promotions and end_turn were refused, so I'm changing state by moving the pathfinder one hex south, away from both barbarians.\"}"
+    }
+  },
+  "aborted": {
+    "b2-haiku": {
+      "reason": "api_error at step 6: transient network failure, worker did not retry (fixed in 65065be)",
+      "steps": 6,
+      "usd": "0.002289"
+    },
+    "b2-sonnet": {
+      "reason": "stuck at step 16: strict JSON parsing rejected replies with prose/tags around the object (fixed in 5f07776)",
+      "steps": 16,
+      "usd": "0.221494"
+    },
+    "b2-haiku-2": {
+      "reason": "stopped by the operator at step 7 to apply the parser fix",
+      "steps": 12,
+      "usd": "0.008642"
+    },
+    "b2-opus": {
+      "reason": "stopped by the operator at step 7 to apply the parser fix",
+      "steps": 12,
+      "usd": "0.296591"
+    }
+  },
+  "findings": [
+    "All three episodes ended by three consecutive host refusals, none by budget or turn limit.",
+    "Dead end shared by Sonnet and Opus: a Shoshone Pathfinder earned a level, blocking_type=9 (promotion) blocks end_turn, and the only supported promotions (Shock I / Drill I) are not applicable to that unit -> R-H1-04 (real legal promotion list) in R5.",
+    "Haiku dead end: it re-commanded a unit after skip; the observation still shows moves, the orders/activity state is absent -> R-H1-02 (unit orders) in R5; prompt v2 (8077719) tells the model that skip ends the unit's turn.",
+    "Models reach for multi-hex moves (session move requires an adjacent destination) and typed numeric ids as strings; the schema allowlist rejected those locally (counted as invalid), no hidden state reached the models.",
+    "Cost per turn (prompt v1, K=4 history): Haiku ~$0.005, Sonnet ~$0.11, Opus low ~$0.18; latency 7-10 s per step (two HTTP calls per step: count_tokens + messages).",
+    "Round 2 (prompt v2) is scheduled after R5 merges, so the promotion/orders dead ends are gone before spending again."
+  ]
+}
