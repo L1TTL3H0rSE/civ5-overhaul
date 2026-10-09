@@ -25,10 +25,14 @@ end
 -- Apply once at the first normal player turn after the scripted capital founding.
 local prepared = false
 GameEvents.PlayerDoTurn.Add(function(player)
+    if player == 0 and Game.GetGameTurn() == 2 then
+        Players[0]:GetCapitalCity():ClearOrderQueue()
+        assert(Players[0]:GetUnhappinessFromCitizenNeeds() > 0, "B4 VP unhappy citizens missing")
+        assert(Players[0]:IsEmpireUnhappy(), "B4 empire is not unhappy")
+    end
     if prepared or player ~= 0 or Game.GetGameTurn() ~= 1 then return end
     prepared = true
     local city = assert(Players[0]:GetCapitalCity(), "B4 capital missing")
-    city:ClearOrderQueue()
     city:SetPopulation(30, true)
     Teams[0]:SetHasTech(GameInfoTypes.TECH_POTTERY, true, 0, false, false)
 end)

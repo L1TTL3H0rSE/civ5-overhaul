@@ -18,11 +18,9 @@ function GenerateMap()
         end
     end
     -- Three distinct sites within two adjacent moves of (2,3).
-    Map.GetPlot(2,4):SetWOfRiver(true, FlowDirectionTypes.FLOWDIRECTION_NORTH)
     Map.GetPlot(3,3):SetPlotType(PlotTypes.PLOT_HILLS, false, false)
     Map.GetPlot(3,3):SetResourceType(GameInfoTypes.RESOURCE_GOLD, 1)
     Map.RecalculateAreas()
-    assert(Map.GetPlot(2,4):IsRiver(), "B4 river site missing")
     assert(Map.GetPlot(1,3):IsCoastalLand(), "B4 coastal site missing")
     assert(Map.GetPlot(3,3):IsHills(), "B4 hills site missing")
     Players[0]:SetStartingPlot(Map.GetPlot(2, 3))

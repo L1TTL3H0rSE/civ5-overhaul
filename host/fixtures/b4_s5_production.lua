@@ -29,7 +29,7 @@ GameEvents.PlayerDoTurn.Add(function(player)
     prepared = true
     local city = assert(Players[0]:GetCapitalCity(), "B4 capital missing")
     city:ClearOrderQueue()
-    city:SetPopulation(3, true)
+    city:SetPopulation(4, true)
     city:SetNumRealBuilding(GameInfoTypes.BUILDING_MONUMENT, 1)
     Teams[0]:SetHasTech(GameInfoTypes.TECH_POTTERY, true, 0, false, false)
 end)

@@ -1,0 +1,31 @@
+Turn 1 | player 0 | alive | commands ready
+Map around (2, 3); > selection, each cell = T P F R I O U C
+         0         1         2         3         4         5     
+  6  ????????  00......  00......  00......  ????????  ???????? 
+  5   11......  00......  00......  00......  ????????  ???????? 
+  4  11......  00......  00....U.  00......  00......  ???????? 
+  3   11......  00...... >00....U.  02.0....  ????????  ???????? 
+  2  11......  00......  00....U.  00......  00......  ???????? 
+  1   11......  00......  00......  00......  ????????  ???????? 
+  0  ????????  11......  11......  11......  ????????  ???????? 
+Legend: ? unknown; ~ fog/current unavailable; . none; U/u own/foreign unit; B both; C/c own/foreign city.
+terrain: 0=ID 0 [TERRAIN_GRASS], 1=ID 5 [TERRAIN_COAST]
+plot: 0=ID 2 [land], 1=ID 3 [ocean], 2=ID 1 [hills]
+resource: 0=ID 15 [RESOURCE_GOLD]
+Selected plot (observed IDs): {'x': 2, 'y': 3, 'visible': True, 'owner': -1, 'improvement': -1, 'route': -1, 'current': {'plot_type': 2, 'terrain': 0, 'feature': -1, 'resource': -1, 'improvement_pillaged': False, 'route_pillaged': False, 'symbols': {'terrain': 'TERRAIN_GRASS', 'feature': None, 'resource': None, 'improvement': None}}}
+Own units (moves in 1/60 points):
+ > 1001 UNIT_SETTLER [UNIT_SETTLER] (2,3) moves=120/60 HP=100/100 level=1 promote=no orders=awake needs_order=yes
+   1002 UNIT_WARRIOR [UNIT_WARRIOR] (2,4) moves=120/60 HP=100/100 level=1 promote=no orders=hold(skip) needs_order=no
+   1003 UNIT_SHOSHONE_PATHFINDER [UNIT_SHOSHONE_PATHFINDER] (2,2) moves=180/60 HP=100/100 level=1 promote=no orders=hold(skip) needs_order=no
+Own cities:
+Economy: culture=0 next policy=50 free=0; gold=0 gross income=0 expenses=0 net=0 global happiness=7 global unhappiness=0 VP happiness ratio=50% (unhappy below 50%)
+Research: none [-] idle
+Known techs: TECH_AGRICULTURE
+Owned policies: 
+Mandatory: end_turn blocking_type=3
+research choices: (none)
+policy choices: (none)
+promotion choices: (none)
+Met players: 63 team=63 WAR
+Visible foreign units: none
+Visible foreign cities: none

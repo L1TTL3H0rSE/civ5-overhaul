@@ -1,0 +1,205 @@
+{
+  "fixture_sha256": "aeb61f6eefb18f6fc4df6a4b3cadbd20961706391ae55dce716773481e1cd33f",
+  "hashes": {
+    "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+    "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+    "state.c5rt": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+  },
+  "name": "s1_settler",
+  "probe_load": {
+    "observation_sha256": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+    "prompt_version": "b3-v3",
+    "rendered_sha256": "fdac127136f8dcdfbfaa92a50549afee022e539ecc43723783d2f386f88c661d",
+    "source": {
+      "environment": "state-load/environment.json",
+      "kind": "save_v1",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\checkpoint.c5rt",
+      "sha256": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+    },
+    "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+  },
+  "profile": {
+    "db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "size": 7582720
+    },
+    "dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+      "sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+      "size": 17259520
+    },
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\civ5host64.exe",
+      "sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
+      "size": 951296
+    },
+    "r1_lua.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_lua.dll",
+      "sha256": "178abe2a9ad2eb1abdc843a70bf334f8e8e0b25d8bcca0b2aa07c43212cfde98",
+      "size": 126464
+    },
+    "r1_sqlite.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_sqlite.dll",
+      "sha256": "ae7818ae018096d64b74aadcb665dc39f4574356f86b27e58709545c311671b0",
+      "size": 477184
+    },
+    "runtime": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\runtime\\target\\debug\\civ5-runtime.exe",
+      "sha256": "dbe1e2061d7bed2d3a914f676a29670d4416afdb48e89bd834fe2fcb61778e29",
+      "size": 27446723
+    },
+    "text": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\localization.db",
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "size": 53306368
+    },
+    "zlib1.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\zlib1.dll",
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+      "size": 120814
+    }
+  },
+  "recipe": {
+    "commands": [
+      {
+        "command": {
+          "params": {},
+          "type": "skip",
+          "unit": 1002
+        },
+        "turn": 0
+      },
+      {
+        "command": {
+          "params": {},
+          "type": "skip",
+          "unit": 1003
+        },
+        "turn": 0
+      },
+      {
+        "command": {
+          "params": {},
+          "type": "skip",
+          "unit": 1001
+        },
+        "turn": 0
+      },
+      {
+        "command": {
+          "params": {},
+          "type": "end_turn",
+          "unit": -1
+        },
+        "turn": 0
+      },
+      {
+        "command": {
+          "params": {},
+          "type": "skip",
+          "unit": 1002
+        },
+        "turn": 1
+      },
+      {
+        "command": {
+          "params": {},
+          "type": "skip",
+          "unit": 1003
+        },
+        "turn": 1
+      }
+    ],
+    "decision": {
+      "kind": "unit",
+      "unit": 1001
+    },
+    "fixture": "host/fixtures/b4_s1_settler.lua"
+  },
+  "render_refresh": {
+    "method": "Pure final B3 renderer on the unchanged audited observation; native load evidence retained.",
+    "prior_rendered_sha256": "fdac127136f8dcdfbfaa92a50549afee022e539ecc43723783d2f386f88c661d",
+    "rendered_sha256": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+    "source": "stand/play/view.py",
+    "source_sha256": "8406c5d9a228206c9adcdd7a5b46f96be983c14e82a4330df4744f53bff2439f"
+  },
+  "repeatability": {
+    "first": {
+      "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+      "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+      "state.c5rt": "68ec2295a4a157162702da1d6a90f506dba121930e4919fdcc34c88318a02e48"
+    },
+    "same_bytes": {
+      "meta.json": false,
+      "observation.json": true,
+      "rendered.txt": true,
+      "state.c5rt": false
+    },
+    "second": {
+      "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+      "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+      "state.c5rt": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+    },
+    "status": "FAIL"
+  },
+  "save_v1": {
+    "fields": {
+      "checkpoint": "final",
+      "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\commands.jsonl",
+      "commands_sha256": "ff77b7463ac58d4da3ea3f35200697f6c9f22fc8ca0a4cfe1ba09a0361e340f8",
+      "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+      "dll_sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+      "fixture_sha256": "aeb61f6eefb18f6fc4df6a4b3cadbd20961706391ae55dce716773481e1cd33f",
+      "host_sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
+      "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+      "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rules": "VP-5.4.6-43;dll-sha256=6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+      "runtime_sha256": "a3b8cc18ba5242fc3b6a5896217755176217d4a04dcf0efc167a6c8dfd2f86b0",
+      "runtime_version": "civ5-x64-save-v1",
+      "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+    },
+    "numbers": [
+      1,
+      0,
+      12555,
+      11757192,
+      146721
+    ]
+  },
+  "single_decision": {
+    "mandatory": {
+      "blocking_type": 3,
+      "policy": false,
+      "production": [],
+      "research": false
+    },
+    "mandatory_text": [
+      "end_turn blocking_type=3"
+    ],
+    "needs_order": [
+      1001
+    ],
+    "promotion_choices": [],
+    "promotion_ready": [],
+    "status": "PASS"
+  },
+  "sizes": {
+    "observation.json": 16586,
+    "rendered.txt": 2060,
+    "state.c5rt": 147906
+  },
+  "sources": {
+    "stand/bench/agent.py": "ca8038bb70597e6c1e6639a9331921af40550fe61f4550524da62d37a4fca3bf",
+    "stand/bench/llm_agent.py": "ad520ebabf3000853d87c3c254d738e6c6dba12dcdd46e478df3c9dbbe0a0591",
+    "stand/bench/make_states.py": "180f8b54a3ece222cdfba0d699a2e043fab4fe0a39d8ddc846a819809685a4ec",
+    "stand/bench/probe.py": "e6f982946b80c77d32b64e63e78b656717f71dd78c286ff2aa025ca1e9f5557b",
+    "stand/bench/run_episode.py": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+    "stand/play/commands.py": "225a48bf8629186816cfe73172025e8c02cecfc2be004accc3a1e29e099baf9d",
+    "stand/play/play.py": "9bae32d46361b7ff543db85a1400cd6c4124143bd0cb1d56036884a50428eda6",
+    "stand/play/view.py": "216bfc92433a729c84cc983c8c605f30aebb2c381e33e1fb156a64c43b31f5b8",
+    "stand/run.py": "38b2cbd3aa43fa25281341d63de382c4d608ae68da4754e346ec6fe4414c13f9"
+  },
+  "validation_source_sha256": "65f9f71c21a625923734f0683000147fa923817c9fb1e953d51d84809e33240a",
+  "version": 1
+}

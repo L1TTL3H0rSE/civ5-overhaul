@@ -22,19 +22,23 @@ function GenerateMap()
     Players[1]:SetStartingPlot(Map.GetPlot(12, 6))
 end
 
--- Apply once at the first normal player turn after the scripted capital founding.
+-- Initialize injury before the first observation; later damage requires real combat evidence.
 local prepared = false
-GameEvents.PlayerDoTurn.Add(function(player)
-    if prepared or player ~= 0 or Game.GetGameTurn() ~= 1 then return end
+GameEvents.UnitSetXY.Add(function(player, unitID)
+    if prepared or player ~= 0 then return end
+    local scout = Players[0]:GetUnitByID(unitID)
+    if not scout or scout:GetUnitType() ~= GameInfoTypes.UNIT_SHOSHONE_PATHFINDER then return end
     prepared = true
-    local scout
-    for unit in Players[0]:Units() do
-        if unit:GetUnitType() == GameInfoTypes.UNIT_SHOSHONE_PATHFINDER then scout = unit end
-    end
-    assert(scout, "B4 pathfinder missing")
     scout:SetXY(5,3)
     scout:SetDamage(40)
     assert(not scout:IsPromotionReady(), "B4 unexpected promotion")
+end)
+
+-- Introduce the opponent after the preparation turn so it has not attacked yet.
+local spawned = false
+GameEvents.PlayerDoTurn.Add(function(player)
+    if spawned or player ~= 0 or Game.GetGameTurn() ~= 1 then return end
+    spawned = true
     local barbarian = Players[63]:InitUnit(GameInfoTypes.UNIT_BARBARIAN_WARRIOR,6,3)
     assert(barbarian, "B4 barbarian creation failed")
     barbarian:SetDamage(80)

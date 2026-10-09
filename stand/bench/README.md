@@ -22,29 +22,32 @@ and budgets remain unchanged. Budget exhaustion during a pending dialog is not
 a clean-save path and remains a limitation of the bounded bench runner.
 ## B4 states
 
-**BLOCKED (9 October 2026): native library NOT RUN.** This branch's x64 build has two
-`GameplayEraChanged` definitions in `host.cpp` (lines 622/641). B4 may not edit that file;
-R-B4-01 requests preserving both era journals in one implementation. The R5 copy option
-cannot be used because its sources differ. No model calls or game/x86 runs were made.
+**PARTIAL, iteration 2 (9 October 2026).** The merged R6 build fix is verified by a full
+branch x64 rebuild (173 VP TUs) and offline Rust build. Ten real v1 states now have B3 v2
+reload/audit and single-decision PASS: seven designed states, M2 research at turn 20, and
+two owner saves. Seven pairs are byte-identical; S1/S6/M2 have native team-3 differences
+despite identical observations/rendering. The second settler is reached only at turn 44,
+outside the required 20–40, so its candidate remains ignored and the full library gate FAILS.
 
-[State recipes and status](states/README.md), [`make_states.py`](make_states.py), and
-[`b4-states.json`](../evidence/b4-states.json) record construction, input hashes, limits and
-qualification. The generator uses real guarded x64 sessions, the independent audit and the
-exact B3 frozen-save loading function, then checks one required decision and compares two
-fresh generations byte for byte. Unit decisions require exactly one `needs_order=yes`;
-research/production/policy decisions require zero. Competing promotions and mandatory
-choices refuse publication. B1 decisions/allowlists and runtime guards remain unchanged.
+[State table, hashes and reproduction](states/README.md), [`make_states.py`](make_states.py),
+and [evidence](../evidence/b4-states.json) separate execution, decision isolation and repeatability.
+The generator uses real guarded sessions and B3's exact frozen-save loader; unit states need
+one `needs_order=yes`, other states zero. Competing choices refuse publication. All four
+artifacts are compared on the second run; no save-byte normalization or guard change.
 
-Eight designed fixtures are new files; the pinned originals are untouched. S5 is explicitly
-skipped: the pinned VP rule requires population 4 to train a settler, contradicting pop 3
-with settler among legal choices. Four owner saves were copied and SHA256-verified; loading
-them remains NOT RUN behind the build blocker. Event blocker 26 has not been measured here.
+Owner decisions: S1 uses observed coast/hills/resources/terrain, with river gap R-B4-02;
+S4 skipped; S5 uses VP population 4 and retains settler. The renderer exposes visible plot
+types/symbols and labels the VP happiness percentage. Four copied owner saves were attempted:
+0030/0042 load and qualify; 0047 refuses `Read.short_read [39866909,4,1]` before observation;
+astra loads/audits but has zero pending decisions. No loaded save required `event_choice`:
+R6 is merged, but B4's event-26 path is NOT EXERCISED.
 
-After resolving R-B4-01, run `python stand/bench/make_states.py` and
-`python stand/bench/make_states.py --owner-saves`, then
-`python -m unittest stand.bench.test_states -v`. These commands make no model calls.
-A future separately authorized probe must pass `--state states/<name>/state.c5rt` and the
-matching x64 host; a directory means episode+step in B3. No qualified state is published yet.
+Focused tests: 41 PASS. Full `python -m unittest stand.bench.test_states -v`: four failure
+records for M1 coverage and the three native repeats. Existing output/work directories are
+refused; see the state README before running `make_states.py` or `--owner-saves` again.
+Future separately authorized probes pass `--state states/<name>/state.c5rt` and a matching
+x64 host, not a library directory. No model calls, game/x86 runs, host/build/runtime/B1 edits,
+original-fixture changes, push or merge.
 
 The existing deterministic B1 agent now uses `civ5-runtime session --interactive` with
 `--observe-players 0,1 --observation-version 2`. The caller submits one command only after the

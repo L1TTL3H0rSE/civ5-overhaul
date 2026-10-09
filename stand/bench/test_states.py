@@ -1,7 +1,11 @@
 """B4 single-decision regression checks. Pure tests; never invokes a model or engine."""
 import copy
+import io
 from pathlib import Path
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 from stand.bench import make_states as states, llm_agent
 from stand.play.test_play import observation
@@ -25,6 +29,53 @@ def isolated():
 
 
 class SingleDecisionTests(unittest.TestCase):
+    def test_midgame_turn_44_is_not_accepted_as_turn_20_to_40(self):
+        obs = isolated()
+        obs['turn'] = 44
+        with self.assertRaises(AssertionError):
+            states.check_design('m1_second_settler', obs)
+
+    def test_attempted_owner_load_refusal_is_not_not_run(self):
+        source = dict(copy='unused-copy.Civ5Save', sha256='same')
+        with tempfile.TemporaryDirectory() as tmp, patch.object(states, 'WORK', Path(tmp)), \
+                patch.object(states, 'read', return_value=[source]), \
+                patch.object(states, 'digest', return_value='same'), \
+                patch.object(states, 'play_session', side_effect=ValueError('native load refused')), \
+                redirect_stdout(io.StringIO()):
+            row = states.owner_saves(None)[0]
+        self.assertEqual((row['load'], row['audit']), ('REFUSED', 'NOT RUN'))
+        self.assertIn('native load refused', row['blocker'])
+
+    def test_vp_unhappiness_uses_citizen_ratio_not_vanilla_counter(self):
+        obs = isolated()
+        obs['own']['cities'] = observation('city')['own']['cities']
+        obs['own']['details']['economy'].update(unhappiness=0, excess_happiness=15)
+        states.check_design('s6_unhappiness', obs)
+        for ratio in (50, 100):
+            obs['own']['details']['economy']['excess_happiness'] = ratio
+            with self.assertRaises(AssertionError):
+                states.check_design('s6_unhappiness', obs)
+
+    def test_visible_site_symbols_and_hills_reach_the_renderer(self):
+        obs = isolated()
+        plot = obs['plots'][0]['current']
+        plot.update(plot_type=1, resource=7)
+        plot['symbols'].update(resource='RESOURCE_GOLD')
+        obs['own']['details']['economy']['excess_happiness'] = 15
+        before = copy.deepcopy(obs)
+        rendered = llm_agent.render_observation(obs)
+        for label in ('[hills]', '[TERRAIN_GRASS]', '[RESOURCE_GOLD]', 'VP happiness ratio=15% (unhappy below 50%)'):
+            self.assertIn(label, rendered)
+        self.assertEqual(obs, before)
+
+    def test_event_choices_cannot_hide_behind_unit_blocker(self):
+        obs = isolated()
+        event = dict(id=1, type='PLAYER_EVENT_TEST', description_key=None, description=None,
+                     help_key=None, help=None, options=[])
+        obs['choices']['events'] = [event]
+        with self.assertRaisesRegex(ValueError, 'competing event'):
+            states.single_decision(obs, dict(kind='unit', unit=1001))
+
     def test_held_units_with_moves_do_not_compete(self):
         obs = isolated()
         before = copy.deepcopy(obs)
@@ -104,9 +155,17 @@ class SingleDecisionTests(unittest.TestCase):
 
 
 class LibraryTests(unittest.TestCase):
+    def test_recipe_coverage(self):
+        recipes = states.read(states.LIBRARY / 'recipes.json')
+        self.assertTrue({'m1_second_settler', 'm2_research'} <= recipes.keys())
+        for name, recipe in recipes.items():
+            if not recipe.get('skip'):
+                self.assertTrue((states.LIBRARY / name / 'meta.json').is_file(), name)
+
     def test_every_published_state(self):
         files = sorted(states.LIBRARY.glob('*/meta.json'))
         self.assertTrue(files, 'no native states published; library qualification is NOT RUN')
+        recipes = states.read(states.LIBRARY / 'recipes.json')
         for meta_path in files:
             with self.subTest(state=meta_path.parent.name):
                 meta = states.read(meta_path)
@@ -114,6 +173,9 @@ class LibraryTests(unittest.TestCase):
                 check = states.single_decision(obs, meta['recipe']['decision'])
                 self.assertEqual(check, meta['single_decision'])
                 states.check_design(meta['name'], obs)
+                if meta['name'] in recipes:
+                    self.assertEqual(meta['recipe'], recipes[meta['name']])
+                    self.assertEqual(meta['fixture_sha256'], states.digest(states.ROOT / meta['recipe']['fixture']))
                 for filename in states.FILES:
                     artifact = meta_path.parent / filename
                     if filename in meta.get('oversize', {}):
@@ -126,6 +188,13 @@ class LibraryTests(unittest.TestCase):
                 save = meta_path.parent / 'state.c5rt'
                 if save.exists():
                     self.assertEqual(save.read_bytes()[:12], b'C5RTSAVE\x01\x00\x00\x00')
+
+    def test_regeneration_bytes_separately_from_single_decision(self):
+        files = sorted(states.LIBRARY.glob('*/meta.json'))
+        self.assertTrue(files, 'no native regeneration measured')
+        for path in files:
+            with self.subTest(state=path.parent.name):
+                self.assertEqual(states.read(path)['repeatability']['status'], 'PASS')
 
 
 if __name__ == '__main__':

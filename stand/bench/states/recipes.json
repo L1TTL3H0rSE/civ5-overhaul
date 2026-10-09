@@ -20,6 +20,38 @@
           "unit": 1003,
           "params": {}
         }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1001,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
       }
     ],
     "fixture": "host/fixtures/b4_s1_settler.lua"
@@ -62,6 +94,30 @@
       },
       {
         "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 0,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
         "command": {
           "type": "skip",
           "unit": 1002,
@@ -219,7 +275,8 @@
         }
       }
     ],
-    "fixture": "host/fixtures/b4_s4_worker.lua"
+    "fixture": "host/fixtures/b4_s4_worker.lua",
+    "skip": "Owner-approved skip: no farm/mine/pasture build action in the B1/model allowlist (R-B4-03)."
   },
   "s5_production": {
     "decision": {
@@ -314,8 +371,7 @@
         }
       }
     ],
-    "fixture": "host/fixtures/b4_s5_production.lua",
-    "skip": "VP CITY_MIN_SIZE_FOR_SETTLERS=4; CvCity::canTrain rejects UNIT_SETTLER at requested population 3. No DB/rule change permitted."
+    "fixture": "host/fixtures/b4_s5_production.lua"
   },
   "s6_unhappiness": {
     "decision": {
@@ -397,6 +453,30 @@
       },
       {
         "turn": 1,
+        "command": {
+          "type": "skip",
+          "unit": 1003,
+          "params": {}
+        }
+      },
+      {
+        "turn": 1,
+        "command": {
+          "type": "end_turn",
+          "unit": -1,
+          "params": {}
+        }
+      },
+      {
+        "turn": 2,
+        "command": {
+          "type": "skip",
+          "unit": 1002,
+          "params": {}
+        }
+      },
+      {
+        "turn": 2,
         "command": {
           "type": "skip",
           "unit": 1003,
@@ -686,5 +766,254 @@
       "skip",
       "save"
     ]
+  },
+  "m1_second_settler": {
+    "fixture": "host/fixtures/tiny_map.lua",
+    "decision": {
+      "kind": "unit",
+      "unit_type": "UNIT_SETTLER"
+    },
+    "stdin": [
+      "select 1001",
+      "found",
+      "research TECH_POTTERY",
+      "production 1007 BUILDING_MONUMENT",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "research TECH_MINING",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "production 1007 BUILDING_GRANARY",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "research TECH_ANIMAL_HUSBANDRY",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "policy POLICY_BRANCH_TRADITION",
+      "production 1007 UNIT_SETTLER",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "research TECH_THE_WHEEL",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "research TECH_TRAPPING",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "policy POLICY_ARISTOCRACY",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "end_turn",
+      "research TECH_ARCHERY",
+      "production 1007 BUILDING_GRANARY",
+      "select 1002",
+      "skip",
+      "select 1003",
+      "skip",
+      "save"
+    ],
+    "note": "Candidate reaches turn 44, outside the required 20-40 range. Generation deliberately refuses publication at check_design; see README."
   }
 }
