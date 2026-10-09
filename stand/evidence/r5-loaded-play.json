@@ -73,24 +73,7 @@
   },
   "owner_acceptance": "NOT_CHECKED",
   "downloads": [],
-  "blocker": {
-    "source": "User task hard constraint: new files > 1 MiB are forbidden",
-    "clarification": "Pending: whether required ignored build/run artifacts are exempt; no answer received",
-    "required_local_artifacts": [
-      {
-        "path": "C:/Dev/_Personal/_Mods/civ5-r1/host/out/x64-final-trace/CvGameCore_Expansion2.dll",
-        "bytes": 17255936
-      },
-      {
-        "path": "C:/Dev/_Personal/_Mods/civ5/host/work/modded.db",
-        "bytes": 7582720
-      },
-      {
-        "path": "C:/Dev/_Personal/_Mods/civ5/host/work/localization.db",
-        "bytes": 53306368
-      }
-    ]
-  },
+  "blocker": null,
   "inputs": {
     "austria": {
       "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261007-162151-load-1\\AutoSave_Initial_0000 BC-4000.Civ5Save",
@@ -124,9 +107,9 @@
       "output_bytes": 0,
       "prior_attempt": "-o NUL failed during final rename with Windows error 17; corrected to a zero-byte binary-crate metadata file"
     },
-    "native_build": "NOT RUN",
-    "rust_tests": "NOT RUN",
-    "stand_test_real": "NOT RUN",
+    "native_build": "PASS",
+    "rust_tests": "PASS: 83 executed checks",
+    "stand_test_real": "RUNNING; x64 historical-profile attempt FAIL, pinned x86 waiting/running",
     "original_load_audit": "NOT RUN",
     "v1_save_reload_audit": "NOT RUN",
     "loaded_b1_30_turns_two_processes": "NOT RUN",
@@ -177,5 +160,190 @@
     "protected_paths": "UNCHANGED",
     "independent_review": false,
     "new_tracked_files_under_1_mib": true
+  },
+  "iteration2": {
+    "started_utc": "2026-10-09T09:58:44Z",
+    "deadline_utc": "2026-10-09T13:58:44Z",
+    "size_limit": "Applies only to Git additions; ignored build/run artifacts explicitly authorized.",
+    "step1": {
+      "status": "PARTIAL: historical real tests still running or waiting on the process gate",
+      "build": {
+        "status": "PASS",
+        "command": "python host/build_x64.py --vp C:/Dev/_Personal/_Mods/civ5-vp-x64 --jobs 2",
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\build-initial.log",
+          "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098",
+          "bytes": 314
+        },
+        "recipe": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64\\build.json",
+          "sha256": "5948be9250bef85796057b0cb298305cd92bbbf58159b1af016550ac98bb2d3a",
+          "bytes": 468927
+        },
+        "downloads": [],
+        "lua_archive": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r1\\lua-5.1.5.tar.gz",
+          "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333",
+          "bytes": 221213
+        },
+        "host_fix": "CanStartMission Lua parameter 6 uses luaL_optint; send 0 instead of false.",
+        "fixed_profile": [
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\civ5host64.exe",
+            "sha256": "099ce7affb4686f260350466b9780a26cf5bb2e35197793a5b732412eb562723",
+            "bytes": 761856
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\CvGameCore_Expansion2.dll",
+            "sha256": "d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+            "bytes": 17253888
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\r1_lua.dll",
+            "sha256": "d3ed6740aa8cb8875b43b71ec41dec2436ca5a1915d9bcf3d3e4b1931ea234fb",
+            "bytes": 126464
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\r1_sqlite.dll",
+            "sha256": "d6cc82f55a8f63d4b202ad379cbe3a1d44c79335c0aaae9f12b8bc3d38de6ace",
+            "bytes": 477184
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\zlib1.dll",
+            "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+            "bytes": 120814
+          }
+        ],
+        "relink": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\relink.json",
+          "sha256": "601ffd7078be25f552eae53dc7c3edbca489ef358f50a875f4d85786645af024",
+          "bytes": 2576
+        }
+      },
+      "rust": {
+        "status": "PASS",
+        "count": 83,
+        "note": "Executed seven runtime/tests Python suites against the branch-built Rust executable. cargo test itself has zero tests.",
+        "binary": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "sha256": "7abe59acdc7f940df362bca315c8f99c7461fd90e6937cd5cea3ed77d1cd00e3",
+          "bytes": 24713081
+        },
+        "logs": [
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_display_observation-initial.log",
+            "sha256": "f8b18479a6bcf53f759d545e4b5d87a030029a4fee8eb368aeb00a8c93b5e0e9",
+            "bytes": 105
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_interactive-initial.log",
+            "sha256": "2afda571ba6d1dec7fb80b77c7560f988da0b093edf1ccc1865d29b739b69f20",
+            "bytes": 112
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_loaded_observation-initial.log",
+            "sha256": "bca34f072fea5fa36ec529defae25a7e55c8a965202b67b8959603d940bd09d6",
+            "bytes": 103
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_observation_v2-initial.log",
+            "sha256": "fead259c6978af596a5ad6882aca5f67e533597f18aa1bc66501983c2ada4f63",
+            "bytes": 108
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_observation-initial.log",
+            "sha256": "04043fa68b7b490ba1d29af8363138052b4068e1f9a1d35b75633c0f827322fb",
+            "bytes": 115
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_session-initial.log",
+            "sha256": "9e2fa977c2737106107aa0cd363fbb0d596655083f55ce2fa497c1120df75588",
+            "bytes": 6902
+          },
+          {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\test_state_guard-initial.log",
+            "sha256": "00249a97271102216029d07c588e9be501744cd9ccb448446b63529986f3bb1a",
+            "bytes": 1129
+          }
+        ]
+      },
+      "python": {
+        "status": "PASS",
+        "collected": 117,
+        "passed": 85,
+        "skipped_opt_in": 32,
+        "log": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\python-initial.log",
+          "sha256": "33066757c3443f62cb7750291ffb150ebfe8e21c805975815d3b4f09de0dfadb",
+          "bytes": 37538
+        }
+      },
+      "fixed_move": {
+        "status": "PASS",
+        "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\stand\\runs\\test-session-r5-fixed-move\\actions.txt",
+          "--observe-players",
+          "0,1",
+          "--seed",
+          "12345"
+        ],
+        "exit": 0,
+        "pin_problems": [],
+        "audit_problems": [],
+        "inputs": {
+          "host": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\civ5host64.exe",
+            "sha256": "099ce7affb4686f260350466b9780a26cf5bb2e35197793a5b732412eb562723",
+            "size": 761856,
+            "mtime_utc": "2026-10-09T10:09:49.085884+00:00"
+          },
+          "dll": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\out\\x64-step1\\CvGameCore_Expansion2.dll",
+            "sha256": "d98a48b0d40ddbbce396dd6d258c794a97208611616d1261efbb7da7799afd69",
+            "size": 17253888,
+            "mtime_utc": "2026-10-09T10:09:28.105982+00:00"
+          },
+          "db_source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\modded.db",
+            "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "size": 7582720,
+            "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+          },
+          "text_source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\localization.db",
+            "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "size": 53306368,
+            "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+          }
+        },
+        "expected_profile": "23fb48dd8054bfb7107fa3163c86124f9a315f907f6b56c3e25c63cea791b4c7"
+      },
+      "stand_test_real": {
+        "status": "RUNNING",
+        "x64_attempt": "FAIL: pre-fix move; historical x86 DLL identity differs; a 120-second session timeout. No assertions/pins changed.",
+        "x64_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-initial.log",
+        "x86": "Branch x86 host rebuilt. Unmodified assertions on four original scenarios/pinned DLLs, gated serial execution; waits for foreign runtime/host processes.",
+        "x86_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-x86.log"
+      }
+    }
   }
 }

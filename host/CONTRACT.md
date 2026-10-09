@@ -176,7 +176,7 @@ checkpoint. Other well-framed next requests can be rejected without closing the 
 does not silently execute a partial route. R-H1-05 uses
 `ICvUnit1::CanMoveInto(plot, MOVEFLAG_DESTINATION)` (the
 old default flag 0 tested passage and omitted destination stacking) plus the actual
-`Unit:CanStartMission(MISSION_MOVE_TO,x,y,nil,false)` check before dispatch. Failed preflight
+`Unit:CanStartMission(MISSION_MOVE_TO,x,y,nil,0)` check before dispatch (the Lua binding takes an integer). Failed preflight
 returns the normal structured `rejected` acknowledgment; the exact post-mission position/moves
 effect guard is retained. The H1 reproduction is unit 1003 -> (3,3), then unit 1002 -> (3,3).
 Its real regression additionally requires a subsequent skip, audited unchanged refusal and a v1 save.

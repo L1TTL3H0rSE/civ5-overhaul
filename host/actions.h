@@ -214,7 +214,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
             int canStart = -1;
             std::string lu = lp + ":GetUnitByID(" + num(a.unit) + ")";
             if (!readOnlyScalar(engine.script.state(), lu + ":CanStartMission(" + num(infoType(ctx, "MISSION_MOVE_TO"))
-                + "," + num(a.x) + "," + num(a.y) + ",nil,false)", canStart) || canStart != 1) {
+                + "," + num(a.x) + "," + num(a.y) + ",nil,0)", canStart) || canStart != 1) {
                 to->Destroy(); err = "move mission not applicable to the owned unit"; return false;
             }
             // P2 accepts one adjacent step, not a partially executed multi-turn route.
