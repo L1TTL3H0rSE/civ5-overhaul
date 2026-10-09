@@ -22,5 +22,15 @@
     "after": "0c754d9f358adfafbea0ff5370b1e91a5b243451f050be37e5cb8588cfbf850b",
     "patch": "mods/patches/Gedemon's YnAEMP v25/LUA/YnaemInGame.lua.patch",
     "backup": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\LUA\\YnaemInGame.lua.bak"
+  },
+  {
+    "path": "MODS/(1) Community Patch/CvGameCore_Expansion2.dll",
+    "installed": "07c7374c43cc7d81d8651190901b290d730f87f54671c577c5173424e29a7fde",
+    "previous": "23fb48dd8054bfb7 (our clang build of VP 5.4.6 without patches) -> CvGameCore_Expansion2.dll.bak-23fb48dd",
+    "original": "65b26615d1138ce4 (official VP 5.4.6 DLL) -> CvGameCore_Expansion2.dll.bak",
+    "source": "civ5-v2/host/out/v2 (V1 ten state fixes + plot-init + team-flag tails + trait yield caches), x86, 43 civs",
+    "installed_at": "2026-10-09",
+    "installed_by": "Fable on the owner's word",
+    "game_closed": true
   }
 ]
