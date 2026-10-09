@@ -1,3 +1,76 @@
+# V2: x86 V1 + R2 state-fix candidate — DONE (2026-10-09)
+
+The install candidate is built and verified; nothing was installed or launched in the original game.
+Path: `C:/Dev/_Personal/_Mods/civ5-v2/host/out/v2/CvGameCore_Expansion2.dll`.
+I386, 16,983,552 bytes; SHA256 `07c7374c43cc7d81d8651190901b290d730f87f54671c577c5173424e29a7fde`.
+
+| Check | Result |
+|---|---|
+| V1 LLVM19 Release/43-civ build, four compile/LTO jobs | PASS |
+| Four shared patches against clean VP 5.4.6; source equality including new headers | PASS |
+| Eight-patch x64 composition | PASS apply-check; x64 rebuild NOT RUN |
+| Unchanged historical `stand.test_real` | PASS, 2 methods, no skips, 62 processes |
+| V2 candidate: eight scenarios × three batch + three Rust | PASS, 48 processes |
+| V2 candidate: full versus final-only diagnostics | PASS, 14 processes |
+| V1 raw repeatability | PASS map/support/players in every candidate triple; no stock exception |
+| Austria on V2, both transports | PASS, 6 processes; nine PATHS, journals, required original projection |
+| Austria tail probe | PASS, 3 additional fresh x86 processes, all 64 teams; team 0 active bytes preserved, bytes 64..79 zero |
+| Spain positive trait / Rome noncanonical negative control | PASS, 3 save/load pairs each, 12 fresh x86 processes |
+| Pure audit / pin / trace regressions | PASS, 16 tests |
+| Protected files and engine input hashes | PASS, 3090 protected files |
+
+The original `stand.test_real` chooses DLLs by immutable scenario SHA and requires P15 instrumentation
+for Austria. It remains unchanged and runs its historical profiles. `host/check_v2_state.py suite`
+qualifies the same complete batch/Rust/full-final matrix with copied candidate provenance and identical
+checkpoint/journal expectations. It additionally requires raw-player repeatability and disables no
+candidate map checks. Candidate P15 trace is **NOT RUN**; it is not present in an install DLL.
+Historical P15 trace checks pass. All nine semantic paths come from `stand/pins.py`.
+
+The four shared patches are disjoint: plot-init owns one V1 assignment; state-init owns six;
+trait-yield owns the remaining three resets plus its R2 load repair; team-flags owns R2 padding.
+The duplicated plot hunk is removed from `vp_x64.patch`. Both compositions apply with ordinary
+`git apply`, without x64 context assumptions or zero-context patches. Private VP commits on
+`codex/V2`: `804274a68e51a33949c45c0dc98637f5b9c18ac6` and `fc377593db65e1ca8a12a0d5ca1202a706cd762b`, on V1 `8bf6999f`.
+The DLL marker is `Release-5.4.6-3-gfc377593 Clean`. This metadata and existing volatile game/team
+bytes mean this is not a whole-save byte-equality claim.
+
+Trait selection uses the pinned database: Spain / Isabella / `TRAIT_SEVEN_CITIES`, with gold 10 and
+faith 4 in culture-bomb terrain yields and general tile earn/purchase arrays. The isolated test host
+uses the matching VP source layouts to alter exactly three serialized cache bytes; actual candidate
+DLL Read/Write calls restore them. Yield-array byte hashes stay unchanged. Rome tests false caches
+from `[116,255,2]`. The helper is not linked into the candidate. Its scope is per-player serialization
+inside fresh games; the complete Austria import is checked separately.
+
+For an already running game, nothing changes: the candidate is not installed and DLLs already loaded
+stay loaded. When the owner later installs it with the game closed, new/reset objects receive the ten
+V1 initial values. Existing saves retain their gameplay values; the two R2 corrections canonicalize
+unused team tails and rebuild the three cached trait bytes from saved arrays. No balance or AI changes,
+and no repair of other old persisted V1 garbage is promised. Rollback: with the game closed, restore
+the previous DLL by renaming its `.bak` to `CvGameCore_Expansion2.dll` (no backup was created here).
+
+The first candidate attempt stopped when tasklist exceeded its 15-second timeout. The guard
+refused the next launch; that failed inventory attempt and its completed runs are retained.
+The final full attempt used the identical DLL, with no pin or guard changes.
+
+Every x86 launch passed the shared mutex and a fresh process inventory. Other engine/runtime activity (R4/R5 and B3)
+was waited out; no other process was killed. Recorded wall times include slot waits and are not
+performance measurements. Original saves were copied and hashed; installed libraries were read only.
+Existing fixtures, pins, reference bundle, policy reasons, fake_host, vp-src and tracked main content were not changed.
+The requested `host/work/pipeline/V2/impl-status.md` is the only write in the reference civ5 tree.
+No downloads, original-game launch, x64 rebuild, push or merge. Whole-state game/teams determinism,
+multiplayer and installed-client behavior remain NOT RUN / not established as applicable.
+
+Reproduce the DLL recipe: `python host/vp_state_build.py --source ../civ5-vp-v1 --toolchain ../civ5/toolchain --out host/work/v2`.
+The actual bounded recipe and every recorded build-input hash are archived. Build the diagnostic host
+with `CIV5_VP_SRC=../civ5-vp-v1`, `CIV5_TOOLCHAIN=../civ5/toolchain`, `python host/build_v2_probe.py`;
+run `python -m host.check_v2_state probe --dll host/out/v2/CvGameCore_Expansion2.dll` from a fresh checkout/artifact tree.
+The probe deliberately refuses existing `host/work/v2/spain-*` and `rome-*` directories.
+All results, PIDs, paths, source/input hashes and limits: [V2 evidence](../stand/evidence/v2-state-fixes.json),
+[input archive](../host/work/v2-inputs.zip (ignored, sha256 f8bf4583a02c5b5f…)). Four upstream texts in `mods/upstream/`; no PR submitted.
+Combined code/Ponytail self-review completed; this is not independent acceptance.
+
+---
+
 # R5 iteration 2 — PARTIAL (2026-10-09, codex/R5 from 2571892)
 
 The branch-built x64 host and Rust runtime execute loaded play, real queue replacement,

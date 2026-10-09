@@ -1,11 +1,12 @@
 diff --git a/CvGameCoreDLL_Expansion2/CvPlot.cpp b/CvGameCoreDLL_Expansion2/CvPlot.cpp
+index 13b1bae2..45fc563d 100644
 --- a/CvGameCoreDLL_Expansion2/CvPlot.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvPlot.cpp
-@@ -216,6 +216,7 @@
+@@ -217,6 +217,7 @@ void CvPlot::reset()
  	m_iUnitPlotGAExperience = 0;
  	m_iPlotChangeMoves = 0;
  	m_iRestoreMoves = 0;
-+	m_iFreeMoveAcross = 0;
++	m_iFreeMoveAcross = 0; // No improvement grants free movement on a reset plot.
  	m_eLandmarkCreditMinor = NO_PLAYER;
  	m_ePlayerThatClearedDigHere = NO_PLAYER;
  	m_ePlayerThatDestroyedCityHere = NO_PLAYER;

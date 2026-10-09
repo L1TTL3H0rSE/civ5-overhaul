@@ -1,3 +1,5 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvTeam.cpp b/CvGameCoreDLL_Expansion2/CvTeam.cpp
+index e99334bf..b0211851 100644
 --- a/CvGameCoreDLL_Expansion2/CvTeam.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvTeam.cpp
 @@ -13,6 +13,7 @@
@@ -8,7 +10,7 @@
  #include "CvPlayerAI.h"
  #include "CvEspionageClasses.h"
  #include "CvMap.h"
-@@ -9233,17 +9234,17 @@
+@@ -9233,17 +9234,17 @@ void CvTeam::Serialize(Team& team, Visitor& visitor)
  	visitor(team.m_paiTurnMadePeaceTreatyWithTeam);
  	visitor(team.m_aiIgnoreWarningCount);
  
@@ -37,7 +39,7 @@
  
  	visitor(MakeConstSpan(team.m_abCanLaunch, GC.getNumVictoryInfos()));
  	visitor(MakeConstSpan(team.m_abVictoryAchieved, GC.getNumVictoryInfos()));
-@@ -9302,8 +9303,8 @@
+@@ -9302,8 +9303,8 @@ void CvTeam::Serialize(Team& team, Visitor& visitor)
  	visitor(team.m_aiVassalTax);
  	visitor(team.m_iCorporationsEnabledCount);
  
@@ -48,6 +50,9 @@
  	visitor(team.m_bCanBuildOceanCrossingUnit);
  }
  
+diff --git a/CvGameCoreDLL_Expansion2/CvTeamFlagsSerialization.h b/CvGameCoreDLL_Expansion2/CvTeamFlagsSerialization.h
+new file mode 100644
+index 00000000..589df57d
 --- /dev/null
 +++ b/CvGameCoreDLL_Expansion2/CvTeamFlagsSerialization.h
 @@ -0,0 +1,20 @@

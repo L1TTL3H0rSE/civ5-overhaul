@@ -10,10 +10,15 @@ occupied-tile regression now refuses before mutation, preserves observation, and
 
 Manual build, with a separate source tree containing `host/vp_x64.patch`, the established
 `host/vp_plot_init.patch`,
+`host/vp_state_init.patch` (the other six V1 player/culture/notification initializations),
 `host/vp_x64_save_counts.patch` (legacy container and path-cache lengths stay unsigned 32-bit),
 `host/vp_x64_localization.patch` (friend access for form metadata; no layout change), plus
 `host/vp_team_flags.patch` (consume and clear unused legacy team flag padding) and
 `host/vp_trait_yield_flags.patch` (initialize and reconstruct three derived trait caches):
+
+V2 keeps the patches disjoint: apply each once to clean Release-5.4.6. Plot initialization
+is no longer duplicated in `vp_x64.patch` or `vp_state_init.patch`; the three trait resets
+belong to `vp_trait_yield_flags.patch`. The four state-fix patches are shared by x86 and x64.
 
     $env:CIV5_VP_SRC=(Resolve-Path host/work/r2/vp-import).Path
     $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'

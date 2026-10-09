@@ -1,3 +1,5 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
+index 1b0c6f33..77e13133 100644
 --- a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
 @@ -16,6 +16,7 @@
@@ -8,7 +10,7 @@
  
  //======================================================================================================
  //					CvTraitEntry
-@@ -5310,6 +5311,9 @@
+@@ -5310,6 +5311,9 @@ void CvPlayerTraits::Uninit()
  void CvPlayerTraits::Reset()
  {
  	Uninit();
@@ -18,7 +20,7 @@
  
  	m_vLeaderHasTrait = std::vector<bool>( GC.getNumTraitInfos(), false );
  	m_vPotentiallyActiveLeaderTraits.clear();
-@@ -7782,9 +7786,9 @@
+@@ -7782,9 +7786,9 @@ void CvPlayerTraits::Serialize(PlayerTraits& playerTraits, Visitor& visitor)
  	visitor(playerTraits.m_ppiYieldFromTileSettle);
  	visitor(playerTraits.m_ppaaiYieldChangePerImprovementBuilt);
  	visitor(playerTraits.m_pbiYieldFromBarbarianCampClear);
@@ -31,7 +33,7 @@
  	visitor(playerTraits.m_aiGoldenAgeYieldModifier);
  	visitor(playerTraits.m_aibUnitCombatProductionCostModifier);
  	visitor(playerTraits.m_iNonSpecialistFoodChange);
-@@ -7882,6 +7886,16 @@
+@@ -7882,6 +7886,16 @@ void CvPlayerTraits::Read(FDataStream& kStream)
  	CvStreamLoadVisitor serialVisitor(kStream);
  	Serialize(*this, serialVisitor);
  
@@ -48,6 +50,9 @@
  	UpdateYieldChangeImprovementTypes();
  }
  
+diff --git a/CvGameCoreDLL_Expansion2/CvTraitYieldFlags.h b/CvGameCoreDLL_Expansion2/CvTraitYieldFlags.h
+new file mode 100644
+index 00000000..d4720d46
 --- /dev/null
 +++ b/CvGameCoreDLL_Expansion2/CvTraitYieldFlags.h
 @@ -0,0 +1,9 @@
