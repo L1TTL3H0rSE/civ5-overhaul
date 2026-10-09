@@ -31,7 +31,9 @@
       ],
       "native_getters": "NOT RUN",
       "rust_tests": "NOT RUN",
-      "commit": "698bb16"
+      "commit": "698bb16",
+      "real_native_getter_comparisons": 6799,
+      "remaining": "Nonzero unhappiness and mission flags not yet exercised; all emitted fields compared to engine getters."
     },
     "R-H1-03": {
       "status": "NOT RUN",
@@ -344,6 +346,19 @@
         "x64_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-initial.log",
         "x86": "Branch x86 host rebuilt. Unmodified assertions on four original scenarios/pinned DLLs, gated serial execution; waits for foreign runtime/host processes.",
         "x86_log": "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\stand-real-x86.log"
+      },
+      "historical_stand_real": {
+        "status": "PASS",
+        "tests": 2,
+        "skipped": [],
+        "scenarios": [
+          "tiny_map_move_turn",
+          "tiny_map_city_five_turns",
+          "tiny_map_policy_completion_plot_init",
+          "austria_skip_turn"
+        ],
+        "failures": [],
+        "errors": []
       }
     },
     "step2": {
@@ -859,6 +874,683 @@
         "turns_completed": 0,
         "version": 1
       }
+    },
+    "step3": {
+      "status": "PARTIAL",
+      "getter_comparison": "PASS",
+      "comparisons": 6799,
+      "reports": [
+        {
+          "name": "worker",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\bin\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\bin\\CvGameCore_Expansion2.dll",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\worker",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\worker\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\worker\\localization.db",
+            "--mode",
+            "new",
+            "--command",
+            "none",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--map",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\worker\\map.lua",
+            "--actions",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\worker\\actions.txt",
+            "--intro-greeting",
+            "close"
+          ],
+          "status": "PASS",
+          "comparisons": 6335,
+          "samples": {
+            "economy/treasury100": {
+              "checkpoint": "turn_9",
+              "path": "economy/treasury100",
+              "getter": "Players[0]:GetGoldTimes100()",
+              "value": 4500
+            },
+            "economy/gross_income100": {
+              "checkpoint": "turn_9",
+              "path": "economy/gross_income100",
+              "getter": "Players[0]:CalculateGrossGoldTimes100()",
+              "value": 600
+            },
+            "economy/expenses": {
+              "checkpoint": "turn_9",
+              "path": "economy/expenses",
+              "getter": "Players[0]:CalculateInflatedCosts()",
+              "value": 1
+            },
+            "economy/net_income100": {
+              "checkpoint": "turn_9",
+              "path": "economy/net_income100",
+              "getter": "Players[0]:CalculateGoldRateTimes100()",
+              "value": 500
+            },
+            "economy/happiness": {
+              "checkpoint": "turn_9",
+              "path": "economy/happiness",
+              "getter": "Players[0]:GetHappiness()",
+              "value": 7
+            },
+            "economy/unhappiness": {
+              "checkpoint": "after_build",
+              "path": "economy/unhappiness",
+              "getter": "Players[0]:GetUnhappiness()",
+              "value": 0
+            },
+            "economy/excess_happiness": {
+              "checkpoint": "turn_9",
+              "path": "economy/excess_happiness",
+              "getter": "Players[0]:GetExcessHappiness()",
+              "value": 100
+            },
+            "units/activity": {
+              "checkpoint": "turn_26",
+              "path": "units/1018/activity",
+              "getter": "Players[0]:GetUnitByID(1018):GetActivityType()",
+              "value": 6
+            },
+            "units/automated": {
+              "checkpoint": "automated",
+              "path": "units/1018/automated",
+              "getter": "Players[0]:GetUnitByID(1018):IsAutomated()",
+              "value": true
+            },
+            "units/mission": {
+              "checkpoint": "after_build",
+              "path": "units/1002/mission",
+              "getter": "ICvUnit1::GetHeadMissionData",
+              "value": null
+            },
+            "units/mission/type": {
+              "checkpoint": "turn_26",
+              "path": "units/1018/mission/type",
+              "getter": "ICvMissionData1::GetMissionType",
+              "value": 33
+            },
+            "units/mission/data1": {
+              "checkpoint": "turn_26",
+              "path": "units/1018/mission/data1",
+              "getter": "ICvMissionData1::GetData1",
+              "value": 2
+            },
+            "units/mission/data2": {
+              "checkpoint": "turn_26",
+              "path": "units/1018/mission/data2",
+              "getter": "ICvMissionData1::GetData2",
+              "value": -1
+            },
+            "units/mission/flags": {
+              "checkpoint": "after_build",
+              "path": "units/1018/mission/flags",
+              "getter": "ICvMissionData1::GetFlags",
+              "value": 0
+            },
+            "units/mission/push_turn": {
+              "checkpoint": "turn_26",
+              "path": "units/1018/mission/push_turn",
+              "getter": "ICvMissionData1::GetPushTurn",
+              "value": 20
+            },
+            "cities/food100": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/food100",
+              "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+              "value": 624
+            },
+            "cities/growth_threshold": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/growth_threshold",
+              "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+              "value": 28
+            },
+            "cities/growth_turns": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/growth_turns",
+              "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+              "value": 10
+            },
+            "cities/yields/YIELD_FOOD": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_FOOD",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+              "value": 236
+            },
+            "cities/yields/YIELD_PRODUCTION": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_PRODUCTION",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+              "value": 400
+            },
+            "cities/yields/YIELD_GOLD": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_GOLD",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+              "value": 600
+            },
+            "cities/yields/YIELD_SCIENCE": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_SCIENCE",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+              "value": 668
+            },
+            "cities/yields/YIELD_CULTURE": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_CULTURE",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+              "value": 100
+            },
+            "cities/yields/YIELD_FAITH": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_FAITH",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+              "value": 0
+            },
+            "cities/yields/YIELD_TOURISM": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_TOURISM",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+              "value": 0
+            },
+            "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+              "value": 0
+            },
+            "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+              "value": 0
+            },
+            "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+              "value": 0
+            },
+            "cities/yields/YIELD_POPULATION": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_POPULATION",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+              "value": 0
+            },
+            "cities/yields/YIELD_CULTURE_LOCAL": {
+              "checkpoint": "turn_9",
+              "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+              "value": 100
+            },
+            "cities/yields/YIELD_JFD_HEALTH": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+              "value": 0
+            },
+            "cities/yields/YIELD_JFD_DISEASE": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+              "value": 0
+            },
+            "cities/yields/YIELD_JFD_CRIME": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_JFD_CRIME",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+              "value": 0
+            },
+            "cities/yields/YIELD_JFD_LOYALTY": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+              "value": 0
+            },
+            "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+              "checkpoint": "after_build",
+              "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+              "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+              "value": 0
+            },
+            "plots/terrain": {
+              "checkpoint": "turn_9",
+              "path": "plots/4,6/terrain",
+              "getter": "Map.GetPlot(4,6):GetTerrainType() + matched DB registry",
+              "value": "TERRAIN_GRASS"
+            },
+            "plots/feature": {
+              "checkpoint": "after_build",
+              "path": "plots/2,0/feature",
+              "getter": "Map.GetPlot(2,0):GetFeatureType() + matched DB registry",
+              "value": null
+            },
+            "plots/resource": {
+              "checkpoint": "after_build",
+              "path": "plots/2,0/resource",
+              "getter": "Map.GetPlot(2,0):GetResourceType(0) + matched DB registry",
+              "value": null
+            },
+            "plots/improvement": {
+              "checkpoint": "turn_27",
+              "path": "plots/4,3/improvement",
+              "getter": "Map.GetPlot(4,3):GetRevealedImprovementType(0,false) + matched DB registry",
+              "value": "IMPROVEMENT_FARM"
+            }
+          }
+        },
+        {
+          "name": "austria",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\bin\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\bin\\CvGameCore_Expansion2.dll",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\austria",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\austria\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\austria\\localization.db",
+            "--mode",
+            "load",
+            "--command",
+            "none",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r5\\host\\work\\r5\\native-getters-1\\austria\\input.Civ5Save"
+          ],
+          "status": "PASS",
+          "comparisons": 464,
+          "samples": {
+            "economy/treasury100": {
+              "checkpoint": "final",
+              "path": "economy/treasury100",
+              "getter": "Players[0]:GetGoldTimes100()",
+              "value": 0
+            },
+            "economy/gross_income100": {
+              "checkpoint": "final",
+              "path": "economy/gross_income100",
+              "getter": "Players[0]:CalculateGrossGoldTimes100()",
+              "value": 0
+            },
+            "economy/expenses": {
+              "checkpoint": "final",
+              "path": "economy/expenses",
+              "getter": "Players[0]:CalculateInflatedCosts()",
+              "value": 0
+            },
+            "economy/net_income100": {
+              "checkpoint": "final",
+              "path": "economy/net_income100",
+              "getter": "Players[0]:CalculateGoldRateTimes100()",
+              "value": 0
+            },
+            "economy/happiness": {
+              "checkpoint": "post_load",
+              "path": "economy/happiness",
+              "getter": "Players[0]:GetHappiness()",
+              "value": 7
+            },
+            "economy/unhappiness": {
+              "checkpoint": "final",
+              "path": "economy/unhappiness",
+              "getter": "Players[0]:GetUnhappiness()",
+              "value": 0
+            },
+            "economy/excess_happiness": {
+              "checkpoint": "post_load",
+              "path": "economy/excess_happiness",
+              "getter": "Players[0]:GetExcessHappiness()",
+              "value": 50
+            },
+            "units/activity": {
+              "checkpoint": "final",
+              "path": "units/1001/activity",
+              "getter": "Players[0]:GetUnitByID(1001):GetActivityType()",
+              "value": 0
+            },
+            "units/automated": {
+              "checkpoint": "final",
+              "path": "units/1001/automated",
+              "getter": "Players[0]:GetUnitByID(1001):IsAutomated()",
+              "value": false
+            },
+            "units/mission": {
+              "checkpoint": "final",
+              "path": "units/1001/mission",
+              "getter": "ICvUnit1::GetHeadMissionData",
+              "value": null
+            },
+            "plots/terrain": {
+              "checkpoint": "post_load",
+              "path": "plots/37,16/terrain",
+              "getter": "Map.GetPlot(37,16):GetTerrainType() + matched DB registry",
+              "value": "TERRAIN_PLAINS"
+            },
+            "plots/feature": {
+              "checkpoint": "post_load",
+              "path": "plots/37,16/feature",
+              "getter": "Map.GetPlot(37,16):GetFeatureType() + matched DB registry",
+              "value": "FEATURE_FOREST"
+            },
+            "plots/resource": {
+              "checkpoint": "post_load",
+              "path": "plots/36,16/resource",
+              "getter": "Map.GetPlot(36,16):GetResourceType(0) + matched DB registry",
+              "value": "RESOURCE_WINE"
+            },
+            "plots/improvement": {
+              "checkpoint": "final",
+              "path": "plots/34,12/improvement",
+              "getter": "Map.GetPlot(34,12):GetRevealedImprovementType(0,false) + matched DB registry",
+              "value": null
+            }
+          }
+        }
+      ],
+      "nontrivial_samples": {
+        "economy/treasury100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/treasury100",
+          "getter": "Players[0]:GetGoldTimes100()",
+          "value": 4500
+        },
+        "economy/gross_income100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/gross_income100",
+          "getter": "Players[0]:CalculateGrossGoldTimes100()",
+          "value": 600
+        },
+        "economy/expenses": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/expenses",
+          "getter": "Players[0]:CalculateInflatedCosts()",
+          "value": 1
+        },
+        "economy/net_income100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "economy/net_income100",
+          "getter": "Players[0]:CalculateGoldRateTimes100()",
+          "value": 500
+        },
+        "economy/happiness": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "economy/happiness",
+          "getter": "Players[0]:GetHappiness()",
+          "value": 7
+        },
+        "economy/unhappiness": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "economy/unhappiness",
+          "getter": "Players[0]:GetUnhappiness()",
+          "value": 0
+        },
+        "economy/excess_happiness": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "economy/excess_happiness",
+          "getter": "Players[0]:GetExcessHappiness()",
+          "value": 50
+        },
+        "units/activity": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/activity",
+          "getter": "Players[0]:GetUnitByID(1018):GetActivityType()",
+          "value": 6
+        },
+        "units/automated": {
+          "run": "worker",
+          "checkpoint": "automated",
+          "path": "units/1018/automated",
+          "getter": "Players[0]:GetUnitByID(1018):IsAutomated()",
+          "value": true
+        },
+        "units/mission": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "units/1002/mission",
+          "getter": "ICvUnit1::GetHeadMissionData",
+          "value": null
+        },
+        "units/mission/type": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/type",
+          "getter": "ICvMissionData1::GetMissionType",
+          "value": 33
+        },
+        "units/mission/data1": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/data1",
+          "getter": "ICvMissionData1::GetData1",
+          "value": 2
+        },
+        "units/mission/data2": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/data2",
+          "getter": "ICvMissionData1::GetData2",
+          "value": -1
+        },
+        "units/mission/flags": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "units/1018/mission/flags",
+          "getter": "ICvMissionData1::GetFlags",
+          "value": 0
+        },
+        "units/mission/push_turn": {
+          "run": "worker",
+          "checkpoint": "turn_26",
+          "path": "units/1018/mission/push_turn",
+          "getter": "ICvMissionData1::GetPushTurn",
+          "value": 20
+        },
+        "cities/food100": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/food100",
+          "getter": "Players[0]:GetCityByID(1007):GetFoodTimes100()",
+          "value": 624
+        },
+        "cities/growth_threshold": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/growth_threshold",
+          "getter": "Players[0]:GetCityByID(1007):GrowthThreshold()",
+          "value": 28
+        },
+        "cities/growth_turns": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/growth_turns",
+          "getter": "Players[0]:GetCityByID(1007):GetFoodTurnsLeft()",
+          "value": 10
+        },
+        "cities/yields/YIELD_FOOD": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_FOOD",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(0)",
+          "value": 236
+        },
+        "cities/yields/YIELD_PRODUCTION": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_PRODUCTION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(1)",
+          "value": 400
+        },
+        "cities/yields/YIELD_GOLD": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_GOLD",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(2)",
+          "value": 600
+        },
+        "cities/yields/YIELD_SCIENCE": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_SCIENCE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(3)",
+          "value": 668
+        },
+        "cities/yields/YIELD_CULTURE": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_CULTURE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(4)",
+          "value": 100
+        },
+        "cities/yields/YIELD_FAITH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_FAITH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(5)",
+          "value": 0
+        },
+        "cities/yields/YIELD_TOURISM": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_TOURISM",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(6)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GOLDEN_AGE_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GOLDEN_AGE_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(7)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_GENERAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_GENERAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(8)",
+          "value": 0
+        },
+        "cities/yields/YIELD_GREAT_ADMIRAL_POINTS": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_GREAT_ADMIRAL_POINTS",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(9)",
+          "value": 0
+        },
+        "cities/yields/YIELD_POPULATION": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_POPULATION",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(10)",
+          "value": 0
+        },
+        "cities/yields/YIELD_CULTURE_LOCAL": {
+          "run": "worker",
+          "checkpoint": "turn_9",
+          "path": "cities/1007/yields/YIELD_CULTURE_LOCAL",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(11)",
+          "value": 100
+        },
+        "cities/yields/YIELD_JFD_HEALTH": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_HEALTH",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(12)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_DISEASE": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_DISEASE",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(13)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_CRIME": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_CRIME",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(14)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_LOYALTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_LOYALTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(15)",
+          "value": 0
+        },
+        "cities/yields/YIELD_JFD_SOVEREIGNTY": {
+          "run": "worker",
+          "checkpoint": "after_build",
+          "path": "cities/1007/yields/YIELD_JFD_SOVEREIGNTY",
+          "getter": "Players[0]:GetCityByID(1007):GetYieldRateTimes100(16)",
+          "value": 0
+        },
+        "plots/terrain": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/37,16/terrain",
+          "getter": "Map.GetPlot(37,16):GetTerrainType() + matched DB registry",
+          "value": "TERRAIN_PLAINS"
+        },
+        "plots/feature": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/37,16/feature",
+          "getter": "Map.GetPlot(37,16):GetFeatureType() + matched DB registry",
+          "value": "FEATURE_FOREST"
+        },
+        "plots/resource": {
+          "run": "austria",
+          "checkpoint": "post_load",
+          "path": "plots/36,16/resource",
+          "getter": "Map.GetPlot(36,16):GetResourceType(0) + matched DB registry",
+          "value": "RESOURCE_WINE"
+        },
+        "plots/improvement": {
+          "run": "worker",
+          "checkpoint": "turn_27",
+          "path": "plots/4,3/improvement",
+          "getter": "Map.GetPlot(4,3):GetRevealedImprovementType(0,false) + matched DB registry",
+          "value": "IMPROVEMENT_FARM"
+        }
+      },
+      "zero_only_fields": [
+        "economy/unhappiness",
+        "units/mission",
+        "units/mission/flags",
+        "cities/yields/YIELD_FAITH",
+        "cities/yields/YIELD_TOURISM",
+        "cities/yields/YIELD_GOLDEN_AGE_POINTS",
+        "cities/yields/YIELD_GREAT_GENERAL_POINTS",
+        "cities/yields/YIELD_GREAT_ADMIRAL_POINTS",
+        "cities/yields/YIELD_POPULATION",
+        "cities/yields/YIELD_JFD_HEALTH",
+        "cities/yields/YIELD_JFD_DISEASE",
+        "cities/yields/YIELD_JFD_CRIME",
+        "cities/yields/YIELD_JFD_LOYALTY",
+        "cities/yields/YIELD_JFD_SOVEREIGNTY"
+      ],
+      "remaining": "All native comparisons pass; unhappiness and mission flags have only zero samples. Some unused/mod yield types also remain zero."
     }
   }
 }
