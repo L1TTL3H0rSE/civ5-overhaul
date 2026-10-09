@@ -1,3 +1,54 @@
+# R9 name-key lifetime — DONE: measured cause, fix and bounded qualification (2026-10-09)
+
+R7-01 originates in VP's `CvUnitEntry::GetUnitNames`, before the Localization adapter.
+The expression `m_paszUnitNames ? m_paszUnitNames[i] : NULL` creates a temporary `CvString`
+and returns its buffer after destruction. In fresh process 27344 (before-09), hardware
+breakpoints measured the intact table buffer `0x1e3a4969600`, temporary buffer `0x1e3abad4de0`,
+`RtlFreeHeap` freeing the latter, and the getter returning that same freed address. While
+`CvString(const char*)` constructs `CvUnit::initWithNameOffset`'s local `strName` (line 672),
+`std::string::_Copy` writes `00` to the reused address. The copied `setName` parameter still
+has length 43 but starts with NUL. `Engine::stripSpecialCharacters` removes that NUL, producing
+the 42-byte `XT_KEY_...` subsequently received by Lookup. This rejects R7's adapter-side
+lifetime hypothesis: the Lookup pointer/length/bytes also remain unchanged by journaling.
+
+The owner's conditional VP-patch exception applies. [vp_unit_name_lifetime.patch](vp_unit_name_lifetime.patch)
+changes only this getter to return `m_paszUnitNames[i].c_str()`, keeping the table entry as owner.
+Apply this tracked patch to the private VP source before rebuilding; the build does not apply it
+automatically. All six caller sites immediately copy the returned bytes. No key repair or save/load
+change is involved. The exact getter-body native ownership control with the real `CvString` fails
+before and passes after for short/long keys and the absent-table branch. Both full 173-TU 43-civ
+`/O1` AMD64 builds use this branch's `host/build_x64.py`; only `CvUnitClasses.cpp` differs among
+the 3044 copied VP source files. Existing fixtures, pins and policy reasons are unchanged.
+
+| Qualification | Measured result |
+|---|---|
+| Before, R7 sparse/summary/persistent profile | 13 fresh 50-turn processes; 3 affected (04, 05, 09), 17 truncated Lookups each, 51 total |
+| After, identical profile | 13 fresh 50-turn processes; 0 truncated keys, 17 correct target Lookups in each |
+| Every-Lookup diagnostics | 55,767 Lookups per process; all 26 traces agree with actual journal rows before/after journal formatting |
+| Full journals, trace disabled | 2 additional fresh 50-turn processes; all 6,558,900,509 bytes compared equal; no `XT_KEY_` Lookup prefix |
+| Nine PATHS | All 28 big runs equal at every one of 51 checkpoints (0–50), including the retained clean R7 result |
+| Kept serialized size, turns 40 / 50 | All 15 fixed big runs: 32,826,433 / 33,725,329 bytes; affected old runs were one byte smaller at each |
+| Six historical x64 pin scenarios | 3 fresh processes each: all 18 PASS, unchanged pins, no skips |
+
+Both full journals have SHA256 `69c3e0dfd4815bb6afbb4e7b0b672feaacf138cd2285a86600522e7e4b4c632a`.
+All fixed summary journals have SHA256
+`4ed25971b1c61e58746aa2fa2e4a07e074d830ebf8a4da9f15f1b2a9e867d20a`;
+the three affected pre-fix journals have
+`b01e53e506faaa326c5d5119a3094dbdc6232e03e0b6e58638a40cb4205d80bc`,
+matching retained R7's affected profile exactly. Per-process PIDs, commands, input/build/journal
+hashes, causal addresses, raw-trace paths and check results are in
+[r9-name-key.json](../stand/evidence/r9-name-key.json). Address diagnostics are opt-in and separate
+from the deterministic journal; their origin labels distinguish the borrowed DLL input from
+adapter-owned local strings. Concrete ownership of the failing name was established by the
+hardware trace, not inferred from the pointer label.
+
+Only this locally built DLL/PDB was inspected to place source hardware breakpoints after adapter
+entry measurements could not locate the earlier NUL write. Artifacts are retained under
+`host/work/analysis/r9`. Engine runs and native control replays are retained on D:, listed in
+`host/work/r9/cleanup.json`; nothing was deleted. No download, game/x86 launch, installation,
+push or merge. Full call-journal identity and equal kept sizes do not prove equality of all raw
+serialized bytes or full engine conformance. Original x86 behavior and save/load qualification
+are NOT RUN; R8 owns save/load. This is Ponytail self-review, not independent acceptance.
 # B4 iteration 2 — PARTIAL (2026-10-09): ten native single-decision states
 
 Merged HEAD `04fd679` includes R6's duplicate-era fix and R7. The unchanged branch x64 build

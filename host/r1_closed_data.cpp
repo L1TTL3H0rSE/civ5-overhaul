@@ -1,6 +1,14 @@
 // R1 en_US adapter over the public String layout and the private localization database.
 #include "CvGameCoreDLLPCH.h"
 #include "r1_journal.h"
+#include "r1_localization_trace.h"
+
+static const char* lookupOrigin = "DLL caller buffer (borrowed)";
+struct LookupOrigin {
+    const char* previous;
+    LookupOrigin(const char* origin) : previous(lookupOrigin) { lookupOrigin = origin; }
+    ~LookupOrigin() { lookupOrigin = previous; }
+};
 
 static Database::Connection* textDatabase = NULL;
 // R1's dictionary is shared by calling this DLL export, never a second host-local copy.
@@ -131,6 +139,7 @@ bool Localization::String::PushArgument(const char* text, size_t length) {
     if (!text || memchr(text, 0, length)) r1_unsupported("Localization::String::PushArgument.text");
     std::string value(text, length);
     r1_call("Localization::String::PushArgument.text", ("[" + r1_quote(value.c_str()) + "]").c_str());
+    LookupOrigin origin("adapter PushArgument local std::string");
     return PushArgument(Lookup(value.c_str()));
 }
 bool Localization::String::PushArgument(const String& value) { return PushArgument(ParameterArgument(value)); }
@@ -216,6 +225,7 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             if (!index || index > arguments.size() || (*suffix && *suffix != '_') ||
                 parameter.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
                 r1_unsupported("Localization::String::toUTF8.invocation_argument", r1_quote(key.c_str()).c_str());
+            LookupOrigin origin("adapter composeReferences local name");
             Localization::String nested = Localization::Lookup(name.c_str());
             std::vector<Localization::ParameterArgument> forwarded(1, arguments[index - 1]);
             size_t bytes;
@@ -225,6 +235,7 @@ static std::string composeReferences(const char* text, unsigned depth, const std
         }
         if (key.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
             r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
+        LookupOrigin origin("adapter composeReferences local key");
         Localization::String nested = Localization::Lookup(key.c_str());
         size_t bytes;
         composed += composeReferences(nested.GetBaseString(bytes), depth + 1, arguments);
@@ -254,8 +265,10 @@ Localization::String::~String() { r1_call("Localization::String::~String"); }
 Localization::String Localization::String::Empty;
 
 Localization::String Localization::Lookup(const char* key) {
+    r9_name_trace("Lookup.entry", lookupOrigin, NULL, key);
     std::string args = "[" + r1_quote(key) + "]";
     r1_call("Localization::Lookup", args.c_str());
+    r9_name_trace("Lookup.after_journal", lookupOrigin, NULL, key);
     if (!textDatabase || !key) r1_unsupported("Localization::Lookup.arguments", args.c_str());
     Database::Results row;
     if (!textDatabase->Execute(row, "SELECT Text, Plurality, Gender FROM Language_en_US WHERE Tag = ? COLLATE BINARY") || !row.Bind(1, key))
