@@ -39,6 +39,10 @@ FNV fingerprints; arguments/refusals stay individual. Existing mode 1/full behav
 its argument, without mutating units. `era_changed.jsonl` likewise verifies the player's current era.
 `minor_protection.jsonl` records the real `ResponsePledgeMinorProtection` dispatch and its before/after
 state; no diplomacy state is assigned by the host. `turn_status.jsonl` records the real per-player status callbacks.
+The reached localization row `TXT_KEY_NOTIFICATION_MINOR_LOST_FRIENDS_GENERIC` has SQL NULL Text.
+The original x86 library returns an empty String for it, while a missing key returns the key itself.
+The x64 adapter implements that measured distinction; `localization_probe ... null_text` checks the
+reached row, synthetic NULL, empty and missing values, including argument pushes (category 2).
 The reached `IsModActivated(id)` query records the requested GUID and aborts on both architectures:
 the assembled DB does not contain the original loader's active-mod registry. Inferring an empty list
 or returning false would change notification visibility without measured input. No such fallback exists.

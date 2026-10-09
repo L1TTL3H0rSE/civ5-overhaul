@@ -265,7 +265,11 @@ Localization::String Localization::Lookup(const char* key) {
         return String(key);
     }
     const char* text = row.GetText(0);
-    if (!text) r1_unsupported("Localization::Lookup.null_text", args.c_str());
+    if (!text) {
+        // Original x86 Lookup returns an empty String for a SQL NULL Text (R4 native probe).
+        r1_call("Localization::Lookup.null_text_empty", args.c_str());
+        text = "";
+    }
     r1_call("Localization::Lookup.resolved", ("[" + r1_quote(key) + "," + r1_quote(text) + "]").c_str());
     String result(text);
     const char* plurality = row.GetText(1);

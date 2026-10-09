@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -35,6 +35,29 @@ int main(int argc, char** argv) {
     if (!Localization::Initialize(data,db,"Languages","en_US",false)) return 2;
     if (GetModuleHandleA("CvGameCore_Expansion2.dll")) return 4;
     std::ofstream out(argv[3],std::ios::binary);
+    if (argc == 5 && !strcmp(argv[4], "null_text")) {
+        const char* keys[] = {"TXT_KEY_NOTIFICATION_MINOR_LOST_FRIENDS_GENERIC", "R4_NULL_TEXT", "R4_EMPTY_TEXT", "R4_UNDEFINED_KEY"};
+        for (int i = 0; i < 4; ++i) {
+            Localization::String text = Localization::Lookup(keys[i]);
+            size_t baseBytes = 0, bytes = 0;
+            const char* base = text.GetBaseString(baseBytes);
+            const char* expected = i == 3 ? keys[i] : ""; // Measured original x86 NULL/empty/missing-key behavior.
+            if (!base || strcmp(base, expected) || baseBytes != strlen(expected) || text.IsEmpty() != (i != 3)) return 5;
+            out << "{\"key\":" << quote(keys[i]) << ",\"base\":" << quote(base) << ",\"base_bytes\":" << baseBytes;
+            out << ",\"empty\":" << (text.IsEmpty() ? "true" : "false");
+            const char* result = text.toUTF8(bytes);
+            if (!result || strcmp(result, expected) || bytes != strlen(expected)) return 5;
+            out << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes;
+            text.PushArgument("test city"); text.PushArgument(7);
+            out << ",\"with_args\":" << quote(text.toUTF8()) << "}\n";
+            if (strcmp(text.toUTF8(), expected)) return 5;
+            out.flush();
+        }
+#ifndef CIV5_HOST_X64
+        if (!Localization::Shutdown()) return 2;
+#endif
+        return out ? 0 : 3;
+    }
     if (argc == 5 && !strcmp(argv[4], "plural")) {
         const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "Rome", "", "TXT_KEY_BUILDING_BARRACKS"};
         const int numbers[] = {1,2,3,0,-3};
