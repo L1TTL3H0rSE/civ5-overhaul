@@ -28,3 +28,4 @@ host/work/
 host/crashlogs/
 host/stubs.h
 CvAssert.log
+.env
