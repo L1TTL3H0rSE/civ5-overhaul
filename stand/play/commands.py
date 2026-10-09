@@ -12,6 +12,7 @@ policy NUMBER|POLICY_*      adopt a listed policy or unlock a listed branch
 attack PLAYER:UNIT_ID       melee against an adjacent visible enemy at war
 ranged PLAYER:UNIT_ID       ranged attack against a visible enemy at war
 promote NUMBER|PROMOTION_*  choose from the selected unit's real legal list
+event_choice EVENT_ID CHOICE_ID  select a listed legal player event option
 end / end_turn             end turn after mandatory choices and unit orders
 save                       save v1 and close (x64)
 reload                     save v1, reload it and keep playing in this client
@@ -53,6 +54,11 @@ def parse(line, obs, selection):
         return token
 
     economy = obs['own']['economy']['players'][0]
+    if op == 'event_choice' and len(args) == 2:
+        event, option = map(int, args)
+        if not any(e['id'] == event and any(o['id'] == option for o in e['options']) for e in obs['choices'].get('events', [])):
+            raise ValueError('event choice outside current legal options')
+        return command('event_choice', event=event, choice=option)
     if op == 'research' and len(args) == 1:
         symbol = choice(args[0], sorted(obs['choices']['research']))
         if economy['research']['id'] != -1 and 'research_bank' not in economy:

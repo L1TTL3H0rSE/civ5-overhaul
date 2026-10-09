@@ -9,6 +9,7 @@ import sys
 
 
 COMMANDS = [
+    {"type": "event_choice", "unit": -1, "params": {"event": "integer", "choice": "integer"}},
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
     {"type": "skip", "unit": "own_unit_id", "params": {}},
@@ -76,6 +77,9 @@ ECONOMY_ACTIONS = dict(ECONOMY_RETAINED, project_counts=[dict(id=int, type=str, 
     policies=dict(ECONOMY_RETAINED['policies'], finishers=[dict(type=str, policies=[str])]))
 SHAPE_V2_ACTIONS = dict(SHAPE_V2_RETAINED, own=dict(SHAPE_V2_RETAINED['own'], economy=dict(version=int, players=[ECONOMY_ACTIONS])),
     choices=dict(SHAPE_V2_RETAINED['choices'], promotions=[dict(unit=int, promotions=[str])]))
+EVENT_TEXT = dict(id=int, type=str, description_key=(str, type(None)), description=(str, type(None)), help_key=(str, type(None)), help=(str, type(None)))
+EVENT = dict(EVENT_TEXT, options=[EVENT_TEXT])
+SHAPE_V2_EVENTS = dict(SHAPE_V2_ACTIONS, choices=dict(SHAPE_V2_ACTIONS['choices'], events=[EVENT]))
 
 
 def unique_object(pairs):
@@ -108,7 +112,7 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    check_shape(obs, (SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -139,6 +143,9 @@ def validate_observation(obs):
             rows = obs['choices']['promotions']
             if len(rows) != len(obs['own']['units']) or {r['unit'] for r in rows} != {u['id'] for u in obs['own']['units']}:
                 raise ValueError('foreign or missing promotion unit')
+        for rows in [obs['choices'].get('events', [])] + [e['options'] for e in obs['choices'].get('events', [])]:
+            if len({r['id'] for r in rows}) != len(rows) or any(r['id'] < 0 or not r['type'] for r in rows):
+                raise ValueError('invalid/duplicate event identity')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     for plot in obs['plots']:
@@ -214,6 +221,10 @@ def decide(obs):
                 return command('train', x=city['x'], y=city['y'], unit_type=min(options['units']))
         if required['policy'] and choices['policy_branches']:
             return command('policy_branch', branch=min(choices['policy_branches']))
+        if required['blocking_type'] == 26:
+            for event in choices.get('events', []):
+                if event['options']:
+                    return command('event_choice', event=event['id'], choice=event['options'][0]['id'])
     if obs['version'] == 1 and economy['blocking_type'] == 0:
         branches = [b['type'] for b in policy['branches'] if not b['unlocked'] and b['opener']
                     and b['opener'] not in policy['owned']]

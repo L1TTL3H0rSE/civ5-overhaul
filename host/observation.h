@@ -190,7 +190,7 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
     out += "],\"visible_units\":" + foreignUnits + "],\"visible_cities\":" + foreignCities + "]";
     if (!strcmp(g.arg("observation-version", "1"), "2")) {
         std::string mandatory;
-        out += ",\"choices\":" + observationChoices(ctx, L, viewer, false, coverage, mandatory);
+        out += ",\"choices\":" + observationChoices(ctx, L, db, viewer, false, coverage, mandatory);
         out += ",\"mandatory\":" + mandatory;
         out += ",\"terminal\":" + terminal;
     }
@@ -259,7 +259,7 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, Database::Conne
         out += "]";
         if (!strcmp(g.arg("observation-version", "1"), "2")) {
             std::string mandatory;
-            out += ",\"choices\":" + observationChoices(ctx, L, viewer, true, coverage, mandatory);
+            out += ",\"choices\":" + observationChoices(ctx, L, db, viewer, true, coverage, mandatory);
             out += ",\"mandatory\":" + mandatory;
             bool restricted, active;
             out += ",\"terminal\":" + observationTerminal(ctx, L, viewer, restricted, active, coverage);

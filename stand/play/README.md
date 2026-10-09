@@ -20,11 +20,14 @@ Additional controls:
 | `production CITY_ID PROCESS_FOOD` | Select a currently legal process |
 | `promote NUMBER` / `promote PROMOTION_*` | Select from this own unit's engine legal list |
 | `ranged PLAYER:UNIT_ID` | Request a ranged attack on an identified visible enemy at war |
+| `event_choice EVENT_ID CHOICE_ID` | Select one displayed native legal player-event option |
 
 Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
-a rebuild is not a save migration. Event choices, non-greeting diplomacy and unsupported engine
-callbacks can still stop play. In particular unchanged B1 stops at the loaded Austria event choice
-on turn 5; its 30-turn acceptance has not passed. Owner acceptance remains separate.
+a rebuild is not a save migration. R6 displays active player events and their localized
+legal options, including the loaded input's turn-5 Comet. Non-greeting diplomacy and
+unsupported engine callbacks can still stop play. With only the mandatory-event rule
+added, B1 now reaches turn 14 and stops for promotion; 30-turn acceptance has not passed.
+Owner acceptance remains separate.
 
 The H1 instructions and qualification below are historical. The current R5 implementation and
 per-action native coverage are described in the linked report and contract.

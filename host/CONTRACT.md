@@ -1,5 +1,23 @@
 # Headless host: run contract
 
+## R6 player event choices
+
+The x64 v2 observation adds `choices.events`: active own event IDs/types, TXT_KEY
+description/help keys and their native localized text, and native legal options.
+Database NULL metadata stays explicit null. `GetScaledEventChoiceValue` supplies
+the option help with actual game-speed quantities. The full audit retains activity
+and legality flags per viewer; foreign and illegal choices fail the fog comparison.
+`event_choice EVENT_ID CHOICE_ID` uses the existing flat nine-field wire format
+(`unit=-1`, x=event ID, y=choice ID, symbol `-`). Parent membership, native event
+activity and `IsEventChoiceValid` are checked before `CvPlayer::DoEventChoice`.
+Success requires the event to become inactive. Inactive, illegal and repeated choices
+are structured refusals, with unchanged observations, next-command and save checks.
+
+B1 adds only one rule: for mandatory blocking type 26, choose the first listed option
+of the first event with legal options. The two fresh loaded-input runs currently
+match byte-for-byte through 14 turns, then stop at mandatory promotion type 9.
+The requested 30-turn result has not passed; no promotion rule was silently added.
+
 ## R6 mission refusal
 
 Live `executeAction` effect failures now produce a structured `rejected` response;

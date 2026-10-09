@@ -214,7 +214,7 @@ def action_text(actions):
         p = c['params']
         symbol = (f'{p["target_player"]}:{p["target_unit"]}' if c['type'] in ('attack', 'ranged_attack') else
                   next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build', 'promotion', 'policy', 'project', 'process') if k in p), '-'))
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('x', -1), p.get('y', -1), symbol)))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('event', p.get('x', -1)), p.get('choice', p.get('y', -1)), symbol)))
     return '\n'.join(lines) + '\n'
 
 
@@ -533,7 +533,7 @@ def validate_terminal(terminal, team):
 
 
 def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None):
-    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else ''), 'choices')
+    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else ''), 'choices')
     exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
     if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
             or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
@@ -586,6 +586,25 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
             expected['promotions'].append(dict(unit=row['unit'], promotions=candidates(row['promotions'], 'PROMOTION_')))
         if unit_ids is None or units != unit_ids:
             raise Refused('promotion choices omit or add an own unit')
+    if 'events' in choices:
+        expected['events'] = []; event_ids = set()
+        for event in choices['events']:
+            exact_keys(event, 'id type description_key description help_key help options' + (' active' if audit else ''), 'event')
+            if type(event['id']) is not int or event['id'] < 0 or event['id'] in event_ids or audit and type(event['active']) is not bool:
+                raise Refused('invalid/duplicate event identity or activity')
+            event_ids.add(event['id']); options = []; option_ids = set()
+            for row in [event] + event['options']:
+                if row is not event:
+                    exact_keys(row, 'id type description_key description help_key help' + (' allowed' if audit else ''), 'event option')
+                    if type(row['id']) is not int or row['id'] < 0 or row['id'] in option_ids or audit and type(row['allowed']) is not bool:
+                        raise Refused('invalid/duplicate event option identity or legality')
+                    option_ids.add(row['id'])
+                if type(row['type']) is not str or any(row[k] is not None and type(row[k]) is not str for k in ('description_key', 'description', 'help_key', 'help')):
+                    raise Refused('invalid event metadata')
+                if row is not event and (not audit or row['allowed']):
+                    options.append({k: v for k, v in row.items() if k != 'allowed'})
+            if not audit or event['active']:
+                expected['events'].append(dict({k: v for k, v in event.items() if k not in ('active', 'options')}, options=options))
     return expected
 
 

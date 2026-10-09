@@ -1,5 +1,13 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+R-H1-06 event boundary: native PASS, 30-turn B1 acceptance still PARTIAL. The loaded
+SHA664f4120 input reaches Comet event 0 at turn 5, offering choices 1 and 2 with
+native text and scaled help. Illegal choice 3, inactive and repeated choices refuse;
+next command, v1 save, both-viewer fog audit and exit 0 pass. Two fresh B1 processes
+produce identical journals (3a3f03f9...) through 14 turns / 77 commands, then stop on
+mandatory promotion type 9. Only the authorized event rule was added. The outer save
+header says Rome/Augustus; "Austria" remains the inherited task/input label.
+
 Casimir import: **category 2 / unsupported older save layout**. CP 112 / VP 16 in
 its header versus CP 151 / VP 17 in the B1 input. Source-instrumented x64 identifies
 a four-byte shift before the pregame art-style vector; byte 64 is its element count,

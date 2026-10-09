@@ -143,6 +143,10 @@ def render(obs, selection, names):
         lines.append(label + ': ' + ('; '.join(f'{i}={names(s)} [{s}]' for i, s in enumerate(values, 1)) or '(none)'))
 
     choices('research choices', sorted(obs['choices']['research']))
+    for event in obs['choices'].get('events', []):
+        lines.append(f"Event {event['id']} [{event['type']}]: {plain(event['description'])} — {plain(event['help'])}")
+        for option in event['options']:
+            lines.append(f"  event_choice {event['id']} {option['id']}: {plain(option['description'])} — {plain(option['help'])}")
     for c in obs['choices']['production']:
         choices(f"production {c['city']} choices", production_choices(obs, c['city']))
     choices('policy choices' if 'promotions' in obs['choices'] else 'policy choices (individual policies unsupported)', policy_choices(obs))

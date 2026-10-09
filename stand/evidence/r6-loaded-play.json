@@ -121,7 +121,645 @@
   },
   "requests": {
     "R-H1-06": {
-      "status": "NOT RUN"
+      "status": "PARTIAL",
+      "boundary": "PASS",
+      "native": {
+        "status": "PASS",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\localization.db",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
+          "--mode",
+          "load",
+          "--save",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\input.Civ5Save",
+          "--command",
+          "none",
+          "--session",
+          "stdio",
+          "--intro-greeting",
+          "close",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--save-out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\checkpoint.c5rt"
+        ],
+        "steps": [
+          {
+            "request": "1 1 0 human_active 0 -1 event_choice 0 1 -",
+            "reply": {
+              "version": 1,
+              "id": 1,
+              "status": "rejected",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "initial",
+              "snapshot": "snap_step_1.json",
+              "error": "event choice not applicable: native event activity, parent or legality check refused"
+            }
+          },
+          {
+            "request": "1 2 0 human_active 0 1001 found -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 2,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_2.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 3 0 human_active 0 -1 research -1 -1 TECH_ANIMAL_HUSBANDRY",
+            "reply": {
+              "version": 1,
+              "id": 3,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_3.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 4 0 human_active 0 1023 production 35 14 BUILDING_MONUMENT",
+            "reply": {
+              "version": 1,
+              "id": 4,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_4.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 5 0 human_active 0 1002 move 36 13 -",
+            "reply": {
+              "version": 1,
+              "id": 5,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_5.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 6 0 human_active 0 1003 move 33 13 -",
+            "reply": {
+              "version": 1,
+              "id": 6,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_6.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 7 0 human_active 0 1003 move 33 12 -",
+            "reply": {
+              "version": 1,
+              "id": 7,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 0,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_7.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 8 0 human_active 0 -1 end_turn -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 8,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 1,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_8.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 9 1 human_active 0 1002 move 37 12 -",
+            "reply": {
+              "version": 1,
+              "id": 9,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 1,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_9.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 10 1 human_active 0 1003 move 32 11 -",
+            "reply": {
+              "version": 1,
+              "id": 10,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 1,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_10.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 11 1 human_active 0 1003 move 33 10 -",
+            "reply": {
+              "version": 1,
+              "id": 11,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 1,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_11.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 12 1 human_active 0 -1 end_turn -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 12,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 2,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_12.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 13 2 human_active 0 1002 move 36 11 -",
+            "reply": {
+              "version": 1,
+              "id": 13,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 2,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_13.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 14 2 human_active 0 1003 move 34 10 -",
+            "reply": {
+              "version": 1,
+              "id": 14,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 2,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_14.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 15 2 human_active 0 1003 move 33 10 -",
+            "reply": {
+              "version": 1,
+              "id": 15,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 2,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_15.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 16 2 human_active 0 1003 move 34 10 -",
+            "reply": {
+              "version": 1,
+              "id": 16,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 2,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_16.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 17 2 human_active 0 -1 end_turn -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 17,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 3,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_17.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 18 3 human_active 0 1002 move 37 10 -",
+            "reply": {
+              "version": 1,
+              "id": 18,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 3,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_18.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 19 3 human_active 0 1003 move 33 10 -",
+            "reply": {
+              "version": 1,
+              "id": 19,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 3,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_19.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 20 3 human_active 0 1003 move 34 10 -",
+            "reply": {
+              "version": 1,
+              "id": 20,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 3,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_20.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 21 3 human_active 0 1003 move 33 10 -",
+            "reply": {
+              "version": 1,
+              "id": 21,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 3,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_21.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 22 3 human_active 0 -1 end_turn -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 22,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 4,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_22.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 23 4 human_active 0 1002 move 36 9 -",
+            "reply": {
+              "version": 1,
+              "id": 23,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 4,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_23.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 24 4 human_active 0 1003 move 34 10 -",
+            "reply": {
+              "version": 1,
+              "id": 24,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 4,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_24.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 25 4 human_active 0 1003 move 33 10 -",
+            "reply": {
+              "version": 1,
+              "id": 25,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 4,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_25.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 26 4 human_active 0 1003 move 34 10 -",
+            "reply": {
+              "version": 1,
+              "id": 26,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 4,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_26.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 27 4 human_active 0 -1 end_turn -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 27,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 5,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_27.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 28 5 human_active 0 -1 event_choice 0 3 -",
+            "reply": {
+              "version": 1,
+              "id": 28,
+              "status": "rejected",
+              "pid": 25484,
+              "turn": 5,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_28.json",
+              "error": "event choice not applicable: native event activity, parent or legality check refused"
+            }
+          },
+          {
+            "request": "1 29 5 human_active 0 -1 event_choice 0 1 -",
+            "reply": {
+              "version": 1,
+              "id": 29,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 5,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_29.json",
+              "error": null
+            }
+          },
+          {
+            "request": "1 30 5 human_active 0 -1 event_choice 0 1 -",
+            "reply": {
+              "version": 1,
+              "id": 30,
+              "status": "rejected",
+              "pid": 25484,
+              "turn": 5,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_30.json",
+              "error": "event choice not applicable: native event activity, parent or legality check refused"
+            }
+          },
+          {
+            "request": "1 31 5 human_active 0 1002 skip -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 31,
+              "status": "ok",
+              "pid": 25484,
+              "turn": 5,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_31.json",
+              "error": null
+            }
+          }
+        ],
+        "event_observation": [
+          {
+            "id": 0,
+            "type": "PLAYER_EVENT_COMET",
+            "description_key": "TXT_KEY_PLAYER_EVENT_COMET_DESCRIPTION",
+            "description": "Comet sighted!",
+            "help_key": "TXT_KEY_PLAYER_EVENT_COMET_HELP",
+            "help": "A comet has appeared in our night sky. Some believe it to be a miracle, others an ill omen. Your advisors are unsure, and look to you for guidance. What does this mean?",
+            "options": [
+              {
+                "id": 1,
+                "type": "PLAYER_EVENT_COMET_CHOICE_1",
+                "description_key": "TXT_KEY_EVENT_COMET_CHOICE_1",
+                "description": "This is a good omen.",
+                "help_key": "TXT_KEY_EVENT_COMET_CHOICE_1_HELP",
+                "help": "150 [ICON_GOLDEN_AGE] Golden Age Points."
+              },
+              {
+                "id": 2,
+                "type": "PLAYER_EVENT_COMET_CHOICE_2",
+                "description_key": "TXT_KEY_EVENT_COMET_CHOICE_2",
+                "description": "Our gods favor us.",
+                "help_key": "TXT_KEY_EVENT_COMET_CHOICE_2_HELP",
+                "help": "+1 [ICON_HAPPINESS_1] Happiness in all Cities for 45 Turns."
+              }
+            ]
+          }
+        ],
+        "exit": 0,
+        "audit": "PASS",
+        "save": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\checkpoint.c5rt",
+          "sha256": "52ee57779dc3f60c23f3e0b62fe5763c109a1943ed474432c9c09b5b190cd9ef",
+          "size": 230132,
+          "mtime_utc": "2026-10-09T15:49:43.127550+00:00"
+        },
+        "save_header": {
+          "numbers": [
+            5,
+            0,
+            12870,
+            13562322,
+            228973
+          ],
+          "fields": {
+            "checkpoint": "final",
+            "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\event-native-refusals\\commands.jsonl",
+            "commands_sha256": "7661ab4c315a05b4de4f5944b5bac3d7cc5de177f8a3ed8046144d71d5a0d008",
+            "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+            "dll_sha256": "5eac2ffa106db9d2a04013bdc99aa84a5ebd2296d22870515d7ec45263556d0e",
+            "fixture_sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+            "host_sha256": "07a54e6e708e44db1bd0882d504de4570a71af8d8b258e8403537b37221ec422",
+            "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+            "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "rules": "VP-5.4.6-43;dll-sha256=5eac2ffa106db9d2a04013bdc99aa84a5ebd2296d22870515d7ec45263556d0e",
+            "runtime_sha256": "bc2e791439fd81f82494ad22d62adbdd3f6c4afbf75f8376b49512d7da5b0583",
+            "runtime_version": "civ5-x64-save-v1",
+            "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+          }
+        }
+      },
+      "checks": {
+        "path": "host\\work\\r6\\event-native-refusals\\checks.json",
+        "size": 14708,
+        "sha256": "a746ddd36e22405eaae463430a3bedaf2829868e28cf65d073abe2c9515a38a1"
+      },
+      "b1": [
+        {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 77,
+          "agent_decisions": 78,
+          "detail": "end_turn blocking_type=9",
+          "end_reason": "stuck",
+          "environment": "environment.json",
+          "journal_sha256": "3a3f03f91cc1bf88ead6d34389d393049e9881b2e8692d52ac7ba0089bf716b0",
+          "last_observed_turn": 14,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 10692,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PARTIAL",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 14,
+          "version": 2
+        },
+        {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 77,
+          "agent_decisions": 78,
+          "detail": "end_turn blocking_type=9",
+          "end_reason": "stuck",
+          "environment": "environment.json",
+          "journal_sha256": "3a3f03f91cc1bf88ead6d34389d393049e9881b2e8692d52ac7ba0089bf716b0",
+          "last_observed_turn": 14,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 39856,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PARTIAL",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 14,
+          "version": 2
+        }
+      ],
+      "rule": "First listed option of first active event with options, only when mandatory blocking_type=26",
+      "limit": "Both processes stop at turn 14 on mandatory promotion blocking_type=9. Extra B1 promotion rule not authorized yet; 30 turns NOT PASS.",
+      "input_label": "Historical Austria label; actual outer header CIVILIZATION_ROME / Augustus Caesar",
+      "patch_apply": {
+        "status": "PASS",
+        "order": [
+          "vp_x64.patch",
+          "vp_plot_init.patch",
+          "vp_state_init.patch",
+          "vp_x64_save_counts.patch",
+          "vp_x64_localization.patch",
+          "vp_team_flags.patch",
+          "vp_trait_yield_flags.patch",
+          "vp_trace.patch"
+        ]
+      }
     },
     "R-H1-07": {
       "status": "PASS for exact Sonnet reproduction; generalized host effect-refusal path implemented",
@@ -2639,6 +3277,84 @@
       "exit": 0,
       "end": "2026-10-09T15:49:45.306276+00:00",
       "log_sha256": "a746ddd36e22405eaae463430a3bedaf2829868e28cf65d073abe2c9515a38a1"
+    },
+    {
+      "name": "details-nonzero",
+      "argv": [
+        "python",
+        "host/check_r6_details.py",
+        "--base",
+        "host/out/x64",
+        "--out",
+        "host/work/r6/details-nonzero"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:51:23.977018+00:00",
+      "pid": 19216,
+      "exit": 0,
+      "end": "2026-10-09T15:52:03.603429+00:00",
+      "log_sha256": "9603cc8123b5af563de3e9dbd9cb97d58efe854410f5bfc3cd304e6094759819"
+    },
+    {
+      "name": "diplomacy-replay",
+      "argv": [
+        "python",
+        "host/work/r6/replay_r5.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:57:05.460237+00:00",
+      "pid": 4084,
+      "exit": 1,
+      "end": "2026-10-09T15:57:05.623877+00:00",
+      "log_sha256": "27acb519afb9033ae62cde649ff9c965b2f5d4f5ba8c0b7c026c2f73d9e02e20"
+    },
+    {
+      "name": "events-rust-tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "runtime/tests",
+        "-p",
+        "test_event_observation.py",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:57:06.729398+00:00",
+      "pid": 2576,
+      "exit": 1,
+      "end": "2026-10-09T15:57:06.964082+00:00",
+      "log_sha256": "b023d0075d960c6c51d97b24746834b0504c07219ea67c07a07f5f91dbfdae4d"
+    },
+    {
+      "name": "events-rust-tests-2",
+      "argv": [
+        "python",
+        "runtime/tests/test_event_observation.py",
+        "runtime/target/debug/civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:57:46.450466+00:00",
+      "pid": 24200,
+      "exit": 0,
+      "end": "2026-10-09T15:57:49.069999+00:00",
+      "log_sha256": "e80c99ceb51478ff6f64bbdfcf66d3835b9ab59492aac35dfa9b4983fe13fbf3"
+    },
+    {
+      "name": "diplomacy-replay-2",
+      "argv": [
+        "python",
+        "host/work/r6/replay_r5.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:57:35.941665+00:00",
+      "pid": 18856,
+      "exit": 0,
+      "end": "2026-10-09T15:58:05.669761+00:00",
+      "log_sha256": "a8b3cc4cd3cbb67b9c019d175d398c7935effc3ff1e73f581f3adbef37b4b759"
     }
   ],
   "binary_analysis": "NOT USED",

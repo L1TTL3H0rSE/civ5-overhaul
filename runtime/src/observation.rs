@@ -28,7 +28,17 @@ struct TerminalReason {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Choices { #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+struct Choices { #[serde(default)] events: Option<Vec<Event>>, #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct EventOption { id: i64, #[serde(rename="type")] kind: String,
+    #[serde(deserialize_with="nullable")] description_key: Option<String>, #[serde(deserialize_with="nullable")] description: Option<String>,
+    #[serde(deserialize_with="nullable")] help_key: Option<String>, #[serde(deserialize_with="nullable")] help: Option<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Event { id: i64, #[serde(rename="type")] kind: String,
+    #[serde(deserialize_with="nullable")] description_key: Option<String>, #[serde(deserialize_with="nullable")] description: Option<String>,
+    #[serde(deserialize_with="nullable")] help_key: Option<String>, #[serde(deserialize_with="nullable")] help: Option<String>, options: Vec<EventOption> }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct PromotionChoices { unit: i64, promotions: Vec<String> }
@@ -196,6 +206,11 @@ fn selection(id: i64, symbol: &Option<String>, progress: Option<i64>, cost: Opti
 
 impl Observation {
     pub fn player(&self) -> i64 { self.viewer.player }
+    pub fn event_consumed(&self, id: i64) -> Result<()> {
+        let events = self.choices.as_ref().and_then(|c| c.events.as_ref()).ok_or("event activity observation missing")?;
+        if events.iter().any(|e| e.id == id) { return Err("chosen event is still active".into()); }
+        Ok(())
+    }
     fn xy(&self, x: i64, y: i64) -> bool { (0..self.map.width).contains(&x) && (0..self.map.height).contains(&y) }
     fn known_owner(&self, owner: Option<i64>) -> bool {
         owner.is_none_or(|p| p == -1 || p == self.viewer.player || self.contacts.iter().any(|c| c.player == p))
@@ -316,6 +331,16 @@ impl Observation {
                 return Err("invalid terminal state/reason or restricted viewer disclosure".into());
             }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
+            if let Some(events) = &choices.events {
+                let mut ids = BTreeSet::new();
+                for event in events {
+                    let mut options = BTreeSet::new();
+                    if event.id < 0 || !ids.insert(event.id) || event.kind.is_empty()
+                        || event.options.iter().any(|o| o.id < 0 || !options.insert(o.id) || o.kind.is_empty()) {
+                        return Err("invalid/duplicate observed event identity".into());
+                    }
+                }
+            }
             let mandatory = self.mandatory.as_ref().ok_or("v2 observation requires mandatory")?;
             if !symbols(&choices.research, "TECH_") || !symbols(&choices.policy_branches, "POLICY_BRANCH_")
                 || !symbols(&choices.policies, "POLICY_") || mandatory.blocking_type != economy.blocking_type
@@ -393,6 +418,10 @@ impl Observation {
             return Err("observed action target is outside the map".into());
         }
         let economy = &self.own.economy.players[0];
+        if action.kind == "event_choice" && !self.choices.as_ref().and_then(|c| c.events.as_ref())
+            .is_some_and(|events| events.iter().any(|e| e.id == action.x && e.options.iter().any(|o| o.id == action.y))) {
+            return Err("event choice outside current legal options".into());
+        }
         if action.kind == "research" && (economy.known_techs.contains(&action.symbol) || (economy.research.id >= 0 && economy.research_bank.is_none())) {
             return Err("observed research is already known or unfinished".into());
         }
