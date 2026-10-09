@@ -18,6 +18,7 @@
 #include <fstream>
 #include <sstream>
 #include "mod_registry.h"
+#include "stream_trace.h"
 static ModRegistry activatedMods;
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
@@ -937,6 +938,9 @@ struct HashStream : FDataStream {
         if (dump) fwrite(buf, 1, n, dump);
         if (trace && pos >= traceFrom && pos < traceTo) {      // same raw stack walk as save.cpp's read trace
             fprintf(trace, "%u %u ", pos, n);
+#ifdef CIV5_HOST_X64
+            traceX64Callers(trace, dllBase, dllSize);
+#else
             unsigned* sp = (unsigned*)_AddressOfReturnAddress();
             for (int i = 0, found = 0; i < 512 && found < 4; ++i) {
                 unsigned a = sp[i];
@@ -945,6 +949,7 @@ struct HashStream : FDataStream {
                 if (c[-5] != 0xe8 && !(c[-6] == 0xff && (c[-5] & 0x38) == 0x10) && !(c[-2] == 0xff && (c[-1] & 0x38) == 0x10) && !(c[-3] == 0xff && (c[-2] & 0x38) == 0x10)) continue;
                 fprintf(trace, found++ ? ",%x" : "%x", a - (unsigned)dllBase);
             }
+#endif
             for (unsigned i = 0; i < n && i < 8; ++i) fprintf(trace, i ? "%02x" : " %02x", ((const unsigned char*)buf)[i]);
             fprintf(trace, "\n");
         }

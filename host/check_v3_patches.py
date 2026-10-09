@@ -1,4 +1,5 @@
-"""Apply-check V3's five x86/nine x64 patches on private copies of vp-src."""
+"""Apply-check the V3 baseline and R10 patches on private copies of vp-src."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,16 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = ['vp_plot_init.patch', 'vp_state_init.patch', 'vp_team_flags.patch', 'vp_trait_yield_flags.patch']
 X64 = ['vp_x64.patch', 'vp_x64_save_counts.patch', 'vp_x64_localization.patch', 'vp_trace.patch']
 NAME = ['vp_unit_name_lifetime.patch']
+R10 = ['vp_espionage_reader.patch', 'vp_trait_combat_improvement_init.patch', 'vp_team_counter_init.patch']
 
 
 def main():
-    work = ROOT/'host/work/v3'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=ROOT/'host/work/v3')
+    work = parser.parse_args().out
     reference = ROOT.with_name('civ5')/'vp-src'
     files = set()
-    for name in X64+STATE+NAME:
+    for name in X64+STATE+NAME+R10:
         files.update(re.findall(r'^(?:--- a|\+\+\+ b)/(.+)$', (ROOT/'host'/name).read_text(), re.M))
     report = {}
-    for arch, patches in [('x86', STATE+NAME), ('x64', X64+STATE+NAME)]:
+    for arch, patches in [('x86', STATE+NAME+R10), ('x64', X64+STATE+NAME+R10)]:
         directory = work/('apply-'+arch)
         directory.mkdir(parents=True, exist_ok=False)
         for name in files:
@@ -40,12 +44,12 @@ def main():
             (work/'apply-check.json').write_text(json.dumps(report, indent=2)+'\n')
             child.check_returncode()
             subprocess.run(['git', '-C', str(directory), 'apply', str(patch)], check=True)
-        if arch == 'x86':
-            actual = ROOT.with_name('civ5-vp-v1')
-            for name in files:
-                candidate = directory/name
-                if candidate.is_file():
-                    assert candidate.read_text() == (actual/name).read_text(), name
+            if arch == 'x86' and name == NAME[-1]:
+                actual = ROOT.with_name('civ5-vp-v1')
+                for filename in files:
+                    candidate = directory/filename
+                    if candidate.is_file():
+                        assert candidate.read_text() == (actual/filename).read_text(), filename
         print(arch, 'PASS', len(patches), 'patches')
 
 

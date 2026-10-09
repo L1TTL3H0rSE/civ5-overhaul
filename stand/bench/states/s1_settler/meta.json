@@ -3,59 +3,59 @@
   "hashes": {
     "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
     "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
-    "state.c5rt": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+    "state.c5rt": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
   },
   "name": "s1_settler",
   "probe_load": {
     "observation_sha256": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
     "prompt_version": "b3-v3",
-    "rendered_sha256": "fdac127136f8dcdfbfaa92a50549afee022e539ecc43723783d2f386f88c661d",
+    "rendered_sha256": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
     "source": {
       "environment": "state-load/environment.json",
       "kind": "save_v1",
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\checkpoint.c5rt",
-      "sha256": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+      "path": "D:\\civ5-r10\\work\\b4-fixed\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\checkpoint.c5rt",
+      "sha256": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
     },
     "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
   },
   "profile": {
     "db": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\modded.db",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
       "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
       "size": 7582720
     },
     "dll": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\CvGameCore_Expansion2.dll",
-      "sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
-      "size": 17259520
+      "path": "D:\\civ5-r10\\out\\r10-v1-fixed\\CvGameCore_Expansion2.dll",
+      "sha256": "3cbcae3bf79d2d5328506376e261d128b8ed1bd1f38f27467469c8cc90e649cd",
+      "size": 17257984
     },
     "host": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\civ5host64.exe",
-      "sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
-      "size": 951296
+      "path": "D:\\civ5-r10\\out\\r10-v1-fixed\\civ5host64.exe",
+      "sha256": "e0c21e43e34dd609039a7124c97cd0be1ae7f49a017b28bbd9a7ee314635aaf0",
+      "size": 962048
     },
     "r1_lua.dll": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_lua.dll",
-      "sha256": "178abe2a9ad2eb1abdc843a70bf334f8e8e0b25d8bcca0b2aa07c43212cfde98",
+      "path": "D:\\civ5-r10\\out\\r10-v1-fixed\\r1_lua.dll",
+      "sha256": "b8ff79a2c98d5a48122e7b50c1dff3d5c23c88a6ed78f86eef4c5d08b6422c77",
       "size": 126464
     },
     "r1_sqlite.dll": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\r1_sqlite.dll",
-      "sha256": "ae7818ae018096d64b74aadcb665dc39f4574356f86b27e58709545c311671b0",
+      "path": "D:\\civ5-r10\\out\\r10-v1-fixed\\r1_sqlite.dll",
+      "sha256": "cd75655e526df7ac4f08f28d8f05f0cd0bc19bab037c65284f45913f24f988f0",
       "size": 477184
     },
     "runtime": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\runtime\\target\\debug\\civ5-runtime.exe",
-      "sha256": "dbe1e2061d7bed2d3a914f676a29670d4416afdb48e89bd834fe2fcb61778e29",
-      "size": 27446723
+      "path": "D:\\civ5-r10\\work\\rust\\debug\\civ5-runtime.exe",
+      "sha256": "7ba9d1cc2ec4a4e97af624f27a792b96a18aa0a5ae9eca53e0f766bc822c0c47",
+      "size": 27447235
     },
     "text": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\localization.db",
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
       "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
       "size": 53306368
     },
     "zlib1.dll": {
-      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\out\\x64\\zlib1.dll",
+      "path": "D:\\civ5-r10\\out\\r10-v1-fixed\\zlib1.dll",
       "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
       "size": 120814
     }
@@ -117,54 +117,48 @@
     },
     "fixture": "host/fixtures/b4_s1_settler.lua"
   },
-  "render_refresh": {
-    "method": "Pure final B3 renderer on the unchanged audited observation; native load evidence retained.",
-    "prior_rendered_sha256": "fdac127136f8dcdfbfaa92a50549afee022e539ecc43723783d2f386f88c661d",
-    "rendered_sha256": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
-    "source": "stand/play/view.py",
-    "source_sha256": "8406c5d9a228206c9adcdd7a5b46f96be983c14e82a4330df4744f53bff2439f"
-  },
   "repeatability": {
     "first": {
       "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
       "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
-      "state.c5rt": "68ec2295a4a157162702da1d6a90f506dba121930e4919fdcc34c88318a02e48"
+      "state.c5rt": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
     },
     "same_bytes": {
-      "meta.json": false,
+      "meta.json": true,
       "observation.json": true,
       "rendered.txt": true,
-      "state.c5rt": false
+      "state.c5rt": true
     },
     "second": {
       "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
       "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
-      "state.c5rt": "6ebcaed90c052c25a572618a6f9bbafdccbfc241cff76646688ad77bdc441fa6"
+      "state.c5rt": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
     },
-    "status": "FAIL"
+    "status": "PASS"
   },
   "save_v1": {
     "fields": {
       "checkpoint": "final",
-      "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-b4\\host\\work\\b4\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\commands.jsonl",
+      "commands_path": "D:\\civ5-r10\\work\\b4-fixed\\regenerate\\s1_settler\\build\\sessions\\state-b4-1\\commands.jsonl",
       "commands_sha256": "ff77b7463ac58d4da3ea3f35200697f6c9f22fc8ca0a4cfe1ba09a0361e340f8",
       "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
-      "dll_sha256": "6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
+      "diagnostic_history": "host-events-v1",
+      "dll_sha256": "3cbcae3bf79d2d5328506376e261d128b8ed1bd1f38f27467469c8cc90e649cd",
       "fixture_sha256": "aeb61f6eefb18f6fc4df6a4b3cadbd20961706391ae55dce716773481e1cd33f",
-      "host_sha256": "5d636887c0049593ac1dec8f4939dbc6c50b7a62b7064c9a164bfc68cb11a365",
+      "host_sha256": "e0c21e43e34dd609039a7124c97cd0be1ae7f49a017b28bbd9a7ee314635aaf0",
       "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
       "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "rules": "VP-5.4.6-43;dll-sha256=6409438391dc3c0b70bd8f2c9d876155a536848007ccb30c4c209fe5e53044c2",
-      "runtime_sha256": "a3b8cc18ba5242fc3b6a5896217755176217d4a04dcf0efc167a6c8dfd2f86b0",
+      "rules": "VP-5.4.6-43;dll-sha256=3cbcae3bf79d2d5328506376e261d128b8ed1bd1f38f27467469c8cc90e649cd",
+      "runtime_sha256": "e7fd56732dd23bce5bc0bb46d8dc4dca487af6f73be10287d77755931e4b34f5",
       "runtime_version": "civ5-x64-save-v1",
       "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
     },
     "numbers": [
       1,
       0,
-      12555,
-      11757192,
-      146721
+      12519,
+      11757168,
+      146000
     ]
   },
   "single_decision": {
@@ -187,19 +181,18 @@
   "sizes": {
     "observation.json": 16586,
     "rendered.txt": 2060,
-    "state.c5rt": 147906
+    "state.c5rt": 147207
   },
   "sources": {
-    "stand/bench/agent.py": "ca8038bb70597e6c1e6639a9331921af40550fe61f4550524da62d37a4fca3bf",
-    "stand/bench/llm_agent.py": "ad520ebabf3000853d87c3c254d738e6c6dba12dcdd46e478df3c9dbbe0a0591",
-    "stand/bench/make_states.py": "180f8b54a3ece222cdfba0d699a2e043fab4fe0a39d8ddc846a819809685a4ec",
+    "stand/bench/agent.py": "fe90cd229461d17e7b08b8c3b96bf8a7d48414c7653ac064aafdd06f4eb79e3a",
+    "stand/bench/llm_agent.py": "c84426fb379e9eb0a77b5663d694da7b5df3d803b5c11555dc0deabf5f92c4ee",
+    "stand/bench/make_states.py": "f485bc35f8d279f2dc9fb05615345dc1659cf5c774f8c0d42f7ed2fb45b9fda4",
     "stand/bench/probe.py": "e6f982946b80c77d32b64e63e78b656717f71dd78c286ff2aa025ca1e9f5557b",
-    "stand/bench/run_episode.py": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+    "stand/bench/run_episode.py": "bb8836bf2087d853451f52f6062346e4f540e8f3e1d884a602a9859cceda4ee5",
     "stand/play/commands.py": "225a48bf8629186816cfe73172025e8c02cecfc2be004accc3a1e29e099baf9d",
     "stand/play/play.py": "9bae32d46361b7ff543db85a1400cd6c4124143bd0cb1d56036884a50428eda6",
-    "stand/play/view.py": "216bfc92433a729c84cc983c8c605f30aebb2c381e33e1fb156a64c43b31f5b8",
-    "stand/run.py": "38b2cbd3aa43fa25281341d63de382c4d608ae68da4754e346ec6fe4414c13f9"
+    "stand/play/view.py": "a1238f0ced7bf8283c25a1b602090fe96f46800f942cb91e03f27a45b994dedd",
+    "stand/run.py": "e5b68d9be93894b66148db48e2018c5eeac6de665315a95f876976b05b9c2505"
   },
-  "validation_source_sha256": "65f9f71c21a625923734f0683000147fa923817c9fb1e953d51d84809e33240a",
   "version": 1
 }

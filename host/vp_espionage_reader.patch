@@ -1,0 +1,18 @@
+--- a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
+@@ -10522,6 +10522,15 @@
+ // serialization read
+ FDataStream& operator>>(FDataStream& loadFrom, CvEspionageAI& writeTo)
+ {
++	// Replace initialized vectors; appending doubles them on every load.
++	writeTo.m_aiCivOutOfTechTurn.clear();
++	writeTo.m_aiNumSpiesCaught.clear();
++	writeTo.m_aiNumSpiesKilled.clear();
++	writeTo.m_aiNumSpiesDied.clear();
++	writeTo.m_aiTurnLastSpyCaught.clear();
++	writeTo.m_aiTurnLastSpyKilled.clear();
++	writeTo.m_aiTurnLastSpyDied.clear();
++
+ 	uint uiVersion = 0;
+ 	loadFrom >> uiVersion;
+ 	MOD_SERIALIZE_INIT_READ(loadFrom);

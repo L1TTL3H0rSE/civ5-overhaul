@@ -190,7 +190,6 @@ class LibraryTests(unittest.TestCase):
                 if save.exists():
                     self.assertEqual(save.read_bytes()[:12], b'C5RTSAVE\x01\x00\x00\x00')
 
-    @unittest.expectedFailure  # R-B4-04: s1/s6/m2 differ by 14/22/17 inflated team-3 bytes between fresh processes (plan §8h, R10)
     def test_regeneration_bytes_separately_from_single_decision(self):
         files = sorted(states.LIBRARY.glob('*/meta.json'))
         self.assertTrue(files, 'no native regeneration measured')

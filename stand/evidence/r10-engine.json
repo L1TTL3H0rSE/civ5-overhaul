@@ -1574,7 +1574,545 @@
       "status": "NOT RUN"
     },
     "2": {
-      "status": "NOT RUN"
+      "status": "PARTIAL",
+      "x64_status": "PASS",
+      "x86_status": "NOT RUN",
+      "x86_reason": "stand.pipeline.engines_running reports CivilizationV_DX11.exe; no x86 process launched",
+      "processes": 24,
+      "espionage": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-second\\frozen\\state-load\\sessions\\episode-interactive-1\\r10-espionage.tsv",
+          "players": 64,
+          "vectors": 7,
+          "entries": 43,
+          "sha256": "54c9aebb1df5ccfd7188fdce48ed479aa31bc34b931f840e5e0e28757c5e3940"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-first\\frozen\\state-load\\sessions\\episode-interactive-1\\r10-espionage.tsv",
+          "players": 64,
+          "vectors": 7,
+          "entries": 43,
+          "sha256": "54c9aebb1df5ccfd7188fdce48ed479aa31bc34b931f840e5e0e28757c5e3940"
+        }
+      ],
+      "trait": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-second\\frozen\\state-load\\sessions\\episode-interactive-1\\r10-traits.tsv",
+          "traits": 48,
+          "value": -1,
+          "sha256": "4f88783dfc2278dd5055d2850b9a68490183b9d3abe4c27bf0cafa1c88002635"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-second\\build\\sessions\\state-b4-1\\r10-traits.tsv",
+          "traits": 48,
+          "value": -1,
+          "sha256": "4f88783dfc2278dd5055d2850b9a68490183b9d3abe4c27bf0cafa1c88002635"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-first\\frozen\\state-load\\sessions\\episode-interactive-1\\r10-traits.tsv",
+          "traits": 48,
+          "value": -1,
+          "sha256": "4f88783dfc2278dd5055d2850b9a68490183b9d3abe4c27bf0cafa1c88002635"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\b4-trace\\regenerate\\s1_settler-first\\build\\sessions\\state-b4-1\\r10-traits.tsv",
+          "traits": 48,
+          "value": -1,
+          "sha256": "4f88783dfc2278dd5055d2850b9a68490183b9d3abe4c27bf0cafa1c88002635"
+        }
+      ],
+      "team_poison": {
+        "before": {
+          "team_block": [
+            220646,
+            1535078
+          ],
+          "team_bytes_equal": false,
+          "team_differences": [
+            283650,
+            283651,
+            283652,
+            283653,
+            283654,
+            283655,
+            283656,
+            283657,
+            283658,
+            283659,
+            283660,
+            283661,
+            283662,
+            283663,
+            283664,
+            283665,
+            283666,
+            283667,
+            283668,
+            283669,
+            283670,
+            283671,
+            283672,
+            283673,
+            283674,
+            283675,
+            283676,
+            283677,
+            283678,
+            283679,
+            283680,
+            283681,
+            283682,
+            283683,
+            283684,
+            283685,
+            283686,
+            283687,
+            283688,
+            283689,
+            283690,
+            283691,
+            283692,
+            283693,
+            283694,
+            283695,
+            283696,
+            283697,
+            283698,
+            283699,
+            283700,
+            283701,
+            283702,
+            283703,
+            283704,
+            283705,
+            283706,
+            283707,
+            283708,
+            283709,
+            283710,
+            283711,
+            283712,
+            283713
+          ],
+          "field": "CvTeam::m_aiIgnoreWarningCount[64:80]",
+          "field_offset": 283650,
+          "field_bytes": 64,
+          "values": [
+            "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+            "22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+          ],
+          "raw_complete_equal": false,
+          "raw_difference_count": 2751
+        },
+        "after": {
+          "team_block": [
+            220646,
+            1535078
+          ],
+          "team_bytes_equal": true,
+          "team_differences": [],
+          "field": "CvTeam::m_aiIgnoreWarningCount[64:80]",
+          "field_offset": 283650,
+          "field_bytes": 64,
+          "values": [
+            "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "raw_complete_equal": false,
+          "raw_difference_count": 3236
+        },
+        "processes": 8,
+        "input_records": [
+          {
+            "profile": "r10-fields-probe",
+            "fill": 286331153,
+            "raw": "D:\\civ5-r10\\work\\poison-r10-fields-probe-286331153\\build\\sessions\\state-b4-1\\state_initial.bin",
+            "sha256": "855c41c0fb09bc0fcfc30e3d6728a843fe0a57a858ae4a22cee77dfa722627ec",
+            "bytes": 11694940,
+            "tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "profile": "r10-fields-probe",
+            "fill": 572662306,
+            "raw": "D:\\civ5-r10\\work\\poison-r10-fields-probe-572662306\\build\\sessions\\state-b4-1\\state_initial.bin",
+            "sha256": "034b6b736246b8d49990bf7990bdff818c509d03956966f3f58f87d739912ced",
+            "bytes": 11694940,
+            "tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "profile": "r10-fields-fixed",
+            "fill": 286331153,
+            "raw": "D:\\civ5-r10\\work\\poison-r10-fields-fixed-286331153\\build\\sessions\\state-b4-1\\state_initial.bin",
+            "sha256": "7462e099275bc60da24e537ef25c01b022e8a0ee25a93a38178008d6ed78a805",
+            "bytes": 11694940,
+            "tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "profile": "r10-fields-fixed",
+            "fill": 572662306,
+            "raw": "D:\\civ5-r10\\work\\poison-r10-fields-fixed-572662306\\build\\sessions\\state-b4-1\\state_initial.bin",
+            "sha256": "5f13767d7b48dfcd5be10c6a0573acfa0d159c4808157e6e5ac9a1c6cbcd2e4c",
+            "bytes": 11694940,
+            "tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "b4": {
+        "m2_research": {
+          "first": {
+            "observation.json": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675",
+            "rendered.txt": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859",
+            "state.c5rt": "c695edaa0e36b917761805c19e1e625d87516c246dec5160fe43b3d5bbc38d62"
+          },
+          "same_bytes": {
+            "meta.json": true,
+            "observation.json": true,
+            "rendered.txt": true,
+            "state.c5rt": true
+          },
+          "second": {
+            "observation.json": "3069378b1a8d552bd0f3c7688eaa1a9bf99d83c340e56fca6466486245c55675",
+            "rendered.txt": "18f681e023464a64f6d5a1f434ce61d2dd1f96d775cdfc104b4c98fae1826859",
+            "state.c5rt": "c695edaa0e36b917761805c19e1e625d87516c246dec5160fe43b3d5bbc38d62"
+          },
+          "status": "PASS"
+        },
+        "s1_settler": {
+          "first": {
+            "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+            "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+            "state.c5rt": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
+          },
+          "same_bytes": {
+            "meta.json": true,
+            "observation.json": true,
+            "rendered.txt": true,
+            "state.c5rt": true
+          },
+          "second": {
+            "observation.json": "b0b83626ce610c66ac4a4a1c780a21fe5d4612193dbb49a2c3484167bca92bac",
+            "rendered.txt": "3ebe78aaa9c96672fde3ff6506f731520ddd842a0a61234569b956e356f2f086",
+            "state.c5rt": "2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee"
+          },
+          "status": "PASS"
+        },
+        "s6_unhappiness": {
+          "first": {
+            "observation.json": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a",
+            "rendered.txt": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154",
+            "state.c5rt": "a1a4456390815fa874a47fbdd53739194040347165d09062d6f4a5ad6949bfb4"
+          },
+          "same_bytes": {
+            "meta.json": true,
+            "observation.json": true,
+            "rendered.txt": true,
+            "state.c5rt": true
+          },
+          "second": {
+            "observation.json": "7930258707bad79a82421f3b3010ea50683fe625e10ce5f575f7b0bed6cc210a",
+            "rendered.txt": "54a480e9ae96c0a90beb64d69f42bbca3132abd95ed8361dcac0fca3c4f32154",
+            "state.c5rt": "a1a4456390815fa874a47fbdd53739194040347165d09062d6f4a5ad6949bfb4"
+          },
+          "status": "PASS"
+        }
+      },
+      "apply_check": {
+        "x86": {
+          "status": "PASS",
+          "checks": [
+            {
+              "patch": "vp_plot_init.patch",
+              "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_plot_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_state_init.patch",
+              "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_state_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_flags.patch",
+              "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_yield_flags.patch",
+              "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_yield_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_unit_name_lifetime.patch",
+              "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_unit_name_lifetime.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_espionage_reader.patch",
+              "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_espionage_reader.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_combat_improvement_init.patch",
+              "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_combat_improvement_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_counter_init.patch",
+              "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_counter_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            }
+          ]
+        },
+        "x64": {
+          "status": "PASS",
+          "checks": [
+            {
+              "patch": "vp_x64.patch",
+              "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_x64_save_counts.patch",
+              "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64_save_counts.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_x64_localization.patch",
+              "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64_localization.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trace.patch",
+              "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trace.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_plot_init.patch",
+              "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_plot_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_state_init.patch",
+              "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_state_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_flags.patch",
+              "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_yield_flags.patch",
+              "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_yield_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_unit_name_lifetime.patch",
+              "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_unit_name_lifetime.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_espionage_reader.patch",
+              "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_espionage_reader.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_combat_improvement_init.patch",
+              "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_combat_improvement_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_counter_init.patch",
+              "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-three-defects\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_counter_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      "vp_commits": [
+        "af37d1d",
+        "edef4fe",
+        "0ae4c03"
+      ]
     },
     "3": {
       "status": "NOT RUN"
