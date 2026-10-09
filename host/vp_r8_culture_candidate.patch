@@ -1,0 +1,21 @@
+--- a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+@@ -5774,6 +5774,9 @@
+ template<typename PlayerCulture, typename Visitor>
+ void CvPlayerCulture::Serialize(PlayerCulture& playerCulture, Visitor& visitor)
+ {
++	r8Value("CvPlayerCulture.m_iBoredomCache", playerCulture.m_pPlayer->GetID(), playerCulture.m_iBoredomCache);
++	r8Value("CvPlayerCulture.m_iBoredomCacheTurn", playerCulture.m_pPlayer->GetID(), playerCulture.m_iBoredomCacheTurn);
++	if (r8NativeSave) { visitor(playerCulture.m_iBoredomCache); visitor(playerCulture.m_iBoredomCacheTurn); }
+ 	r8Visit(visitor, playerCulture.m_aDigCompletePlots, "playerCulture.m_aDigCompletePlots");
+ 	r8Visit(visitor, playerCulture.m_lLastTurnLifetimeCultureTimes100, "playerCulture.m_lLastTurnLifetimeCultureTimes100");
+ 	r8Visit(visitor, playerCulture.m_iLastTurnCPT, "playerCulture.m_iLastTurnCPT");
+@@ -5807,6 +5810,8 @@
+ {
+ 	CvStreamLoadVisitor serialVisitor(loadFrom);
+ 	CvPlayerCulture::Serialize(writeTo, serialVisitor);
++	// Explicit loss control, never used by the two qualification reloads.
++	if (r8NativeSave && getenv("CIV5_R8_DROP_BOREDOM")) { writeTo.m_iBoredomCache = 0; writeTo.m_iBoredomCacheTurn = 0; }
+ 	return loadFrom;
+ }
+ 

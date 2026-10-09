@@ -1,0 +1,10 @@
+--- a/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
+@@ -69,6 +69,7 @@
+ void CvWonderProductionAI::Serialize(WonderProductionAI& wonderProductionAI, Visitor& visitor)
+ {
+ 	r8Visit(visitor, wonderProductionAI.m_WonderAIWeights, "wonderProductionAI.m_WonderAIWeights");
++	if (r8NativeSave) visitor(wonderProductionAI.m_piLatestFlavorValues);
+ }
+ 
+ /// Serialization read

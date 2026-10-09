@@ -1,0 +1,165 @@
+--- a/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
+@@ -6,6 +6,9 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvR8Probe.h"
++#include "CvEnumMapSerialization.h"
++extern bool r8NativeSave;
+ #include "CvGameCoreDLLUtil.h"
+ #include "CvWonderProductionAI.h"
+ #include "CvGameCoreUtils.h"
+@@ -65,7 +68,7 @@
+ template<typename WonderProductionAI, typename Visitor>
+ void CvWonderProductionAI::Serialize(WonderProductionAI& wonderProductionAI, Visitor& visitor)
+ {
+-	visitor(wonderProductionAI.m_WonderAIWeights);
++	r8Visit(visitor, wonderProductionAI.m_WonderAIWeights, "wonderProductionAI.m_WonderAIWeights");
+ }
+ 
+ /// Serialization read
+@@ -78,6 +81,7 @@
+ /// Serialization write
+ void CvWonderProductionAI::Write(FDataStream& kStream) const
+ {
++	r8Value("CvWonderProductionAI.m_piLatestFlavorValues", m_pPlayer->GetID(), m_piLatestFlavorValues);
+ 	CvStreamSaveVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
+ }
+--- a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+@@ -6,6 +6,9 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvR8Probe.h"
++#include "CvEnumMapSerialization.h"
++extern bool r8NativeSave;
+ #include "CvGameCoreDLLUtil.h"
+ #include "CvInternalGameCoreUtils.h"
+ #include "ICvDLLUserInterface.h"
+@@ -50,12 +53,12 @@
+ template<typename GreatWork, typename Visitor>
+ void CvGreatWork::Serialize(GreatWork& greatWork, Visitor& visitor)
+ {
+-	visitor(greatWork.m_szGreatPersonName);
+-	visitor(greatWork.m_eType);
+-	visitor(greatWork.m_eClassType);
+-	visitor(greatWork.m_iTurnFounded);
+-	visitor(greatWork.m_eEra);
+-	visitor(greatWork.m_ePlayer);
++	r8Visit(visitor, greatWork.m_szGreatPersonName, "greatWork.m_szGreatPersonName");
++	r8Visit(visitor, greatWork.m_eType, "greatWork.m_eType");
++	r8Visit(visitor, greatWork.m_eClassType, "greatWork.m_eClassType");
++	r8Visit(visitor, greatWork.m_iTurnFounded, "greatWork.m_iTurnFounded");
++	r8Visit(visitor, greatWork.m_eEra, "greatWork.m_eEra");
++	r8Visit(visitor, greatWork.m_ePlayer, "greatWork.m_ePlayer");
+ }
+ 
+ /// Serialization read
+@@ -835,8 +838,8 @@
+ template<typename GameCulture, typename Visitor>
+ void CvGameCulture::Serialize(GameCulture& gameCulture, Visitor& visitor)
+ {
+-	visitor(gameCulture.m_CurrentGreatWorks);
+-	visitor(gameCulture.m_bReportedSomeoneInfluential);
++	r8Visit(visitor, gameCulture.m_CurrentGreatWorks, "gameCulture.m_CurrentGreatWorks");
++	r8Visit(visitor, gameCulture.m_bReportedSomeoneInfluential, "gameCulture.m_bReportedSomeoneInfluential");
+ }
+ 
+ /// Serialization read
+@@ -5771,32 +5774,32 @@
+ template<typename PlayerCulture, typename Visitor>
+ void CvPlayerCulture::Serialize(PlayerCulture& playerCulture, Visitor& visitor)
+ {
+-	visitor(playerCulture.m_aDigCompletePlots);
+-	visitor(playerCulture.m_lLastTurnLifetimeCultureTimes100);
+-	visitor(playerCulture.m_iLastTurnCPT);
+-
+-	visitor(playerCulture.m_aiCulturalInfluenceTimes100);
+-	visitor(playerCulture.m_aiLastTurnCulturalInfluenceTimes100);
+-	visitor(playerCulture.m_aiLastTurnCulturalIPTTimes100);
+-
+-	visitor(playerCulture.m_bReportedTwoCivsAway);
+-	visitor(playerCulture.m_bReportedOneCivAway);
+-
+-	visitor(playerCulture.m_eOpinion);
+-	visitor(playerCulture.m_ePreferredIdeology);
+-	visitor(playerCulture.m_iOpinionUnhappiness);
+-	visitor(playerCulture.m_iLastUpdate);
+-	visitor(playerCulture.m_iLastThemUpdate);
+-	visitor(playerCulture.m_strOpinionTooltip);
+-	visitor(playerCulture.m_strOpinionUnhappinessTooltip);
+-	visitor(playerCulture.m_eOpinionBiggestInfluence);
+-	visitor(playerCulture.m_iTurnIdeologyAdopted);
+-	visitor(playerCulture.m_iTurnIdeologySwitch);
+-
+-	visitor(playerCulture.m_iSwappableWritingIndex);
+-	visitor(playerCulture.m_iSwappableArtIndex);
+-	visitor(playerCulture.m_iSwappableArtifactIndex);
+-	visitor(playerCulture.m_iSwappableMusicIndex);
++	r8Visit(visitor, playerCulture.m_aDigCompletePlots, "playerCulture.m_aDigCompletePlots");
++	r8Visit(visitor, playerCulture.m_lLastTurnLifetimeCultureTimes100, "playerCulture.m_lLastTurnLifetimeCultureTimes100");
++	r8Visit(visitor, playerCulture.m_iLastTurnCPT, "playerCulture.m_iLastTurnCPT");
++
++	r8Visit(visitor, playerCulture.m_aiCulturalInfluenceTimes100, "playerCulture.m_aiCulturalInfluenceTimes100");
++	r8Visit(visitor, playerCulture.m_aiLastTurnCulturalInfluenceTimes100, "playerCulture.m_aiLastTurnCulturalInfluenceTimes100");
++	r8Visit(visitor, playerCulture.m_aiLastTurnCulturalIPTTimes100, "playerCulture.m_aiLastTurnCulturalIPTTimes100");
++
++	r8Visit(visitor, playerCulture.m_bReportedTwoCivsAway, "playerCulture.m_bReportedTwoCivsAway");
++	r8Visit(visitor, playerCulture.m_bReportedOneCivAway, "playerCulture.m_bReportedOneCivAway");
++
++	r8Visit(visitor, playerCulture.m_eOpinion, "playerCulture.m_eOpinion");
++	r8Visit(visitor, playerCulture.m_ePreferredIdeology, "playerCulture.m_ePreferredIdeology");
++	r8Visit(visitor, playerCulture.m_iOpinionUnhappiness, "playerCulture.m_iOpinionUnhappiness");
++	r8Visit(visitor, playerCulture.m_iLastUpdate, "playerCulture.m_iLastUpdate");
++	r8Visit(visitor, playerCulture.m_iLastThemUpdate, "playerCulture.m_iLastThemUpdate");
++	r8Visit(visitor, playerCulture.m_strOpinionTooltip, "playerCulture.m_strOpinionTooltip");
++	r8Visit(visitor, playerCulture.m_strOpinionUnhappinessTooltip, "playerCulture.m_strOpinionUnhappinessTooltip");
++	r8Visit(visitor, playerCulture.m_eOpinionBiggestInfluence, "playerCulture.m_eOpinionBiggestInfluence");
++	r8Visit(visitor, playerCulture.m_iTurnIdeologyAdopted, "playerCulture.m_iTurnIdeologyAdopted");
++	r8Visit(visitor, playerCulture.m_iTurnIdeologySwitch, "playerCulture.m_iTurnIdeologySwitch");
++
++	r8Visit(visitor, playerCulture.m_iSwappableWritingIndex, "playerCulture.m_iSwappableWritingIndex");
++	r8Visit(visitor, playerCulture.m_iSwappableArtIndex, "playerCulture.m_iSwappableArtIndex");
++	r8Visit(visitor, playerCulture.m_iSwappableArtifactIndex, "playerCulture.m_iSwappableArtifactIndex");
++	r8Visit(visitor, playerCulture.m_iSwappableMusicIndex, "playerCulture.m_iSwappableMusicIndex");
+ }
+ 
+ /// Serialization read
+--- a/CvGameCoreDLL_Expansion2/CvCitySpecializationAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCitySpecializationAI.cpp
+@@ -7,6 +7,9 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++#include "CvR8Probe.h"
++#include "CvEnumMapSerialization.h"
++extern bool r8NativeSave;
+ #include "CvCitySpecializationAI.h"
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+@@ -253,14 +256,14 @@
+ template<typename CitySpecializationAI, typename Visitor>
+ void CvCitySpecializationAI::Serialize(CitySpecializationAI& citySpecializationAI, Visitor& visitor)
+ {
+-	visitor(citySpecializationAI.m_bSpecializationsDirty);
+-	visitor(citySpecializationAI.m_bInterruptWonders);
+-	visitor(citySpecializationAI.m_bInterruptBuildings);
+-	visitor(citySpecializationAI.m_bChooseNewWonder);
+-	visitor(citySpecializationAI.m_eNextWonderDesired);
+-	visitor(citySpecializationAI.m_iWonderCityID);
+-	visitor(citySpecializationAI.m_iNextWonderWeight);
+-	visitor(citySpecializationAI.m_iLastTurnEvaluated);
++	r8Visit(visitor, citySpecializationAI.m_bSpecializationsDirty, "citySpecializationAI.m_bSpecializationsDirty");
++	r8Visit(visitor, citySpecializationAI.m_bInterruptWonders, "citySpecializationAI.m_bInterruptWonders");
++	r8Visit(visitor, citySpecializationAI.m_bInterruptBuildings, "citySpecializationAI.m_bInterruptBuildings");
++	r8Visit(visitor, citySpecializationAI.m_bChooseNewWonder, "citySpecializationAI.m_bChooseNewWonder");
++	r8Visit(visitor, citySpecializationAI.m_eNextWonderDesired, "citySpecializationAI.m_eNextWonderDesired");
++	r8Visit(visitor, citySpecializationAI.m_iWonderCityID, "citySpecializationAI.m_iWonderCityID");
++	r8Visit(visitor, citySpecializationAI.m_iNextWonderWeight, "citySpecializationAI.m_iNextWonderWeight");
++	r8Visit(visitor, citySpecializationAI.m_iLastTurnEvaluated, "citySpecializationAI.m_iLastTurnEvaluated");
+ }
+ 
+ /// Serialization read

@@ -1,0 +1,103 @@
+--- a/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp
+@@ -4777,14 +4777,21 @@
+ 
+ FDataStream& operator>>(FDataStream& loadFrom, CvExplorationPlotSet& writeTo)
+ {
+-	unsigned buckets = 0;
+ 	if (r8NativeSave) {
+-		loadFrom >> buckets;
+-		if (!buckets || buckets > (1u << 22)) throw std::runtime_error("invalid saved exploration buckets");
+-	}
+-	CvStreamLoadVisitor serialVisitor(loadFrom);
+-	CvExplorationPlotSet::Serialize(writeTo, serialVisitor);
+-	if (r8NativeSave) writeTo.m_aValues.rehash(buckets);
++        unsigned buckets = 0, count = 0; loadFrom >> buckets >> count;
++        if (!buckets || buckets > (1u << 22) || count > (unsigned)GC.getMap().numPlots())
++            throw std::runtime_error("invalid saved exploration size");
++        typedef std::pair<int, CvExplorationPlotSet::ExploreEntry> Entry;
++        std::vector<Entry> entries(count);
++        for (unsigned i = 0; i < count; ++i) loadFrom >> entries[i];
++        writeTo.m_aValues.clear(); writeTo.m_aValues.rehash(buckets);
++        // VC90 inserts new entries at the front of their bucket.
++        for (std::vector<Entry>::reverse_iterator i = entries.rbegin(); i != entries.rend(); ++i)
++            if (!writeTo.m_aValues.insert(*i).second) throw std::runtime_error("duplicate saved exploration plot");
++        return loadFrom;
++    }
++    CvStreamLoadVisitor serialVisitor(loadFrom);
++    CvExplorationPlotSet::Serialize(writeTo, serialVisitor);
+ 	return loadFrom;
+ }
+ 
+--- a/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
+@@ -89,3 +89,5 @@
+ 
+ bool r8NativeSave = false;
+ extern "C" __declspec(dllexport) void Civ5R8NativeSave(bool enabled) { r8NativeSave = enabled; }
++
++bool r8NativeLoad = false;
+--- a/CvGameCoreDLL_Expansion2/CvGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGame.cpp
+@@ -9,6 +9,7 @@
+ #include "CvGameCoreDLLPCH.h"
+ #include "CvR8Probe.h"
+ extern bool r8NativeSave;
++extern bool r8NativeLoad;
+ #include "CvGameCoreUtils.h"
+ #include "CvInternalGameCoreUtils.h"
+ #include "CvGame.h"
+@@ -1085,9 +1086,10 @@
+ 			pBuilding->UpdateUnitTypesUnlocked();
+ 	}
+ 
+-	GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
++	if (!r8NativeLoad) GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
+ 
+ 	CvPlayerManager::Refresh(false);
++	r8NativeLoad = false;
+ }
+ 
+ 
+@@ -10975,6 +10977,7 @@
+ //	--------------------------------------------------------------------------------
+ void CvGame::Read(FDataStream& kStream)
+ {
++	r8NativeLoad = r8NativeSave;
+ 	int iI = 0;
+ 
+ 	reset(NO_HANDICAP);
+--- a/CvGameCoreDLL_Expansion2/CvPlayer.cpp
++++ b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "CvGameCoreDLLPCH.h"
+ #include "CvR8Probe.h"
++extern bool r8NativeSave, r8NativeLoad;
+ #include "CvGlobals.h"
+ #include "CvArea.h"
+ #include "CvMap.h"
+@@ -45954,6 +45955,7 @@
+ 	r8Visit(visitor, player.m_refuseDefensivePactTrade, "player.m_refuseDefensivePactTrade");
+ 	r8Visit(visitor, player.m_refuseBrokeredWarTrade, "player.m_refuseBrokeredWarTrade");
+ 	r8Visit(visitor, player.m_refuseBrokeredPeaceTrade, "player.m_refuseBrokeredPeaceTrade");
++	if (r8NativeSave) { visitor(player.m_viPlotFoundValues); visitor(player.m_iPlotFoundValuesUpdateTurn); }
+ 	r8Visit(visitor, player.m_refuseResearchAgreementTrade, "player.m_refuseResearchAgreementTrade");
+ }
+ 
+@@ -47015,6 +47017,7 @@
+ 
+ void CvPlayer::UpdateMilitaryStats()
+ {
++	if (r8NativeLoad) return;
+ 	m_iFractionOriginalCapitalsUnderControl = 0;
+ 	m_iAvgUnitExp100 = 0;
+ 
+@@ -50975,6 +50978,7 @@
+ 
+ void CvPlayer::invalidatePlotFoundValues()
+ {
++	if (r8NativeLoad) return;
+ 	m_iPlotFoundValuesUpdateTurn = -1;
+ }
+ 

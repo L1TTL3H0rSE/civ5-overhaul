@@ -1,3 +1,24 @@
+# R8 native save qualification boundary
+
+Native v1 carries exact validated host combat/city-damage history with explicit
+`diagnostic_history=host-events-v1`. The legacy13-field envelope declares history absent
+and yields empty history; exact binary/profile identities remain mandatory. Layout and
+pre-engine validation: [save_format.md](save_format.md).
+
+Two fresh Huge43 loads and two combat-fixture loads are byte-equal in all nine PATHS
+immediately. This qualifies observation-history representation. Full large-game continuation
+remains unqualified: production DLL serialization omits history-dependent danger/trade/AI
+state, and the load lifecycle changes other fields. Isolated R8 candidates achieve nine-PATH
+equality100..105 and full raw equality at100; raw game/player continuation remains FAIL.
+Candidate layouts/probes are outside the normal eight-patch profile and must never be
+rebound to another binary identity or imported as ordinary `.Civ5Save`.
+
+No category4 reload difference is accepted: official x86 save/load proof is NOT RUN.
+Unresolved losses remain category5. Category2/3 causal findings and scope are recorded in
+[r8-reload.json](../stand/evidence/r8-reload.json). Full DLL byte coverage does not cover
+every nonserialized cache; AStar secondary partial-move nodes/scratch are explicitly outside
+the current cache probe.
+
 # R7 build variants
 
 `host/build_x64.py --opt O1|O2` defaults to O1 (unchanged flags). O2 uses a separate

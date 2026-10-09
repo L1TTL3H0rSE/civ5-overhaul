@@ -1,24 +1,49 @@
-# R8 — in progress: commit 0 PASS; reload loss reproduced (2026-10-09)
+# R8 - PARTIAL: measured reload losses; native history qualified (2026-10-09)
 
-The native v1 envelope now carries exact combat and city-damage callback history,
-validated before the DLL reader. Three R2 triplets, two fresh immediate reloads of
-the existing 30-turn combat fixture (nine PATHS byte-equal), 30 native decoder cases
-and four publication checks pass. Huge-43 history qualification is still running.
+Commit0 passes both merged x64 builds and the required R6/R7 checks. Native v1 now
+carries validated exact combat/city-damage history, or explicitly declares it absent.
+Two fresh Huge43 loads and two combat-fixture loads match all nine PATHS byte-for-byte
+immediately; three R2 triplets and 30 decoder/four publication controls also pass.
 
-A new R7-sparse 105-turn producer and two fresh turn-100 reloads reproduce the gameplay
-split at turn 101: player 8's first unit x=117 versus 118. The first serialized byte
-split is offset 5712, `CvGame::m_listReplayMessages` (769 versus 770 records); the
-load reader also increments sessions 1 to 2. Seven espionage-AI vectors double
-43 to 86 in all 64 players: the reader appends to initialized vectors. These explain
-the exact 77,096-byte increase. Treasury fields and all three measured RNG streams
-are initially equal. Source-tagged cache comparisons retain the real danger cache,
-worked-plot order, yield caches, tactical/pathing state and map water flags. No cache
-candidate or category-4 acceptance is promoted at this point.
+Retained R4 production artifacts and a new R7-sparse105 producer reproduce the first
+GAMEPLAY split at101: player8 unit x=117 versus118. The gold8/7 case is the turn105
+ timing-only danger control. First RAW byte:5712, CvGame::m_listReplayMessages
+(769 ->770); sessions change1 ->2. Seven espionage vectors append43 entries onto43
+initialized entries in all64 players: exactly77056 of the77096 extra bytes. Three RNG
+objects and832 treasury-field occurrences are initially equal.
 
-Evidence: [r8-reload.json](../stand/evidence/r8-reload.json). The original R4 gold 8/7
-case is the turn-105 timing-only danger control; the production control first differs
-in unit movement at 101. Snapshot projection and save writing themselves produce
-zero differences in 6,497,909 tagged entries at the turn-100 save boundary.
+Measured category2 dependencies and controlled results:
+- Full real danger cache/dirty/build-turn preservation removes movement divergence
+  through104 in both reloads; gold105 still differs.
+- Longest potential trade-route map: insert retains historical values. Player10,
+  city3945, DOMAIN2: distance1426/1476 -> yield268/260 hundredths at101 -> gold808/776
+  hundredths at105. Preserve it: both fresh reloads match all nine PATHS at100..105.
+- 129 exploration maps contain equal entries in different iteration order;140 worked
+  vectors contain equal sets in different order. Original VC90 bucket counts plus
+  reverse insertion restore serialization order. Worked-order-only does not fix gold.
+- Load lifecycle changes serialized military statistics and unit cycle. Native-only
+  preservation restores EVERY raw component and complete DLL bytes immediately100.
+- Wonder AI latest flavor values differ in63 players; preserving the real field removes
+  WonderProductionAI and CitySpecializationAI serialized differences at101.
+- Host selection is player0/unit4721 before save, absent after reload; at101 the unit
+  cycle starts4721 versus2804. Selection restoration is an isolated experiment.
+
+The espionage append reader is category3. R8 also measures leading-NUL/truncated
+name bytes; R9 independently proved a dangling temporary in GetUnitNames. Its exact
+tracked lifetime patch is a research dependency, not a merge or an R8 binary-analysis claim.
+
+No DLL cache candidate is promoted. Nine-PATH continuation passes in isolated trade,
+lifecycle and flavor profiles, but raw game/player continuation still fails. Remaining
+city/culture/builder dependencies are under explicit experiments, not accepted differences.
+Official x86 save/load is NOT RUN; no category4 acceptance. R4 map water-refresh behavior
+is preserved. Full DLL serialization is byte-covered; AStar secondary partial-move nodes
+and scratch are outside the cache probe. Nested ranges and repeated global-cache rows
+are not distinct fields. Projection/save writing have zero measured side effects across
+6497909 tagged entries at the baseline100 boundary.
+
+Evidence/current gates: [r8-reload.json](../stand/evidence/r8-reload.json).
+Reproduction, candidate order and retained failed controls: [R8 tools](r8/README.md).
+Only validated diagnostic-history persistence is production code at this point.
 
 # R8 commit 0 â€” PASS (2026-10-09); reload investigation pending
 

@@ -78,6 +78,13 @@ R2 triplets, two fresh-process immediate byte comparisons on all nine PATHS afte
 qualification is recorded separately in `stand/evidence/r8-reload.json`; storing history alone
 does not establish DLL reload determinism.
 
+R8 also qualifies immediate representation on Huge/43: a real turn-100 v1 save is loaded
+by two fresh processes on the exact same profile, and the original UTF-8 bytes of all nine
+PATHS match the producer. No identity rebinding or history reconstruction is used. Production
+DLL continuation still diverges. Research cache layouts and the separate
+`host-events-r8-selection` marker are experimental and are rejected by the normal v1 decoder;
+they are not a migration or a promoted save-format change.
+
 Bounds remain 64 MiB on disk and 256 MiB inflated. Publication uses a new `<file>.tmp`, checks
 write/flush/close, then renames on the same volume without replacement. Existing destinations
 and pre-existing temporary files are never overwritten. This is an integrity checksum, not an
