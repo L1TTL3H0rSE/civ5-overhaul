@@ -1,5 +1,31 @@
 # B1 interactive episodes (R3)
 
+B5 qualification (2026-10-09, `codex/B5`) is **PASS**:
+
+| Loaded input | Turn range per process | Commands per process | Fresh processes |
+|---|---|---:|---:|
+| Requested Austria copy, SHA256 `664f4120…` | 0 → 30 | 176 | 2/2 PASS |
+| v1 written by `play.py` after five loaded turns, SHA256 `4ab8bcdb…` | 5 → 35 | 180 | 2/2 PASS |
+
+Each pair has byte-identical full `steps.jsonl`; all four have fog audit PASS,
+zero host refusals (reason lists empty), clean exit and explicit `turn_limit`.
+Each actually applies `PROMOTION_SURVIVALISM_1` to Pathfinder 1003 at turn 14.
+`play.py`'s 26-command save prefix also matches the first five B1 turns byte for byte.
+The corrected native B3 fault suite and 25 pure bench/event tests pass. B3's one
+intentional combat/combat refusal is `move destination not applicable: cannot end movement on target`;
+its exact replay, zero-budget/no-dispatch and canary checks pass. No real models were called.
+
+The x64 profile and Rust executable were copied read-only from `civ5-r6`, with
+matching host/runtime/toolchain sources (102 files; CRLF normalized) and binary
+hashes verified against final R6 evidence. B3's `x64-final-trace` is an identical
+local copy. No rebuild or download was needed. Two preliminary CLI runs timed out
+at 21/19 turns under the default 600-second deadline; they remain recorded as failures.
+Qualification uses the existing `run_episode` overrides with `--timeout 1800`,
+N=30 and K=12 unchanged. Exact commands, helper source, inputs, hashes, both pairs,
+and unsuccessful attempts are in [B5 evidence](../evidence/b5-loaded-b1.json).
+No new `R-B5-xx` request was encountered within this scope. Large-game R8
+uninterrupted-versus-reloaded equivalence is NOT RUN.
+
 B5 adds the owner-approved rule from `civ5-plan.md`, mandate section 8f: only
 when `mandatory.blocking_type == 9`, visit own units in ascending ID order and
 choose the first listed legal promotion for the first `promotion_ready` unit

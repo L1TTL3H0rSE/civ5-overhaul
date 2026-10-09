@@ -1,3 +1,55 @@
+# B5 — DONE (2026-10-09, codex/B5 from main 964e0c6)
+
+The owner-approved mandatory-promotion rule (mandate §8f) closes R6's turn-14
+B1 stop. Both requested loaded-input pairs now pass; these are real fresh x64
+processes driven by the existing player-observation-only B1 runner.
+
+| Input | Turn range per process | Commands per process | Replicas |
+|---|---|---:|---:|
+| Austria corpus copy, SHA256 `664f4120…` | 0 → 30 | 176 | 2/2 PASS |
+| `play.py` v1 at turn 5, SHA256 `4ab8bcdb…` | 5 → 35 (30 additional) | 180 | 2/2 PASS |
+
+All four runs: complete byte-identical `steps.jsonl` within each pair, fog audit
+PASS for players 0/1, zero refusals (empty reason lists), native/Rust clean exits,
+and explicit `turn_limit` while the player remains alive. Journal SHA256:
+
+- Original input: `bfe96674b56e1f37fd028bd08b2e9688f659b349ccd7ee827d7da900934aeac4`.
+- v1 continuation: `f70dfbbff3d6de55dacb14bccb559a48c82c4b7d7a132eb2167d1019cbf3b5c1`.
+
+`play.py` loaded the original copy, executed 26 commands through turn 5 and wrote
+a checked v1 save; its journal is the exact B1 prefix and its fog audit passes.
+Each B1 process chooses the first legal mandatory promotion on turn 14 for
+Pathfinder 1003 at (34,10), damage 97; the next observation owns Survivalism I.
+The old/new agent comparison at all 712 recorded observations finds 708 unchanged
+decisions and only the four authorized promotion choices. Nonmandatory readiness,
+empty legal lists and missing readiness are covered by the focused pure test.
+
+Validation: 25 pure bench/event tests PASS; the corrected main native B3 test
+(`96d50e7`, combat/combat occupancy) PASS, one method / four x64 episodes. Its fake
+run reaches 3 turns with 2 invalid responses and 1 intentional refusal:
+`move destination not applicable: cannot end movement on target`. Exact replay,
+zero budget with zero dispatched commands, and all-file canary scan PASS.
+The HTTP server is local and fake; real model calls are NOT RUN.
+
+Profile: copied read-only from `C:/Dev/_Personal/_Mods/civ5-r6/host/out/x64`,
+not rebuilt. All 102 tracked host/runtime/toolchain files match after CRLF
+normalization; binaries match the final R6 evidence and all six executable/DLL
+PE headers are AMD64. Host `d9ef171d…`, gameplay DLL `06457548…`, Rust `079d35e2…`.
+B3's local `host/out/x64-final-trace` alias contains the same binaries.
+
+Retained limits/attempts: the initial 600-second CLI runs reached 21/19 turns
+and failed the session deadline; neither is counted as an acceptance pass.
+Successful pairs declare 1800 seconds through the existing runner override,
+N=30/K=12 unchanged; no host, build-script, guard or refusal-policy changes.
+The private save-prefix checker first normalized CRLF incorrectly; corrected
+raw-byte comparison passes, with the successful native client/save unchanged.
+No new R-B5 request within turns 0–35. R8 large-game uninterrupted/reloaded
+state equivalence, x86, original-game play and live models are NOT RUN.
+
+Full sources, command ledger, input provenance, results, refusal reasons and
+reproduction helpers: [b5-loaded-b1.json](../stand/evidence/b5-loaded-b1.json).
+This is a scoped implementation/self-review, not independent acceptance.
+
 # R6 — PARTIAL (2026-10-09, codex/R6 from 8e45df3)
 
 The requested >=30-turn B1 acceptance is not met: two identical fresh-process
