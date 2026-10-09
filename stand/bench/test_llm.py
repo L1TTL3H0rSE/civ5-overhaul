@@ -340,6 +340,28 @@ class B2Tests(unittest.TestCase):
         (folder / 'steps.jsonl').write_bytes(b'\n'.join(llm.encoded(r) for r in rows) + b'\n')
         self.assertEqual(llm.loop_metrics(folder)['unit_back_and_forth'], dict(count=1, opportunities=4, share=.25))
 
+    def test_operating_point_records_request_and_comparison_requires_mixed(self):
+        _, first, result, requests = self.run_fake('operating', [(200, message(response()))] * 3)
+        config = json.loads((first / 'llm/config.json').read_bytes())
+        body = json.loads(next(raw for path, raw in requests if path == '/v1/messages'))
+        self.assertEqual(config['response_format_version'], llm.digest(llm.encoded(body['output_config']['format']['schema'])))
+        self.assertEqual(config['effort'], body['output_config']['effort'])
+        self.assertEqual(config['max_tokens'], body['max_tokens'])
+        self.assertEqual((config['version'], config['prompt_version'], config['cache_mode']), (2, llm.PROMPT_VERSION, llm.CACHE_MODE))
+        self.assertEqual(result['operating_point'], llm.operating_point(config))
+        second = self.root / 'different'
+        (second / 'llm').mkdir(parents=True)
+        (second / 'result.json').write_bytes((first / 'result.json').read_bytes())
+        for field, value in dict(effort='low', max_tokens=4096, cache_mode='other', prompt_version='other',
+                                 response_format_version='0' * 64, system_sha256='0' * 64, history_steps=5).items():
+            (second / 'llm/config.json').write_bytes(llm.encoded(dict(config, **{field: value})))
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, '--mixed'):
+                table([first, second])
+            self.assertIn('operating point', table([first, second], mixed=True))
+        (second / 'llm/config.json').write_bytes(llm.encoded(dict(config, version=1)))
+        with self.assertRaisesRegex(ValueError, 'version 2'):
+            table([first, second], mixed=True)
+
     def test_over_100k_never_generates(self):
         _, _, result, requests = self.run_fake('large', count=100001)
         self.assertEqual(result['end_reason'], 'prompt_limit')

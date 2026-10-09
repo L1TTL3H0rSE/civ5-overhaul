@@ -70,7 +70,7 @@ def frozen_observation(args, out):
     view = llm.render_observation(obs).encode('utf-8')
     (out / 'observation.txt').write_bytes(view)
     return obs, dict(source=origin, observation_sha256=llm.digest(data), rendered_sha256=llm.digest(view),
-                     system_sha256=llm.digest(llm.system_prompt().encode('utf-8')))
+                     system_sha256=llm.digest(llm.system_prompt().encode('utf-8')), prompt_version=llm.PROMPT_VERSION)
 
 
 def model_table(rows):
@@ -122,6 +122,7 @@ def run_probe(args):
                              why=row['why'], legal=answer is not None,
                              reason=detail, usage=row['usage'], usd=row['usd'], latency_seconds=row['latency_seconds'],
                              observation_sha256=frozen['observation_sha256'], rendered_sha256=frozen['rendered_sha256'],
+                             prompt_version=frozen['prompt_version'],
                              request_body_sha256=row['request_body_sha256'])
                 samples.append(entry)
                 result['samples'].append(entry)

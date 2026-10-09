@@ -23,6 +23,10 @@ TOKEN_KEYS = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_t
 MAX_TOKENS = 2048
 MAX_FILE = 1024 * 1024
 HISTORY = 4
+PROMPT_VERSION = 'b3-v3'
+CACHE_MODE = 'system-explicit-ephemeral-5m'
+OPERATING_KEYS = ('response_format_version', 'effort', 'max_tokens', 'cache_mode', 'prompt_version',
+                  'system_sha256', 'history_steps')
 
 # Prefixes describe harness/runtime reasons, never provider prose. Unknown reasons stay unclassified.
 REASON_PREFIXES = {
@@ -222,6 +226,12 @@ def command_schema():
 
 def system_blocks():
     return [dict(type='text', text=system_prompt(), cache_control=dict(type='ephemeral'))]
+
+
+def operating_point(config):
+    if config.get('version') != 2 or not all(k in config for k in OPERATING_KEYS):
+        raise ValueError('B3 config version 2 required; old live episodes are not comparable/replayable')
+    return {key: config[key] for key in OPERATING_KEYS}
 
 
 def reject_constant(_):
@@ -436,6 +446,7 @@ class Session:
         self.key = None if replay else read_key(os.environ, env_file or HERE.parents[1] / '.env')
         self.config = dict(version=2, model=model, effort=effort, max_usd=usd(self.limit), history_steps=HISTORY,
             max_tokens=MAX_TOKENS, max_prompt_tokens=table['max_prompt_tokens'], prices=self.rates,
+            response_format_version=digest(encoded(command_schema())), cache_mode=CACHE_MODE, prompt_version=PROMPT_VERSION,
             turns=turns, commands_per_turn=commands_per_turn, system_sha256=digest(system_prompt().encode()))
         self.expected = []
         if self.replay:
@@ -624,6 +635,7 @@ class Session:
 
     def summary(self, obs):
         return dict(model=self.model, effort=self.effort, steps=self.steps, invalid=self.invalid,
+            operating_point=operating_point(self.config),
             **refusal_summary(self.out),
             refusals=self.refusals, total_usd=usd(self.total), usage_tokens=self.usage,
             input_billing=input_billing(self.usage, self.rates),
