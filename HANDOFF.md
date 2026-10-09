@@ -1,4 +1,30 @@
-**R2, 9 октября — PARTIAL, `codex/R2`.** Код `7617cb8`, `b6ed37d`, `06f6738`, `5754697`.
+**R2 — PARTIAL; iteration 2 DONE, 9 октября, `codex/R2`.** Начальный HEAD = main: `c02216fe`.
+Коммиты реализации: `d7ea9df`, `c8dcf44`, `b3a8501`, `e24a1ce`, `fd2728e`, `0a34c20`, `4aa90a4`, `ed67377`; только локальные.
+
+- `tiny_map_move_turn` (batch): 3/3 полных PASS.
+- `tiny_map_move_turn` (Rust session): 3/3 полных PASS.
+- `tiny_map_city_five_turns` (batch): 3/3 полных PASS.
+- `tiny_map_city_five_turns` (Rust session): 3/3 полных PASS.
+- `tiny_map_policy_completion_plot_init` (batch): 3/3 полных PASS.
+- `tiny_map_policy_completion_plot_init` (Rust session): 3/3 полных PASS.
+- `tiny_map_worker_farm` (batch): 3/3 полных PASS.
+- `tiny_map_worker_farm` (Rust session): 3/3 полных PASS.
+- `tiny_map_combat_promotion` (batch): 3/3 полных PASS.
+- `tiny_map_combat_promotion` (Rust session): 3/3 полных PASS.
+- `tiny_hill_two_city_fifty_turns` (batch): 3/3 полных PASS.
+- `tiny_hill_two_city_fifty_turns` (Rust session): 3/3 полных PASS.
+- `austria_skip_turn` (batch): 1/1 полных PASS.
+
+Объем итерации 2: DONE; полный мандат R2: PARTIAL (свой save format v1 еще не готов).
+Austria: execution/pins/required original-client projection/direct P15 trace PASS; map/support равны на 3/3 checkpoint, whole-state PARTIAL.
+Граница: No remaining blocker within iteration 2. Full R2 remains PARTIAL: own save format v1 is not implemented or qualified; Austria whole-state conformance remains PARTIAL beyond the required projection.
+Фактические профили DLL и все неуспешные попытки сохранены; pins, fixture save и original-client bundle не менялись.
+CRT: `MSVCR90.dll` и `MSVCP90.dll`, VC90 x64 `/MD`, версия 9.0.30729.9635 из
+`C:\WINDOWS\WinSxS\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\`.
+Manifest запрашивает 9.0.21022.8, установленная SxS policy выбирает указанную версию; сборка DLL не распространяет.
+Игра/x86 engine не запускались; Cargo, push и merge не выполнялись. Подробности: `host/REPORT.md`, `stand/evidence/r2-x64-play.json`.
+
+**R2 iteration 1, 9 октября — PARTIAL, `codex/R2`.** Код `7617cb8`, `b6ed37d`, `06f6738`, `5754697`.
 tiny_map_move_turn (batch): PASS; tiny_map_city_five_turns (batch): PASS; tiny_map_policy_completion_plot_init (batch): PASS; tiny_map_move_turn (Rust session): PASS; tiny_map_city_five_turns (Rust session): PASS; tiny_map_policy_completion_plot_init (Rust session): PARTIAL. Legacy CLI тоже 3/3 PASS. Полные тройки совпадают с неизменными x86 semantic pins;
 semantic snapshots и callback-журналы повторяются. Закрыты различия категорий 1/2/3; VP patch — 8 hunks.
 Stopped at the reserved manual execution deadline (03:15:32 UTC), within the three-hour limit. No additional scenario was launched. Rust policy has one complete PASS and one explicitly timed-out, unqualified repeat. Граница: Qualification/time boundary, not an unresolved code symbol: finish three fresh Rust policy processes, then worker_farm, combat_promotion and tiny_hill_two_city_fifty_turns. Austria import and save format v1 remain deferred. Austria и свой save format отложены.

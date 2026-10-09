@@ -1,3 +1,78 @@
+# R2 — PARTIAL; iteration 2 DONE (2026-10-09)
+
+Iteration 2 scope: **DONE**. Full R2 remains **PARTIAL** until its own save format v1 is implemented and qualified.
+
+Started from verified HEAD = main = `c02216fec9ec159f4acfc601d244a49721e71d7d` on `codex/R2`.
+Started 03:21:03 UTC; hard deadline 06:21:03 UTC; stopped 2026-10-09T06:09:38.095054+00:00.
+Implementation commits: `d7ea9df`, `c8dcf44`, `b3a8501`, `e24a1ce`, `fd2728e`, `0a34c20`, `4aa90a4`, `ed67377`. Local only; no push/merge.
+
+| Scenario | Transport | Complete passing processes | Semantic / callback repeatability | Binary profile |
+|---|---|---:|---|---|
+| `tiny_map_move_turn` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_move_turn` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_city_five_turns` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_city_five_turns` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_policy_completion_plot_init` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_policy_completion_plot_init` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_worker_farm` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_worker_farm` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_combat_promotion` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_map_combat_promotion` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_hill_two_city_fifty_turns` | batch | 3/3 | PASS / PASS | `x64-final-trace` |
+| `tiny_hill_two_city_fifty_turns` | Rust session | 3/3 | PASS / PASS | `x64-final-trace` |
+| `austria_skip_turn` | batch | 1/1 | NOT_ESTABLISHED / NOT_ESTABLISHED | `x64-final-trace` |
+
+Completed processes require execution PASS and unchanged `stand/pins.py` across all nine PATHS and pinned callback journals.
+Every reported triple consists of three fresh host processes with identical host/DLL/Rust hashes. Policy was repeated afresh in this iteration.
+Failed attempts, missing checkpoints and exact journal prefixes remain in evidence and never count toward a triple.
+Extra Rust step snapshots have within-transport repeatability checks; they have no cross-architecture pins.
+Rows retain the actual binary profile. `x64-final-trace` contains all final fixes; earlier profiles and all attempts remain individually identified in evidence.
+Qualified final binaries are `host/out/x64-final-trace/civ5host64.exe` (SHA256 `4232337544c128ce81f312299394227ab18d10666367a1456610e8a44e770fc4`) and `CvGameCore_Expansion2.dll` (SHA256 `156de4c18acd2538c931af692015079d85be72c8d428b83b36f8b19a146b0002`). The canonical `host/out/x64` binaries remain the iteration 1 profile.
+Only the completed repetitions for the named profile are qualified. Move/city/policy-batch have additional carry-forward checks after the shared cache changes; iteration 1 is retained as historical evidence.
+The stock and plot-init policy pin sets are identical for the prescribed actions. `i2-policy-stock-pins.json` records the same six final-candidate processes against both sets; it does not claim additional runs or an unfixed stock-DLL qualification.
+
+| Difference / boundary | §3 category | Evidence / disposition |
+|---|---:|---|
+| Original 45-minute policy/combat timeouts and any deadline-truncated repetitions | 1 | Missing checkpoints and journal suffixes remain failed/unqualified; every available checkpoint is checked with unchanged pins.py |
+| Nested combat notification article grammar | 2 | d7ea9df: 10 paired x86/native cases and all 58 earlier cases byte-identical; native copy/assignment and refusal checks pass |
+| Closed FMemoryStream / legacy reader | 2 | Bounded borrowed buffer, literal byte checks, malformed-input refusals; no success stub |
+| Native size_t container counts versus legacy uint32 wire counts | 2 | Isolated VP patch; native before failure and after round-trip checks; true 64-bit RNG state retained |
+| Custom CvPathNodeArray count during unit save import | 2 | 4aa90a4: fixed uint32 wire count outside the STL helpers, overflow rejection; native test executes the actual four serializer functions against literal bytes |
+| GameTypes read/write width | 1 | Original x86 object uses signed char; all other 80 enum pairs inspected use their recorded scalar calls; corrected pregame parse ends exactly at byte 12484 |
+| Embedded save database | 2 | Real bounded Create/Write/Close in the private run cache; wrong path/mode/closed file refuse |
+| Per-record physical disk flush | 1 | Synchronous WriteFile/Close retained; normal/refusal/forced-kill bytes match; I/O errors remain exit 74; native 1000-call probe 33-34s to 0.7-0.9s |
+| Uninitialized inactive team flags in the save | 3 | Fixture offset 1605208 is m_abHasMet[64]; consume unused byte tail and clear it, preserve strict active flags; native regression and local upstream proposal |
+| Uninitialized derived tile-yield trait flags | 3 | Reset now clears three caches; Read reconstructs them from saved yields while preserving wire bytes; native literal and array tests pass |
+| plural 1?has; 2?have; notification | 2 | Ten paired x86/native library cases agree byte for byte; exact reached transform added |
+| P15 patch silently skipped by git apply from a nested directory | 1 | Old run failed trace conformance; explicit repository-root --directory application, seven real reverse checks, rebuilt trace code and final Austria trace PASS |
+| Raw serialized lengths/noisy game-team-player hashes and uncovered whole-state fields | 4 | Preserved as evidence; no full-state equivalence claim; unchanged semantic pins, required original projection, map/support and direct trace pass |
+| Remaining execution/conformance boundary | See per-run classification | No remaining blocker within iteration 2. Full R2 remains PARTIAL: own save format v1 is not implemented or qualified; Austria whole-state conformance remains PARTIAL beyond the required projection. |
+
+Austria: copied fixture SHA256 `664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d`,
+`--mode load --post-load landmasses`, fixed `austria_skip_turn` batch actions. The copied reference is
+`stand/runs/p15-reference-bundle`, provenance `independent-original-client`; originals are unchanged.
+The final run passes execution, all x86 pins, the unchanged stand required projection and the independent ordered P15 decision trace.
+`state_hash.map` and `state_hash.support` match at initial, after_human and final (3/3 checkpoints); support is `8b6119e524f05151`, maps are `a57a040aa2861e7a`, `a57a040aa2861e7a`, `9167842727ada85c`.
+Whole-state conformance remains **PARTIAL**: decoded reference saves share the existing save parser, and other RNG streams, hidden AI state, Lua/hooks and complete game/team/player serialization remain outside observed coverage.
+Raw serialized lengths/hashes are reported with category 4 limits, not accepted as whole-state equality. Earlier missing snapshots and the omitted-trace attempt remain FAIL.
+
+The x64 host and VP DLL now require the **VC90 x64 CRT through /MD**: `MSVCR90.dll` and `MSVCP90.dll`.
+PE imports and live loaded-module records agree. On this machine both come from the installed Windows SxS assembly
+`C:\WINDOWS\WinSxS\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\`
+(file version 9.00.30729.9635). The AMD64 manifest requests Microsoft.VC90.CRT 9.0.21022.8;
+SxS policy selects the installed version. They are not bundled by this build.
+Import additionally uses native zlib 1.3.1 copied from `C:\Program Files\Git\mingw64\bin\zlib1.dll`,
+SHA256 `cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443`; no download or installed-game mutation.
+
+No game or x86 engine was launched. x86 use was limited to isolated localization library probes that reject a loaded VP DLL;
+serialization widths were inspected statically. Maximum four compiler jobs; no downloads, re-pinning or success stubs.
+Protected file hashes and main HEAD are verified in evidence. The iteration 1 Cargo-cache violation remains recorded as history;
+this iteration executes the existing Rust binary without Cargo. Save format v1 remains separate, unqualified work.
+The normal journal retains synchronous process-crash visibility; only refusals force a physical disk flush. Per-record power-loss durability is not claimed.
+These are self-checks, not independent acceptance.
+
+[Evidence](../stand/evidence/r2-x64-play.json). Remaining blocker: No remaining blocker within iteration 2. Full R2 remains PARTIAL: own save format v1 is not implemented or qualified; Austria whole-state conformance remains PARTIAL beyond the required projection.
+
 # R2 iteration 1 — PARTIAL (2026-10-09)
 
 **AMD64 plays real movement, city development and the 29-turn policy scenario.**

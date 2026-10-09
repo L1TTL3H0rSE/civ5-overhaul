@@ -59,6 +59,8 @@ remaining blocker are recorded in `stand/evidence/r2-x64-play.json`; R1 alone qu
 The article grammar used by combat notifications forwards one existing argument into a nested
 text key and preserves its Gender traits (`an`, `the`, `no_article`). Ten paired x86/native cases
 and the earlier 58-case corpus match byte for byte. Other invocation/transform syntax refuses.
+The reached pantheon transform `plural 1?has; 2?have;` is also supported, with ten paired
+x86/native library cases recorded in the R2 iteration 2 evidence.
 Native regression can select the isolated binary profile with `CIV5_R1_NATIVE_OUT`.
 
 Summary mode groups argumentless Database, FLua, FDataStream and FCRC calls into counts and ordered FNV fingerprints;
