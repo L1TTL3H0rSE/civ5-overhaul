@@ -1,3 +1,67 @@
+# B2 iteration 2 — DONE, fake-server qualification (2026-10-09)
+
+The branch-built x64 host and unchanged Rust boundary now pass the real B2 qualification. Real
+Haiku/Sonnet/Opus remain **NOT RUN**; the owner runs Haiku medium, Sonnet medium and Opus low. Fable
+is excluded from the owner's round. No game, x86 engine or real API was started; spend is $0.
+
+| Check | Result |
+|---|---|
+| Full branch build, cached Lua, existing read-only toolchain | PASS, 173 VP translation units, all six patch reverse-checks |
+| Native unittest | PASS: 3-turn B1 baseline, 24 fake responses, 2 invalid, 1 actual host refusal, one HTTP 429 |
+| Native replay / zero budget | PASS: exact step bytes; budget before generation, zero dispatched actions |
+| CLI fake episode / offline replay | PASS: 10 turns, 63 decisions, zero invalid/refusals, byte-identical journals |
+| Actual observation audit / clean host exit | PASS in all seven fresh qualification processes |
+| Canary-key scan | PASS: every file in all seven episode directories |
+| Pure Python regressions | 49 PASS, no skipped tests |
+
+Native refusal is `move destination not applicable`, returned by the real host. Native fake/replay
+journal SHA256 is `c129698712d809c5714ec18fabb98f3978bdeafbd747c854c0fbae66738965a2`; ten-turn fake/replay SHA256 is
+`aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7`. Two earlier helper-attempt processes are retained separately: a ten-turn
+B1 PASS and a fake stopped at step 1 by a helper assertion (api_error, clean host exit). Total starts:
+nine x64, zero x86. The correction only changes the helper's comparison of canonical B1 input and
+nullable reason; no production adapter/renderer/guard change. Qualification commands:
+
+```powershell
+$env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
+$env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
+python host/build_x64.py --vp host/work/b2/vp --jobs 2
+$env:CIV5_B2_NATIVE_TESTS='1'
+python -m unittest stand.bench.test_llm_native -v
+Remove-Item Env:CIV5_B2_NATIVE_TESTS
+python stand/bench/check_llm_native.py --name b2-native-10-final
+```
+
+`host/out/x64-final-trace/` contains this build's profile. Host SHA256:
+`07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f`; VP DLL:
+`a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851`.
+They differ from `r2-x64-play.json`'s older final-trace candidate: current branch includes `e66cf00`
+save-v1 and save-count fixes. The build records new PE timestamps, CodeView identities/PDB paths and
+VP `__TIME__` strings. Host sources and 476 VP source files exactly match H1. Host/Lua/SQLite `.text`
+matches H1; every differing VP `.text` byte is in 189 RIP-relative string addresses: 187 identical
+strings and two build-time strings. Zlib is byte-identical to R2. No R2 binary equivalence is claimed.
+All existing final-trace patches, including save-counts and plot-init, are reverse-checked; no new
+patch, guard, pin, fixture, B1 decision or allowlist change was made.
+
+| Model | Owner effort | USD / 30 turns, short B1 replies | USD / 30 turns, 2048 output/step | Real run |
+|---|---|---:|---:|---|
+| claude-haiku-5-5 | medium | $0.067603 | $0.258616 | NOT RUN |
+| claude-sonnet-5-5 | medium | $1.352062 | $5.172322 | NOT RUN |
+| claude-opus-5-5 | low | $2.704125 | $10.344645 | NOT RUN |
+
+Measured ten-turn trajectory: 63 decisions; 30-turn proxy totals are
+520,641 input tokens charged at cache-write rate and
+5,046 output tokens. Each row in evidence retains real renderer,
+full K=4 prompt and scripted reply UTF-8 sizes plus `ceil(bytes/4)` estimates. No cache hits are assumed.
+Actual Claude tokenization, protocol framing, thinking, output length, cache use and model decision count
+remain unmeasured. The 2048-output scenario is a sensitivity calculation, not a hard cost ceiling.
+
+The 1 MiB rule applies only to files added to git. The required ignored binaries, PCH, private DBs and
+episodes are retained. `host/work/b2-native-tests.json`, `host/work/b2/b2-native-10-final.json` and build
+logs contain complete results; [b2-live.json](../stand/evidence/b2-live.json) embeds hashes and per-step
+measurements. [Owner commands and limits](../stand/bench/README.md#b2-live-model).
+Full unrelated R2 regression and real-model acceptance remain NOT RUN. H1/R3 limitations still apply.
+No `.env` was read, dependencies/downloads added, game/save installation touched, or push/merge done.
+
 # H1 — PARTIAL (2026-10-09)
 
 The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a

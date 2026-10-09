@@ -1,0 +1,3198 @@
+{
+  "api_docs": {
+    "caching": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "effort": "https://platform.claude.com/docs/en/build-with-claude/effort",
+    "fetched": "2026-10-09",
+    "messages": "https://platform.claude.com/docs/en/api/messages/create",
+    "messages_index": "Requested index exceeded fetch size limit; create endpoint fetched instead",
+    "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "token_count": "https://platform.claude.com/docs/en/api/messages/count_tokens"
+  },
+  "base_commit": "3682b07",
+  "branch": "codex/B2",
+  "build": {
+    "binaries": {
+      "CvGameCore_Expansion2.dll": {
+        "bytes": 17255424,
+        "codeview": [
+          {
+            "guid": "e8af4836347b3b844c4c44205044422e",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64\\CvGameCore_Expansion2.pdb"
+          }
+        ],
+        "machine": "0x8664",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\CvGameCore_Expansion2.dll",
+        "sections": {
+          ".data": {
+            "bytes": 175616,
+            "raw": 16073216,
+            "rva": 16080896,
+            "sha256": "290b3aec096d87532e8c7363619ed55db3f092dd647e3a20a15ff340936b6b4b"
+          },
+          ".pdata": {
+            "bytes": 956928,
+            "raw": 16248832,
+            "rva": 16941056,
+            "sha256": "d6edb318033870e6a1e41c0dfc12840137f53709b24a49e1733fc51cdfa1705b"
+          },
+          ".rdata": {
+            "bytes": 4104704,
+            "raw": 11968512,
+            "rva": 11972608,
+            "sha256": "2eb3877f0f2b060e4e6b7017fc8015bdbd6a44e20efc8ce315ff56b3d9d4d5c1"
+          },
+          ".reloc": {
+            "bytes": 48640,
+            "raw": 17206784,
+            "rva": 17903616,
+            "sha256": "d9909c5dd1bd8b2a6cd12cecb6f55e618e54ec126939842f774e1a0134bfbc61"
+          },
+          ".rsrc": {
+            "bytes": 1024,
+            "raw": 17205760,
+            "rva": 17899520,
+            "sha256": "4df1ad44815408599b1108ce86d8ab14bc3778e9deef61ff14e1cfc7a9dcc7ba"
+          },
+          ".text": {
+            "bytes": 11967488,
+            "raw": 1024,
+            "rva": 4096,
+            "sha256": "3eb8471a8175b7c85b1d075dc5b24f8013374f25465cc4a0657c7931ae42d841"
+          }
+        },
+        "sha256": "a135caf6b5211657fc58f61906041d4e9cd12725336246ea516deadfa5143851",
+        "timestamp": 1791540423
+      },
+      "civ5host64.exe": {
+        "bytes": 723456,
+        "codeview": [
+          {
+            "guid": "20ef47d688cde2494c4c44205044422e",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64\\civ5host64.pdb"
+          }
+        ],
+        "machine": "0x8664",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\civ5host64.exe",
+        "sections": {
+          ".data": {
+            "bytes": 2560,
+            "raw": 670720,
+            "rva": 675840,
+            "sha256": "b6870711b1597c5f72f27e5490a84042ff127f4a3cb6c03fd7b09f9211bd3f91"
+          },
+          ".pdata": {
+            "bytes": 47104,
+            "raw": 673280,
+            "rva": 684032,
+            "sha256": "d4a03edb4d596ab3868bc6473768140208013622d247a871dad24c90ecdb764e"
+          },
+          ".rdata": {
+            "bytes": 216064,
+            "raw": 454656,
+            "rva": 458752,
+            "sha256": "9a08985896da0e0962760c19ec5b8ffd343875611cf54c58be2f00d0510d94ef"
+          },
+          ".reloc": {
+            "bytes": 2048,
+            "raw": 721408,
+            "rva": 737280,
+            "sha256": "3fef181029c61288ee581ed26f7cd3769a565298b0b6a204b98747491d3adcc2"
+          },
+          ".rsrc": {
+            "bytes": 1024,
+            "raw": 720384,
+            "rva": 733184,
+            "sha256": "47a7dfc8f74f45f2d6cc46fe89773aa59bd4cb346467d2a79dc51ffbb5b21b7d"
+          },
+          ".text": {
+            "bytes": 453632,
+            "raw": 1024,
+            "rva": 4096,
+            "sha256": "bb69d4bdde27c13b0108a393dfb4427d95d35fc7e31c1a0dfb2ce527e9813f5b"
+          }
+        },
+        "sha256": "07d870232a89cbc8f646d8229c8cb930a474f69eedb9796e82766f7c1ad9e12f",
+        "timestamp": 1791540424
+      },
+      "r1_lua.dll": {
+        "bytes": 126464,
+        "codeview": [
+          {
+            "guid": "62915435970066a34c4c44205044422e",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64\\r1_lua.pdb"
+          }
+        ],
+        "machine": "0x8664",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\r1_lua.dll",
+        "sections": {
+          ".data": {
+            "bytes": 512,
+            "raw": 117760,
+            "rva": 122880,
+            "sha256": "ffdab967649a52c7a6ff5c6fa0dbf9cf66ff5fc4d3f91b2f38604d07dc367e17"
+          },
+          ".pdata": {
+            "bytes": 6144,
+            "raw": 118272,
+            "rva": 126976,
+            "sha256": "8a87c5112cc66f75ef07904eb722bf1d3a69c1f2f6f6ded66e5b55002c389a2f"
+          },
+          ".rdata": {
+            "bytes": 20480,
+            "raw": 97280,
+            "rva": 102400,
+            "sha256": "4913f18163bad42b6a078bce2576a6fa2ea0755b8564871640c5c4a35c454f04"
+          },
+          ".reloc": {
+            "bytes": 1024,
+            "raw": 125440,
+            "rva": 139264,
+            "sha256": "cd082db75adea234e2fb276ab81ee978740b2916505d9c8a8cef862e10d81c65"
+          },
+          ".rsrc": {
+            "bytes": 1024,
+            "raw": 124416,
+            "rva": 135168,
+            "sha256": "ef85a781142b8cacdac75173a18323151656a10e31749ebbdd7bc91cab882daa"
+          },
+          ".text": {
+            "bytes": 96256,
+            "raw": 1024,
+            "rva": 4096,
+            "sha256": "75b8c530f76bae5f230ad3706101a13833c81783850037deb0b6ad9052d70347"
+          }
+        },
+        "sha256": "67895e83ab9c779cade30ab37f944ce96637dd878e7002acdc30fd9ee0588720",
+        "timestamp": 1791540421
+      },
+      "r1_sqlite.dll": {
+        "bytes": 477184,
+        "codeview": [
+          {
+            "guid": "5d583a070bf743974c4c44205044422e",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64\\r1_sqlite.pdb"
+          }
+        ],
+        "machine": "0x8664",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\r1_sqlite.dll",
+        "sections": {
+          ".data": {
+            "bytes": 7680,
+            "raw": 455168,
+            "rva": 462848,
+            "sha256": "a77743f0aecc0b42afced7d5de56793846484fb9b32f6fbb752f7b51fcff0549"
+          },
+          ".pdata": {
+            "bytes": 11264,
+            "raw": 462848,
+            "rva": 475136,
+            "sha256": "f856acdb1cd316359ca5b858fa0c24f276c2d02dc04cfedfbd383853e8f8bedd"
+          },
+          ".rdata": {
+            "bytes": 51712,
+            "raw": 403456,
+            "rva": 409600,
+            "sha256": "2f5d6a993ca0dd11fed8b8418647da89c4c6947901384a6f39e8edbf3b46bbf5"
+          },
+          ".reloc": {
+            "bytes": 2048,
+            "raw": 475136,
+            "rva": 491520,
+            "sha256": "fa1992cd4100c651621c71f5b913b4115bf678acef3d60c40e8c86c994298ceb"
+          },
+          ".rsrc": {
+            "bytes": 1024,
+            "raw": 474112,
+            "rva": 487424,
+            "sha256": "8119bbfb51ab7d4c5ea9581117ec5d116144f2e52bac23d6e5f2e3211a4ff3bf"
+          },
+          ".text": {
+            "bytes": 402432,
+            "raw": 1024,
+            "rva": 4096,
+            "sha256": "a370af745526f8ac59c48def84ec1c74f16d2dbb0dbe940c6a103b3b98f6b946"
+          }
+        },
+        "sha256": "2926a35ab2092ab57a12fedc9f18ba3ac3a91560fdd57aa90561087faabb9ba8",
+        "timestamp": 1791540421
+      },
+      "zlib1.dll": {
+        "bytes": 120814,
+        "codeview": [],
+        "machine": "0x8664",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\zlib1.dll",
+        "sections": {
+          ".CRT": {
+            "bytes": 512,
+            "raw": 117248,
+            "rva": 135168,
+            "sha256": "b4223d02d9844d3d9278b6618bac06a9628d3212a6673b3207df4bd2785535ad"
+          },
+          ".bss": {
+            "bytes": 0,
+            "raw": 0,
+            "rva": 122880,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          ".data": {
+            "bytes": 512,
+            "raw": 82944,
+            "rva": 86016,
+            "sha256": "c471331dad84031d3ce6618079e2cf039884f410cd29ae81e9da618987dfe439"
+          },
+          ".edata": {
+            "bytes": 2560,
+            "raw": 112640,
+            "rva": 126976,
+            "sha256": "bb20824f1cd857f1869d6557be13c18c3a44ddc884ad6b1aeb1988f2a9d282e3"
+          },
+          ".idata": {
+            "bytes": 2048,
+            "raw": 115200,
+            "rva": 131072,
+            "sha256": "4321c3a14c422f911cbae7f8bc0ca09946f233c566ac3edb2ce32fa7edea3f71"
+          },
+          ".pdata": {
+            "bytes": 3072,
+            "raw": 107008,
+            "rva": 114688,
+            "sha256": "9dc55ea5a7fcb1985b03a06cd30a4e17b9f91f4ff759639d2c23c80c860534be"
+          },
+          ".rdata": {
+            "bytes": 23552,
+            "raw": 83456,
+            "rva": 90112,
+            "sha256": "d630d2e976ed2e95cba14a5f14d4390f4db2e3a9edd6c630eca195e26db939da"
+          },
+          ".reloc": {
+            "bytes": 512,
+            "raw": 118272,
+            "rva": 143360,
+            "sha256": "dacf50244b913ae667cf1576197ef7e7392364ba9ecde6b7ef6eceadf0549e7c"
+          },
+          ".text": {
+            "bytes": 81920,
+            "raw": 1024,
+            "rva": 4096,
+            "sha256": "d23f0ed6e4e3bfbd9e60834005098ace577e2ca16f0a52fe499e1c0cf406c4e0"
+          },
+          ".tls": {
+            "bytes": 512,
+            "raw": 117760,
+            "rva": 139264,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          ".xdata": {
+            "bytes": 2560,
+            "raw": 110080,
+            "rva": 118784,
+            "sha256": "8121d80889a3f2b7d89618a84f4e09dd8dc058b4657b15d11c4b571073164157"
+          }
+        },
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "timestamp": 1705996161
+      }
+    },
+    "command": "python host/build_x64.py --vp host/work/b2/vp --jobs 2",
+    "comparison": {
+      "CvGameCore_Expansion2.dll": {
+        "equals_r2": false,
+        "h1": {
+          "bytes": 17255424,
+          "codeview": [
+            {
+              "guid": "219e7666f0c372844c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64\\CvGameCore_Expansion2.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\CvGameCore_Expansion2.dll",
+          "sections": {
+            ".data": {
+              "bytes": 175616,
+              "raw": 16073216,
+              "rva": 16080896,
+              "sha256": "327ea717c87e35da40561e13e3807077bd0f8a1cc7957af013b71e27fac27d94"
+            },
+            ".pdata": {
+              "bytes": 956928,
+              "raw": 16248832,
+              "rva": 16941056,
+              "sha256": "d6edb318033870e6a1e41c0dfc12840137f53709b24a49e1733fc51cdfa1705b"
+            },
+            ".rdata": {
+              "bytes": 4104704,
+              "raw": 11968512,
+              "rva": 11972608,
+              "sha256": "3f445e7100a8556c1ed7a788404d1eb8e619982d1ced445c6445264918c7e925"
+            },
+            ".reloc": {
+              "bytes": 48640,
+              "raw": 17206784,
+              "rva": 17903616,
+              "sha256": "d9909c5dd1bd8b2a6cd12cecb6f55e618e54ec126939842f774e1a0134bfbc61"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 17205760,
+              "rva": 17899520,
+              "sha256": "4df1ad44815408599b1108ce86d8ab14bc3778e9deef61ff14e1cfc7a9dcc7ba"
+            },
+            ".text": {
+              "bytes": 11967488,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "b46c58c265785de0ed1e7d794f05cd35bd626fad9d568b0e253ed76c76c54b97"
+            }
+          },
+          "sha256": "e23d9b078ee626604b2559c438264a4f5cf4c46951fa73399747e4aced4df653",
+          "timestamp": 1791530201
+        },
+        "r2": {
+          "bytes": 17255936,
+          "codeview": [
+            {
+              "guid": "89474e6e11e168bb4c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\CvGameCore_Expansion2.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\CvGameCore_Expansion2.dll",
+          "sections": {
+            ".data": {
+              "bytes": 175616,
+              "raw": 16073728,
+              "rva": 16080896,
+              "sha256": "bcc7bbbc6ee7720ceae29e2b4560cdbaaa6a83163c16c447167a29e07f0105df"
+            },
+            ".pdata": {
+              "bytes": 956928,
+              "raw": 16249344,
+              "rva": 16941056,
+              "sha256": "6e38a7827002427df0be340dce046e3166b4b5b481b19d758278351370ddd150"
+            },
+            ".rdata": {
+              "bytes": 4105216,
+              "raw": 11968512,
+              "rva": 11972608,
+              "sha256": "9811a1829a01a0a367a5bcd68488c737c2f2e1783564befcd1952ef2fa71e165"
+            },
+            ".reloc": {
+              "bytes": 48640,
+              "raw": 17207296,
+              "rva": 17903616,
+              "sha256": "3d59485f951f2a75e30458f8298f48715ae1d09f9c82b16a0667ae342d0fd9c6"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 17206272,
+              "rva": 17899520,
+              "sha256": "4df1ad44815408599b1108ce86d8ab14bc3778e9deef61ff14e1cfc7a9dcc7ba"
+            },
+            ".text": {
+              "bytes": 11967488,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "9f793b1d3ff5146ddc5f2e705af7810fce493d5c0a22b85f254b65533eab98e9"
+            }
+          },
+          "sha256": "156de4c18acd2538c931af692015079d85be72c8d428b83b36f8b19a146b0002",
+          "timestamp": 1791523773
+        },
+        "text_equals_h1": false,
+        "text_equals_r2": false
+      },
+      "civ5host64.exe": {
+        "equals_r2": false,
+        "h1": {
+          "bytes": 723456,
+          "codeview": [
+            {
+              "guid": "1b03ab89ca9c46164c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64\\civ5host64.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\civ5host64.exe",
+          "sections": {
+            ".data": {
+              "bytes": 2560,
+              "raw": 670720,
+              "rva": 675840,
+              "sha256": "a4d2bfb67e502b4af8e157022583db9fc0f53595736cbf90c761d3c6ad47e919"
+            },
+            ".pdata": {
+              "bytes": 47104,
+              "raw": 673280,
+              "rva": 684032,
+              "sha256": "d4a03edb4d596ab3868bc6473768140208013622d247a871dad24c90ecdb764e"
+            },
+            ".rdata": {
+              "bytes": 216064,
+              "raw": 454656,
+              "rva": 458752,
+              "sha256": "54b217e27a4f69a23e132d8a7ce7dfe7071db8c5be898d4e4b6f7c2775851b65"
+            },
+            ".reloc": {
+              "bytes": 2048,
+              "raw": 721408,
+              "rva": 737280,
+              "sha256": "3fef181029c61288ee581ed26f7cd3769a565298b0b6a204b98747491d3adcc2"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 720384,
+              "rva": 733184,
+              "sha256": "47a7dfc8f74f45f2d6cc46fe89773aa59bd4cb346467d2a79dc51ffbb5b21b7d"
+            },
+            ".text": {
+              "bytes": 453632,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "bb69d4bdde27c13b0108a393dfb4427d95d35fc7e31c1a0dfb2ce527e9813f5b"
+            }
+          },
+          "sha256": "6c2156b1d7177caa89bbb0f1f7d5c50f02902c031590dd450c37cf38638e5ee0",
+          "timestamp": 1791530203
+        },
+        "r2": {
+          "bytes": 690176,
+          "codeview": [
+            {
+              "guid": "faa0fada282403d64c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\civ5host64.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\civ5host64.exe",
+          "sections": {
+            ".data": {
+              "bytes": 2560,
+              "raw": 639488,
+              "rva": 647168,
+              "sha256": "112d8f00412a2b5efc37f6dac6d331de7d04db92d3a5fa124cbb2d08f09d6d30"
+            },
+            ".pdata": {
+              "bytes": 45056,
+              "raw": 642048,
+              "rva": 655360,
+              "sha256": "e6a3630b932b0138ebfc19d68f8e2c31bde59e8737a6006cd00785749d02d9f8"
+            },
+            ".rdata": {
+              "bytes": 205312,
+              "raw": 434176,
+              "rva": 438272,
+              "sha256": "173f5b9c2f9c7fc8fb6dd78e73d9345736a86e501aa1619e12f5d973ae2355df"
+            },
+            ".reloc": {
+              "bytes": 2048,
+              "raw": 688128,
+              "rva": 704512,
+              "sha256": "30e9eb1a3ea1873f21b6adadb52a7d26b5a481c202a9ea19972f24d05c9e7583"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 687104,
+              "rva": 700416,
+              "sha256": "9c182a86ceee4d7360c426a99e86891570b3726f24eab41f307a92b94ba732da"
+            },
+            ".text": {
+              "bytes": 433152,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "b388b474bd12611d5165cd3d284e7c5f82f30d735d0dc3d6c9ed1d790f2c5185"
+            }
+          },
+          "sha256": "4232337544c128ce81f312299394227ab18d10666367a1456610e8a44e770fc4",
+          "timestamp": 1791523772
+        },
+        "text_equals_h1": true,
+        "text_equals_r2": false
+      },
+      "r1_lua.dll": {
+        "equals_r2": false,
+        "h1": {
+          "bytes": 126464,
+          "codeview": [
+            {
+              "guid": "43f4ad09192272594c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64\\r1_lua.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\r1_lua.dll",
+          "sections": {
+            ".data": {
+              "bytes": 512,
+              "raw": 117760,
+              "rva": 122880,
+              "sha256": "ffdab967649a52c7a6ff5c6fa0dbf9cf66ff5fc4d3f91b2f38604d07dc367e17"
+            },
+            ".pdata": {
+              "bytes": 6144,
+              "raw": 118272,
+              "rva": 126976,
+              "sha256": "8a87c5112cc66f75ef07904eb722bf1d3a69c1f2f6f6ded66e5b55002c389a2f"
+            },
+            ".rdata": {
+              "bytes": 20480,
+              "raw": 97280,
+              "rva": 102400,
+              "sha256": "9d566ebbb7be7707c0aa1b1c9d510bb0e9c5c3a3aaeab27aba7b836bc5bfc9d8"
+            },
+            ".reloc": {
+              "bytes": 1024,
+              "raw": 125440,
+              "rva": 139264,
+              "sha256": "cd082db75adea234e2fb276ab81ee978740b2916505d9c8a8cef862e10d81c65"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 124416,
+              "rva": 135168,
+              "sha256": "ef85a781142b8cacdac75173a18323151656a10e31749ebbdd7bc91cab882daa"
+            },
+            ".text": {
+              "bytes": 96256,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "75b8c530f76bae5f230ad3706101a13833c81783850037deb0b6ad9052d70347"
+            }
+          },
+          "sha256": "3cc5a4f0cb75ce49dfcbab16f2b443d134b77f1e23c7fd88949ffaadb2573081",
+          "timestamp": 1791530200
+        },
+        "r2": {
+          "bytes": 126464,
+          "codeview": [
+            {
+              "guid": "30ce16f0cf5967954c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-import-counts\\r1_lua.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\r1_lua.dll",
+          "sections": {
+            ".data": {
+              "bytes": 512,
+              "raw": 117760,
+              "rva": 122880,
+              "sha256": "ffdab967649a52c7a6ff5c6fa0dbf9cf66ff5fc4d3f91b2f38604d07dc367e17"
+            },
+            ".pdata": {
+              "bytes": 6144,
+              "raw": 118272,
+              "rva": 126976,
+              "sha256": "b05e96a1ea8b65d30cab37e0cd8a19f5459e2cc37091d3622d4794605eeffe13"
+            },
+            ".rdata": {
+              "bytes": 20480,
+              "raw": 97280,
+              "rva": 102400,
+              "sha256": "518409ea9b8c7b5b2bc34b8491b7ed2b433ef6a83f5bb386dca28e74bd684072"
+            },
+            ".reloc": {
+              "bytes": 1024,
+              "raw": 125440,
+              "rva": 139264,
+              "sha256": "ded92013189fffbbac10155ef6c1c63506f29627c58c7fb807ff0f69f7d9f6be"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 124416,
+              "rva": 135168,
+              "sha256": "ef85a781142b8cacdac75173a18323151656a10e31749ebbdd7bc91cab882daa"
+            },
+            ".text": {
+              "bytes": 96256,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "cecd7a5b3725e88ca2cb087d829915dad416d7afd9b7373ed9a248b9c91ddf01"
+            }
+          },
+          "sha256": "0a45fb0bb176f3facd84df29a2cbbbf07e3fc70121f0bdcee65e826f50005e4e",
+          "timestamp": 1791517544
+        },
+        "text_equals_h1": true,
+        "text_equals_r2": false
+      },
+      "r1_sqlite.dll": {
+        "equals_r2": false,
+        "h1": {
+          "bytes": 477184,
+          "codeview": [
+            {
+              "guid": "f4408f1e149fa2d44c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64\\r1_sqlite.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\r1_sqlite.dll",
+          "sections": {
+            ".data": {
+              "bytes": 7680,
+              "raw": 455168,
+              "rva": 462848,
+              "sha256": "a77743f0aecc0b42afced7d5de56793846484fb9b32f6fbb752f7b51fcff0549"
+            },
+            ".pdata": {
+              "bytes": 11264,
+              "raw": 462848,
+              "rva": 475136,
+              "sha256": "f856acdb1cd316359ca5b858fa0c24f276c2d02dc04cfedfbd383853e8f8bedd"
+            },
+            ".rdata": {
+              "bytes": 51712,
+              "raw": 403456,
+              "rva": 409600,
+              "sha256": "9cc68d2bc37935faddac9cb1f08df0e556975063b3b1b35d83458f5fba0876a7"
+            },
+            ".reloc": {
+              "bytes": 2048,
+              "raw": 475136,
+              "rva": 491520,
+              "sha256": "fa1992cd4100c651621c71f5b913b4115bf678acef3d60c40e8c86c994298ceb"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 474112,
+              "rva": 487424,
+              "sha256": "8119bbfb51ab7d4c5ea9581117ec5d116144f2e52bac23d6e5f2e3211a4ff3bf"
+            },
+            ".text": {
+              "bytes": 402432,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "a370af745526f8ac59c48def84ec1c74f16d2dbb0dbe940c6a103b3b98f6b946"
+            }
+          },
+          "sha256": "ed2a8b717573b3915c4b8c9ac3d93d3c7d0dc8e98bf7b91a3f8730d9909483d6",
+          "timestamp": 1791530200
+        },
+        "r2": {
+          "bytes": 477184,
+          "codeview": [
+            {
+              "guid": "7aaaee929eb237e34c4c44205044422e",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-import-counts\\r1_sqlite.pdb"
+            }
+          ],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\r1_sqlite.dll",
+          "sections": {
+            ".data": {
+              "bytes": 7680,
+              "raw": 455168,
+              "rva": 462848,
+              "sha256": "a77743f0aecc0b42afced7d5de56793846484fb9b32f6fbb752f7b51fcff0549"
+            },
+            ".pdata": {
+              "bytes": 11264,
+              "raw": 462848,
+              "rva": 475136,
+              "sha256": "e275b7030fbe899b119a459a3b912378037dd17e7ecf6f8c429d49579b5523bf"
+            },
+            ".rdata": {
+              "bytes": 51712,
+              "raw": 403456,
+              "rva": 409600,
+              "sha256": "79ac82aa56ad8ffd85badc6977ef4806b63013c94ffba56038805cb431007607"
+            },
+            ".reloc": {
+              "bytes": 2048,
+              "raw": 475136,
+              "rva": 491520,
+              "sha256": "41829139e65ac48086fe854133e5680715836b0f77c8f1bed9ba6c936bef2c36"
+            },
+            ".rsrc": {
+              "bytes": 1024,
+              "raw": 474112,
+              "rva": 487424,
+              "sha256": "8119bbfb51ab7d4c5ea9581117ec5d116144f2e52bac23d6e5f2e3211a4ff3bf"
+            },
+            ".text": {
+              "bytes": 402432,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "0f409923a6541b970197793786af181a8eecd0627b8188c11256fa6df8dab088"
+            }
+          },
+          "sha256": "54e1f5190d9f89bf679bef2bb4a0c88dc6bf8012d58e46a9217fb1cacdb3979c",
+          "timestamp": 1791517544
+        },
+        "text_equals_h1": true,
+        "text_equals_r2": false
+      },
+      "zlib1.dll": {
+        "equals_r2": true,
+        "h1": {
+          "bytes": 120814,
+          "codeview": [],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\host\\out\\x64-final-trace\\zlib1.dll",
+          "sections": {
+            ".CRT": {
+              "bytes": 512,
+              "raw": 117248,
+              "rva": 135168,
+              "sha256": "b4223d02d9844d3d9278b6618bac06a9628d3212a6673b3207df4bd2785535ad"
+            },
+            ".bss": {
+              "bytes": 0,
+              "raw": 0,
+              "rva": 122880,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            ".data": {
+              "bytes": 512,
+              "raw": 82944,
+              "rva": 86016,
+              "sha256": "c471331dad84031d3ce6618079e2cf039884f410cd29ae81e9da618987dfe439"
+            },
+            ".edata": {
+              "bytes": 2560,
+              "raw": 112640,
+              "rva": 126976,
+              "sha256": "bb20824f1cd857f1869d6557be13c18c3a44ddc884ad6b1aeb1988f2a9d282e3"
+            },
+            ".idata": {
+              "bytes": 2048,
+              "raw": 115200,
+              "rva": 131072,
+              "sha256": "4321c3a14c422f911cbae7f8bc0ca09946f233c566ac3edb2ce32fa7edea3f71"
+            },
+            ".pdata": {
+              "bytes": 3072,
+              "raw": 107008,
+              "rva": 114688,
+              "sha256": "9dc55ea5a7fcb1985b03a06cd30a4e17b9f91f4ff759639d2c23c80c860534be"
+            },
+            ".rdata": {
+              "bytes": 23552,
+              "raw": 83456,
+              "rva": 90112,
+              "sha256": "d630d2e976ed2e95cba14a5f14d4390f4db2e3a9edd6c630eca195e26db939da"
+            },
+            ".reloc": {
+              "bytes": 512,
+              "raw": 118272,
+              "rva": 143360,
+              "sha256": "dacf50244b913ae667cf1576197ef7e7392364ba9ecde6b7ef6eceadf0549e7c"
+            },
+            ".text": {
+              "bytes": 81920,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "d23f0ed6e4e3bfbd9e60834005098ace577e2ca16f0a52fe499e1c0cf406c4e0"
+            },
+            ".tls": {
+              "bytes": 512,
+              "raw": 117760,
+              "rva": 139264,
+              "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+            },
+            ".xdata": {
+              "bytes": 2560,
+              "raw": 110080,
+              "rva": 118784,
+              "sha256": "8121d80889a3f2b7d89618a84f4e09dd8dc058b4657b15d11c4b571073164157"
+            }
+          },
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+          "timestamp": 1705996161
+        },
+        "r2": {
+          "bytes": 120814,
+          "codeview": [],
+          "machine": "0x8664",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r1\\host\\out\\x64-final-trace\\zlib1.dll",
+          "sections": {
+            ".CRT": {
+              "bytes": 512,
+              "raw": 117248,
+              "rva": 135168,
+              "sha256": "b4223d02d9844d3d9278b6618bac06a9628d3212a6673b3207df4bd2785535ad"
+            },
+            ".bss": {
+              "bytes": 0,
+              "raw": 0,
+              "rva": 122880,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            ".data": {
+              "bytes": 512,
+              "raw": 82944,
+              "rva": 86016,
+              "sha256": "c471331dad84031d3ce6618079e2cf039884f410cd29ae81e9da618987dfe439"
+            },
+            ".edata": {
+              "bytes": 2560,
+              "raw": 112640,
+              "rva": 126976,
+              "sha256": "bb20824f1cd857f1869d6557be13c18c3a44ddc884ad6b1aeb1988f2a9d282e3"
+            },
+            ".idata": {
+              "bytes": 2048,
+              "raw": 115200,
+              "rva": 131072,
+              "sha256": "4321c3a14c422f911cbae7f8bc0ca09946f233c566ac3edb2ce32fa7edea3f71"
+            },
+            ".pdata": {
+              "bytes": 3072,
+              "raw": 107008,
+              "rva": 114688,
+              "sha256": "9dc55ea5a7fcb1985b03a06cd30a4e17b9f91f4ff759639d2c23c80c860534be"
+            },
+            ".rdata": {
+              "bytes": 23552,
+              "raw": 83456,
+              "rva": 90112,
+              "sha256": "d630d2e976ed2e95cba14a5f14d4390f4db2e3a9edd6c630eca195e26db939da"
+            },
+            ".reloc": {
+              "bytes": 512,
+              "raw": 118272,
+              "rva": 143360,
+              "sha256": "dacf50244b913ae667cf1576197ef7e7392364ba9ecde6b7ef6eceadf0549e7c"
+            },
+            ".text": {
+              "bytes": 81920,
+              "raw": 1024,
+              "rva": 4096,
+              "sha256": "d23f0ed6e4e3bfbd9e60834005098ace577e2ca16f0a52fe499e1c0cf406c4e0"
+            },
+            ".tls": {
+              "bytes": 512,
+              "raw": 117760,
+              "rva": 139264,
+              "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+            },
+            ".xdata": {
+              "bytes": 2560,
+              "raw": 110080,
+              "rva": 118784,
+              "sha256": "8121d80889a3f2b7d89618a84f4e09dd8dc058b4657b15d11c4b571073164157"
+            }
+          },
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+          "timestamp": 1705996161
+        },
+        "text_equals_h1": true,
+        "text_equals_r2": true
+      }
+    },
+    "compile_commands": 211,
+    "difference_explanation": "R2 final candidate predates e66cf00 (save v1 and completed save-count fixes). B2 rebuild uses those branch changes and all six H1 final patches including the plot-init hunk inside vp_x64.patch. Host/build/patch sources and isolated VP source files match H1. PE timestamps and CodeView GUID/PDB paths are build-specific; this is not a bit-reproducible recipe. Zlib is an unchanged private dependency copy. See section hashes; no binary identity with R2 is claimed.",
+    "dll_text_comparison_h1": {
+      "changed_rip_relative_string_references": 189,
+      "changed_strings": [
+        {
+          "instruction_rva": "0x405c85",
+          "new": "13:04:24",
+          "old": "10:14:35",
+          "same": false
+        },
+        {
+          "instruction_rva": "0x4b9ca4",
+          "new": "13:04:41",
+          "old": "10:14:47",
+          "same": false
+        }
+      ],
+      "identical_strings": 187,
+      "unknown_byte_differences": []
+    },
+    "downloads": [],
+    "environment": {
+      "CIV5_TOOLCHAIN": "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain",
+      "CIV5_VP_SRC": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src"
+    },
+    "host_sources_changed_since_r2": [
+      "host\\r1_closed_data.cpp",
+      "host\\r2_file.h",
+      "host\\host.cpp",
+      "host\\save.cpp"
+    ],
+    "log": {
+      "bytes": 314,
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\work\\b2\\build.log",
+      "sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    "manifest": {
+      "bytes": 498719,
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\build.json",
+      "sha256": "d4e9f9de1e8622de72971a8ed9f881f4e76b6c850586a251bb8b72f3f6a8773e"
+    },
+    "new_success_stubs": false,
+    "preparation": {
+      "commit_id_sha256": "165574b884be5df7116b6be55f98064badedd7f2761c2a99a30e7421d05c2b8e",
+      "downloads": [],
+      "lua_sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333",
+      "patch_reverse_checks": "PASS: all six",
+      "patches": {
+        "vp_team_flags.patch": "edcd509398c97a7e3dbe5a2b9ed6b07edfe753ce0439210eabbb69894218ec3b",
+        "vp_trace.patch": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "vp_trait_yield_flags.patch": "c4d9e528346302cb45b36241c0a3e6b9273cfcdbbd3f60add0217951c52e81e0",
+        "vp_x64.patch": "01be534ada5249f20676ea2143e3a61df3b3d084e6b2c601a6a2f212875c6a9b",
+        "vp_x64_localization.patch": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "vp_x64_save_counts.patch": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727"
+      },
+      "rust": {
+        "rebuilt": false,
+        "sha256": "08ea580a2d4593085725aa8af95140272a863a5fb257d969af114953cd53b595",
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-h1\\runtime\\target\\debug\\civ5-runtime.exe",
+        "source_files_compared": 12,
+        "source_match": true
+      },
+      "vp_archive_sha256": "67dc816a484066585ac9c9ef669cbe872ead6fa03323d7bdde0f792b4d834b14",
+      "vp_base": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba"
+    },
+    "source_comparison_h1": {
+      "host_differences": [],
+      "vp_differences": [],
+      "vp_files_checked": 476
+    },
+    "status": "PASS"
+  },
+  "constraints": {
+    "actual_provider_spend_usd": 0,
+    "dependencies_added": [],
+    "downloads": [],
+    "env_files_read": false,
+    "game_launched": false,
+    "new_files_over_1_mib_rule": "only additions to git; ignored build/run artifacts allowed",
+    "new_success_stubs": false,
+    "protected_tracked_paths_diff": [],
+    "push_or_merge": false,
+    "real_api_calls": false,
+    "real_key_read": false,
+    "reference_only_write": "host/work/pipeline/B2/impl-status.md",
+    "x64_engine_runs": 9,
+    "x86_engine_runs": 0
+  },
+  "deadline_utc": "2026-10-09T13:01:31Z",
+  "estimates": {
+    "estimated_30_turn_tokens": {
+      "cache_creation_input_tokens": 520641,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 5046
+    },
+    "estimated_30_turn_usd": {
+      "claude-haiku-5-5": "0.067603125000",
+      "claude-opus-5-5": "2.704125000000",
+      "claude-sonnet-5-5": "1.352062500000"
+    },
+    "max_output_30_turn_usd": {
+      "claude-haiku-5-5": "0.258616125000",
+      "claude-opus-5-5": "10.344645000000",
+      "claude-sonnet-5-5": "5.172322500000"
+    },
+    "method": "ceil(UTF-8 bytes / 4) per system/message/reply text; actual renderer and K=4 request history; 10-turn totals times 3",
+    "scope": "Measured real-engine text sizes; offline token proxy, NOT Claude tokenization or provider usage. No framing/thinking tokens measured; no cache hits assumed, all input charged at cache-write rate. Linear 30-turn extrapolation, not a price ceiling."
+  },
+  "fable": "NOT RUN; excluded from owner round and commands; original price-table entry retained",
+  "iteration1": {
+    "commit": "3682b07",
+    "scope": "synthetic runtime + fake HTTP only; superseded by real x64 qualification above",
+    "status": "PARTIAL"
+  },
+  "limits": [
+    "Exact Claude tokenization/usage, reasoning tokens, latency and model quality NOT RUN; byte/4 proxy is explicit",
+    "Linear 10-to-30-turn extrapolation assumes the same decision rate and text sizes; not a bill ceiling",
+    "100000 prompt-token limit; budget reserves cache-write input plus 2048 output tokens before generation",
+    "K=4 decision steps, 12 dispatched commands per turn, one validation re-ask, three consecutive host refusals, five HTTP attempts",
+    "Whole-session deadline 14400 seconds, including thinking time; a USD budget stop may occur below the cap",
+    "H1/R3 boundary limits retained: selection-centered map, missing economy/order fields, unsupported individual policy/project/process actions",
+    "Rust executable is a private H1 copy with all 12 tracked runtime files byte-equal; no Rust rebuild claimed",
+    "Full unrelated R2 regression suite NOT RUN; native B2 paths are qualified independently on the recorded new hashes"
+  ],
+  "qualification": {
+    "actual_fog_audit": "PASS: all seven qualification sessions, including replay and budget stop",
+    "binary_identities": "PASS: all seven environments match the branch-built host/DLL and verified private Rust copy",
+    "earlier_attempt": {
+      "canary_scan": {
+        "files": 389,
+        "method": "No generated canary key pattern canary-[0-9a-f]{32} in streamed artifacts",
+        "scope": "All files in the earlier B1 and failed qualification-helper fake attempt",
+        "status": "PASS"
+      },
+      "correction": "Compare the exact canonical B1 agent-input observation, not host sidecar dictionary insertion order; handle B1 reason=null",
+      "log": {
+        "bytes": 2773,
+        "path": "host/work/b2/ten-turn.log",
+        "sha256": "fec2dd2b8a60e2845b57ac3813abaade2afcc4c5c2a0f8c1505712be4ca6b781"
+      },
+      "production_agent_renderer_or_guards_changed": false,
+      "scope": "Two additional real x64 sessions: B1 10 turns PASS; fake stopped at step 1 with api_error, clean host exit and PASS observation audit",
+      "status": "FAIL: qualification helper assertion, not engine failure",
+      "summary": {
+        "bytes": 4181,
+        "path": "host/work/b2/b2-native-10.json",
+        "sha256": "87bd46581c74e3ae8d235023eac4ac6de3cd4ff5068352a946cee9386ff43778"
+      }
+    },
+    "fresh_qualified_host_pids": [
+      7472,
+      17988,
+      33284,
+      23792,
+      33688,
+      34960,
+      8644
+    ],
+    "native": {
+      "byte_equal_replay": true,
+      "canary_scan": "PASS: all episode files",
+      "command": "CIV5_B2_NATIVE_TESTS=1 python -m unittest stand.bench.test_llm_native -v",
+      "episodes": {
+        "b1": {
+          "directory": "stand/bench/b2-ce63624d-b1",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 21,
+            "agent_decisions": 21,
+            "detail": "N reached",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "journal_sha256": "9410efd37f7244ba5f93a093d6e77bc290cc52450f7f3fe524a080d2d95a580d",
+            "last_observed_turn": 3,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 3
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 7472,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 3,
+            "version": 2
+          }
+        },
+        "budget": {
+          "directory": "stand/bench/b2-ce63624d-budget",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 0,
+            "agent_decisions": 1,
+            "detail": "next request worst-case cost exceeds remaining budget",
+            "effort": "medium",
+            "end_reason": "budget",
+            "environment": "environment.json",
+            "final_score": {
+              "cities": 0,
+              "known_techs": 1,
+              "own_units": 3,
+              "total_pop": 0,
+              "turn": 0
+            },
+            "invalid": 0,
+            "journal_sha256": "65fa59d07a5f3b3174d88f9b09d6ea7e4697cc598fc502d222a17c040a75d29c",
+            "last_observed_turn": 0,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 3
+            },
+            "max_latency_seconds": 0.006823,
+            "mean_latency_seconds": 0.006823,
+            "model": "claude-haiku-5-5",
+            "observation_audit": "PASS",
+            "refusals": 0,
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 17988,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PARTIAL",
+            "steps": 1,
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "total_usd": "0.000000000000",
+            "turns_completed": 0,
+            "usage_complete": true,
+            "usage_tokens": {
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "version": 2
+          }
+        },
+        "fake": {
+          "directory": "stand/bench/b2-ce63624d-fake",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 22,
+            "agent_decisions": 24,
+            "detail": "N reached",
+            "effort": "medium",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "final_score": {
+              "cities": 1,
+              "known_techs": 1,
+              "own_units": 2,
+              "total_pop": 1,
+              "turn": 3
+            },
+            "invalid": 2,
+            "journal_sha256": "c129698712d809c5714ec18fabb98f3978bdeafbd747c854c0fbae66738965a2",
+            "last_observed_turn": 3,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 3
+            },
+            "max_latency_seconds": 1.016143,
+            "mean_latency_seconds": 0.053969,
+            "model": "claude-haiku-5-5",
+            "observation_audit": "PASS",
+            "refusals": 1,
+            "refused_by_reason": {
+              "move destination not applicable": 1
+            },
+            "refused_commands": 1,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 33284,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "steps": 24,
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "total_usd": "0.004032000000",
+            "turns_completed": 3,
+            "usage_complete": true,
+            "usage_tokens": {
+              "cache_creation_input_tokens": 4800,
+              "cache_read_input_tokens": 7200,
+              "input_tokens": 24000,
+              "output_tokens": 1920
+            },
+            "version": 2
+          }
+        },
+        "replay": {
+          "directory": "stand/bench/b2-ce63624d-replay",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 22,
+            "agent_decisions": 24,
+            "detail": "N reached",
+            "effort": "medium",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "final_score": {
+              "cities": 1,
+              "known_techs": 1,
+              "own_units": 2,
+              "total_pop": 1,
+              "turn": 3
+            },
+            "invalid": 2,
+            "journal_sha256": "c129698712d809c5714ec18fabb98f3978bdeafbd747c854c0fbae66738965a2",
+            "last_observed_turn": 3,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 3
+            },
+            "max_latency_seconds": 1.016143,
+            "mean_latency_seconds": 0.053969,
+            "model": "claude-haiku-5-5",
+            "observation_audit": "PASS",
+            "refusals": 1,
+            "refused_by_reason": {
+              "move destination not applicable": 1
+            },
+            "refused_commands": 1,
+            "replay": "PASS: byte-identical steps.jsonl and matching final result",
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 23792,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "steps": 24,
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "total_usd": "0.004032000000",
+            "turns_completed": 3,
+            "usage_complete": true,
+            "usage_tokens": {
+              "cache_creation_input_tokens": 4800,
+              "cache_read_input_tokens": 7200,
+              "input_tokens": 24000,
+              "output_tokens": 1920
+            },
+            "version": 2
+          }
+        }
+      },
+      "fake_usage_per_message": {
+        "cache_creation_input_tokens": 200,
+        "cache_read_input_tokens": 300,
+        "input_tokens": 1000,
+        "output_tokens": 80
+      },
+      "http_429_retries": 1,
+      "log": {
+        "bytes": 262,
+        "path": "host/work/b2/native-tests.log",
+        "sha256": "960be5ca998c45e955b27ee5337204c52b7959110eb1ca3a9f226532d00da65a"
+      },
+      "real_models": "NOT RUN",
+      "scope": "real x64 engine + local fake HTTP only",
+      "status": "PASS",
+      "summary": {
+        "bytes": 7931,
+        "path": "host/work/b2-native-tests.json",
+        "sha256": "0a32fb7b7373ae59d68bb1f49088f61471b3a65b56aac049aea54e0a8ace7b56"
+      },
+      "usage_scope": "Canned fault-test usage only; real-renderer text measurements belong to check_llm_native.py"
+    },
+    "python_tests": {
+      "command": "python -m unittest stand.bench.test_llm stand.bench.test_bench stand.play.test_play stand.test_choices -v",
+      "log": {
+        "bytes": 7516,
+        "path": "host/work/b2/python-tests-iteration2.log",
+        "sha256": "f445ccf9d480740e4a33b67d759be9c67f6b0392fbdd376a1659230aa1802b5c"
+      },
+      "passed": 49,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "ten_turn": {
+      "actual_provider_spend_usd": 0,
+      "canary_scan": "PASS: all three episode directories",
+      "command": "python stand/bench/check_llm_native.py --name b2-native-10-final",
+      "commands": [
+        [
+          "C:\\Python313\\python.exe",
+          "stand/bench/run_episode.py",
+          "b2-native-10-final-b1",
+          "--turns",
+          "10",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\civ5host64.exe"
+        ],
+        [
+          "C:\\Python313\\python.exe",
+          "stand/bench/run_episode.py",
+          "b2-native-10-final-fake",
+          "--turns",
+          "10",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\civ5host64.exe",
+          "--agent",
+          "llm",
+          "--model",
+          "claude-haiku-5-5",
+          "--effort",
+          "medium",
+          "--max-usd",
+          "2",
+          "--api-base",
+          "http://127.0.0.1:64116"
+        ],
+        [
+          "C:\\Python313\\python.exe",
+          "stand/bench/run_episode.py",
+          "b2-native-10-final-replay",
+          "--turns",
+          "10",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\host\\out\\x64-final-trace\\civ5host64.exe",
+          "--agent",
+          "llm",
+          "--model",
+          "claude-haiku-5-5",
+          "--effort",
+          "medium",
+          "--max-usd",
+          "2",
+          "--api-base",
+          "http://127.0.0.1:64116",
+          "--replay",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-b2\\stand\\bench\\b2-native-10-final-fake"
+        ]
+      ],
+      "episodes": {
+        "b1": {
+          "directory": "stand/bench/b2-native-10-final-b1",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 63,
+            "agent_decisions": 63,
+            "detail": "N reached",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "journal_sha256": "a6eab066f59800541914cedd9a878d2156f96117875618e43504ffdd789ac048",
+            "last_observed_turn": 10,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 10
+            },
+            "observation_audit": "PASS",
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 33688,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "turns_completed": 10,
+            "version": 2
+          }
+        },
+        "fake": {
+          "directory": "stand/bench/b2-native-10-final-fake",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 63,
+            "agent_decisions": 63,
+            "detail": "N reached",
+            "effort": "medium",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "final_score": {
+              "cities": 1,
+              "known_techs": 2,
+              "own_units": 2,
+              "total_pop": 2,
+              "turn": 10
+            },
+            "invalid": 0,
+            "journal_sha256": "aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7",
+            "last_observed_turn": 10,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 10
+            },
+            "max_latency_seconds": 0.024317,
+            "mean_latency_seconds": 0.01416,
+            "model": "claude-haiku-5-5",
+            "observation_audit": "PASS",
+            "refusals": 0,
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 34960,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "steps": 63,
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "total_usd": "0.022534375000",
+            "turns_completed": 10,
+            "usage_complete": true,
+            "usage_tokens": {
+              "cache_creation_input_tokens": 173547,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "output_tokens": 1682
+            },
+            "version": 2
+          }
+        },
+        "replay": {
+          "directory": "stand/bench/b2-native-10-final-replay",
+          "result": {
+            "acceptance_30_turns": false,
+            "agent_commands_dispatched": 63,
+            "agent_decisions": 63,
+            "detail": "N reached",
+            "effort": "medium",
+            "end_reason": "turn_limit",
+            "environment": "environment.json",
+            "final_score": {
+              "cities": 1,
+              "known_techs": 2,
+              "own_units": 2,
+              "total_pop": 2,
+              "turn": 10
+            },
+            "invalid": 0,
+            "journal_sha256": "aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7",
+            "last_observed_turn": 10,
+            "limits": {
+              "commands_per_turn": 12,
+              "turns": 10
+            },
+            "max_latency_seconds": 0.024317,
+            "mean_latency_seconds": 0.01416,
+            "model": "claude-haiku-5-5",
+            "observation_audit": "PASS",
+            "refusals": 0,
+            "refused_by_reason": {},
+            "refused_commands": 0,
+            "replay": "PASS: byte-identical steps.jsonl and matching final result",
+            "session": {
+              "error": null,
+              "host_exit_code": 0,
+              "host_pid": 8644,
+              "observation_mode": "player_v1",
+              "observe_players": [
+                0,
+                1
+              ],
+              "status": "pass",
+              "version": 1
+            },
+            "session_errors": [],
+            "status": "PASS",
+            "steps": 63,
+            "terminal": {
+              "reason": {
+                "alive": true,
+                "game_state": 0,
+                "observer": false,
+                "victory": null,
+                "winner_team": -1
+              },
+              "state": "alive"
+            },
+            "total_usd": "0.022534375000",
+            "turns_completed": 10,
+            "usage_complete": true,
+            "usage_tokens": {
+              "cache_creation_input_tokens": 173547,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "output_tokens": 1682
+            },
+            "version": 2
+          }
+        }
+      },
+      "estimate": {
+        "estimated_30_turn_tokens": {
+          "cache_creation_input_tokens": 520641,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 5046
+        },
+        "estimated_30_turn_usd": {
+          "claude-haiku-5-5": "0.067603125000",
+          "claude-opus-5-5": "2.704125000000",
+          "claude-sonnet-5-5": "1.352062500000"
+        },
+        "max_output_30_turn_usd": {
+          "claude-haiku-5-5": "0.258616125000",
+          "claude-opus-5-5": "10.344645000000",
+          "claude-sonnet-5-5": "5.172322500000"
+        },
+        "method": "ceil(UTF-8 bytes / 4) per system/message/reply text; actual renderer and K=4 request history; 10-turn totals times 3",
+        "scope": "Measured real-engine text sizes; offline token proxy, NOT Claude tokenization or provider usage. No framing/thinking tokens measured; no cache hits assumed, all input charged at cache-write rate. Linear 30-turn extrapolation, not a price ceiling."
+      },
+      "journal_sha256": "aaef5e786a86af86ed07d908bcf3b0b789a11a58382f273392b2f40d096f10e7",
+      "log": {
+        "bytes": 1251,
+        "path": "host/work/b2/ten-turn-final.log",
+        "sha256": "4dd5584097720fba140482096e427284acd8e8c09b6c77d8bbad1533856d1ca1"
+      },
+      "per_step": [
+        {
+          "observation_sha256": "caa03224c926a2feceec0b00891fe665e56c51029489720cbe8040a115eaf757",
+          "prompt": {
+            "estimated_tokens": 906,
+            "utf8_bytes": 3618
+          },
+          "renderer": {
+            "estimated_tokens": 445,
+            "utf8_bytes": 1779
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 93
+          },
+          "request_sha256": "3e5f4071b839813986cd108b3b0babd578260179849123cddfaf878cf658bc83",
+          "step": 1,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 906,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "289f63e3b1daae9ae6bcc48c72b917dcd8ca66e73f62152cbc5d8b0c34ee158e",
+          "prompt": {
+            "estimated_tokens": 1527,
+            "utf8_bytes": 6098
+          },
+          "renderer": {
+            "estimated_tokens": 563,
+            "utf8_bytes": 2251
+          },
+          "reply": {
+            "estimated_tokens": 32,
+            "utf8_bytes": 125
+          },
+          "request_sha256": "2cf945087a4ff011677f8ccafdb6ef56119b5d8ad6962dacb1b18e9fb160abf4",
+          "step": 2,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 1527,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 32
+          }
+        },
+        {
+          "observation_sha256": "54852beab0168d8ea73678837f0cb1b84f0ddb23d15cbbedc332ab00cba2d295",
+          "prompt": {
+            "estimated_tokens": 2169,
+            "utf8_bytes": 8660
+          },
+          "renderer": {
+            "estimated_tokens": 568,
+            "utf8_bytes": 2269
+          },
+          "reply": {
+            "estimated_tokens": 36,
+            "utf8_bytes": 143
+          },
+          "request_sha256": "f90fc8180f2352dd624764c6b510f137e2e46e801a3c84e4231beac671567655",
+          "step": 3,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2169,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 36
+          }
+        },
+        {
+          "observation_sha256": "34c8aa300889376738e150758cd472c256c3ff5deebe8db5dc78b1713d7a1ce4",
+          "prompt": {
+            "estimated_tokens": 2821,
+            "utf8_bytes": 11266
+          },
+          "renderer": {
+            "estimated_tokens": 570,
+            "utf8_bytes": 2277
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "5c13994300cdbdfc99219e509bfc02639efb11ac9d516ea08431993e97f4216c",
+          "step": 4,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2821,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "114d448747ad26c921ffbcd63fec73bcc1953f1f83b738432cd90703686cd2ef",
+          "prompt": {
+            "estimated_tokens": 2961,
+            "utf8_bytes": 11830
+          },
+          "renderer": {
+            "estimated_tokens": 553,
+            "utf8_bytes": 2211
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "0a7d9753ef89a22debc59ea8dbb8973822819ece88a9015e94dfd25391622b85",
+          "step": 5,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2961,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "1749fa667c750c5867ff31002ec37756f9e5c21e923d50d4134da807e98fe6ba",
+          "prompt": {
+            "estimated_tokens": 2935,
+            "utf8_bytes": 11725
+          },
+          "renderer": {
+            "estimated_tokens": 538,
+            "utf8_bytes": 2152
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "647c7e9a9b064059c87ec34e6e8580573da3a06a072bc9930cd35f5c8cf294c0",
+          "step": 6,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2935,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "b5468e2c90e6ccd39d1c91d2332c144c902164817f92ba9ebcd7e1b9717de16f",
+          "prompt": {
+            "estimated_tokens": 2892,
+            "utf8_bytes": 11552
+          },
+          "renderer": {
+            "estimated_tokens": 538,
+            "utf8_bytes": 2152
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "d5e6fee31af7ee64b2428aae3a4097ecfb4b8b370cf540ada0366166643290ba",
+          "step": 7,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2892,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "1a5561c885feced6b932279ae0537448ef58a5b22ec1710ac475d7dfeea99ba1",
+          "prompt": {
+            "estimated_tokens": 2851,
+            "utf8_bytes": 11389
+          },
+          "renderer": {
+            "estimated_tokens": 538,
+            "utf8_bytes": 2151
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "63ddfed727dc90aec74c858aa2b1a25e48f5b91fab5efe9c7109f0f814bf6bd7",
+          "step": 8,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2851,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "bdd1b1684966b307bd0317e72f0bb81ff2e736fd3dce203aef279fa3618db92b",
+          "prompt": {
+            "estimated_tokens": 2831,
+            "utf8_bytes": 11308
+          },
+          "renderer": {
+            "estimated_tokens": 533,
+            "utf8_bytes": 2130
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "4493c333c682dfdac7369e565f370cd2f71c24432060b91db5b93de174fd7f16",
+          "step": 9,
+          "turn": 0,
+          "usage": {
+            "cache_creation_input_tokens": 2831,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "fad1857f4bc78e70b74969e15ac40f05517c325ab2c005ec38efe9c8de8f9b56",
+          "prompt": {
+            "estimated_tokens": 2826,
+            "utf8_bytes": 11289
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "6b4731156119eec7e58c560bbb3dd774ff96f3f0936bf41ee495ae6e6da58a66",
+          "step": 10,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2826,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "d28085481b4ed2a41f5ed62f3961d8c6b747b2c6f6e563089e7631be22bd6328",
+          "prompt": {
+            "estimated_tokens": 2798,
+            "utf8_bytes": 11180
+          },
+          "renderer": {
+            "estimated_tokens": 511,
+            "utf8_bytes": 2042
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "7f8f98342c85a52a0bf5f46c4b7881a8e7ae8aba9a81088bc9c20914c4b1e64d",
+          "step": 11,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2798,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "ead096a17c3520ed2a9985e4173b883d824bcb72862adc0d75af0c3ee59100ed",
+          "prompt": {
+            "estimated_tokens": 2784,
+            "utf8_bytes": 11122
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2092
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "17d8c3ebed83b9584a5855aa72d21c0a840c9f3095b66d847c7afcc1de1c8b6f",
+          "step": 12,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2784,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "f0617b2cebe00f221e25d2ddc3d7be7fe90b03d7d5f4e3dcf3fe4a963048927b",
+          "prompt": {
+            "estimated_tokens": 2778,
+            "utf8_bytes": 11097
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2092
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "7451c3e90d82d8beb3ba0b7012511a5f26febd07905d2c0d4914a39e2285638e",
+          "step": 13,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2778,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "c4e66089df3e970b73c7f4a7d9cb60964e381487c465b1aa79f4aac9bc8b296f",
+          "prompt": {
+            "estimated_tokens": 2765,
+            "utf8_bytes": 11044
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2091
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "4bdd2373c4106d6f12c43964e042f7eb8daad8019c8c721064ddb7907edec451",
+          "step": 14,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2765,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "fcc017bd96ebb0025b9b7f366f46b9c48b65f0c5e4c6e4f008719bf3cdc4620e",
+          "prompt": {
+            "estimated_tokens": 2772,
+            "utf8_bytes": 11072
+          },
+          "renderer": {
+            "estimated_tokens": 518,
+            "utf8_bytes": 2070
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "f4dda0baaa76546f3b30344c8a096862782c3907f5a75fa439a260b9b5548812",
+          "step": 15,
+          "turn": 1,
+          "usage": {
+            "cache_creation_input_tokens": 2772,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "ce86d580762f8d6bf726c8af240ff0220133a2eff73345b26d7b00b9d3b711e5",
+          "prompt": {
+            "estimated_tokens": 2767,
+            "utf8_bytes": 11051
+          },
+          "renderer": {
+            "estimated_tokens": 524,
+            "utf8_bytes": 2095
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "c43c3ad947a327a127b519ddd5f6e4c5d1f4c88f90b8a8c7e6d1967edbc45db4",
+          "step": 16,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2767,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "5afbc240639d9debeec6be423a728a9a4ac802b04f0af3a33dcb6852e2e27602",
+          "prompt": {
+            "estimated_tokens": 2783,
+            "utf8_bytes": 11116
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "aa923b1f16981d771c3031b58f56db64bda3f16a59818222f9ace398fbfbadca",
+          "step": 17,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2783,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "6bbacd7a0a6cd7d40dae408b8ac953b3662a438820b663a5f67c2abbb5add4cd",
+          "prompt": {
+            "estimated_tokens": 2784,
+            "utf8_bytes": 11121
+          },
+          "renderer": {
+            "estimated_tokens": 524,
+            "utf8_bytes": 2096
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "f32ee3ce8c522ec099ed725fd0c2b4d5ace2668715432c4a025805d140b470b7",
+          "step": 18,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2784,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "1bdf0ae5c68cb42901198750610aa9fc7b0df7d1d99e43aa6435b420ee348807",
+          "prompt": {
+            "estimated_tokens": 2794,
+            "utf8_bytes": 11159
+          },
+          "renderer": {
+            "estimated_tokens": 524,
+            "utf8_bytes": 2096
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "a9b0f4b24163193c6adf6aa9895ae795f25a2d8023acb32ee277799f9f02cf14",
+          "step": 19,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2794,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "9c84490756cfad19b62c28fcdd85e18f9f046dda23986e86cac553125bc0ae8d",
+          "prompt": {
+            "estimated_tokens": 2797,
+            "utf8_bytes": 11171
+          },
+          "renderer": {
+            "estimated_tokens": 524,
+            "utf8_bytes": 2095
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "3a72fd40a06c9d60674c6468397a607be41697bab0eb97539724f2298109ea7d",
+          "step": 20,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2797,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "2215ec0ce193ba1d95e8be25930a9c51db5d87502533056badb89b9751661bfd",
+          "prompt": {
+            "estimated_tokens": 2776,
+            "utf8_bytes": 11088
+          },
+          "renderer": {
+            "estimated_tokens": 519,
+            "utf8_bytes": 2074
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "6319de84fc3057aa544a3727eb53e82b0a49d85690e108af492614e74f74ae04",
+          "step": 21,
+          "turn": 2,
+          "usage": {
+            "cache_creation_input_tokens": 2776,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "496e9fce25b8315d152443758796c3afce718859b150d82a467d73a720b287f0",
+          "prompt": {
+            "estimated_tokens": 2786,
+            "utf8_bytes": 11127
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2159
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "4b37b557ca3733b8e182a7148e92dd9b87ea2dc1284dd29b2420d137a64e0a46",
+          "step": 22,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2786,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "dc7d4a803fa99a90b82cc377aea4b6f6e18f128d111d6f929a8699008eb55a13",
+          "prompt": {
+            "estimated_tokens": 2788,
+            "utf8_bytes": 11135
+          },
+          "renderer": {
+            "estimated_tokens": 526,
+            "utf8_bytes": 2104
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "8375258c10b22c8ad6b5b1f87e41d5a87b1787aee5f765eab0fa4458ab8b92e3",
+          "step": 23,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2788,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "a1b196b88e2c60d703a8ce9d7794d5f371e8588441c65b30eaff02ec00f1f782",
+          "prompt": {
+            "estimated_tokens": 2803,
+            "utf8_bytes": 11197
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "ea74c3667bbaa3a5310d26cd91667d0d2f267125c590649dd58489ff9c35d946",
+          "step": 24,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2803,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "f3aff37ccf9515519e0f570ea262ede815ae475e062608b997aa941e7d12b7b3",
+          "prompt": {
+            "estimated_tokens": 2827,
+            "utf8_bytes": 11292
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "6ddb51d9bcd48134e3573fafb82d00908a4a2e94034dc4117ade939ec7f28664",
+          "step": 25,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2827,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "2e11c4da0deaa95503831cba158f19b2a3a42e93d3d698ab106e0ad1ed78aa89",
+          "prompt": {
+            "estimated_tokens": 2829,
+            "utf8_bytes": 11301
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2156
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "a8b600655dcc2d43e6e46f681dcbc4495739a16dda8cd2bad23c101a200cff18",
+          "step": 26,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2829,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "7206780159498183fc0d6c756a0c14a49424724f90318e2ed071704308c38126",
+          "prompt": {
+            "estimated_tokens": 2837,
+            "utf8_bytes": 11332
+          },
+          "renderer": {
+            "estimated_tokens": 534,
+            "utf8_bytes": 2135
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "24ec17704bbf5606e5658c84643daa4c22a06160c740db856062abafef9d5d6d",
+          "step": 27,
+          "turn": 3,
+          "usage": {
+            "cache_creation_input_tokens": 2837,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "74e77a4c1e17ae9813f1de0b21ac54979ed5da422ae250365369f4ff68d5b7fd",
+          "prompt": {
+            "estimated_tokens": 2832,
+            "utf8_bytes": 11310
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2159
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "f230e93d0fab1104b6adae3213053c4edea6f08e9feef2d92c3bfaab9be593e3",
+          "step": 28,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2832,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "0796f4edca46370accda4b03f37fe4a461b11489f2d36d679f1671c81e127e1d",
+          "prompt": {
+            "estimated_tokens": 2846,
+            "utf8_bytes": 11365
+          },
+          "renderer": {
+            "estimated_tokens": 553,
+            "utf8_bytes": 2212
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "eaf0eada3d60a43c714b6f3f7a97aa0654cb4f8b27d8f5ee8686196015fd82af",
+          "step": 29,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2846,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "8f70b62a9e5ac751cb393cec9d08d75a151f569d37e70b5d3c8af611306be833",
+          "prompt": {
+            "estimated_tokens": 2846,
+            "utf8_bytes": 11366
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "9ee1c09c0a1a03d8d317256f978d4d2cc3b5d0629e5ddc448054f2fa61524480",
+          "step": 30,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2846,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "f89cc44a8fe4ff9680689ec558b070dc70b9993b44e565b4f0be8462f63719c3",
+          "prompt": {
+            "estimated_tokens": 2854,
+            "utf8_bytes": 11400
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "d603d6cf699261797164baffac50c769aa647b79fef0aa6a022f40a61cef0191",
+          "step": 31,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2854,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "2a7072e6163d8e1e29385a972fcef11c0a05dde15cdeb3fafec9bb7a197edeee",
+          "prompt": {
+            "estimated_tokens": 2856,
+            "utf8_bytes": 11409
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2156
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "b15a65ddf953152f40a119e351a432924086512d28984bc37a560336db784c0d",
+          "step": 32,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2856,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "f007ebc3a6c3df59c7bf3e89d0e714b8b8492485e0695ddca6c62e31fe5ba581",
+          "prompt": {
+            "estimated_tokens": 2837,
+            "utf8_bytes": 11332
+          },
+          "renderer": {
+            "estimated_tokens": 534,
+            "utf8_bytes": 2135
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "880e839f5cacf317b1fdd5cf683dda18cfc29284a2d73b698cbc28402447dac9",
+          "step": 33,
+          "turn": 4,
+          "usage": {
+            "cache_creation_input_tokens": 2837,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "c26960b0f2a7fdf2bcb6b0013815d9479478ac99884df28deef25eda133b2331",
+          "prompt": {
+            "estimated_tokens": 2831,
+            "utf8_bytes": 11309
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2158
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "ee0c6ee2e3112869703abc5a42c67171a63d96499b3620e5627f493629c1c010",
+          "step": 34,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2831,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "6fe4b7e2bcc99b36cd47f46d8cca06ff97fa230b3c1936950317d16457c4fae2",
+          "prompt": {
+            "estimated_tokens": 2818,
+            "utf8_bytes": 11255
+          },
+          "renderer": {
+            "estimated_tokens": 526,
+            "utf8_bytes": 2103
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "a3d16604032cbd31857265e3a3d60b8e7f0d22b3124b59e15d08e5df989d8aae",
+          "step": 35,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2818,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "08e747033a2d2d07e8f4fa7f75499882ae79d0d50f32381669909042033faad0",
+          "prompt": {
+            "estimated_tokens": 2818,
+            "utf8_bytes": 11255
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2156
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "689447bd061eb73348a147a0049a1721498c5ecacc272a83d4512e26e29cf9e9",
+          "step": 36,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2818,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "d3adfeb980a01404fdb59b3ac152abcdfd49fefe8cf7384b33bbf1db651448fd",
+          "prompt": {
+            "estimated_tokens": 2826,
+            "utf8_bytes": 11288
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2156
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "d2532140b1c69c7bbbdd4d4209e61f4ff7b43f55daebeb3bb261584ed7b0d22c",
+          "step": 37,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2826,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "ccd112fd99e35dabe7c59961439af70a3954c644b29637c4580bd0ddeb27b208",
+          "prompt": {
+            "estimated_tokens": 2829,
+            "utf8_bytes": 11297
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2155
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "9d03ba1d5433f8b5ace2b8e4c7b39aca7d637db6f6bc8badf0102b164b77bba1",
+          "step": 38,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2829,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "5aae343c2d03d97d77c9b9813fca1a9eb9c26147444a311240f3d698e7f0440a",
+          "prompt": {
+            "estimated_tokens": 2836,
+            "utf8_bytes": 11328
+          },
+          "renderer": {
+            "estimated_tokens": 534,
+            "utf8_bytes": 2134
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "35787fe230c5ef0cb5d131525f2e6921efc8bbcb4de83e1fc8f00a90d3c052c4",
+          "step": 39,
+          "turn": 5,
+          "usage": {
+            "cache_creation_input_tokens": 2836,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "27a9bdb08e6726381f2454a5e30623eb3ced2c5e8eca95142b3f961fec45f461",
+          "prompt": {
+            "estimated_tokens": 2831,
+            "utf8_bytes": 11307
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2159
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "b58f9dca2a896db0a76e4f4160690db8687bfa6388bda212b7de0ff2c34827ed",
+          "step": 40,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2831,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "3c17c4a5ea6358121871d25f223155a158f62d40cad4485f7a4764f1531e1284",
+          "prompt": {
+            "estimated_tokens": 2845,
+            "utf8_bytes": 11363
+          },
+          "renderer": {
+            "estimated_tokens": 553,
+            "utf8_bytes": 2212
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "746b451e8c939c1e956ede45d9d5e3510f9cb447d217f1a785587d2d17a9f7da",
+          "step": 41,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2845,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "881948d9a75dd272243364f458c38910814e01ac4077f972c5d078b7fd3e93bc",
+          "prompt": {
+            "estimated_tokens": 2845,
+            "utf8_bytes": 11365
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "ae0e7a8265d4f7e12dcf8509df89d839f86d7842d777e19ca681f47faef5220f",
+          "step": 42,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2845,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "11939ec3727f48cf523d30960f84aadd66f74c8b34ded2d5fb07ed455237a9eb",
+          "prompt": {
+            "estimated_tokens": 2854,
+            "utf8_bytes": 11400
+          },
+          "renderer": {
+            "estimated_tokens": 540,
+            "utf8_bytes": 2157
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "183366b5a9d76b9931dea3df15d4d0cdaa79e9a018d26fbd396a4ae70e000a4c",
+          "step": 43,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2854,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "80d981f4cf647efc650076cfc045e9b4a2a0183fee031d1b6d83f3f2ced02bbd",
+          "prompt": {
+            "estimated_tokens": 2856,
+            "utf8_bytes": 11409
+          },
+          "renderer": {
+            "estimated_tokens": 539,
+            "utf8_bytes": 2156
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "ef18abdd87809e9ed1b3b47b899290c81150e0fc6ae62d2c5d6db9332507f8e0",
+          "step": 44,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2856,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "7d7db8d37cd182ab3fcbb81de6bc19befb81cf585132e1518ea52a39382a709a",
+          "prompt": {
+            "estimated_tokens": 2837,
+            "utf8_bytes": 11332
+          },
+          "renderer": {
+            "estimated_tokens": 534,
+            "utf8_bytes": 2135
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "9039955f0ccb7e10f7e2b3eff563e6e0c33a718492e0e5fe6667195523cf064b",
+          "step": 45,
+          "turn": 6,
+          "usage": {
+            "cache_creation_input_tokens": 2837,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "ee172b56308e36f82ca9e0bf599a358c647e07a5490ea7731328dfb82cf948a6",
+          "prompt": {
+            "estimated_tokens": 2821,
+            "utf8_bytes": 11266
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2115
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "ca2a272adf9dfb5465bd84b3c1ace6a22d74bbf41ce32eb4e9ddeb59864ead62",
+          "step": 46,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2821,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "d83d7c42424053c59f5d78fe0ee99882fe88ca65af206cc87d1d8a398155ce4b",
+          "prompt": {
+            "estimated_tokens": 2797,
+            "utf8_bytes": 11169
+          },
+          "renderer": {
+            "estimated_tokens": 515,
+            "utf8_bytes": 2060
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "f6e73f4ab6d44b72398c7db8f168e9aa6c23d7972c8c589d5af9cd04b6e4083c",
+          "step": 47,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2797,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "a35024160480902a0d679ed661b63dc017f4d33113aea4b635e7005f3b09a9ed",
+          "prompt": {
+            "estimated_tokens": 2786,
+            "utf8_bytes": 11126
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2113
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "79f5813294c5aed77ac84ea60d6671a64558689c03e30de1c8c55e1ffe38d323",
+          "step": 48,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2786,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "e3b8040cf840186538f4012e2eb0de6a5ce8cfa86b14fb8cbe360f09312a601e",
+          "prompt": {
+            "estimated_tokens": 2783,
+            "utf8_bytes": 11116
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2113
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "62d2ea1d3b1b37028566acb553139aa0ed21d3838ad118fd27e5413b7ec77411",
+          "step": 49,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2783,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "79650a569d6d18a4cb97b5bb1348c4a8aac5c37b2fccf8fc024ace30a0923ab5",
+          "prompt": {
+            "estimated_tokens": 2785,
+            "utf8_bytes": 11125
+          },
+          "renderer": {
+            "estimated_tokens": 528,
+            "utf8_bytes": 2112
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "28b8fb946881cc0f86d649b93cf07d54afc2f5f421010bf68315a536b938d5d8",
+          "step": 50,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2785,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "df4e25b00fbc9d99dea4967435472ddd7e5575772d714ca80e886e9176a9232e",
+          "prompt": {
+            "estimated_tokens": 2793,
+            "utf8_bytes": 11156
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2091
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "207863d54920c0208c579ff7f6a170b2444e3a782704627b7c67af973c668a01",
+          "step": 51,
+          "turn": 7,
+          "usage": {
+            "cache_creation_input_tokens": 2793,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "1f0bc3c83a17a6d4aaeefcf45f8b8a3b260fed5ee5434328f6f5c7679890a05c",
+          "prompt": {
+            "estimated_tokens": 2787,
+            "utf8_bytes": 11133
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2114
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "632c79662c20b038275e1465e51be6a29fae327fe872582b4b5f72403e68cbb5",
+          "step": 52,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2787,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "5f609617ba52092d5603c48055bd39260c47522a6b86301199ef7d87ec9eb207",
+          "prompt": {
+            "estimated_tokens": 2801,
+            "utf8_bytes": 11187
+          },
+          "renderer": {
+            "estimated_tokens": 542,
+            "utf8_bytes": 2167
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "37f59b34cab4ca5839f401aaa190fb461b8370b9d141dd1e53fa1a39e821d59e",
+          "step": 53,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2801,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "6ca2dd1dca76904c8599febd138063a3792d70aedd1278b967d77f1562c40105",
+          "prompt": {
+            "estimated_tokens": 2801,
+            "utf8_bytes": 11187
+          },
+          "renderer": {
+            "estimated_tokens": 528,
+            "utf8_bytes": 2112
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "f6862528230eb1fb7460a5c51ff900114bc7c435917f59042608f48d062fab9a",
+          "step": 54,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2801,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "c26452f69c60b2e00cef5f3c664ed57a9376462b002529fe8f1c54dabc648e3b",
+          "prompt": {
+            "estimated_tokens": 2809,
+            "utf8_bytes": 11220
+          },
+          "renderer": {
+            "estimated_tokens": 528,
+            "utf8_bytes": 2112
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "c4658cfe56144f2d6824b1303994046ec59cd8fede56bcd1c3e3571f2d703586",
+          "step": 55,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2809,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "1cda63c2fdd9308cb8af65f4ef389edac064ee680b43af844a7879d0501e88bc",
+          "prompt": {
+            "estimated_tokens": 2812,
+            "utf8_bytes": 11229
+          },
+          "renderer": {
+            "estimated_tokens": 528,
+            "utf8_bytes": 2111
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "29da9fdd408c8ae6997a4a144bc25a03f79085c0f3fc604f4e7acdc1e737048c",
+          "step": 56,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2812,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "8ce99716f98c87aa4876b258e4110d5b7b39220df90235732bb4634e1b0ab34b",
+          "prompt": {
+            "estimated_tokens": 2792,
+            "utf8_bytes": 11152
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2090
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "7633f9f6bdece134c531606eca5acf13b6c0b7bed485055bed55ea76d45938db",
+          "step": 57,
+          "turn": 8,
+          "usage": {
+            "cache_creation_input_tokens": 2792,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        },
+        {
+          "observation_sha256": "55528068a07a729ba799d2a055d5a2d604c6b21f0a9846b16792f7897bf347c2",
+          "prompt": {
+            "estimated_tokens": 2787,
+            "utf8_bytes": 11131
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2115
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "95266b74ab2a320a6d2fc4d8da4c491b8cb180db32fbaffc6ee7f74003424d7d",
+          "step": 58,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2787,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "f0253adac688ff9463f544daf2b9d103abbf57873a8772fdf4b2a448fbdbe903",
+          "prompt": {
+            "estimated_tokens": 2774,
+            "utf8_bytes": 11079
+          },
+          "renderer": {
+            "estimated_tokens": 515,
+            "utf8_bytes": 2060
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "d2ce2028f0d1d0a1fd8576b54db1cb3af53f543ebb4b636a1258bc284ccd894e",
+          "step": 59,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2774,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "ddb78b36c71d74a275751b562599ecbb879f3c65f832b0fbf56705f4283feb3a",
+          "prompt": {
+            "estimated_tokens": 2774,
+            "utf8_bytes": 11081
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2113
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "58ec1622f21b41503d7554870d352c42b0bb8b9f84537ec90dd4d33cf529c7e2",
+          "step": 60,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2774,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "11f313b94c8c72ed8ce865baca341819981999714fb9ad9f2af52256a9fdff60",
+          "prompt": {
+            "estimated_tokens": 2783,
+            "utf8_bytes": 11116
+          },
+          "renderer": {
+            "estimated_tokens": 529,
+            "utf8_bytes": 2113
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "39316ffed40bb5eb68f687af3864bb68726b00e3f9d0ab97770cbe278052db49",
+          "step": 61,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2783,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "789a1e64cb711cc032f923c6a698d083299e0bdab79e08fa587bee51a897532e",
+          "prompt": {
+            "estimated_tokens": 2785,
+            "utf8_bytes": 11125
+          },
+          "renderer": {
+            "estimated_tokens": 528,
+            "utf8_bytes": 2112
+          },
+          "reply": {
+            "estimated_tokens": 27,
+            "utf8_bytes": 106
+          },
+          "request_sha256": "7cc9ea28fbac21310e5d8977c517a7ff77edd3c9d19deb32cd68cf7c6d98d3d5",
+          "step": 62,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2785,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 27
+          }
+        },
+        {
+          "observation_sha256": "ca6f248dc13a96b2da0cf78d2fe3885ce2430114f3cf75f1efc4f4c01da272bc",
+          "prompt": {
+            "estimated_tokens": 2793,
+            "utf8_bytes": 11156
+          },
+          "renderer": {
+            "estimated_tokens": 523,
+            "utf8_bytes": 2091
+          },
+          "reply": {
+            "estimated_tokens": 24,
+            "utf8_bytes": 94
+          },
+          "request_sha256": "6eb7927569c383bee55482be2835aa0e9649316eb1b49fe9e47ed862ad332de0",
+          "step": 63,
+          "turn": 9,
+          "usage": {
+            "cache_creation_input_tokens": 2793,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 24
+          }
+        }
+      ],
+      "replay_byte_equal": true,
+      "scope": "real x64 engine + local fake HTTP; no provider",
+      "status": "PASS",
+      "summary": {
+        "bytes": 51071,
+        "path": "host/work/b2/b2-native-10-final.json",
+        "sha256": "bb8d5939b49209f7f106c3fc2df8c5ce6d148005d479b8a8b867f2aaad01c5fb"
+      }
+    }
+  },
+  "real_models": {
+    "claude-haiku-5-5": {
+      "effort": "medium",
+      "owner_command": "python stand/bench/run_episode.py b2-haiku --agent llm --model claude-haiku-5-5 --effort medium --turns 30 --max-usd 2",
+      "status": "NOT RUN"
+    },
+    "claude-opus-5-5": {
+      "effort": "low",
+      "owner_command": "python stand/bench/run_episode.py b2-opus --agent llm --model claude-opus-5-5 --effort low --turns 30 --max-usd 2",
+      "status": "NOT RUN"
+    },
+    "claude-sonnet-5-5": {
+      "effort": "medium",
+      "owner_command": "python stand/bench/run_episode.py b2-sonnet --agent llm --model claude-sonnet-5-5 --effort medium --turns 30 --max-usd 2",
+      "status": "NOT RUN"
+    }
+  },
+  "self_review": "Ponytail: reused existing CLI runner, fake server and renderer; tests/docs/evidence only, no new engine runner, production behavior or dependency; not independent review",
+  "sources": [
+    {
+      "bytes": 22295,
+      "path": "stand/bench/llm_agent.py",
+      "sha256": "0b3fe1dcb00040a5410f9df025bfe31dc784c8596e71f27d771499d3ecaf1e55"
+    },
+    {
+      "bytes": 24581,
+      "path": "stand/bench/run_episode.py",
+      "sha256": "d6ba726bbcc8815953dff57be4a63de74b6d25a6645efd27a74637255e9b9753"
+    },
+    {
+      "bytes": 1457,
+      "path": "stand/bench/compare.py",
+      "sha256": "39435cc57dc9ac217239dc8b44381327c096c541a0ceebdc07331aacfe9f07fd"
+    },
+    {
+      "bytes": 733,
+      "path": "stand/bench/models.json",
+      "sha256": "1bb96761d3228a2dc5bf69f1a1b52b3066d1edf7f3ec1b488d008fe76479996d"
+    },
+    {
+      "bytes": 20216,
+      "path": "stand/bench/test_llm.py",
+      "sha256": "7d74501fbecda75d0d1360a5ff43621a5af1beebcdbda8a966ef419f3ffd348f"
+    },
+    {
+      "bytes": 5229,
+      "path": "stand/bench/test_llm_native.py",
+      "sha256": "4340231a7999a118d2cbb99d52caaccba8670215443333b99267df0cb090278d"
+    },
+    {
+      "bytes": 7702,
+      "path": "stand/bench/check_llm_native.py",
+      "sha256": "38be68874f6eecdcafd5d3dae3baa4081fe2fe4ec9164e8e89f2d8c01b235fcf"
+    },
+    {
+      "bytes": 12051,
+      "path": "stand/bench/agent.py",
+      "sha256": "6d62bc7a4c0e64295dbb7a6f25a00546fd11c4a554155526118cbf7b81d82df4"
+    },
+    {
+      "bytes": 7683,
+      "path": "stand/play/view.py",
+      "sha256": "bab42980d6a2f14d1648d9408773530748a0839b4b6cae2f85cd3706676313c6"
+    }
+  ],
+  "started_utc": "2026-10-09T10:01:31Z",
+  "status": "DONE",
+  "task": "B2 iteration 2",
+  "verified_utc": "2026-10-09T10:29:39.412817+00:00",
+  "version": 2
+}
