@@ -218,16 +218,29 @@ def command_schema():
     from . import agent
     def param(kind):
         return {'type': 'integer'} if kind in ('integer', 'visible_enemy_player', 'visible_enemy_unit_id') else {'type': 'string'}
-    # Flat shape: one enum for the type and every parameter optional. A per-type anyOf of 15 variants made the
-    # API refuse the request ("compiled grammar is too large"); the exact parameter set is enforced locally.
-    params = {}
-    for c in agent.COMMANDS:
-        for k, v in c['params'].items():
-            params.setdefault(k, param(v))
-    command = dict(type='object', properties=dict(
-        type={'type': 'string', 'enum': [c['type'] for c in agent.COMMANDS]}, unit={'type': 'integer'},
-        params=dict(type='object', properties=params, additionalProperties=False)),
-        required=['type', 'unit', 'params'], additionalProperties=False)
+    # Three grouped variants (unit / economy / dialogue). Measured against the API on 2026-10-09: a per-type anyOf of
+    # 15 variants is refused ("compiled grammar is too large"), one flat object with 19 types and 16 optional params is
+    # refused ("Schema is too complex", 59 s), the flat 15/12 shape compiles in 43 s, this grouping in 9 s.
+    # The exact parameter set per type is still enforced locally.
+    groups = (('found', 'move', 'skip', 'attack', 'promote', 'promotion', 'ranged_attack'),
+              ('research', 'production', 'train', 'policy_branch', 'policy', 'project', 'process', 'end_turn'),
+              ('diplomacy_choice', 'league_enact', 'league_repeal', 'event_choice'))
+    known = {c['type'] for c in agent.COMMANDS}
+    extra = tuple(sorted(known - {t for g in groups for t in g}))  # any future command lands in a fourth group
+    variants = []
+    for types in groups + ((extra,) if extra else ()):
+        cmds = [c for c in agent.COMMANDS if c['type'] in types]
+        if not cmds:
+            continue
+        params = {}
+        for c in cmds:
+            for k, v in c['params'].items():
+                params.setdefault(k, param(v))
+        variants.append(dict(type='object', properties=dict(
+            type={'type': 'string', 'enum': [c['type'] for c in cmds]}, unit={'type': 'integer'},
+            params=dict(type='object', properties=params, additionalProperties=False)),
+            required=['type', 'unit', 'params'], additionalProperties=False))
+    command = {'anyOf': variants}
     return dict(type='object', properties=dict(command=command, why={'type': 'string'},
                 plan={'type': 'string', 'description': 'Optional note for the next step, at most 300 characters.'}),
                 required=['command', 'why'], additionalProperties=False)
