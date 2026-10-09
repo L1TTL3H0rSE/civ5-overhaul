@@ -236,6 +236,21 @@ for player action selection. Reproduce the negative protocol cases without playe
     python runtime/tests/test_state_guard.py <fresh-civ5-runtime.exe>
 Existing session logs/results or host snapshots are refused to avoid accepting stale files.
 
+## R6 choices and interrupted turns
+
+The x64 v2 choice block adds localized player events, Congress proposals, and
+mandatory friendship dialogs. Commands remain flat: `event_choice`, `league_enact`,
+`league_repeal`, and `diplomacy_choice`. All select only current observed legal options.
+
+An interactive end_turn can emit status `pending`, phase `diplomacy`, on the same
+turn with the native human inactive. Rust keeps the original pre-turn state and
+all effect checks on the stack. The caller's next ID selects the pending button
+(`unit=-1`, x=speaker, y=button, symbol `-`); close is a structured refusal until
+the choice completes. The final acknowledgment uses the response command's ID,
+after the original complete-turn guards pass. No intermediate state counts as a
+successful end_turn. Frozen R5 replay checks both answers, refusal recovery, save,
+and the separate fog audit; other diplomatic states remain unsupported.
+
 ## Interactive caller (R-B1-01)
 
 `session --interactive --host <exe> --out <fresh-dir> --timeout-ms <N> -- <host args>`

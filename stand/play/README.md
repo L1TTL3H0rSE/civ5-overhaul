@@ -1,9 +1,9 @@
-# R5 loaded terminal play
+# R6 loaded terminal play (partial acceptance)
 
 R5 supports audited `--load <private .Civ5Save or matching-profile v1 save>` and `reload`
 (save/close, then load in a fresh engine segment without exiting the client). The x64 host and
 Rust executable were built and executed locally. Current acceptance and exact hashes are in
-[host/REPORT.md](../../host/REPORT.md) and [R5 evidence](../evidence/r5-loaded-play.json).
+[host/REPORT.md](../../host/REPORT.md) and [R6 evidence](../evidence/r6-loaded-play.json).
 
 The v2 view adds native own orders, food/growth, economy/yields/happiness and visible plot TYPE
 names. Replacement preserves the engine's measured per-type progress; later inactive unit/building
@@ -20,13 +20,19 @@ Additional controls:
 | `production CITY_ID PROCESS_FOOD` | Select a currently legal process |
 | `promote NUMBER` / `promote PROMOTION_*` | Select from this own unit's engine legal list |
 | `ranged PLAYER:UNIT_ID` | Request a ranged attack on an identified visible enemy at war |
+| `event_choice EVENT_ID CHOICE_ID` | Select one displayed native legal player-event option |
+| `league_enact RESOLUTION_ID CHOICE_ID` / `league_repeal RESOLUTION_ID` | Submit a displayed legal Congress proposal |
+| `diplomacy_choice PLAYER_ID BUTTON_ID` | Answer a pending friendship request; finish the interrupted turn |
 
 Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
-a rebuild is not a save migration. Event choices, non-greeting diplomacy and unsupported engine
-callbacks can still stop play. In particular unchanged B1 stops at the loaded Austria event choice
-on turn 5; its 30-turn acceptance has not passed. Owner acceptance remains separate.
+a rebuild is not a save migration. A pending diplomatic request must be answered
+before saving or closing; the client displays its real buttons. R6 displays active player events and their localized
+legal options, including the loaded input's turn-5 Comet. Other diplomatic states and
+unsupported engine callbacks can still stop play. With only the mandatory-event rule
+added, B1 now reaches turn 14 and stops for promotion; 30-turn acceptance has not passed.
+Owner acceptance remains separate.
 
-The H1 instructions and qualification below are historical. The current R5 implementation and
+The H1 instructions and qualification below are historical. The current implementation and
 per-action native coverage are described in the linked report and contract.
 
 # H1 terminal playtest (historical)

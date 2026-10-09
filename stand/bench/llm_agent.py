@@ -288,6 +288,14 @@ def parse_response(text, obs):
     elif command['unit'] not in {u['id'] for u in obs['own']['units']}:
         raise ValueError('unit must be an observed own unit')
     kind, choices = command['type'], obs['choices']
+    if choices.get('diplomacy') and kind!='diplomacy_choice':
+        raise ValueError('only the pending diplomacy response is allowed')
+    if kind=='diplomacy_choice' and not any(d['from']==params['from_player'] and any(o['id']==params['choice'] for o in d['options']) for d in choices.get('diplomacy',[])):
+        raise ValueError('diplomacy choice outside current legal options')
+    if kind in ('league_enact', 'league_repeal') and not any(o['enact'] == (kind == 'league_enact') and o['id'] == params['resolution'] and o['choice'] == params.get('choice', -1) for league in choices.get('congress', []) for o in league['options']):
+        raise ValueError('league proposal outside current legal options')
+    if kind == 'event_choice' and not any(e['id'] == params['event'] and any(o['id'] == params['choice'] for o in e['options']) for e in choices.get('events', [])):
+        raise ValueError('event choice outside current legal options')
     if kind == 'research' and params['tech'] not in choices['research']:
         raise ValueError('tech outside current research choices')
     if kind == 'policy_branch' and params['branch'] not in choices['policy_branches']:
@@ -347,6 +355,9 @@ def choice_context(obs, command):
     """Return offered options, chosen value and whether this choice is mandatory."""
     kind, params = command['type'], command['params']
     choices, required = obs['choices'], obs['mandatory']
+    if kind == 'event_choice':
+        options = [o['id'] for e in choices.get('events', []) if e['id'] == params.get('event') for o in e['options']]
+        return options, params.get('choice'), required['blocking_type'] == 26
     if kind == 'research':
         return choices['research'], params.get('tech'), required['research'] or required['blocking_type'] == 6
     if kind in ('policy', 'policy_branch'):
@@ -366,8 +377,12 @@ def choice_context(obs, command):
 
 def mandatory_gap(obs):
     required = obs['mandatory']
+    if required['blocking_type'] == 20:
+        return not any(l['options'] for l in obs['choices'].get('congress', []))
+    if required['blocking_type'] == 26:
+        return not any(e['options'] for e in obs['choices'].get('events', []))
     if required['blocking_type'] not in (-1, 0, 1, 2, 3, 7, 8, 9, 11):
-        return True  # Includes event 26 and unsupported free-tech/diplomacy/congress choices.
+        return True  # Other blocking types still need an implemented decision path.
     commands = [dict(type=k, unit=-1, params={}) for k in ('research', 'policy')]
     commands += [dict(type='production', unit=-1, params=dict(x=c['x'], y=c['y'])) for c in obs['own']['cities']]
     commands += [dict(type='promotion', unit=u['id'], params={}) for u in obs['own']['units']]

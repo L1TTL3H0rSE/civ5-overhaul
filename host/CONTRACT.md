@@ -1,5 +1,85 @@
 # Headless host: run contract
 
+## R6 mandatory diplomacy during end_turn
+
+DiploUI state 28 is `DISCUSS_WORK_WITH_US`, not an end-turn blocking-type value.
+The reproduced R5 tiny-map turn-52 request arrives after the human becomes inactive,
+inside `end_turn`. In x64 stdio mode the host retains that turn's stack, AI evidence
+and movement checks, publishes `pending` / phase `diplomacy`, and waits without engine
+updates. `choices.diplomacy` contains only the addressed viewer's real message and
+the two localized DiscussionDialog buttons. `diplomacy_choice PLAYER_ID BUTTON_ID`
+uses `ResponseDiplomacyFromUI(...WORK_WITH_US_RESPONSE, button, 0)`.
+
+Rust retains the original pre-turn state and all original effect checks across the
+sub-dialog. `pending` is never a completed-turn acknowledgment; final `ok` is emitted
+only after the same full-turn checks pass. Identity, actual inactive human state and
+observed legal button are required. Refused requests preserve the pending snapshot
+and both player observations. Close/save is refused until the decision completes.
+The native `BLANK_DISCUSSION` response has only Back; its message is journaled and
+that acknowledgment closes without selecting another gameplay decision.
+
+Both answers complete 52→53 through Rust and the independent fog auditor. Accept
+changes both `IsDoF` getters from 0 to 1; decline keeps both at 0. An attempted close
+is refused, the valid response still works, then skip/save/exit0 pass. No default
+diplomatic answer was added to B1. Other leader states retain the existing unsupported
+policy; the measured state-12 objection after a Congress proposal is still a gap.
+
+## R6 Congress proposals
+
+Proposer decision `RESOLUTION_DECISION_NONE` uses the real UI's `CHOICE_NONE=-1`,
+even though `GetChoicesForDecision` returns an empty list. These candidates still
+require `CanProposeEnact`; an empty list for any other decision is not replaced.
+
+`choices.congress` exposes the active league to its member: native `CanPropose`,
+remaining proposal count, and legal enact/repeal options with localized resolution,
+choice and help text. The audit retains the native legality flag for every candidate.
+`league_enact RESOLUTION_ID CHOICE_ID` (database type ID) and
+`league_repeal RESOLUTION_ID` (active resolution's unique ID) use
+`ICvNetMessageHandler3::ResponseLeagueProposeEnact/Repeal`. Preflight checks native
+readiness and legality; native and Rust postconditions require exactly one proposal
+consumed. A zero remaining count is read explicitly, not inferred from absence.
+
+The reproduced R5 blocking type 20 is the separate Industrial-start scenario at
+turn 253, not the loaded Austria-labelled save. Selecting resolution 5 / choice -1
+clears it; next skip, fog audit, save and clean exit pass. A subsequent end_turn in
+the exploratory run encountered diplomacy state 12 (objection to the proposal),
+still unsupported. No automatic Congress decision rule was added to B1.
+Successful repeal is qualified in a separate native scenario: the public
+`Game.DoEnactResolution` API activates Global Peace Accords, the observation lists
+its legal active resolution ID 1, and the ordinary `league_repeal` command consumes
+one proposal. The next command, save and fog audit pass. The setup does not qualify
+an ordinary voting cycle.
+
+## R6 player event choices
+
+The x64 v2 observation adds `choices.events`: active own event IDs/types, TXT_KEY
+description/help keys and their native localized text, and native legal options.
+Database NULL metadata stays explicit null. `GetScaledEventChoiceValue` supplies
+the option help with actual game-speed quantities. The full audit retains activity
+and legality flags per viewer; foreign and illegal choices fail the fog comparison.
+`event_choice EVENT_ID CHOICE_ID` uses the existing flat nine-field wire format
+(`unit=-1`, x=event ID, y=choice ID, symbol `-`). Parent membership, native event
+activity and `IsEventChoiceValid` are checked before `CvPlayer::DoEventChoice`.
+Success requires the event to become inactive. Inactive, illegal and repeated choices
+are structured refusals, with unchanged observations, next-command and save checks.
+
+B1 adds only one rule: for mandatory blocking type 26, choose the first listed option
+of the first event with legal options. The two fresh loaded-input runs currently
+match byte-for-byte through 14 turns, then stop at mandatory promotion type 9.
+The requested 30-turn result has not passed; no promotion rule was silently added.
+
+## R6 mission refusal
+
+Live `executeAction` effect failures now produce a structured `rejected` response;
+engine errors still fail closed. The unchanged snapshot/observation refusal guards remain.
+For x64 adjacent moves, `GetMoveMissionFirstPlot` asks VP's ordinary flags=0 pathfinder
+without changing the unit's cached route. A detour is refused before mission dispatch.
+The copied Sonnet step 80 produced `UnitAttackWithMove=-5` (NO_TARGET), then
+`UnitPathTo=-2` (CANCEL) after moving to (10,4), not the requested (9,4).
+Preflight now reports native first plot 74 versus destination 73. A subsequent skip
+and v1 save pass with host exit 0. Unknown partial effects remain a verifier error;
+there is no rollback, state masking, or promise to recover from every engine failure.
+
 ## R4 Huge AI batch profile
 
 `python host/build_x64.py --vp host/work/r4/vp43 --major-civs 43`

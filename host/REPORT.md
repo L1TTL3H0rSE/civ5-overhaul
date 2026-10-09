@@ -1,3 +1,108 @@
+# R6 — PARTIAL (2026-10-09, codex/R6 from 8e45df3)
+
+The requested >=30-turn B1 acceptance is not met: two identical fresh-process
+journals stop at mandatory promotion on turn 14. Only the authorized event rule was
+added. All six historical scenarios pass in the final run (46 gated x86 processes;
+2 test methods, no skips). Full stand discovery: 90 PASS / 34 gated skips in that
+invocation; the required native paths are exercised separately. All 31 play tests,
+Rust 4 unit + 94 protocol tests, big-game/pins 12, and native B3 frozen-state 7 pass.
+The standard and explicit 43-civ profiles were fully rebuilt (173 TUs each), followed
+by final host/header rebuilds after the Congress option-list correction.
+
+The unchanged `stand.bench.test_llm_native` fault test is FAIL: it assumes a settler
+moving onto a warrior must refuse. Native civilian/combat stacking is legal on this
+merged profile, including the frozen Commit-0 control. The successful move changes
+the state expected by its later canned commands. No historical assertion, fixture,
+pin or native stacking behavior was changed to make that test green. The separate
+B3 frozen-state test passes and makes no game commands or real provider calls.
+A private diagnostic moves the fault injection after the first ordinary B1 move,
+using two adjacent combat units. It preserves all the historical assertions and
+passes 3 turns, 2 invalid replies, 1 native refusal, byte-equal replay, zero commands
+at budget 0 and the canary scan. This is supplementary evidence; it does not replace
+the unchanged historical FAIL. The reviewable diagnostic diff is retained under
+`host/work/r6/b3-proposed-fault2.diff`.
+
+Diplomacy state 28: PASS for both real friendship answers. At R5 tiny-map turn 52
+the human is already inactive; the new pending sub-dialog preserves the enclosing
+`end_turn` and Rust's original pre-turn state. All previous completion guards run
+after the answer. Native `IsDoF` values are 0/0→1/1 for accept, 0/0→0/0 for decline.
+Both complete turn 53, refuse premature close without changing either observation,
+then accept skip and save with host exit 0 and full fog audit PASS. This is a DiploUI
+state, not blocking type 28, and this reproduced R5 state is not the Austria load.
+Both answers also pass after loading a turn-49 v1 checkpoint; both resulting
+friendship saves have been loaded in fresh processes. Budget exhaustion while a
+dialog is pending remains a bounded-bench limitation; it is not a clean-save path.
+
+Congress type 20: PASS for the requested decision boundary. The reproduced R5
+Industrial-start state at turn 253 offers real legal proposals, including resolutions
+whose native proposer decision is `NONE` (`CHOICE_NONE=-1`). Enact resolution 5,
+choice -1 consumes one proposal and clears the blocker through the native net handler.
+The earlier sanction-only observation omitted those choices; its execution check
+passed but it was not a complete option-list qualification. The corrected native run
+includes them and passes. A separate controlled native scenario enacts Global Peace
+Accords through `Game.DoEnactResolution`, then exposes its real legal repeal option.
+`league_repeal 1`, subsequent skip, save, fog audit and clean exit pass. This tests the
+repeal boundary, not an organically completed Congress voting cycle.
+The next skip, v1 save, both-viewer fog audit and host exit 0 pass. The exploratory
+next turn separately exposed diplomacy state 12; it remains unsupported. This R5
+Congress state belongs to a new Industrial scenario, not the loaded Austria copy.
+
+R5 turn-41 article transform: requalified against the original x86 localization
+library and the rebuilt x64 library (11/11 exact text and byte-length matches).
+R4 already contains the needed uppercase article grammar. TXT_KEY metadata chooses
+`An Austrian`, `The Alhambra`, and unprefixed `Palace of Westminster`; literal
+`Austrian` remains `A Austrian`, matching x86. The actual Worker/Askia capture string
+is `A Worker was captured by Askia!`. No new formatter special-case was necessary.
+
+R-H1-02 previously-zero display coverage: PASS in a controlled native scenario.
+A founded city grows to population 40, receives native war-weariness input, and has
+each yield source changed through `ChangeBaseYieldRateFromMisc`. Native unhappiness
+is 13; all 17 yield rates are nonzero. The existing independent getter probe matches
+430 values and both-viewer fog audit passes. This covers projection, not a claim that
+all JFD yields occur naturally under the ordinary B1 policy. No display cache is assigned.
+
+R-H1-06 event boundary: native PASS, 30-turn B1 acceptance still PARTIAL. The loaded
+SHA664f4120 input reaches Comet event 0 at turn 5, offering choices 1 and 2 with
+native text and scaled help. Illegal choice 3, inactive and repeated choices refuse;
+next command, v1 save, both-viewer fog audit and exit 0 pass. Two fresh B1 processes
+produce identical journals (3a3f03f9...) through 14 turns / 77 commands, then stop on
+mandatory promotion type 9. Only the authorized event rule was added. The outer save
+header says Rome/Augustus; "Austria" remains the inherited task/input label.
+The actual terminal client also loads a v1 checkpoint at the mandatory event,
+renders the legal options, accepts `event_choice 0 1`, saves and exits cleanly.
+Its loaded friendship path similarly renders the pending dialog, accepts the real
+answer, completes 52→53, accepts a subsequent skip and saves, with fog audit PASS.
+
+Casimir import: **category 2 / unsupported older save layout**. CP 112 / VP 16 in
+its header versus CP 151 / VP 17 in the B1 input. Source-instrumented x64 identifies
+a four-byte shift before the pregame art-style vector; byte 64 is its element count,
+misread as `s_autorun`. A diagnostic extra-word read completes pregame, then the game
+block refuses at `[188,255]`; the x86 control throws during load. No guard or reader
+change was promoted. Exact old-field identity and the rest of that format remain unknown.
+
+R-H1-07 exact copied Sonnet step-80 reproduction and regression: PASS on rebuilt x64.
+`VerifyCachedPath=1`, `UnitAttackWithMove=-5` (NO_TARGET), `UnitPathTo=-2` (CANCEL),
+after movement to (10,4). Read-only native first-path-plot preflight rejects that detour
+before mutation; the unchanged-state guard passes, next skip and save succeed, exit 0.
+Mission effect failures now return a host refusal. Unexplained partial mutations still
+fail the unchanged-state Rust guard; universal failure recovery is not established.
+
+Commit 0 repairs an actual R4/R5 merge compilation error: duplicate `GameplayEraChanged`
+overrides. One native era readback now retains both `era_changed.jsonl` (R4) and
+`era_art.jsonl` plus its call counter (R5). No gameplay state is assigned.
+Both full 173-TU x64 builds (`x64` and explicit `--major-civs 43`) use a clean VP
+snapshot plus all eight tracked patches in their original apply order. The shared dirty
+VP tree is preserved. The private archive needed its generated `commit_id.inc` restored.
+
+Historical six-scenario checks retain all pins and assertions, with a fresh process gate
+before each x86 launch. The first Austria attempt lacked its copied input and was refused
+before engine startup; the separate repeat uses verified SHA256 `664f4120…67020d`.
+Measured commands, hashes, results and remaining work: [R6 evidence](../stand/evidence/r6-loaded-play.json)
+and owner's `host/work/pipeline/R6/impl-status.md`. No binary analysis or provider calls.
+An early read-only history query on the reference partial clone attempted an implicit
+Git promisor fetch; DNS failed and nothing downloaded. Subsequent history reads use
+`GIT_NO_LAZY_FETCH=1`. Protected source/fixture/pin/policy files remain unchanged.
+
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
 Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).

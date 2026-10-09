@@ -12,6 +12,9 @@ policy NUMBER|POLICY_*      adopt a listed policy or unlock a listed branch
 attack PLAYER:UNIT_ID       melee against an adjacent visible enemy at war
 ranged PLAYER:UNIT_ID       ranged attack against a visible enemy at war
 promote NUMBER|PROMOTION_*  choose from the selected unit's real legal list
+event_choice EVENT_ID CHOICE_ID  select a listed legal player event option
+league_enact RESOLUTION_ID CHOICE_ID / league_repeal RESOLUTION_ID  propose to Congress
+diplomacy_choice PLAYER_ID BUTTON_ID  answer the pending diplomatic request
 end / end_turn             end turn after mandatory choices and unit orders
 save                       save v1 and close (x64)
 reload                     save v1, reload it and keep playing in this client
@@ -25,6 +28,14 @@ def parse(line, obs, selection):
         return 'look', None
     op, *args = words
     op = {'n': 'next', 'q': 'quit', '?': 'help', 'end': 'end_turn'}.get(op.lower(), op.lower())
+    dialogs=obs.get('choices',{}).get('diplomacy',[])
+    if dialogs and op not in ('diplomacy_choice','help','look'):
+        raise ValueError('answer the pending diplomacy choice before continuing or saving')
+    if op=='diplomacy_choice' and len(args)==2:
+        speaker,button=map(int,args)
+        if not any(d['from']==speaker and any(o['id']==button for o in d['options']) for d in dialogs):
+            raise ValueError('diplomacy choice outside current legal options')
+        return 'action',dict(command=dict(type='diplomacy_choice',unit=-1,params=dict(from_player=speaker,choice=button)),reason=None)
     if op == 'ranged': op = 'ranged_attack'
     if op in ('next', 'quit', 'save', 'reload', 'help', 'look'):
         if args:
@@ -53,6 +64,16 @@ def parse(line, obs, selection):
         return token
 
     economy = obs['own']['economy']['players'][0]
+    if op in ('league_enact', 'league_repeal') and len(args) == (2 if op == 'league_enact' else 1):
+        resolution = int(args[0]); option = int(args[1]) if len(args) == 2 else -1
+        if not any(o['enact'] == (op == 'league_enact') and o['id'] == resolution and o['choice'] == option for league in obs['choices'].get('congress', []) for o in league['options']):
+            raise ValueError('league proposal outside current legal options')
+        return command(op, **(dict(resolution=resolution, choice=option) if op == 'league_enact' else dict(resolution=resolution)))
+    if op == 'event_choice' and len(args) == 2:
+        event, option = map(int, args)
+        if not any(e['id'] == event and any(o['id'] == option for o in e['options']) for e in obs['choices'].get('events', [])):
+            raise ValueError('event choice outside current legal options')
+        return command('event_choice', event=event, choice=option)
     if op == 'research' and len(args) == 1:
         symbol = choice(args[0], sorted(obs['choices']['research']))
         if economy['research']['id'] != -1 and 'research_bank' not in economy:

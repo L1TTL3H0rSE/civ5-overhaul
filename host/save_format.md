@@ -1,5 +1,17 @@
 # Runtime save v1 (AMD64)
 
+R6 original-import limit: the copied Casimir turn-371 save (SHA256
+`9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4`)
+declares Community Patch 112 / VP 16; the accepted B1 input declares CP 151 / VP 17.
+Its pregame archive version is 6, but its layout differs before `s_artStyles` by four
+bytes. The current reader consumes a zero vector count at 3645, then reads the actual
+64-element vector count as `s_autorun`, producing `Read.invalid_bool [3649,64]`.
+An isolated diagnostic reader consuming the extra word completes the entire pregame;
+the game block then refuses at `[188,255]`. The x86 control throws `0xe06d7363` during
+load. This is mandate category 2, an older serialized-layout dependency, not evidence
+that noncanonical booleans should be accepted. The old word's semantic identity and
+the remaining game-block layout are unverified. No diagnostic adapter is shipped.
+
 `civ5host64 --save-out <new-file>` writes the final snapshot checkpoint, after the requested
 commands/turns or a clean session close and before teardown. Ordinary checkpoints require the
 active perspective player's turn to be active. R4's all-AI batch instead certifies a completed round

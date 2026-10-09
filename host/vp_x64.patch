@@ -236,3 +236,123 @@ diff --git a/CvGameCoreDLL_Expansion2/CvTreasury.cpp b/CvGameCoreDLL_Expansion2/
  			m_GoldChangeForTurnTimes100.push_back(iChange);
  		else
  			m_GoldChangeForTurnTimes100.back() += iChange;
+
+R6 R-H1-07: read-only flags=0 native first-path-plot getter prevents a single-step command dispatching a detour. No cached route, movement, rules or AI state is assigned.
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+@@ -40,6 +40,9 @@
+ 
+ 	static int lGetPathEndTurnPlot(lua_State* L);
+ 	static int lGeneratePath(lua_State* L);
++#ifdef CIV5_HOST_X64
++	static int lGetMoveMissionFirstPlot(lua_State* L);
++#endif
+ 	static int lGetActivePath(lua_State* L);
+ 	static int lGeneratePathToNextWaypoint(lua_State* L);
+ 	static int lGetWaypointPath(lua_State* L);
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+@@ -47,6 +47,9 @@
+ 
+ 	Method(GetPathEndTurnPlot);
+ 	Method(GeneratePath);
++#ifdef CIV5_HOST_X64
++	Method(GetMoveMissionFirstPlot);
++#endif
+ 	Method(GetActivePath);
+ 	Method(GetWaypointPath);
+ 	Method(GeneratePathToNextWaypoint);
+@@ -770,6 +773,21 @@
+ }
+ //------------------------------------------------------------------------------
+ //bool generatePath(CvPlot* pToPlot, int iMaxTurns);
++#ifdef CIV5_HOST_X64
++// Match the ordinary flags=0 mission path without changing the unit's cached route.
++int CvLuaUnit::lGetMoveMissionFirstPlot(lua_State* L)
++{
++    CvUnit* unit = GetInstance(L);
++    CvPlot* target = CvLuaPlot::GetInstance(L, 2);
++    if (!target) return luaL_error(L, "move target missing");
++    SPathFinderUserData data(unit, 0, INT_MAX);
++    SPath path = GC.GetPathFinder().GetPath(unit->getX(), unit->getY(), target->getX(), target->getY(), data);
++    size_t first = !path.vPlots.empty() && path.vPlots.front().moves > 0 ? 1 : 0;
++    lua_pushinteger(L, first < path.vPlots.size() ? path.get(first)->GetPlotIndex() : -1);
++    return 1;
++}
++#endif
++
+ int CvLuaUnit::lGeneratePath(lua_State* L)
+ {
+ 	CvUnit* pkUnit = GetInstance(L);
+
+R6: read-only event activity and native Localization text getters.
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.h
+@@ -1,5 +1,5 @@
+ /*	-------------------------------------------------------------------------------------------------------
+-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
++	Â© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+ 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
+ 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
+ 	All other marks and trademarks are the property of their respective owners.  
+@@ -1474,6 +1474,10 @@
+ 	static int lGetEventChoiceCooldown  (lua_State* L);
+ 	static int lSetEventChoiceCooldown  (lua_State* L);
+ 	static int lIsEventChoiceValid (lua_State* L);
++#ifdef CIV5_HOST_X64
++	static int lIsEventActive(lua_State* L);
++	static int lGetLocalizedTextKey(lua_State* L);
++#endif
+ 	static int lGetEventHappiness (lua_State* L);
+ 	static int lGetActivePlayerEventChoices(lua_State* L);
+ 	static int lGetActiveCityEventChoices(lua_State* L);
+
+R6: read-only event activity and native Localization text getters.
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp
+@@ -1,5 +1,5 @@
+ /*	-------------------------------------------------------------------------------------------------------
+-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
++	Â© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+ 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
+ 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
+ 	All other marks and trademarks are the property of their respective owners.  
+@@ -1475,6 +1475,10 @@
+ 	Method(GetEventChoiceCooldown);
+ 	Method(SetEventChoiceCooldown);
+ 	Method(IsEventChoiceValid);
++#ifdef CIV5_HOST_X64
++	Method(IsEventActive);
++	Method(GetLocalizedTextKey);
++#endif
+ 	Method(GetEventHappiness);
+ 	Method(GetActivePlayerEventChoices);
+ 	Method(GetActiveCityEventChoices);
+@@ -18774,6 +18778,23 @@
+ 	pkPlayer->SetEventChoiceDuration(eEvent, iNewCooldown);
+ 	return 1;
+ }
++#ifdef CIV5_HOST_X64
++int CvLuaPlayer::lGetLocalizedTextKey(lua_State* L)
++{
++    Localization::String text = Localization::Lookup(luaL_checkstring(L, 2));
++    lua_pushstring(L, text.toUTF8());
++    return 1;
++}
++int CvLuaPlayer::lIsEventActive(lua_State* L)
++{
++    CvPlayer* player = GetInstance(L);
++    const int id = luaL_checkint(L, 2);
++    if (id < 0 || id >= GC.getNumEventInfos()) return luaL_error(L, "event ID out of range");
++    lua_pushboolean(L, player->IsEventActive((EventTypes)id));
++    return 1;
++}
++#endif
++
+ int CvLuaPlayer::lIsEventChoiceValid(lua_State* L)
+ {
+ 	CvPlayer* pkPlayer = GetInstance(L);

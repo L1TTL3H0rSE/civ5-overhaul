@@ -1,0 +1,1214 @@
+{
+  "source_steps_sha256": "eb4170ec4c4c48c030cebf890ca3679a3eb00cfd9a63cfe4e7b935e12e6ac31d",
+  "source_observation": {
+    "path": "sessions/episode-interactive-1/obs_step_69_p0.json",
+    "sha256": "4c599ed71012051aa7f881c5103db7ae73d236f8e418f8a5fa2f52d05ddd85fe"
+  },
+  "unit": {
+    "id": 1003,
+    "type": "UNIT_SHOSHONE_PATHFINDER",
+    "x": 9,
+    "y": 3,
+    "moves": 180,
+    "damage": 28,
+    "max_hp": 100,
+    "experience100": 1060,
+    "level": 1,
+    "promotion_ready": true,
+    "promotions": [
+      "PROMOTION_RECONNAISSANCE"
+    ]
+  },
+  "commands": [
+    {
+      "step": 1,
+      "command": {
+        "id": 1,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "found",
+        "unit": 1001,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 2,
+      "command": {
+        "id": 2,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "TECH_POTTERY",
+        "turn": 0,
+        "type": "research",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 3,
+      "command": {
+        "id": 3,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "UNIT_WARRIOR",
+        "turn": 0,
+        "type": "train",
+        "unit": -1,
+        "version": 1,
+        "x": 3,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 4,
+      "command": {
+        "id": 4,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 5,
+      "command": {
+        "id": 5,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 2
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 6,
+      "command": {
+        "id": 6,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 4,
+        "y": 2
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 7,
+      "command": {
+        "id": 7,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 2
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 8,
+      "command": {
+        "id": 8,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 2
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 9,
+      "command": {
+        "id": 9,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 10,
+      "command": {
+        "id": 10,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 0,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 11,
+      "command": {
+        "id": 11,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 12,
+      "command": {
+        "id": 12,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 13,
+      "command": {
+        "id": 13,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 14,
+      "command": {
+        "id": 14,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 2,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 15,
+      "command": {
+        "id": 15,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 1,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 16,
+      "command": {
+        "id": 16,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 1,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 17,
+      "command": {
+        "id": 17,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 1,
+        "y": 6
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 18,
+      "command": {
+        "id": 18,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 1,
+        "y": 7
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 19,
+      "command": {
+        "id": 19,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 6
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 20,
+      "command": {
+        "id": 20,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 7
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 21,
+      "command": {
+        "id": 21,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 8
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 22,
+      "command": {
+        "id": 22,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 2,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 23,
+      "command": {
+        "id": 23,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 2,
+        "y": 6
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 24,
+      "command": {
+        "id": 24,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 2,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 25,
+      "command": {
+        "id": 25,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 8
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 26,
+      "command": {
+        "id": 26,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 8
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 28,
+      "command": {
+        "id": 27,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "skip",
+        "unit": 1003,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 29,
+      "command": {
+        "id": 28,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 3,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 30,
+      "command": {
+        "id": 29,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 6
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 31,
+      "command": {
+        "id": 30,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 7
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 32,
+      "command": {
+        "id": 31,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 7
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 33,
+      "command": {
+        "id": 32,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 7,
+        "y": 7
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 34,
+      "command": {
+        "id": 33,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 2,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 35,
+      "command": {
+        "id": 34,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 3,
+        "y": 3
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 36,
+      "command": {
+        "id": 35,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 3,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 38,
+      "command": {
+        "id": 36,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 4,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 39,
+      "command": {
+        "id": 37,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 7,
+        "y": 6
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 40,
+      "command": {
+        "id": 38,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 41,
+      "command": {
+        "id": 39,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 4
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 42,
+      "command": {
+        "id": 40,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 5,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 44,
+      "command": {
+        "id": 41,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 45,
+      "command": {
+        "id": 42,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 5,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 46,
+      "command": {
+        "id": 43,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 7,
+        "y": 4
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 47,
+      "command": {
+        "id": 44,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 6,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 48,
+      "command": {
+        "id": 45,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 7,
+        "y": 5
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 49,
+      "command": {
+        "id": 46,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 8,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 51,
+      "command": {
+        "id": 47,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 52,
+      "command": {
+        "id": 48,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 6,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 54,
+      "command": {
+        "id": 49,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 7,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 55,
+      "command": {
+        "id": 50,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 7,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 9,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 56,
+      "command": {
+        "id": 51,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 7,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 10,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 57,
+      "command": {
+        "id": 52,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 7,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 11,
+        "y": 4
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 59,
+      "command": {
+        "id": 53,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 7,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 60,
+      "command": {
+        "id": 54,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 11,
+        "y": 2
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 61,
+      "command": {
+        "id": 55,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 10,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 62,
+      "command": {
+        "id": 56,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 9,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 63,
+      "command": {
+        "id": 57,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 10,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 65,
+      "command": {
+        "id": 58,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 66,
+      "command": {
+        "id": 59,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 8,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 67,
+      "command": {
+        "id": 60,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 9,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 8,
+        "y": 4
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 68,
+      "command": {
+        "id": 61,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 9,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 9,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 70,
+      "command": {
+        "id": 62,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 9,
+        "type": "skip",
+        "unit": 1003,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 71,
+      "command": {
+        "id": 63,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 9,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 72,
+      "command": {
+        "id": 64,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 9,
+        "type": "end_turn",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 73,
+      "command": {
+        "id": 65,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "TECH_MINING",
+        "turn": 10,
+        "type": "research",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 75,
+      "command": {
+        "id": 66,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "UNIT_WORKER",
+        "turn": 10,
+        "type": "train",
+        "unit": -1,
+        "version": 1,
+        "x": 3,
+        "y": 3
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 76,
+      "command": {
+        "id": 67,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "PROMOTION_DRILL_1",
+        "turn": 10,
+        "type": "promote",
+        "unit": 1003,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 77,
+      "command": {
+        "id": 68,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "PROMOTION_SHOCK_1",
+        "turn": 10,
+        "type": "promote",
+        "unit": 1003,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "rejected"
+    },
+    {
+      "step": 79,
+      "command": {
+        "id": 69,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 10,
+        "type": "skip",
+        "unit": 1002,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "expected": "ok"
+    },
+    {
+      "step": 80,
+      "command": {
+        "id": 70,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 10,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 9,
+        "y": 4
+      },
+      "expected": "error"
+    }
+  ]
+}
