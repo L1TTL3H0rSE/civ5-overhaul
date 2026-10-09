@@ -919,3 +919,20 @@ Byte/layout identity with the x86 process, every Firaxis-library symbol, legacy 
 content and the same world on turn 150 as the original exe are not required. Legacy-conformance corpora (P3.x,
 the Austria reference) remain as reproducible observations of legacy behaviour; a product test may pass with a
 documented difference recorded next to the contract/test (scope, old and new behaviour, reason, inputs, check).
+
+## R10 visible river edges
+
+The current player_v1 v2 projection adds `plots[].current.river_edges` with boolean
+`east`, `southeast`, and `southwest`, from VP `IsWOfRiver`, `IsNWOfRiver`, and
+`IsNEOfRiver` respectively. These are the three edges stored on that plot; an edge
+stored on a neighbour is not duplicated. No cached river geometry is exposed:
+unexplored plots are absent, and revealed plots under fog retain `current: null`.
+The separate viewer audit emits null river data under fog and validates the visible
+edge values. Rust and Python continue accepting legacy observations without this
+additive field; partial or malformed new edge records are refused.
+
+`stand/scenarios/r10_player_v2_rivers.profile.json` records the new observation
+profile without changing historical pins. Two fresh native fixture runs check
+all three edge directions and unexplored omission; the copied owner turn-47 save
+provides 549 fogged plots with no current river data. The ordinary Rust human
+client also loads the new observation and renders the visible edges.

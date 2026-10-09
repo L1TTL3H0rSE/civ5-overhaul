@@ -74,6 +74,7 @@ DETAILS = dict(version=int, player=int,
     economy=dict(treasury100=int, gross_income100=int, expenses=int, net_income100=int,
                  happiness=int, unhappiness=int, excess_happiness=int))
 PLOT_SYMBOLS = dict(terrain=str, feature=(str, type(None)), resource=(str, type(None)), improvement=(str, type(None)))
+RIVER_EDGES = dict(east=bool, southeast=bool, southwest=bool)
 SHAPE_V2 = dict(SHAPE_V2_LEGACY, own=dict(SHAPE['own'], details=DETAILS),
     plots=[dict(SHAPE['plots'][0], current=(dict(SHAPE['plots'][0]['current'][0], symbols=PLOT_SYMBOLS), type(None)))])
 STORED_PROGRESS = dict(id=int, type=str, progress100=int)
@@ -123,7 +124,10 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    shape = (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE
+    if obs.get('version') == 2 and any('river_edges' in (p.get('current') or {}) for p in obs.get('plots', [])):
+        shape = dict(shape, plots=[dict(shape['plots'][0], current=(dict(shape['plots'][0]['current'][0], river_edges=RIVER_EDGES), type(None)))])
+    check_shape(obs, shape)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:

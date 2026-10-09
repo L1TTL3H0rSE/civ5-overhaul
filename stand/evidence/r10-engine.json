@@ -1580,7 +1580,78 @@
       "status": "NOT RUN"
     },
     "4": {
-      "status": "NOT RUN"
+      "status": "PASS",
+      "processes": 4,
+      "batch": [
+        {
+          "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-234901-new-1",
+          "pid": null,
+          "observation_sha256": "7590ecd7b31707861f55c464a209c4daa22c443da7037ccc5245cfb80a0c77df",
+          "audit": "PASS",
+          "visible_edges": "E,SE,SW",
+          "unexplored_omitted": true
+        },
+        {
+          "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\20261009-234901-new-2",
+          "pid": null,
+          "observation_sha256": "7590ecd7b31707861f55c464a209c4daa22c443da7037ccc5245cfb80a0c77df",
+          "audit": "PASS",
+          "visible_edges": "E,SE,SW",
+          "unexplored_omitted": true
+        }
+      ],
+      "loaded_owner": {
+        "directory": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-production",
+        "fog_plots": 549,
+        "visible_plots": 82,
+        "audit": "PASS"
+      },
+      "rust_client": {
+        "commands": 0,
+        "end_reason": "quit",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_observed_turn": 0,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-09T23:48:25.629422+00:00",
+          "path": "D:\\civ5-r10\\work\\rivers-play-tiny\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "566758f41248f7afb13901bee94594702253749adb50e9f7d4bfc42628e4a031",
+          "size": 141850
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 200,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      },
+      "failed_attempts": [
+        "rivers-play: existing tiny-map-only guard correctly refused new fixture before engine launch",
+        "rivers-fog-native: premature SetRevealed during GenerateMap crashed; removed from new fixture; failures retained"
+      ],
+      "historical_pins": "untouched"
     },
     "5": {
       "status": "NOT RUN"

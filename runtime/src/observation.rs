@@ -165,7 +165,11 @@ struct Plot {
 struct CurrentPlot {
     plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool,
     #[serde(default)] symbols: Option<PlotSymbols>,
+    #[serde(default)] river_edges: Option<RiverEdges>,
 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct RiverEdges { east: bool, southeast: bool, southwest: bool }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct PlotSymbols {
@@ -417,12 +421,16 @@ impl Observation {
             }
         }
         let mut plots = BTreeSet::new();
+        let rivers = self.plots.iter().filter_map(|p| p.current.as_ref()).any(|c| c.river_edges.is_some());
         for p in &self.plots {
             if !self.xy(p.x, p.y) || !plots.insert((p.x, p.y)) || !self.known_owner(p.owner)
                 || p.improvement < -1 || p.route < -1 || p.visible != p.current.is_some() {
                 return Err("invalid observed plot/visibility/owner".into());
             }
             if let Some(c) = &p.current {
+                if c.river_edges.is_some() != rivers || rivers && self.version != 2 {
+                    return Err("river edges require all visible v2 plots".into());
+                }
                 if c.plot_type < 0 || c.terrain < 0 || c.feature < -1 || c.resource < -1
                     || (p.improvement == -1 && c.improvement_pillaged) || (p.route == -1 && c.route_pillaged) {
                     return Err("invalid currently visible plot".into());

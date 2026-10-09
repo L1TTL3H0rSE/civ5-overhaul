@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "r10_player_v2_rivers",
+  "observation_version": 2,
+  "fixture": {
+    "path": "host/fixtures/r10_rivers.lua",
+    "sha256": "fcb05357b673e3aaeb395ad14a05599427a8b3369f230526352d97936dcb2fe7"
+  },
+  "host_sha256": "9141d1de055c1607d6928b280fee28e1be35b93f9927f8723cde09d2ebc7aaf8",
+  "dll_sha256": "3cbcae3bf79d2d5328506376e261d128b8ed1bd1f38f27467469c8cc90e649cd",
+  "initial_p0_sha256": "7590ecd7b31707861f55c464a209c4daa22c443da7037ccc5245cfb80a0c77df",
+  "legacy_profiles": "unchanged",
+  "native_proof": "host/work/r10/rivers-proof.json"
+}

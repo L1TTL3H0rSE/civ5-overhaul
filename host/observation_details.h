@@ -1,6 +1,12 @@
 // R5 own-side display data; no gameplay setters or foreign economy queries.
 #pragma once
 
+static std::string observationRiverEdges(lua_State* L, const std::string& plot, DiagnosticCoverage& coverage) {
+    return "{\"east\":" + diagnosticLua(L, plot + ":IsWOfRiver()", "plots.river_edges.east", coverage)
+        + ",\"southeast\":" + diagnosticLua(L, plot + ":IsNWOfRiver()", "plots.river_edges.southeast", coverage)
+        + ",\"southwest\":" + diagnosticLua(L, plot + ":IsNEOfRiver()", "plots.river_edges.southwest", coverage) + "}";
+}
+
 static std::string observationSymbols(ICvGameContext1* ctx, int terrain, int feature, int resource, int improvement) {
     return "{\"terrain\":" + diagnosticType(ctx->GetTerrainInfo((TerrainTypes)terrain))
         + ",\"feature\":" + (feature < 0 ? "null" : diagnosticType(ctx->GetFeatureInfo((FeatureTypes)feature)))
