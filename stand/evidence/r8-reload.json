@@ -1,0 +1,881 @@
+{
+  "task": "R8",
+  "status": "PARTIAL",
+  "start_utc": "2026-10-09T17:28:42Z",
+  "deadline_utc": "2026-10-09T21:28:42Z",
+  "baseline": "7df24d5",
+  "branch": "codex/R8",
+  "commit0": {
+    "status": "PASS",
+    "repair": "Removed two encoding-only copyright hunks from vp_x64.patch; they failed on the pinned archive. All eight patches then applied in order. No GameplayEraChanged duplication remains.",
+    "source": {
+      "base": "dcb33a654cd9e8efb038a0733b4025e19cbcd8ba",
+      "patch_order": [
+        "vp_x64.patch",
+        "vp_plot_init.patch",
+        "vp_state_init.patch",
+        "vp_x64_save_counts.patch",
+        "vp_x64_localization.patch",
+        "vp_team_flags.patch",
+        "vp_trait_yield_flags.patch",
+        "vp_trace.patch"
+      ],
+      "patches": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_x64.patch",
+          "bytes": 17225,
+          "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_plot_init.patch",
+          "bytes": 544,
+          "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_state_init.patch",
+          "bytes": 2305,
+          "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_x64_save_counts.patch",
+          "bytes": 7491,
+          "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_x64_localization.patch",
+          "bytes": 458,
+          "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_team_flags.patch",
+          "bytes": 2960,
+          "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_trait_yield_flags.patch",
+          "bytes": 2978,
+          "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\vp_trace.patch",
+          "bytes": 2934,
+          "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7"
+        }
+      ],
+      "archive": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\vp-base.zip",
+        "bytes": 160063724,
+        "sha256": "a888fbd483826eb48278f6ad395c47d23a6d8f87cfc4a28f349b982bbb8c29bf"
+      },
+      "version": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\vp43\\commit_id.inc",
+        "bytes": 175,
+        "sha256": "f19d019577aee2028fcfcca45f17c0544f183e60fc41abf90c07b64b63e01e54"
+      }
+    },
+    "builds": {
+      "x64": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\build.json",
+          "sha256": "669d664e53bc80692f908676006b45651383e08eaeef44253670f40662bf0352",
+          "bytes": 483356
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\civ5host64.exe",
+          "sha256": "1a5b32812a9102de70725e4a901346c5035eb758c7b82b8c09da82c0525921a9",
+          "bytes": 951296
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "sha256": "2bd5b4b293a1a5b7a652c98cba68fbea1a1a8e8bbffe11079eb4d2df7426966f",
+          "bytes": 17256448
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\r1_lua.dll",
+          "sha256": "c1622469e8de7ed4a2bc82429ca8b91d144f23da1dc98235bd1276969075b5ea",
+          "bytes": 126464
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\r1_sqlite.dll",
+          "sha256": "8ca8e8f7e3c83606d17a5d8fc037bf8e95ece67c254f1cb56649c790b419cca4",
+          "bytes": 477184
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\zlib1.dll",
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+          "bytes": 120814
+        }
+      ],
+      "x64-43": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\build.json",
+          "sha256": "2c2ef49a336cb61c1623e2ec0adf00cfae3ef7ad00eeb8193da8de584878929e",
+          "bytes": 485822
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\civ5host64.exe",
+          "sha256": "8c6041983b9d770e246d71d5a0a90412c20867dc45238fe21ea5519fef2bac45",
+          "bytes": 951296
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "sha256": "d45b710c0a2207e35369f4ce4a5b13c46bd0790833dc9a756418ad83439db78a",
+          "bytes": 17256448
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\r1_lua.dll",
+          "sha256": "24ce4154cf3b02494fb362f732158c58343587381d211f6dc282d497b1613c25",
+          "bytes": 126464
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\r1_sqlite.dll",
+          "sha256": "437ce45166b54f1d86c53feb97ccbc9d765f3c9946fbc29045e1aec52616cf6c",
+          "bytes": 477184
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64-43\\zlib1.dll",
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+          "bytes": 120814
+        }
+      ]
+    },
+    "pure": {
+      "status": "PASS",
+      "covered": 17,
+      "invocations": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-pure-db.log",
+          "bytes": 2311,
+          "sha256": "d8cc416b154afdc6c6d86901f97064d21157ac67d845c0e25eed4f4719de36a9"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-native-unit.log",
+          "bytes": 247,
+          "sha256": "397019ab101932d6b0daf6a7958ad51b9b64745419d5e0bfa6becb7e5ce808d9"
+        }
+      ]
+    },
+    "real_x64": {
+      "status": "PASS",
+      "unchanged_test_assertions": "stand.test_real.RealScenarios, both test methods; explicit x64 identity profile, unchanged historical inputs/actions/pins",
+      "driver": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\real_x64.py",
+        "bytes": 2320,
+        "sha256": "e40be93d715ba7dd28b8c8511abfc2cedcf3c260dc749bb8bc672c58b3e2cb7c"
+      },
+      "result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\real-x64.json",
+        "bytes": 3905,
+        "sha256": "be0ceffcb90e7074084b500f0774c64cc3b24edc2b41de7bdcd2fb308e4c6f47"
+      },
+      "log": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\real-x64.log",
+        "bytes": 28362,
+        "sha256": "bfd42b7cbbef7b3b96610a6c39b3e280d6e88a9f1cd8978e17afbfca96c45fc6"
+      },
+      "runs": [
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173443-tiny_map_city_five_turns-1",
+          "pid": 2532,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173443-tiny_map_city_five_turns-2",
+          "pid": 34704,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173443-tiny_map_city_five_turns-3",
+          "pid": 33248,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173627-tiny_map_city_five_turns-1",
+          "pid": 16468,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173627-tiny_map_city_five_turns-2",
+          "pid": 28356,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173627-tiny_map_city_five_turns-3",
+          "pid": 13644,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084453-tiny_map_city_five_turns-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173953-tiny_map_combat_promotion-1",
+          "pid": 33412,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173953-tiny_map_combat_promotion-2",
+          "pid": 19704,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173953-tiny_map_combat_promotion-3",
+          "pid": 39224,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-174438-tiny_map_combat_promotion-1",
+          "pid": 14088,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-174438-tiny_map_combat_promotion-2",
+          "pid": 38132,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-174438-tiny_map_combat_promotion-3",
+          "pid": 34820,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084509-tiny_map_combat_promotion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180625-tiny_map_move_turn-1",
+          "pid": 20448,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180625-tiny_map_move_turn-2",
+          "pid": 2736,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180625-tiny_map_move_turn-3",
+          "pid": 36096,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180739-tiny_map_move_turn-1",
+          "pid": 39596,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180739-tiny_map_move_turn-2",
+          "pid": 30336,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180739-tiny_map_move_turn-3",
+          "pid": 23980,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084536-tiny_map_move_turn-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180941-tiny_map_policy_completion-1",
+          "pid": 38580,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180941-tiny_map_policy_completion-2",
+          "pid": 24568,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-180941-tiny_map_policy_completion-3",
+          "pid": 20580,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-181504-tiny_map_policy_completion-1",
+          "pid": 7772,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-181504-tiny_map_policy_completion-2",
+          "pid": 18764,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-181504-tiny_map_policy_completion-3",
+          "pid": 27700,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084549-tiny_map_policy_completion-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183445-tiny_map_policy_completion_plot_init-1",
+          "pid": 35208,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183445-tiny_map_policy_completion_plot_init-2",
+          "pid": 37168,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183445-tiny_map_policy_completion_plot_init-3",
+          "pid": 23356,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183823-tiny_map_policy_completion_plot_init-1",
+          "pid": 16448,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183823-tiny_map_policy_completion_plot_init-2",
+          "pid": 16432,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-183823-tiny_map_policy_completion_plot_init-3",
+          "pid": 23036,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084612-tiny_map_policy_completion_plot_init-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185141-tiny_map_worker_farm-1",
+          "pid": 33080,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185141-tiny_map_worker_farm-2",
+          "pid": 9556,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185141-tiny_map_worker_farm-3",
+          "pid": 36636,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185457-tiny_map_worker_farm-1",
+          "pid": 23584,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185457-tiny_map_worker_farm-2",
+          "pid": 34648,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        },
+        {
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-185457-tiny_map_worker_farm-3",
+          "pid": 8904,
+          "exit_code": 0,
+          "execution": {
+            "status": "PASS",
+            "runs": 3
+          },
+          "pins": {
+            "status": "PASS",
+            "reviewed_run": "C:\\Dev\\_Personal\\_Mods\\civ5\\stand\\runs\\20261008-084635-tiny_map_worker_farm-1",
+            "problems": []
+          },
+          "repeatability": {
+            "status": "PASS",
+            "problems": []
+          }
+        }
+      ]
+    },
+    "event_choice": {
+      "status": "PASS",
+      "result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-events\\checks.json",
+        "bytes": 15203,
+        "sha256": "d5593f1e35871e06c6980862bf588ffa172a3576ceeac5009aff6b4186ceee8c"
+      },
+      "save": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-events\\checkpoint.c5rt",
+        "bytes": 230077,
+        "sha256": "58b2fdc3fb25aa6e99fd7e4799db234d62115479928cda8eca43815ed6d559a2"
+      }
+    },
+    "sparse_10": {
+      "status": "PASS",
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-173819-r4-r8-commit0-new-1",
+      "comparison": {
+        "status": "PASS",
+        "checkpoints": 11,
+        "paths": 9,
+        "differences": []
+      },
+      "result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-big.json",
+        "bytes": 813506,
+        "sha256": "63ffc23e0a90f071aa9c9f58c81e353b8cc2e00817105f4cc58eaa3a00023e00"
+      }
+    },
+    "journal": {
+      "status": "PASS",
+      "result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\commit0-journal\\checks.json",
+        "bytes": 13142,
+        "sha256": "0ba12a4da5045358e790de434817ac48ee8142f97fa54c6b3d7d14a3b2ec45c7"
+      }
+    }
+  },
+  "first_differing_field": "NOT RUN",
+  "classification": "NOT RUN",
+  "reload_qualification": "NOT RUN",
+  "native_representation": "NOT RUN",
+  "constraints": {
+    "game_launches": 0,
+    "x86_engine_runs": 0,
+    "downloads": [],
+    "push": false,
+    "merge": false,
+    "protected_changed": [],
+    "cleanup": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\cleanup.json",
+      "bytes": 405,
+      "sha256": "f3d8e6d000b203a6db28ccdcdb581e18e817f1c0706b72877f23e7e3746a4fe4"
+    }
+  }
+}

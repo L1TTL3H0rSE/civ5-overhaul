@@ -1,3 +1,22 @@
+# R8 commit 0 — PASS (2026-10-09); reload investigation pending
+
+Rebuilt the merged R6+R7 host and all 173 VP translation units for both O1 x64 and
+explicit `--major-civs 43`. Two encoding-only copyright hunks in `vp_x64.patch`
+failed on the pinned source archive; removing only those hunks restores the eight-patch
+application order. The merged `GameplayEraChanged` compiles without another repair.
+
+All 17 perf/big-game/pins checks are covered, including the separately enabled native
+journal test. Both unchanged `stand.test_real` test methods pass on an explicit x64
+qualification profile: six historical fixtures, batch and Rust sessions, three each,
+plus full/final diagnostic pairs. Historical inputs and pins remain unchanged; the
+actual x64 identity is recorded separately. R6 native event choice/refusals/audit/save
+pass. R7 sparse 10-turn smoke passes and matches all nine PATHS at 11 checkpoints
+against preserved R7 O1. Native R7 journal controls also pass.
+
+Reload determinism and extended save representation are **NOT RUN** at this commit.
+Evidence: [r8-reload.json](../stand/evidence/r8-reload.json). Run/build artifacts remain
+under private D: junctions; `host/work/r8/cleanup.json` lists disposable directories.
+
 # R7 speed — PARTIAL: measurements complete, integration blocked, raw-state finding unresolved (2026-10-09)
 
 Fresh 50-turn Huge / 43-civ processes, fixed fixture/seed, window 41–50. Thirteen performance
