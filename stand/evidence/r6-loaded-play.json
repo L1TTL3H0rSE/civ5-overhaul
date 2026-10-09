@@ -124,7 +124,904 @@
       "status": "NOT RUN"
     },
     "R-H1-07": {
-      "status": "NOT RUN"
+      "status": "PASS for exact Sonnet reproduction; generalized host effect-refusal path implemented",
+      "source": {
+        "path": "stand\\evidence\\r6-sonnet80.json",
+        "sha256": "1f7d954d28a390baba91e3675d802e979abe27419e45ab7265fbed048a16576c"
+      },
+      "baseline": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\b2-round2\\b2r2-sonnet\\steps.jsonl",
+          "sha256": "eb4170ec4c4c48c030cebf890ca3679a3eb00cfd9a63cfe4e7b935e12e6ac31d",
+          "size": 98543,
+          "mtime_utc": "2026-10-09T13:18:14.724978+00:00"
+        },
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+          "session",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+          "--interactive",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1",
+          "--timeout-ms",
+          "3600000",
+          "--",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\localization.db",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\tiny_map.lua",
+          "--seed",
+          "12345",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--intro-greeting",
+          "close",
+          "--command",
+          "none",
+          "--save-out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+        ],
+        "status": "REPRODUCED",
+        "steps": [
+          {
+            "error": null,
+            "id": 1,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 2,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 3,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 4,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 5,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 6,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 7,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 8,
+            "status": "ok"
+          },
+          {
+            "error": "unit missing or command not applicable",
+            "id": 9,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 10,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 11,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 12,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 13,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 14,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 15,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 16,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 17,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 18,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 19,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 20,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 21,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 22,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 23,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 24,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 25,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 26,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 27,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 28,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 29,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 30,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 31,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 32,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 33,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 34,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 35,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 36,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 37,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 38,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 39,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 40,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 41,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 42,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 43,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 44,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 45,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 46,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 47,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 48,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 49,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 50,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 51,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 52,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 53,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 54,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 55,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 56,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 57,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 58,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 59,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 60,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 61,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 62,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 63,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 64,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 65,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 66,
+            "status": "ok"
+          },
+          {
+            "error": "promotion not applicable to the owned unit",
+            "id": 67,
+            "status": "rejected"
+          },
+          {
+            "error": "promotion not applicable to the owned unit",
+            "id": 68,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 69,
+            "status": "ok"
+          }
+        ],
+        "exact_step80_unit": {
+          "damage": 28,
+          "experience100": 1060,
+          "id": 1003,
+          "level": 1,
+          "max_hp": 100,
+          "moves": 180,
+          "promotion_ready": true,
+          "promotions": [
+            "PROMOTION_RECONNAISSANCE"
+          ],
+          "type": "UNIT_SHOSHONE_PATHFINDER",
+          "x": 9,
+          "y": 3
+        },
+        "session": {
+          "error": "move 70: host error: move did not reach requested plot and spend moves",
+          "host_exit_code": 2,
+          "host_pid": 7504,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "fail",
+          "version": 1
+        }
+      },
+      "measured_returns": {
+        "VerifyCachedPath": 1,
+        "UnitAttackWithMove": -5,
+        "UnitPathTo": -2
+      },
+      "measured_reason": "NO_TARGET (-5), then CANCEL (-2) after moving from (9,3) to (10,4); native route first plot 74, requested plot 73",
+      "measurement": {
+        "path": "host\\work\\r6\\sonnet-measured\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "11350d09a9f6438fcf64cc6a585fe769bf328d2c9b5788568e563df06e4bb8f6"
+      },
+      "regression": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\evidence\\r6-sonnet80.json",
+          "sha256": "1f7d954d28a390baba91e3675d802e979abe27419e45ab7265fbed048a16576c",
+          "size": 24330,
+          "mtime_utc": "2026-10-09T15:19:12.177524+00:00"
+        },
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+          "session",
+          "--host",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+          "--interactive",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1",
+          "--timeout-ms",
+          "3600000",
+          "--",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\localization.db",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\tiny_map.lua",
+          "--seed",
+          "12345",
+          "--observe-players",
+          "0,1",
+          "--observation-version",
+          "2",
+          "--intro-greeting",
+          "close",
+          "--command",
+          "none",
+          "--save-out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+        ],
+        "status": "PASS",
+        "steps": [
+          {
+            "error": null,
+            "id": 1,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 2,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 3,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 4,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 5,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 6,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 7,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 8,
+            "status": "ok"
+          },
+          {
+            "error": "unit missing or command not applicable",
+            "id": 9,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 10,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 11,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 12,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 13,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 14,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 15,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 16,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 17,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 18,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 19,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 20,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 21,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 22,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 23,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 24,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 25,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 26,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 27,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 28,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 29,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 30,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 31,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 32,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 33,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 34,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 35,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 36,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 37,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 38,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 39,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 40,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 41,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 42,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 43,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 44,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 45,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 46,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 47,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 48,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 49,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 50,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 51,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 52,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 53,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 54,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 55,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 56,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 57,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 58,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 59,
+            "status": "ok"
+          },
+          {
+            "error": "session move requires an adjacent destination",
+            "id": 60,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 61,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 62,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 63,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 64,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 65,
+            "status": "ok"
+          },
+          {
+            "error": null,
+            "id": 66,
+            "status": "ok"
+          },
+          {
+            "error": "promotion not applicable to the owned unit",
+            "id": 67,
+            "status": "rejected"
+          },
+          {
+            "error": "promotion not applicable to the owned unit",
+            "id": 68,
+            "status": "rejected"
+          },
+          {
+            "error": null,
+            "id": 69,
+            "status": "ok"
+          },
+          {
+            "error": "move mission refused: native path first plot=74 differs from adjacent destination=73",
+            "id": 70,
+            "status": "rejected"
+          }
+        ],
+        "exact_step80_unit": {
+          "damage": 28,
+          "experience100": 1060,
+          "id": 1003,
+          "level": 1,
+          "max_hp": 100,
+          "moves": 180,
+          "promotion_ready": true,
+          "promotions": [
+            "PROMOTION_RECONNAISSANCE"
+          ],
+          "type": "UNIT_SHOSHONE_PATHFINDER",
+          "x": 9,
+          "y": 3
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 13672,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "save": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "e736c610a41bec9d0bd2f1baec84a87a2368311020ff660c60244846d8208f14",
+          "size": 157450,
+          "mtime_utc": "2026-10-09T15:25:12.283697+00:00"
+        },
+        "save_header": {
+          "numbers": [
+            10,
+            0,
+            12835,
+            11856036,
+            156247
+          ],
+          "fields": {
+            "checkpoint": "final",
+            "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\commands.jsonl",
+            "commands_sha256": "8ed18bf6f1d56e4884c6678811797654f72c1a1a23e3befd9b3d89faf7fb1980",
+            "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+            "dll_sha256": "07bebba7fd73fe074a057eca5417470283ba19acf7a2c11e3b4d0a67fe2c0c26",
+            "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+            "host_sha256": "5c5ceffe3b973f4c6d1a51d7040331a7c452cbaf652eb95ff2438b233c41a06f",
+            "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+            "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "rules": "VP-5.4.6-43;dll-sha256=07bebba7fd73fe074a057eca5417470283ba19acf7a2c11e3b4d0a67fe2c0c26",
+            "runtime_sha256": "992051429a65403dee4d99d079b6d1a0aaec040a958efed63fd2e373463282e9",
+            "runtime_version": "civ5-x64-save-v1",
+            "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+          }
+        }
+      },
+      "regression_file": {
+        "path": "host\\work\\r6\\sonnet-test-20261009-152320-714138\\checks.json",
+        "sha256": "a93d107656c121a9a5941748bc015d979a33750709ec5abb13fa03d7366a90dc"
+      },
+      "limit": "No rollback or state-mask. Unknown partial effects still fail the unchanged-state guard in Rust; the measured step-80 path is rejected before mutation. No claim of universal engine failure recovery.",
+      "reporting_failure": "First fixed replay completed, then evidence JSON failed on save byte payload; retained and rerun by committed helper successfully."
     },
     "R-H1-02": {
       "status": "NOT RUN"
@@ -136,7 +1033,394 @@
       "status": "NOT RUN"
     },
     "casimir_import": {
-      "status": "NOT RUN"
+      "status": "CLASSIFIED; import remains unsupported",
+      "category": 2,
+      "consumer": "VP 5.4.6-43 CvPreGame and CvGame readers",
+      "cause": "Older serialized layout, not a valid noncanonical bool. Pregame archive v6 has a four-byte shift before artStyles: current reader consumes zero as vector count at 3645 then reads the real vector count byte 64 as autorun at 3649. Diagnostic consumption of the extra zero word restores the 64-element vector and completes the entire pregame, then a distinct game-block bool fails at [188,255].",
+      "headers": {
+        "casimir": {
+          "turn": 371,
+          "CP": 112,
+          "VP": 16,
+          "InfoAddict": 22
+        },
+        "b1_fixture": {
+          "turn": 0,
+          "CP": 151,
+          "VP": 17,
+          "InfoAddict": 22,
+          "civilization": "CIVILIZATION_ROME"
+        }
+      },
+      "runs": [
+        {
+          "name": "casimir-x64",
+          "checks": {
+            "arch": "x64",
+            "command": [
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0\\civ5host64.exe",
+              "--mode",
+              "load",
+              "--save",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\input.Civ5Save",
+              "--db",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\gameplay.db",
+              "--text",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\localization.db",
+              "--out",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64",
+              "--dll",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0\\CvGameCore_Expansion2.dll",
+              "--game",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0",
+              "--command",
+              "none",
+              "--turns",
+              "0"
+            ],
+            "exit": 78,
+            "input": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-turn371.Civ5Save",
+              "sha256": "9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4",
+              "size": 3997963,
+              "mtime_utc": "2026-10-09T15:35:08.944861+00:00"
+            },
+            "host": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0\\civ5host64.exe",
+              "sha256": "fc6f3a8e24e67070ee13c17428559519e7e1e2b9901ad9a398b2c12437a1bf2e",
+              "size": 873984,
+              "mtime_utc": "2026-10-09T15:01:58.864827+00:00"
+            },
+            "dll": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0\\CvGameCore_Expansion2.dll",
+              "sha256": "56360ba6b97d10537646502988ed9be92dcfcecc6cd306711edf3eea75642bc4",
+              "size": 17257472,
+              "mtime_utc": "2026-10-09T15:01:57.373201+00:00"
+            },
+            "result": {
+              "mode": "load",
+              "status": "running",
+              "stages": {
+                "init": "pass",
+                "create": "skipped",
+                "load": "running",
+                "validate": "skipped",
+                "command": "skipped",
+                "turn": "skipped",
+                "snapshot": "skipped",
+                "teardown": "skipped"
+              },
+              "error": null,
+              "asserts": [],
+              "unsupported_calls": {},
+              "engine_calls": {
+                "engine.GetAudioTagIndex": 13,
+                "engine.InitGlobals": 1,
+                "script.FreeLuaThread": 1
+              },
+              "injected": null,
+              "game": {
+                "turn": -1,
+                "players_alive": -1
+              },
+              "snapshots": [],
+              "inputs": {
+                "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-commit0\\CvGameCore_Expansion2.dll",
+                "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\gameplay.db",
+                "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\localization.db",
+                "save": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x64\\input.Civ5Save",
+                "map": "",
+                "actions": "",
+                "mods": ""
+              },
+              "elapsed_ms": 16500
+            }
+          },
+          "log": {
+            "path": "host/work/r6/casimir-x64/host.log",
+            "sha256": "a06eb047b6f4c1cfb5d1fb7d803b2470329862d000daaad7e740435b7a6b585a",
+            "size": 412
+          }
+        },
+        {
+          "name": "casimir-x86",
+          "checks": {
+            "arch": "x86",
+            "command": [
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-x86\\civ5host.exe",
+              "--mode",
+              "load",
+              "--save",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\input.Civ5Save",
+              "--db",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\gameplay.db",
+              "--text",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\localization.db",
+              "--out",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86",
+              "--dll",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-vp-p15\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+              "--game",
+              "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+              "--command",
+              "none",
+              "--turns",
+              "0"
+            ],
+            "exit": 3765269347,
+            "input": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-turn371.Civ5Save",
+              "sha256": "9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4",
+              "size": 3997963,
+              "mtime_utc": "2026-10-09T15:35:08.944861+00:00"
+            },
+            "host": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-x86\\civ5host.exe",
+              "sha256": "4709d21fc0846f573e0d1cf5e17d9dcf65b2b9440b21fb2d4b6794f25defee9f",
+              "size": 835072,
+              "mtime_utc": "2026-10-09T15:00:16.854369+00:00"
+            },
+            "dll": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-p15\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+              "sha256": "05e6743aff0095e499f60f8c879d1d95b5d099eea49b52da6804245977300df2",
+              "size": 16983040,
+              "mtime_utc": "2026-10-07T19:52:00.735298+00:00"
+            },
+            "result": {
+              "mode": "load",
+              "status": "fail",
+              "stages": {
+                "init": "pass",
+                "create": "skipped",
+                "load": "fail",
+                "validate": "skipped",
+                "command": "skipped",
+                "turn": "skipped",
+                "snapshot": "skipped",
+                "teardown": "skipped"
+              },
+              "error": {
+                "stage": "load",
+                "message": "crash: Exception: 0xe06d7363 (Unknown Exception); Location (in file): KERNELBASE.dll+0x0016a2d4; Location (live memory): 0x77a8aed4+0x0016aed4; Time: 18:38:30 09/10/2026; Minidump: CvMiniDump_20261009_183830_5.4.6-0-gdcb33a65_Release.dmp; OS Info: Windows; Memory markers; minAddress / maxAddress / maxMemory(k); 0x00010000 / 0x7FFEFFFF / 2097024; committed(k) / reserved(k) / free(k); Sub2G: 370880 / 56264 / 1669880; Total: 370880 / 56264 / 1669880; Largest free block: base / size(k); Sub2G: 0x1D835000 / 1025708; Total: 0x1D835000 / 1025708; DLL-Version: Release-5.4.6-0-gdcb33a65 Dirty; Configuration: RELEASE; Installation directory and .exe: C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-x86\\civ5host.exe"
+              },
+              "asserts": [
+                "Exception: 0xe06d7363 (Unknown Exception); Location (in file): KERNELBASE.dll+0x0016a2d4; Location (live memory): 0x77a8aed4+0x0016aed4; Time: 18:38:30 09/10/2026; Minidump: CvMiniDump_20261009_183830_5.4.6-0-gdcb33a65_Release.dmp; OS Info: Windows; Memory markers; minAddress / maxAddress / maxMemory(k); 0x00010000 / 0x7FFEFFFF / 2097024; committed(k) / reserved(k) / free(k); Sub2G: 370880 / 56264 / 1669880; Total: 370880 / 56264 / 1669880; Largest free block: base / size(k); Sub2G: 0x1D835000 / 1025708; Total: 0x1D835000 / 1025708; DLL-Version: Release-5.4.6-0-gdcb33a65 Dirty; Configuration: RELEASE; Installation directory and .exe: C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-x86\\civ5host.exe"
+              ],
+              "unsupported_calls": {},
+              "engine_calls": {
+                "engine.GetAudioTagIndex": 13,
+                "engine.InitGlobals": 1,
+                "script.FreeLuaThread": 1
+              },
+              "injected": null,
+              "game": {
+                "turn": -1,
+                "players_alive": -1
+              },
+              "snapshots": [],
+              "inputs": {
+                "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-vp-p15\\clang-output\\Release\\CvGameCore_Expansion2.dll",
+                "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\gameplay.db",
+                "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\localization.db",
+                "save": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-x86\\input.Civ5Save",
+                "map": "",
+                "actions": "",
+                "mods": ""
+              },
+              "elapsed_ms": 3015
+            }
+          },
+          "log": {
+            "path": "host/work/r6/casimir-x86/host.log",
+            "sha256": "e896cec224c78bb18e1230eca064ab0761669fa031e268066392e957802e752c",
+            "size": 1080
+          }
+        },
+        {
+          "name": "casimir-measured",
+          "checks": {
+            "arch": "x64",
+            "command": [
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\civ5host64.exe",
+              "--mode",
+              "load",
+              "--save",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\input.Civ5Save",
+              "--db",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\gameplay.db",
+              "--text",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\localization.db",
+              "--out",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured",
+              "--dll",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\CvGameCore_Expansion2.dll",
+              "--game",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2",
+              "--command",
+              "none",
+              "--turns",
+              "0"
+            ],
+            "exit": 78,
+            "input": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-turn371.Civ5Save",
+              "sha256": "9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4",
+              "size": 3997963,
+              "mtime_utc": "2026-10-09T15:35:08.944861+00:00"
+            },
+            "host": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\civ5host64.exe",
+              "sha256": "4e87ca9f8f582b14633e3fbfc221183117de14d3c5378d0b15cfdec0580cc96b",
+              "size": 873984,
+              "mtime_utc": "2026-10-09T15:03:54.351000+00:00"
+            },
+            "dll": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\CvGameCore_Expansion2.dll",
+              "sha256": "37a1d18c117b63135b7408e9a3190e951f610dbc0834a041b6e2fefc85328796",
+              "size": 17263616,
+              "mtime_utc": "2026-10-09T15:40:09.299525+00:00"
+            },
+            "result": {
+              "mode": "load",
+              "status": "running",
+              "stages": {
+                "init": "pass",
+                "create": "skipped",
+                "load": "running",
+                "validate": "skipped",
+                "command": "skipped",
+                "turn": "skipped",
+                "snapshot": "skipped",
+                "teardown": "skipped"
+              },
+              "error": null,
+              "asserts": [],
+              "unsupported_calls": {},
+              "engine_calls": {
+                "engine.GetAudioTagIndex": 13,
+                "engine.InitGlobals": 1,
+                "script.FreeLuaThread": 1
+              },
+              "injected": null,
+              "game": {
+                "turn": -1,
+                "players_alive": -1
+              },
+              "snapshots": [],
+              "inputs": {
+                "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\CvGameCore_Expansion2.dll",
+                "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\gameplay.db",
+                "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\localization.db",
+                "save": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-measured\\input.Civ5Save",
+                "map": "",
+                "actions": "",
+                "mods": ""
+              },
+              "elapsed_ms": 16657
+            }
+          },
+          "log": {
+            "path": "host/work/r6/casimir-measured/host.log",
+            "sha256": "f0ce8fd122ae1631e5f8ad1560b39210359a4cd39f681e0735d288e3e7ca8131",
+            "size": 941
+          }
+        },
+        {
+          "name": "casimir-layout-control",
+          "checks": {
+            "arch": "x64",
+            "command": [
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\civ5host64.exe",
+              "--mode",
+              "load",
+              "--save",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\input.Civ5Save",
+              "--db",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\gameplay.db",
+              "--text",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\localization.db",
+              "--out",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control",
+              "--dll",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\CvGameCore_Expansion2.dll",
+              "--game",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3",
+              "--command",
+              "none",
+              "--turns",
+              "0"
+            ],
+            "exit": 78,
+            "input": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-turn371.Civ5Save",
+              "sha256": "9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4",
+              "size": 3997963,
+              "mtime_utc": "2026-10-09T15:35:08.944861+00:00"
+            },
+            "host": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\civ5host64.exe",
+              "sha256": "4e87ca9f8f582b14633e3fbfc221183117de14d3c5378d0b15cfdec0580cc96b",
+              "size": 873984,
+              "mtime_utc": "2026-10-09T15:03:54.351000+00:00"
+            },
+            "dll": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\CvGameCore_Expansion2.dll",
+              "sha256": "b28b152b3e430caeda7104f478e7757f5ae82495e63d5d16d18b030c819b222d",
+              "size": 17263616,
+              "mtime_utc": "2026-10-09T15:44:27.680605+00:00"
+            },
+            "result": {
+              "mode": "load",
+              "status": "running",
+              "stages": {
+                "init": "pass",
+                "create": "skipped",
+                "load": "running",
+                "validate": "skipped",
+                "command": "skipped",
+                "turn": "skipped",
+                "snapshot": "skipped",
+                "teardown": "skipped"
+              },
+              "error": null,
+              "asserts": [],
+              "unsupported_calls": {},
+              "engine_calls": {
+                "engine.GetAudioTagIndex": 13,
+                "engine.InitGlobals": 1,
+                "script.FreeLuaThread": 1
+              },
+              "injected": null,
+              "game": {
+                "turn": -1,
+                "players_alive": -1
+              },
+              "snapshots": [],
+              "inputs": {
+                "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\CvGameCore_Expansion2.dll",
+                "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\gameplay.db",
+                "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\localization.db",
+                "save": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\casimir-layout-control\\input.Civ5Save",
+                "map": "",
+                "actions": "",
+                "mods": ""
+              },
+              "elapsed_ms": 17843
+            }
+          },
+          "log": {
+            "path": "host/work/r6/casimir-layout-control/host.log",
+            "sha256": "9097def552152c408ed2586b36d424f5a8b6ba2eff1ef956fa326d5ee4c182c5",
+            "size": 3526
+          }
+        }
+      ],
+      "limits": [
+        "The semantic identity of the old extra word and full legacy game-block schema remain unverified. No old-layout adapter was promoted.",
+        "No bool guard relaxed; no input-byte edits; the diagnostic extra-word reader is isolated and not part of any tracked VP patch.",
+        "x86 control fails with caught C++ exception 0xe06d7363; it is not a successful import. No process killed."
+      ],
+      "blocked_capability": "Import of this old Casimir save, not the current B1 copied input."
     }
   },
   "commands": [
@@ -590,908 +1874,776 @@
       "exit": 0,
       "end": "2026-10-09T15:25:12.542491+00:00",
       "log_sha256": "2e8b830003e181841eda6309cd7fa75f024fc319bf29afe4fea7d581fc46d76f"
+    },
+    {
+      "name": "events-rust",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-p2-rust\\runtime\\toolchain\\rust\\bin\\cargo.exe",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:27:22.975620+00:00",
+      "pid": 35668,
+      "exit": 0,
+      "end": "2026-10-09T15:27:33.257052+00:00",
+      "log_sha256": "d9ffb9b3f2bb2633303101c76b6ef993f3255a04670ae793168ac6acb64c8cf4"
+    },
+    {
+      "name": "events-pure",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_events",
+        "stand.play.test_play",
+        "stand.play.test_details",
+        "stand.play.test_actions_r5",
+        "stand.bench.test_bench",
+        "stand.bench.test_llm",
+        "stand.test_choices",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:28:38.255392+00:00",
+      "pid": 26240,
+      "exit": 1,
+      "end": "2026-10-09T15:29:20.591229+00:00",
+      "log_sha256": "2f3a4aeaff095ac91ddf65a5d2a5fc72bc761a784db7407f4370227dc04da925"
+    },
+    {
+      "name": "events-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:27:12.748428+00:00",
+      "pid": 23964,
+      "exit": 0,
+      "end": "2026-10-09T15:29:25.710191+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "events-rust-null",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-p2-rust\\runtime\\toolchain\\rust\\bin\\cargo.exe",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:30:01.101316+00:00",
+      "pid": 34656,
+      "exit": 0,
+      "end": "2026-10-09T15:30:04.819573+00:00",
+      "log_sha256": "003851dba6cd1e5f2c1601b09d9635a01262d667f359067e04eae37d95217aec"
+    },
+    {
+      "name": "events-pure-fixed",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_events",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:30:04.892866+00:00",
+      "pid": 27060,
+      "exit": 0,
+      "end": "2026-10-09T15:30:05.188977+00:00",
+      "log_sha256": "e6be4c189ff24d0cb58a5d8cc9d9100bc94b9c2afbce871bfc9eb1e16f0009e1"
+    },
+    {
+      "name": "events-build-text-null",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:29:50.725045+00:00",
+      "pid": 9268,
+      "exit": 1,
+      "end": "2026-10-09T15:30:46.112655+00:00",
+      "log_sha256": "797224bce63f014d11011a909074f0d06fd9737e567c3a8b759e79afe4c0edc3"
+    },
+    {
+      "name": "austria-events-a",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-a",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:30:38.239174+00:00",
+      "pid": 11048,
+      "exit": 2,
+      "end": "2026-10-09T15:30:57.129936+00:00",
+      "log_sha256": "cc2ba8dde40129380e8f213ce767c3350654d493024c85085409ae4c41c26b73"
+    },
+    {
+      "name": "events-relink",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--link-only",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:31:07.994808+00:00",
+      "pid": 9784,
+      "exit": 0,
+      "end": "2026-10-09T15:31:11.127155+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "events-native-text-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:32:23.475191+00:00",
+      "pid": 20532,
+      "exit": 0,
+      "end": "2026-10-09T15:34:48.889785+00:00",
+      "log_sha256": "98d0d54b4c79e01dcaa7f94bcc58096d08fc5e83a510aca0be7cfe654efea098"
+    },
+    {
+      "name": "austria-events-b",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-b",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:35:26.298820+00:00",
+      "pid": 29420,
+      "exit": 2,
+      "end": "2026-10-09T15:36:45.387675+00:00",
+      "log_sha256": "b2b4506efd84b3e559e04a7520df0631ec08752b7c11a6728cccf7966f2e0fd0"
+    },
+    {
+      "name": "casimir-x64",
+      "argv": [
+        "python",
+        "host/work/r6/load_probe.py",
+        "casimir-x64",
+        "x64"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:38:03.779415+00:00",
+      "pid": 13140,
+      "exit": 0,
+      "end": "2026-10-09T15:38:21.458528+00:00",
+      "log_sha256": "a0ee628461c7532b722da415c636cd8bd6e9f5c0f478dbff7479302dc51c9208"
+    },
+    {
+      "name": "casimir-x86",
+      "argv": [
+        "python",
+        "host/work/r6/load_probe.py",
+        "casimir-x86",
+        "x86"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:38:26.021912+00:00",
+      "pid": 39848,
+      "exit": 0,
+      "end": "2026-10-09T15:38:30.781515+00:00",
+      "log_sha256": "d98745a8ccbd1ac6c1020ec6fb114ff241f8d622a2ad27f47610f2b4ae5d3c71"
+    },
+    {
+      "name": "events-scaled-help-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:37:27.691386+00:00",
+      "pid": 30896,
+      "exit": 0,
+      "end": "2026-10-09T15:38:32.939328+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "casimir-measure-compile",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+        "-m64",
+        "/c",
+        "/MD",
+        "/EHsc",
+        "/O1",
+        "/Ob2",
+        "/Zi",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/fp:precise",
+        "/DCIV5_HOST_X64",
+        "/DCIV5_DB_X64",
+        "/DCvGameDatabaseAPI=",
+        "/DCvLocalizationAPI=",
+        "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+        "/D_SECURE_SCL=0",
+        "/D_HAS_ITERATOR_DEBUGGING=0",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DNDEBUG",
+        "/DSTRONG_ASSUMPTIONS",
+        "/DVPRELEASE_ERRORMSG",
+        "/DFXS_IS_DLL",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/D_USRDLL",
+        "/DEXTERNAL_PAUSING",
+        "/DCVGAMECOREDLL_EXPORTS",
+        "/DFINAL_RELEASE",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/D_WINDLL",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvWorldBuilderMap\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLLUtil\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvLocalization\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameDatabase\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include\\FireWorks",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\ThirdPartyLibs\\Lua51\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host",
+        "-Wno-invalid-offsetof",
+        "-Wno-tautological-constant-out-of-range-compare",
+        "-Wno-comment",
+        "-Wno-enum-constexpr-conversion",
+        "-Wno-c++11-narrowing",
+        "-Wno-overloaded-virtual",
+        "/YuCvGameCoreDLLPCH.h",
+        "/FpC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64-43\\vp.pch",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2\\CvPreGame.cpp",
+        "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure\\pregame.obj"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:39:35.964239+00:00",
+      "pid": 25620,
+      "exit": 1,
+      "end": "2026-10-09T15:39:36.759928+00:00",
+      "log_sha256": "922171407c2ead6de5a442aa0c9a79cbc80a9265128f18627f7a94b0c09f0d79"
+    },
+    {
+      "name": "casimir-measure-build",
+      "argv": [
+        "python",
+        "host/work/r6/measure_casimir.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:39:35.864702+00:00",
+      "pid": 29828,
+      "exit": 1,
+      "end": "2026-10-09T15:39:36.782390+00:00",
+      "log_sha256": "201d51c435ec5a0cee070ceebf6362e29e83766906d0c57b3677fe2825766892"
+    },
+    {
+      "name": "austria-events-c",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-c",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:39:25.210690+00:00",
+      "pid": 28924,
+      "exit": 2,
+      "end": "2026-10-09T15:39:48.339731+00:00",
+      "log_sha256": "8c63af9194f278adb8cae7c703ffa0cc5e20478c890fe4a7688569ca05bb49a5"
+    },
+    {
+      "name": "austria-events-d",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-d",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:39:25.416638+00:00",
+      "pid": 30080,
+      "exit": 2,
+      "end": "2026-10-09T15:39:48.579027+00:00",
+      "log_sha256": "d9875ae3f124341f60d6153b72aab4b0f96bc5ad16ae0945249ba9fee835f0c4"
+    },
+    {
+      "name": "casimir-measure-compile",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+        "-m64",
+        "/c",
+        "/MD",
+        "/EHsc",
+        "/O1",
+        "/Ob2",
+        "/Zi",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/fp:precise",
+        "/DCIV5_HOST_X64",
+        "/DCIV5_DB_X64",
+        "/DCvGameDatabaseAPI=",
+        "/DCvLocalizationAPI=",
+        "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+        "/D_SECURE_SCL=0",
+        "/D_HAS_ITERATOR_DEBUGGING=0",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DNDEBUG",
+        "/DSTRONG_ASSUMPTIONS",
+        "/DVPRELEASE_ERRORMSG",
+        "/DFXS_IS_DLL",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/D_USRDLL",
+        "/DEXTERNAL_PAUSING",
+        "/DCVGAMECOREDLL_EXPORTS",
+        "/DFINAL_RELEASE",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/D_WINDLL",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvWorldBuilderMap\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLLUtil\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvLocalization\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameDatabase\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include\\FireWorks",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\ThirdPartyLibs\\Lua51\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host",
+        "-Wno-invalid-offsetof",
+        "-Wno-tautological-constant-out-of-range-compare",
+        "-Wno-comment",
+        "-Wno-enum-constexpr-conversion",
+        "-Wno-c++11-narrowing",
+        "-Wno-overloaded-virtual",
+        "/YuCvGameCoreDLLPCH.h",
+        "/FpC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64-43\\vp.pch",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2\\CvPreGame.cpp",
+        "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\pregame.obj"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:40:06.432117+00:00",
+      "pid": 5268,
+      "exit": 0,
+      "end": "2026-10-09T15:40:08.848691+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "casimir-measure-link",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+        "@C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure2\\vp.rsp",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64-43\\CvGameCore_Expansion2-abort.obj"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:40:08.852375+00:00",
+      "pid": 32304,
+      "exit": 0,
+      "end": "2026-10-09T15:40:09.603838+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "casimir-measure-build2",
+      "argv": [
+        "python",
+        "host/work/r6/measure_casimir.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:40:06.341694+00:00",
+      "pid": 10380,
+      "exit": 0,
+      "end": "2026-10-09T15:40:09.613288+00:00",
+      "log_sha256": "3765c9685c0748e22c79093effb2149e2d608486436374ab67110f7f18367cc5"
+    },
+    {
+      "name": "patch-check-vp_x64.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_x64.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.367630+00:00",
+      "pid": 39264,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.401576+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_plot_init.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_plot_init.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.402407+00:00",
+      "pid": 38684,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.434215+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_state_init.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_state_init.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.435046+00:00",
+      "pid": 23124,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.467558+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_x64_save_counts.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_x64_save_counts.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.468372+00:00",
+      "pid": 25512,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.508381+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_x64_localization.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_x64_localization.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.509225+00:00",
+      "pid": 14444,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.544739+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_team_flags.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_team_flags.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.545654+00:00",
+      "pid": 28168,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.576312+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_trait_yield_flags.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_trait_yield_flags.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.577125+00:00",
+      "pid": 21868,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.608139+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-check-vp_trace.patch",
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\vp_trace.patch"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp-patch-check",
+      "start": "2026-10-09T15:40:47.608885+00:00",
+      "pid": 39176,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.640950+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "patch-order",
+      "argv": [
+        "python",
+        "host/work/r6/check_patches.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:40:43.774440+00:00",
+      "pid": 22448,
+      "exit": 0,
+      "end": "2026-10-09T15:40:47.652377+00:00",
+      "log_sha256": "a44962265807697f0f9a7145619944b101662cc824ae692891b5aff1dd16f752"
+    },
+    {
+      "name": "casimir-measured",
+      "argv": [
+        "python",
+        "host/work/r6/load_probe.py",
+        "casimir-measured",
+        "x64",
+        "host/out/r6-casimir-measure2/civ5host64.exe"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:40:33.360272+00:00",
+      "pid": 15076,
+      "exit": 0,
+      "end": "2026-10-09T15:40:51.078008+00:00",
+      "log_sha256": "728f86ada49b4ab8f966086cdacbe1e7461efe63de7e9a3eb345e5513efe7ef2"
+    },
+    {
+      "name": "events-string-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:41:32.363110+00:00",
+      "pid": 26192,
+      "exit": 0,
+      "end": "2026-10-09T15:42:39.535824+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "casimir-measure-compile",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+        "-m64",
+        "/c",
+        "/MD",
+        "/EHsc",
+        "/O1",
+        "/Ob2",
+        "/Zi",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/fp:precise",
+        "/DCIV5_HOST_X64",
+        "/DCIV5_DB_X64",
+        "/DCvGameDatabaseAPI=",
+        "/DCvLocalizationAPI=",
+        "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+        "/D_SECURE_SCL=0",
+        "/D_HAS_ITERATOR_DEBUGGING=0",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DNDEBUG",
+        "/DSTRONG_ASSUMPTIONS",
+        "/DVPRELEASE_ERRORMSG",
+        "/DFXS_IS_DLL",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/D_USRDLL",
+        "/DEXTERNAL_PAUSING",
+        "/DCVGAMECOREDLL_EXPORTS",
+        "/DFINAL_RELEASE",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/D_WINDLL",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvWorldBuilderMap\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLLUtil\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvLocalization\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameDatabase\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\FirePlace\\include\\FireWorks",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\ThirdPartyLibs\\Lua51\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host",
+        "-Wno-invalid-offsetof",
+        "-Wno-tautological-constant-out-of-range-compare",
+        "-Wno-comment",
+        "-Wno-enum-constexpr-conversion",
+        "-Wno-c++11-narrowing",
+        "-Wno-overloaded-virtual",
+        "/YuCvGameCoreDLLPCH.h",
+        "/FpC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64-43\\vp.pch",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\vp\\CvGameCoreDLL_Expansion2\\CvPreGame.cpp",
+        "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\pregame.obj"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:44:24.688006+00:00",
+      "pid": 14076,
+      "exit": 0,
+      "end": "2026-10-09T15:44:27.203057+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "casimir-measure-link",
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+        "@C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\r6-casimir-measure3\\vp.rsp",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64-43\\CvGameCore_Expansion2-abort.obj"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:44:27.205904+00:00",
+      "pid": 34820,
+      "exit": 0,
+      "end": "2026-10-09T15:44:28.015158+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "casimir-layout-control-build",
+      "argv": [
+        "python",
+        "host/work/r6/measure_casimir.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:44:24.536987+00:00",
+      "pid": 12040,
+      "exit": 0,
+      "end": "2026-10-09T15:44:28.025305+00:00",
+      "log_sha256": "9b99a44988307425bcf54ccfcba61e8f128f818393ee820d86ccb77f482cdca1"
+    },
+    {
+      "name": "casimir-layout-control",
+      "argv": [
+        "python",
+        "host/work/r6/load_probe.py",
+        "casimir-layout-control",
+        "x64",
+        "host/out/r6-casimir-measure3/civ5host64.exe"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:44:51.876260+00:00",
+      "pid": 37796,
+      "exit": 0,
+      "end": "2026-10-09T15:45:10.910686+00:00",
+      "log_sha256": "9df5daeb44a6e870bfc4587f979ec2fcd017dbcec266b4a11d9b426e31ecccff"
+    },
+    {
+      "name": "austria-events-f",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-f",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:43:01.838734+00:00",
+      "pid": 25468,
+      "exit": 2,
+      "end": "2026-10-09T15:46:50.414954+00:00",
+      "log_sha256": "d847f397b1788beeb19927aec584147a6b9a9218c673ba805806c3308508d244"
+    },
+    {
+      "name": "austria-events-e",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "r6-austria-events-e",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:43:01.533002+00:00",
+      "pid": 27764,
+      "exit": 2,
+      "end": "2026-10-09T15:46:50.661179+00:00",
+      "log_sha256": "ebd8b09b453af91d4776676c27d679adcbcc3ee3536f95852a217395249be28f"
+    },
+    {
+      "name": "event-native-refusals",
+      "argv": [
+        "python",
+        "host/check_r6_events.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "stand/runs/20261007-162151-load-1/AutoSave_Initial_0000 BC-4000.Civ5Save",
+        "--out",
+        "host/work/r6/event-native-refusals"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T15:48:02.677761+00:00",
+      "pid": 25356,
+      "exit": 0,
+      "end": "2026-10-09T15:49:45.306276+00:00",
+      "log_sha256": "a746ddd36e22405eaae463430a3bedaf2829868e28cf65d073abe2c9515a38a1"
     }
   ],
   "binary_analysis": "NOT USED",
   "provider_calls": 0,
-  "R-H1-07": {
-    "status": "PASS for exact Sonnet reproduction; generalized host effect-refusal path implemented",
-    "source": {
-      "path": "stand\\evidence\\r6-sonnet80.json",
-      "sha256": "1f7d954d28a390baba91e3675d802e979abe27419e45ab7265fbed048a16576c"
-    },
-    "baseline": {
-      "source": {
-        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\b2-round2\\b2r2-sonnet\\steps.jsonl",
-        "sha256": "eb4170ec4c4c48c030cebf890ca3679a3eb00cfd9a63cfe4e7b935e12e6ac31d",
-        "size": 98543,
-        "mtime_utc": "2026-10-09T13:18:14.724978+00:00"
-      },
-      "command": [
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
-        "session",
-        "--host",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
-        "--interactive",
-        "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1",
-        "--timeout-ms",
-        "3600000",
-        "--",
-        "--mode",
-        "new",
-        "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1",
-        "--dll",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
-        "--db",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\gameplay.db",
-        "--text",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\localization.db",
-        "--game",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
-        "--map",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\tiny_map.lua",
-        "--seed",
-        "12345",
-        "--observe-players",
-        "0,1",
-        "--observation-version",
-        "2",
-        "--intro-greeting",
-        "close",
-        "--command",
-        "none",
-        "--save-out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-baseline\\sessions\\episode-interactive-1\\checkpoint.c5rt"
-      ],
-      "status": "REPRODUCED",
-      "steps": [
-        {
-          "error": null,
-          "id": 1,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 2,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 3,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 4,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 5,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 6,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 7,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 8,
-          "status": "ok"
-        },
-        {
-          "error": "unit missing or command not applicable",
-          "id": 9,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 10,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 11,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 12,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 13,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 14,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 15,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 16,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 17,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 18,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 19,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 20,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 21,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 22,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 23,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 24,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 25,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 26,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 27,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 28,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 29,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 30,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 31,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 32,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 33,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 34,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 35,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 36,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 37,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 38,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 39,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 40,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 41,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 42,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 43,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 44,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 45,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 46,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 47,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 48,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 49,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 50,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 51,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 52,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 53,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 54,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 55,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 56,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 57,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 58,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 59,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 60,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 61,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 62,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 63,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 64,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 65,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 66,
-          "status": "ok"
-        },
-        {
-          "error": "promotion not applicable to the owned unit",
-          "id": 67,
-          "status": "rejected"
-        },
-        {
-          "error": "promotion not applicable to the owned unit",
-          "id": 68,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 69,
-          "status": "ok"
-        }
-      ],
-      "exact_step80_unit": {
-        "damage": 28,
-        "experience100": 1060,
-        "id": 1003,
-        "level": 1,
-        "max_hp": 100,
-        "moves": 180,
-        "promotion_ready": true,
-        "promotions": [
-          "PROMOTION_RECONNAISSANCE"
-        ],
-        "type": "UNIT_SHOSHONE_PATHFINDER",
-        "x": 9,
-        "y": 3
-      },
-      "session": {
-        "error": "move 70: host error: move did not reach requested plot and spend moves",
-        "host_exit_code": 2,
-        "host_pid": 7504,
-        "observation_mode": "player_v1",
-        "observe_players": [
-          0,
-          1
-        ],
-        "status": "fail",
-        "version": 1
-      }
-    },
-    "measured_returns": {
-      "VerifyCachedPath": 1,
-      "UnitAttackWithMove": -5,
-      "UnitPathTo": -2
-    },
-    "measured_reason": "NO_TARGET (-5), then CANCEL (-2) after moving from (9,3) to (10,4); native route first plot 74, requested plot 73",
-    "measurement": {
-      "path": "host\\work\\r6\\sonnet-measured\\sessions\\episode-interactive-1\\calls.jsonl",
-      "sha256": "11350d09a9f6438fcf64cc6a585fe769bf328d2c9b5788568e563df06e4bb8f6"
-    },
-    "regression": {
-      "source": {
-        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\evidence\\r6-sonnet80.json",
-        "sha256": "1f7d954d28a390baba91e3675d802e979abe27419e45ab7265fbed048a16576c",
-        "size": 24330,
-        "mtime_utc": "2026-10-09T15:19:12.177524+00:00"
-      },
-      "command": [
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
-        "session",
-        "--host",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
-        "--interactive",
-        "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1",
-        "--timeout-ms",
-        "3600000",
-        "--",
-        "--mode",
-        "new",
-        "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1",
-        "--dll",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
-        "--db",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\gameplay.db",
-        "--text",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\localization.db",
-        "--game",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64",
-        "--map",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\tiny_map.lua",
-        "--seed",
-        "12345",
-        "--observe-players",
-        "0,1",
-        "--observation-version",
-        "2",
-        "--intro-greeting",
-        "close",
-        "--command",
-        "none",
-        "--save-out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\checkpoint.c5rt"
-      ],
-      "status": "PASS",
-      "steps": [
-        {
-          "error": null,
-          "id": 1,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 2,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 3,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 4,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 5,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 6,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 7,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 8,
-          "status": "ok"
-        },
-        {
-          "error": "unit missing or command not applicable",
-          "id": 9,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 10,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 11,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 12,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 13,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 14,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 15,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 16,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 17,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 18,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 19,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 20,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 21,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 22,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 23,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 24,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 25,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 26,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 27,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 28,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 29,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 30,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 31,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 32,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 33,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 34,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 35,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 36,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 37,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 38,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 39,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 40,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 41,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 42,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 43,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 44,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 45,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 46,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 47,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 48,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 49,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 50,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 51,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 52,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 53,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 54,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 55,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 56,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 57,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 58,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 59,
-          "status": "ok"
-        },
-        {
-          "error": "session move requires an adjacent destination",
-          "id": 60,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 61,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 62,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 63,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 64,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 65,
-          "status": "ok"
-        },
-        {
-          "error": null,
-          "id": 66,
-          "status": "ok"
-        },
-        {
-          "error": "promotion not applicable to the owned unit",
-          "id": 67,
-          "status": "rejected"
-        },
-        {
-          "error": "promotion not applicable to the owned unit",
-          "id": 68,
-          "status": "rejected"
-        },
-        {
-          "error": null,
-          "id": 69,
-          "status": "ok"
-        },
-        {
-          "error": "move mission refused: native path first plot=74 differs from adjacent destination=73",
-          "id": 70,
-          "status": "rejected"
-        }
-      ],
-      "exact_step80_unit": {
-        "damage": 28,
-        "experience100": 1060,
-        "id": 1003,
-        "level": 1,
-        "max_hp": 100,
-        "moves": 180,
-        "promotion_ready": true,
-        "promotions": [
-          "PROMOTION_RECONNAISSANCE"
-        ],
-        "type": "UNIT_SHOSHONE_PATHFINDER",
-        "x": 9,
-        "y": 3
-      },
-      "session": {
-        "error": null,
-        "host_exit_code": 0,
-        "host_pid": 13672,
-        "observation_mode": "player_v1",
-        "observe_players": [
-          0,
-          1
-        ],
-        "status": "pass",
-        "version": 1
-      },
-      "save": {
-        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\checkpoint.c5rt",
-        "sha256": "e736c610a41bec9d0bd2f1baec84a87a2368311020ff660c60244846d8208f14",
-        "size": 157450,
-        "mtime_utc": "2026-10-09T15:25:12.283697+00:00"
-      },
-      "save_header": {
-        "numbers": [
-          10,
-          0,
-          12835,
-          11856036,
-          156247
-        ],
-        "fields": {
-          "checkpoint": "final",
-          "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\sonnet-test-20261009-152320-714138\\sessions\\episode-interactive-1\\commands.jsonl",
-          "commands_sha256": "8ed18bf6f1d56e4884c6678811797654f72c1a1a23e3befd9b3d89faf7fb1980",
-          "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
-          "dll_sha256": "07bebba7fd73fe074a057eca5417470283ba19acf7a2c11e3b4d0a67fe2c0c26",
-          "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
-          "host_sha256": "5c5ceffe3b973f4c6d1a51d7040331a7c452cbaf652eb95ff2438b233c41a06f",
-          "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
-          "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-          "rules": "VP-5.4.6-43;dll-sha256=07bebba7fd73fe074a057eca5417470283ba19acf7a2c11e3b4d0a67fe2c0c26",
-          "runtime_sha256": "992051429a65403dee4d99d079b6d1a0aaec040a958efed63fd2e373463282e9",
-          "runtime_version": "civ5-x64-save-v1",
-          "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
-        }
-      }
-    },
-    "regression_file": {
-      "path": "host\\work\\r6\\sonnet-test-20261009-152320-714138\\checks.json",
-      "sha256": "a93d107656c121a9a5941748bc015d979a33750709ec5abb13fa03d7366a90dc"
-    },
-    "limit": "No rollback or state-mask. Unknown partial effects still fail the unchanged-state guard in Rust; the measured step-80 path is rejected before mutation. No claim of universal engine failure recovery.",
-    "reporting_failure": "First fixed replay completed, then evidence JSON failed on save byte payload; retained and rerun by committed helper successfully."
-  }
+  "incidents": [
+    "Read-only git history search in the partial clone attempted an implicit promisor fetch, which failed (DNS); no download completed. Subsequent history reads used GIT_NO_LAZY_FETCH=1; missing objects were left unavailable."
+  ]
 }

@@ -1,5 +1,12 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+Casimir import: **category 2 / unsupported older save layout**. CP 112 / VP 16 in
+its header versus CP 151 / VP 17 in the B1 input. Source-instrumented x64 identifies
+a four-byte shift before the pregame art-style vector; byte 64 is its element count,
+misread as `s_autorun`. A diagnostic extra-word read completes pregame, then the game
+block refuses at `[188,255]`; the x86 control throws during load. No guard or reader
+change was promoted. Exact old-field identity and the rest of that format remain unknown.
+
 R-H1-07 exact copied Sonnet step-80 reproduction and regression: PASS on rebuilt x64.
 `VerifyCachedPath=1`, `UnitAttackWithMove=-5` (NO_TARGET), `UnitPathTo=-2` (CANCEL),
 after movement to (10,4). Read-only native first-path-plot preflight rejects that detour
