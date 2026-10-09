@@ -1,0 +1,125 @@
+"""AMD64 save-reader checks on literal bytes and malformed input; never loads VP."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+import build
+import r1_stubs
+
+SOURCE = r'''
+#include "save.cpp"
+#include "r2_stream.h"
+#include <FireWorks/FStlContainerSerialization.h>
+std::string g_logDir;
+extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
+struct CaptureStream : FDataStream {
+    std::vector<unsigned char> bytes;
+    unsigned WriteIt(unsigned n, const void* p) override {
+        const unsigned char* b = (const unsigned char*)p; bytes.insert(bytes.end(),b,b+n); return n;
+    }
+    unsigned ReadIt(unsigned,void*) override { r1_unsupported("probe.read_writeonly"); }
+    void Skip(unsigned) override { r1_unsupported("probe.skip"); }
+    void Rewind() override { r1_unsupported("probe.rewind"); }
+    bool AtEnd() const override { return true; }
+    void FastFwd() override { r1_unsupported("probe.fast_forward"); }
+};
+struct OversizeContainer { size_t size() const { return (size_t)UINT_MAX + 1; } };
+int main(int argc, char** argv) {
+    const unsigned char literal[] = {0x78,0x56,0x34,0x12,1,3,0,0,0,3,0,0,0,97,0,98};
+    std::vector<unsigned char> bytes(literal, literal + sizeof literal);
+    SaveStream stream(bytes);
+    const char* mode = argc > 1 ? argv[1] : "valid";
+    if (!strcmp(mode, "enum_widths")) {
+        const unsigned char saved[] = {0xff,3,1,0,0,0}; bytes.assign(saved,saved+sizeof saved);
+        GameTypes absent, email; GameMapTypes map;
+        stream >> absent >> email >> map;
+        if (absent!=GAME_TYPE_NONE || email!=GAME_EMAIL_MULTIPLAYER || map!=GAME_SCENARIO || !stream.AtEnd()) return 15;
+        CaptureStream written; written << absent << email << map;
+        return written.bytes!=bytes ? 16 : 0;
+    }
+    if (!strcmp(mode, "container32")) {
+        const unsigned char saved[] = {2,0,0,0,1,0,0,0,2,0,0,0};
+        bytes.assign(saved,saved+sizeof saved); std::vector<int> values; stream >> values;
+        if (values.size()!=2 || values[0]!=1 || values[1]!=2 || !stream.AtEnd()) return 8;
+        CaptureStream written; written << values;
+        if (written.bytes!=bytes) return 9;
+        const unsigned char pairs[] = {1,0,0,0,7,0,0,0,9,0,0,0};
+        bytes.assign(pairs,pairs+sizeof pairs); stream.Rewind(); std::map<int,int> mapping; stream >> mapping;
+        if (mapping.size()!=1 || mapping[7]!=9 || !stream.AtEnd()) return 10;
+        written.bytes.clear(); written << mapping;
+        if (written.bytes!=bytes) return 11;
+        OversizeContainer oversized;
+        try { SerializeFromSequenceContainer<int,OversizeContainer> rejected(written,oversized); return 12; }
+        catch (const std::length_error&) {}
+        try { SerializeFromAssociativeContainer<int,OversizeContainer> rejected(written,oversized); return 13; }
+        catch (const std::length_error&) {}
+        const unsigned char wide[] = {8,7,6,5,4,3,2,1}; bytes.assign(wide,wide+8); stream.Rewind();
+        unsigned __int64 seed=0; stream >> seed;
+        return seed!=0x0102030405060708ULL || !stream.AtEnd() ? 14 : 0;
+    }
+    if (!strcmp(mode, "short")) { stream.FastFwd(); int v; stream >> v; return 1; }
+    if (!strcmp(mode, "length")) { std::string v; stream >> v; return 1; }
+    if (!strcmp(mode, "endian")) { stream.SetDesiredEndianNess(FEndian::ENDIAN_BIG); int v; stream >> v; return 1; }
+    if (!strcmp(mode, "bool")) { bool v; stream >> v; return 1; }
+    if (!strcmp(mode, "seek")) { stream.SetPosition(17); return 1; }
+    if (!strcmp(mode, "skip")) { stream.Skip(UINT_MAX); return 1; }
+    if (!strcmp(mode, "write")) { stream << 1; return 1; }
+    int number = 0; bool flag = false; UnitTypes unit = NO_UNIT; std::string text;
+    stream >> number >> flag >> unit >> text;
+    if (number != 0x12345678 || !flag || unit != (UnitTypes)3 || text != std::string("a\0b",3)
+        || !stream.AtEnd() || stream.GetPosition() != sizeof literal || stream.GetSizeLeft()) return 2;
+    stream.Rewind(); stream.Skip(5); stream >> unit;
+    if (unit != (UnitTypes)3 || stream.GetPosition() != 9) return 3;
+    unsigned char overrun[8]; stream.FastFwd(); memset(overrun,1,sizeof overrun);
+    if (stream.ReadIt(sizeof overrun,overrun) || stream.overrunAt != sizeof literal) return 4;
+    for (unsigned i=0;i<sizeof overrun;++i) if (overrun[i]) return 5;
+    std::vector<unsigned char> empty; SaveStream emptyStream(empty);
+    if (!emptyStream.AtEnd() || emptyStream.GetSizeLeft() || emptyStream.ReadIt(0,NULL)) return 6;
+    const unsigned char zero[] = {0,0,0,0}; empty.assign(zero,zero+4);
+    emptyStream >> text;
+    return !text.empty() || !emptyStream.AtEnd() ? 7 : 0;
+}
+'''
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build-dir', type=Path, required=True)
+    args = parser.parse_args()
+    out = args.build_dir.resolve()
+    metadata = json.loads((out / 'build.json').read_text())
+    recipe = next(c.get('command', c.get('argv')) for c in metadata['commands'] if c['name'] == 'save')
+    tc, vc, sdk = Path(build.TC), Path(build.VC), Path(build.SDK)
+    env = dict(os.environ, INCLUDE=str(sdk/'Include')+';'+str(vc/'include'))
+    results = []
+    with tempfile.TemporaryDirectory(dir=Path(build.HERE)/'work/r2') as temporary:
+        work = Path(temporary)
+        source = work/'probe.cpp'; source.write_text(SOURCE)
+        command = [str(source) if x.endswith('host\\save.cpp') else '/Fo'+str(work/'probe.obj') if x.startswith('/Fo') else x for x in recipe]
+        subprocess.run(command,env=env,capture_output=True,check=True)
+        link = [tc/'llvm19/bin/lld-link.exe','/MACHINE:x64','/SUBSYSTEM:CONSOLE','/OPT:REF','/ERRORLIMIT:0','/demangle:no','/OUT:'+str(work/'probe.exe'),
+                '/MANIFEST:EMBED','/MANIFESTINPUT:'+str(Path(build.HERE)/'out/x64/host-amd64.manifest'),
+                '/LIBPATH:'+str(vc/'lib/amd64'),'/LIBPATH:'+str(sdk/'Lib/x64'),
+                'msvcrt.lib','msvcprt.lib','kernel32.lib',work/'probe.obj',Path(build.HERE)/'out/x64/r1_journal.obj']
+        result = subprocess.run(link,env=env,capture_output=True,text=True)
+        if result.returncode:
+            assembly=work/'abort.s'
+            r1_stubs.generate(r1_stubs.unresolved(result.stdout+result.stderr),assembly)
+            subprocess.run([tc/'llvm19/bin/clang.exe','-target','x86_64-pc-windows-msvc','-c',assembly,'-o',work/'abort.obj'],capture_output=True,check=True)
+            subprocess.run(link+[work/'abort.obj'],env=env,capture_output=True,check=True)
+        for mode in ('valid','container32','enum_widths','short','length','endian','bool','seek','skip','write'):
+            journal=work/(mode+'.jsonl')
+            result=subprocess.run([work/'probe.exe',mode],env=dict(env,CIV5_R1_JOURNAL=str(journal)),capture_output=True,timeout=20)
+            expected=0 if mode in ('valid','container32','enum_widths') else 78
+            records=[json.loads(s) for s in journal.read_text().splitlines()]
+            assert result.returncode==expected,(mode,result.returncode,result.stderr)
+            if expected: assert records[-1]['event']=='unsupported',records[-1]
+            results.append(dict(mode=mode,exit=result.returncode,last=records[-1]))
+    print(json.dumps(results,indent=2))
+
+
+if __name__ == '__main__':
+    main()

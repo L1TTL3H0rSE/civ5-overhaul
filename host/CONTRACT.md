@@ -1,8 +1,10 @@
 # Headless host: run contract
 
-## AMD64 new-game host (R1/R2, separate from the x86 binary below)
+## AMD64 host (R1/R2, separate from the x86 binary below)
 
-Manual build, with a separate source tree containing `host/vp_x64.patch`:
+Manual build, with a separate source tree containing `host/vp_x64.patch` and
+`host/vp_x64_save_counts.patch` (legacy save container lengths stay unsigned 32-bit), and
+`host/vp_x64_localization.patch` (friend access for form metadata; no layout change):
 
     $env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
     $env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
@@ -14,11 +16,18 @@ The output's parent must exist. The host copies both private databases from `hos
 new run directory. `--db`, `--text` and `--dll` can select explicit inputs. Alternatively, the stand's
 `--map <private-copy> --db <private-copy> --text <private-copy> --out <prepared-directory>` form uses
 the shared batch/actions/session implementation below, including snapshots and teardown. `--fixture`
-and `--map` are mutually exclusive. Only `--mode new` is enabled in R2; save import still refuses.
+and `--map` are mutually exclusive. `--mode load --save <private-copy> --post-load landmasses`
+uses the same bounded save parser and post-load lifecycle as x86. Qualification is fixture-specific;
+see the current R2 evidence for completed runs and refusals. The original save is never writable input.
 No installed-game path or Firaxis library is used; the common `--game` option is ignored on AMD64.
 The unchanged first-argument `--db-read` / `--db-bind` controls use the same source-built
 r1_sqlite.dll shared by the host and VP; their required `--game` argument is ignored in this target.
-Host and VP also share r1_lua.dll and the AMD64 VC90 /MD CRT (already installed on this machine).
+Host and VP also share r1_lua.dll and the AMD64 VC90 /MD CRT: **MSVCR90.dll and MSVCP90.dll**.
+The AMD64 manifest requests Microsoft.VC90.CRT 9.0.21022.8; this machine's installed Windows
+WinSxS policy resolves it to 9.0.30729.9635. These are runtime dependencies, not bundled by the build.
+Save import additionally needs an AMD64 `zlib1.dll` beside the host. The R2 local copy is zlib 1.3.1
+from the installed Git (`C:\Program Files\Git\mingw64\bin\zlib1.dll`); source and copy SHA256 are
+recorded in the R2 evidence. No installed-game DLL is used for AMD64 decompression.
 All VP objects must be rebuilt when changing CRT linkage; `--reuse-vp` is only for unchanged build inputs.
 
 Unknown closed functions capture Windows x64 argument slots and terminate immediately with exit 78;
@@ -39,6 +48,10 @@ Localization references (including `@` and `textkey`), text/int arguments, Engli
 and transforms still refuse. The paired library corpus is in `stand/evidence/r2-localization-arguments.json`.
 WorldBuilder maps remain excluded with explicit refusal. Current gameplay qualification and every
 remaining blocker are recorded in `stand/evidence/r2-x64-play.json`; R1 alone qualified initialization.
+The article grammar used by combat notifications forwards one existing argument into a nested
+text key and preserves its Gender traits (`an`, `the`, `no_article`). Ten paired x86/native cases
+and the earlier 58-case corpus match byte for byte. Other invocation/transform syntax refuses.
+Native regression can select the isolated binary profile with `CIV5_R1_NATIVE_OUT`.
 
 Summary mode groups argumentless Database, FLua, FDataStream and FCRC calls into counts and ordered FNV fingerprints;
 arguments, missing columns, Localization keys/results, ICv/host events and refusals stay individual.
@@ -49,10 +62,14 @@ symbols. The complete x86 contract follows.
 
 R2 compares the unchanged `stand/pins.py` semantic `PATHS` and callback `JOURNALS` to x86 pins.
 The original scenario's x86 DLL hash remains a reference identity; each x64 run records its actual
-AMD64 DLL/host hashes separately. This cross-architecture check does not re-pin or claim original-client
-conformance. Native `size_t` and object layout change raw serialized hashes, which are outside this
-gate. `r2_stream.h` implements the snapshot's actual scalar/string/enum writes with short-write and
-endianness refusal; this is not a new save-format or legacy-import qualification.
+AMD64 DLL/host hashes separately. This semantic check does not re-pin; original-client conformance is assessed separately
+for the Austria import against the independent reference bundle. Native `size_t` and object layout change raw serialized hashes, which are outside this
+gate. `r2_stream.h` implements scalar/string/enum reads and writes with bounds, bool encoding,
+short-I/O and endianness refusal. The import borrows a bounded buffer instead of the closed
+FMemoryStream; the x86 raw-stack `CIV5_SAVE_TRACE` diagnostic explicitly refuses on AMD64.
+`python host/check_r2_import.py --build-dir <AMD64-build-directory>` checks literal legacy bytes,
+container widths, signed-byte GameTypes versus int GameMapTypes, a true 64-bit RNG seed and malformed inputs without loading VP.
+These checks do not qualify a new save format; format v1 remains separate work.
 
 The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
 `end_turn` action already does. `python host/check_r2_cli.py <run-directory>` checks all nine pinned

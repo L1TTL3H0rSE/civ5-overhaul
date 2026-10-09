@@ -1,0 +1,49 @@
+--- a/FirePlace/include/FireWorks/FStlContainerSerialization.h
++++ b/FirePlace/include/FireWorks/FStlContainerSerialization.h
+@@ -32,6 +32,8 @@
+ // specialized template wrapper.
+ //---------------------------------------------------------------------
+ 
++#include <stdexcept>
++#include <climits>
+ #include <deque>
+ #include <list>
+ #include <map>
+@@ -68,7 +70,8 @@
+ 	m_saveTo(saveTo)
+ 	, m_container(container)
+ 	{
+-		m_saveTo << container.size();
++		if (container.size() > UINT_MAX) throw std::length_error("serialized container exceeds uint32");
++		m_saveTo << static_cast<unsigned int>(container.size());
+ 	}
+ 
+ 	void operator() (ElementType & i)
+@@ -83,7 +86,7 @@
+ void SerializeToSequenceContainer(FDataStream & loadFrom, ContainerType & container)
+ {
+ 	container.clear();
+-	typename ContainerType::size_type count = 0;
++	unsigned int count = 0;
+ 	loadFrom >> count;
+ 	
+ 	//failsafe - may be pointless but let's try
+@@ -129,7 +132,8 @@
+ 	m_saveTo(saveTo)
+ 	, m_container(container)
+ 	{
+-		size_t count = container.size();
++		if (container.size() > UINT_MAX) throw std::length_error("serialized container exceeds uint32");
++		unsigned int count = static_cast<unsigned int>(container.size());
+ 		m_saveTo << count;
+ 	}
+ 
+@@ -146,7 +150,7 @@
+ void SerializeToAssociativeContainer(FDataStream & loadFrom, ContainerType & container)
+ {
+ 	container.clear();
+-	size_t count = 0;
++	unsigned int count = 0;
+ 	loadFrom >> count;
+ 
+ 	//failsafe - may be pointless but let's try

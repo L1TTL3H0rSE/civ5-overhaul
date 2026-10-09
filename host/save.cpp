@@ -9,6 +9,9 @@
 #include <cstdio>
 #include <string>
 #include <vector>
+#ifdef CIV5_HOST_X64
+#include "r1_journal.h"
+#endif
 
 extern std::string g_logDir;                            // host.cpp: the run's --out
 
@@ -93,11 +96,42 @@ static size_t parseHeader(const std::vector<unsigned char>& d, std::string& info
 }
 
 // ---- the stream the DLL reads from: never past the end (zero-fills and remembers instead), optional read trace
-class SaveStream : public FMemoryStream {
+class SaveStream : public
+#ifdef CIV5_HOST_X64
+    FDataStream {
+    const std::vector<unsigned char>& data;
+#else
+    FMemoryStream {
+#endif
 public:
     unsigned overrunAt;                                 // first position a read went past the end; ~0u = none
     FILE* trace; unsigned traceFrom, traceTo; size_t dllBase, dllSize;
-    SaveStream(std::vector<unsigned char>& d) : FMemoryStream(d.size(), d.empty() ? NULL : &d[0]), overrunAt(~0u), trace(NULL), traceFrom(0), traceTo(0), dllBase(0), dllSize(0) {}
+    SaveStream(std::vector<unsigned char>& d) :
+#ifdef CIV5_HOST_X64
+        data(d),
+#else
+        FMemoryStream(d.size(), d.empty() ? NULL : &d[0]),
+#endif
+        overrunAt(~0u), trace(NULL), traceFrom(0), traceTo(0), dllBase(0), dllSize(0) {}
+#ifdef CIV5_HOST_X64
+    // The import borrows a validated buffer; it does not need the closed, growable FMemoryStream.
+    unsigned WriteIt(unsigned, const void*) override { r1_unsupported("SaveStream.write_readonly"); }
+    unsigned GetPosition() const override { return m_uiPosition; }
+    unsigned GetEOF() const override { return (unsigned)data.size(); }
+    unsigned GetSizeLeft() const override { return GetEOF() - GetPosition(); }
+    unsigned GetBytesUsed() const override { return GetEOF(); }
+    void SetPosition(unsigned pos) override {
+        if (pos > GetEOF()) r1_unsupported("SaveStream.seek_past_end");
+        m_uiPosition = pos;
+    }
+    void Skip(unsigned n) override {
+        if (n > GetSizeLeft()) r1_unsupported("SaveStream.skip_past_end");
+        m_uiPosition += n;
+    }
+    void Rewind() override { m_uiPosition = 0; }
+    bool AtEnd() const override { return GetPosition() == GetEOF(); }
+    void FastFwd() override { m_uiPosition = GetEOF(); }
+#endif
     virtual unsigned int ReadIt(unsigned int n, void* buf) {
         unsigned pos = GetPosition(), size = GetEOF();
         if (trace && pos >= traceFrom && pos < traceTo) {               // position, size, DLL rvas of the callers, bytes
@@ -112,16 +146,31 @@ public:
                 if (c[-5] != 0xe8 && !(c[-6] == 0xff && (c[-5] & 0x38) == 0x10) && !(c[-2] == 0xff && (c[-1] & 0x38) == 0x10) && !(c[-3] == 0xff && (c[-2] & 0x38) == 0x10)) continue;
                 fprintf(trace, found++ ? ",%x" : "%x", a - (unsigned)dllBase);
             }
-            for (unsigned i = 0; i < n && i < 8 && pos + i < size; ++i) fprintf(trace, i ? "%02x" : " %02x", (unsigned char)m_pStart[pos + i]);
+            for (unsigned i = 0; i < n && i < 8 && pos + i < size; ++i) fprintf(trace, i ? "%02x" : " %02x",
+#ifdef CIV5_HOST_X64
+                data[pos + i]);
+#else
+                (unsigned char)m_pStart[pos + i]);
+#endif
             fprintf(trace, "\n");
         }
         if (n > size - pos) {
             if (overrunAt == ~0u) overrunAt = pos;
             memset(buf, 0, n);
+#ifdef CIV5_HOST_X64
+            m_uiPosition = size;
+#else
             m_pData = m_pStop;
+#endif
             return 0;
         }
+#ifdef CIV5_HOST_X64
+        if (n) memcpy(buf, &data[pos], n);
+        m_uiPosition += n;
+        return n;
+#else
         return FMemoryStream::ReadIt(n, buf);
+#endif
     }
     // FireWorks is built without exceptions (its version takes stdext::exception and is not linkable from here);
     // nothing reaches it while ReadIt stops reads at the end, and if something does it counts as an overrun
@@ -134,6 +183,9 @@ static FILE* g_trace;
 static LONG CALLBACK flushTrace(EXCEPTION_POINTERS*) { if (g_trace) fflush(g_trace); return EXCEPTION_CONTINUE_SEARCH; }
 static void startTrace(SaveStream& s) {
     const char* t = getenv("CIV5_SAVE_TRACE");
+#ifdef CIV5_HOST_X64
+    if (t) r1_unsupported("SaveStream.trace_x86_only"); // The legacy raw-stack diagnostic scans 32-bit return addresses.
+#endif
     if (!t || sscanf(t, "%u-%u", &s.traceFrom, &s.traceTo) != 2) return;
     s.dllBase = (size_t)GetModuleHandleA("CvGameCore_Expansion2.dll");
     if (!s.dllBase) return;

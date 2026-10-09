@@ -894,7 +894,7 @@ static int runHost(int argc, char** argv) {
         g.args[argv[i] + 2] = argv[i + 1];
     }
 #ifdef CIV5_HOST_X64
-    if (strcmp(g.arg("mode"), "new")) return usage("x64 currently requires --mode new; save import is not qualified");
+    if (strcmp(g.arg("mode"), "new") && strcmp(g.arg("mode"), "load")) return usage("x64 requires --mode new or load");
     char executable[MAX_PATH];
     DWORD pathLength = GetModuleFileNameA(NULL, executable, MAX_PATH);
     if (!pathLength || pathLength >= MAX_PATH) return 3;
