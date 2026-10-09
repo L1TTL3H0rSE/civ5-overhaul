@@ -1,11 +1,18 @@
 # B1 interactive episodes (R3)
 
+B5 adds the owner-approved rule from `civ5-plan.md`, mandate section 8f: only
+when `mandatory.blocking_type == 9`, visit own units in ascending ID order and
+choose the first listed legal promotion for the first `promotion_ready` unit
+with a non-empty `choices.promotions` list, using the `promotion` command.
+Readiness without that blocker does not trigger a promotion; an empty list
+still ends stuck. All other B1 decisions and the first-refusal stop stay unchanged.
+
 R6 extends the exact schema/allowlist with `choices.events` and `event_choice`
 (`event` and `choice` numeric IDs); the LLM command schema stays flat. Event texts
 come from native TXT_KEY localization, help from the native scaled-value getter.
-The sole added B1 decision rule chooses the first listed legal option of the first
+The R6 B1 decision rule chooses the first listed legal option of the first
 event with options, only when blocking type 26 makes an event mandatory. All other
-B1 rules are unchanged. The loaded input pair passes the turn-5 event, matches its
+B1 rules were unchanged in R6. Its loaded input pair passes the turn-5 event, matches its
 journals through 14 turns, then stops for mandatory promotion (type 9). This is
 repeatability evidence, not the requested 30-turn acceptance.
 

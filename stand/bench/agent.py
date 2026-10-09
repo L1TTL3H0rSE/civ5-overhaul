@@ -3,6 +3,10 @@
 One JSON request per stdin line: observation content and the constant command schemas.
 One JSON response: command, or null with a stuck reason. A host refusal ends the episode;
 the caller must never silently retry, skip, or replace a refused command.
+
+B5, civ5-plan.md mandate section 8f: only for mandatory blocking_type=9, visit
+own units by ID and submit `promotion` with the first listed legal promotion of
+the first promotion_ready unit with a non-empty list. Other rules are unchanged.
 """
 import json
 import sys
@@ -242,6 +246,11 @@ def decide(obs):
             for event in choices.get('events', []):
                 if event['options']:
                     return command('event_choice', event=event['id'], choice=event['options'][0]['id'])
+        if required['blocking_type'] == 9:
+            for unit in units:
+                options = next((r['promotions'] for r in choices.get('promotions', []) if r['unit'] == unit['id']), [])
+                if unit['promotion_ready'] and options:
+                    return command('promotion', unit['id'], promotion=options[0])
     if obs['version'] == 1 and economy['blocking_type'] == 0:
         branches = [b['type'] for b in policy['branches'] if not b['unlocked'] and b['opener']
                     and b['opener'] not in policy['owned']]
