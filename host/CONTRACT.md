@@ -82,6 +82,9 @@ must produce a real increase. VP applies tribute scaling, yields and diplomatic 
 including removal. `AddUnitMessage` records unit/player/text and display metadata in `unit_messages.jsonl`,
 returning the durable message's assigned ID. Core callers discard that handle; parent-event links remain
 unsupported. These headless presentation records do not mutate buildings, units or treasury.
+`GameplayCityCaptured` records the old city after `PreKill`, before the DLL deletes/replaces it; it does
+not assign ownership. The reached `plural 1?is; 2?are;` localization form matches eleven original x86
+library controls, including the Venice/Brussels ally-loss notification; other unmeasured transforms refuse.
 
 The legacy x86 `--command move --turns 1` boundary now calls the same `UpdateTestEndTurn` readiness
 refresh as the action path and x64. Pre-R4 `01ae171` reproduces its stale `blocking_type=-1`; the actual

@@ -157,6 +157,7 @@ static std::string argumentText(const Localization::ParameterArgument& arg, cons
         size_t plurality = arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING ? arg.m_str->GetPlurality() :
             arg.m_type == Localization::ParameterArgument::ARGTYPE_INT ? (arg.m_value.i == 1 ? 1 : 2) : 0;
         if (transform == "plural 1?has; 2?have;") return plurality == 1 ? "has" : plurality == 2 ? "have" : "";
+        if (transform == "plural 1?is; 2?are;") return plurality == 1 ? "is" : plurality == 2 ? "are" : "";
         size_t split = transform.find("; other?"), last = transform.rfind(';');
         if (transform.compare(0, 9, "plural 1?") || split == std::string::npos || last != transform.size() - 1)
             r1_unsupported("Localization::String::toUTF8.plural", r1_quote(transform.c_str()).c_str());

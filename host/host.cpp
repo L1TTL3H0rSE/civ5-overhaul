@@ -607,6 +607,18 @@ struct Engine : EngineStubs {
             ctx->GetGame()->GetGameTurn(), player, id, x, y, defense);
         if (fclose(f) || wrote < 0) fail("wall callback write failed");
     }
+    void GameplayCityCaptured(ICvCity1* city, PlayerTypes newOwner) override {
+        R1_ICV("engine.GameplayCityCaptured")
+        // acquireCity publishes the old city after PreKill, before deletion and replacement.
+        if (!city || newOwner < 0 || newOwner >= MAX_PLAYERS || city->GetOwner() == newOwner) {
+            fail("invalid city capture callback"); return;
+        }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\city_captured.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write city capture callback"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"phase\":\"old_city_before_delete\",\"old_owner\":%d,\"old_city\":%d,\"new_owner\":%d,\"x\":%d,\"y\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), city->GetOwner(), city->GetID(), newOwner, city->GetX(), city->GetY());
+        if (fclose(f) || wrote < 0) fail("city capture callback write failed");
+    }
     void GameplayEraChanged(PlayerTypes player, EraTypes era) override {
         R1_ICV("engine.GameplayEraChanged")
         if (player < 0 || player >= MAX_PLAYERS) { fail("invalid era callback player"); return; }

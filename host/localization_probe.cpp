@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural") && strcmp(argv[4], "plural_is") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -58,12 +58,15 @@ int main(int argc, char** argv) {
 #endif
         return out ? 0 : 3;
     }
-    if (argc == 5 && !strcmp(argv[4], "plural")) {
+    if (argc == 5 && (!strcmp(argv[4], "plural") || !strcmp(argv[4], "plural_is"))) {
+        bool pluralIs = !strcmp(argv[4], "plural_is");
         const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "Rome", "", "TXT_KEY_BUILDING_BARRACKS"};
         const int numbers[] = {1,2,3,0,-3};
-        for (int i=0;i<10;++i) {
-            Localization::String text("{1: plural 1?has; 2?have;}");
-            if (i<5) text.PushArgument(values[i]); else text.PushArgument(numbers[i-5]);
+        for (int i=0;i<(pluralIs ? 11 : 10);++i) {
+            Localization::String text = i == 10 ? Localization::Lookup("TXT_KEY_NTFN_MINOR_BEST_RELATIONS_LOST_ALL") :
+                Localization::String(pluralIs ? "{1: plural 1?is; 2?are;}" : "{1: plural 1?has; 2?have;}");
+            if (i == 10) { text.PushArgument("TXT_KEY_CIV_VENICE_SHORT_DESC"); text.PushArgument("TXT_KEY_CITYSTATE_BRUSSELS"); }
+            else if (i<5) text.PushArgument(values[i]); else text.PushArgument(numbers[i-5]);
             size_t bytes=0; const char* result=text.toUTF8(bytes);
             out << "{\"case\":" << i << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
             out.flush();
