@@ -52,10 +52,11 @@ static struct Run {
     std::vector<std::pair<int, int> > lethalCombatUnits;
     std::vector<std::string> cityDamageEvents;
     std::vector<int> observePlayers;
+    int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
-        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), t0(GetTickCount()) {}
+        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -374,6 +375,16 @@ struct UserInterface : UserInterfaceStubs {
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
     UserInterface() : endTurn(false), cycle(0), noPopups(false), movedUnit(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    void PublishPlayerTurnStatus(CvDLLInterfaceIFaceBase::TURN_STATUS_TYPE status, PlayerTypes player, const char* tag) override {
+        engineNoop("ui.PublishPlayerTurnStatus");
+        if (strcmp(g.arg("profile"), "big-43")) return;
+        if (player < 0 || player >= MAX_PLAYERS) { fail("invalid turn-status player"); return; }
+        if (status == CvDLLInterfaceIFaceBase::TURN_END) g.aiTurnEnded[player] = g.turn;
+        FILE* f = fopen((std::string(g.arg("out")) + "\\turn_status.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write turn status"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"status\":%d}\n", g.turn, player, status);
+        if (fclose(f) || wrote < 0) fail("turn-status write failed");
+    }
     // User-invoked CvNotifications::Dismiss sets this; CvPlayerPolicies resets it after adopting a policy.
     bool IsPolicyNotificationSeen() const override { R1_ICV("ui.IsPolicyNotificationSeen") return policyNotificationSeen; }
     void SetPolicyNotificationSeen(bool value) override { R1_ICV("ui.SetPolicyNotificationSeen") policyNotificationSeen = value; }
@@ -443,6 +454,41 @@ struct Engine : EngineStubs {
     const char* GetCacheFolderPath() override { R1_ICV("engine.GetCacheFolderPath") return cache.c_str(); }
     void InitGlobals() override { R1_ICV("engine.InitGlobals") ++g.calls["engine.InitGlobals"]; }        // the exe prepares graphics here
     void UninitGlobals() override { R1_ICV("engine.UninitGlobals") ++g.calls["engine.UninitGlobals"]; }
+    bool IsModActivated(const char* id) override {
+        std::string args = "[" + (id ? jstr(id) : std::string("null")) + "]";
+        ++g.unsupported["engine.IsModActivated"];
+        fail("unsupported active-mod registry query: " + args);
+#ifdef CIV5_HOST_X64
+        r1_unsupported("engine.IsModActivated", args.c_str());
+#else
+        // No answer or teardown is valid after this unsupported engine input.
+        TerminateProcess(GetCurrentProcess(), 78);
+        __assume(0);
+#endif
+    }
+
+    void GameplayUnitEmbark(ICvUnit1* unit, bool embarked) override {
+        R1_ICV("engine.GameplayUnitEmbark")
+        // CvUnit::embark/disembark has already changed state; the headless consumer validates and records it.
+        if (!unit || unit->IsEmbarked() != embarked) { fail("embark callback disagrees with unit state"); return; }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\unit_embark.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write embark callback"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"unit\":%d,\"x\":%d,\"y\":%d,\"embarked\":%s}\n",
+            ctx->GetGame()->GetGameTurn(), unit->GetOwner(), unit->GetID(), unit->GetX(), unit->GetY(), embarked ? "true" : "false");
+        if (fclose(f) || wrote < 0) fail("embark callback write failed");
+    }
+    void GameplayEraChanged(PlayerTypes player, EraTypes era) override {
+        R1_ICV("engine.GameplayEraChanged")
+        if (player < 0 || player >= MAX_PLAYERS) { fail("invalid era callback player"); return; }
+        ICvPlayer1* owner = ctx->GetGame()->GetPlayer(player);
+        bool matches = owner && owner->GetCurrentEra() == era;
+        if (owner) owner->Destroy();
+        if (!matches) { fail("era callback disagrees with player state"); return; }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\era_changed.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write era callback"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"player\":%d,\"era\":%d}\n", ctx->GetGame()->GetGameTurn(), player, era);
+        if (fclose(f) || wrote < 0) fail("era callback write failed");
+    }
 
     static std::string combatParticipant(ICvCombatInfo1* info, BattleUnitTypes side, int& player, int& unitID, int& damage, lua_State* L) {
         player = -1; unitID = -1; damage = -1;
@@ -567,6 +613,27 @@ struct Engine : EngineStubs {
         ctx->GetNetMessageHandler()->ResponsePlayerOption(active(), (PlayerOptionTypes)i, b);
     }
     void sendPushMission(int unit, MissionTypes m, int d1, int d2, int flags, bool shift) override { R1_ICV("engine.sendPushMission") ctx->GetNetMessageHandler()->ResponsePushMission(active(), unit, m, d1, d2, flags, shift); }
+    void sendMinorPledgeProtection(PlayerTypes major, PlayerTypes minor, bool protect, bool broken) override {
+        R1_ICV("engine.sendMinorPledgeProtection")
+        if (major < 0 || major >= MAX_MAJOR_CIVS || minor < MAX_MAJOR_CIVS || minor >= MAX_CIV_PLAYERS) {
+            fail("invalid pledge participants"); return;
+        }
+        std::string expression = "(Players[" + num(minor) + "]:IsProtectedByMajor(" + num(major) + ") and 1 or 0)";
+        int before = -1, after = -1;
+        if (!readOnlyScalar(script.state(), expression, before)) { fail("pledge before-state unavailable"); return; }
+        ICvNetMessageHandler2* net = ctx->GetNetMessageHandler()->QueryInterface<ICvNetMessageHandler2>();
+        if (!net) { fail("pledge response interface unavailable"); return; }
+        net->ResponsePledgeMinorProtection(major, minor, protect, broken);
+        net->Destroy();
+        if (!readOnlyScalar(script.state(), expression, after) || after != (protect ? 1 : 0)) {
+            fail("pledge response did not establish the requested protection state"); return;
+        }
+        FILE* f = fopen((std::string(g.arg("out")) + "\\minor_protection.jsonl").c_str(), "a");
+        if (!f) { fail("cannot write pledge response"); return; }
+        int wrote = fprintf(f, "{\"turn\":%d,\"major\":%d,\"minor\":%d,\"protect\":%s,\"broken\":%s,\"before\":%d,\"after\":%d}\n",
+            ctx->GetGame()->GetGameTurn(), major, minor, protect ? "true" : "false", broken ? "true" : "false", before, after);
+        if (fclose(f) || wrote < 0) fail("pledge response write failed");
+    }
     void PublishNewGameTurn(int turn) override { R1_ICV("engine.PublishNewGameTurn") g.turn = turn; }
     void GameplayTurnChanged(int turn) override { R1_ICV("engine.GameplayTurnChanged") g.turn = turn; }
 
@@ -582,25 +649,55 @@ static int infoType(ICvGameContext1* ctx, const char* type) {
 // The setup screen's work: a single-player duel on the fixture map script, no city states, fixed civs and seeds.
 // Slots beyond the two players are closed; the DLL turns closed major slots into observers itself (CvGame::InitPlayers).
 static bool createGame(ICvGameContext1* ctx, Engine& engine, const char* mapScript, unsigned seed, std::string& err) {
+    bool big = !strcmp(g.arg("profile"), "big-43");
+    if (big && MAX_MAJOR_CIVS != 43) { err = "big-43 requires the 43-major build"; return false; }
     ICvPreGame1* pre = ctx->GetPreGame();
     pre->setGameType(GAME_SINGLE_PLAYER);
-    pre->setWorldSize((WorldSizeTypes)infoType(ctx, "WORLDSIZE_DUEL"), true);
+    pre->setWorldSize((WorldSizeTypes)infoType(ctx, big ? "WORLDSIZE_HUGE" : "WORLDSIZE_DUEL"), true);
     pre->setGameSpeed((GameSpeedTypes)infoType(ctx, "GAMESPEED_STANDARD"));
     pre->setEra((EraTypes)infoType(ctx, "ERA_ANCIENT"));
-    pre->setNumMinorCivs(0);
+    pre->setNumMinorCivs(big ? 20 : 0);
     pre->setGameTurn(0);                                // a new game; CvGame::init derives the era's start turn from 0
     pre->setCalendar(CALENDAR_DEFAULT);
     HandicapTypes handicap = (HandicapTypes)infoType(ctx, "HANDICAP_PRINCE");
     const char* civs[2][2] = { { "CIVILIZATION_ROME", "LEADER_AUGUSTUS" }, { "CIVILIZATION_GREECE", "LEADER_ALEXANDER" } };
-    for (int p = 0; p < 2; ++p) {
-        pre->setSlotStatus((PlayerTypes)p, p == 0 ? SS_TAKEN : SS_COMPUTER);
+    lua_State* L = engine.script.state();
+    if (big && luaL_dofile(L, mapScript)) { err = lua_tostring(L, -1); lua_pop(L, 1); return false; }
+    if (big) {
+        lua_getglobal(L, "R4Majors");
+        if (!lua_istable(L, -1) || lua_objlen(L, -1) != 43) { err = "fixture requires 43 R4Majors"; return false; }
+    }
+    for (int p = 0; p < (big ? 43 : 2); ++p) {
+        const char* civ = big ? NULL : civs[p][0];
+        const char* leader = big ? NULL : civs[p][1];
+        if (big) {
+            lua_rawgeti(L, -1, p + 1);
+            if (!lua_istable(L, -1)) { err = "invalid R4 major entry"; return false; }
+            lua_rawgeti(L, -1, 1); lua_rawgeti(L, -2, 2);
+            civ = lua_tostring(L, -2); leader = lua_tostring(L, -1);
+            if (!civ || !leader) { err = "missing R4 civ/leader type"; return false; }
+        }
+        pre->setSlotStatus((PlayerTypes)p, !big && p == 0 ? SS_TAKEN : SS_COMPUTER);
         pre->setSlotClaim((PlayerTypes)p, SLOTCLAIM_ASSIGNED);
-        pre->setCivilization((PlayerTypes)p, (CivilizationTypes)infoType(ctx, civs[p][0]));
-        pre->setLeaderHead((PlayerTypes)p, (LeaderHeadTypes)infoType(ctx, civs[p][1]));
+        pre->setCivilization((PlayerTypes)p, (CivilizationTypes)infoType(ctx, civ));
+        pre->setLeaderHead((PlayerTypes)p, (LeaderHeadTypes)infoType(ctx, leader));
         pre->setHandicap((PlayerTypes)p, handicap);
         pre->setTeamType((PlayerTypes)p, (TeamTypes)p);
+        if (big) lua_pop(L, 3);
     }
-    for (int p = 2; p < MAX_MAJOR_CIVS; ++p) pre->setSlotStatus((PlayerTypes)p, SS_CLOSED);
+    if (big) {
+        lua_pop(L, 1); lua_getglobal(L, "R4Minors");
+        if (!lua_istable(L, -1) || lua_objlen(L, -1) != 20) { err = "fixture requires 20 R4Minors"; return false; }
+        for (int i = 0; i < 20; ++i) {
+            lua_rawgeti(L, -1, i + 1);
+            const char* type = lua_tostring(L, -1);
+            if (!type) { err = "missing R4 minor type"; return false; }
+            pre->setMinorCivType((PlayerTypes)(43+i), (MinorCivTypes)infoType(ctx, type));
+            lua_pop(L, 1);
+        }
+        lua_pop(L, 1);
+    }
+    for (int p = big ? 43 : 2; p < MAX_MAJOR_CIVS; ++p) pre->setSlotStatus((PlayerTypes)p, SS_CLOSED);
     pre->setActivePlayer((PlayerTypes)0);
     pre->setMapScriptName(mapScript);
     pre->setMapRandomSeed(seed);
@@ -758,8 +855,21 @@ static bool validate(ICvGameContext1* ctx, std::string& err) {
         int it = 0;
         if (!pl->FirstUnit(&it) && !pl->GetNumCities()) { err = "player " + num(p) + " is alive with no unit and no city"; return false; }
     }
-    if (!majors || !humans) { err = num(majors) + " majors alive, " + num(humans) + " human"; return false; }
-    if (!strcmp(g.arg("mode"), "new") && (majors != 2 || humans != 1)) { err = "the duel should have 2 majors alive and 1 human: " + num(majors) + " / " + num(humans); return false; }
+    if (!strcmp(g.arg("profile"), "big-43")) {
+        int minors = 0;
+        for (int p = 43; p < 63; ++p) {
+            ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
+            minors += player->IsAlive(); player->Destroy();
+        }
+        ICvPlayer1* barbarians = game->GetPlayer(BARBARIAN_PLAYER);
+        bool barbariansAlive = barbarians->IsAlive(); barbarians->Destroy();
+        if (majors != 43 || humans || minors != 20 || !barbariansAlive || w != 128 || h != 80) {
+            err = "big-43 requires 43 AI majors, 20 minors, barbarians and a 128x80 map"; return false;
+        }
+    } else {
+        if (!majors || !humans) { err = num(majors) + " majors alive, " + num(humans) + " human"; return false; }
+        if (!strcmp(g.arg("mode"), "new") && (majors != 2 || humans != 1)) { err = "the duel should have 2 majors alive and 1 human: " + num(majors) + " / " + num(humans); return false; }
+    }
     g.turn = game->GetGameTurn();
     g.alive = majors;
     return true;
@@ -878,6 +988,50 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 #include "actions.h"
 #include "session.h"
 
+// All slots remain computer-controlled; no spare major slot exists for VP's SetAIAutoPlay observer.
+static bool playAITurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
+    ICvGame1* game = ctx->GetGame();
+    int start = game->GetGameTurn();
+    DWORD t0 = GetTickCount();
+    bool alive[MAX_PLAYERS] = {};
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
+        alive[p] = player->IsAlive();
+        bool human = player->IsHuman(); player->Destroy();
+        if (alive[p] && human) { err = "AI profile contains a human"; return false; }
+    }
+    if (!journal(ctx, "ai_batch", 0, -1, "end_turn", "{}")) return false;
+    while (game->GetGameTurn() == start && GetTickCount() - t0 < 1800000) {
+        engine.update(game);
+        if (!g.errMsg.empty()) { err = g.errMsg; return false; }
+    }
+    if (game->GetGameTurn() != start + 1) { err = "AI turn did not complete within 1800 seconds"; return false; }
+    // An AI can activate and finish inside one Update; the DLL's completion callback cannot miss that interval.
+    g.alive = 0;
+    for (int p = 0; p < MAX_PLAYERS; ++p) {
+        ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
+        bool stillAlive = player->IsAlive(); player->Destroy();
+        if (p < MAX_MAJOR_CIVS && stillAlive) ++g.alive;
+        if (alive[p] && stillAlive && g.aiTurnEnded[p] < start) {
+            err = "AI player has no completed turn callback: " + num(p); return false;
+        }
+    }
+    g.turn = game->GetGameTurn();
+    return true;
+}
+
+static bool bigSample(ICvGameContext1* ctx, int turn, DWORD elapsed, std::string& err) {
+    std::string name = "turn_" + num(turn);
+    if (!snapshot(ctx, name.c_str())) { err = "R4 checkpoint write failed"; return false; }
+    // The stand samples the paused process at every boundary, then acknowledges; sampling is outside simulation time.
+    printf("R4_SAMPLE %d %lu %s\n", turn, elapsed, name.c_str());
+    if (!strcmp(g.arg("turn-ack"), "stdio")) {
+        char line[16];
+        if (!fgets(line, sizeof line, stdin) || strcmp(line, "continue\n")) { err = "missing R4 sampling acknowledgment"; return false; }
+    }
+    return true;
+}
+
 typedef ICvGameContext1* (*GetContext)();
 
 static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
@@ -889,9 +1043,9 @@ static int runHost(int argc, char** argv) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
-        bool known = false;
+        bool known = key == "profile" || key == "turn-ack";
 #ifdef CIV5_HOST_X64
-        known = key == "fixture" || key == "save-out";
+        known |= key == "fixture" || key == "save-out";
 #endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -959,6 +1113,10 @@ static int runHost(int argc, char** argv) {
     std::istringstream turnInput(g.arg("turns", "0"));
     if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
+    bool big = !strcmp(g.arg("profile"), "big-43");
+    if (g.args.count("profile") && (!big || mode != "new" || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+        return usage("profile big-43 requires batch new, command none, no actions/session/player observations");
+    if (g.args.count("turn-ack") && (!big || strcmp(g.arg("turn-ack"), "stdio"))) return usage("turn-ack stdio requires big-43");
     if (command != "move" && command != "none") return usage("--command must be move or none");
     std::vector<Action> actions; std::string actionError;
     if (*g.arg("actions") && (mode == "init" || command != "none" || turns || !readActions(g.arg("actions"), actions, actionError)))
@@ -1110,7 +1268,15 @@ static int runHost(int argc, char** argv) {
     }
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, engine, err) && moveCommand(ctx, engine, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
-    for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, engine, err) && playTurn(ctx, engine, err), err); }
+    if (go && big && !bigSample(ctx, 0, 0, err)) { fail(err); go = false; }
+    for (int t = 0; go && mode != "init" && t < turns; ++t) {
+        stageBegin("turn");
+        DWORD started = GetTickCount();
+        bool played = big ? playAITurn(ctx, engine, err) : activateHuman(ctx, engine, err) && playTurn(ctx, engine, err);
+        DWORD elapsed = GetTickCount() - started;
+        if (played && big) played = bigSample(ctx, ctx->GetGame()->GetGameTurn(), elapsed, err);
+        go = stageEnd(played, err);
+    }
 #ifdef CIV5_HOST_X64
     // The legacy --turns loop needs the same readiness refresh as an explicit end_turn action.
     if (go && mode != "init" && turns > 0) ctx->GetGame()->UpdateTestEndTurn();
@@ -1146,6 +1312,9 @@ static int runHost(int argc, char** argv) {
     for (std::map<std::string, int>::iterator it = g.calls.begin(); it != g.calls.end(); ++it)
         printf("  %6d %s\n", it->second, it->first.c_str());
     printf("%s\n", g.status.c_str());
+#ifdef CIV5_HOST_X64
+    if (big) r1_call("host.R4.completed", ("[" + jstr(g.status) + "]").c_str());
+#endif
     return g.status == "pass" ? 0 : 2;
 }
 

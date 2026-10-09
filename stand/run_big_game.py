@@ -1,0 +1,202 @@
+"""R4 batch measurement. Reuses stand preparation/judging; never kills an engine."""
+import argparse
+from contextlib import nullcontext
+import ctypes
+from ctypes import wintypes
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import threading
+import time
+
+import pins
+import run as stand
+import snapdiff
+from bench.run_episode import x86_slot
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class Counters(ctypes.Structure):
+    _fields_ = [('cb', wintypes.DWORD), ('PageFaultCount', wintypes.DWORD)] + [
+        (name, ctypes.c_size_t) for name in ('PeakWorkingSetSize', 'WorkingSetSize', 'QuotaPeakPagedPoolUsage',
+        'QuotaPagedPoolUsage', 'QuotaPeakNonPagedPoolUsage', 'QuotaNonPagedPoolUsage',
+        'PagefileUsage', 'PeakPagefileUsage', 'PrivateUsage')]
+
+
+class Region(ctypes.Structure):
+    _fields_ = [('BaseAddress', ctypes.c_void_p), ('AllocationBase', ctypes.c_void_p),
+                ('AllocationProtect', wintypes.DWORD), ('RegionSize', ctypes.c_size_t),
+                ('State', wintypes.DWORD), ('Protect', wintypes.DWORD), ('Type', wintypes.DWORD)]
+
+
+def memory(handle, x86=False):
+    psapi = ctypes.WinDLL('psapi', use_last_error=True)
+    values = Counters(); values.cb = ctypes.sizeof(values)
+    if not psapi.GetProcessMemoryInfo(ctypes.c_void_p(handle), ctypes.byref(values), values.cb):
+        raise ctypes.WinError(ctypes.get_last_error())
+    result = dict(working_set=values.WorkingSetSize, private_bytes=values.PrivateUsage,
+                  commit=values.PagefileUsage, commit_peak=values.PeakPagefileUsage,
+                  working_set_peak=values.PeakWorkingSetSize)
+    if x86:
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.VirtualQueryEx.restype = ctypes.c_size_t
+        address, largest, total = 0, 0, 0
+        while address < 2**32:
+            region = Region()
+            if not kernel.VirtualQueryEx(ctypes.c_void_p(handle), ctypes.c_void_p(address), ctypes.byref(region), ctypes.sizeof(region)):
+                error = ctypes.get_last_error()
+                if error != 87:  # ERROR_INVALID_PARAMETER at the process address-space limit
+                    raise ctypes.WinError(error)
+                break
+            size = min(region.RegionSize, 2**32-address)
+            if not size:
+                raise RuntimeError('VirtualQueryEx returned an empty region')
+            if region.State == 0x10000:
+                largest = max(largest, size); total += size
+            address += size
+        result.update(largest_free_block=largest, free_address_bytes=total, address_scan_end=address)
+    return result
+
+
+def semantic(snapshot):
+    values = {p: snapdiff.get_path(snapshot, p) for p in pins.PATHS}
+    if any(v is snapdiff.MISSING or v is None for v in values.values()):
+        raise ValueError('R4 checkpoint has missing semantic PATHS')
+    return {p: hashlib.sha256(json.dumps(v, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+            for p, v in values.items()}
+
+
+def write(path, value):
+    path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+
+
+def run(args):
+    if os.name != 'nt' or ctypes.sizeof(ctypes.c_void_p) != 8:
+        raise RuntimeError('R4 sampler requires 64-bit Windows Python')
+    if args.output.exists():
+        raise ValueError('measurement output must be new')
+    if (ROOT/'stand/runs').resolve().drive.upper() != 'D:':
+        raise ValueError('R4 runs require the existing D: junction')
+    a = stand.parse(['--scenario','new','--host',str(args.host),'--dll',str(args.dll),
+        '--db-source',str(args.db),'--text-source',str(args.text),'--map',str(args.fixture),
+        '--runs-dir',str(ROOT/'stand/runs'),'--turns',str(args.turns),'--seed','430020',
+        '--command','none','--repeat','1','--timeout','0'])
+    a.experiment_data = None
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S') + '-r4-' + args.label
+    directory, cmd = stand.prepare_run(a, 1, stamp, stand.git_state(), stand.build_defines())
+    directory = Path(directory)
+    cmd += ['--profile','big-43','--turn-ack','stdio']
+    manifest = json.loads((directory/'manifest.json').read_text())
+    manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
+                    summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
+    write(directory/'manifest.json', manifest)
+    env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2')
+    for name in ('CIV5_P15_TRACE','CIV5_STATE_DUMP','CIV5_STATE_TRACE'):
+        env.pop(name, None)
+    curve, samples, paths = [], [], {}
+    guard = x86_slot(ROOT/'host/work/r4/x86-slot.jsonl') if args.x86 else nullcontext()
+    print('R4 run:', directory, flush=True)
+    with guard, (directory/'host.log').open('w', encoding='utf-8') as log:
+        started = time.perf_counter()
+        proc = subprocess.Popen(cmd, cwd=directory, env=env, stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
+        lines = queue.Queue()
+        def read():
+            for line in proc.stdout:
+                log.write(line); log.flush(); lines.put(line)
+            lines.put(None)
+        reader = threading.Thread(target=read, daemon=True); reader.start()
+        next_sample, next_progress, running = 0, 0, True
+        sampler_error = None
+        try:
+            while running:
+                now = time.perf_counter()
+                if now >= next_sample and proc.poll() is None:
+                    try:
+                        samples.append(dict(wall_s=now-started, **memory(proc._handle, args.x86)))
+                    except OSError:
+                        if proc.poll() is None:
+                            raise
+                    next_sample = now + 1
+                if now >= next_progress:
+                    print(f'{args.label}: {max(len(curve)-1,0)} completed turns, {now-started:.1f}s; '
+                          f'private={samples[-1]["private_bytes"]/2**20:.1f} MiB' if samples else args.label+': starting', flush=True)
+                    next_progress = now+60
+                try:
+                    line = lines.get(timeout=.2)
+                except queue.Empty:
+                    continue
+                if line is None:
+                    running = False
+                elif line.startswith('R4_SAMPLE '):
+                    _, turn, ms, checkpoint = line.split()
+                    snapshot = json.loads((directory/f'snap_{checkpoint}.json').read_text())
+                    if snapshot['turn'] != int(turn):
+                        raise ValueError('sample turn and snapshot disagree')
+                    measured = memory(proc._handle, args.x86)
+                    item = dict(turn=int(turn), simulation_s=int(ms)/1000, wall_s=time.perf_counter()-started,
+                                rng=snapdiff.get_path(snapshot,'diagnostics.rng.sync'), **measured)
+                    item['turn_wall_s'] = item['wall_s'] - curve[-1]['wall_s'] if curve else None
+                    curve.append(item); paths[turn] = semantic(snapshot)
+                    write(directory/'curve.json', curve)
+                    write(directory/'paths.json', paths)
+                    proc.stdin.write('continue\n'); proc.stdin.flush()
+        except Exception as error:
+            sampler_error = repr(error)
+        finally:
+            # EOF is a protocol failure handled by the host; never kill a paused or running engine.
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
+        code = proc.wait(); reader.join(); proc.stdout.close()
+    result = json.loads((directory/'result.json').read_text()) if (directory/'result.json').exists() else None
+    verdict, reasons = stand.judge(result, code, False, 'new', args.turns, 'none', run_dir=str(directory))
+    if sampler_error:
+        verdict = 'INCONSISTENT'
+        reasons.append('sampler failed: ' + sampler_error)
+    unsupported = []
+    calls = directory/'calls.jsonl'
+    if calls.exists():
+        with calls.open() as source:
+            for line in source:
+                if '"event":"unsupported"' in line:
+                    unsupported.append(json.loads(line))
+    records = samples + curve
+    report = dict(run_dir=str(directory), pid=proc.pid, architecture='x86' if args.x86 else 'x64',
+        exit_code=code, verdict=verdict, reasons=reasons, wall_s=time.perf_counter()-started,
+        turns_reached=max((r['turn'] for r in curve), default=0), curve=curve,
+        peak={k: max((r[k] for r in records), default=None) for k in
+              ('working_set','private_bytes','commit','commit_peak','working_set_peak')},
+        last_live_sample=samples[-1] if samples else None, unsupported=unsupported, result=result,
+        semantic_paths=paths, manifest=manifest)
+    write(directory/'measurement.json', report)
+    write(directory/'memory-samples.json', samples)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    write(args.output, report)
+    print(f'{verdict}: turn {report["turns_reached"]}, exit {code}, peak {report["peak"]}', flush=True)
+    return 0 if verdict == 'PASS' else 1
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--host', type=Path, required=True); p.add_argument('--dll', type=Path, required=True)
+    p.add_argument('--db', type=Path, required=True); p.add_argument('--text', type=Path, required=True)
+    p.add_argument('--fixture', type=Path, default=ROOT/'host/fixtures/big_43.lua')
+    p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
+    p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')
+    args = p.parse_args()
+    for key in ('host','dll','db','text','fixture','output'):
+        setattr(args,key,getattr(args,key).resolve())
+    if args.turns < 1:
+        p.error('turns must be positive')
+    return run(args)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

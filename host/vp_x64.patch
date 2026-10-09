@@ -11,6 +11,12 @@ Iteration 4: removed the redundant TradeRouteInvulnerable guard after measuring 
 R2 isolated Git base: 170fdbe64ab60bc7148b3f7afeb62ee21a60ad54 (unmodified VP snapshot).
 R2 reason CvPlot::reset hunk: initialize m_iFreeMoveAcross to zero; accepted mandate category-3 fix for the plot-init rules profile.
 
+R4: no additional VP source hunk. The isolated tree also carries the already tracked R2
+vp_x64_save_counts.patch, vp_x64_localization.patch, vp_team_flags.patch,
+vp_trait_yield_flags.patch and vp_trace.patch. The 43-major define is a build_x64.py
+variant, not a shared source edit. It changes serialized major/minor array lengths
+(for example CvDiplomacyAI::Serialize), mandate category 2; 22/43 saves are not interchangeable.
+
 diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
 index 691b0dc..ad5add3 100644
 --- a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp

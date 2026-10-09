@@ -37,12 +37,13 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, choices=range(1, 5), default=4)
     parser.add_argument('--link-only', action='store_true')
     parser.add_argument('--reuse-vp', action='store_true', help='development only: reuse already compiled VP objects')
+    parser.add_argument('--major-civs', type=int, choices=(22, 43), help='isolated variant; omitted preserves the existing x64 build')
     args = parser.parse_args(argv)
     vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
     if vp == reference or reference in vp.parents:
         parser.error('--vp must be separate from the read-only reference')
     here = Path(build.HERE)
-    out = here / 'out/x64'
+    out = here / ('out/x64' if args.major_civs is None else 'out/x64-' + str(args.major_civs))
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / 'host-amd64.manifest'
     manifest.write_text((here / 'host.manifest').read_text().replace('processorArchitecture="x86"', 'processorArchitecture="amd64"'))
@@ -64,7 +65,7 @@ def main(argv=None):
     cl = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O1', '/Ob2', '/Zi',
           '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/fp:precise',
           '/DCIV5_HOST_X64', '/DCIV5_DB_X64', '/DCvGameDatabaseAPI=', '/DCvLocalizationAPI=',
-          '/DMOD_GLOBAL_MAX_MAJOR_CIVS=43', '/D_SECURE_SCL=0', '/D_HAS_ITERATOR_DEBUGGING=0',
+          *([] if args.major_civs == 22 else ['/DMOD_GLOBAL_MAX_MAJOR_CIVS=43']), '/D_SECURE_SCL=0', '/D_HAS_ITERATOR_DEBUGGING=0',
           '/D_CRT_SECURE_NO_WARNINGS', '/DNDEBUG', '/DSTRONG_ASSUMPTIONS', '/DVPRELEASE_ERRORMSG',
           *('/D' + d for d in config['SHARED_PREDEFS']),
           *('/I' + str(vp / d) for d in config['INCLUDE_DIRS']), '/I' + str(here),
@@ -148,7 +149,7 @@ def main(argv=None):
         return 0
     finally:
         (out / 'build.json').write_text(json.dumps(dict(commands=sorted(commands, key=lambda c: c['name']),
-            vp=str(vp), reference=str(reference), jobs=args.jobs,
+            vp=str(vp), reference=str(reference), jobs=args.jobs, major_civs=args.major_civs or 43,
             sqlite=dict(sha256=sqlite_hashes, defines=SQLITE_DEFINES),
             lua=dict(url=LUA_URL, sha256=LUA_SHA256)), indent=2) + '\n')
 

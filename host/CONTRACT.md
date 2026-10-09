@@ -1,5 +1,50 @@
 # Headless host: run contract
 
+## R4 Huge AI batch profile
+
+`python host/build_x64.py --vp C:/Dev/_Personal/_Mods/civ5-vp-x64 --major-civs 43`
+builds `host/out/x64-43/`, with the official `MOD_GLOBAL_MAX_MAJOR_CIVS=43` on host and DLL.
+`--major-civs 22` omits that define and isolates its objects/output in `x64-22/`.
+Omitting the option preserves the pre-existing `x64/` recipe (which already defined 43).
+The reference 22-civ source and all prior profiles are unchanged. The define changes major/minor
+array lengths (including serialized diplomacy arrays): mandate category 2, no cross-variant save promise.
+
+`host/fixtures/gen_big_map.py --db <assembled-VP-copy>` generates `big_43.lua` (seed 430020).
+The fixture declares 43 DB civilization/leader pairs, 20 DB minor types and 63 distinct land starts;
+it contains a 128x80 cylindrical map with terrain, features and resources. It does not generate rivers,
+natural wonders or load gameplay mod Lua. The ordinary VP database rules, Prince difficulty, Ancient era
+and Standard speed apply. This is a controlled stress fixture, not the original random-map generator.
+
+`--profile big-43 --command none --turns 100 --map <fixture>` uses all 43 `SS_COMPUTER` major slots.
+Player 0 is the active perspective and is also AI. VP's `SetAIAutoPlay` requires a spare major slot,
+so the controller advances ordinary `ICvGame1::Update` frames; it never supplies research, production,
+movement, policies, or a fake human's choices. The controller's `ai_batch/end_turn` journal records
+this request to advance a round, not a player `CONTROL_ENDTURN` command.
+Creation verifies 43 AI majors, 20 minors, barbarians and the Huge dimensions. Every completed round
+requires real `PublishPlayerTurnStatus(TURN_END)` evidence for each still-living participant. This
+captures an AI that starts and finishes inside one frame. An incomplete round fails after 1800 seconds.
+
+`stand/run_big_game.py` reuses stand input copying, provenance and judging. `--turn-ack stdio` pauses
+the batch after every checkpoint until the sampler writes `continue`; EOF/invalid acknowledgments fail.
+Win32 `GetProcessMemoryInfo` supplies working set, private bytes and OS commit/working-set peaks;
+the x86 comparison also scans `VirtualQueryEx` for the largest free region. One-second samples cover
+initialization and incomplete turns. Host `simulation_s` is elapsed wall time inside the round, including
+journal overhead; `turn_wall_s` additionally includes checkpoint/sampler work. Startup has its own sample.
+Peaks are the largest *observed* counters; an abrupt exit can occur after the last live sample.
+The runner never kills a process; the existing named x86 mutex/process guard serializes x86 runs.
+
+R4 selects `CIV5_R1_JOURNAL_SUMMARY=2`: all argumentless calls can be grouped into counts and ordered
+FNV fingerprints; arguments/refusals stay individual. Existing mode 1/full behavior is preserved.
+`unit_embark.jsonl` records the real DLL embark callback after checking `ICvUnit1::IsEmbarked` against
+its argument, without mutating units. `era_changed.jsonl` likewise verifies the player's current era.
+`minor_protection.jsonl` records the real `ResponsePledgeMinorProtection` dispatch and its before/after
+state; no diplomacy state is assigned by the host. `turn_status.jsonl` records the real per-player status callbacks.
+The reached `IsModActivated(id)` query records the requested GUID and aborts on both architectures:
+the assembled DB does not contain the original loader's active-mod registry. Inferring an empty list
+or returning false would change notification visibility without measured input. No such fallback exists.
+The separate R4 profile pins RNG/turn values and SHA256 of each of the nine semantic PATHS at every
+completed boundary; this establishes repeated-process regression, not original-client equivalence.
+
 ## AMD64 host (R1/R2, separate from the x86 binary below)
 
 Manual build, with a separate source tree containing `host/vp_x64.patch`, the established
