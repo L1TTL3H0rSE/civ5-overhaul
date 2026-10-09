@@ -1092,6 +1092,10 @@ static int runHost(int argc, char** argv) {
     if (go && !actions.empty()) go = runActions(ctx, engine, actions, err);
     if (go && mode != "init" && command == "move") { stageBegin("command"); go = stageEnd(activateHuman(ctx, engine, err) && moveCommand(ctx, engine, err) && snapshot(ctx, "after_command"), err.empty() ? "snapshot failed" : err); }
     for (int t = 0; go && mode != "init" && t < turns; ++t) { stageBegin("turn"); go = stageEnd(activateHuman(ctx, engine, err) && playTurn(ctx, engine, err), err); }
+#ifdef CIV5_HOST_X64
+    // The legacy --turns loop needs the same readiness refresh as an explicit end_turn action.
+    if (go && mode != "init" && turns > 0) ctx->GetGame()->UpdateTestEndTurn();
+#endif
     if (go && mode != "init") { stageBegin("snapshot"); go = stageEnd(snapshot(ctx, "final"), "snapshot failed"); }
     if (sessionOutput != INVALID_HANDLE_VALUE && sessionTurn >= 0) sessionState(ctx);
 

@@ -54,6 +54,10 @@ conformance. Native `size_t` and object layout change raw serialized hashes, whi
 gate. `r2_stream.h` implements the snapshot's actual scalar/string/enum writes with short-write and
 endianness refusal; this is not a new save-format or legacy-import qualification.
 
+The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
+`end_turn` action already does. `python host/check_r2_cli.py <run-directory>` checks all nine pinned
+paths in its initial/after_command/final snapshots and callback journals without modifying pins.
+
 One run = one process of `civ5host.exe` on private copies of its inputs, writing everything into `--out`.
 
 ## Command line
