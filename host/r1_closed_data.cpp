@@ -130,7 +130,7 @@ static std::string argumentText(const Localization::ParameterArgument& arg, cons
             r1_unsupported("Localization::String::toUTF8.plural", r1_quote(transform.c_str()).c_str());
         return plurality == 1 ? transform.substr(9, split - 9) : transform.substr(split + 8, last - split - 8);
     }
-    if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && transform.empty()) return arg.m_str->toUTF8();
+    if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform == "textkey")) return arg.m_str->toUTF8();
     if (arg.m_type == Localization::ParameterArgument::ARGTYPE_INT && (transform.empty() || transform == "number")) {
         char number[48]; sprintf(number, "%d", arg.m_value.i);
         std::string value(number);
@@ -179,7 +179,7 @@ const char* Localization::String::toUTF8() { size_t bytes; return toUTF8(bytes);
 const char* Localization::String::toUTF8(size_t& bytes, int form) {
     r1_call("Localization::String::toUTF8");
     const char* text = m_BaseString.GetString(bytes);
-    // shortcut: measured form-1 references, text/int arguments and plural 1/other only; extend on a measured core refusal.
+    // shortcut: measured form-1 references, textkey, text/int arguments and plural 1/other only; extend on a measured core refusal.
     if (form != 1)
         r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
     const char* separator = strchr(text, '|');

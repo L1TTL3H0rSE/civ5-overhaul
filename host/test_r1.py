@@ -186,6 +186,8 @@ int main(int argc, char** argv) {
         if (strcmp(forms.toUTF8(), "Laborer") || forms.GetPlurality() != 1) return 71;
         Localization::String namedForm("{TXT_KEY_FORMS} {@1_Name}"); namedForm.PushArgument("rome");
         if (strcmp(namedForm.toUTF8(), "Laborer rome")) return 72;
+        Localization::String growth("{1_Name:textkey} has Grown!"); growth.PushArgument("TXT_KEY_FORMS");
+        if (strcmp(growth.toUTF8(), "Laborer has Grown!")) return 75;
         return 0;
     }
     if (argc > 2 && !strcmp(argv[1], "database")) {

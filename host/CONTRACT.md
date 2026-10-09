@@ -34,7 +34,7 @@ fresh-process summary journals. Mandate §0.9 permits isolated x64 runs during t
 the x86 engine restriction remains. Missing named Database getters follow the measured x86 contract:
 case-sensitive names, numeric zero/false/NULL with error 25; lookup-only operations preserve the
 previous error. Every missing-column read is journaled. R2 adds measured form-1 named and positional
-Localization references (including `@`), text/int arguments, English integer number formatting and
+Localization references (including `@` and `textkey`), text/int arguments, English integer number formatting and
 `plural 1/other`; explicit text plurality and the first `|`-separated form are retained. Other forms
 and transforms still refuse. The paired library corpus is in `stand/evidence/r2-localization-arguments.json`.
 WorldBuilder maps remain excluded with explicit refusal. Current gameplay qualification and every

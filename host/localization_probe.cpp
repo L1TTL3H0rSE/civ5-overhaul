@@ -38,8 +38,8 @@ int main(int argc, char** argv) {
     if (argc == 5) {
         const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "Rome", "Romans", "", "TXT_KEY_UNIT_WARRIOR", "TXT_KEY_CITYSTATE_CAPE_TOWN", "TXT_KEY_SPECIALIST_CITIZEN", "TXT_KEY_BUILDING_BARRACKS", "rome"};
         const char* formats[] = {"{1_CivName} {1_CivName: plural 1?is; other?are;} ready for a new construction project.",
-            "{1_Name}/{1_Name}", "< {1_Name} >", "{2_Name}:{1_Name}", "{1_Num:number} / {1_Num: plural 1?one; other?many;}", "{@1_CityName} is founded."};
-        for (int f=0; f<6; ++f) for (int i=0; i<(f==4?4:9); ++i) {
+            "{1_Name}/{1_Name}", "< {1_Name} >", "{2_Name}:{1_Name}", "{1_Num:number} / {1_Num: plural 1?one; other?many;}", "{@1_CityName} is founded.", "{1_Name:textkey} has Grown!"};
+        for (int f=0; f<7; ++f) for (int i=0; i<(f==4?4:9); ++i) {
             Localization::String text(formats[f]);
             int numbers[] = {1,2,1000,-3};
             bool pushed = f == 4 ? text.PushArgument(numbers[i]) : text.PushArgument(values[i]);
