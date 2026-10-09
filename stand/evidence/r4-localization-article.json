@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "reached_key": "TXT_KEY_UNIT_CAPTURED_DETAILED",
+  "grammar": "TXT_KEY_GRAMMAR_UPPER_A_AN",
+  "scope": "Eleven measured original-localization controls; no engine DLL loaded by x86 probe.",
+  "x86": {
+    "arch": "x86",
+    "label": "reference11-library-only",
+    "scope": "Database/localization only; probe asserts GetModuleHandle(CvGameCore_Expansion2.dll) is NULL; no VP init or engine run.",
+    "exit": 0,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x86-reference11\\probe.exe",
+      "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x86-reference11\\localization.db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x86-reference11\\direct-trace.jsonl",
+      "article_upper"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "trace": [
+      {
+        "argument": "TXT_KEY_CIV_BARBARIAN_ADJECTIVE",
+        "text": "A Barbarian",
+        "bytes": 11
+      },
+      {
+        "argument": "TXT_KEY_CIV_AUSTRIA_ADJECTIVE",
+        "text": "An Austrian",
+        "bytes": 11
+      },
+      {
+        "argument": "Barbarian",
+        "text": "A Barbarian",
+        "bytes": 11
+      },
+      {
+        "argument": "Austrian",
+        "text": "A Austrian",
+        "bytes": 10
+      },
+      {
+        "argument": "English",
+        "text": "A English",
+        "bytes": 9
+      },
+      {
+        "argument": "",
+        "text": "A ",
+        "bytes": 2
+      },
+      {
+        "argument": "TXT_KEY_CIV_NETHERLANDS_ADJECTIVE",
+        "text": "A Dutch",
+        "bytes": 7
+      },
+      {
+        "argument": "TXT_KEY_BUILDING_ALHAMBRA",
+        "text": "The Alhambra",
+        "bytes": 12
+      },
+      {
+        "argument": "TXT_KEY_BUILDING_BIG_BEN",
+        "text": "Palace of Westminster",
+        "bytes": 21
+      },
+      {
+        "argument": "TXT_KEY_LEADER_BOUDICCA",
+        "text": "A Boudicca",
+        "bytes": 10
+      },
+      {
+        "argument": "actual Worker/Askia capture",
+        "text": "A Worker was captured by Askia!",
+        "bytes": 31
+      }
+    ],
+    "binary_sha256": "bbeba958860700fbea00693e43272d24c6b01a836d07d913533d4d67fff12332"
+  },
+  "x64": {
+    "arch": "x64",
+    "label": "after11",
+    "exit": 0,
+    "argv": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\probe.exe",
+      "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\localization.db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\trace.jsonl",
+      "article_upper"
+    ],
+    "commands": [
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O1",
+          "/Ob2",
+          "/Zi",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/fp:precise",
+          "/DCIV5_HOST_X64",
+          "/DCIV5_DB_X64",
+          "/DCvGameDatabaseAPI=",
+          "/DCvLocalizationAPI=",
+          "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNDEBUG",
+          "/DSTRONG_ASSUMPTIONS",
+          "/DVPRELEASE_ERRORMSG",
+          "/DFXS_IS_DLL",
+          "/DWIN32",
+          "/D_WINDOWS",
+          "/D_USRDLL",
+          "/DEXTERNAL_PAUSING",
+          "/DCVGAMECOREDLL_EXPORTS",
+          "/DFINAL_RELEASE",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/D_WINDLL",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLL_Expansion2",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvWorldBuilderMap\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameCoreDLLUtil\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvLocalization\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\CvGameDatabase\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\FirePlace\\include\\FireWorks",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-vp-x64\\ThirdPartyLibs\\Lua51\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host",
+          "-Wno-invalid-offsetof",
+          "-Wno-tautological-constant-out-of-range-compare",
+          "-Wno-comment",
+          "-Wno-enum-constexpr-conversion",
+          "-Wno-c++11-narrowing",
+          "-Wno-overloaded-virtual",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\localization_probe.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\probe.obj"
+        ],
+        "exit": 0,
+        "log": ""
+      },
+      {
+        "argv": [
+          "C:/Dev/_Personal/_Mods/civ5/toolchain/llvm19/bin/lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\probe.exe",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\article-upper-x64-after11\\probe.obj",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7/lib/amd64",
+          "/LIBPATH:C:/Dev/_Personal/_Mods/civ5/toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0/Lib/x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\r1_closed_data.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\db_x64.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\r1_sqlite.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\r1_journal.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\CvGameCore_Expansion2-abort.obj",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\host-amd64.manifest"
+        ],
+        "exit": 0,
+        "log": ""
+      }
+    ],
+    "stdout": "",
+    "stderr": "",
+    "trace": [
+      {
+        "argument": "TXT_KEY_CIV_BARBARIAN_ADJECTIVE",
+        "text": "A Barbarian",
+        "bytes": 11
+      },
+      {
+        "argument": "TXT_KEY_CIV_AUSTRIA_ADJECTIVE",
+        "text": "An Austrian",
+        "bytes": 11
+      },
+      {
+        "argument": "Barbarian",
+        "text": "A Barbarian",
+        "bytes": 11
+      },
+      {
+        "argument": "Austrian",
+        "text": "A Austrian",
+        "bytes": 10
+      },
+      {
+        "argument": "English",
+        "text": "A English",
+        "bytes": 9
+      },
+      {
+        "argument": "",
+        "text": "A ",
+        "bytes": 2
+      },
+      {
+        "argument": "TXT_KEY_CIV_NETHERLANDS_ADJECTIVE",
+        "text": "A Dutch",
+        "bytes": 7
+      },
+      {
+        "argument": "TXT_KEY_BUILDING_ALHAMBRA",
+        "text": "The Alhambra",
+        "bytes": 12
+      },
+      {
+        "argument": "TXT_KEY_BUILDING_BIG_BEN",
+        "text": "Palace of Westminster",
+        "bytes": 21
+      },
+      {
+        "argument": "TXT_KEY_LEADER_BOUDICCA",
+        "text": "A Boudicca",
+        "bytes": 10
+      },
+      {
+        "argument": "actual Worker/Askia capture",
+        "text": "A Worker was captured by Askia!",
+        "bytes": 31
+      }
+    ]
+  },
+  "source": {
+    "host\\localization_probe.cpp": {
+      "sha256": "0d70160584e25a62caff606b09c254479d5f36d0a9be72ca04a3c5b33f50eab5",
+      "bytes": 8110
+    },
+    "host\\r1_closed_data.cpp": {
+      "sha256": "8e1f1c91774da3518686e464382aef35aa418b94491242455940aa0bd8886545",
+      "bytes": 17601
+    }
+  }
+}

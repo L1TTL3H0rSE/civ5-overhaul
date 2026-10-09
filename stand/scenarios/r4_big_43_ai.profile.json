@@ -1,0 +1,2167 @@
+{
+  "kind": "r4-partial-regression-profile-v1",
+  "status": "PARTIAL_TEARDOWN_CRASH",
+  "target_turn": 100,
+  "achieved_turn": 100,
+  "fixture": {
+    "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+    "bytes": 55416
+  },
+  "seed": 430020,
+  "major_civs": 43,
+  "city_states": 20,
+  "barbarians": true,
+  "world": "WORLDSIZE_HUGE",
+  "dimensions": [
+    128,
+    80
+  ],
+  "speed": "GAMESPEED_STANDARD",
+  "handicap": "HANDICAP_PRINCE",
+  "era": "ERA_ANCIENT",
+  "paths": [
+    "turn",
+    "active_player",
+    "players",
+    "map",
+    "diagnostics.rng.sync",
+    "diagnostics.economy",
+    "diagnostics.work",
+    "diagnostics.combat.events",
+    "diagnostics.city_health"
+  ],
+  "method": "SHA256 of sorted compact JSON values at each completed turn",
+  "provenance": {
+    "scenario": "new",
+    "repetition": 1,
+    "repeat": 1,
+    "started_utc": "2026-10-09T12:55:06.308722+00:00",
+    "timeout_s": null,
+    "command_line": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+      "--mode",
+      "new",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1",
+      "--dll",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+      "--db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\gameplay.db",
+      "--text",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\localization.db",
+      "--game",
+      "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+      "--map",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\big_43.lua",
+      "--mods",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\r4_mods.json",
+      "--turns",
+      "100",
+      "--command",
+      "none",
+      "--seed",
+      "430020",
+      "--profile",
+      "big-43",
+      "--turn-ack",
+      "stdio",
+      "--save-out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\checkpoint.c5rt"
+    ],
+    "runner_argv": [
+      "--scenario",
+      "new",
+      "--host",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+      "--dll",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+      "--db-source",
+      "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+      "--text-source",
+      "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+      "--map",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\big_43.lua",
+      "--mods",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+      "--runs-dir",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs",
+      "--turns",
+      "100",
+      "--seed",
+      "430020",
+      "--command",
+      "none",
+      "--repeat",
+      "1",
+      "--timeout",
+      "0"
+    ],
+    "git": {
+      "head": "593998e3634d76ab7854fae9aa4f94b078103baf",
+      "dirty": false
+    },
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.exe",
+      "sha256": "7bf5cad7b706cddd9ab3422c94b06ad0e09eaacd266edaf277fc6ea59f8e4fb6",
+      "size": 774656,
+      "mtime_utc": "2026-10-09T12:49:59.513744+00:00",
+      "fake": false,
+      "build_defines": [
+        "FXS_IS_DLL",
+        "WIN32",
+        "_WINDOWS",
+        "EXTERNAL_PAUSING",
+        "FINAL_RELEASE",
+        "_CRT_SECURE_NO_WARNINGS",
+        "STRONG_ASSUMPTIONS",
+        "NDEBUG",
+        "VPRELEASE_ERRORMSG",
+        "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+      ]
+    },
+    "inputs": {
+      "dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.dll",
+        "sha256": "7bc78d33fd89a96369d8e4521b0569ef6bfafa76f8eb5a76b7d1315f59515db6",
+        "size": 17254400,
+        "mtime_utc": "2026-10-09T12:49:58.210786+00:00"
+      },
+      "db": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "size": 7582720,
+          "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+        },
+        "copy": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\gameplay.db",
+          "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+          "size": 7582720,
+          "mtime_utc": "2026-10-09T12:55:04.958796+00:00"
+        }
+      },
+      "text": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "size": 53306368,
+          "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+        },
+        "copy": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\localization.db",
+          "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+          "size": 53306368,
+          "mtime_utc": "2026-10-09T12:55:05.686530+00:00"
+        }
+      },
+      "game": {
+        "CvGameDatabaseWin32Final Release.dll": {
+          "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+          "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+          "size": 579584,
+          "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+        },
+        "CvLocalizationWin32Final Release.dll": {
+          "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+          "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+          "size": 822784,
+          "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+        },
+        "lua51_Win32.dll": {
+          "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+          "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+          "size": 151040,
+          "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+        },
+        "zlib1.dll": {
+          "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+          "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+          "size": 59904,
+          "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+        },
+        "Locale\\icudt44l.dat": {
+          "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+          "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+          "size": 10107824,
+          "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+        }
+      },
+      "map": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\big_43.lua",
+          "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+          "size": 55416,
+          "mtime_utc": "2026-10-09T09:37:37.947679+00:00"
+        },
+        "copy": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\big_43.lua",
+          "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+          "size": 55416,
+          "mtime_utc": "2026-10-09T09:37:37.947679+00:00"
+        }
+      },
+      "mods": {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+          "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+          "size": 1665,
+          "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+        },
+        "copy": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-125504-r4-i2-final2-a-new-1\\r4_mods.json",
+          "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+          "size": 1665,
+          "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+        }
+      }
+    },
+    "references": {},
+    "observation_mode": "debug_control",
+    "observe_players": [],
+    "symbols": {
+      "host": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\civ5host64.pdb",
+        "sha256": "7b5cd8e864a520fbf2ae56e36ca79ff66e31b9bebf509f1a3925853193d8a0cf",
+        "size": 2912256,
+        "mtime_utc": "2026-10-09T12:49:59.540408+00:00"
+      },
+      "dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-i2l\\CvGameCore_Expansion2.pdb",
+        "sha256": "42c3d00a7e6ae4978624dc5b84e6b93994e5e64079ea6d6a35a23ec08ea2fab7",
+        "size": 88621056,
+        "mtime_utc": "2026-10-09T12:49:58.394922+00:00"
+      }
+    },
+    "environment": {
+      "CIV5_P15_TRACE": null,
+      "CIV5_STATE_DUMP": null
+    },
+    "profile": "r4-big-43-ai-v1",
+    "summary_journal": 2,
+    "major_civs": 43,
+    "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+  },
+  "checkpoints": {
+    "0": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 0,
+      "paths": {
+        "turn": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "751dc0284c6d34e95b53ea543f0b414209e6f3d3378f295e2947b98ed0af9318",
+        "map": "48278bde507f4848a3c09f4d7d04562d5f3846e384c6e9494337220dc5fee688",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "diagnostics.city_health": "0b816e2b6342152a92e2b3dee6eec5f43ca8e2de39552390e0f7e973b4f99f83"
+      }
+    },
+    "1": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 1,
+      "paths": {
+        "turn": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "74604fc14911e679c2a1f60a4e394409c33e229a68aa95e7b23e55f9ca409f4c",
+        "map": "f5e67e8eadd443d94b3c8c3c9e58b129e532fdd30fbd7cf03232c5cc82359e89",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "diagnostics.city_health": "420ae9d2d52dda3ce364766f4136a1efc450ee167061006d27b9e1d8f4430e5b"
+      }
+    },
+    "2": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 2,
+      "paths": {
+        "turn": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "b38751ced684fb8679904757ceb23e8a8fefa32bb44cd8ea30cc22d01baf005f",
+        "map": "9cbacba23117097b003aa60fe5a70f9bd4c5b067fd78ccd8ccf71907c01cefe8",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "diagnostics.city_health": "1524bb5d51a81c6d14e444a9be63b45f282a6ad23095b8caa778f87418ec53c4"
+      }
+    },
+    "3": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 3,
+      "paths": {
+        "turn": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "083afc1c97907bc865151de87919a75d4a07eaeabf4efa26635d5716f55f7de6",
+        "map": "68deea958314b0a48a3a466a6dd03d414fc1c619122372cdeccd5eaaf7b3735b",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "diagnostics.city_health": "e0d7b3cf0343eaa8313a3f333c044c99a6fa2548431476536efe1c7ed281fb20"
+      }
+    },
+    "4": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 4,
+      "paths": {
+        "turn": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9cd7bf4f976f0d02371bb672e48aec24647d950cb9aad0c35e2d6224cb046bee",
+        "map": "41f479c2d5de04c86549fa8e7b8f130647f8aa6e3df2e1748145841230048db8",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8508f1914defdcb4c85a5ca7cdb9a741b8b63515ed802012082c925f9f5abde3",
+        "diagnostics.city_health": "e0d7b3cf0343eaa8313a3f333c044c99a6fa2548431476536efe1c7ed281fb20"
+      }
+    },
+    "5": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 5,
+      "paths": {
+        "turn": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "34b6c0bc9154a66769a1488c676b28df7646cf64c0a8c977266a7d197556bf70",
+        "map": "c64af5f2eb2364e70f31fc2563640a7dbb21188a7ff15c869d0bb91423fa4a8f",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "836075368c63f9af3d7e37bc07673ddc3333d3032ab05dd6724ef93dc6cca5ad",
+        "diagnostics.city_health": "c8647b7cbba22fbbfdab7b517a859100dc1337a31083ccecc6ed8ee57c4b0e0d"
+      }
+    },
+    "6": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 6,
+      "paths": {
+        "turn": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "917dc5ca980d06579052602503f0bec018565bd584aaf0fb5660076abe97eff1",
+        "map": "c3e937177733271afdceef66b802e86c4f9f3981ec0b36a1f0ee876a8b3fe9b8",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "941f4f2882c520fabcad39da87a0f49daa64d5f898adee5f2081e5c2824a4243",
+        "diagnostics.city_health": "5b5678193dc432bdef4290719c549fbfaf064036169e043920a3e25b29cf01fd"
+      }
+    },
+    "7": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 7,
+      "paths": {
+        "turn": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "45567dcef9eb219850a184296a0ed7ff6cc1ec21e6599ad2c63cb5fa1f92a5a8",
+        "map": "9cef3a0f6250ff829441933c1ee55124760ea25e0d4648df45a8e415d5e4dae4",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "9d2f58ca17a388c9782c7e45eae96455924b13a7a98401398585feed5559ba0a",
+        "diagnostics.city_health": "fb429df9110bc880fafc78cdde7dbfb33a5fa42243bcf861d0ac82aceb740109"
+      }
+    },
+    "8": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 8,
+      "paths": {
+        "turn": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "4f0fe5995fc7f95d32dec60344c092646a0d0db4c6408f083e0c235b5e8f0f1a",
+        "map": "b055feabffbe4f887cfed1287561e36d91682d6017178b3fa26edb3f341b7062",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "9d2f58ca17a388c9782c7e45eae96455924b13a7a98401398585feed5559ba0a",
+        "diagnostics.city_health": "8760e1e49c9a32c4d2ae201107c045499b0017000838b8e8ef59072fccb27c36"
+      }
+    },
+    "9": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 9,
+      "paths": {
+        "turn": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9e2930b3644ecb9ba42b41f9b4ae64dde5e9ae1fccf8c7a7171dc6a1765314e3",
+        "map": "c15f2afb12d4845f132d40cca017432350d60823ab2abf0b41a23b38c6e91c6c",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "03458cbc8a72b07b162fe5567aac90c1b77719ee0a5f57fbb1538a06b234bbc2",
+        "diagnostics.city_health": "bfc1fc3f70b1af042da6de47334fb993053c7c94ee20db16ab417fe11b93c11a"
+      }
+    },
+    "10": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 10,
+      "paths": {
+        "turn": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "df01458dce1e05f4fb9a1e43b60c0e6f825e2b115558a4c8194be9bf9cae1791",
+        "map": "94c1b491966ab0942ec9b413102f91bb6bda564ebb61374c315f84605522d1a5",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "1f19831ac4f095a7dfca7ec2c571cae89ffb7e1133ea6c6dbd8f1b742720da6c",
+        "diagnostics.city_health": "dc2a7929d2d57658865c7eea3fc3aec2be3ffe883ff6385de5a6dee7f8cf629a"
+      }
+    },
+    "11": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 11,
+      "paths": {
+        "turn": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "e083d03e088d1305bdacdbe57f829ac54f6965f0812c4f94708ff841fe07a15c",
+        "map": "60f9373541b182f48ec85cf9d4846511b877dfb8cac15bb18f7b3ee1ce9f54e4",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7bc1b57ca97843b8314c8984c86479dcf4f96e12669130cd611976abaccf8957",
+        "diagnostics.city_health": "83b00e73dbc961ad353e734b7a84b4f7dde6e4b292e7450ad7c376c67c4ae840"
+      }
+    },
+    "12": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 12,
+      "paths": {
+        "turn": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "7fb56f96e4e18ffcf3233780cc76b71dc0e3a29cdc33d345541aab812e12b091",
+        "map": "f6e9c37ba3f3907bc822462979dbfb79a31a01d537a0d228d18cebf332551b70",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "fce9ca7aef68fdd9c96016bf6e5c8200c00db6470e450faacd35d105dd7904c9",
+        "diagnostics.city_health": "af76061026a451737bbbbe5b896e454ea9870a066b3b4451c566ace1e2326e0b"
+      }
+    },
+    "13": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 13,
+      "paths": {
+        "turn": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "4ab3f8f5cbd30ae1104e69cefdb30698205cce6b7e29c7a44425d78f52d45e55",
+        "map": "b976c3d8184c68b4687eeac99b9a5d49e2e5ccd6f3bb83dd091c8a0cb89a9c1b",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c014e71865dc3dbfca1bef13ddfd65c2e95127b73bb8a1ca85d44253efe77b6e",
+        "diagnostics.city_health": "f863e616aa39e086fcff23036c73379b81fdd3a396639fb9f35356d4d3af829a"
+      }
+    },
+    "14": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 14,
+      "paths": {
+        "turn": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "d6d1c870e73f01267127b54961ba8e5c12505bdfad5c68e76b0978c19398b3dd",
+        "map": "2a88854c55996caa3131084d62578c0761432324cdd639abc9864d3c4c0700e0",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "b4b5fd4cd2b716cf06d139a33cc1181eeac6e99ffa325ad67cb0a4fd5e0369c1",
+        "diagnostics.city_health": "7765d9d7c50269b78a3df46c562be9426f70c861d53e228f8a5f7fa8f0cd5446"
+      }
+    },
+    "15": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 15,
+      "paths": {
+        "turn": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "34fa7eba56bd051483329ee73ac064d361a46d0859cd957d6253c8714d97f948",
+        "map": "ddc54ab544c7e9a50d03b0be49c8437273c2877e97c2f864c044bfe6f84a4ddb",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c4a13d38d54533c83ff3c19cce6f12a97a43e7fd210e58a3e1ab3041c2db5008",
+        "diagnostics.city_health": "7765d9d7c50269b78a3df46c562be9426f70c861d53e228f8a5f7fa8f0cd5446"
+      }
+    },
+    "16": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 16,
+      "paths": {
+        "turn": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9f65f8e3646ca1d7bc46f690eda9f1b212ff73c960b422a05b0f2a306efa31dc",
+        "map": "407d8796a232121526cfc74bb19a0b2647d27b284e110c948ab47d16d227090f",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "b87d69321bce59e84a4a2771772fa862c16219beee8dace23c8c66a418783ea4",
+        "diagnostics.city_health": "cd34890dd5cd64ac441bfa034246727396e01d263d5c79f969fb548ab4aaead2"
+      }
+    },
+    "17": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 17,
+      "paths": {
+        "turn": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "d4e4ca1e17d88ecbacd0cc29b2bb3433b2e1deacfd6232e7a87260fdc7d5e6da",
+        "map": "df985da248179bdd782054cf9f17fadb6b182cc5b49375be8df2ea39ef06b8ab",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "3ebcf7e5ab713b27ed52d7195e8fa684b1c2a23db466d762c33e855e9c4818cd",
+        "diagnostics.city_health": "d7d52c077757e5c338997b08340dc164d0fb455ace7b0189355790c41e87528f"
+      }
+    },
+    "18": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 18,
+      "paths": {
+        "turn": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "81be096348de3efb5ee2322b570c9418281580afa0d3649a2d1c99f52ccf174d",
+        "map": "c1f95526282ce4f1553eeb2950a5d820c3d4b27f7234bc27759d9ec2f26e5bd6",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "0510394d7602595d96d0a3a49af66d45c4efd5e6c3b34520771b64615e2d6b70",
+        "diagnostics.city_health": "2ac5c05d767bc60382c2a7e0393c6b5ae1b9fcd3f20eee745d8a3e0340107589"
+      }
+    },
+    "19": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 19,
+      "paths": {
+        "turn": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "2bc004fb6b843b9c47e8958e867cb11ca2b293fbc8479b96542a31761a04dc17",
+        "map": "c5dbfc19b72eb58bc273ed4637cf4416906fcb8258b9d4830d4ebb752d99b203",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7a5a56c348098855adeee22de2304944483e128218775da291ca5b48d2392a0e",
+        "diagnostics.city_health": "1d62175586d87d156c3f4fc660ebf736a69ec52855e50cb16d40ac6ab7c2b6ce"
+      }
+    },
+    "20": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 20,
+      "paths": {
+        "turn": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "882ce7262bfb0e9ff9c580bc58f8368de49a0553d0c6b0b3252a3f85cbf43c1a",
+        "map": "bbced2ecb8ca454c223a1b6bb2914c640b66c9ed286a5ec2fbd05cef3a7979c9",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8ec570125ba6f60ba5fe7a0251895f7bf86800c8ec4eff5edf96d6b25cf66a4e",
+        "diagnostics.city_health": "ae4306efd07626ca467df14fa3200ff725dc610bb3594deca4260a1299cc7089"
+      }
+    },
+    "21": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 21,
+      "paths": {
+        "turn": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "1332a198480f82ba33a8d95329e46f1c6fb05776b0a84e92362cf5cd27937eff",
+        "map": "232ec730dd120389f0a453e742200f09eed8ccee3f6c1548dafed7af8764989c",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "ce2839d14ee61b63d42d3b5cf5b67024278f413af81ee5bcc6d0a723c78d01d4",
+        "diagnostics.city_health": "7165f06ddec47ff197ddc30ed080dc73b2a7a052908c492076f0a4a65c9eb422"
+      }
+    },
+    "22": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 22,
+      "paths": {
+        "turn": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9e1072a6e9cae29edecb6c83816656d677453f5c9765ac89ea32a30209ae3361",
+        "map": "06f87edd20dbb2fedebfd30447d2e21819d2d6a6910be1ead71a6fa3423ffebd",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "34215ff58f770f30d153cea7b3a7cbc1dd73faaa5ca34cca7ec9e7f7c137616a",
+        "diagnostics.city_health": "76fb96ac8f946823640fddeb06d23c4154387e90be468484c933c85b93ad04f6"
+      }
+    },
+    "23": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 23,
+      "paths": {
+        "turn": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "c5022637c8d338ca4fef375042015c790105d87b3d4932caab0804b53cd8a123",
+        "map": "af954d14a01baef122030e3e4472833fca2d9ea2aa5642373e05bd72323ef4b2",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "acad79abfcfc0e7bdc5946765e66af0ec216d68d16594d760da536841380aa75",
+        "diagnostics.city_health": "b3a1ab3669c4b50c29890ba6981312be6f6035c72c56d4c5fa550742fdf51f53"
+      }
+    },
+    "24": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 24,
+      "paths": {
+        "turn": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "64fc0722c835aa6609cdba5038f31f0c371b60c999be0df3244541a1bbe6d484",
+        "map": "f28d4a47341982c489b288827e8f344200ec2f527cbbc44f851fff30516ca00b",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c4f7d2eee7393a9c220dea7e16f246181d5306947e868f3a5524a220921218f5",
+        "diagnostics.city_health": "75a42f74de5d9a5bf319156ed04cd40a7bc0d7ec1043d7dd9230a05483369c41"
+      }
+    },
+    "25": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 25,
+      "paths": {
+        "turn": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "26190b8fca54ae82a5a0639465285a475bcdecd0a200fd9e79c896f8b9301e0c",
+        "map": "d57023013669fc636c1e7e55f2e5168b12b6d61f8d036c935b0afb87ebcc9893",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "9685c211e7db248f6630e0fdf97c277a70e68bd553b174abb917a4a93a937972",
+        "diagnostics.city_health": "3de380d8536c89e3ca7585fb408ef992bc6fd8c5be5062e46a9e56efb511519a"
+      }
+    },
+    "26": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 26,
+      "paths": {
+        "turn": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "90e86d12d1e9c41b427ba81012b3bf555117853cfbb83eb10f601b85bd703647",
+        "map": "5727c4e7d248dcc71787cae9c176ff0d64f5feba5a367e868c4687b73f964037",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7c15f2be33fff32c8731333555353cc18c65b1b03133251939d64d34f5463ff3",
+        "diagnostics.city_health": "0fc9baceb7934fdff5319d3ee0410955e2a283057317254a0934b3593b1d888c"
+      }
+    },
+    "27": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 27,
+      "paths": {
+        "turn": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9f41b7b0ec369812bed5158db6e13359ae73a6e8f7c16f42cdba569a687ece20",
+        "map": "a85f752dbb5d046b440711d4285e97dcaeb943c1675dde89141317db84fea63d",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4b77f8b246443f1246b467b758118faf64a475a35ae013d9749689e7e9d6f82b",
+        "diagnostics.city_health": "b8817ef50d6c75d27d5a448b862734c711a9fd6ef40d8ceee4cab5f9a8cc9c52"
+      }
+    },
+    "28": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 28,
+      "paths": {
+        "turn": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "0e7bfe4e88fda0141934728b99b8cda2cbc3508f66efe9774835d9ea5362fc4b",
+        "map": "9ed360349ca3137cef866637807228fba5a2dbd9bc49e9adeefe6684968c8b90",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "3c9335ddcc6086cb76f890bd9a8a6a142dde58a3992e6c6147441e2f8b08f1f9",
+        "diagnostics.city_health": "3eea80ea8a0285b8ca81d98f3581eacf9368f2963af4b0901e1b6a5c723dd9bb"
+      }
+    },
+    "29": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 29,
+      "paths": {
+        "turn": "35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "34cf7733f82e66f777fe6d149d5e8a8ddb2120e11bb48d8727decaa4647d45cf",
+        "map": "2acb045dd7865281bffb71281ea463cc8ae66742d2c3fc4a9279484680580428",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "87c5e48c8e46399842f17f3bf645c0be1aa8c58ca467f4cef7b9e326ee45b1b3",
+        "diagnostics.city_health": "8fc601e576b0a0e895ffaabc90a10c974ea24551cb55c590752c131e8e927ae9"
+      }
+    },
+    "30": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 30,
+      "paths": {
+        "turn": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "ab41dd5808d4e0cfc6e2f61db1b77e19062108ffcd5e27e3fcc8d4db225db570",
+        "map": "157336b3320a75dc23d85481a1c8d81ca0c83686c58f4aca603c14718bedc1da",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "51920e5ca2ac3933db9304c6453cbfe34c9b319321fa33cb5be77678d55ef144",
+        "diagnostics.city_health": "3ecc3482f3dd00ee9ace570c21ae72b40ad8c738baca303021d330e9cadba455"
+      }
+    },
+    "31": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 31,
+      "paths": {
+        "turn": "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "199df8fdc43d84db2f8830d64e867d5333a93a7a756d02455ea0af213690a907",
+        "map": "214aefd0b7b5e39a170a71a95b8e343e42dd5dd28b034a22dd15acbe752b6b6d",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "f0321bd95ddc6a890993314f54f6c46c70e1a1a536c4a246aee6c3206d10a751",
+        "diagnostics.city_health": "97fee8569afbc01128fe8aa41bc225729bf18a2306474a9dc2fc428fbfb3bb3e"
+      }
+    },
+    "32": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 32,
+      "paths": {
+        "turn": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "48d446f681332a47082bb623b524c7ae7437af85809d63ca03f0f583e9328b01",
+        "map": "52aa67cd8543c3d9d3929fc2f09748ccf8e21ce7dede10a5c0d8b318cfb7b682",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c793f167ab0d7e87e675e032a2d97bb2be9fdd7dae56475ab49f2f94b8f1b301",
+        "diagnostics.city_health": "b74fd8b75e268d90cd992f37f4e541afb3f3a0a9650d3afe4666e69fa9a955c6"
+      }
+    },
+    "33": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 33,
+      "paths": {
+        "turn": "c6f3ac57944a531490cd39902d0f777715fd005efac9a30622d5f5205e7f6894",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "79705b1dccb64f1239397a5fc8c8696cbb615abe8e615659e5acad5d0c49dd55",
+        "map": "79a5ec60b747b469c53d339cbef3ca4d0ad825e19c9c4aa060a91e62feeb066d",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "5bd469807e06117cb8c06ebc81382a0e14ef2a9413bba55fa1694f0ddb8695d7",
+        "diagnostics.city_health": "4814f734106d9d216165fe1f67bdb5bd23fe43655ba982a151c0592fa8beaf3a"
+      }
+    },
+    "34": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 34,
+      "paths": {
+        "turn": "86e50149658661312a9e0b35558d84f6c6d3da797f552a9657fe0558ca40cdef",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "f171c290c4bf07fece1c91090405da4fb77a1144f420c9f04fff57708ca5843a",
+        "map": "1f4df95e022a477e428a566db834752ec1593d742f3aee59c2b479a8f2a84ca0",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "bcf815593be0550e01d03946f43cd89a1cd25b84d8190b54555e91fbf109bfeb",
+        "diagnostics.city_health": "8697bde0ec080fcdbcebe6a9ae980b9f970fe5d5fe56696fb7f661aae226bba2"
+      }
+    },
+    "35": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 35,
+      "paths": {
+        "turn": "9f14025af0065b30e47e23ebb3b491d39ae8ed17d33739e5ff3827ffb3634953",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "184416f3e9cd0e9bc180676c00c44e0c3c0bfd543579a361a643a4a64ff52daf",
+        "map": "e26000fd7132d19cc4f0158f1a083bd99cc3c82cea4816f3bd52701a6df7e30a",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7be7dde4d26fc420bba71e051db963a30d29ed7d2c529d0c299cd68f946004a1",
+        "diagnostics.city_health": "4d720e428b1db6cf3aa3c88c5ff835a858cd66b5be06f19d4c2cdb8bf50a2a2a"
+      }
+    },
+    "36": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 36,
+      "paths": {
+        "turn": "76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "7e54017dbfbba34f2d21cad3cf4964fcc2f0bb83f2140a596db49eaf48fb5038",
+        "map": "71397e78efa6788dec6e6ae94dabfd6335d5c653c83baa8dfd65082467225b84",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "f5013bacccd38de6d37faff37ad92f74a9ff5c65e2e55ca408fadb87a1f35b2a",
+        "diagnostics.city_health": "c31f9aafeb7e5d7579dd1f873bfb19ff07959dfea6512e166e3273537435adfa"
+      }
+    },
+    "37": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 37,
+      "paths": {
+        "turn": "7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "24aaded8710bf69b98e3e7e99af920a09b37f7358a5e03da9f50d65a30e671b8",
+        "map": "dd4f873861bc39a362b63155ca8b9fb477d0e1ff1e05fc7ed18a62d7ec8f1e6a",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "5dce997dd8d9faf54fd8204b0dfd9778012e9029009becd2bdf3673388d59a6b",
+        "diagnostics.city_health": "22b8ff6fb899ef4888e1e060535ebdca2d6e728c248f037faf4ede94d4bf1d3c"
+      }
+    },
+    "38": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 38,
+      "paths": {
+        "turn": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "7ca014fd5b49315be64dcc680e5c4e272d4030ab0f8f3970eb61fc1c29363201",
+        "map": "29c64aaa908cf49c569eb8a2fbf7201bd5747308895ee1b6fc1882e946de7c30",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "fe9c5a0465ef253a324f01ccaed433b226eccfcfbf2edcba39ee6a06c2a2abf7",
+        "diagnostics.city_health": "b57438b7ce4705e6e4d7f58eb07c78c591e03c279c4aa32246ec94fbb48604af"
+      }
+    },
+    "39": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 39,
+      "paths": {
+        "turn": "0b918943df0962bc7a1824c0555a389347b4febdc7cf9d1254406d80ce44e3f9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "11c6da260331183bd5506bc42108d3a8f344b3577c73245e90e192a8c9cbb9b7",
+        "map": "bb125bc61b60f97a141c171e6fa48b0d9284403d39022ba66feaa0dbfbd99370",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "5e9d3415d391274afe6f1c41c674b8e7707b78d2e0c46c6a2afed13124d16d35",
+        "diagnostics.city_health": "01fd913242defeb83b64f516c838ded307763ea6809f5d58753e9091cf274da5"
+      }
+    },
+    "40": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 40,
+      "paths": {
+        "turn": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "92a62131e8a8895152368c2282fea3f8ce308e5190709202467fe136b0162d08",
+        "map": "6c9435aef653f2e65c17aee7f693b7e211b88cea636e5ba94754a71a2e4b447e",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "a1cfa4250af219b3d991e8c45a827b78aca5ed4980170c48014436e366d35cd6",
+        "diagnostics.city_health": "01a227a20e890a53b23452e67c894ad860d441f9178d86dd1f1a3c26bdf1d139"
+      }
+    },
+    "41": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 41,
+      "paths": {
+        "turn": "3d914f9348c9cc0ff8a79716700b9fcd4d2f3e711608004eb8f138bcba7f14d9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "f5c8cd40b4194d398f3b3aaa32e748b8c173ed5758dd3334965f3344707cd3bd",
+        "map": "b28a61de24a736f43eca8306d93bfb72fdf078affbb64958805286f187cf6547",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "6582617b04728ed5b4850ca48b28ccbbcad85b12944591837fd0fb60e2c23912",
+        "diagnostics.city_health": "eb782cf3979b49eb78b50794890fa0bf29e26e10340bbe3a39930b5c9c009f70"
+      }
+    },
+    "42": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 42,
+      "paths": {
+        "turn": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "e2f9795143348da699bb9e013da72910ef803400b07756879205b2ebd70b8548",
+        "map": "60966ca9d34389d347ffc324010ea9b347cae87ac71e1e279a195c23410f517d",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "e767a55c4ec2a139458d67c6273d82bd1cf03aa841cde287b1614f86a4d3b567",
+        "diagnostics.city_health": "d97f1d6835c8b3450d63427980c7eae1722e3f25b2971da74415a38d19f1a826"
+      }
+    },
+    "43": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 43,
+      "paths": {
+        "turn": "44cb730c420480a0477b505ae68af508fb90f96cf0ec54c6ad16949dd427f13a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "87743e1e8a1d625bfa44e50681d80b1a93cd8dbcb7cf4744f0014a6130dfd5bd",
+        "map": "9ed9b7e75bd3d1dc7e0ebd3cf9f9db965f0c66f155a67d359ae43bc99ec6d83e",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c2328a3d42fd1824c2f1cabd256c53f7561541eb65d2e9625dbe7369a964f217",
+        "diagnostics.city_health": "a2fea41715c88953f74f92b1853ee7040b5a50d7a6e92eb771f30cb1d70cc8f0"
+      }
+    },
+    "44": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 44,
+      "paths": {
+        "turn": "71ee45a3c0db9a9865f7313dd3372cf60dca6479d46261f3542eb9346e4a04d6",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "f1748d2ddcad1fef7ede253234a8edb19a21a32616598edf6c5331b6291a6f3e",
+        "map": "b8604b068c5d2b1a2424a59fb60fcd0572ae51b6dfdfa04c70688dc84b34cd95",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "99713c5b526451b71fa23ef86502828c525c11a837e2f28616c425594c9e6d5b",
+        "diagnostics.city_health": "9d6a252cb1cc26b7188bac8775412ace589b07344eb215f623ade12c3378d6b2"
+      }
+    },
+    "45": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 45,
+      "paths": {
+        "turn": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "a9308777af0a3ed883f2c2d6004497890a0490490f0e775a12d0d3a9d50d5e72",
+        "map": "907ac4398bd722203695b3ad18c85ea7dfa605ed2956b9ffb8eee737c9501205",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "27272571ea92240ab75d33fa10a1b9c44581925610267b384fceed0944a7c9c8",
+        "diagnostics.city_health": "18133e693b11a7ebe2085ba7f05b64b4eac1fa6fea35a85e54ee83b0cb2c9645"
+      }
+    },
+    "46": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 46,
+      "paths": {
+        "turn": "25fc0e7096fc653718202dc30b0c580b8ab87eac11a700cba03a7c021bc35b0c",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "d2c9f636ad6fddb2103970dff6a9cdb4f43f4967b1c2423ac970e1e120d0d704",
+        "map": "b5fc1eb56b70403cf957ae2a4dcb33b359fced1d2ffc534834d60a17a6a7b962",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "33f221ed3f48f0c98bf611b2a3f154bc2361c4922fc7e37aa6c757e5bb2f4078",
+        "diagnostics.city_health": "61832236d44988d8ad264acdf544e64b42d8719afe8f5bd3f6a442b8ed34e12f"
+      }
+    },
+    "47": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 47,
+      "paths": {
+        "turn": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9fee7f9fbe18675329ff2fe3069f1bd170b331591ab3b41018434ac831cc13e3",
+        "map": "68b0caefb12776302d46ada2fd149b96c4c93af4ea4d237ab12678fd65c50d44",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "a5d1dd5c23e4738d6006d7006557a7312ec3281dc9482ad38985423f742731ed",
+        "diagnostics.city_health": "437db69745ab12c471e5f2713fa0feb6e25c56509aa7b9a9425d738a869c6469"
+      }
+    },
+    "48": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 48,
+      "paths": {
+        "turn": "98010bd9270f9b100b6214a21754fd33bdc8d41b2bc9f9dd16ff54d3c34ffd71",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "ba33928f1d9f9f74c5c32d8e4a96aee7c1107c47a1c70856da33102940df49a3",
+        "map": "b0e6d092003e8187ce9111604d4cf066ec5761dc6a8d6cceb989f976b90dc2cc",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "2bf968262fa83b50b8eb5ee925c2bd27629d5e7c24c110ec605fb633bf67c7e3",
+        "diagnostics.city_health": "0c8f2e8bced99b9e3019bd9b7d3a53d794ad8977289200d60012b9ff41d5e17f"
+      }
+    },
+    "49": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 49,
+      "paths": {
+        "turn": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "a44a72bdf57f222de21bfafccc093f345d01657d5f48b6dc9c2d149335a8b6e1",
+        "map": "2a26c986a5499d4511fc6420ec3333db99651cf4e7aba5ed53799afc9de8d489",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "79478a589e16abce17fa3156b4b5caf43d76429d35193e628513910df989ed05",
+        "diagnostics.city_health": "c0dba98054726254595504e5fdadb56aae7f29cc3d01ce13b4fdb887da5d9d43"
+      }
+    },
+    "50": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 50,
+      "paths": {
+        "turn": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "251f3593eca6541123a229084f4a79707c163d5f4b568daecdb238af9218ace6",
+        "map": "a8a407b4873916849d63f070618380ff051149ea0f2bc0f6cac7988fea27f958",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "85a5b39b6ddd5ed51aa2e78f7c3e62bf767dc83badc02bcd8b4365e0dc6f475c",
+        "diagnostics.city_health": "f593bdbcf84b950d3e0853a0b7b92ba581cf76856255c58fa0911d919393f3b1"
+      }
+    },
+    "51": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 51,
+      "paths": {
+        "turn": "031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "7e6d85ed5de72bcb13f2bf0e17d63a40863e2966e10d8dff1fef9fb55c4dba9a",
+        "map": "d491f509fde587ee3f796ee9b7e71b5d8f0235464011c7d02820f57c0e6abe59",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "dca3e13dc374a072e792fb39b3bec5dbf3f03ce8becd5305905cc5f47d519494",
+        "diagnostics.city_health": "51995c2896b5410c7fefcf97a3e387797724e6128caf5421d48d1246495f191a"
+      }
+    },
+    "52": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 52,
+      "paths": {
+        "turn": "41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "b68aa23ceadad61c99bf92cae10ae5a796ce8aa32a07ecc8061c151bdf078376",
+        "map": "071f990cdfa8f6bd744363f146e682fad8dd219e26089dfa58e770743f5f82a6",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8edbf3dede46be5871cedae2e57cc608110a11e030c65c026ecc445e81111295",
+        "diagnostics.city_health": "cdc93a39354de892e32d9f5e01fd2ac77aa165b196ddbd302f923fa2183bca57"
+      }
+    },
+    "53": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 53,
+      "paths": {
+        "turn": "2858dcd1057d3eae7f7d5f782167e24b61153c01551450a628cee722509f6529",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "3bc9d45c0a367fd6be234b3fdf28f3c90f039588efb6ff8321e302c3a029505b",
+        "map": "e2d2467dc1e900499877ee4f33ea8a3c51dfcee867256a318a8ed91fbb701019",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "591cd770b67d4cdfe9038f6e58a208913ed3db988fbeae0e118a8e8d805a4342",
+        "diagnostics.city_health": "6a45f2063158028891a653431f06c46219a621fde703554d8926bae9ad5a2c45"
+      }
+    },
+    "54": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 54,
+      "paths": {
+        "turn": "2fca346db656187102ce806ac732e06a62df0dbb2829e511a770556d398e1a6e",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "36a65015d73d6d98ab0cd71c443f104a033d1929775557f3b78daf7e820c0de5",
+        "map": "ad480dc2b41db15a21dd093009b1c904ffb37e32da3c4f234cb635a4878382df",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "65c2d5569db309d895b56216e30b373b5ec2507a0be91710b83c64cc68a8a2e5",
+        "diagnostics.city_health": "2642fccb2473b693865731ab56f791bd8b72c652923d1ce3092a159a163b6a6a"
+      }
+    },
+    "55": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 55,
+      "paths": {
+        "turn": "02d20bbd7e394ad5999a4cebabac9619732c343a4cac99470c03e23ba2bdc2bc",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9912211b7586a4c8e990d7a8252cfb8b9f6c09f88dc1d4119c73ac21e8da22fa",
+        "map": "bbea2d410629d6f079cf7779a46a0b7cc82b94222029e51c666c7eb0267c9038",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "fad13b7c93ac516e9d59856c1d3b34e41190da67245fb2574d9fb9df6ab60d13",
+        "diagnostics.city_health": "0c95f29a949574ecd8b439d1beb04359bc84a0ee6aa5fad24d4eb25c631657ae"
+      }
+    },
+    "56": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 56,
+      "paths": {
+        "turn": "7688b6ef52555962d008fff894223582c484517cea7da49ee67800adc7fc8866",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "5f27d86eac2369de91eae9f03ae77f22672e52559963e76d689c2e2ce7d913a2",
+        "map": "11dfd05e31171c72072b89a2d1d02d43b0a71f7bd798692cd9b6e2036da784a2",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "d59ff481b44b8015236b887711ad5ac63d3830fce71ab49fa30ca4c5eed13fd3",
+        "diagnostics.city_health": "1404b03bc0fbb395061447dba6ef53ab607617eca9eea97bcd903617ffc5ebb5"
+      }
+    },
+    "57": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 57,
+      "paths": {
+        "turn": "c837649cce43f2729138e72cc315207057ac82599a59be72765a477f22d14a54",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "b8d0724c7890b6e7dc82c3d60fca17617101d843b35aeb3371ae40c992d7a34f",
+        "map": "b137846fee6b0b87d2f605a30fcadf5e2a106de950bc993c410ce573d8b2f301",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "deaab02e04bc7f30db5138e1536b0694f0daebaaa8c0632c8c472884eff46cd2",
+        "diagnostics.city_health": "3e0c1a8145be71c019b1cf475a86037c7dc72424a791a9c45d7204ffe14e9c9e"
+      }
+    },
+    "58": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 58,
+      "paths": {
+        "turn": "6208ef0f7750c111548cf90b6ea1d0d0a66f6bff40dbef07cb45ec436263c7d6",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "4d884e5ef899805234896a48ede9eec4b8fea72a9d71e01782b7daed42c0efed",
+        "map": "37d327620596ac5442a9b390d61e949e7819d9e3edb5adbf8c6934938f447798",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "d5d14e769df1e648a04602d68d2a651d4662ec0c4350ac096486dd7fae2fc6b8",
+        "diagnostics.city_health": "78b8e21b572351f3b3d3e24ddb8d833b9da8dcfa3082087c90acb36ed6966cb4"
+      }
+    },
+    "59": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 59,
+      "paths": {
+        "turn": "3e1e967e9b793e908f8eae83c74dba9bcccce6a5535b4b462bd9994537bfe15c",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "0ca90b34f3d8b2da91b636a470323e13bde74a8864ecece81591f839fd6a5822",
+        "map": "c87a3d18a89f4779fe34cc8ad4e78cc963d90cff5adb80c2ffcd93176f2f2958",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7c7ece7c3db5c23e311b902e7fd5aaf85a364b4ea69daa067fdf103b09a36148",
+        "diagnostics.city_health": "a7622aaf1a16cf055fb0b69433c6dfb3189489b7c6f29c2cd648f8995c3bf215"
+      }
+    },
+    "60": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 60,
+      "paths": {
+        "turn": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "0e6e4ecec5c6f5125ccca8672ae31e28417d7786392061ff5f03b2476b0536c3",
+        "map": "efb1ddde0258167e1849bf7bb9c4d1093a18cdc4a5b4f25d43d0bb6bced47bf1",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "74374958d9e850256bc577216c2ef7485c3e86f40b9e0ee9aa29da6197d84fd6",
+        "diagnostics.city_health": "bf48655bece876f4bb0f98fdbcef18c7c39b8f6a445ce82d49872c462fddef51"
+      }
+    },
+    "61": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 61,
+      "paths": {
+        "turn": "d029fa3a95e174a19934857f535eb9427d967218a36ea014b70ad704bc6c8d1c",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "8c503a9ae667b3065c5dd565d98a6db31ad1cc8366bfe708be5263ed908dab4e",
+        "map": "7d04b162d5af0b6cbee94d0fc0b734d78f98e7b7f5bf482e5c316a04ce55de50",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "f706dfc69bf4d49446b55843f5cc7b3953f14c0e9d0976d218b98cd99acade98",
+        "diagnostics.city_health": "c080a59004f7de1c3461403eae8e6ce49ebc4b0efb433739418bda81844e4a88"
+      }
+    },
+    "62": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 62,
+      "paths": {
+        "turn": "81b8a03f97e8787c53fe1a86bda042b6f0de9b0ec9c09357e107c99ba4d6948a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "20b079ca71a15a02587cb15075e055c318b1b66729ac76b19c90b9d77a9c9f9c",
+        "map": "257a874eabdee0bd79d0e1e991a16659a31a628d220ec7dea8d5b36e80588543",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "f5aba516e01a8d8cdc04738844f7f7491de6bc4bb5ef08b6566bfd7f1e08bb3d",
+        "diagnostics.city_health": "4c22431274853df2675dcac540366bae20d3990e86c4efd3ff67ae66d17c1624"
+      }
+    },
+    "63": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 63,
+      "paths": {
+        "turn": "da4ea2a5506f2693eae190d9360a1f31793c98a1adade51d93533a6f520ace1c",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "bbb9b0979f0bfbacfccdce8210be34a96887eb4612973cd077eb83e7aa9d197b",
+        "map": "171ff4e12b080d43effc0f4c308c8c766c56976fc31b12de96d86b6d90ffc0d1",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "73c3cc37a1fa93781536e9f26efb832f2411b145000421e9f21594981496e045",
+        "diagnostics.city_health": "065285fe1b6adbfa32f7038585f45ccaa56dc320046d733c4aca3955890f36ef"
+      }
+    },
+    "64": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 64,
+      "paths": {
+        "turn": "a68b412c4282555f15546cf6e1fc42893b7e07f271557ceb021821098dd66c1b",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "6147d059f7f7a29ff85ba5cc168500a86aee685e51c4f7e0d2a0561e3c99317c",
+        "map": "a1c7ce7a06783eb5f007e71df8e3b4528be2764f508325d1c7a170c8b825000f",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "792dd007a6a144fb8cb35d83f7085fb5d305ed4eb7ed57c2f69215b1df8446b8",
+        "diagnostics.city_health": "c9b4829ab2c7cbfd4c7f90e572ea05f56b38532569014428262ea46f590d4feb"
+      }
+    },
+    "65": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 65,
+      "paths": {
+        "turn": "108c995b953c8a35561103e2014cf828eb654a99e310f87fab94c2f4b7d2a04f",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "c65b29d2cf2ffe9fe2d8de1c2115aef805ecae82921aec4a53cf2b270edf90ef",
+        "map": "2db85c98306bdb1c5e09cb74635a7b49120998b712b8a59ddac9cdb97ed0577e",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "37e166a6f183d1a1d2092bf2ca5dab615c491cafd94720f27cb3492e51110e85",
+        "diagnostics.city_health": "79facbcbe5411df9872512212ae36ed54d47b4cf276bd14ca11f3dc1e6053cb0"
+      }
+    },
+    "66": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 66,
+      "paths": {
+        "turn": "3ada92f28b4ceda38562ebf047c6ff05400d4c572352a1142eedfef67d21e662",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "d8b7c682ee7db7746ad4b03f8a5c5bfb195d983e687245908be11a4e9567e908",
+        "map": "32e2688385a19e19480be80116df86316fa8ab2c701db63625fef50559eab417",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "cb8859073c2acb1d8bcb5b558beda013c3881104c1a151180a3111e5ac29c89d",
+        "diagnostics.city_health": "bc8dedf2886a033ce996350f48ef6c39b64e910b189f1ed755837ee1f20eceb6"
+      }
+    },
+    "67": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 67,
+      "paths": {
+        "turn": "49d180ecf56132819571bf39d9b7b342522a2ac6d23c1418d3338251bfe469c8",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "186affce5ead28d1862cbbae16aa0978bb3bd47a92da1db5673e0b16d623cf7d",
+        "map": "b4fd0abd32469a9ca570df4b8764e5bea19ce0a208aaaf755a5bc05be3c71da9",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "5042553204047f8334ccd032537987ca851eb9f6b20c405a27a5b442af626532",
+        "diagnostics.city_health": "7f1e62e359274ed91fb93ce14bb43847202526ebc38e7e757d35f66152d8fb20"
+      }
+    },
+    "68": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 68,
+      "paths": {
+        "turn": "a21855da08cb102d1d217c53dc5824a3a795c1c1a44e971bf01ab9da3a2acbbf",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "4b10a61c7242991aed9b91f1be6866285954347918eab891f86672309465b9e9",
+        "map": "ce3b0c6f7dead46170ca5e0e827bb73cce5fb5c05a5d467532f78865fc563b30",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "502c90e68de8e4bc60d3318d307a3403023506e90aa927d87da77cbbd4c4ef3d",
+        "diagnostics.city_health": "24a57f803cc652d21a6302dfaf9a18a0f37534475cf6a9ac899c10556a7b3fdf"
+      }
+    },
+    "69": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 69,
+      "paths": {
+        "turn": "c75cb66ae28d8ebc6eded002c28a8ba0d06d3a78c6b5cbf9b2ade051f0775ac4",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "98ae165748e140c470feae8c2e56107e2efa4d7faa3ae855d8264285fcf82c10",
+        "map": "cff79eb404fbf87c5936f8bdaefd70c655e601806bb80141ef1e2a0627a6dc7d",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "612022a8eaac3f781e604fc2754cb0d9e9ea8ffdd1b7bbd640e4c36ffb46111b",
+        "diagnostics.city_health": "fa82b2d2a5bbf33262f702f7cd3a5979413693cbb6b67f64c96342f1183ed635"
+      }
+    },
+    "70": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 70,
+      "paths": {
+        "turn": "ff5a1ae012afa5d4c889c50ad427aaf545d31a4fac04ffc1c4d03d403ba4250a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "985c0b99ef416efb8e4eecb08582b9659ad8b4aa4dde06c9d9b28f0237b33fce",
+        "map": "f5c2fcd3217baccaeede7ea2c2b675eef1214efbd934bcd8edb22fe06f939e82",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "bcd59f0516b79510716892c1ec6cda697a247079520d9bafeef9cc90a35a5d90",
+        "diagnostics.city_health": "784f754dfd8d6a9e24d317958c31b8ec5f87f6c1bfd4a842d8e5e81f9b19a3dd"
+      }
+    },
+    "71": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 71,
+      "paths": {
+        "turn": "7f2253d7e228b22a08bda1f09c516f6fead81df6536eb02fa991a34bb38d9be8",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "849af317b036034885f95cc4881d56a8fff7a04dc64662ca2d0ec51d23a82582",
+        "map": "f09c02cdc9cb52f0b8aa5291fed0f30ced4eaf31da1350b3d807b2c2f4da2752",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "766103f2185836a33142a4994bd6e67087ef3769080330b71f43fea35b7316a5",
+        "diagnostics.city_health": "83d23c36479961a2d1c5d0db815ce94a846a3dee7f593d6599a6f3b3f47f7eff"
+      }
+    },
+    "72": {
+      "rng": {
+        "seed": "430020",
+        "call_count": 0,
+        "reset_count": 1
+      },
+      "turn": 72,
+      "paths": {
+        "turn": "8722616204217eddb39e7df969e0698aed8e599ba62ed2de1ce49b03ade0fede",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "ccbe3bb3cec3bc8b464bbe74905609e9b9939288fdf235901b4214aff22dbc6d",
+        "map": "afb21bb427746f4054607763b7eecbc10aab8ea90999fb48c51ccadd57d8378a",
+        "diagnostics.rng.sync": "3579d6ab77fc9bce27af20a087b96bed942a1d96e34f5683b2c0d3968172fda6",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "abaf70873d9f0c0b83ad37a51f22590d731fca080eb3dc0742a882e002004815",
+        "diagnostics.city_health": "00351ba3c085b790901aa0d9e19ae8a6820def6322ebbe9cf324236b17410c89"
+      }
+    },
+    "73": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 73,
+      "paths": {
+        "turn": "96061e92f58e4bdcdee73df36183fe3ac64747c81c26f6c83aada8d2aabb1864",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "b1639d8eebe6d647009e9f1f32c84bbf2da109b67cccf3fd6561cec8cf7f8e88",
+        "map": "e03a1a178820727ffc5b320dbd48d58d02b6d32d342829a08cb0351d196de7b3",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "83527aaeef7f7f136b1966c71b2eaa960e29976eba7433fbf60bdc8f5865a14b",
+        "diagnostics.city_health": "112f9f0fc87f340b7cafb30e0091cbc199ec920aee66a91c50ffc65a39a618c1"
+      }
+    },
+    "74": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 74,
+      "paths": {
+        "turn": "eb624dbe56eb6620ae62080c10a273cab73ae8eca98ab17b731446a31c79393a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "6294816e54e1a1e109d9e320b68abf5db65083dcc61b19c6ba28bb63284d57aa",
+        "map": "0ee153dbeceb3d53335cdd799c6325d5a75d6d5ea67aba42b98dea787e4ed823",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "814b6e1fd156a28a43d34f6b764aa716707f6e7c034d0a0d47ce843f9e982753",
+        "diagnostics.city_health": "a2610d2630c1f67416e77edf2512b83e0c88772626f695f05e75e5511ebbed96"
+      }
+    },
+    "75": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 75,
+      "paths": {
+        "turn": "f369cb89fc627e668987007d121ed1eacdc01db9e28f8bb26f358b7d8c4f08ac",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "db509c665cb14546cae929192c502c6d667fd71b0167719436bb28ad095700a1",
+        "map": "8b813ef956a3b29c5ec935a78e1eb858fbdc1e0157e7a78284876394b8d42637",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "59418d95aeda6321ca869e00b4f635e468c53d1849cc13219a49c0b0ab8b48dd",
+        "diagnostics.city_health": "ec3ed8ed26464e360298bf5ba5c609a908a1d1e44a21f84a0d57de6219f84a48"
+      }
+    },
+    "76": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 76,
+      "paths": {
+        "turn": "f74efabef12ea619e30b79bddef89cffa9dda494761681ca862cff2871a85980",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "8e5345c042190bfeb528deb4e7a8e69e0f97ba62b12fd60b573a561af6e92d1b",
+        "map": "f8203dbbf0ac343214d955d90c202fb9cd69fae9260ebfc788374d30ffc92abf",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "394e93016d35fee4c04ba710b504a7f5afb3efc2699165a95c72922a9b9b727a",
+        "diagnostics.city_health": "ded1a3e30d0c863d49324c92f676c44d859b7ec862752f3283b429b13f07eac7"
+      }
+    },
+    "77": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 77,
+      "paths": {
+        "turn": "a88a7902cb4ef697ba0b6759c50e8c10297ff58f942243de19b984841bfe1f73",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "ec779fe17dfc883b4b30975cdc81419699efef7346988b1ebe0de0243da80376",
+        "map": "6826af49542d1089bd22b9483c52e3928a3ff983bc66bb1a381c3df8eb55099b",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "a9ed9dc622eb97d2e3381100822fbc79344b87aa98aeace541c2c0d1f3570af0",
+        "diagnostics.city_health": "5b67bddb55d9de2418b6504acfcbecb3527b7d087373da681770f3e53b7e9041"
+      }
+    },
+    "78": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 78,
+      "paths": {
+        "turn": "349c41201b62db851192665c504b350ff98c6b45fb62a8a2161f78b6534d8de9",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "1b43b4445d85c2c1610ac5a77917a131bc4740e042cfe5a810dc8c6795bc1767",
+        "map": "774bfd38e0a75f1de1963e10bb3f6225cd582de0bd06bb1f6838bed2f5d53b4f",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c33d73b6b5feca7bad7286412ab15355f9f75b57a1434182a17127e744f3d84d",
+        "diagnostics.city_health": "1ec42a56da59b3c3c7bd9af0fa9bfe7e2401a45ee345a992c759d91b3ad17567"
+      }
+    },
+    "79": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 79,
+      "paths": {
+        "turn": "98a3ab7c340e8a033e7b37b6ef9428751581760af67bbab2b9e05d4964a8874a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "5d602a5e69b7e60e3b352c51b500bde810290ac1e781d592fa22fe7f3b22000b",
+        "map": "f74ea2bc8ed3d4fcd56cf5dd4cc33cf85ba63dec8d1271dfc8278af25cfa66af",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c493b75736eb1c97af51bd219f0d8dac1c54ed11178671a0ebf2cb90493ef766",
+        "diagnostics.city_health": "2fa84f174bf592b66fa30cdff7cbd4538e8fe3b05ac11522353a3a70587e5b0d"
+      }
+    },
+    "80": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 80,
+      "paths": {
+        "turn": "48449a14a4ff7d79bb7a1b6f3d488eba397c36ef25634c111b49baf362511afc",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "82dcf37e2095458944dec475cd35c1fb2d3df6284e90bdc3ec5cce9f0fd5d9ed",
+        "map": "cc9de96a74981611aa3d7ac43ad65662e20be8685d90b6e8228e573f5c99f9de",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "4ed81179189c7ae4ed56c8b21cf1ac6f8f63c26038b38c95fcaa986b3667cdab",
+        "diagnostics.city_health": "5a7ac134a6a3ed93f84557e9ff79af7c525dd685c7615a6eba1ffe9646fc6ad3"
+      }
+    },
+    "81": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 81,
+      "paths": {
+        "turn": "5316ca1c5ddca8e6ceccfce58f3b8540e540ee22f6180fb89492904051b3d531",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "751f366207b4bf1f173d991fa4153bccca6b9d2575ffafc9dbf5d75948bf16f6",
+        "map": "88995144e2534d26524105214ae1f47780a6a97e54255554e8b37a9762460e71",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "c85106077cbedbd09e6bc5c42c59b93301f316e7462ff87782d2224ee02c2655",
+        "diagnostics.city_health": "7a2fd4509a09d1a24c490bdedd5c9db768df194cb170cf7f874324bf57567d31"
+      }
+    },
+    "82": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 82,
+      "paths": {
+        "turn": "a46e37632fa6ca51a13fe39a567b3c23b28c2f47d8af6be9bd63e030e214ba38",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "d6e8caf8990a21e5d2ccde5a4f01db6648d61e4c26c3fb68ba1824b91ba588a6",
+        "map": "396d3f9e2702aa4066a4faab4363d0d8b1e7cca5cebf79b46516a5d5d28356c0",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7af20a25672ab5156590472d44c5b2f46a73a42db964489e4f76f2b74c0048a8",
+        "diagnostics.city_health": "72d634c5953d42b349a704d0378981435079d9653cb6ecf67dd5c3555508eb11"
+      }
+    },
+    "83": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 83,
+      "paths": {
+        "turn": "bbb965ab0c80d6538cf2184babad2a564a010376712012bd07b0af92dcd3097d",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "5b0333ca3302a2e05cb5df8662e6dbbbe5432a4b9c60130c85c03404fd4b2ab9",
+        "map": "af942c421df650e0ce7288c81d4b6c2e17a2f68a26828423b2f501f54ae861d5",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "d8f1f5e09601c2e0a3b60721acba14b2714f1c39bd651cdd05c33fb638b260ae",
+        "diagnostics.city_health": "a31340a0f7ae4af21acd2334df3a5029ea1be0917b9d7c41157b2f045f2ec920"
+      }
+    },
+    "84": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 84,
+      "paths": {
+        "turn": "44c8031cb036a7350d8b9b8603af662a4b9cdbd2f96e8d5de5af435c9c35da69",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "4c2c9a4b2c25ceddef3a48ecaa3ea412db8ded34ccd104279a12e55b096b4f23",
+        "map": "d50045fa0b83745f038e8268c1f7bc0354c76f5adece276121635c2f84818845",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8ddc1ce79a78788ca58a8a61f05a0d99d20d9c6ce28f9fca6a4917880448a861",
+        "diagnostics.city_health": "e084949a1bcb400c25e1ae46b97ea2fb5e888f0cef2b1d025840f10ff3ecdfb6"
+      }
+    },
+    "85": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 85,
+      "paths": {
+        "turn": "b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "fb45a3797ed2f2be1c8ef340d8135b212b010cd953426c016bb5844c1fe2021d",
+        "map": "5a520a3af7c3e58c858911f551a24dd018fa118029c2a69e915b51d7943a1d63",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "b8ab7ee9ba7cec197410ae109b6b3c79b8a36d97752d887fe3047667ade36701",
+        "diagnostics.city_health": "5218a4d803a72ec7d910b0503eebe3d160a651116aedf29f0dfacada71d0c7eb"
+      }
+    },
+    "86": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 86,
+      "paths": {
+        "turn": "434c9b5ae514646bbd91b50032ca579efec8f22bf0b4aac12e65997c418e0dd6",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "2fd2b1730fdb82a50025f518e294c1be41db86399f6f479c0aab0d2651073145",
+        "map": "4b696625a217082ce293f7acc7056d7450adb867af2ac92429affff72381f4e6",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8de35b01901313489a293668e714ee86e15a3641fb2c440e917020c747ff6969",
+        "diagnostics.city_health": "0c9046689737bad2cc8d1791535ddd7616a27ac8e453d00e36da5aa542f46daf"
+      }
+    },
+    "87": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 87,
+      "paths": {
+        "turn": "bdd2d3af3a5a1213497d4f1f7bfcda898274fe9cb5401bbc0190885664708fc2",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "679ada6e6826e268c77c5bca597d5b99550ddd10710772a5b77fbfc888823830",
+        "map": "c9123d65afa1a5972df239679383117bf2d7818d2c6fb96a36a3dbff3f0e706b",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "f82e4b0c96e0818eeb6be3730726c1b23ff722231dfb178b2af882b4a36cd35a",
+        "diagnostics.city_health": "1ce6fed3dba10f742b97f0312d0fe592c916bf755caf7c5a6280350f848cd0ed"
+      }
+    },
+    "88": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 88,
+      "paths": {
+        "turn": "8b940be7fb78aaa6b6567dd7a3987996947460df1c668e698eb92ca77e425349",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "ba1cd55fa3aa9f05ceac4c6a24201b05c134c667915ad4c9305c0abdc1cb4919",
+        "map": "74409791d8c35ad21ee6aeb1115e68e430d19a1b4484706bd47d8b7ed5938693",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "e82dbb5af3179a5d3abb5f4398a2e0725a87e17a2ba59b3985536693c48f166f",
+        "diagnostics.city_health": "cdd2124047d65a468bff8a4b1ac042ddd5da2ffbac8f5ba700b9ec729ee436e1"
+      }
+    },
+    "89": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 89,
+      "paths": {
+        "turn": "cd70bea023f752a0564abb6ed08d42c1440f2e33e29914e55e0be1595e24f45a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "c0d1820b612eb1e274937ba1bf50dcd4d6e90c8d0e277bd9376457bc952ce84e",
+        "map": "c95c993d2ab8aff15c7de854337f33247d39d014b028d2722bee5571ee04a389",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "7faa8bbd5f834aad44c0cc9e821f9ebdfacd712495f8a752b96b353dc4507d52",
+        "diagnostics.city_health": "a18652f03f06f035ab862bc107a09892c4bb430f61cf79cdb04c77d5f9d703df"
+      }
+    },
+    "90": {
+      "rng": {
+        "seed": "7366168535112938978",
+        "call_count": 2,
+        "reset_count": 1
+      },
+      "turn": 90,
+      "paths": {
+        "turn": "69f59c273b6e669ac32a6dd5e1b2cb63333d8b004f9696447aee2d422ce63763",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "64801d458163f9753c4e5394c385aa9c7e2913254a67511f127b46b4cef48989",
+        "map": "106355ac2b90295f323408b5e70fd48c54ff80e0be15c661ba3afbe3085f5998",
+        "diagnostics.rng.sync": "8994c8d1c54d84bd2a8a31861068c22ddaba41a8d9ce0f6e1c498734f39e06f8",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "ed850b6a605c69289ba6b0eabde5173d63d9e1cd63c6b555d377de6c199b880e",
+        "diagnostics.city_health": "cbc51ced96ecc21b70562f81dbaab24366152112d2681247a8b2809c6ec3ef7b"
+      }
+    },
+    "91": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 91,
+      "paths": {
+        "turn": "1da51b8d8ff98f6a48f80ae79fe3ca6c26e1abb7b7d125259255d6d2b875ea08",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "281061c29ddf52fb170ccbf6bb824773b14a584e87430c75cd41662ea36612e5",
+        "map": "3f936a265113d64b255c390a54e8d9f1eb0f558751f0653d20c5662d0f83b160",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "0ed088198682198acae53a630d0e100baea8200e9ac7ff265befbc4eb42d613c",
+        "diagnostics.city_health": "05407d28e25092cfabb307dd27b3fbe9c19b647db7531a78a4632a062407f9a6"
+      }
+    },
+    "92": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 92,
+      "paths": {
+        "turn": "8241649609f88ccd2a0a5b233a07a538ec313ff6adf695aa44a969dbca39f67d",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "a1b1fa53c4d0a5a4034f5dd1b2a68b0a8b525f570a00164438edc6298112a7d1",
+        "map": "f48ee8341775ee26f829df8ed90052775a8327789e4235c51b7df05f8d2ac8c1",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "15ce17a24d257e5ec67281b1cec15b6274d9700165c438a98c679bc048917ea9",
+        "diagnostics.city_health": "eada73320d8e515bf95e33b6760f662693ae55381b9341ac07516d619d963607"
+      }
+    },
+    "93": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 93,
+      "paths": {
+        "turn": "6e4001871c0cf27c7634ef1dc478408f642410fd3a444e2a88e301f5c4a35a4d",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "8a882b337c03f5c85126475ca88651bb78cb9e33f55c4857fa0d7e0694f447e7",
+        "map": "65ce08e22c1f3d0236a5075a3e2e238f315b3f56ba32f2d8fb4b012de49f2946",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "3f7754826d0ad488c9c7d5db1b045cdb78f1fd7afaea48b0ed73595d6d2ba03e",
+        "diagnostics.city_health": "1d017e2a76d7f94d9447ee5b8a2cbc78539b921cb4cac6046c4153ed3d964f10"
+      }
+    },
+    "94": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 94,
+      "paths": {
+        "turn": "e3d6c4d4599e00882384ca981ee287ed961fa5f3828e2adb5e9ea890ab0d0525",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "17c639fcc120e9f3f901208e21c07cc873958076bdb465bd0b2966d9a9044f25",
+        "map": "f206bdb8d846fe2d7663ce3f8f3a63495ee1d8679dc28fc3dd02d79711801543",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "baeafc7b404115751da2e7808eca410bd949a1d4ef1737a1a07fd7f78876cf14",
+        "diagnostics.city_health": "a49f112618feeeea7f58b235aef6a0584499d2b2dcdb0412458f9c6d2146c766"
+      }
+    },
+    "95": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 95,
+      "paths": {
+        "turn": "ad48ff99415b2f007dc35b7eb553fd1eb35ebfa2f2f308acd9488eeb86f71fa8",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "8295838c98a5bb02bcfe47b51f286038445064851aa4d5d69de03f7e8c325fdd",
+        "map": "9c43f188cdaa4b28253c2c28c8dbd1cf299bd178bcb75dbff77cb449c6275e12",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "0d3e0116a0cb63adda2f9142fd41ee83347a51c77d34d64767e0c7fc6e94b7c3",
+        "diagnostics.city_health": "48d124ca7ffbbadaca69647610f2b7dae7c98b338a73ea22756575ba589be1bb"
+      }
+    },
+    "96": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 96,
+      "paths": {
+        "turn": "7b1a278f5abe8e9da907fc9c29dfd432d60dc76e17b0fabab659d2a508bc65c4",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "fd290374594394e37dc786ced45051f03601b79f4006223fc7b10accb015e0d8",
+        "map": "5f27fb6f5f2762e5e8ab4956214c8407692d2e75cea674909d87c26ebd76ea96",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "35835c17e2d805bc9ac0297c2018f8fc808e1124d3327c6f73f83f85e61c85e0",
+        "diagnostics.city_health": "506e5c2c36d5b1d510399f4173afe3d443b1e8f5db8062c58e4ffa0f23f55818"
+      }
+    },
+    "97": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 97,
+      "paths": {
+        "turn": "d6d824abba4afde81129c71dea75b8100e96338da5f416d2f69088f1960cb091",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "9ec25661e08ebf943ace1f8e8930549c934d631470bce641d3549206eb4436fa",
+        "map": "0eb0596893ad350eb6ad01d6c236492448f112061303520cb717b5930185be38",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "986860b5cf4c901ee20b2f3293ea5345bf9aea628449387338644f7d513ac34e",
+        "diagnostics.city_health": "eac5ce566081d509f68708aa6db84ec90d3a0cecf6475117e2c69c18cfe1d741"
+      }
+    },
+    "98": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 98,
+      "paths": {
+        "turn": "29db0c6782dbd5000559ef4d9e953e300e2b479eed26d887ef3f92b921c06a67",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "e30d1432dba709a86a82b042156264dc1322d340a112468eb0ac1794bcae3889",
+        "map": "ece557c59aabb971516979e11398524cad6cd23a2c364ca08906d13820879180",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "6579df0376cc19605cab3b16f70b07b8a9eb5f95a58c5b00fd81563f44d89519",
+        "diagnostics.city_health": "e424de591db4d83d5698a9cfa924f1c034db1c3e5c0a140e6266bc621a86d253"
+      }
+    },
+    "99": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 99,
+      "paths": {
+        "turn": "8c1f1046219ddd216a023f792356ddf127fce372a72ec9b4cdac989ee5b0b455",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "8f5980b36bf55ea04fddbcd73aa9fb2638c3c69a78f6fa7fc164612733ece3b9",
+        "map": "befb70b873b8fbbe5a1667730c6b4c74ad3bf66e0ac1c83b92d2dccd536c9ac7",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "31fb5f134056a28d38ec24518b7fa603b6ec4fa8e446d5c9918fb9c661ae9484",
+        "diagnostics.city_health": "4c2a971db92451f15e680a08c5f2ae381ced74159d747da08323cbc980b0f7b5"
+      }
+    },
+    "100": {
+      "rng": {
+        "seed": "366042009527313456",
+        "call_count": 4,
+        "reset_count": 1
+      },
+      "turn": 100,
+      "paths": {
+        "turn": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "f1f1316a5eaab832f00ee4d320a386427997e9aad26de4127f0b76375fceebbe",
+        "map": "8346456cbd1f10f5309b17d36f3e374ae2d50967ea0d7fdd89a90decaf3d6924",
+        "diagnostics.rng.sync": "266f7a4132b6f56b23463cc3b36f20e142e93c44e4fa2f5b05144192275f9ecd",
+        "diagnostics.economy": "67cdc683c26c814ae7398449c9b7b06f997ae03adc5dd48c664fb01949e3c643",
+        "diagnostics.work": "f5cff4ee9ca446b23cc4be27128a4470161871c854ac9bc8687a071a88d59f0b",
+        "diagnostics.combat.events": "8499ec0255d0f33e56d2f9398e2ff9ef9e3f837ab882d7dc55e702877f558e77",
+        "diagnostics.city_health": "edb43b6173d46d1ec63846af544c300e19946b1c04a1367740b72608bb8129f5"
+      }
+    }
+  },
+  "unobserved": "Full state and RNG streams outside the nine PATHS; teardown fails.",
+  "successor_profile": "r4_big_43_ai_treasury.profile.json"
+}

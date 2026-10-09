@@ -57,6 +57,8 @@ def make(run_dir, exp, reviewed_by):
                       run_dir=os.path.abspath(run_dir), git=manifest['git'], host_sha256=manifest['host']['sha256'],
                       dll_sha256=manifest['inputs']['dll']['sha256'], db_sha256=manifest['inputs']['db']['source']['sha256'],
                       fixture_sha256=exp['fixture']['sha256'])
+    if 'mods_sha256' in exp['environment']:
+        provenance['mods_sha256'] = manifest['inputs']['mods']['source']['sha256']
     return dict(provenance=provenance, paths=list(PATHS), checkpoints=checkpoints, journals=journals)
 
 
@@ -77,7 +79,8 @@ def read(experiment):
 def check(run_dir, exp, pins):
     """Problems (first difference per checkpoint/journal); empty means the run matches the pinned run."""
     problems = []
-    for key in ('dll_sha256', 'db_sha256', 'fixture_sha256'):
+    for key in ('dll_sha256', 'db_sha256', 'fixture_sha256', *(
+            ['mods_sha256'] if 'mods_sha256' in exp['environment'] or 'mods_sha256' in pins['provenance'] else [])):
         pinned, declared = pins['provenance'].get(key), (exp['environment'] if key != 'fixture_sha256' else exp['fixture']).get(key.replace('fixture_', ''))
         if pinned != declared:
             problems.append(f'pins {key} {pinned} differs from experiment {declared}')

@@ -1,5 +1,119 @@
 # Headless host: run contract
 
+## R4 Huge AI batch profile
+
+`python host/build_x64.py --vp host/work/r4/vp43 --major-civs 43`
+builds `host/out/x64-43/`, with the official `MOD_GLOBAL_MAX_MAJOR_CIVS=43` on host and DLL.
+`--major-civs 22` omits that define and isolates its objects/output in `x64-22/`.
+Omitting the option preserves the pre-existing `x64/` recipe (which already defined 43).
+The reference 22-civ source and all prior profiles are unchanged. The define changes major/minor
+array lengths (including serialized diplomacy arrays): mandate category 2, no cross-variant save promise.
+The measured R4 VP profile is isolated base `91fe5e6` plus the tracked patches listed below.
+Iteration 2 reconstructs that profile under `host/work/r4/vp43`, from `91fe5e6` and the tracked patches,
+separate from the shared tree used by R5. The pre-repair controls retain all 173 iteration-1 VP objects;
+the treasury repair below recompiles only `CvTreasury.cpp`, retaining the other 172 objects.
+Do not build the R4 variant from the current shared HEAD or revert another task's tree.
+
+`host/fixtures/gen_big_map.py --db <assembled-VP-copy>` generates `big_43.lua` (seed 430020).
+The fixture declares 43 DB civilization/leader pairs, 20 DB minor types and 63 distinct land starts;
+it contains a 128x80 cylindrical map with terrain, features and resources. It does not generate rivers,
+natural wonders or load gameplay mod Lua. The ordinary VP database rules, Prince difficulty, Ancient era
+and Standard speed apply. This is a controlled stress fixture, not the original random-map generator.
+
+`--profile big-43 --command none --turns 100 --map <fixture>` uses all 43 `SS_COMPUTER` major slots.
+Player 0 is the active perspective and is also AI. VP's `SetAIAutoPlay` requires a spare major slot,
+so the controller advances ordinary `ICvGame1::Update` frames; it never supplies research, production,
+movement, policies, or a fake human's choices. The controller's `ai_batch/end_turn` journal records
+this request to advance a round, not a player `CONTROL_ENDTURN` command.
+Creation verifies 43 AI majors, 20 minors, barbarians and the Huge dimensions. Every completed round
+requires real `PublishPlayerTurnStatus(TURN_END)` evidence for each still-living participant. This
+captures an AI that starts and finishes inside one frame. An incomplete round fails after 1800 seconds.
+
+`stand/run_big_game.py` reuses stand input copying, provenance and judging. `--turn-ack stdio` pauses
+the batch after every checkpoint until the sampler writes `continue`; EOF/invalid acknowledgments fail.
+Win32 `GetProcessMemoryInfo` supplies working set, private bytes and OS commit/working-set peaks;
+the x86 comparison also scans `VirtualQueryEx` for the largest free region. One-second samples cover
+initialization and incomplete turns. Host `simulation_s` is elapsed wall time inside the round, including
+journal overhead; `turn_wall_s` additionally includes checkpoint/sampler work. Startup has its own sample.
+Peaks are the largest *observed* counters; an abrupt exit can occur after the last live sample.
+The runner never kills a process; the existing named x86 mutex/process guard serializes x86 runs.
+In the x86 `big-43` profile, an unsupported callback writes the failed result and exits 78 immediately,
+without returning a generated default or attempting teardown from a partially advanced round. This
+contains the observed secondary teardown heap error; it does not establish that error's underlying cause.
+
+R4 selects `CIV5_R1_JOURNAL_SUMMARY=2`: all argumentless calls can be grouped into counts and ordered
+FNV fingerprints; arguments/refusals stay individual. Existing mode 1/full behavior is preserved.
+`unit_embark.jsonl` records the real DLL embark callback after checking `ICvUnit1::IsEmbarked` against
+its argument, without mutating units. `era_changed.jsonl` likewise verifies the player's current era.
+`minor_protection.jsonl` records the real `ResponsePledgeMinorProtection` dispatch and its before/after
+state; no diplomacy state is assigned by the host. `turn_status.jsonl` records the real per-player status callbacks.
+The reached localization row `TXT_KEY_NOTIFICATION_MINOR_LOST_FRIENDS_GENERIC` has SQL NULL Text.
+The original x86 library returns an empty String for it, while a missing key returns the key itself.
+The x64 adapter implements that measured distinction; `localization_probe ... null_text` checks the
+reached row, synthetic NULL, empty and missing values, including argument pushes (category 2).
+`--mods <json>` supplies the activated registry explicitly on either architecture. The JSON has exactly
+`{"version":1,"mods":[{"id":"hyphenated-guid","version":1,"name":"Name"}],"dlc":["hyphenated-guid"]}`.
+GUID comparisons ignore hex case; duplicate GUIDs/keys, unknown fields, invalid GUIDs, nonpositive versions,
+more than 256 entries per list and files over 1 MiB are refused. Mod names support JSON string escapes.
+`IsModActivated` queries only `mods`; DLC membership is separate. Each answer is recorded in
+`mod_queries.jsonl`. Without the option, the reached query still records its GUID and aborts; no empty
+registry is inferred. An explicit empty `mods` list is a declared input. The stand copies and hashes the
+registry alongside the DB and fixture. Fixed experiments also require `environment.mods_sha256`;
+their pins retain and check that identity. V1 saves bind its SHA256 in the `mods` identity and reject a
+different or omitted registry on load. `r4_mods.json` and `r4-mod-registry.json` record the measured R4
+input and its derivation from the owner's cache, installed manifests, repository inventory and DB DLC rows.
+
+The `big-43` profile also accepts `--mode load --save <v1>` on x64. `--turns 5` advances five more rounds
+from the saved turn; turn samples use the actual restored turn. Creation requires all 63 nonbarbarian
+players alive; load permits legal eliminations but still requires AI majors and Huge dimensions.
+The v1 writer accepts a completed all-AI round only after the batch verifies every required `TURN_END`
+and acknowledges its checkpoint. Exactly one living AI must be turn-active for the next round, with
+no living human. Native player serialization preserves that actual turn-active state. The human
+checkpoint guard is unchanged. Continued saves use `continued.c5rt`, preserving the copied input.
+For its native v1 reload, the R4 runner explicitly selects the existing `--post-load water` path:
+water-first cache restoration preserves the measured turn-100 map block and water flags. The default
+original-client landmass rebuild changes 208 cached plot observations in this fixture. Water-only
+restoration does not resolve the separately observed turn-101 AI continuation divergence; execution
+and deterministic continuation remain separate results. Original `.Civ5Save` import defaults are unchanged.
+
+`CvUnit::DoUpgradeTo` can request selection of an upgraded unit belonging to active AI player 0.
+The host supports that reached replacement selection (`clear=true`, `toggle=false`, `sound=false`):
+it stores owner/ID, resolves fresh ICv wrappers, and exposes consistent selected/head/length/plot reads.
+Removal and clearing update the same state; visual deselection is journaled before the engine's logical
+removal. `selection.jsonl` records transitions; each replacement checks real DLL `IsSelected` readback.
+Other selection modes still refuse. The visibility flag set by `CvPlot::setRevealed` and read for camera
+cycle timing by `CvUnitMission` is stored exactly as supplied. Selection is client state, not a player command.
+`GameplayMinimapUnitSelect` records the presentation event after verifying its coordinates against the
+selected DLL unit. It does not move the unit or draw the original client's minimap.
+AI gold-tribute requests dispatch `ICvNetMessageHandler2::ResponseMinorCivBullyGold` with the supplied
+arguments. `minor_bully_gold.jsonl` records eligibility and before/after treasury; an eligible request
+must produce a real increase. VP applies tribute scaling, yields and diplomatic consequences.
+`GameplayWallCreated` records the actual city and its building defense when VP refreshes wall graphics,
+including removal. `AddUnitMessage` records unit/player/text and display metadata in `unit_messages.jsonl`,
+returning the durable message's assigned ID. Core callers discard that handle; parent-event links remain
+unsupported. These headless presentation records do not mutate buildings, units or treasury.
+`GameplayCityCaptured` records the old city after `PreKill`, before the DLL deletes/replaces it; it does
+not assign ownership. The reached `plural 1?is; 2?are;` localization form matches eleven original x86
+library controls, including the Venice/Brussels ally-loss notification; other unmeasured transforms refuse.
+The uppercase article grammar likewise matches eleven original-library controls, including the reached
+Worker/Askia capture notification (`r4-localization-article.json`).
+
+R4-07 is a confirmed category-3 VP defect on the fresh turn-zero path: city-founding instant gold
+reaches `CvTreasury::ChangeGoldTimes100` with an empty history vector, and its `back()` writes before
+the allocation. A hardware breakpoint measured turn 0, an empty range and the out-of-bounds destination;
+later teardown fails inside that vector's destruction. `vp_x64.patch` guards both positive-income and
+negative-upkeep history writers with `empty()`, initializing the first entry without changing treasury
+balances. This changes previously missing turn-zero income history used by `AverageIncome100`, so
+gameplay equality to the official unpatched x86 DLL is measured, not presumed. Legacy pins remain
+unchanged; any changed expectations belong to a separate repaired rules profile. Exact DLL hashes bind
+v1 saves to the appropriate rules. The official x86 teardown cause has not been independently traced.
+
+The legacy x86 `--command move --turns 1` boundary now calls the same `UpdateTestEndTurn` readiness
+refresh as the action path and x64. Pre-R4 `01ae171` reproduces its stale `blocking_type=-1`; the actual
+next-turn block is 3. Both official and exact historical pinned DLL controls pass unchanged pins after
+the refresh. `playAITurn`/`TURN_END` did not cause this legacy-path defect.
+The separate R4 profile pins RNG/turn values and SHA256 of each of the nine semantic PATHS at every
+completed boundary; this establishes repeated-process regression, not original-client equivalence.
 R5 iteration-2 qualification is recorded in [REPORT.md](REPORT.md) and
 [r5-loaded-play.json](../stand/evidence/r5-loaded-play.json). Loaded v2/save/reload and the new
 actions have real x64 evidence; this is not whole-game acceptance. Unchanged B1 reaches the Austria

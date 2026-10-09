@@ -1,3 +1,145 @@
+# R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
+
+Two fresh x64 processes reached 100/105 turns; official x86 reached 105. Nine-PATH fresh-process comparison: PASS at 101 checkpoints (0–100). x64 B/x86: PASS at 106 checkpoints (0–105).
+The x86 process crashed in teardown with **0xc0000374** after its complete turn-105 checkpoint; it is not a process PASS.
+Turn 105 was the selected test endpoint, not a measured engine turn ceiling. The pre-repair x64 controls also crash during teardown;
+the repaired x64 process verdicts and the separately preserved legacy comparisons are explicit in the evidence.
+Huge 128×80, 43 AI majors, 20 city-states and barbarians; seed 430020.
+Long-game save: execution **PASS**, restored nine-PATH comparison **FAIL**;
+continuation reaches turn 105. Host diagnostic histories are absent immediately after load;
+actual player/map state also diverges from uninterrupted play at turn 101. Water-only restoration fixes the initial
+map cache but does not fix that AI divergence. Two independent reloads match all nine paths at 100–105:
+**PASS**, a repeatable result that still differs from uninterrupted play.
+The x86 ceiling-removal claim remains **NOT ESTABLISHED**: x86 did not exhaust its address space.
+
+Additional load controls and hardware traces are in [r4-reload-lifecycle.json](../stand/evidence/r4-reload-lifecycle.json)
+and [r4-reload-danger.json](../stand/evidence/r4-reload-danger.json). They use separate experimental builds and new saves;
+the final three runs and profiles below retain the accepted repaired build. Full nine-PATH comparisons remain explicit.
+`LaterInit` alone does not fix the turn-101 divergence. Preserving the actual danger-cache build turn and dirty flag
+removes player/map differences through 104, but at 105 player 10 has 8 gold uninterrupted versus 7 after reload.
+That diagnostic format remains unpromoted; the remaining gold difference and lost host histories keep save/reload unqualified.
+
+Evidence: [r4-big-game.json](../stand/evidence/r4-big-game.json),
+[repaired profile](../stand/scenarios/r4_big_43_ai_treasury.profile.json),
+[legacy profile, existing pins preserved](../stand/scenarios/r4_big_43_ai.profile.json),
+[registry derivation](../stand/evidence/r4-mod-registry.json),
+[R4-09 controls](../stand/evidence/r4-tiny-regression.json).
+Branch `codex/R4`, iteration-1 HEAD `8bed480`; implementation commits `e71d6bf`, `cfe8c42`, `1b70e92`, `aedc063`, `593998e`, `a305821`, `361a7ab`.
+Final evidence commit is recorded in the owner's `host/work/pipeline/R4/impl-status.md`.
+
+| Run | Turns | Sampled peak working set, MiB | Peak private, MiB | OS commit peak, MiB |
+|---|---:|---:|---:|---:|
+| x64 A | 100 | 447.58 | 445.30 | 445.30 |
+| x64 B | 105 | 370.70 | 366.43 | 392.69 |
+| x86 official 43 | 105 | 332.21 | 322.78 | 349.36 |
+
+x64 A's peak includes creating the native save after turn 100; x64 B does not write a save.
+
+Seconds per turn: **total / engine round / boundary**. Boundary includes snapshots, semantic hashing and sampling;
+engine round includes host callbacks and x64 adapter journaling. Startup is separate. OS working-set peaks are also in JSON.
+The two final x64 processes ran concurrently; these three long-run tables are not the isolated speed experiment below.
+
+| Run | Turn 1 | Turn 50 | Turn 100 |
+|---|---:|---:|---:|
+| x64 A | 17.363 / 9.953 / 7.410 | 16.970 / 8.500 / 8.470 | 24.463 / 17.235 / 7.228 |
+| x64 B | 17.232 / 9.860 / 7.372 | 16.281 / 8.750 / 7.531 | 24.391 / 16.938 / 7.453 |
+| x86 official 43 | 3.621 / 3.156 / 0.465 | 1.947 / 1.453 / 0.494 | 3.686 / 3.109 / 0.577 |
+
+x86 last measured largest free region: 1050.75 MiB;
+last free address bytes: 1601.71 MiB.
+This is the non-LAA headless host, excluding the original game's 3D/UI allocation load.
+
+## Speed and build identity
+
+Separate sequential ten-turn windows (41-50) from fresh 50-turn processes, with no other R4 build/test/engine process running: **PASS**.
+Other tasks were allowed; inventories, per-turn machine CPU and process CPU are retained in evidence.
+The measured window covers turns 41–50. Process inventories span the entire fresh 50-turn process;
+the CPU percentages in the table cover only the selected ten turns.
+
+| Architecture | Mean engine-round seconds | Mean boundary seconds | Mean total seconds | Machine CPU range | Process exit |
+|---|---:|---:|---:|---:|---:|
+| x86 | 1.352 | 0.484 | 1.836 | 14.1–16.9% | 0xc0000374 |
+| x64 | 4.461 | 4.035 | 8.496 | 15.2–20.9% | 0x0 |
+
+No optimization or linker flags changed. x64 uses `/O1 /Ob2 /MD /Zi`, `NDEBUG`, no `/RTC`,
+`_SECURE_SCL=0` and `_HAS_ITERATOR_DEBUGGING=0`; link `/DEBUG /OPT:REF /OPT:ICF /INCREMENTAL:NO`.
+x86 host uses `/Od /Oy- /MD /Zi`, `NDEBUG`, no `/RTC`; the shared PCH disables both iterator checks.
+Its link uses `/DEBUG /FORCE:MULTIPLE`, with no explicit REF/ICF switch. The shipped official x86 DLL has no exact
+build manifest; its source Release recipe says `/Ox /Ob2 /MD /GS /Zi` plus REF/ICF. This is recipe evidence only.
+Each checkpoint also performs full DLL serialization for `state_hash`, then the diagnostic projection and Python hashing.
+The x64 FireWorks/DB/Lua adapters journal calls; the original x86 closed libraries do not have equivalent instrumentation.
+The measured boundary split includes this overhead, but does not isolate each adapter individually.
+The x64 total is 4.63 times the x86 total; boundary work accounts for about 53% of the measured gap.
+The measured difference cannot be attributed to pointer width alone.
+
+## Inputs, source and saves
+
+The explicit `--mods` input lists eight activated mods and 13 DLC IDs. It is copied and hashed in each run and bound
+to v1 save identity. Missing input preserves the refusal; membership is never guessed. Activation-cache rows match
+installed `.modinfo` GUID/version pairs and repository inventory. All 1,222 gameplay table schemas and row sets match
+the owner cache and pinned DB, despite different physical file hashes. Full derivation and hashes are linked above.
+
+The 43-civ variant uses the isolated `host/work/r4/vp43` source copy at base `91fe5e6` plus tracked patches.
+It does not incorporate R5 changes from the shared tree. The pre-repair controls retain all 173 iteration-1 VP objects.
+The confirmed treasury underflow fix recompiles only `CvTreasury.cpp`; the other 172 objects are unchanged.
+Its compilation uses the same optimization/CRT/debug/iterator flags and the isolated headers, without the old shared-tree PCH.
+The exact command and patch reconstruction check are recorded in the treasury evidence.
+The 43-major define changes serialized arrays (category 2); no 22/43 save compatibility is claimed.
+The fixture remains 55,416 bytes and unchanged. It uses standard VP DB rules but no gameplay mod Lua,
+rivers, natural wonders or original random-map generator.
+
+## Reached unsupported paths and root causes
+
+- **R4-01**, `engine.GameplayUnitEmbark`, category 2, **IMPLEMENTED**: Headless event records the already-applied DLL state; ICvUnit1::IsEmbarked must equal the callback. No unit state is assigned.
+- **R4-02**, `R4 AI IsTurnActive polling guard`, category 1, **FIXED**: An AI may begin/end inside one Update. Replaced polling with real TURN_END callbacks for all still-alive participants; no guard disabled.
+- **R4-03**, `engine.sendMinorPledgeProtection`, category 2, **IMPLEMENTED**: Dispatches the real DLL network handler, checks actual before/after IsProtectedByMajor, records a durable event.
+- **R4-04**, `engine.GameplayEraChanged`, category 2, **IMPLEMENTED_MEASURED**: Validates ICvPlayer1::GetCurrentEra and journals the transition; no era assignment.
+- **R4-05**, `Localization::Lookup.null_text`, category 2, **IMPLEMENTED_MEASURED**: SQL NULL Text becomes an empty String, matching the real x86 library; missing key still returns the key.
+- **R4-06**, `engine.IsModActivated`, category 2, **IMPLEMENTED_INPUT**: Explicit --mods registry from copied activation cache + installed manifests + exact logical DB match; no-option refusal retained; file hash bound to run and save identities.
+- **R4-07**, `official x86 teardown heap corruption`, category 5, **UNRESOLVED_X86_INSTRUCTION**: Keep official x86 unmodified and report its full process result as CRASH. x64 is fixed under R4-20; no teardown bypass or success conversion.
+- **R4-08**, `MOD_GLOBAL_MAX_MAJOR_CIVS=43`, category 2, **DECLARED_VARIANT**: Changes serialized layout; separate build/profile; no cross-22/43 save compatibility promised.
+- **R4-09**, `x86 legacy tiny-map blocking_type`, category 1, **FIXED_MEASURED**: Pre-01ae171 reproduces -1 vs 3; missing x86 UpdateTestEndTurn refresh, unrelated to R4 AI TURN_END. Both official and exact historical pinned DLL controls pass unchanged after fix.
+- **R4-10**, `ui.selectUnit`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Bounded replacement selection owner/ID state with DLL readback and durable journal; other modes refuse. Three selection records agree between final x64 and official x86; no original-client UI equivalence claim.
+- **R4-11**, `ui.SetSelectedUnitRevealingNewPlots / IsSelectedUnitRevealingNewPlots`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Store and return the real supplied visibility flag; no substituted false.
+- **R4-12**, `engine.GameplayMinimapUnitSelect`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Validate the selected DLL unit and exact x/y, then append minimap_selection.jsonl; no unit state assignment. Original minimap rendering remains outside headless scope.
+- **R4-13**, `engine.sendMinorBullyGold`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Dispatch actual DLL response with original arguments; query eligibility and validate resulting treasury increase for eligible requests; persist before/after event. No gold or diplomacy state assigned by host.
+- **R4-14**, `engine.GameplayWallCreated`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Record actual plot city and GetBuildingDefense after the DLL changes a wall or requests graphics setup. This event can also mean wall removal; no false guarantee of a positive wall count. No building state assigned.
+- **R4-15**, `ui.AddUnitMessage`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Persist original unit/player/text and display metadata as a headless notification with a monotonically assigned durable message ID. Parent event 0 only; unsupported arguments still refuse. No unit or economic state assigned.
+- **R4-16**, `engine.GameplayCityCaptured`, category 2, **IMPLEMENTED_MEASURED_THROUGH_105**: Record the actual old city owner/ID/coordinates and requested new owner as a pre-deletion presentation event. Do not assign owner or claim replacement already occurred. Later nine-PATH checkpoints verify actual resulting cities.
+- **R4-17**, `Localization::String::toUTF8.plural is/are`, category 2, **IMPLEMENTED_MEASURED**: Bounded exact plural 1?is; 2?are; form; verify ten argument controls plus actual Venice/Brussels notification against original x86 localization library. Other unmeasured transforms still refuse.
+- **R4-18**, `Localization::String::toUTF8 uppercase article`, category 2, **IMPLEMENTED_MEASURED**: Support the exact measured uppercase gender/article grammar using real argument metadata. Eleven original x86 localization and x64 controls match, including Worker captured by Askia. Other transforms still refuse.
+- **R4-19**, `v1 save completed all-AI boundary`, category 1, **SAVE_LOAD_EXECUTION_PASS_DETERMINISM_FAIL**: Accept only the caller-certified completed TURN_END round with exactly one alive AI turn-active and no alive humans. Native serialization retains actual active AI player; no state assigned. Human checkpoint guard unchanged. Save100 and both load-to105 processes exit 0; a continued turn105 save has the source save hash as parent. Wrong or omitted registry is rejected. Immediate host histories and later actual gameplay differences remain under R4-21/R4-23.
+- **R4-20**, `CvTreasury turn-zero empty history back()`, category 3, **FIXED_NATIVE_100_105_REGRESSION_PASS**: Both positive-income and negative-upkeep writers initialize an empty history before back(). Native hardware breakpoint proves turn 0 / empty range / write at begin-4. Fixed short control and final 100/105 processes exit 0. All nine paths match between fresh processes and official x86 through 100; the original 58-checkpoint prefix is unchanged. One VP source recompiled with unchanged optimization flags; repaired rules/profile declared separately.
+- **R4-21**, `v1 long-game deterministic continuation`, category 5, **UNRESOLVED_CONTINUATION_DIFFERENCE**: Report successful load/advance separately from raw nine-PATH differences. Preserve all comparison paths and legacy pins; do not assign reference state or repin. Further cache/lifecycle investigation remains open.
+- **R4-22**, `R4 native v1 map cache restoration`, category 2, **MEASURED_WATER_ONLY_RESTORE**: The R4 runner explicitly selects existing --post-load water for native saves. It restores all water flags and exact serialized map hash at turn 100; default landmass rebuild changes 208 plot observations. Original Civ5Save defaults remain unchanged. It does not fix R4-21.
+- **R4-23**, `host combat/city-damage diagnostic history after load`, category 2, **NOT_SERIALIZED_IN_V1**: These vectors are process-local callback history in the host and are absent from native DLL save serialization. Immediate raw nine-PATH comparison reports their missing old events, separately from actual state and later AI divergence. No paths are excluded or normalized in the required comparisons.
+- **R4-24**, `ICvPlayer::LaterInit / ui.IsLoadedGame`, category 2, **DIAGNOSTIC_ONLY_DOES_NOT_FIX_CONTINUATION**: A separate host derives IsLoadedGame from actual load mode and calls every real player LaterInit after water restoration. Fresh 0..100 matches the final baseline, and load reaches 105, but the same first archer divergence remains at 101. No production host change was promoted.
+- **R4-25**, `serialized danger-cache build turn and dirty state`, category 2, **DIAGNOSTIC_ONLY_CONTINUATION_STILL_DIFFERS**: A separate native-format variant serializes the actual cache build turn and dirty flag, then restores those saved values after rebuilding cache contents. No reference state is assigned. It uses its own fresh save with exact identity checks. Fresh comparison: PASS; reload execution: PASS; full nine-PATH continuation: FAIL. Players/map match through 104, and map through 105; at 105 player 10 gold is 8 versus 7. The variant is not promoted and is incompatible with the original native payload layout.
+
+R4-09 was isolated before accepting the long-game results: pristine pre-R4 `01ae171` reproduces the legacy x86
+`blocking_type=-1` versus historical pin 3. The action path already refreshed `UpdateTestEndTurn`; the legacy
+post-turn refresh was x64-only. Applying that existing DLL refresh to x86 fixes the unchanged pins.
+Both official and exact historical pinned DLL controls pass. R4-02 AI `TURN_END` handling was not involved.
+
+## Validation and remaining limits
+
+Native registry parser checks and focused runner/provenance/fixture tests pass; the opt-in native journal test
+was not rerun in iteration 2. Tiny-map controls compare unchanged historical pins; no pin was re-pinned.
+The focused Python result is six PASS and one SKIP, with native registry tests reported separately.
+Long runs retain every checkpoint and callback journal, including refusals from earlier attempts.
+Save execution, immediate restore equality and comparison with uninterrupted continuation are separate results.
+No original-client UI/rendering equivalence or full unobserved engine-state equality is claimed.
+The final x86 process completed 105 rounds and a final snapshot, then failed in teardown with 0xc0000374 despite no unsupported calls. The official x86 corrupting instruction remains untraced. On x64, a hardware breakpoint proved a turn-zero
+city-founding instant yield wrote before an empty treasury-history vector. The category-3 guard initializes
+that history; both fresh repaired runs pass full teardown. Existing pins are preserved in the legacy profile,
+and the repaired rules have their own profile. No optimization flags changed.
+
+No game was launched; x86 used the named mutex and forbidden-process checks. No engine was killed and no run/build artifacts were deleted.
+`host/work/r4/cleanup.json` retains exactly the two final x64 names and final x86 name, with nested reload controls;
+all other R4 run names are candidates for owner cleanup. No downloads, push, merge or reference `.env` access.
+Combined source/contract/Ponytail self-review completed; this is not independent acceptance.
+
+# H1 — PARTIAL (2026-10-09)
 # B3 harness — DONE, fake-server qualification (2026-10-09, codex/B3 from 6f9afa4)
 
 All seven approved harness items are implemented in separate local commits: static system-block

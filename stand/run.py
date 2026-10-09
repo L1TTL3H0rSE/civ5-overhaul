@@ -145,7 +145,8 @@ def read_experiment(path):
     if fixture['kind'] != ('save' if exp['mode'] == 'load' else 'map') or not isinstance(fixture['path'], str) or not fixture['path']:
         raise Refused('fixture kind must match mode and path must be nonempty')
     exact_keys(exp['environment'], 'dll_sha256 db_sha256' +
-               (' text_sha256' if isinstance(exp['environment'], dict) and 'text_sha256' in exp['environment'] else ''), 'environment')
+               ''.join(' '+key for key in ('text_sha256', 'mods_sha256')
+                       if isinstance(exp['environment'], dict) and key in exp['environment']), 'environment')
     for label, digest in [('fixture.sha256', fixture['sha256']), *exp['environment'].items()]:
         if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
             raise Refused(f'{label}: full lowercase SHA256 required')
@@ -941,6 +942,11 @@ def prepare_experiment(a):
     inputs = [(kind, path, exp['fixture']['sha256']), ('dll', a.dll, exp['environment']['dll_sha256']), ('db', a.db_source, exp['environment']['db_sha256'])]
     if 'text_sha256' in exp['environment']:
         inputs.append(('text', a.text_source, exp['environment']['text_sha256']))
+    mods = getattr(a, 'mods', None)
+    if bool(mods) != ('mods_sha256' in exp['environment']):
+        raise Refused('--mods and experiment environment.mods_sha256 must be supplied together')
+    if mods:
+        inputs.append(('mods', mods, exp['environment']['mods_sha256']))
     for label, path, expected in inputs:
         if not os.path.isfile(path) or sha256(path) != expected:
             raise Refused(f'{label}: input SHA256 does not match experiment ({expected})')
@@ -1162,8 +1168,8 @@ def prepare_run(a, n, stamp, git, defines, *, interactive=False):
     inputs['game'] = {n: file_info(os.path.join(a.game, n)) for n in         # the game's own libraries the host loads (read-only, for the record)
                       ('CvGameDatabaseWin32Final Release.dll', 'CvLocalizationWin32Final Release.dll', 'lua51_Win32.dll', 'zlib1.dll', os.path.join('Locale', 'icudt44l.dat'))}
     cmd += ['--game', a.game]
-    for key in ('save', 'map'):
-        src = getattr(a, key)
+    for key in ('save', 'map', 'mods'):
+        src = getattr(a, key, None)
         if src is None:
             continue
         src = os.path.abspath(src)
@@ -1481,6 +1487,7 @@ def parse(argv):
     p.add_argument('--timeout', type=float, default=120, help='seconds per run (default 120)')
     p.add_argument('--save')
     p.add_argument('--map')
+    p.add_argument('--mods', help='explicit activated-mod/DLC registry JSON; copied and hashed in run provenance')
     p.add_argument('--turns', type=int)
     p.add_argument('--seed', type=int)
     p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "mods": [
+    {
+      "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+      "version": 1,
+      "name": "(3a) VP - EUI Compatibility Files"
+    },
+    {
+      "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1,
+      "name": "(4a) Squads for VP"
+    },
+    {
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "name": "Gedemon's YnAEMP"
+    },
+    {
+      "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+      "version": 1,
+      "name": "(3b) 43 Civs Community Patch"
+    },
+    {
+      "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "name": "(2) Vox Populi"
+    },
+    {
+      "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22,
+      "name": "InfoAddict"
+    },
+    {
+      "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "name": "(1) Community Patch"
+    },
+    {
+      "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1,
+      "name": "(5) Modpack Maker for VP"
+    }
+  ],
+  "dlc": [
+    "0e3751a1-f840-4e1b-9706-519bf484e59d",
+    "112c22b2-5308-42b6-b734-171ccab3037b",
+    "293c1ee3-1176-44f6-ac1f-59663826de74",
+    "4255f5f7-d3ab-4e55-acee-4670082040ed",
+    "46eaeffc-7b1d-443d-bfc8-f825dfefb094",
+    "6da07636-4123-4018-b643-6575b4ec336b",
+    "7459ba32-5764-44ae-8e95-01ad0e0efd48",
+    "8871e748-29a4-4910-8c57-8c99e32d0167",
+    "b3030d39-c0d8-4bc7-91b1-7ad1caf585ab",
+    "b685d5de-7cca-4e75-81b4-2f60754e6330",
+    "bbb0d085-a0b1-4475-b007-3e549cf3adc3",
+    "ea67aed5-5859-4875-bf3a-360fe9e55d1b",
+    "ecf7c605-ba11-4cac-8d80-d71306aac471"
+  ]
+}

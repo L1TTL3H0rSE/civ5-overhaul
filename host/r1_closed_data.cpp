@@ -146,17 +146,19 @@ static std::string trimText(const std::string& text) {
     return begin == std::string::npos ? "" : text.substr(begin, end - begin + 1);
 }
 static std::string argumentText(const Localization::ParameterArgument& arg, const std::string& transform) {
-    if (transform == "gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};" &&
+    bool upperArticle = transform == "gender *:an?An {1}; *:the?The {1}; *:no_article?{1}; other?A {1};";
+    if ((upperArticle || transform == "gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};") &&
         arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING) {
-        const char* article = arg.m_str->HasFormByGender("*:an", 4, 0) ? "an " :
-            arg.m_str->HasFormByGender("*:the", 5, 0) ? "the " :
-            arg.m_str->HasFormByGender("*:no_article", 12, 0) ? "" : "a ";
+        const char* article = arg.m_str->HasFormByGender("*:an", 4, 0) ? (upperArticle ? "An " : "an ") :
+            arg.m_str->HasFormByGender("*:the", 5, 0) ? (upperArticle ? "The " : "the ") :
+            arg.m_str->HasFormByGender("*:no_article", 12, 0) ? "" : (upperArticle ? "A " : "a ");
         return std::string(article) + arg.m_str->toUTF8();
     }
     if (transform.compare(0, 7, "plural ") == 0) {
         size_t plurality = arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING ? arg.m_str->GetPlurality() :
             arg.m_type == Localization::ParameterArgument::ARGTYPE_INT ? (arg.m_value.i == 1 ? 1 : 2) : 0;
         if (transform == "plural 1?has; 2?have;") return plurality == 1 ? "has" : plurality == 2 ? "have" : "";
+        if (transform == "plural 1?is; 2?are;") return plurality == 1 ? "is" : plurality == 2 ? "are" : "";
         size_t split = transform.find("; other?"), last = transform.rfind(';');
         if (transform.compare(0, 9, "plural 1?") || split == std::string::npos || last != transform.size() - 1)
             r1_unsupported("Localization::String::toUTF8.plural", r1_quote(transform.c_str()).c_str());
@@ -265,7 +267,11 @@ Localization::String Localization::Lookup(const char* key) {
         return String(key);
     }
     const char* text = row.GetText(0);
-    if (!text) r1_unsupported("Localization::Lookup.null_text", args.c_str());
+    if (!text) {
+        // Original x86 Lookup returns an empty String for a SQL NULL Text (R4 native probe).
+        r1_call("Localization::Lookup.null_text_empty", args.c_str());
+        text = "";
+    }
     r1_call("Localization::Lookup.resolved", ("[" + r1_quote(key) + "," + r1_quote(text) + "]").c_str());
     String result(text);
     const char* plurality = row.GetText(1);

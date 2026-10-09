@@ -1,8 +1,11 @@
 # Runtime save v1 (AMD64)
 
 `civ5host64 --save-out <new-file>` writes the final snapshot checkpoint, after the requested
-commands/turns or a clean session close and before teardown. The checkpoint must have an active
-player. `--mode load --save <file>` recognizes `C5RTSAVE`; original `CIV5` imports still use the
+commands/turns or a clean session close and before teardown. Ordinary checkpoints require the
+active perspective player's turn to be active. R4's all-AI batch instead certifies a completed round
+from real `TURN_END` callbacks and requires exactly one living AI turn-active for the next round,
+with no living humans. Native serialization retains that player's actual state.
+`--mode load --save <file>` recognizes `C5RTSAVE`; original `CIV5` imports still use the
 legacy reader below. The host uses the same post-load lifecycle, including `DoGameStarted`,
 `RecalculateLandmasses` by default, and the readiness refresh.
 
@@ -28,7 +31,7 @@ Windows ANSI filename encoding. The v1 envelope is:
 | `db_sha256`, `text_sha256` | Input gameplay/localization DB bytes, hashed **before** the engine opens or modifies them |
 | `fixture_sha256` | Original map or imported save bytes; preserved when loading and resaving v1 |
 | `rules` | `VP-5.4.6-43;dll-sha256=<hash>`; DLL hash includes the applied source fixes |
-| `mods` | `modded.db-sha256=<hash>;gameplay-lua=unsupported`; identity of the pinned assembled content, not a claimed Lua mod loader |
+| `mods` | `modded.db-sha256=<hash>;gameplay-lua=unsupported`, plus `;activated-registry-sha256=<hash>` when `--mods` is supplied; both assembled content and explicit loader input are bound, without claiming a Lua mod loader |
 | `checkpoint` | `final` |
 | `commands_path`, `commands_sha256` | Absolute command-journal reference and exact bytes at the checkpoint; no commands produces an empty journal |
 | `parent_save_sha256` | SHA256 of the entire loaded v1 save, or 64 zeroes for a new game/original import |

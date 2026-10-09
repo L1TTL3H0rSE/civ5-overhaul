@@ -20,7 +20,7 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "plural")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
+    if ((argc!=4 && (argc!=5 || (strcmp(argv[4], "arguments") && strcmp(argv[4], "composition") && strcmp(argv[4], "article_upper") && strcmp(argv[4], "plural") && strcmp(argv[4], "plural_is") && strcmp(argv[4], "null_text")))) || GetFileAttributesA(argv[3])!=INVALID_FILE_ATTRIBUTES) return 3;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetDllDirectoryA(argv[1]);
     Database::Connection db;
@@ -35,12 +35,38 @@ int main(int argc, char** argv) {
     if (!Localization::Initialize(data,db,"Languages","en_US",false)) return 2;
     if (GetModuleHandleA("CvGameCore_Expansion2.dll")) return 4;
     std::ofstream out(argv[3],std::ios::binary);
-    if (argc == 5 && !strcmp(argv[4], "plural")) {
+    if (argc == 5 && !strcmp(argv[4], "null_text")) {
+        const char* keys[] = {"TXT_KEY_NOTIFICATION_MINOR_LOST_FRIENDS_GENERIC", "R4_NULL_TEXT", "R4_EMPTY_TEXT", "R4_UNDEFINED_KEY"};
+        for (int i = 0; i < 4; ++i) {
+            Localization::String text = Localization::Lookup(keys[i]);
+            size_t baseBytes = 0, bytes = 0;
+            const char* base = text.GetBaseString(baseBytes);
+            const char* expected = i == 3 ? keys[i] : ""; // Measured original x86 NULL/empty/missing-key behavior.
+            if (!base || strcmp(base, expected) || baseBytes != strlen(expected) || text.IsEmpty() != (i != 3)) return 5;
+            out << "{\"key\":" << quote(keys[i]) << ",\"base\":" << quote(base) << ",\"base_bytes\":" << baseBytes;
+            out << ",\"empty\":" << (text.IsEmpty() ? "true" : "false");
+            const char* result = text.toUTF8(bytes);
+            if (!result || strcmp(result, expected) || bytes != strlen(expected)) return 5;
+            out << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes;
+            text.PushArgument("test city"); text.PushArgument(7);
+            out << ",\"with_args\":" << quote(text.toUTF8()) << "}\n";
+            if (strcmp(text.toUTF8(), expected)) return 5;
+            out.flush();
+        }
+#ifndef CIV5_HOST_X64
+        if (!Localization::Shutdown()) return 2;
+#endif
+        return out ? 0 : 3;
+    }
+    if (argc == 5 && (!strcmp(argv[4], "plural") || !strcmp(argv[4], "plural_is"))) {
+        bool pluralIs = !strcmp(argv[4], "plural_is");
         const char* values[] = {"TXT_KEY_CIV_ROME_SHORT_DESC", "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "Rome", "", "TXT_KEY_BUILDING_BARRACKS"};
         const int numbers[] = {1,2,3,0,-3};
-        for (int i=0;i<10;++i) {
-            Localization::String text("{1: plural 1?has; 2?have;}");
-            if (i<5) text.PushArgument(values[i]); else text.PushArgument(numbers[i-5]);
+        for (int i=0;i<(pluralIs ? 11 : 10);++i) {
+            Localization::String text = i == 10 ? Localization::Lookup("TXT_KEY_NTFN_MINOR_BEST_RELATIONS_LOST_ALL") :
+                Localization::String(pluralIs ? "{1: plural 1?is; 2?are;}" : "{1: plural 1?has; 2?have;}");
+            if (i == 10) { text.PushArgument("TXT_KEY_CIV_VENICE_SHORT_DESC"); text.PushArgument("TXT_KEY_CITYSTATE_BRUSSELS"); }
+            else if (i<5) text.PushArgument(values[i]); else text.PushArgument(numbers[i-5]);
             size_t bytes=0; const char* result=text.toUTF8(bytes);
             out << "{\"case\":" << i << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
             out.flush();
@@ -50,17 +76,22 @@ int main(int argc, char** argv) {
 #endif
         return out ? 0 : 3;
     }
-    if (argc == 5 && !strcmp(argv[4], "composition")) {
+    if (argc == 5 && (!strcmp(argv[4], "composition") || !strcmp(argv[4], "article_upper"))) {
+        bool upper = !strcmp(argv[4], "article_upper");
         const char* values[] = {"TXT_KEY_CIV_BARBARIAN_ADJECTIVE", "TXT_KEY_CIV_AUSTRIA_ADJECTIVE", "Barbarian", "Austrian", "English", "", "TXT_KEY_CIV_NETHERLANDS_ADJECTIVE", "TXT_KEY_BUILDING_ALHAMBRA", "TXT_KEY_BUILDING_BIG_BEN", "TXT_KEY_LEADER_BOUDICCA"};
-        for (int i=0; i<10; ++i) {
-            Localization::String text = Localization::Lookup("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED");
-            text.PushArgument("TXT_KEY_UNIT_SHOSHONE_PATHFINDER");
-            text.PushArgument("TXT_KEY_UNIT_BRUTE");
-            text.PushArgument(values[i]);
-            text.PushArgument(7);
+        for (int i=0; i<(upper ? 11 : 10); ++i) {
+            Localization::String text = Localization::Lookup(i == 10 ? "TXT_KEY_UNIT_CAPTURED_DETAILED" :
+                upper ? "TXT_KEY_GRAMMAR_UPPER_A_AN" : "TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED");
+            if (!upper) {
+                text.PushArgument("TXT_KEY_UNIT_SHOSHONE_PATHFINDER");
+                text.PushArgument("TXT_KEY_UNIT_BRUTE");
+            }
+            if (i == 10) { text.PushArgument("TXT_KEY_UNIT_WORKER"); text.PushArgument("TXT_KEY_LEADER_ASKIA"); }
+            else text.PushArgument(values[i]);
+            if (!upper) text.PushArgument(7);
             size_t bytes=0;
             const char* result=text.toUTF8(bytes);
-            out << "{\"argument\":" << quote(values[i]) << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
+            out << "{\"argument\":" << quote(i == 10 ? "actual Worker/Askia capture" : values[i]) << ",\"text\":" << quote(result) << ",\"bytes\":" << bytes << "}\n";
             out.flush();
         }
 #ifndef CIV5_HOST_X64

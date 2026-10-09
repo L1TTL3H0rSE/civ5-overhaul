@@ -57,7 +57,7 @@ static void flush_summary(Summary& summary) {
 // Exported by the host: host and VP must flush the same pending calls before any refusal.
 extern "C" void r1_record(const char* event, const char* symbol, const char* args) {
     char mode[2];
-    bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && mode[0] == '1';
+    bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && (mode[0] == '1' || mode[0] == '2');
     if (!compact) { write_record(event, symbol, args); return; }
     static volatile LONG owner = 0;
     LONG thread = (LONG)GetCurrentThreadId();
@@ -70,7 +70,7 @@ extern "C" void r1_record(const char* event, const char* symbol, const char* arg
     static Summary* summary = NULL;
     if (!summary) summary = new Summary;
     if (!strcmp(event, "call") && !strcmp(args, "[]") &&
-        (!strncmp(symbol, "Database::", 10) || !strncmp(symbol, "FLua::", 6) || !strncmp(symbol, "FDataStream::", 13) || !strcmp(symbol, "FCRC::Calc"))) {
+        (mode[0] == '2' || !strncmp(symbol, "Database::", 10) || !strncmp(symbol, "FLua::", 6) || !strncmp(symbol, "FDataStream::", 13) || !strcmp(symbol, "FCRC::Calc"))) {
         ++summary->counts[symbol]; ++summary->calls;
         for (const unsigned char* c = (const unsigned char*)symbol;; ++c) {
             summary->orderHash ^= *c; summary->orderHash *= 1099511628211ULL;
