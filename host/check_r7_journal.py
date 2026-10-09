@@ -20,8 +20,15 @@ def main():
     source = work/'probe.cpp'
     source.write_text('''#include "r1_journal.h"
 #include <cstdio>
-int main(int argc, char**) {
+#include <cstring>
+#include <cstdlib>
+extern "C" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }
+int main(int argc, char** argv) {
     r1_perf_reset();
+    if (argc > 1 && !strcmp(argv[1], "rollover")) {
+        for (int i = 0; i < 65537; ++i) r1_call("FDataStream::rollover");
+        r1_unsupported("stop", "[42]");
+    }
     r1_call("engine.R7"); r1_call("engine.R7"); r1_call("Database::R7");
     r1_call("FLua::R7"); r1_call("Localization::R7"); r1_call("FDataStream::R7");
     r1_call("argument", "[7]");
@@ -39,7 +46,9 @@ int main(int argc, char**) {
         '/LIBPATH:'+str(vc/'lib/amd64'), '/LIBPATH:'+str(sdk/'Lib/x64'),
         'msvcrt.lib', 'msvcprt.lib', 'kernel32.lib', str(work/'probe.obj'), str(out/'r1_journal.obj')]]
     for command in commands:
-        subprocess.run(command, env=env, check=True, capture_output=True)
+        child = subprocess.run(command, env=env, capture_output=True, text=True)
+        (work/('compile.log' if '/c' in command else 'link.log')).write_text(child.stdout + child.stderr)
+        child.check_returncode()
     results = []
     for persistent, mode in ((p, m) for p in ('0', '1') for m in ('0', '1', '2')):
         path = work/(persistent+'-'+mode+'.jsonl')
@@ -72,9 +81,26 @@ int main(int argc, char**) {
     child = subprocess.run([work/'probe.exe'], env=dict(env, CIV5_R1_JOURNAL=str(work/'missing/calls.jsonl')),
                            capture_output=True)
     assert child.returncode == 74
+    invalid_path_exit = child.returncode
+    rollover = []
+    for persistent in ('0', '1'):
+        path = work/(persistent+'-rollover.jsonl')
+        child = subprocess.run([work/'probe.exe', 'rollover'], env=dict(env, CIV5_R1_JOURNAL=str(path),
+                               CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT=persistent), capture_output=True)
+        assert child.returncode == 78
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        assert len(rows) == 3 and rows[-1] == dict(event='unsupported', symbol='stop', args=[42])
+        for row, count in zip(rows, (65536, 1)):
+            h = 14695981039346656037
+            for _ in range(count):
+                for byte in b'FDataStream::rollover\0':
+                    h = ((h ^ byte)*1099511628211) & (2**64-1)
+            assert row['args'] == dict(calls=count, ordered_fnv1a64=f'{h:016x}', counts={'FDataStream::rollover':count})
+        rollover.append(rows)
+    assert rollover[0] == rollover[1]
     (work/'checks.json').write_text(json.dumps(dict(status='PASS', commands=commands, modes=results,
-                                                  invalid_path_exit=child.returncode), indent=2)+'\n')
-    print('PASS: full/summary refusal, arguments, order fingerprint, adapter counters and write failure')
+                                                  invalid_path_exit=invalid_path_exit, rollover=rollover), indent=2)+'\n')
+    print('PASS: full/summary refusal, arguments, order fingerprint, adapter counters, rollover and open failure')
 
 
 if __name__ == '__main__':
