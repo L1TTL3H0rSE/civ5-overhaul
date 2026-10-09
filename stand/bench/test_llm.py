@@ -251,7 +251,7 @@ class B2Tests(unittest.TestCase):
             llm.parse_response(response(), obs)
 
     def test_three_consecutive_refusals_and_repetition_never_sent(self):
-        canned = [(200, message(response('move', 1001, x=x, y=3))) for x in (4, 5, 6)]
+        canned = [(200, message(response('move', 1001, x=x, y=y))) for x, y in ((4, 3), (3, 4), (3, 2))]
         _, _, result, _ = self.run_fake('refused', canned)
         self.assertEqual((result['end_reason'], result['refusals']), ('refused', 3))
         canned = [(200, message(response('move', 1001, x=4, y=3)))] * 3
@@ -333,6 +333,7 @@ class B2Tests(unittest.TestCase):
             response('promote', 1001, promotion='PROMOTION_SECRET'),
             response('attack', 1001, x=3, y=3, target_player=63, target_unit=999),
             response('move', 1001, x=True, y=3), response('move', 1001, x=999, y=3),
+            response('move', 1001, x=5, y=3),
             response('end_turn', 1001), response('end_turn', extra='x'),
             '{"command":{"type":"move","unit":1001,"params":{"x":NaN,"y":3}},"why":"bad"}',
             '{"command":{},"command":{},"why":"x"}', response().replace('canned local test', 'x' * 201)]

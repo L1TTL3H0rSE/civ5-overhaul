@@ -276,6 +276,10 @@ def parse_response(text, obs):
         raise ValueError('promotion outside supported schema')
     if kind in ('move', 'attack', 'ranged_attack') and not (0 <= params['x'] < obs['map']['width'] and 0 <= params['y'] < obs['map']['height']):
         raise ValueError('target outside map')
+    if kind in ('move', 'attack'):
+        unit = next(u for u in obs['own']['units'] if u['id'] == command['unit'])
+        if not agent.adjacent(unit, params):
+            raise ValueError('session move requires an adjacent destination')
     if kind == 'end_turn' and agent.mandatory(obs):
         raise ValueError('mandatory: ' + '; '.join(agent.mandatory(obs)))
     return value
@@ -285,6 +289,13 @@ def score(obs):
     return dict(turn=obs['turn'], cities=len(obs['own']['cities']),
         total_pop=sum(c['pop'] for c in obs['own']['cities']),
         known_techs=len(obs['own']['economy']['players'][0]['known_techs']), own_units=len(obs['own']['units']))
+
+
+def render_observation(obs):
+    from . import agent
+    from stand.play.view import Names, render, select_default
+    agent.request_bytes(obs)
+    return render(obs, select_default(obs), Names())
 
 
 class Session:
@@ -362,15 +373,14 @@ class Session:
             journal.write(line)
         self.latencies.append(row['latency_seconds'])
 
-    def choose(self, obs, obs_path):
+    def choose(self, obs, obs_path, *, retry_invalid=True):
         from . import agent
-        from stand.play.view import Names, render, select_default
         # This unchanged allowlist runs before rendering or invoking the subprocess.
         payload = agent.request_bytes(obs)
         self.safe(payload)
-        view = render(obs, select_default(obs), Names())
+        view = render_observation(obs)
         error = None
-        for attempt in range(2):
+        for attempt in range(2 if retry_invalid else 1):
             index = self.steps + 1
             current = view + '\nPrevious command result: ' + json.dumps(self.previous, sort_keys=True)
             if error:
@@ -386,7 +396,7 @@ class Session:
             row = dict(step=index, turn=obs['turn'], observation=dict(path=obs_path.relative_to(self.out).as_posix(),
                 sha256=digest(obs_path.read_bytes())), agent_input_sha256=digest(payload),
                 request_body_sha256=digest(encoded(body)), request=f'llm/{index:04d}-message-request.json',
-                model_response=None, parsed_command=None, command=None, host_result=None, next_observation=None,
+                model_response=None, parsed_command=None, why=None, command=None, host_result=None, next_observation=None,
                 usage=dict.fromkeys(TOKEN_KEYS, 0), usd=usd(Decimal(0)), latency_seconds=0.0, validation_error=None)
             # Retain the exact intended body even when the preflight prevents generation.
             self.save(row['request'], encoded(body))
@@ -443,6 +453,7 @@ class Session:
             try:
                 parsed = extract_json(row['model_response'])
                 row['parsed_command'] = parsed.get('command') if isinstance(parsed, dict) else None
+                row['why'] = parsed.get('why') if isinstance(parsed, dict) and isinstance(parsed.get('why'), str) else None
                 response = parse_response(row['model_response'], obs)
                 if (digest(payload), encoded(response['command'])) in self.refused:
                     raise ValueError('same refused command and unchanged observation')
@@ -454,7 +465,7 @@ class Session:
                 row['host_result'] = dict(status='invalid', error=error)
                 self.invalid += 1
                 self.record(row)
-        return None, None, 'stuck', 'second invalid model response: ' + error
+        return None, None, 'stuck', ('second invalid model response: ' if retry_invalid else 'invalid model response: ') + error
 
     def disposition(self, row, ack, next_path, obs):
         from . import agent
