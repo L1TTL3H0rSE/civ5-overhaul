@@ -1,5 +1,12 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+R-H1-07 exact copied Sonnet step-80 reproduction and regression: PASS on rebuilt x64.
+`VerifyCachedPath=1`, `UnitAttackWithMove=-5` (NO_TARGET), `UnitPathTo=-2` (CANCEL),
+after movement to (10,4). Read-only native first-path-plot preflight rejects that detour
+before mutation; the unchanged-state guard passes, next skip and save succeed, exit 0.
+Mission effect failures now return a host refusal. Unexplained partial mutations still
+fail the unchanged-state Rust guard; universal failure recovery is not established.
+
 Commit 0 repairs an actual R4/R5 merge compilation error: duplicate `GameplayEraChanged`
 overrides. One native era readback now retains both `era_changed.jsonl` (R4) and
 `era_art.jsonl` plus its call counter (R5). No gameplay state is assigned.

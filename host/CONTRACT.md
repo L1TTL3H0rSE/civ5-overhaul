@@ -1,5 +1,17 @@
 # Headless host: run contract
 
+## R6 mission refusal
+
+Live `executeAction` effect failures now produce a structured `rejected` response;
+engine errors still fail closed. The unchanged snapshot/observation refusal guards remain.
+For x64 adjacent moves, `GetMoveMissionFirstPlot` asks VP's ordinary flags=0 pathfinder
+without changing the unit's cached route. A detour is refused before mission dispatch.
+The copied Sonnet step 80 produced `UnitAttackWithMove=-5` (NO_TARGET), then
+`UnitPathTo=-2` (CANCEL) after moving to (10,4), not the requested (9,4).
+Preflight now reports native first plot 74 versus destination 73. A subsequent skip
+and v1 save pass with host exit 0. Unknown partial effects remain a verifier error;
+there is no rollback, state masking, or promise to recover from every engine failure.
+
 ## R4 Huge AI batch profile
 
 `python host/build_x64.py --vp host/work/r4/vp43 --major-civs 43`

@@ -69,9 +69,14 @@ static bool runSession(ICvGameContext1* ctx, Engine& engine, std::string& err) {
         if (!g.errMsg.empty()) { err = g.errMsg; return false; }
         if (valid) {
             stageBegin(a.type == "end_turn" ? "turn" : "command");
-            if (!stageEnd(executeAction(ctx, engine, a, err), err)) return false;
-            sessionHuman = sessionHuman || a.phase == "human_active";
-            history.push_back(a);
+            valid = executeAction(ctx, engine, a, err);
+            if (!g.errMsg.empty()) return stageEnd(false, g.errMsg);
+            // A refusal completes the request, not its effect; Rust still requires unchanged state.
+            if (!stageEnd(true)) return false;
+            if (valid) {
+                sessionHuman = sessionHuman || a.phase == "human_active";
+                history.push_back(a);
+            }
         }
         const std::string name = "step_" + num(id), file = "snap_" + name + ".json";
         if (!snapshot(ctx, name.c_str())) { err = "session snapshot write failed"; return false; }

@@ -236,3 +236,53 @@ diff --git a/CvGameCoreDLL_Expansion2/CvTreasury.cpp b/CvGameCoreDLL_Expansion2/
  			m_GoldChangeForTurnTimes100.push_back(iChange);
  		else
  			m_GoldChangeForTurnTimes100.back() += iChange;
+
+R6 R-H1-07: read-only flags=0 native first-path-plot getter prevents a single-step command dispatching a detour. No cached route, movement, rules or AI state is assigned.
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+@@ -40,6 +40,9 @@
+ 
+ 	static int lGetPathEndTurnPlot(lua_State* L);
+ 	static int lGeneratePath(lua_State* L);
++#ifdef CIV5_HOST_X64
++	static int lGetMoveMissionFirstPlot(lua_State* L);
++#endif
+ 	static int lGetActivePath(lua_State* L);
+ 	static int lGeneratePathToNextWaypoint(lua_State* L);
+ 	static int lGetWaypointPath(lua_State* L);
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+@@ -47,6 +47,9 @@
+ 
+ 	Method(GetPathEndTurnPlot);
+ 	Method(GeneratePath);
++#ifdef CIV5_HOST_X64
++	Method(GetMoveMissionFirstPlot);
++#endif
+ 	Method(GetActivePath);
+ 	Method(GetWaypointPath);
+ 	Method(GeneratePathToNextWaypoint);
+@@ -770,6 +773,21 @@
+ }
+ //------------------------------------------------------------------------------
+ //bool generatePath(CvPlot* pToPlot, int iMaxTurns);
++#ifdef CIV5_HOST_X64
++// Match the ordinary flags=0 mission path without changing the unit's cached route.
++int CvLuaUnit::lGetMoveMissionFirstPlot(lua_State* L)
++{
++    CvUnit* unit = GetInstance(L);
++    CvPlot* target = CvLuaPlot::GetInstance(L, 2);
++    if (!target) return luaL_error(L, "move target missing");
++    SPathFinderUserData data(unit, 0, INT_MAX);
++    SPath path = GC.GetPathFinder().GetPath(unit->getX(), unit->getY(), target->getX(), target->getY(), data);
++    size_t first = !path.vPlots.empty() && path.vPlots.front().moves > 0 ? 1 : 0;
++    lua_pushinteger(L, first < path.vPlots.size() ? path.get(first)->GetPlotIndex() : -1);
++    return 1;
++}
++#endif
++
+ int CvLuaUnit::lGeneratePath(lua_State* L)
+ {
+ 	CvUnit* pkUnit = GetInstance(L);

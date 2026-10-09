@@ -238,6 +238,16 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
                 ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
                 bool adjacent = from->IsAdjacent(to); from->Destroy();
                 if (!adjacent) { to->Destroy(); err = "session move requires an adjacent destination"; return false; }
+#ifdef CIV5_HOST_X64
+                int firstPlot = -2;
+                if (!readOnlyScalar(engine.script.state(), lu + ":GetMoveMissionFirstPlot(Map.GetPlot(" + num(a.x) + "," + num(a.y) + "))", firstPlot)) {
+                    to->Destroy(); err = "native move path preview unavailable"; return false;
+                }
+                if (firstPlot != a.y * ctx->GetMap()->GetGridWidth() + a.x) {
+                    to->Destroy(); err = "move mission refused: native path first plot=" + num(firstPlot)
+                        + " differs from adjacent destination=" + num(a.y * ctx->GetMap()->GetGridWidth() + a.x); return false;
+                }
+#endif
             }
             to->Destroy();
         }
