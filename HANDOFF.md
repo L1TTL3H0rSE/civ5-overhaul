@@ -1,4 +1,4 @@
-**B2 iteration 2 — DONE (fake qualification), 9 октября, `codex/B2`.** x64 пересобран из ветки
+# Handoff, 2026-10-09 (R1–R3, V1, U1, H1, B2 слиты; R5/R4 итерация 2 идут; DLL V1 ждёт установки)
 через `host/build_x64.py`, шесть существующих VP-патчей reverse-check PASS; toolchain и Lua cache
 использованы без скачиваний. Native unittest PASS: 3 хода реального B1 + malformed/out-of-choices,
 HTTP 429, настоящий отказ `move destination not applicable`, byte-exact replay и budget stop.
