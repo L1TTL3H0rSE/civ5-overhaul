@@ -982,6 +982,7 @@ static Database::Connection* g_snapshotDb = NULL;
 #include "observation.h"
 #include "perf.h"
 static double perfSerialization = 0, perfProjection = 0, perfSnapshotIO = 0, perfEngine = 0;
+static int stateHashEvery = 1;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
@@ -991,11 +992,14 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
     std::string j = "{\"version\": 2, \"turn\": " + num(game->GetGameTurn()) + ", \"game_state\": " + num(game->GetGameState());
     j += ", \"active_player\": " + num(game->GetActivePlayer());
     double perfStarted = perfEnabled() ? perfNow() : 0;
-    StateHashes sh = stateHash(ctx, name);                 // the DLL's own serialization (VP's RNG state is in the game block)
-    if (perfEnabled()) perfSerialization += perfNow() - perfStarted;
+    if (stateHashEvery == 1 || game->GetGameTurn() % stateHashEvery == 0 || !strcmp(name, "initial") || !strcmp(name, "final")) {
+        StateHashes sh = stateHash(ctx, name);             // the DLL's own serialization
+        j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
+        j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"}";
+        if (perfEnabled()) perfSerialization += perfNow() - perfStarted;
+    } else j += ",\n \"state_hash\": null,\n \"volatile\": {}";
     perfStarted = perfEnabled() ? perfNow() : 0;
-    j += ",\n \"state_hash\": {\"map\": \"" + sh.map + "\", \"support\": \"" + sh.support + "\", \"bytes\": " + num(sh.bytes) + "}";
-    j += ",\n \"volatile\": {\"state_hash_game\": \"" + sh.game + "\", \"state_hash_teams\": \"" + sh.teams + "\", \"state_hash_players\": \"" + sh.players + "\"},\n \"players\": [";
+    j += ",\n \"players\": [";
     bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
@@ -1256,7 +1260,7 @@ static int runHost(int argc, char** argv) {
         if (strncmp(argv[i], "--", 2)) return usage(argv[i]);
         const std::string key = argv[i] + 2;
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
-        bool known = key == "profile" || key == "turn-ack" || key == "mods";
+        bool known = key == "profile" || key == "turn-ack" || key == "mods" || key == "state-hash-every";
 #ifdef CIV5_HOST_X64
         known |= key == "fixture" || key == "save-out";
 #endif
@@ -1326,6 +1330,12 @@ static int runHost(int argc, char** argv) {
     int turns = 0;
     std::istringstream turnInput(g.arg("turns", "0"));
     if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
+    const char* hashEvery = g.arg("state-hash-every", "1");
+    std::istringstream hashInput(hashEvery);
+    if (!*hashEvery || strspn(hashEvery, "0123456789") != strlen(hashEvery) || !(hashInput >> stateHashEvery) || stateHashEvery < 1)
+        return usage("state-hash-every must be a positive integer");
+    if (stateHashEvery != 1 && (*g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+        return usage("sparse state hashes require batch without actions or player observations");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
     bool big = !strcmp(g.arg("profile"), "big-43");
     if (g.args.count("profile") && (!big || (mode != "new" && mode != "load") || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))

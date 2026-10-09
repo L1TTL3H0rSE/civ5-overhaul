@@ -105,7 +105,7 @@ def run(args):
         *(['--post-load','water'] if args.save else []),
         *(['--mods',str(args.mods)] if args.mods else []),
         '--runs-dir',str(args.runs_dir),'--turns',str(args.turns),'--seed','430020',
-        '--command','none','--repeat','1','--timeout','0'])
+        '--command','none','--repeat','1','--timeout','0','--state-hash-every',str(args.state_hash_every)])
     a.experiment_data = None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S') + '-r4-' + args.label
     directory, cmd = stand.prepare_run(a, 1, stamp, stand.git_state(), stand.build_defines())
@@ -117,6 +117,9 @@ def run(args):
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
                     summary_journal=2, major_civs=43, sampler='GetProcessMemoryInfo; VirtualQueryEx for x86')
     manifest['perf'] = args.perf
+    manifest['state_hash_every'] = args.state_hash_every
+    if args.perf_profile:
+        manifest['perf_profile'] = stand.file_info(args.perf_profile)
     write(directory/'manifest.json', manifest)
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2')
     env['CIV5_R7_PERF'] = '1' if args.perf else '0'
@@ -238,7 +241,19 @@ def main():
     p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')
     p.add_argument('--perf', action='store_true', help='R7 component timings and process inventories')
+    p.add_argument('--state-hash-every', type=stand.positive_interval,
+                   help='full serialization every N turns plus initial/final (default 1)')
+    p.add_argument('--perf-profile', type=Path, help='explicit R7 performance policy; separate from historical pins')
     args = p.parse_args()
+    profile = {}
+    if args.perf_profile:
+        profile = json.loads(args.perf_profile.read_text(), object_pairs_hook=stand.unique_object)
+        stand.exact_keys(profile, 'version name state_hash_every', 'performance profile')
+        if profile['version'] != 1 or not isinstance(profile['name'], str) or not profile['name']:
+            p.error('invalid performance profile')
+        if type(profile['state_hash_every']) is not int:
+            p.error('state_hash_every must be an integer')
+    args.state_hash_every = stand.positive_interval(str(args.state_hash_every or profile.get('state_hash_every', 1)))
     if not args.runs_dir.resolve().is_relative_to((ROOT/'stand/runs').resolve()):
         p.error('R4 run directories must stay under the existing D: runs junction')
     if args.x86 and (args.save or args.save_out):

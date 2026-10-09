@@ -5,6 +5,15 @@ from stand.test_big_game import r4
 
 
 class PerfTests(unittest.TestCase):
+    def test_sparse_policy_cannot_weaken_historical_experiments(self):
+        a = r4.stand.parse(['--experiment', 'unread', '--state-hash-every', '10'])
+        with self.assertRaisesRegex(r4.stand.Refused, 'sparse state hashes'):
+            r4.stand.prepare_experiment(a)
+        self.assertEqual(r4.stand.parse(['--scenario', 'new']).state_hash_every, 1)
+        for value in ('0', '-1', '2147483648', 'bad'):
+            with self.assertRaises(r4.stand.argparse.ArgumentTypeError):
+                r4.stand.positive_interval(value)
+
     def test_missing_turn_cannot_be_called_a_window(self):
         with self.assertRaisesRegex(ValueError, 'incomplete'):
             r4.perf.window({'curve': [{'turn': 41}, {'turn': 50}]})

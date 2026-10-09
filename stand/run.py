@@ -913,6 +913,8 @@ def compare_observations(run_dirs, viewers, first_diffs=None, *, snapshot_files=
 
 def prepare_experiment(a):
     a.experiment_data, a.pins = None, None
+    if a.state_hash_every != 1 and (a.experiment or a.session_client or a.observe_players):
+        raise Refused('sparse state hashes require --scenario without session/player observations')
     if a.session_client and not a.experiment:
         raise Refused('--session-client requires --experiment')
     if not a.experiment:
@@ -1183,6 +1185,8 @@ def prepare_run(a, n, stamp, git, defines, *, interactive=False):
     for key in ('turns', 'command', 'inject', 'seed', 'post_load', 'diagnostics'):
         if getattr(a, key) is not None:
             cmd += ['--' + key.replace('_', '-'), str(getattr(a, key))]
+    if a.state_hash_every != 1:
+        cmd += ['--state-hash-every', str(a.state_hash_every)]
     if a.observe_players:
         cmd += ['--observe-players', ','.join(map(str, a.observe_players))]
     if a.observation_version is not None:
@@ -1475,6 +1479,16 @@ def parse_observe_players(value):
     return players
 
 
+def positive_interval(value):
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a positive 32-bit integer')
+    if not 1 <= number <= 2147483647:
+        raise argparse.ArgumentTypeError('expected a positive 32-bit integer')
+    return number
+
+
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     source = p.add_mutually_exclusive_group(required=True)
@@ -1492,6 +1506,8 @@ def parse(argv):
     p.add_argument('--seed', type=int)
     p.add_argument('--post-load', choices=['water', 'landmasses', 'baseline'], help='landmasses (host default) calls ICvMap1::RecalculateLandmasses after load, matching the original client map block; water is the earlier water-flag-only restore; baseline disables both for regression proof')
     p.add_argument('--diagnostics', choices=['full', 'final'])
+    p.add_argument('--state-hash-every', type=positive_interval, default=1,
+                   help='serialize every Nth turn plus initial/final; batch only, default 1')
     p.add_argument('--observe-players', type=parse_observe_players, default=[], help='ordered player views, e.g. 0,1; new games or explicit v2 load')
     p.add_argument('--observation-version', type=int, choices=(1, 2))
     p.add_argument('--command', choices=['move', 'none'])

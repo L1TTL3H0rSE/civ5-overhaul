@@ -6,8 +6,22 @@ lines or environment values. Timing is absent from semantic snapshots. Engine, s
 and projection include adapter journaling; the journal timings overlap those components.
 The five groups are Database, FLua, Localization, other F-prefixed FireWorks calls, and other
 host calls (including script/args callbacks). The instrumentation itself has per-call overhead.
-The baseline policy still serializes every snapshot. Native refusal controls are reproducible
+The default policy still serializes every snapshot. Native refusal controls are reproducible
 with `host/check_r7_journal.py --build-dir <build> --out <new-kept-directory>`.
+
+## R7 serialization policy
+
+`--state-hash-every N` is a positive 32-bit interval in the host, `stand/run.py` and
+`stand/run_big_game.py`. Default 1 preserves existing snapshots and fixed profiles. Initial and
+final snapshots always serialize; other snapshots serialize when the actual game turn is a
+multiple of N. Others contain `"state_hash": null` and an empty `volatile` hash object, never a
+cached earlier hash. Diagnostic projection and all nine semantic PATHS remain present every turn.
+The host refuses N != 1 with actions, sessions or player observations; the stand also refuses it
+for fixed experiments. Historical pins are neither weakened nor regenerated.
+
+`stand/run_big_game.py --perf-profile stand/scenarios/r7_big_43_ai.profile.json` explicitly selects
+the new big-game interval 10. `--state-hash-every` can override the profile for paired controls;
+resolved settings and profile identity are recorded in each run's manifest.
 
 # Headless host: run contract
 

@@ -1,27 +1,29 @@
 # R7 speed — IN PROGRESS (2026-10-09, codex/R7)
 
-Instrumented O1 baseline: fresh 50-turn Huge / 43-civ process, window 41–50.
-Execution and teardown PASS; all nine PATHS equal the retained R4 profile at 51 checkpoints.
-Machine load includes other x64 engines and the owner game; per-turn CPU and process inventories
-are retained. Per-call timing also has overhead: do not compare 12.352 directly with R4's 8.496.
+Fresh 50-turn Huge / 43-civ processes, window 41–50. All three processes and teardown PASS.
+Nine PATHS equal baseline and the two sparse processes at all 51 checkpoints. Kept raw
+`state_hash` map/support/bytes equal baseline at 0/10/20/30/40/50. No historical pins changed.
 
-| Component | Mean seconds/turn |
-|---|---:|
-| Engine round (includes journals) | 5.948 |
-| State-hash serialization (includes journals) | 6.013 |
-| Diagnostic projection (includes journals) | 0.334 |
-| Snapshot file write | 0.003 |
-| Python semantic hashing | 0.003 |
-| Total sampled turn | 12.352 |
+| Policy | Engine | Serialization | Projection | Python hashing | Total s/turn | Machine CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| O1 baseline, every turn | 5.948 | 6.013 | 0.334 | 0.003 | 12.352 | 41.9–60.3% |
+| O1 every 10, process A | 5.029 | 0.490 | 0.258 | 0.002 | 5.838 | 23.9–36.5% |
+| O1 every 10, process B | 4.948 | 0.502 | 0.263 | 0.002 | 5.764 | 33.0–47.2% |
 
-Adapter journal times overlap the first three rows, not additional costs. Full per-turn tables,
-counts, machine inventories and binary hashes: [r7-perf.json](../stand/evidence/r7-perf.json).
-Native journal checks preserve full/summary arguments, ordered fingerprints, exit-78 refusal and
-exit-74 write failure. No game/x86 launch, downloads, deletion, push or merge.
+Projection and semantic hashing still run every turn. Unserialized state hashes are explicitly
+null; initial/final always serialize. `--state-hash-every` defaults to 1 and fixed experiments,
+sessions and player observations refuse a sparse policy. R7 has its own performance profile.
 
-Build blocker: main inherited two `Engine::GameplayEraChanged` definitions. Within R7's strict
-host.cpp scope, baseline uses the preserved R4 host plus timing hunks in an isolated build copy.
-Approval for a narrow merge repair is pending; no observation/action source is changed.
+Adapter journal timings overlap engine/serialization/projection. Per-turn tables, adapter counts,
+process inventories and binary hashes: [r7-perf.json](../stand/evidence/r7-perf.json).
+These timings include per-call QPC overhead and external game/engine load; do not compare the
+12.352 baseline directly with R4's uninstrumented 8.496 or call the observed gain load-isolated.
+Native full/summary refusal, arguments, ordered fingerprints and write failure controls PASS.
+
+Build blocker: inherited main contains two `Engine::GameplayEraChanged` definitions. The measured
+build uses `4ce224a`'s R4 host plus only R7 timing/policy hunks in an isolated source copy.
+Approval for a narrow merge repair is pending; no observation/action source changed.
+No game/x86 launch, downloads, deletion, push or merge. Long-game reload determinism NOT RUN.
 
 # R4 iteration 2 — PARTIAL (2026-10-09): Huge / 43 AI majors
 
