@@ -859,7 +859,8 @@
         "bytes": 13142,
         "sha256": "0ba12a4da5045358e790de434817ac48ee8142f97fa54c6b3d7d14a3b2ec45c7"
       }
-    }
+    },
+    "commit": "2e860bee88ef8f3704ff86824c45d64212ea8748"
   },
   "first_differing_field": "NOT RUN",
   "classification": "NOT RUN",
@@ -877,5 +878,1923 @@
       "bytes": 405,
       "sha256": "f3d8e6d000b203a6db28ccdcdb581e18e817f1c0706b72877f23e7e3746a4fe4"
     }
+  },
+  "history": {
+    "status": "PASS bounded tiny-map qualification; Huge-43 qualification in progress",
+    "format": "v1 field 14 diagnostic_history=host-events-v1; 13 fields declares absence",
+    "classification": 2,
+    "roundtrip": {
+      "status": "PASS",
+      "started_utc": "2026-10-09T19:19:04.750292+00:00",
+      "host": {
+        "path": "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+        "sha256": "a17a6a4ba20da188259ad93ca9fef438bf7db3df68bdce5d54ee7705fa9d6795",
+        "size": 961536,
+        "mtime_utc": "2026-10-09T19:18:26.875296+00:00"
+      },
+      "dll": {
+        "path": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+        "sha256": "2bd5b4b293a1a5b7a652c98cba68fbea1a1a8e8bbffe11079eb4d2df7426966f",
+        "size": 17256448,
+        "mtime_utc": "2026-10-09T17:34:23.717103+00:00"
+      },
+      "protected_inputs": {
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\fixtures\\tiny_map.lua": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\modded.db": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\localization.db": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\scenarios\\tiny_map_move_turn.json": "4c97d504078523c05844c9369b6dd1587e3aee48e48dda685a66674465b356e3",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\scenarios\\tiny_map_move_turn.pins.json": "2e796f4be4e5f4bf431fe0e1a68161af0763df6701a6f7a0d9becf56e6573595",
+        "D:\\civ5-r8-out\\r8-history\\civ5host64.exe": "a17a6a4ba20da188259ad93ca9fef438bf7db3df68bdce5d54ee7705fa9d6795",
+        "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll": "2bd5b4b293a1a5b7a652c98cba68fbea1a1a8e8bbffe11079eb4d2df7426966f"
+      },
+      "semantic_paths": [
+        "turn",
+        "active_player",
+        "players",
+        "map",
+        "diagnostics.rng.sync",
+        "diagnostics.economy",
+        "diagnostics.work",
+        "diagnostics.combat.events",
+        "diagnostics.city_health"
+      ],
+      "checkpoint_turn": 1,
+      "continuation_turn": 2,
+      "repetitions": [
+        {
+          "repetition": 1,
+          "status": "PASS",
+          "producer_pin_problems": [],
+          "initial_difference": null,
+          "final_difference": null,
+          "save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\checkpoint.c5rt",
+            "sha256": "32ff042986fe7a9ebeefb80f71cd11e923c9a132f6a127f025ab5cce0411893e",
+            "size": 147817,
+            "mtime_utc": "2026-10-09T19:19:22.338597+00:00"
+          },
+          "continued_save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\checkpoint.c5rt",
+            "sha256": "83035b5c73f5a4c70a2e2fd455ac8fb5e242e64951a194fefea3273877b7ee61",
+            "size": 149232,
+            "mtime_utc": "2026-10-09T19:19:42.712943+00:00"
+          }
+        },
+        {
+          "repetition": 2,
+          "status": "PASS",
+          "producer_pin_problems": [],
+          "initial_difference": null,
+          "final_difference": null,
+          "save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\checkpoint.c5rt",
+            "sha256": "84aba5565f6ac94b8b1e01fe4e62a0b94cc575bc14921e4e805f08efe3f8b129",
+            "size": 147817,
+            "mtime_utc": "2026-10-09T19:20:24.871754+00:00"
+          },
+          "continued_save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\checkpoint.c5rt",
+            "sha256": "f523b6f7d3517f07772f47e1265a73455046d59af32f3883282d952385fab0de",
+            "size": 149232,
+            "mtime_utc": "2026-10-09T19:20:47.527868+00:00"
+          }
+        },
+        {
+          "repetition": 3,
+          "status": "PASS",
+          "producer_pin_problems": [],
+          "initial_difference": null,
+          "final_difference": null,
+          "save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\checkpoint.c5rt",
+            "sha256": "7172b4b7d5672c18d2d9b1880e323e244538c85aef05423813cb85f51b944619",
+            "size": 147817,
+            "mtime_utc": "2026-10-09T19:21:29.979353+00:00"
+          },
+          "continued_save": {
+            "path": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\checkpoint.c5rt",
+            "sha256": "d8389eee2b09ac7ca2a22454df81ceeaf536e4c3e3332590c1add3179c17b295",
+            "size": 149232,
+            "mtime_utc": "2026-10-09T19:21:57.563114+00:00"
+          }
+        }
+      ],
+      "runs": [
+        {
+          "name": "1-save",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "1",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\map.lua",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\checkpoint.c5rt"
+          ],
+          "pid": 26060,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save",
+          "exit_code": 0,
+          "wall_s": 16.72,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 2,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 4,
+              "engine.GameplayUnitShouldDimFlag": 18,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 2,
+              "ui.PublishEndTurnDirty": 7,
+              "ui.PublishPlayerTurnStatus": 7,
+              "ui.SetEndTurnBlockingChanged": 3,
+              "ui.SetSpecificCityInfoDirty": 3,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 3,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 1,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 16625
+          }
+        },
+        {
+          "name": "1-load",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "load",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\localization.db",
+            "--command",
+            "none",
+            "--turns",
+            "1",
+            "--save",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\checkpoint.c5rt",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\checkpoint.c5rt"
+          ],
+          "pid": 36084,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load",
+          "exit_code": 0,
+          "wall_s": 19.38,
+          "result": {
+            "mode": "load",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "skipped",
+              "load": "pass",
+              "validate": "pass",
+              "command": "skipped",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 1,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 2,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayUnitFortify": 2,
+              "engine.GameplayUnitShouldDimFlag": 9,
+              "engine.GameplayYieldMightHaveChanged": 20,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 1,
+              "ui.PublishEndTurnDirty": 6,
+              "ui.PublishPlayerTurnStatus": 6,
+              "ui.SetEndTurnBlockingChanged": 2,
+              "ui.SetSpecificCityInfoDirty": 1,
+              "ui.UpdateEndTurn": 2,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_loaded.json",
+              "snap_post_load.json",
+              "snap_initial.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-load\\localization.db",
+              "save": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-save\\checkpoint.c5rt",
+              "map": "",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 19344
+          }
+        },
+        {
+          "name": "1-control",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "2",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\map.lua"
+          ],
+          "pid": 27652,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control",
+          "exit_code": 0,
+          "wall_s": 18.21,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 3,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 16,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 6,
+              "engine.GameplayUnitShouldDimFlag": 27,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 3,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 3,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 2,
+              "ui.PublishActivePlayerTurnStart": 3,
+              "ui.PublishEndTurnDirty": 13,
+              "ui.PublishPlayerTurnStatus": 13,
+              "ui.SetEndTurnBlockingChanged": 5,
+              "ui.SetSpecificCityInfoDirty": 4,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 5,
+              "ui.doTurn": 2
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\1-control\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 18172
+          }
+        },
+        {
+          "name": "2-save",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "1",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\map.lua",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\checkpoint.c5rt"
+          ],
+          "pid": 11744,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save",
+          "exit_code": 0,
+          "wall_s": 21.22,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 2,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 4,
+              "engine.GameplayUnitShouldDimFlag": 18,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 2,
+              "ui.PublishEndTurnDirty": 7,
+              "ui.PublishPlayerTurnStatus": 7,
+              "ui.SetEndTurnBlockingChanged": 3,
+              "ui.SetSpecificCityInfoDirty": 3,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 3,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 1,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 21156
+          }
+        },
+        {
+          "name": "2-load",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "load",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\localization.db",
+            "--command",
+            "none",
+            "--turns",
+            "1",
+            "--save",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\checkpoint.c5rt",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\checkpoint.c5rt"
+          ],
+          "pid": 38660,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load",
+          "exit_code": 0,
+          "wall_s": 21.43,
+          "result": {
+            "mode": "load",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "skipped",
+              "load": "pass",
+              "validate": "pass",
+              "command": "skipped",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 1,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 2,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayUnitFortify": 2,
+              "engine.GameplayUnitShouldDimFlag": 9,
+              "engine.GameplayYieldMightHaveChanged": 20,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 1,
+              "ui.PublishEndTurnDirty": 6,
+              "ui.PublishPlayerTurnStatus": 6,
+              "ui.SetEndTurnBlockingChanged": 2,
+              "ui.SetSpecificCityInfoDirty": 1,
+              "ui.UpdateEndTurn": 2,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_loaded.json",
+              "snap_post_load.json",
+              "snap_initial.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-load\\localization.db",
+              "save": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-save\\checkpoint.c5rt",
+              "map": "",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 21391
+          }
+        },
+        {
+          "name": "2-control",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "2",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\map.lua"
+          ],
+          "pid": 36188,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control",
+          "exit_code": 0,
+          "wall_s": 21.23,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 3,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 16,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 6,
+              "engine.GameplayUnitShouldDimFlag": 27,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 3,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 3,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 2,
+              "ui.PublishActivePlayerTurnStart": 3,
+              "ui.PublishEndTurnDirty": 13,
+              "ui.PublishPlayerTurnStatus": 13,
+              "ui.SetEndTurnBlockingChanged": 5,
+              "ui.SetSpecificCityInfoDirty": 4,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 5,
+              "ui.doTurn": 2
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\2-control\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 21188
+          }
+        },
+        {
+          "name": "3-save",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "1",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\map.lua",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\checkpoint.c5rt"
+          ],
+          "pid": 26980,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save",
+          "exit_code": 0,
+          "wall_s": 18.85,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 2,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 4,
+              "engine.GameplayUnitShouldDimFlag": 18,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 2,
+              "ui.PublishEndTurnDirty": 7,
+              "ui.PublishPlayerTurnStatus": 7,
+              "ui.SetEndTurnBlockingChanged": 3,
+              "ui.SetSpecificCityInfoDirty": 3,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 3,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 1,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 18796
+          }
+        },
+        {
+          "name": "3-load",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "load",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\localization.db",
+            "--command",
+            "none",
+            "--turns",
+            "1",
+            "--save",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\checkpoint.c5rt",
+            "--save-out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\checkpoint.c5rt"
+          ],
+          "pid": 31232,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load",
+          "exit_code": 0,
+          "wall_s": 23.43,
+          "result": {
+            "mode": "load",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "skipped",
+              "load": "pass",
+              "validate": "pass",
+              "command": "skipped",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 1,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 2,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 8,
+              "engine.GameplayUnitFortify": 2,
+              "engine.GameplayUnitShouldDimFlag": 9,
+              "engine.GameplayYieldMightHaveChanged": 20,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 2,
+              "engine.UninitGlobals": 1,
+              "engine.sendPlayerInitialAIProcessed": 2,
+              "script.FreeLuaThread": 1,
+              "ui.PublishActivePlayerTurnEnd": 1,
+              "ui.PublishActivePlayerTurnStart": 1,
+              "ui.PublishEndTurnDirty": 6,
+              "ui.PublishPlayerTurnStatus": 6,
+              "ui.SetEndTurnBlockingChanged": 2,
+              "ui.SetSpecificCityInfoDirty": 1,
+              "ui.UpdateEndTurn": 2,
+              "ui.doTurn": 1
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_loaded.json",
+              "snap_post_load.json",
+              "snap_initial.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-load\\localization.db",
+              "save": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-save\\checkpoint.c5rt",
+              "map": "",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 23375
+          }
+        },
+        {
+          "name": "3-control",
+          "command": [
+            "D:\\civ5-r8-out\\r8-history\\civ5host64.exe",
+            "--dll",
+            "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+            "--mode",
+            "new",
+            "--out",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control",
+            "--db",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\modded.db",
+            "--text",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\localization.db",
+            "--command",
+            "move",
+            "--turns",
+            "2",
+            "--map",
+            "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\map.lua"
+          ],
+          "pid": 18508,
+          "run_dir": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control",
+          "exit_code": 0,
+          "wall_s": 18.29,
+          "result": {
+            "mode": "new",
+            "status": "pass",
+            "stages": {
+              "init": "pass",
+              "create": "pass",
+              "load": "skipped",
+              "validate": "pass",
+              "command": "pass",
+              "turn": "pass",
+              "snapshot": "pass",
+              "teardown": "pass"
+            },
+            "error": null,
+            "asserts": [],
+            "unsupported_calls": {},
+            "engine_calls": {
+              "engine.AutoSave": 3,
+              "engine.BeginSendBundle": 1,
+              "engine.DoMapSetup": 1,
+              "engine.EndSendBundle": 1,
+              "engine.FlushTurnReminders": 16,
+              "engine.GameplayCityPopulationChanged": 1,
+              "engine.GameplayMetTeam": 47,
+              "engine.GameplayTechAcquired": 3,
+              "engine.GameplayUnitFortify": 6,
+              "engine.GameplayUnitShouldDimFlag": 27,
+              "engine.GameplayUnitVisibility": 2,
+              "engine.GameplayWarStateChanged": 46,
+              "engine.GameplayYieldMightHaveChanged": 202,
+              "engine.GetAudioTagIndex": 13,
+              "engine.InitGlobals": 1,
+              "engine.SendAICivsProcessed": 3,
+              "engine.UninitGlobals": 1,
+              "engine.openSlot": 3,
+              "engine.sendPlayerInitialAIProcessed": 3,
+              "script.FreeLuaThread": 2,
+              "ui.AddDeferredWonderCommand": 1,
+              "ui.PublishActivePlayerTurnEnd": 2,
+              "ui.PublishActivePlayerTurnStart": 3,
+              "ui.PublishEndTurnDirty": 13,
+              "ui.PublishPlayerTurnStatus": 13,
+              "ui.SetEndTurnBlockingChanged": 5,
+              "ui.SetSpecificCityInfoDirty": 4,
+              "ui.UpdateCountryBorder": 7,
+              "ui.UpdateEndTurn": 5,
+              "ui.doTurn": 2
+            },
+            "injected": null,
+            "game": {
+              "turn": 2,
+              "players_alive": 2
+            },
+            "snapshots": [
+              "snap_initial.json",
+              "snap_after_command.json",
+              "snap_final.json"
+            ],
+            "inputs": {
+              "dll": "D:\\civ5-r8-out\\r8-history\\CvGameCore_Expansion2.dll",
+              "db": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\modded.db",
+              "text": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\localization.db",
+              "save": "",
+              "map": "D:\\civ5-r8-work\\r8\\history-roundtrip\\3-control\\map.lua",
+              "actions": "",
+              "mods": ""
+            },
+            "elapsed_ms": 18187
+          }
+        }
+      ],
+      "semantic_repeatability": "PASS",
+      "protected_changed": [],
+      "finished_utc": "2026-10-09T19:22:18.781663+00:00"
+    },
+    "combat_two_fresh_processes": [
+      {
+        "left": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\history-combat\\source\\snap_final.json",
+        "right": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\history-combat\\load1\\snap_initial.json",
+        "paths": [
+          {
+            "path": "turn",
+            "byte_equal": true,
+            "left_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "right_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "first_difference": null
+          },
+          {
+            "path": "active_player",
+            "byte_equal": true,
+            "left_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "right_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "first_difference": null
+          },
+          {
+            "path": "players",
+            "byte_equal": true,
+            "left_sha256": "c612030619283e71650562e877580ffcd0352cdb1ea99cd171f6ae6a9fe437b3",
+            "right_sha256": "c612030619283e71650562e877580ffcd0352cdb1ea99cd171f6ae6a9fe437b3",
+            "first_difference": null
+          },
+          {
+            "path": "map",
+            "byte_equal": true,
+            "left_sha256": "98a5e9ecde9df9c025042d31569960e1ce4401ea29709fd78871f93f3b60a89c",
+            "right_sha256": "98a5e9ecde9df9c025042d31569960e1ce4401ea29709fd78871f93f3b60a89c",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.rng.sync",
+            "byte_equal": true,
+            "left_sha256": "6f1d47af118f928332e4b537c83181a9a7b775e86c2f4d0af9c6d67a2c5dfad8",
+            "right_sha256": "6f1d47af118f928332e4b537c83181a9a7b775e86c2f4d0af9c6d67a2c5dfad8",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.economy",
+            "byte_equal": true,
+            "left_sha256": "a91b2172d27bca3dc2edbdcff68c1da0b287f2b64c202070d351bd73f007ce6a",
+            "right_sha256": "a91b2172d27bca3dc2edbdcff68c1da0b287f2b64c202070d351bd73f007ce6a",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.work",
+            "byte_equal": true,
+            "left_sha256": "fba25a9260676a9e73594c76fe4115da0c9d32182b487e677e6a90867505e3ac",
+            "right_sha256": "fba25a9260676a9e73594c76fe4115da0c9d32182b487e677e6a90867505e3ac",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "byte_equal": true,
+            "left_sha256": "287f8703e6940aea4af01bb288c55d364001c8790e0eedc404eae8937d9f6f87",
+            "right_sha256": "287f8703e6940aea4af01bb288c55d364001c8790e0eedc404eae8937d9f6f87",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.city_health",
+            "byte_equal": true,
+            "left_sha256": "096ee5e6891f84794d347a57bb8d79fa890f9c3eee4ec5a6fa6664be8f5eee05",
+            "right_sha256": "096ee5e6891f84794d347a57bb8d79fa890f9c3eee4ec5a6fa6664be8f5eee05",
+            "first_difference": null
+          }
+        ],
+        "paths_status": "PASS",
+        "raw_status": "FAIL",
+        "raw": {
+          "state_hash": {
+            "left": {
+              "map": "94d0aa0c368b5a5d",
+              "support": "a4d976f92a1105b2",
+              "bytes": 11879898
+            },
+            "right": {
+              "map": "94d0aa0c368b5a5d",
+              "support": "a4d976f92a1105b2",
+              "bytes": 11956994
+            },
+            "equal": false
+          },
+          "volatile": {
+            "left": {
+              "state_hash_game": "1facc9ee91b2a1f3",
+              "state_hash_teams": "5ffba82aa0f75397",
+              "state_hash_players": "3b9d14852bc19de8"
+            },
+            "right": {
+              "state_hash_game": "a707a7e588d18d45",
+              "state_hash_teams": "5ffba82aa0f75397",
+              "state_hash_players": "3d84d2489e2e86c4"
+            },
+            "equal": false
+          }
+        }
+      },
+      {
+        "left": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\history-combat\\source\\snap_final.json",
+        "right": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\history-combat\\load2\\snap_initial.json",
+        "paths": [
+          {
+            "path": "turn",
+            "byte_equal": true,
+            "left_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "right_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "first_difference": null
+          },
+          {
+            "path": "active_player",
+            "byte_equal": true,
+            "left_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "right_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "first_difference": null
+          },
+          {
+            "path": "players",
+            "byte_equal": true,
+            "left_sha256": "c612030619283e71650562e877580ffcd0352cdb1ea99cd171f6ae6a9fe437b3",
+            "right_sha256": "c612030619283e71650562e877580ffcd0352cdb1ea99cd171f6ae6a9fe437b3",
+            "first_difference": null
+          },
+          {
+            "path": "map",
+            "byte_equal": true,
+            "left_sha256": "98a5e9ecde9df9c025042d31569960e1ce4401ea29709fd78871f93f3b60a89c",
+            "right_sha256": "98a5e9ecde9df9c025042d31569960e1ce4401ea29709fd78871f93f3b60a89c",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.rng.sync",
+            "byte_equal": true,
+            "left_sha256": "6f1d47af118f928332e4b537c83181a9a7b775e86c2f4d0af9c6d67a2c5dfad8",
+            "right_sha256": "6f1d47af118f928332e4b537c83181a9a7b775e86c2f4d0af9c6d67a2c5dfad8",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.economy",
+            "byte_equal": true,
+            "left_sha256": "a91b2172d27bca3dc2edbdcff68c1da0b287f2b64c202070d351bd73f007ce6a",
+            "right_sha256": "a91b2172d27bca3dc2edbdcff68c1da0b287f2b64c202070d351bd73f007ce6a",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.work",
+            "byte_equal": true,
+            "left_sha256": "fba25a9260676a9e73594c76fe4115da0c9d32182b487e677e6a90867505e3ac",
+            "right_sha256": "fba25a9260676a9e73594c76fe4115da0c9d32182b487e677e6a90867505e3ac",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.combat.events",
+            "byte_equal": true,
+            "left_sha256": "287f8703e6940aea4af01bb288c55d364001c8790e0eedc404eae8937d9f6f87",
+            "right_sha256": "287f8703e6940aea4af01bb288c55d364001c8790e0eedc404eae8937d9f6f87",
+            "first_difference": null
+          },
+          {
+            "path": "diagnostics.city_health",
+            "byte_equal": true,
+            "left_sha256": "096ee5e6891f84794d347a57bb8d79fa890f9c3eee4ec5a6fa6664be8f5eee05",
+            "right_sha256": "096ee5e6891f84794d347a57bb8d79fa890f9c3eee4ec5a6fa6664be8f5eee05",
+            "first_difference": null
+          }
+        ],
+        "paths_status": "PASS",
+        "raw_status": "FAIL",
+        "raw": {
+          "state_hash": {
+            "left": {
+              "map": "94d0aa0c368b5a5d",
+              "support": "a4d976f92a1105b2",
+              "bytes": 11879898
+            },
+            "right": {
+              "map": "94d0aa0c368b5a5d",
+              "support": "a4d976f92a1105b2",
+              "bytes": 11956994
+            },
+            "equal": false
+          },
+          "volatile": {
+            "left": {
+              "state_hash_game": "1facc9ee91b2a1f3",
+              "state_hash_teams": "5ffba82aa0f75397",
+              "state_hash_players": "3b9d14852bc19de8"
+            },
+            "right": {
+              "state_hash_game": "a707a7e588d18d45",
+              "state_hash_teams": "5ffba82aa0f75397",
+              "state_hash_players": "3d84d2489e2e86c4"
+            },
+            "equal": false
+          }
+        }
+      }
+    ],
+    "native_decoder": {
+      "status": "PASS",
+      "artifact": "D:\\civ5-r8-work\\r8\\history-combat\\source\\checkpoint.c5rt",
+      "sha256": "342f5cb54e0669f334f127b425164f462f2323f26119dfa8b8ace1920522e7b3",
+      "header": {
+        "checkpoint": "final",
+        "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\history-combat\\source\\commands.jsonl",
+        "commands_sha256": "bba2ae77b7238f5c83df698413ff98bc252776de90465a013ad23377c4d8991a",
+        "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+        "diagnostic_history": "host-events-v1",
+        "dll_sha256": "2bd5b4b293a1a5b7a652c98cba68fbea1a1a8e8bbffe11079eb4d2df7426966f",
+        "fixture_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "host_sha256": "a17a6a4ba20da188259ad93ca9fef438bf7db3df68bdce5d54ee7705fa9d6795",
+        "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+        "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "rules": "VP-5.4.6-43;dll-sha256=2bd5b4b293a1a5b7a652c98cba68fbea1a1a8e8bbffe11079eb4d2df7426966f",
+        "runtime_sha256": "fa256e3ebbb5553a4bed022b3884e559bb713c1b2a59a63462805d5b1fd337e6",
+        "runtime_version": "civ5-x64-save-v1",
+        "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+      },
+      "checkpoint": [
+        30,
+        0
+      ],
+      "raw_sha256": "c6b1ab22a5a6f87082659d3f128763ffcf052187c8d66ad6369034c3853542b1",
+      "history": {
+        "status": "present",
+        "combat": 11,
+        "city_damage": 0
+      },
+      "decoder_cases": [
+        {
+          "case": "valid",
+          "exit": 0,
+          "output": "SAVE_OK 30 0 12705 11897059 c6b1ab22a5a6f87082659d3f128763ffcf052187c8d66ad6369034c3853542b1"
+        },
+        {
+          "case": "truncated",
+          "exit": 2,
+          "output": "invalid runtime save header"
+        },
+        {
+          "case": "checksum",
+          "exit": 2,
+          "output": "runtime save SHA256 mismatch"
+        },
+        {
+          "case": "version",
+          "exit": 2,
+          "output": "unsupported runtime save format version"
+        },
+        {
+          "case": "db_sha256",
+          "exit": 2,
+          "output": "incompatible runtime save db_sha256"
+        },
+        {
+          "case": "dll_sha256",
+          "exit": 2,
+          "output": "incompatible runtime save dll_sha256"
+        },
+        {
+          "case": "host_sha256",
+          "exit": 2,
+          "output": "incompatible runtime save host_sha256"
+        },
+        {
+          "case": "mods",
+          "exit": 2,
+          "output": "incompatible runtime save mods"
+        },
+        {
+          "case": "rules",
+          "exit": 2,
+          "output": "incompatible runtime save rules"
+        },
+        {
+          "case": "runtime_sha256",
+          "exit": 2,
+          "output": "incompatible runtime save runtime_sha256"
+        },
+        {
+          "case": "runtime_version",
+          "exit": 2,
+          "output": "incompatible runtime save runtime_version"
+        },
+        {
+          "case": "text_sha256",
+          "exit": 2,
+          "output": "incompatible runtime save text_sha256"
+        },
+        {
+          "case": "bad_hash",
+          "exit": 2,
+          "output": "invalid runtime save identity hash"
+        },
+        {
+          "case": "duplicate",
+          "exit": 2,
+          "output": "invalid or duplicate runtime save field"
+        },
+        {
+          "case": "unknown",
+          "exit": 2,
+          "output": "missing runtime save field"
+        },
+        {
+          "case": "field_count",
+          "exit": 2,
+          "output": "invalid runtime save field count"
+        },
+        {
+          "case": "history_version",
+          "exit": 2,
+          "output": "unsupported runtime save diagnostic history"
+        },
+        {
+          "case": "history_length",
+          "exit": 2,
+          "output": "invalid runtime save history lengths"
+        },
+        {
+          "case": "history_count",
+          "exit": 2,
+          "output": "runtime save history count exceeds bound"
+        },
+        {
+          "case": "history_sequence",
+          "exit": 2,
+          "output": "runtime save history sequence/turn mismatch"
+        },
+        {
+          "case": "history_json",
+          "exit": 2,
+          "output": "invalid runtime save history JSON"
+        },
+        {
+          "case": "history_absent_declared",
+          "exit": 0,
+          "output": "SAVE_OK 30 0 12705 11892603 8ef8c2dafe9049decdfeb4d0a66216d2649952d900febba541219eae7f314314"
+        },
+        {
+          "case": "length_or_checkpoint_0",
+          "exit": 2,
+          "output": "invalid runtime save lengths or checkpoint"
+        },
+        {
+          "case": "length_or_checkpoint_1",
+          "exit": 2,
+          "output": "invalid runtime save lengths or checkpoint"
+        },
+        {
+          "case": "length_or_checkpoint_2",
+          "exit": 2,
+          "output": "invalid runtime save lengths or checkpoint"
+        },
+        {
+          "case": "length_or_checkpoint_3",
+          "exit": 2,
+          "output": "invalid runtime save lengths or checkpoint"
+        },
+        {
+          "case": "length_or_checkpoint_4",
+          "exit": 2,
+          "output": "invalid runtime save lengths or checkpoint"
+        },
+        {
+          "case": "zlib_trailing",
+          "exit": 2,
+          "output": "runtime save corrupt zlib stream or length"
+        },
+        {
+          "case": "zlib_corrupt",
+          "exit": 2,
+          "output": "runtime save corrupt zlib stream or length"
+        },
+        {
+          "case": "string_length",
+          "exit": 2,
+          "output": "invalid or duplicate runtime save field"
+        }
+      ],
+      "publication": [
+        "new file",
+        "overwrite refused",
+        "reserved temp retained",
+        "missing parent refused"
+      ],
+      "commands": [
+        {
+          "name": "compile",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O1",
+            "/Ob2",
+            "/Zi",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/fp:precise",
+            "/DCIV5_HOST_X64",
+            "/DCIV5_DB_X64",
+            "/DCvGameDatabaseAPI=",
+            "/DCvLocalizationAPI=",
+            "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNDEBUG",
+            "/DSTRONG_ASSUMPTIONS",
+            "/DVPRELEASE_ERRORMSG",
+            "/DFXS_IS_DLL",
+            "/DWIN32",
+            "/D_WINDOWS",
+            "/D_USRDLL",
+            "/DEXTERNAL_PAUSING",
+            "/DCVGAMECOREDLL_EXPORTS",
+            "/DFINAL_RELEASE",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/D_WINDLL",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\CvGameCoreDLL_Expansion2",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\CvWorldBuilderMap\\include",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\CvGameCoreDLLUtil\\include",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\CvLocalization\\include",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\CvGameDatabase\\include",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\FirePlace\\include",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\FirePlace\\include\\FireWorks",
+            "/ID:\\civ5-r8-work\\r8\\vp43\\ThirdPartyLibs\\Lua51\\include",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5-r8\\host",
+            "-Wno-invalid-offsetof",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-comment",
+            "-Wno-enum-constexpr-conversion",
+            "-Wno-c++11-narrowing",
+            "-Wno-overloaded-virtual",
+            "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.cpp",
+            "/FoD:\\civ5-r8-work\\r8\\history-decoder3\\probe.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "link",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OPT:REF",
+            "/ERRORLIMIT:0",
+            "/demangle:no",
+            "/OUT:D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\host-amd64.manifest",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "advapi32.lib",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\r1_journal.obj"
+          ],
+          "exit": 1
+        },
+        {
+          "name": "abort",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang.exe",
+            "-target",
+            "x86_64-pc-windows-msvc",
+            "-c",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\abort.s",
+            "-o",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\abort.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "link-final",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OPT:REF",
+            "/ERRORLIMIT:0",
+            "/demangle:no",
+            "/OUT:D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\host-amd64.manifest",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "advapi32.lib",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\r1_journal.obj",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\abort.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "valid",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\valid.c5rt"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "truncated",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\truncated.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "checksum",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\checksum.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "version",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\version.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "db_sha256",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\db_sha256.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "dll_sha256",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\dll_sha256.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "host_sha256",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\host_sha256.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "mods",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\mods.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "rules",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\rules.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "runtime_sha256",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\runtime_sha256.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "runtime_version",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\runtime_version.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "text_sha256",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\text_sha256.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "bad_hash",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\bad_hash.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "duplicate",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\duplicate.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "unknown",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\unknown.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "field_count",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\field_count.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_version",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_version.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_length",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_length.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_count",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_count.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_sequence",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_sequence.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_json",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_json.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "history_absent_declared",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\history_absent_declared.c5rt"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "length_or_checkpoint_0",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\length_or_checkpoint_0.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "length_or_checkpoint_1",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\length_or_checkpoint_1.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "length_or_checkpoint_2",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\length_or_checkpoint_2.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "length_or_checkpoint_3",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\length_or_checkpoint_3.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "length_or_checkpoint_4",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\length_or_checkpoint_4.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "zlib_trailing",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\zlib_trailing.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "zlib_corrupt",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\zlib_corrupt.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "string_length",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "decode",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\string_length.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "publish",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "publish",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\published.c5rt"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "overwrite",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "publish",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\published.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "reserved-temp",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "publish",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\reserved.c5rt"
+          ],
+          "exit": 2
+        },
+        {
+          "name": "missing-parent",
+          "argv": [
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\probe.exe",
+            "publish",
+            "D:\\civ5-r8-work\\r8\\history-decoder3\\missing\\save.c5rt"
+          ],
+          "exit": 2
+        }
+      ],
+      "engine_loaded": false
+    },
+    "real_history_parser": [
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/Zc:sizedDealloc-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.obj"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.cpp(6,79): warning: function declared 'noreturn' should not return [-Winvalid-noreturn]\r\n    6 | extern \"C\" __declspec(noreturn) void __cdecl __std_terminate(void) { abort(); }\r\n      |                                                                               ^\r\n1 warning generated.\r\n"
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.exe",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\out\\x64\\host-amd64.manifest",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.obj"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\check_history.exe",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-130627-r4-i2-final3-a-new-1\\combat.jsonl",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-130627-r4-i2-final3-a-new-1\\city_damage.jsonl"
+        ],
+        "exit": 0,
+        "stdout": "PASS 2053 combat 104 city events; 8 malformed cases rejected\r\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "measurement": {
+    "status": "REPRODUCED",
+    "baseline_source": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\stand\\runs\\20261009-191421-r4-r8-baseline-source-new-1",
+    "first_raw_field": "CvGame::m_listReplayMessages",
+    "first_raw_offset": 5712,
+    "replay_count": [
+      769,
+      770
+    ],
+    "session_count": [
+      1,
+      2
+    ],
+    "first_gameplay_difference": {
+      "turn": 101,
+      "path": "players[8].units[0].x",
+      "uninterrupted": 117,
+      "reload": 118
+    },
+    "raw_bytes": [
+      40464126,
+      40541222
+    ],
+    "raw_delta_breakdown": {
+      "replay": 40,
+      "espionage_64_times_7_times_43_times_4": 77056
+    },
+    "loaded_field_comparison": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\baseline-load-fields.json",
+      "bytes": 10193054,
+      "sha256": "09ea314a9092f720a15b362d1cb6b9bed58a39f4016f182b48df201c0d79af3c"
+    },
+    "initial_field_comparison": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\baseline-initial-fields.json",
+      "bytes": 3903723,
+      "sha256": "18ab9be2bfdfd426623526c3e53c7d5606910227d26ed71985bb42431fc4a2a3"
+    },
+    "layout_proof": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\serialized-layout-proof.json",
+      "bytes": 42941,
+      "sha256": "c0becf2deadd8ad0c913d0b9dd5db3cde4acdf9f8305c497ea0a8f4e4cb9eecc"
+    },
+    "snapshot_side_effects": {
+      "left": {
+        "directory": "stand/runs/20261009-191421-r4-r8-baseline-source-new-1",
+        "checkpoint": "turn_100",
+        "raw_bytes": 40464126,
+        "raw_sha256": "e016ffe27a21b4b20dd289aacb9fe568ec413b3258b5759dd50210e6b2a5cf51"
+      },
+      "right": {
+        "directory": "stand/runs/20261009-191421-r4-r8-baseline-source-new-1",
+        "checkpoint": "save_boundary_100",
+        "raw_bytes": 40464126,
+        "raw_sha256": "e016ffe27a21b4b20dd289aacb9fe568ec413b3258b5759dd50210e6b2a5cf51"
+      },
+      "status": "PASS",
+      "alignment": "identical ordered field keys",
+      "first_raw_byte": null,
+      "first_serialized_fields": [],
+      "field_count": {
+        "left": 6497909,
+        "right": 6497909
+      },
+      "differences": []
+    },
+    "save_side_effects": {
+      "left": {
+        "directory": "stand/runs/20261009-191421-r4-r8-baseline-source-new-1",
+        "checkpoint": "save_boundary_100",
+        "raw_bytes": 40464126,
+        "raw_sha256": "e016ffe27a21b4b20dd289aacb9fe568ec413b3258b5759dd50210e6b2a5cf51"
+      },
+      "right": {
+        "directory": "stand/runs/20261009-191421-r4-r8-baseline-source-new-1",
+        "checkpoint": "saved_100",
+        "raw_bytes": 40464126,
+        "raw_sha256": "e016ffe27a21b4b20dd289aacb9fe568ec413b3258b5759dd50210e6b2a5cf51"
+      },
+      "status": "PASS",
+      "alignment": "identical ordered field keys",
+      "first_raw_byte": null,
+      "first_serialized_fields": [],
+      "field_count": {
+        "left": 6497909,
+        "right": 6497909
+      },
+      "differences": []
+    },
+    "reload_controls": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\baseline-reload1-paths.json",
+        "bytes": 25710,
+        "sha256": "7f30e69a99b0792558d2b12375616bc355dae4417e4b5207a1646bdb50f4c459"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r8\\host\\work\\r8\\baseline-reload2-paths.json",
+        "bytes": 25710,
+        "sha256": "1239dc9a1af16bf2d95f0dbcaf7648b1c47db17b946483ba1262a148c655d35d"
+      }
+    ],
+    "official_x86_control": "NOT RUN; no category-4 acceptance",
+    "candidate_status": "source-only hypotheses in isolated profiles; none promoted"
   }
 }

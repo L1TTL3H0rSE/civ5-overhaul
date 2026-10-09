@@ -1,3 +1,25 @@
+# R8 — in progress: commit 0 PASS; reload loss reproduced (2026-10-09)
+
+The native v1 envelope now carries exact combat and city-damage callback history,
+validated before the DLL reader. Three R2 triplets, two fresh immediate reloads of
+the existing 30-turn combat fixture (nine PATHS byte-equal), 30 native decoder cases
+and four publication checks pass. Huge-43 history qualification is still running.
+
+A new R7-sparse 105-turn producer and two fresh turn-100 reloads reproduce the gameplay
+split at turn 101: player 8's first unit x=117 versus 118. The first serialized byte
+split is offset 5712, `CvGame::m_listReplayMessages` (769 versus 770 records); the
+load reader also increments sessions 1 to 2. Seven espionage-AI vectors double
+43 to 86 in all 64 players: the reader appends to initialized vectors. These explain
+the exact 77,096-byte increase. Treasury fields and all three measured RNG streams
+are initially equal. Source-tagged cache comparisons retain the real danger cache,
+worked-plot order, yield caches, tactical/pathing state and map water flags. No cache
+candidate or category-4 acceptance is promoted at this point.
+
+Evidence: [r8-reload.json](../stand/evidence/r8-reload.json). The original R4 gold 8/7
+case is the turn-105 timing-only danger control; the production control first differs
+in unit movement at 101. Snapshot projection and save writing themselves produce
+zero differences in 6,497,909 tagged entries at the turn-100 save boundary.
+
 # R8 commit 0 â€” PASS (2026-10-09); reload investigation pending
 
 Rebuilt the merged R6+R7 host and all 173 VP translation units for both O1 x64 and

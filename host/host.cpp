@@ -21,6 +21,7 @@
 static ModRegistry activatedMods;
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
+#include "save_history.h"
 #define R1_ICV(name) r1_call(name);
 #else
 #define R1_ICV(name)
@@ -64,6 +65,20 @@ static struct Run {
         combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
+
+#ifdef CIV5_HOST_X64
+RuntimeSaveHistory captureRuntimeSaveHistory() {
+    RuntimeSaveHistory history;
+    history.combat = g.combatEvents; history.cityDamage = g.cityDamageEvents;
+    return history;
+}
+
+void restoreRuntimeSaveHistory(const RuntimeSaveHistory& history) {
+    g.combatEvents = history.combat; g.cityDamageEvents = history.cityDamage;
+    g.combatSequence = (int)g.combatEvents.size();
+    g.lastCombat = g.combatEvents.empty() ? "null" : g.combatEvents.back();
+}
+#endif
 
 static std::string jstr(const std::string& s) {
     std::string o = "\"";
