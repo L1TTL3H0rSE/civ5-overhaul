@@ -9,6 +9,10 @@ B1 rules are unchanged. The loaded input pair passes the turn-5 event, matches i
 journals through 14 turns, then stops for mandatory promotion (type 9). This is
 repeatability evidence, not the requested 30-turn acceptance.
 
+Congress proposal choices are available as `choices.congress`, with `league_enact`
+and `league_repeal` commands in the flat schema. Native proposal readiness/counts
+and candidate legality are checked. B1 has no new Congress selection rule.
+
 The existing deterministic B1 agent now uses `civ5-runtime session --interactive` with
 `--observe-players 0,1 --observation-version 2`. The caller submits one command only after the
 previous acknowledged observation has passed Rust's guards and the stand's separate fog audit.

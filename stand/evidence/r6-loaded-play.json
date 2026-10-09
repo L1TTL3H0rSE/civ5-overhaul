@@ -2741,6 +2741,110 @@
         "x86 control fails with caught C++ exception 0xe06d7363; it is not a successful import. No process killed."
       ],
       "blocked_capability": "Import of this old Casimir save, not the current B1 copied input."
+    },
+    "congress": {
+      "status": "PASS",
+      "scenario": "R5 Industrial-start new tiny map, not loaded Austria",
+      "turn": 253,
+      "blocking_before": 20,
+      "blocking_after": 3,
+      "before": [
+        {
+          "can_propose": true,
+          "id": 0,
+          "options": [
+            {
+              "choice": 1,
+              "choice_text": "Greece",
+              "description": "Sanction: Greece",
+              "enact": true,
+              "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 3,
+              "type": "RESOLUTION_PLAYER_EMBARGO"
+            }
+          ],
+          "remaining": 1
+        }
+      ],
+      "after": [
+        {
+          "can_propose": false,
+          "id": 0,
+          "options": [],
+          "remaining": 0
+        }
+      ],
+      "selected": {
+        "choice": 1,
+        "choice_text": "Greece",
+        "description": "Sanction: Greece",
+        "enact": true,
+        "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+        "id": 3,
+        "type": "RESOLUTION_PLAYER_EMBARGO"
+      },
+      "checks": {
+        "path": "host\\work\\r6\\congress-options-save\\checks.json",
+        "sha256": "2e200bca1533129593db7813b2fbf6364ebdde7365de7521b221a704e240371a"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+        "session",
+        "--host",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin\\civ5host64.exe",
+        "--interactive",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1",
+        "--timeout-ms",
+        "3600000",
+        "--",
+        "--mode",
+        "new",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\gameplay.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\localization.db",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin",
+        "--map",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\tiny_map.lua",
+        "--seed",
+        "12345",
+        "--observe-players",
+        "0,1",
+        "--observation-version",
+        "2",
+        "--intro-greeting",
+        "close",
+        "--command",
+        "none",
+        "--save-out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+      ],
+      "save": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "ff42bc2fcd506d5b11b552a9c7ed6104f45cd332150298f7c11829855a534975",
+        "size": 158234,
+        "mtime_utc": "2026-10-09T16:17:13.044744+00:00"
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 32272,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "audit": "PASS",
+      "limit": "Exploratory next end_turn hit real diplomatic objection state=12, still unsupported; no silent skip; first failure retained under congress-options-native"
     }
   },
   "commands": [
@@ -4094,6 +4198,189 @@
       "exit": 0,
       "end": "2026-10-09T16:01:22.601570+00:00",
       "log_sha256": "368631ace5a379516466cf9609ca2b99bc1b90be85b5a0b9c6982b2274aafbd1"
+    },
+    {
+      "name": "congress-state",
+      "argv": [
+        "python",
+        "host/work/r6/congress_play.py",
+        "--host",
+        "host/work/r6/congress-bin/civ5host64.exe",
+        "--runtime",
+        "runtime/target/debug/civ5-runtime.exe",
+        "--out",
+        "host/work/r6/congress-state"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:01:05.835893+00:00",
+      "pid": 1312,
+      "exit": 0,
+      "end": "2026-10-09T16:04:25.776961+00:00",
+      "log_sha256": "13305cd84cd4cb07165b3dd93bebff306ab206841d960d8bf1bbd8924bb482a6"
+    },
+    {
+      "name": "congress-host-build",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:06:21.486333+00:00",
+      "pid": 36076,
+      "exit": 1,
+      "end": "2026-10-09T16:06:28.272186+00:00",
+      "log_sha256": "c38769a550b13b4a790b071e25a64b7636963510a8a58fb0e75916e665baf6da"
+    },
+    {
+      "name": "congress-rust-build",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:06:29.033990+00:00",
+      "pid": 39068,
+      "exit": 0,
+      "end": "2026-10-09T16:06:34.518276+00:00",
+      "log_sha256": "1f4d19d4ea32c16f186675fb90ca01257c5e180f6f00c8f5ccfc81508e3689c5"
+    },
+    {
+      "name": "congress-pure",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_events",
+        "stand.bench.test_bench",
+        "stand.bench.test_llm",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:07:23.740264+00:00",
+      "pid": 6164,
+      "exit": 0,
+      "end": "2026-10-09T16:08:05.804630+00:00",
+      "log_sha256": "ff618f3dd8d47bafa8aaafbd12cf4d977a7a1f77ba4928225e08195fe0e77d9d"
+    },
+    {
+      "name": "congress-host-build-2",
+      "argv": [
+        "python",
+        "host/build_x64.py",
+        "--vp",
+        "host/work/r6/vp",
+        "--reuse-vp"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:07:13.355092+00:00",
+      "pid": 23444,
+      "exit": 0,
+      "end": "2026-10-09T16:08:11.401385+00:00",
+      "log_sha256": "0b5eed592a4edf896d7910f7744568f8c0b7b278882948c76c658cdf646f0925"
+    },
+    {
+      "name": "congress-options-build",
+      "argv": [
+        "python",
+        "host/work/r6/build_congress.py"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:08:43.494560+00:00",
+      "pid": 31356,
+      "exit": 0,
+      "end": "2026-10-09T16:08:54.891981+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "congress-rust-build-2",
+      "argv": [
+        "C:/Dev/_Personal/_Mods/civ5-p2-rust/runtime/toolchain/rust/bin/cargo.exe",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "runtime/Cargo.toml"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:08:53.738128+00:00",
+      "pid": 36140,
+      "exit": 0,
+      "end": "2026-10-09T16:08:56.731266+00:00",
+      "log_sha256": "f7fbfe1b15c24cbfacc5f5a09061f21305de877852c327580d8897ba8c1700b3"
+    },
+    {
+      "name": "congress-options-native",
+      "argv": [
+        "python",
+        "host/check_r6_congress.py",
+        "--host",
+        "host/work/r6/congress-options-bin/civ5host64.exe",
+        "--runtime",
+        "runtime/target/debug/civ5-runtime.exe",
+        "--out",
+        "host/work/r6/congress-options-native"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:09:33.437330+00:00",
+      "pid": 15712,
+      "exit": 1,
+      "end": "2026-10-09T16:12:57.680504+00:00",
+      "log_sha256": "9eff07c3da3bb5632b3ff612821afb19fc396c062722ee74993219d8bdaabace"
+    },
+    {
+      "name": "congress-pure-specific",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.play.test_congress",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:15:10.136961+00:00",
+      "pid": 31740,
+      "exit": 0,
+      "end": "2026-10-09T16:15:10.462319+00:00",
+      "log_sha256": "a25e845e317b5c51e14360962eb38040f100dc6346af443b0bfe3a481a9b6d91"
+    },
+    {
+      "name": "congress-rust-tests",
+      "argv": [
+        "python",
+        "runtime/tests/test_congress_observation.py",
+        "runtime/target/debug/civ5-runtime.exe",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:15:10.534807+00:00",
+      "pid": 6112,
+      "exit": 0,
+      "end": "2026-10-09T16:15:11.550904+00:00",
+      "log_sha256": "9930940a86ae51704761554478aaf74339469b50d2b63dc862df9e33568e2158"
+    },
+    {
+      "name": "congress-options-save",
+      "argv": [
+        "python",
+        "host/check_r6_congress.py",
+        "--host",
+        "host/work/r6/congress-options-bin/civ5host64.exe",
+        "--runtime",
+        "runtime/target/debug/civ5-runtime.exe",
+        "--out",
+        "host/work/r6/congress-options-save"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r6",
+      "start": "2026-10-09T16:14:14.166789+00:00",
+      "pid": 14064,
+      "exit": 0,
+      "end": "2026-10-09T16:17:13.382855+00:00",
+      "log_sha256": "81877dd8ee5021b9694db031f93b96f775b3e8e20f7958c33700ed983ac0f867"
     }
   ],
   "binary_analysis": "NOT USED",

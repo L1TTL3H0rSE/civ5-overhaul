@@ -1,6 +1,7 @@
 // R3: enumerate the engine's loaded type registry, then ask the actual VP legality getters.
 #pragma once
 #include "observation_events.h"
+#include "observation_congress.h"
 
 static std::string observationCandidates(lua_State* L, const std::string& prefix,
                                         const std::string& predicate, bool audit, DiagnosticCoverage& coverage, int* count = NULL) {
@@ -89,6 +90,8 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, Databa
     out += "]";
 #ifdef CIV5_HOST_X64
     out += ",\"events\":" + observationEvents(db, L, viewer, audit, coverage);
+    out += ",\"congress\":" + observationCongress(db, L, viewer, audit, coverage);
+
 #endif
     return out + "}";
 }

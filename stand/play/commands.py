@@ -13,6 +13,7 @@ attack PLAYER:UNIT_ID       melee against an adjacent visible enemy at war
 ranged PLAYER:UNIT_ID       ranged attack against a visible enemy at war
 promote NUMBER|PROMOTION_*  choose from the selected unit's real legal list
 event_choice EVENT_ID CHOICE_ID  select a listed legal player event option
+league_enact RESOLUTION_ID CHOICE_ID / league_repeal RESOLUTION_ID  propose to Congress
 end / end_turn             end turn after mandatory choices and unit orders
 save                       save v1 and close (x64)
 reload                     save v1, reload it and keep playing in this client
@@ -54,6 +55,11 @@ def parse(line, obs, selection):
         return token
 
     economy = obs['own']['economy']['players'][0]
+    if op in ('league_enact', 'league_repeal') and len(args) == (2 if op == 'league_enact' else 1):
+        resolution = int(args[0]); option = int(args[1]) if len(args) == 2 else -1
+        if not any(o['enact'] == (op == 'league_enact') and o['id'] == resolution and o['choice'] == option for league in obs['choices'].get('congress', []) for o in league['options']):
+            raise ValueError('league proposal outside current legal options')
+        return command(op, **(dict(resolution=resolution, choice=option) if op == 'league_enact' else dict(resolution=resolution)))
     if op == 'event_choice' and len(args) == 2:
         event, option = map(int, args)
         if not any(e['id'] == event and any(o['id'] == option for o in e['options']) for e in obs['choices'].get('events', [])):

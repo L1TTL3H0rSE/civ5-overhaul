@@ -21,6 +21,7 @@ Additional controls:
 | `promote NUMBER` / `promote PROMOTION_*` | Select from this own unit's engine legal list |
 | `ranged PLAYER:UNIT_ID` | Request a ranged attack on an identified visible enemy at war |
 | `event_choice EVENT_ID CHOICE_ID` | Select one displayed native legal player-event option |
+| `league_enact RESOLUTION_ID CHOICE_ID` / `league_repeal RESOLUTION_ID` | Submit a displayed legal Congress proposal |
 
 Use a new output directory for every run. V1 saves require their exact host/DLL/DB/text profile;
 a rebuild is not a save migration. R6 displays active player events and their localized

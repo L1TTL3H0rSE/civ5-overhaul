@@ -9,6 +9,8 @@ import sys
 
 
 COMMANDS = [
+    {"type": "league_enact", "unit": -1, "params": {"resolution": "integer", "choice": "integer"}},
+    {"type": "league_repeal", "unit": -1, "params": {"resolution": "integer"}},
     {"type": "event_choice", "unit": -1, "params": {"event": "integer", "choice": "integer"}},
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
@@ -80,6 +82,8 @@ SHAPE_V2_ACTIONS = dict(SHAPE_V2_RETAINED, own=dict(SHAPE_V2_RETAINED['own'], ec
 EVENT_TEXT = dict(id=int, type=str, description_key=(str, type(None)), description=(str, type(None)), help_key=(str, type(None)), help=(str, type(None)))
 EVENT = dict(EVENT_TEXT, options=[EVENT_TEXT])
 SHAPE_V2_EVENTS = dict(SHAPE_V2_ACTIONS, choices=dict(SHAPE_V2_ACTIONS['choices'], events=[EVENT]))
+LEAGUE_OPTION = dict(id=int, choice=int, enact=bool, type=str, description=str, choice_text=str, help=str)
+SHAPE_V2_CONGRESS = dict(SHAPE_V2_EVENTS, choices=dict(SHAPE_V2_EVENTS['choices'], congress=[dict(id=int, remaining=int, can_propose=bool, options=[LEAGUE_OPTION])]))
 
 
 def unique_object(pairs):
@@ -112,7 +116,7 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    check_shape(obs, (SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -146,6 +150,13 @@ def validate_observation(obs):
         for rows in [obs['choices'].get('events', [])] + [e['options'] for e in obs['choices'].get('events', [])]:
             if len({r['id'] for r in rows}) != len(rows) or any(r['id'] < 0 or not r['type'] for r in rows):
                 raise ValueError('invalid/duplicate event identity')
+        leagues = obs['choices'].get('congress', [])
+        if len(leagues) > 1 or any(l['id'] < 0 or l['remaining'] < 0 or not l['can_propose'] and l['options'] for l in leagues):
+            raise ValueError('invalid league or proposal budget')
+        for league in leagues:
+            keys = [(o['enact'], o['id'], o['choice']) for o in league['options']]
+            if len(keys) != len(set(keys)) or any(o['id'] < 0 or o['choice'] < -1 or not o['type'].startswith('RESOLUTION_') or not o['enact'] and o['choice'] != -1 for o in league['options']):
+                raise ValueError('invalid/duplicate league options')
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     for plot in obs['plots']:

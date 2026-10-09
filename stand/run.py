@@ -214,7 +214,7 @@ def action_text(actions):
         p = c['params']
         symbol = (f'{p["target_player"]}:{p["target_unit"]}' if c['type'] in ('attack', 'ranged_attack') else
                   next((p[k] for k in ('name', 'tech', 'building', 'branch', 'unit_type', 'build', 'promotion', 'policy', 'project', 'process') if k in p), '-'))
-        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('event', p.get('x', -1)), p.get('choice', p.get('y', -1)), symbol)))
+        lines.append(' '.join(str(v) for v in (c['seq'], c['turn'], c['phase'], c['player'], c['unit'], c['type'], p.get('event', p.get('resolution', p.get('x', -1))), p.get('choice', p.get('y', -1)), symbol)))
     return '\n'.join(lines) + '\n'
 
 
@@ -533,7 +533,7 @@ def validate_terminal(terminal, team):
 
 
 def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None):
-    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else ''), 'choices')
+    exact_keys(choices, 'research production policy_branches policies' + (' promotions' if 'promotions' in choices else '') + (' events' if 'events' in choices else '') + (' congress' if 'congress' in choices else ''), 'choices')
     exact_keys(mandatory, 'research production policy blocking_type', 'mandatory')
     if (type(mandatory['research']) is not bool or type(mandatory['policy']) is not bool
             or type(mandatory['blocking_type']) is not int or mandatory['blocking_type'] < -1
@@ -586,6 +586,26 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
             expected['promotions'].append(dict(unit=row['unit'], promotions=candidates(row['promotions'], 'PROMOTION_')))
         if unit_ids is None or units != unit_ids:
             raise Refused('promotion choices omit or add an own unit')
+    if 'congress' in choices:
+        expected['congress'] = []
+        if not isinstance(choices['congress'], list) or len(choices['congress']) > 1:
+            raise Refused('invalid active league list')
+        for league in choices['congress']:
+            exact_keys(league, 'id remaining can_propose options', 'league')
+            if type(league['id']) is not int or league['id'] < 0 or type(league['remaining']) is not int or league['remaining'] < 0 or type(league['can_propose']) is not bool:
+                raise Refused('invalid native proposal budget')
+            options = []; seen = set()
+            for row in league['options']:
+                exact_keys(row, 'id choice enact type description choice_text help' + (' allowed' if audit else ''), 'league option')
+                if any(type(row[k]) is not int for k in ('id', 'choice')) or type(row['enact']) is not bool or row['id'] < 0 or row['choice'] < -1 or not row['enact'] and row['choice'] != -1:
+                    raise Refused('invalid league option identity')
+                key = row['enact'], row['id'], row['choice']
+                if key in seen or any(type(row[k]) is not str for k in ('type', 'description', 'choice_text', 'help')) or audit and type(row['allowed']) is not bool:
+                    raise Refused('invalid/duplicate league option metadata')
+                seen.add(key)
+                if not audit or row['allowed']: options.append({k:v for k,v in row.items() if k != 'allowed'})
+            if not league['can_propose'] and options: raise Refused('league options without native proposal readiness')
+            expected['congress'].append(dict(id=league['id'], remaining=league['remaining'], can_propose=league['can_propose'], options=options))
     if 'events' in choices:
         expected['events'] = []; event_ids = set()
         for event in choices['events']:

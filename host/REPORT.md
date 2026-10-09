@@ -1,5 +1,12 @@
 # R6 — IN PROGRESS (2026-10-09, codex/R6 from 8e45df3)
 
+Congress type 20: PASS for the requested decision boundary. The reproduced R5
+Industrial-start state at turn 253 offers real legal proposals; enact resolution 3,
+choice 1 consumes one proposal and clears the blocker through the native net handler.
+The next skip, v1 save, both-viewer fog audit and host exit 0 pass. The exploratory
+next turn separately exposed diplomacy state 12; it remains unsupported. This R5
+Congress state belongs to a new Industrial scenario, not the loaded Austria copy.
+
 R5 turn-41 article transform: requalified against the original x86 localization
 library and the rebuilt x64 library (11/11 exact text and byte-length matches).
 R4 already contains the needed uppercase article grammar. TXT_KEY metadata chooses

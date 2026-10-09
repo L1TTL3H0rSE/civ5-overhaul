@@ -1,5 +1,21 @@
 # Headless host: run contract
 
+## R6 Congress proposals
+
+`choices.congress` exposes the active league to its member: native `CanPropose`,
+remaining proposal count, and legal enact/repeal options with localized resolution,
+choice and help text. The audit retains the native legality flag for every candidate.
+`league_enact RESOLUTION_ID CHOICE_ID` and `league_repeal RESOLUTION_ID` use
+`ICvNetMessageHandler3::ResponseLeagueProposeEnact/Repeal`. Preflight checks native
+readiness and legality; native and Rust postconditions require exactly one proposal
+consumed. A zero remaining count is read explicitly, not inferred from absence.
+
+The reproduced R5 blocking type 20 is the separate Industrial-start scenario at
+turn 253, not the loaded Austria-labelled save. Selecting resolution 3 / choice 1
+clears it; next skip, fog audit, save and clean exit pass. A subsequent end_turn in
+the exploratory run encountered diplomacy state 12 (objection to the proposal),
+still unsupported. No automatic Congress decision rule was added to B1.
+
 ## R6 player event choices
 
 The x64 v2 observation adds `choices.events`: active own event IDs/types, TXT_KEY

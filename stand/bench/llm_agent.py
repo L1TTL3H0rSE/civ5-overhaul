@@ -285,6 +285,8 @@ def parse_response(text, obs):
     elif command['unit'] not in {u['id'] for u in obs['own']['units']}:
         raise ValueError('unit must be an observed own unit')
     kind, choices = command['type'], obs['choices']
+    if kind in ('league_enact', 'league_repeal') and not any(o['enact'] == (kind == 'league_enact') and o['id'] == params['resolution'] and o['choice'] == params.get('choice', -1) for league in choices.get('congress', []) for o in league['options']):
+        raise ValueError('league proposal outside current legal options')
     if kind == 'event_choice' and not any(e['id'] == params['event'] and any(o['id'] == params['choice'] for o in e['options']) for e in choices.get('events', [])):
         raise ValueError('event choice outside current legal options')
     if kind == 'research' and params['tech'] not in choices['research']:
@@ -368,6 +370,8 @@ def choice_context(obs, command):
 
 def mandatory_gap(obs):
     required = obs['mandatory']
+    if required['blocking_type'] == 20:
+        return not any(l['options'] for l in obs['choices'].get('congress', []))
     if required['blocking_type'] == 26:
         return not any(e['options'] for e in obs['choices'].get('events', []))
     if required['blocking_type'] not in (-1, 0, 1, 2, 3, 7, 8, 9, 11):

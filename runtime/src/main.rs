@@ -150,6 +150,8 @@ fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTr
     }
     match action.kind.as_str() {
         "event_choice" if action.unit == -1 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
+        "league_enact" if action.unit == -1 && action.x >= 0 && action.y >= -1 && fields[8] == "-" => (),
+        "league_repeal" if action.unit == -1 && action.x >= 0 && action.y == -1 && fields[8] == "-" => (),
         "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
         "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
@@ -1612,6 +1614,11 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         if action.kind == "event_choice" {
             next_observations.iter().find(|o| o.player() == action.player)
                 .ok_or("event player observation missing")?.event_consumed(action.x)?;
+        }
+        if matches!(action.kind.as_str(), "league_enact" | "league_repeal") {
+            let before = observations.iter().find(|o| o.player() == action.player).ok_or("league player observation missing")?;
+            let after = next_observations.iter().find(|o| o.player() == action.player).ok_or("league player observation missing")?;
+            before.proposal_consumed(after)?;
         }
         if matches!(action.kind.as_str(), "research" | "production" | "train" | "project" | "process") {
             let prior = economy(&state, action.player)?;

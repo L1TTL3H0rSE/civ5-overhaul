@@ -28,7 +28,14 @@ struct TerminalReason {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Choices { #[serde(default)] events: Option<Vec<Event>>, #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+struct Choices { #[serde(default)] congress: Option<Vec<League>>, #[serde(default)] events: Option<Vec<Event>>, #[serde(default)] promotions: Option<Vec<PromotionChoices>>, research: Vec<String>, production: Vec<CityChoices>, policy_branches: Vec<String>, policies: Vec<String> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct League { id: i64, remaining: i64, can_propose: bool, options: Vec<LeagueOption> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct LeagueOption { id: i64, choice: i64, enact: bool, #[serde(rename="type")] kind: String,
+    description: String, choice_text: String, help: String }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct EventOption { id: i64, #[serde(rename="type")] kind: String,
@@ -211,6 +218,15 @@ impl Observation {
         if events.iter().any(|e| e.id == id) { return Err("chosen event is still active".into()); }
         Ok(())
     }
+    pub fn proposal_consumed(&self, after: &Observation) -> Result<()> {
+        let before = self.choices.as_ref().and_then(|c| c.congress.as_ref()).ok_or("proposal choices missing")?;
+        let after = after.choices.as_ref().and_then(|c| c.congress.as_ref()).ok_or("proposal result missing")?;
+        if before.len()!=1 || after.len()!=1 || after[0].id!=before[0].id
+            || after[0].remaining!=before[0].remaining-1 {
+            return Err("proposal did not consume exactly one native proposal".into());
+        }
+        Ok(())
+    }
     fn xy(&self, x: i64, y: i64) -> bool { (0..self.map.width).contains(&x) && (0..self.map.height).contains(&y) }
     fn known_owner(&self, owner: Option<i64>) -> bool {
         owner.is_none_or(|p| p == -1 || p == self.viewer.player || self.contacts.iter().any(|c| c.player == p))
@@ -331,6 +347,17 @@ impl Observation {
                 return Err("invalid terminal state/reason or restricted viewer disclosure".into());
             }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
+            if let Some(leagues) = &choices.congress {
+                if leagues.len()>1 { return Err("more than one active league".into()); }
+                for league in leagues {
+                    let mut options = BTreeSet::new();
+                    if league.id<0 || league.remaining<0 || (!league.can_propose && !league.options.is_empty()) || league.options.iter().any(|o| o.id<0 || o.choice< -1
+                        || (!o.enact && o.choice != -1) || !valid_symbol(&o.kind,"RESOLUTION_")
+                        || !options.insert((o.enact,o.id,o.choice))) {
+                        return Err("invalid/duplicate native league option".into());
+                    }
+                }
+            }
             if let Some(events) = &choices.events {
                 let mut ids = BTreeSet::new();
                 for event in events {
@@ -418,6 +445,10 @@ impl Observation {
             return Err("observed action target is outside the map".into());
         }
         let economy = &self.own.economy.players[0];
+        if matches!(action.kind.as_str(), "league_enact" | "league_repeal") && !self.choices.as_ref().and_then(|c| c.congress.as_ref())
+            .is_some_and(|leagues| leagues.iter().any(|l| l.options.iter().any(|o| o.enact == (action.kind=="league_enact") && o.id==action.x && o.choice==action.y))) {
+            return Err("league proposal outside observed legal options".into());
+        }
         if action.kind == "event_choice" && !self.choices.as_ref().and_then(|c| c.events.as_ref())
             .is_some_and(|events| events.iter().any(|e| e.id == action.x && e.options.iter().any(|o| o.id == action.y))) {
             return Err("event choice outside current legal options".into());

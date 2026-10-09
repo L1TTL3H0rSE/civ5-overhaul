@@ -27,11 +27,12 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice")) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
-    if (a.type == "event_choice") parameters = a.unit == -1 && a.x >= 0 && a.y >= 0 && a.checkpoint == "-";
+    if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
+    else if (a.type == "event_choice") parameters = a.unit == -1 && a.x >= 0 && a.y >= 0 && a.checkpoint == "-";
     else if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
     else if (a.type == "policy_branch") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_BRANCH_");
     else if (a.type == "policy") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_");
@@ -179,6 +180,20 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
             err = "event choice not applicable: native event activity, parent or legality check refused"; return false;
         }
     }
+    if (a.type == "league_enact" || a.type == "league_repeal") {
+        int allowed = -1;
+        if (a.type == "league_enact") {
+            Database::Results row;
+            std::string sql = "SELECT ID FROM Resolutions WHERE ID=" + num(a.x);
+            if (!engine.db->Execute(row, sql.c_str()) || !row.Step()) { err = "league proposal not applicable: unknown resolution ID"; return false; }
+        }
+        std::string league = "Game.GetActiveLeague()";
+        std::string predicate = league + "~=nil and " + league + ":CanPropose(" + num(a.player) + ") and " + league
+            + (a.type == "league_enact" ? ":CanProposeEnact(" + num(a.x) + "," + num(a.player) + "," + num(a.y) + ")" : ":CanProposeRepeal(" + num(a.x) + "," + num(a.player) + ")");
+        if (!readOnlyScalar(engine.script.state(), predicate, allowed) || allowed != 1) {
+            err = "league proposal not applicable: native CanPropose/CanProposeEnact/CanProposeRepeal refused"; return false;
+        }
+    }
     if (promotionAction(a.type)) {
         ICvUnit1* u = pl->GetUnit(a.unit); int id = actionInfo(ctx, a, engine.db), allowed = 0;
         if (!u || u->IsBusy() || id < 0 || !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanPromote(" + num(id) + ",-1)", allowed) || !allowed) {
@@ -296,6 +311,18 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (!readOnlyScalar(engine.script.state(), lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":HasPolicy(" + num(infoType(ctx, opener.c_str())) + ")", applied) || !applied) {
             err = "policy branch/opener was not applied by VP"; return false;
         }
+    } else if (a.type == "league_enact" || a.type == "league_repeal") {
+        int league = -1, before = -1, after = -1; lua_State* L = engine.script.state();
+        std::string count = "Game.GetActiveLeague():GetRemainingProposalsForMember(" + num(a.player) + ")";
+        if (!readOnlyScalar(L, "Game.GetActiveLeague():GetID()", league) || !readOnlyScalar(L, count, before) || before < 1) { err = "native proposal budget unavailable"; return false; }
+        ICvNetMessageHandler3* net = ctx->GetNetMessageHandler()->QueryInterface<ICvNetMessageHandler3>();
+        if (!net) { err = "unsupported: ICvNetMessageHandler3 league proposal interface unavailable"; return false; }
+        if (!journal(ctx, a.phase.c_str(), a.player, -1, a.type.c_str(), "{\"resolution\":" + num(a.x) + ",\"choice\":" + num(a.y) + "}")) { net->Destroy(); return false; }
+        if (a.type == "league_enact") net->ResponseLeagueProposeEnact((LeagueTypes)league, (ResolutionTypes)a.x, (PlayerTypes)a.player, a.y);
+        else net->ResponseLeagueProposeRepeal((LeagueTypes)league, a.x, (PlayerTypes)a.player);
+        net->Destroy();
+        engine.update(game);
+        if (!readOnlyScalar(L, count, after) || after != before - 1) { err = "native league proposal did not consume exactly one proposal"; return false; }
     } else if (a.type == "event_choice") {
         if (!journal(ctx, a.phase.c_str(), a.player, -1, "event_choice", "{\"event\":" + num(a.x) + ",\"choice\":" + num(a.y) + "}")) return false;
         lua_State* L = engine.script.state(); int top = lua_gettop(L);
