@@ -31,16 +31,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', required=True, type=Path)
     p.add_argument('--toolchain', required=True, type=Path)
+    p.add_argument('--out', type=Path, default=Path(__file__).resolve().parent / 'work/v1',
+                   help='private recipe and build metadata directory')
     a = p.parse_args()
     source, tc = a.source.resolve(), a.toolchain.resolve()
     if source.name != 'civ5-vp-v1' or source == tc.parent / 'vp-src':
-        p.error('V1 builds only in the private civ5-vp-v1 tree')
+        p.error('state-fix builds only in the private civ5-vp-v1 tree')
     branch = subprocess.check_output(['git', '-C', str(source), 'branch', '--show-current'], text=True).strip()
-    if branch != 'codex/V1':
-        p.error('private source must be on codex/V1')
+    if branch not in ('codex/V1', 'codex/V2'):
+        p.error('private source must be on codex/V1 or codex/V2')
     reference = tc / 'build_vp_clang_local.py'
     script = bounded_recipe(reference.read_text(encoding='utf-8'))
-    out = Path(__file__).resolve().parent / 'work/v1'
+    out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     recipe = out / 'build_vp.py'
     recipe.write_text(script, encoding='utf-8')

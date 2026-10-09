@@ -2,39 +2,52 @@ diff --git a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp b/CvGameCoreDLL_Expan
 index b08be309..97058938 100644
 --- a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
-@@ -923,0 +924 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
+@@ -921,8 +921,10 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
+ 	m_lLastTurnLifetimeCultureTimes100 = 0;
+ 	m_iLastTurnCPT = 0;
+ 	m_iOpinionUnhappiness = 0;
 +	m_eOpinion = NO_PUBLIC_OPINION; // Public opinion is absent before an ideology is adopted.
-@@ -925,0 +927 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
+ 	m_iLastUpdate = 0;
+ 	m_iLastThemUpdate = 0;
 +	m_eOpinionBiggestInfluence = NO_PLAYER; // No player exerts ideological pressure before an ideology exists.
-@@ -945,0 +948 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
+ 	m_iBoredomCache = 0;
+ 	m_iBoredomCacheTurn = 0;
+ 
+@@ -943,6 +945,7 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
+ 
+ 	m_iTurnIdeologySwitch		= -1;
+ 	m_iTurnIdeologyAdopted		= -1;
 +	m_ePreferredIdeology = NO_POLICY_BRANCH_TYPE; // There is no preferred ideology in the initial culture state.
+ }
+ 
+ // GREAT WORKS
 diff --git a/CvGameCoreDLL_Expansion2/CvNotifications.cpp b/CvGameCoreDLL_Expansion2/CvNotifications.cpp
 index 334517b8..e4228e64 100644
 --- a/CvGameCoreDLL_Expansion2/CvNotifications.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvNotifications.cpp
-@@ -66,0 +67 @@ void CvNotifications::Notification::Clear()
+@@ -64,11 +64,13 @@ FDataStream& operator<<(FDataStream& saveTo, const CvNotifications::Notification
+ void CvNotifications::Notification::Clear()
+ {
+ 	m_eNotificationType = NO_NOTIFICATION_TYPE;
 +	m_ePlayerID = NO_PLAYER; // Empty notification slots have no recipient but are serialized.
-@@ -71,0 +73 @@ void CvNotifications::Notification::Clear()
+ 	m_strMessage = "";
+ 	m_strSummary = "";
+ 	m_iX = -1;
+ 	m_iY = -1;
+ 	m_iGameDataIndex = -1;
 +	m_iExtraGameData = -1; // Empty notification slots carry no extra data but are serialized.
+ 	m_iTurn = -1;
+ 	m_iLookupIndex = -1;
+ 	m_bNeedsBroadcast = false;
 diff --git a/CvGameCoreDLL_Expansion2/CvPlayer.cpp b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
 index 47b19f30..6c315fc5 100644
 --- a/CvGameCoreDLL_Expansion2/CvPlayer.cpp
 +++ b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
-@@ -1265,0 +1266 @@ void CvPlayer::uninit()
+@@ -1263,6 +1263,7 @@ void CvPlayer::uninit()
+ 	m_iGPExpendInfluence = 0;
+ 	m_bIsLeagueAid = false;
+ 	m_iTotalScienceyAid = 0;
 +	m_iTotalArtsyAid = 0; // No league arts aid has accrued in a reset player.
-diff --git a/CvGameCoreDLL_Expansion2/CvPlot.cpp b/CvGameCoreDLL_Expansion2/CvPlot.cpp
-index 13b1bae2..45fc563d 100644
---- a/CvGameCoreDLL_Expansion2/CvPlot.cpp
-+++ b/CvGameCoreDLL_Expansion2/CvPlot.cpp
-@@ -219,0 +220 @@ void CvPlot::reset()
-+	m_iFreeMoveAcross = 0; // No improvement grants free movement on a reset plot.
-diff --git a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
-index 1b0c6f33..f6f51aa7 100644
---- a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
-+++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
-@@ -5525,0 +5526 @@ void CvPlayerTraits::Reset()
-+	m_bHasYieldFromTileEarn = false; // Trait flags start false until a positive yield enables them.
-@@ -5527,0 +5529 @@ void CvPlayerTraits::Reset()
-+	m_bHasYieldFromTilePurchase = false; // Trait flags start false until a positive yield enables them.
-@@ -5531,0 +5534 @@ void CvPlayerTraits::Reset()
-+	m_bHasYieldFromTileCultureBomb = false; // Trait flags start false until a positive yield enables them.
+ 	m_bIsLeagueScholar = false;
+ 	m_bIsLeagueArt = false;
+ 	m_iScienceRateFromLeague = 0;
