@@ -12943,7 +12943,7 @@
       "status": "UNRESOLVED_CONTINUATION_DIFFERENCE",
       "consumer": "AI turn after loading the turn-100 native save",
       "hypothesis": "Rebuilding landmasses and lost water caches may alter AI choices after load.",
-      "check": "Explicit water restoration exactly restores the initial serialized map hash and all cached water observations, but Carthage archer 1811 still moves from (117,13) to (118,12) at turn 101 while uninterrupted play stays (117,13). Baseline/no-restoration is also worse. This rules out water/landmass restoration as the sole cause; full deterministic continuation is not accepted. Final repaired save repeats the same first unit divergence at 101. Two independent final reloads match all nine paths at 100..105, so the difference is repeatable.",
+      "check": "Explicit water restoration exactly restores the initial serialized map hash and all cached water observations, but Carthage archer 1811 still moves from (117,13) to (118,12) at turn 101 while uninterrupted play stays (117,13). Baseline/no-restoration is also worse. This rules out water/landmass restoration as the sole cause; full deterministic continuation is not accepted. Final repaired save repeats the same first unit divergence at 101. Two independent final reloads match all nine paths at 100..105, so the difference is repeatable. LaterInit alone also fails at 101. A separate format control preserving actual danger-cache build turn and dirty state removes the player/map divergence through 104, but player 10 gold differs at 105 (uninterrupted 8, reloaded 7). The remaining difference is unresolved; this control is not promoted.",
       "resolution": "Report successful load/advance separately from raw nine-PATH differences. Preserve all comparison paths and legacy pins; do not assign reference state or repin. Further cache/lifecycle investigation remains open."
     },
     {
@@ -12961,6 +12961,24 @@
       "status": "NOT_SERIALIZED_IN_V1",
       "consumer": "diagnostics.combat.events and diagnostics.city_health.changes",
       "resolution": "These vectors are process-local callback history in the host and are absent from native DLL save serialization. Immediate raw nine-PATH comparison reports their missing old events, separately from actual state and later AI divergence. No paths are excluded or normalized in the required comparisons."
+    },
+    {
+      "id": "R4-24",
+      "symbol": "ICvPlayer::LaterInit / ui.IsLoadedGame",
+      "category": 2,
+      "status": "DIAGNOSTIC_ONLY_DOES_NOT_FIX_CONTINUATION",
+      "consumer": "CvPlayer::gameStartInit rebuilds danger caches after reload; exposed through ICvPlayer::LaterInit.",
+      "resolution": "A separate host derives IsLoadedGame from actual load mode and calls every real player LaterInit after water restoration. Fresh 0..100 matches the final baseline, and load reaches 105, but the same first archer divergence remains at 101. No production host change was promoted.",
+      "evidence": "stand/evidence/r4-reload-lifecycle.json"
+    },
+    {
+      "id": "R4-25",
+      "symbol": "serialized danger-cache build turn and dirty state",
+      "category": 2,
+      "status": "DIAGNOSTIC_ONLY_CONTINUATION_STILL_DIFFERS",
+      "consumer": "CvDangerPlots reload/new-turn/war-change branches and vanished-enemy tracking.",
+      "resolution": "A separate native-format variant serializes the actual cache build turn and dirty flag, then restores those saved values after rebuilding cache contents. No reference state is assigned. It uses its own fresh save with exact identity checks. Fresh comparison: PASS; reload execution: PASS; full nine-PATH continuation: FAIL. Players/map match through 104, and map through 105; at 105 player 10 gold is 8 versus 7. The variant is not promoted and is incompatible with the original native payload layout.",
+      "evidence": "stand/evidence/r4-reload-danger.json"
     }
   ],
   "flags": {
@@ -22876,6 +22894,82 @@
         "sha256": "737a7c3ca60ecc8f63eb4eaa3157ae8a46c21636479793da474f9ee193a4e2f7",
         "bytes": 184223
       }
+    },
+    {
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1",
+      "turns_reached": 100,
+      "exit_code": 0,
+      "verdict": "PASS",
+      "peak": {
+        "working_set": 422686720,
+        "private_bytes": 427192320,
+        "commit": 427192320,
+        "commit_peak": 472936448,
+        "working_set_peak": 473796608
+      },
+      "unsupported": [],
+      "error": null,
+      "measurement": {
+        "sha256": "92bde7760bdbb1cd70c909534282efff2b001147536e9c60f06261f21c6192c5",
+        "bytes": 168807
+      }
+    },
+    {
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1",
+      "turns_reached": 105,
+      "exit_code": 0,
+      "verdict": "PASS",
+      "peak": {
+        "working_set": 333045760,
+        "private_bytes": 323551232,
+        "commit": 323551232,
+        "commit_peak": 337846272,
+        "working_set_peak": 346308608
+      },
+      "unsupported": [],
+      "error": null,
+      "measurement": {
+        "sha256": "62f088a99780306a38609cc5c34d9581e971fdf74aea58b1ceeb8be7fdfaf404",
+        "bytes": 22337
+      }
+    },
+    {
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-142256-r4-i2-danger-control-new-1",
+      "turns_reached": 100,
+      "exit_code": 0,
+      "verdict": "PASS",
+      "peak": {
+        "working_set": 465358848,
+        "private_bytes": 464969728,
+        "commit": 464969728,
+        "commit_peak": 464969728,
+        "working_set_peak": 465358848
+      },
+      "unsupported": [],
+      "error": null,
+      "measurement": {
+        "sha256": "c267c9670ab851e16af536c4143032a5ec5ffed73752ba7bb092d16c40f403f9",
+        "bytes": 168973
+      }
+    },
+    {
+      "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-142256-r4-i2-danger-control-new-1\\reload\\20261009-144456-r4-i2-danger-reload-load-1",
+      "turns_reached": 105,
+      "exit_code": 0,
+      "verdict": "PASS",
+      "peak": {
+        "working_set": 334655488,
+        "private_bytes": 325357568,
+        "commit": 325357568,
+        "commit_peak": 349519872,
+        "working_set_peak": 357355520
+      },
+      "unsupported": [],
+      "error": null,
+      "measurement": {
+        "sha256": "f045328af8f11fade8c116e5b4eac0aa96d30729bf5dda13241fa438732f443a",
+        "bytes": 22386
+      }
     }
   ],
   "limitations": [
@@ -22885,7 +22979,8 @@
     "Official x86 DLL exact compiler invocation is unavailable. Source Release recipe is evidence of a recipe, not proof of the shipped binary flags.",
     "Official x86 and pre-repair x64 complete their final checkpoints then crash in teardown with 0xc0000374. An empty treasury-history back() write was directly observed on x64 turn 0; the official x86 corrupting instruction was not independently traced. The repaired x64 rules are compared separately.",
     "OS memory peaks are observed live; post-last-sample growth after abrupt failure is not inferred.",
-    "Save execution and semantic equality are reported separately. Host diagnostic histories are not serialized; actual player/map state also diverges from uninterrupted play at turn 101. Water-only restore repairs the initial map cache but does not resolve the later AI divergence. Full deterministic save/reload is FAIL."
+    "Save execution and semantic equality are reported separately. Host diagnostic histories are not serialized; actual player/map state also diverges from uninterrupted play at turn 101. Water-only restore repairs the initial map cache but does not resolve the later AI divergence. Full deterministic save/reload is FAIL.",
+    "Separate load-lifecycle and serialized danger-timing controls are linked in reload_investigation. They do not replace the final accepted build or its nine-PATH FAIL after reload."
   ],
   "source_profile": {
     "host/host.cpp": {
@@ -25874,8 +25969,59 @@
       "20261009-130007-r4-i2-treasury-watch3-new-1",
       "20261009-130406-r4-i2-treasury-fixed-new-1",
       "20261009-134107-r4-i2-perf-x86-new-1",
-      "20261009-134232-r4-i2-perf-x64-new-1"
+      "20261009-134232-r4-i2-perf-x64-new-1",
+      "20261009-140145-r4-i2-lifecycle-a-new-1",
+      "20261009-142256-r4-i2-danger-control-new-1"
     ],
-    "note": "Retain nested reload/negative controls inside the final producer directory. No deletion performed; other task run names are excluded."
-  }
+    "note": "Retain nested reload/negative controls inside final x64 A. Other task run names are excluded. No deletion performed.",
+    "keep_registry": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\runs-keep.json",
+      "sha256": "5f8233c02e701d36ac92b3a96c53a0833e10faeb5a480cfac52dda6f311c7583",
+      "bytes": 5706,
+      "other_entries_preserved": 142
+    }
+  },
+  "reload_investigation": {
+    "lifecycle": {
+      "path": "stand\\evidence\\r4-reload-lifecycle.json",
+      "sha256": "b590904afa6b3f942cf3a6e99aca24d1e0100e0643661472c5dacaadafb63000",
+      "bytes": 161544,
+      "fresh_comparison": "PASS",
+      "reload_execution": "PASS",
+      "continuation": "FAIL",
+      "first_actual_player_map_difference": [
+        {
+          "turn": 101,
+          "path": "players",
+          "difference": [
+            "players[8].units[0].x",
+            117,
+            118
+          ]
+        }
+      ],
+      "production_status": "NOT_PROMOTED_DIAGNOSTIC_ONLY"
+    },
+    "danger_timing": {
+      "path": "stand\\evidence\\r4-reload-danger.json",
+      "sha256": "dfa6c4f855b3e4b64e789c15adeb5f95a7d54b177c49f9168c4ee92431d1d14b",
+      "bytes": 148108,
+      "fresh_comparison": "PASS",
+      "reload_execution": "PASS",
+      "continuation": "FAIL",
+      "first_actual_player_map_difference": [
+        {
+          "turn": 105,
+          "path": "players",
+          "difference": [
+            "players[10].gold",
+            8,
+            7
+          ]
+        }
+      ],
+      "production_status": "NOT_PROMOTED_DIAGNOSTIC_ONLY"
+    }
+  },
+  "evidence_finalized_utc": "2026-10-09T14:50:19.713498+00:00"
 }

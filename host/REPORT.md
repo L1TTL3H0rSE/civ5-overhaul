@@ -12,6 +12,13 @@ map cache but does not fix that AI divergence. Two independent reloads match all
 **PASS**, a repeatable result that still differs from uninterrupted play.
 The x86 ceiling-removal claim remains **NOT ESTABLISHED**: x86 did not exhaust its address space.
 
+Additional load controls and hardware traces are in [r4-reload-lifecycle.json](../stand/evidence/r4-reload-lifecycle.json)
+and [r4-reload-danger.json](../stand/evidence/r4-reload-danger.json). They use separate experimental builds and new saves;
+the final three runs and profiles below retain the accepted repaired build. Full nine-PATH comparisons remain explicit.
+`LaterInit` alone does not fix the turn-101 divergence. Preserving the actual danger-cache build turn and dirty flag
+removes player/map differences through 104, but at 105 player 10 has 8 gold uninterrupted versus 7 after reload.
+That diagnostic format remains unpromoted; the remaining gold difference and lost host histories keep save/reload unqualified.
+
 Evidence: [r4-big-game.json](../stand/evidence/r4-big-game.json),
 [repaired profile](../stand/scenarios/r4_big_43_ai_treasury.profile.json),
 [legacy profile, existing pins preserved](../stand/scenarios/r4_big_43_ai.profile.json),
@@ -25,6 +32,8 @@ Final evidence commit is recorded in the owner's `host/work/pipeline/R4/impl-sta
 | x64 A | 100 | 447.58 | 445.30 | 445.30 |
 | x64 B | 105 | 370.70 | 366.43 | 392.69 |
 | x86 official 43 | 105 | 332.21 | 322.78 | 349.36 |
+
+x64 A's peak includes creating the native save after turn 100; x64 B does not write a save.
 
 Seconds per turn: **total / engine round / boundary**. Boundary includes snapshots, semantic hashing and sampling;
 engine round includes host callbacks and x64 adapter journaling. Startup is separate. OS working-set peaks are also in JSON.
@@ -104,6 +113,8 @@ rivers, natural wonders or original random-map generator.
 - **R4-21**, `v1 long-game deterministic continuation`, category 5, **UNRESOLVED_CONTINUATION_DIFFERENCE**: Report successful load/advance separately from raw nine-PATH differences. Preserve all comparison paths and legacy pins; do not assign reference state or repin. Further cache/lifecycle investigation remains open.
 - **R4-22**, `R4 native v1 map cache restoration`, category 2, **MEASURED_WATER_ONLY_RESTORE**: The R4 runner explicitly selects existing --post-load water for native saves. It restores all water flags and exact serialized map hash at turn 100; default landmass rebuild changes 208 plot observations. Original Civ5Save defaults remain unchanged. It does not fix R4-21.
 - **R4-23**, `host combat/city-damage diagnostic history after load`, category 2, **NOT_SERIALIZED_IN_V1**: These vectors are process-local callback history in the host and are absent from native DLL save serialization. Immediate raw nine-PATH comparison reports their missing old events, separately from actual state and later AI divergence. No paths are excluded or normalized in the required comparisons.
+- **R4-24**, `ICvPlayer::LaterInit / ui.IsLoadedGame`, category 2, **DIAGNOSTIC_ONLY_DOES_NOT_FIX_CONTINUATION**: A separate host derives IsLoadedGame from actual load mode and calls every real player LaterInit after water restoration. Fresh 0..100 matches the final baseline, and load reaches 105, but the same first archer divergence remains at 101. No production host change was promoted.
+- **R4-25**, `serialized danger-cache build turn and dirty state`, category 2, **DIAGNOSTIC_ONLY_CONTINUATION_STILL_DIFFERS**: A separate native-format variant serializes the actual cache build turn and dirty flag, then restores those saved values after rebuilding cache contents. No reference state is assigned. It uses its own fresh save with exact identity checks. Fresh comparison: PASS; reload execution: PASS; full nine-PATH continuation: FAIL. Players/map match through 104, and map through 105; at 105 player 10 gold is 8 versus 7. The variant is not promoted and is incompatible with the original native payload layout.
 
 R4-09 was isolated before accepting the long-game results: pristine pre-R4 `01ae171` reproduces the legacy x86
 `blocking_type=-1` versus historical pin 3. The action path already refreshed `UpdateTestEndTurn`; the legacy

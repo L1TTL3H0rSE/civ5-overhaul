@@ -1,0 +1,4248 @@
+{
+  "kind": "R4 LaterInit load-lifecycle diagnostic control",
+  "hypothesis": "The host omits ICvPlayer::LaterInit after load; CvPlayer::gameStartInit explicitly reconstructs danger maps after reload.",
+  "changes": "Diagnostic host only: IsLoadedGame derives from the actual load mode; after water restoration, call every real player LaterInit. No DLL change, no injected player state, no save identity bypass, no compiler/link optimization change.",
+  "source": {
+    "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\lifecycle-host.cpp",
+    "sha256": "abd4fd214c59a51ded02a0743e084ddf3d3f00d3452f47a46cb92fa5e790ee11",
+    "bytes": 102664,
+    "base_source": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\host.cpp",
+      "sha256": "f4350abe8570be85a7991521c9b82c6f8c974c5377528357e949ad05adff14a0",
+      "bytes": 101860
+    },
+    "patch": "--- host/host.cpp\n+++ host/work/r4/lifecycle-host.cpp\n@@ -405,6 +405,7 @@\n         unitMessageSequence = id;\n         return id;\n     }\n+    bool IsLoadedGame() const override { R1_ICV(\"ui.IsLoadedGame\") return !strcmp(g.arg(\"mode\"), \"load\"); }\n     bool IsSelectedUnitRevealingNewPlots() const override { R1_ICV(\"ui.IsSelectedUnitRevealingNewPlots\") return selectedUnitRevealing; }\n     void SetSelectedUnitRevealingNewPlots(bool value) override { R1_ICV(\"ui.SetSelectedUnitRevealingNewPlots\") selectedUnitRevealing = value; }\n     bool selectionEvent(const char* operation, ICvUnit1* unit) {\n@@ -1418,6 +1419,13 @@\n         // equals this call's output byte for byte: it refreshes the same water flags and rebuilds the landmasses, which\n         // zeroes CvLandmass::m_cContinentType. \"water\" alone kept the saved continent types (4-byte residual, REPORT.md).\n         if (go && post == \"landmasses\") ctx->GetMap()->RecalculateLandmasses();\n+        if (go && big) {\n+            for (int p = 0; p < MAX_PLAYERS; ++p) {\n+                ICvPlayer1* participant = ctx->GetGame()->GetPlayer((PlayerTypes)p);\n+                participant->LaterInit(); participant->Destroy();\n+            }\n+            go = g.errMsg.empty();\n+        }\n         if (go && diag == \"full\") go = snapshot(ctx, \"post_load\");\n         go = stageEnd(go, err);\n     }\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+        "-m64",
+        "/c",
+        "/MD",
+        "/EHsc",
+        "/O1",
+        "/Ob2",
+        "/Zi",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/fp:precise",
+        "/DCIV5_HOST_X64",
+        "/DCIV5_DB_X64",
+        "/DCvGameDatabaseAPI=",
+        "/DCvLocalizationAPI=",
+        "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+        "/D_SECURE_SCL=0",
+        "/D_HAS_ITERATOR_DEBUGGING=0",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DNDEBUG",
+        "/DSTRONG_ASSUMPTIONS",
+        "/DVPRELEASE_ERRORMSG",
+        "/DFXS_IS_DLL",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/D_USRDLL",
+        "/DEXTERNAL_PAUSING",
+        "/DCVGAMECOREDLL_EXPORTS",
+        "/DFINAL_RELEASE",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/D_WINDLL",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvGameCoreDLL_Expansion2",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvWorldBuilderMap\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvGameCoreDLLUtil\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvLocalization\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvGameDatabase\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\ThirdPartyLibs\\Lua51\\include",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host",
+        "-Wno-invalid-offsetof",
+        "-Wno-tautological-constant-out-of-range-compare",
+        "-Wno-comment",
+        "-Wno-enum-constexpr-conversion",
+        "-Wno-c++11-narrowing",
+        "-Wno-overloaded-virtual",
+        "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\lifecycle-host.cpp",
+        "/FoC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\host.obj"
+      ],
+      "exit": 0,
+      "output": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\lifecycle-host.cpp(896,42): warning: cast to 'const unsigned char *' from smaller integer type 'unsigned int' [-Wint-to-pointer-cast]\n  896 |                 const unsigned char* c = (const unsigned char*)a;\n      |                                          ^~~~~~~~~~~~~~~~~~~~~~~\nIn file included from C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\lifecycle-host.cpp:6:\nIn file included from C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvGameCoreDLL_Expansion2\\CvGameCoreDLLPCH.h:212:\nIn file included from C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\CvGameCoreDLL_Expansion2\\CvTeam.h:10:\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(70,47): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   70 |                 unsigned int iAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart) % sizeof(TYPE);\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(158,20): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n  158 |         kCompositeElement.Alloc( aData );\n      |                           ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(70,47): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   70 |                 unsigned int iAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart) % sizeof(TYPE);\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(62,10): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n   62 |                 return Alloc( 0, pData );\n      |                        ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(158,20): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n  158 |         kCompositeElement.Alloc( aData );\n      |                           ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(70,47): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   70 |                 unsigned int iAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart) % sizeof(TYPE);\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>::Alloc' requested here\n   67 |                 void* pRet = BASE::Alloc( nBytes + nLocalBytes, pData+1 );\n      |                                    ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(62,10): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n   62 |                 return Alloc( 0, pData );\n      |                        ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(158,20): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n  158 |         kCompositeElement.Alloc( aData );\n      |                           ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(70,47): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   70 |                 unsigned int iAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart) % sizeof(TYPE);\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>::Alloc' requested here\n   67 |                 void* pRet = BASE::Alloc( nBytes + nLocalBytes, pData+1 );\n      |                                    ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>::Alloc' requested here\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(62,10): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n   62 |                 return Alloc( 0, pData );\n      |                        ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(158,20): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n  158 |         kCompositeElement.Alloc( aData );\n      |                           ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(99,51): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   99 |                 unsigned int iDataAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart -= nDataBytes) % sizeof(TYPE);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(102,53): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n  102 |                 unsigned int iArrayAlignmentFix = sizeof(TYPE*) - reinterpret_cast< unsigned int >(pLocMemStart -= nArrayBytes) % sizeof(TYPE*);\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(99,51): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n   99 |                 unsigned int iDataAlignmentFix = sizeof(TYPE) - reinterpret_cast< unsigned int >(pLocMemStart -= nDataBytes) % sizeof(TYPE);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArray2DType<double, FAllocBase<0, 0>>::Alloc' requested here\n   67 |                 void* pRet = BASE::Alloc( nBytes + nLocalBytes, pData+1 );\n      |                                    ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>::Alloc' requested here\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(67,22): note: in instantiation of member function 'FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>::Alloc' requested here\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(62,10): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n   62 |                 return Alloc( 0, pData );\n      |                        ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(158,20): note: in instantiation of member function 'FAllocArrayType<int, FAllocArrayType<bool, FAllocArrayType<int, FAllocArray2DType<double, FAllocBase<0, 0>>>>>::Alloc' requested here\n  158 |         kCompositeElement.Alloc( aData );\n      |                           ^\nC:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\vp43\\FirePlace\\include\\FireWorks\\FBatchAllocate.h(102,53): warning: cast to smaller integer type 'unsigned int' from 'unsigned char *' [-Wpointer-to-int-cast]\n  102 |                 unsigned int iArrayAlignmentFix = sizeof(TYPE*) - reinterpret_cast< unsigned int >(pLocMemStart -= nArrayBytes) % sizeof(TYPE*);\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n9 warnings generated.\n"
+    },
+    {
+      "argv": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+        "@C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.rsp",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43\\civ5host64-abort.obj"
+      ],
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "fresh": {
+    "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1",
+    "pid": 39760,
+    "architecture": "x64",
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [],
+    "wall_s": 1034.4931685000192,
+    "turns_reached": 100,
+    "completed_rounds": 100,
+    "curve": [
+      {
+        "turn": 0,
+        "simulation_s": 0.0,
+        "wall_s": 24.236509300011676,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 181637120,
+        "private_bytes": 172457984,
+        "commit": 172457984,
+        "commit_peak": 200478720,
+        "working_set_peak": 207101952,
+        "system_idle_s": 3455076.609375,
+        "system_total_s": 4315399.46875,
+        "process_cpu_s": 22.28125,
+        "turn_wall_s": null,
+        "boundary_s": null
+      },
+      {
+        "turn": 1,
+        "simulation_s": 5.985,
+        "wall_s": 33.95904940000037,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 267337728,
+        "private_bytes": 259276800,
+        "commit": 259276800,
+        "commit_peak": 287215616,
+        "working_set_peak": 292700160,
+        "system_idle_s": 3455172.859375,
+        "system_total_s": 4315516.171875,
+        "process_cpu_s": 31.4375,
+        "turn_wall_s": 9.722540099988692,
+        "boundary_s": 3.737540099988691,
+        "machine_cpu_percent": 17.525773195876294,
+        "process_cpu_delta_s": 9.15625
+      },
+      {
+        "turn": 2,
+        "simulation_s": 2.344,
+        "wall_s": 39.897731200035196,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 283328512,
+        "private_bytes": 273104896,
+        "commit": 273104896,
+        "commit_peak": 300982272,
+        "working_set_peak": 308662272,
+        "system_idle_s": 3455233.28125,
+        "system_total_s": 4315587.140625,
+        "process_cpu_s": 37.1875,
+        "turn_wall_s": 5.9386818000348285,
+        "boundary_s": 3.5946818000348286,
+        "machine_cpu_percent": 14.861294583883755,
+        "process_cpu_delta_s": 5.75
+      },
+      {
+        "turn": 3,
+        "simulation_s": 3.218,
+        "wall_s": 46.85843160003424,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 272023552,
+        "private_bytes": 261394432,
+        "commit": 261394432,
+        "commit_peak": 300982272,
+        "working_set_peak": 308662272,
+        "system_idle_s": 3455303.890625,
+        "system_total_s": 4315670.90625,
+        "process_cpu_s": 43.796875,
+        "turn_wall_s": 6.960700399999041,
+        "boundary_s": 3.742700399999041,
+        "machine_cpu_percent": 15.706024995336687,
+        "process_cpu_delta_s": 6.609375
+      },
+      {
+        "turn": 4,
+        "simulation_s": 1.563,
+        "wall_s": 52.07896170002641,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 275017728,
+        "private_bytes": 263921664,
+        "commit": 263921664,
+        "commit_peak": 300982272,
+        "working_set_peak": 308662272,
+        "system_idle_s": 3455354.5625,
+        "system_total_s": 4315733.46875,
+        "process_cpu_s": 48.84375,
+        "turn_wall_s": 5.220530099992175,
+        "boundary_s": 3.657530099992175,
+        "machine_cpu_percent": 19.00599400599401,
+        "process_cpu_delta_s": 5.046875
+      },
+      {
+        "turn": 5,
+        "simulation_s": 1.594,
+        "wall_s": 57.34066019998863,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 288555008,
+        "private_bytes": 277676032,
+        "commit": 277676032,
+        "commit_peak": 305758208,
+        "working_set_peak": 314048512,
+        "system_idle_s": 3455407.3125,
+        "system_total_s": 4315796.609375,
+        "process_cpu_s": 53.953125,
+        "turn_wall_s": 5.261698499962222,
+        "boundary_s": 3.6676984999622215,
+        "machine_cpu_percent": 16.45632269240287,
+        "process_cpu_delta_s": 5.109375
+      },
+      {
+        "turn": 6,
+        "simulation_s": 1.688,
+        "wall_s": 62.69213410001248,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 276054016,
+        "private_bytes": 265814016,
+        "commit": 265814016,
+        "commit_peak": 305758208,
+        "working_set_peak": 314048512,
+        "system_idle_s": 3455461.6875,
+        "system_total_s": 4315860.765625,
+        "process_cpu_s": 59.171875,
+        "turn_wall_s": 5.351473900023848,
+        "boundary_s": 3.663473900023848,
+        "machine_cpu_percent": 15.245981490501704,
+        "process_cpu_delta_s": 5.21875
+      },
+      {
+        "turn": 7,
+        "simulation_s": 1.546,
+        "wall_s": 67.92255920002935,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 284524544,
+        "private_bytes": 274366464,
+        "commit": 274366464,
+        "commit_peak": 305758208,
+        "working_set_peak": 314048512,
+        "system_idle_s": 3455514.71875,
+        "system_total_s": 4315923.625,
+        "process_cpu_s": 64.3125,
+        "turn_wall_s": 5.230425100016873,
+        "boundary_s": 3.684425100016873,
+        "machine_cpu_percent": 15.63509818543376,
+        "process_cpu_delta_s": 5.140625
+      },
+      {
+        "turn": 8,
+        "simulation_s": 1.719,
+        "wall_s": 73.39497870003106,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 278896640,
+        "private_bytes": 269901824,
+        "commit": 269901824,
+        "commit_peak": 305758208,
+        "working_set_peak": 314048512,
+        "system_idle_s": 3455568.40625,
+        "system_total_s": 4315989.359375,
+        "process_cpu_s": 69.59375,
+        "turn_wall_s": 5.472419500001706,
+        "boundary_s": 3.753419500001706,
+        "machine_cpu_percent": 18.326598526265748,
+        "process_cpu_delta_s": 5.28125
+      },
+      {
+        "turn": 9,
+        "simulation_s": 1.547,
+        "wall_s": 78.6864625000162,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 282185728,
+        "private_bytes": 272019456,
+        "commit": 272019456,
+        "commit_peak": 305758208,
+        "working_set_peak": 314048512,
+        "system_idle_s": 3455620.890625,
+        "system_total_s": 4316052.90625,
+        "process_cpu_s": 74.765625,
+        "turn_wall_s": 5.291483799985144,
+        "boundary_s": 3.7444837999851446,
+        "machine_cpu_percent": 17.40840914679125,
+        "process_cpu_delta_s": 5.171875
+      },
+      {
+        "turn": 10,
+        "simulation_s": 1.64,
+        "wall_s": 84.07281400001375,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 291880960,
+        "private_bytes": 281661440,
+        "commit": 281661440,
+        "commit_peak": 312307712,
+        "working_set_peak": 317370368,
+        "system_idle_s": 3455675.90625,
+        "system_total_s": 4316117.484375,
+        "process_cpu_s": 79.90625,
+        "turn_wall_s": 5.386351499997545,
+        "boundary_s": 3.7463514999975454,
+        "machine_cpu_percent": 14.807645777885314,
+        "process_cpu_delta_s": 5.140625
+      },
+      {
+        "turn": 11,
+        "simulation_s": 1.625,
+        "wall_s": 89.47452410002006,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 281870336,
+        "private_bytes": 272252928,
+        "commit": 272252928,
+        "commit_peak": 312307712,
+        "working_set_peak": 317370368,
+        "system_idle_s": 3455730.03125,
+        "system_total_s": 4316182.34375,
+        "process_cpu_s": 85.03125,
+        "turn_wall_s": 5.401710100006312,
+        "boundary_s": 3.776710100006312,
+        "machine_cpu_percent": 16.55022886051554,
+        "process_cpu_delta_s": 5.125
+      },
+      {
+        "turn": 12,
+        "simulation_s": 1.922,
+        "wall_s": 95.15196869999636,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 280018944,
+        "private_bytes": 270356480,
+        "commit": 270356480,
+        "commit_peak": 312307712,
+        "working_set_peak": 317370368,
+        "system_idle_s": 3455787.296875,
+        "system_total_s": 4316250.34375,
+        "process_cpu_s": 90.453125,
+        "turn_wall_s": 5.6774445999762975,
+        "boundary_s": 3.7554445999762978,
+        "machine_cpu_percent": 15.785845588235292,
+        "process_cpu_delta_s": 5.421875
+      },
+      {
+        "turn": 13,
+        "simulation_s": 1.734,
+        "wall_s": 100.6677059000358,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 295497728,
+        "private_bytes": 285450240,
+        "commit": 285450240,
+        "commit_peak": 313524224,
+        "working_set_peak": 321036288,
+        "system_idle_s": 3455843.46875,
+        "system_total_s": 4316316.609375,
+        "process_cpu_s": 95.734375,
+        "turn_wall_s": 5.515737200039439,
+        "boundary_s": 3.781737200039439,
+        "machine_cpu_percent": 15.232256543268097,
+        "process_cpu_delta_s": 5.28125
+      },
+      {
+        "turn": 14,
+        "simulation_s": 1.813,
+        "wall_s": 106.28946509998059,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 297967616,
+        "private_bytes": 287719424,
+        "commit": 287719424,
+        "commit_peak": 315826176,
+        "working_set_peak": 323506176,
+        "system_idle_s": 3455897.40625,
+        "system_total_s": 4316384.109375,
+        "process_cpu_s": 101.09375,
+        "turn_wall_s": 5.6217591999447905,
+        "boundary_s": 3.8087591999447907,
+        "machine_cpu_percent": 20.092592592592595,
+        "process_cpu_delta_s": 5.359375
+      },
+      {
+        "turn": 15,
+        "simulation_s": 1.86,
+        "wall_s": 111.85971280001104,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 292306944,
+        "private_bytes": 283471872,
+        "commit": 283471872,
+        "commit_peak": 315826176,
+        "working_set_peak": 323506176,
+        "system_idle_s": 3455953.40625,
+        "system_total_s": 4316450.875,
+        "process_cpu_s": 106.515625,
+        "turn_wall_s": 5.57024770003045,
+        "boundary_s": 3.7102477000304495,
+        "machine_cpu_percent": 16.124502691317577,
+        "process_cpu_delta_s": 5.421875
+      },
+      {
+        "turn": 16,
+        "simulation_s": 1.782,
+        "wall_s": 117.35162500001024,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 284856320,
+        "private_bytes": 274382848,
+        "commit": 274382848,
+        "commit_peak": 316071936,
+        "working_set_peak": 323506176,
+        "system_idle_s": 3456007.9375,
+        "system_total_s": 4316516.859375,
+        "process_cpu_s": 111.890625,
+        "turn_wall_s": 5.491912199999206,
+        "boundary_s": 3.7099121999992057,
+        "machine_cpu_percent": 17.35732891309496,
+        "process_cpu_delta_s": 5.375
+      },
+      {
+        "turn": 17,
+        "simulation_s": 2.172,
+        "wall_s": 123.22694480000064,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 299114496,
+        "private_bytes": 289259520,
+        "commit": 289259520,
+        "commit_peak": 317382656,
+        "working_set_peak": 324698112,
+        "system_idle_s": 3456067.875,
+        "system_total_s": 4316587.265625,
+        "process_cpu_s": 117.515625,
+        "turn_wall_s": 5.875319799990393,
+        "boundary_s": 3.703319799990393,
+        "machine_cpu_percent": 14.869063470927657,
+        "process_cpu_delta_s": 5.625
+      },
+      {
+        "turn": 18,
+        "simulation_s": 2.015,
+        "wall_s": 129.0166149000288,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 287465472,
+        "private_bytes": 279801856,
+        "commit": 279801856,
+        "commit_peak": 317382656,
+        "working_set_peak": 324698112,
+        "system_idle_s": 3456126.15625,
+        "system_total_s": 4316656.875,
+        "process_cpu_s": 123.015625,
+        "turn_wall_s": 5.789670100028161,
+        "boundary_s": 3.774670100028161,
+        "machine_cpu_percent": 16.273849607182946,
+        "process_cpu_delta_s": 5.5
+      },
+      {
+        "turn": 19,
+        "simulation_s": 1.984,
+        "wall_s": 134.7820972999907,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 301268992,
+        "private_bytes": 292016128,
+        "commit": 292016128,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456183.4375,
+        "system_total_s": 4316726.03125,
+        "process_cpu_s": 128.578125,
+        "turn_wall_s": 5.765482399961911,
+        "boundary_s": 3.781482399961911,
+        "machine_cpu_percent": 17.171260732037965,
+        "process_cpu_delta_s": 5.5625
+      },
+      {
+        "turn": 20,
+        "simulation_s": 1.969,
+        "wall_s": 140.45842179999454,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 290930688,
+        "private_bytes": 281530368,
+        "commit": 281530368,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456240.765625,
+        "system_total_s": 4316794.171875,
+        "process_cpu_s": 134.09375,
+        "turn_wall_s": 5.67632450000383,
+        "boundary_s": 3.7073245000038293,
+        "machine_cpu_percent": 15.867920201788577,
+        "process_cpu_delta_s": 5.515625
+      },
+      {
+        "turn": 21,
+        "simulation_s": 2.125,
+        "wall_s": 146.36045400000876,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 292872192,
+        "private_bytes": 283541504,
+        "commit": 283541504,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456297.984375,
+        "system_total_s": 4316864.9375,
+        "process_cpu_s": 139.796875,
+        "turn_wall_s": 5.902032200014219,
+        "boundary_s": 3.7770322000142187,
+        "machine_cpu_percent": 19.143298741444028,
+        "process_cpu_delta_s": 5.703125
+      },
+      {
+        "turn": 22,
+        "simulation_s": 2.188,
+        "wall_s": 152.35363780002808,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 279244800,
+        "private_bytes": 269979648,
+        "commit": 269979648,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456358.6875,
+        "system_total_s": 4316936.84375,
+        "process_cpu_s": 145.578125,
+        "turn_wall_s": 5.993183800019324,
+        "boundary_s": 3.8051838000193237,
+        "machine_cpu_percent": 15.580182529335074,
+        "process_cpu_delta_s": 5.78125
+      },
+      {
+        "turn": 23,
+        "simulation_s": 2.187,
+        "wall_s": 158.30922619998455,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 291352576,
+        "private_bytes": 283557888,
+        "commit": 283557888,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456417.765625,
+        "system_total_s": 4317008.296875,
+        "process_cpu_s": 151.25,
+        "turn_wall_s": 5.9555883999564685,
+        "boundary_s": 3.7685883999564687,
+        "machine_cpu_percent": 17.319046577738906,
+        "process_cpu_delta_s": 5.671875
+      },
+      {
+        "turn": 24,
+        "simulation_s": 2.281,
+        "wall_s": 164.3967554999981,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 291770368,
+        "private_bytes": 284434432,
+        "commit": 284434432,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456479.625,
+        "system_total_s": 4317081.40625,
+        "process_cpu_s": 157.140625,
+        "turn_wall_s": 6.087529300013557,
+        "boundary_s": 3.806529300013557,
+        "machine_cpu_percent": 15.387903398161995,
+        "process_cpu_delta_s": 5.890625
+      },
+      {
+        "turn": 25,
+        "simulation_s": 2.453,
+        "wall_s": 170.6871727000107,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 296214528,
+        "private_bytes": 289050624,
+        "commit": 289050624,
+        "commit_peak": 320151552,
+        "working_set_peak": 326877184,
+        "system_idle_s": 3456541.78125,
+        "system_total_s": 4317156.953125,
+        "process_cpu_s": 163.171875,
+        "turn_wall_s": 6.290417200012598,
+        "boundary_s": 3.8374172000125983,
+        "machine_cpu_percent": 17.72492244053775,
+        "process_cpu_delta_s": 6.03125
+      },
+      {
+        "turn": 26,
+        "simulation_s": 2.359,
+        "wall_s": 176.83801930001937,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 306888704,
+        "private_bytes": 297123840,
+        "commit": 297123840,
+        "commit_peak": 325373952,
+        "working_set_peak": 332709888,
+        "system_idle_s": 3456603.25,
+        "system_total_s": 4317230.609375,
+        "process_cpu_s": 169.0625,
+        "turn_wall_s": 6.150846600008663,
+        "boundary_s": 3.791846600008663,
+        "machine_cpu_percent": 16.54645736105218,
+        "process_cpu_delta_s": 5.890625
+      },
+      {
+        "turn": 27,
+        "simulation_s": 3.0,
+        "wall_s": 183.59956519998377,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 311943168,
+        "private_bytes": 301932544,
+        "commit": 301932544,
+        "commit_peak": 330219520,
+        "working_set_peak": 337735680,
+        "system_idle_s": 3456672.140625,
+        "system_total_s": 4317311.859375,
+        "process_cpu_s": 175.703125,
+        "turn_wall_s": 6.761545899964403,
+        "boundary_s": 3.7615458999644034,
+        "machine_cpu_percent": 15.211538461538465,
+        "process_cpu_delta_s": 6.640625
+      },
+      {
+        "turn": 28,
+        "simulation_s": 2.75,
+        "wall_s": 190.15289309999207,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 315363328,
+        "private_bytes": 305336320,
+        "commit": 305336320,
+        "commit_peak": 333701120,
+        "working_set_peak": 341200896,
+        "system_idle_s": 3456737.25,
+        "system_total_s": 4317390.40625,
+        "process_cpu_s": 181.96875,
+        "turn_wall_s": 6.5533279000082985,
+        "boundary_s": 3.8033279000082985,
+        "machine_cpu_percent": 17.107618858165907,
+        "process_cpu_delta_s": 6.265625
+      },
+      {
+        "turn": 29,
+        "simulation_s": 3.234,
+        "wall_s": 197.25444950000383,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 304267264,
+        "private_bytes": 294903808,
+        "commit": 294903808,
+        "commit_peak": 333701120,
+        "working_set_peak": 341200896,
+        "system_idle_s": 3456807.59375,
+        "system_total_s": 4317475.734375,
+        "process_cpu_s": 188.703125,
+        "turn_wall_s": 7.101556400011759,
+        "boundary_s": 3.8675564000117593,
+        "machine_cpu_percent": 17.56088628456327,
+        "process_cpu_delta_s": 6.734375
+      },
+      {
+        "turn": 30,
+        "simulation_s": 2.781,
+        "wall_s": 203.91058480000356,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 314785792,
+        "private_bytes": 304713728,
+        "commit": 304713728,
+        "commit_peak": 333701120,
+        "working_set_peak": 341200896,
+        "system_idle_s": 3456874.296875,
+        "system_total_s": 4317555.578125,
+        "process_cpu_s": 195.125,
+        "turn_wall_s": 6.6561352999997325,
+        "boundary_s": 3.8751352999997324,
+        "machine_cpu_percent": 16.45792563600783,
+        "process_cpu_delta_s": 6.421875
+      },
+      {
+        "turn": 31,
+        "simulation_s": 2.922,
+        "wall_s": 210.67901590000838,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 304611328,
+        "private_bytes": 295587840,
+        "commit": 295587840,
+        "commit_peak": 333701120,
+        "working_set_peak": 341200896,
+        "system_idle_s": 3456941.484375,
+        "system_total_s": 4317636.796875,
+        "process_cpu_s": 201.59375,
+        "turn_wall_s": 6.768431100004818,
+        "boundary_s": 3.846431100004818,
+        "machine_cpu_percent": 17.275875336667944,
+        "process_cpu_delta_s": 6.46875
+      },
+      {
+        "turn": 32,
+        "simulation_s": 3.109,
+        "wall_s": 217.67242890002672,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 316309504,
+        "private_bytes": 306360320,
+        "commit": 306360320,
+        "commit_peak": 334880768,
+        "working_set_peak": 342331392,
+        "system_idle_s": 3457010.6875,
+        "system_total_s": 4317720.734375,
+        "process_cpu_s": 208.21875,
+        "turn_wall_s": 6.993413000018336,
+        "boundary_s": 3.884413000018336,
+        "machine_cpu_percent": 17.553983618763958,
+        "process_cpu_delta_s": 6.625
+      },
+      {
+        "turn": 33,
+        "simulation_s": 3.453,
+        "wall_s": 225.03815290000057,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 306896896,
+        "private_bytes": 297099264,
+        "commit": 297099264,
+        "commit_peak": 334880768,
+        "working_set_peak": 342331392,
+        "system_idle_s": 3457085.359375,
+        "system_total_s": 4317809.046875,
+        "process_cpu_s": 215.234375,
+        "turn_wall_s": 7.365723999973852,
+        "boundary_s": 3.9127239999738523,
+        "machine_cpu_percent": 15.445859872611468,
+        "process_cpu_delta_s": 7.015625
+      },
+      {
+        "turn": 34,
+        "simulation_s": 3.844,
+        "wall_s": 232.80138499999885,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 301420544,
+        "private_bytes": 292208640,
+        "commit": 292208640,
+        "commit_peak": 334880768,
+        "working_set_peak": 342331392,
+        "system_idle_s": 3457163.46875,
+        "system_total_s": 4317902.234375,
+        "process_cpu_s": 222.625,
+        "turn_wall_s": 7.763232099998277,
+        "boundary_s": 3.919232099998277,
+        "machine_cpu_percent": 16.18041582830315,
+        "process_cpu_delta_s": 7.390625
+      },
+      {
+        "turn": 35,
+        "simulation_s": 3.891,
+        "wall_s": 240.5974767000298,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 305242112,
+        "private_bytes": 297508864,
+        "commit": 297508864,
+        "commit_peak": 334880768,
+        "working_set_peak": 342331392,
+        "system_idle_s": 3457238.734375,
+        "system_total_s": 4317995.859375,
+        "process_cpu_s": 230.125,
+        "turn_wall_s": 7.796091700030956,
+        "boundary_s": 3.9050917000309564,
+        "machine_cpu_percent": 19.609479305740983,
+        "process_cpu_delta_s": 7.5
+      },
+      {
+        "turn": 36,
+        "simulation_s": 5.672,
+        "wall_s": 250.07017469999846,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 316829696,
+        "private_bytes": 307257344,
+        "commit": 307257344,
+        "commit_peak": 335941632,
+        "working_set_peak": 343044096,
+        "system_idle_s": 3457333.421875,
+        "system_total_s": 4318109.390625,
+        "process_cpu_s": 239.078125,
+        "turn_wall_s": 9.47269799996866,
+        "boundary_s": 3.8006979999686594,
+        "machine_cpu_percent": 16.597853014037987,
+        "process_cpu_delta_s": 8.953125
+      },
+      {
+        "turn": 37,
+        "simulation_s": 4.828,
+        "wall_s": 258.81183389999205,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 320921600,
+        "private_bytes": 311205888,
+        "commit": 311205888,
+        "commit_peak": 339853312,
+        "working_set_peak": 347156480,
+        "system_idle_s": 3457421.53125,
+        "system_total_s": 4318214.265625,
+        "process_cpu_s": 247.265625,
+        "turn_wall_s": 8.741659199993592,
+        "boundary_s": 3.9136591999935915,
+        "machine_cpu_percent": 15.986293206197855,
+        "process_cpu_delta_s": 8.1875
+      },
+      {
+        "turn": 38,
+        "simulation_s": 3.593,
+        "wall_s": 266.28500730003,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 306790400,
+        "private_bytes": 298237952,
+        "commit": 298237952,
+        "commit_peak": 339853312,
+        "working_set_peak": 347156480,
+        "system_idle_s": 3457493.21875,
+        "system_total_s": 4318304.09375,
+        "process_cpu_s": 254.4375,
+        "turn_wall_s": 7.473173400037922,
+        "boundary_s": 3.880173400037922,
+        "machine_cpu_percent": 20.19481648982432,
+        "process_cpu_delta_s": 7.171875
+      },
+      {
+        "turn": 39,
+        "simulation_s": 4.516,
+        "wall_s": 274.72671289998107,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 309760000,
+        "private_bytes": 304029696,
+        "commit": 304029696,
+        "commit_peak": 339853312,
+        "working_set_peak": 347156480,
+        "system_idle_s": 3457578.5,
+        "system_total_s": 4318405.34375,
+        "process_cpu_s": 262.4375,
+        "turn_wall_s": 8.441705599951092,
+        "boundary_s": 3.925705599951092,
+        "machine_cpu_percent": 15.771604938271599,
+        "process_cpu_delta_s": 8.0
+      },
+      {
+        "turn": 40,
+        "simulation_s": 3.844,
+        "wall_s": 282.44561430002796,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 319684608,
+        "private_bytes": 310382592,
+        "commit": 310382592,
+        "commit_peak": 339853312,
+        "working_set_peak": 347156480,
+        "system_idle_s": 3457656.09375,
+        "system_total_s": 4318497.9375,
+        "process_cpu_s": 269.765625,
+        "turn_wall_s": 7.718901400046889,
+        "boundary_s": 3.874901400046889,
+        "machine_cpu_percent": 16.199797502531222,
+        "process_cpu_delta_s": 7.328125
+      },
+      {
+        "turn": 41,
+        "simulation_s": 4.031,
+        "wall_s": 290.4215606999933,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 321658880,
+        "private_bytes": 312430592,
+        "commit": 312430592,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3457735.9375,
+        "system_total_s": 4318593.734375,
+        "process_cpu_s": 277.46875,
+        "turn_wall_s": 7.9759463999653235,
+        "boundary_s": 3.944946399965324,
+        "machine_cpu_percent": 16.653074539226875,
+        "process_cpu_delta_s": 7.703125
+      },
+      {
+        "turn": 42,
+        "simulation_s": 4.5,
+        "wall_s": 298.7958338999888,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 307458048,
+        "private_bytes": 298823680,
+        "commit": 298823680,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3457815.8125,
+        "system_total_s": 4318694.109375,
+        "process_cpu_s": 285.421875,
+        "turn_wall_s": 8.374273199995514,
+        "boundary_s": 3.874273199995514,
+        "machine_cpu_percent": 20.423412204234126,
+        "process_cpu_delta_s": 7.953125
+      },
+      {
+        "turn": 43,
+        "simulation_s": 3.953,
+        "wall_s": 306.77157660003286,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 311390208,
+        "private_bytes": 302374912,
+        "commit": 302374912,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3457895.546875,
+        "system_total_s": 4318789.921875,
+        "process_cpu_s": 293.0,
+        "turn_wall_s": 7.975742700044066,
+        "boundary_s": 4.022742700044066,
+        "machine_cpu_percent": 16.78082191780822,
+        "process_cpu_delta_s": 7.578125
+      },
+      {
+        "turn": 44,
+        "simulation_s": 3.765,
+        "wall_s": 314.56077779998304,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 315576320,
+        "private_bytes": 307269632,
+        "commit": 307269632,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3457974.21875,
+        "system_total_s": 4318883.34375,
+        "process_cpu_s": 300.4375,
+        "turn_wall_s": 7.789201199950185,
+        "boundary_s": 4.024201199950184,
+        "machine_cpu_percent": 15.78859341026928,
+        "process_cpu_delta_s": 7.4375
+      },
+      {
+        "turn": 45,
+        "simulation_s": 4.234,
+        "wall_s": 322.7863880000077,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 308940800,
+        "private_bytes": 299974656,
+        "commit": 299974656,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3458055.3125,
+        "system_total_s": 4318982.046875,
+        "process_cpu_s": 308.234375,
+        "turn_wall_s": 8.225610200024676,
+        "boundary_s": 3.9916102000246756,
+        "machine_cpu_percent": 17.840747190121895,
+        "process_cpu_delta_s": 7.796875
+      },
+      {
+        "turn": 46,
+        "simulation_s": 4.375,
+        "wall_s": 331.1369966000202,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 312143872,
+        "private_bytes": 303558656,
+        "commit": 303558656,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3458138.296875,
+        "system_total_s": 4319082.234375,
+        "process_cpu_s": 316.1875,
+        "turn_wall_s": 8.350608600012492,
+        "boundary_s": 3.9756086000124924,
+        "machine_cpu_percent": 17.170929507174048,
+        "process_cpu_delta_s": 7.953125
+      },
+      {
+        "turn": 47,
+        "simulation_s": 4.375,
+        "wall_s": 339.4911091999966,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 313536512,
+        "private_bytes": 305573888,
+        "commit": 305573888,
+        "commit_peak": 341258240,
+        "working_set_peak": 348094464,
+        "system_idle_s": 3458222.46875,
+        "system_total_s": 4319182.546875,
+        "process_cpu_s": 324.0625,
+        "turn_wall_s": 8.35411259997636,
+        "boundary_s": 3.979112599976361,
+        "machine_cpu_percent": 16.090342679127723,
+        "process_cpu_delta_s": 7.875
+      },
+      {
+        "turn": 48,
+        "simulation_s": 5.11,
+        "wall_s": 348.65793520002626,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 325345280,
+        "private_bytes": 315723776,
+        "commit": 315723776,
+        "commit_peak": 344973312,
+        "working_set_peak": 352284672,
+        "system_idle_s": 3458311.109375,
+        "system_total_s": 4319292.609375,
+        "process_cpu_s": 332.796875,
+        "turn_wall_s": 9.166826000029687,
+        "boundary_s": 4.0568260000296865,
+        "machine_cpu_percent": 19.4633730834753,
+        "process_cpu_delta_s": 8.734375
+      },
+      {
+        "turn": 49,
+        "simulation_s": 5.047,
+        "wall_s": 357.83761570003117,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 312950784,
+        "private_bytes": 304390144,
+        "commit": 304390144,
+        "commit_peak": 344973312,
+        "working_set_peak": 352284672,
+        "system_idle_s": 3458390.734375,
+        "system_total_s": 4319402.671875,
+        "process_cpu_s": 341.421875,
+        "turn_wall_s": 9.179680500004906,
+        "boundary_s": 4.1326805000049065,
+        "machine_cpu_percent": 27.65474162407723,
+        "process_cpu_delta_s": 8.625
+      },
+      {
+        "turn": 50,
+        "simulation_s": 4.828,
+        "wall_s": 366.77000489999773,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 315453440,
+        "private_bytes": 307478528,
+        "commit": 307478528,
+        "commit_peak": 344973312,
+        "working_set_peak": 352284672,
+        "system_idle_s": 3458471.421875,
+        "system_total_s": 4319509.921875,
+        "process_cpu_s": 349.859375,
+        "turn_wall_s": 8.932389199966565,
+        "boundary_s": 4.1043891999665645,
+        "machine_cpu_percent": 24.766899766899762,
+        "process_cpu_delta_s": 8.4375
+      },
+      {
+        "turn": 51,
+        "simulation_s": 5.468,
+        "wall_s": 376.38099560001865,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 316022784,
+        "private_bytes": 307941376,
+        "commit": 307941376,
+        "commit_peak": 344973312,
+        "working_set_peak": 352284672,
+        "system_idle_s": 3458555.0625,
+        "system_total_s": 4319625.234375,
+        "process_cpu_s": 359.015625,
+        "turn_wall_s": 9.61099070002092,
+        "boundary_s": 4.1429907000209205,
+        "machine_cpu_percent": 27.466124661246617,
+        "process_cpu_delta_s": 9.15625
+      },
+      {
+        "turn": 52,
+        "simulation_s": 5.359,
+        "wall_s": 386.0038330000243,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 327118848,
+        "private_bytes": 317415424,
+        "commit": 317415424,
+        "commit_peak": 346935296,
+        "working_set_peak": 354353152,
+        "system_idle_s": 3458636.015625,
+        "system_total_s": 4319740.734375,
+        "process_cpu_s": 368.15625,
+        "turn_wall_s": 9.622837400005665,
+        "boundary_s": 4.263837400005665,
+        "machine_cpu_percent": 29.910714285714292,
+        "process_cpu_delta_s": 9.140625
+      },
+      {
+        "turn": 53,
+        "simulation_s": 5.594,
+        "wall_s": 395.68258229998173,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 326447104,
+        "private_bytes": 316751872,
+        "commit": 316751872,
+        "commit_peak": 346935296,
+        "working_set_peak": 354353152,
+        "system_idle_s": 3458716.265625,
+        "system_total_s": 4319856.796875,
+        "process_cpu_s": 377.265625,
+        "turn_wall_s": 9.678749299957417,
+        "boundary_s": 4.084749299957417,
+        "machine_cpu_percent": 30.8562197092084,
+        "process_cpu_delta_s": 9.109375
+      },
+      {
+        "turn": 54,
+        "simulation_s": 5.125,
+        "wall_s": 404.91803559998516,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 312619008,
+        "private_bytes": 302686208,
+        "commit": 302686208,
+        "commit_peak": 346935296,
+        "working_set_peak": 354353152,
+        "system_idle_s": 3458796.796875,
+        "system_total_s": 4319967.609375,
+        "process_cpu_s": 386.046875,
+        "turn_wall_s": 9.235453300003428,
+        "boundary_s": 4.110453300003428,
+        "machine_cpu_percent": 27.326565143824023,
+        "process_cpu_delta_s": 8.78125
+      },
+      {
+        "turn": 55,
+        "simulation_s": 6.328,
+        "wall_s": 415.6430418000091,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 317014016,
+        "private_bytes": 308158464,
+        "commit": 308158464,
+        "commit_peak": 346935296,
+        "working_set_peak": 354353152,
+        "system_idle_s": 3458887.171875,
+        "system_total_s": 4320096.390625,
+        "process_cpu_s": 396.09375,
+        "turn_wall_s": 10.725006200023927,
+        "boundary_s": 4.3970062000239265,
+        "machine_cpu_percent": 29.82285852948313,
+        "process_cpu_delta_s": 10.046875
+      },
+      {
+        "turn": 56,
+        "simulation_s": 6.187,
+        "wall_s": 425.9800858999952,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 321417216,
+        "private_bytes": 312389632,
+        "commit": 312389632,
+        "commit_peak": 346935296,
+        "working_set_peak": 354353152,
+        "system_idle_s": 3458975.375,
+        "system_total_s": 4320220.359375,
+        "process_cpu_s": 405.8125,
+        "turn_wall_s": 10.337044099986088,
+        "boundary_s": 4.150044099986087,
+        "machine_cpu_percent": 28.850516763297207,
+        "process_cpu_delta_s": 9.71875
+      },
+      {
+        "turn": 57,
+        "simulation_s": 6.438,
+        "wall_s": 436.63850950001506,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 329695232,
+        "private_bytes": 320389120,
+        "commit": 320389120,
+        "commit_peak": 350117888,
+        "working_set_peak": 357318656,
+        "system_idle_s": 3459061.0,
+        "system_total_s": 4320348.296875,
+        "process_cpu_s": 415.875,
+        "turn_wall_s": 10.658423600019887,
+        "boundary_s": 4.220423600019887,
+        "machine_cpu_percent": 33.07278944797264,
+        "process_cpu_delta_s": 10.0625
+      },
+      {
+        "turn": 58,
+        "simulation_s": 6.875,
+        "wall_s": 447.67572940001264,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 330207232,
+        "private_bytes": 320806912,
+        "commit": 320806912,
+        "commit_peak": 350601216,
+        "working_set_peak": 357801984,
+        "system_idle_s": 3459159.34375,
+        "system_total_s": 4320480.78125,
+        "process_cpu_s": 426.21875,
+        "turn_wall_s": 11.03721989999758,
+        "boundary_s": 4.162219899997581,
+        "machine_cpu_percent": 25.7695482957896,
+        "process_cpu_delta_s": 10.34375
+      },
+      {
+        "turn": 59,
+        "simulation_s": 7.031,
+        "wall_s": 458.82059620000655,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 330731520,
+        "private_bytes": 321232896,
+        "commit": 321232896,
+        "commit_peak": 351051776,
+        "working_set_peak": 358379520,
+        "system_idle_s": 3459251.609375,
+        "system_total_s": 4320614.484375,
+        "process_cpu_s": 436.703125,
+        "turn_wall_s": 11.144866799993906,
+        "boundary_s": 4.1138667999939065,
+        "machine_cpu_percent": 30.99217015309104,
+        "process_cpu_delta_s": 10.484375
+      },
+      {
+        "turn": 60,
+        "simulation_s": 7.046,
+        "wall_s": 470.11648959998274,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 331227136,
+        "private_bytes": 321622016,
+        "commit": 321622016,
+        "commit_peak": 351490048,
+        "working_set_peak": 358916096,
+        "system_idle_s": 3459350.53125,
+        "system_total_s": 4320750.046875,
+        "process_cpu_s": 447.328125,
+        "turn_wall_s": 11.295893399976194,
+        "boundary_s": 4.249893399976194,
+        "machine_cpu_percent": 27.028584601198713,
+        "process_cpu_delta_s": 10.625
+      },
+      {
+        "turn": 61,
+        "simulation_s": 7.125,
+        "wall_s": 481.5817448000307,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 334397440,
+        "private_bytes": 324861952,
+        "commit": 324861952,
+        "commit_peak": 354779136,
+        "working_set_peak": 362160128,
+        "system_idle_s": 3459439.5,
+        "system_total_s": 4320887.671875,
+        "process_cpu_s": 458.234375,
+        "turn_wall_s": 11.465255200047977,
+        "boundary_s": 4.340255200047977,
+        "machine_cpu_percent": 35.3542234332425,
+        "process_cpu_delta_s": 10.90625
+      },
+      {
+        "turn": 62,
+        "simulation_s": 7.578,
+        "wall_s": 493.49129580002045,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 335081472,
+        "private_bytes": 325410816,
+        "commit": 325410816,
+        "commit_peak": 355389440,
+        "working_set_peak": 362905600,
+        "system_idle_s": 3459533.4375,
+        "system_total_s": 4321030.546875,
+        "process_cpu_s": 469.59375,
+        "turn_wall_s": 11.909550999989733,
+        "boundary_s": 4.331550999989733,
+        "machine_cpu_percent": 34.251968503937,
+        "process_cpu_delta_s": 11.359375
+      },
+      {
+        "turn": 63,
+        "simulation_s": 5.938,
+        "wall_s": 503.6334658000269,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 335704064,
+        "private_bytes": 326062080,
+        "commit": 326062080,
+        "commit_peak": 356069376,
+        "working_set_peak": 363581440,
+        "system_idle_s": 3459617.8125,
+        "system_total_s": 4321152.234375,
+        "process_cpu_s": 479.25,
+        "turn_wall_s": 10.142170000006445,
+        "boundary_s": 4.204170000006445,
+        "machine_cpu_percent": 30.662557781201848,
+        "process_cpu_delta_s": 9.65625
+      },
+      {
+        "turn": 64,
+        "simulation_s": 7.453,
+        "wall_s": 515.440745000029,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 341458944,
+        "private_bytes": 332230656,
+        "commit": 332230656,
+        "commit_peak": 362274816,
+        "working_set_peak": 369397760,
+        "system_idle_s": 3459710.0,
+        "system_total_s": 4321293.984375,
+        "process_cpu_s": 490.359375,
+        "turn_wall_s": 11.807279200002085,
+        "boundary_s": 4.354279200002085,
+        "machine_cpu_percent": 34.9647266313933,
+        "process_cpu_delta_s": 11.109375
+      },
+      {
+        "turn": 65,
+        "simulation_s": 7.906,
+        "wall_s": 528.1183332999935,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 344936448,
+        "private_bytes": 335581184,
+        "commit": 335581184,
+        "commit_peak": 365723648,
+        "working_set_peak": 372940800,
+        "system_idle_s": 3459809.046875,
+        "system_total_s": 4321446.046875,
+        "process_cpu_s": 502.171875,
+        "turn_wall_s": 12.677588299964555,
+        "boundary_s": 4.771588299964555,
+        "machine_cpu_percent": 34.864364981504316,
+        "process_cpu_delta_s": 11.8125
+      },
+      {
+        "turn": 66,
+        "simulation_s": 7.844,
+        "wall_s": 540.8019809999969,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 333361152,
+        "private_bytes": 324743168,
+        "commit": 324743168,
+        "commit_peak": 365723648,
+        "working_set_peak": 372940800,
+        "system_idle_s": 3459890.765625,
+        "system_total_s": 4321598.296875,
+        "process_cpu_s": 514.0,
+        "turn_wall_s": 12.683647700003348,
+        "boundary_s": 4.839647700003348,
+        "machine_cpu_percent": 46.32594417077176,
+        "process_cpu_delta_s": 11.828125
+      },
+      {
+        "turn": 67,
+        "simulation_s": 7.234,
+        "wall_s": 552.3721669000224,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 342597632,
+        "private_bytes": 333275136,
+        "commit": 333275136,
+        "commit_peak": 365723648,
+        "working_set_peak": 372940800,
+        "system_idle_s": 3459984.875,
+        "system_total_s": 4321737.046875,
+        "process_cpu_s": 525.09375,
+        "turn_wall_s": 11.570185900025535,
+        "boundary_s": 4.336185900025535,
+        "machine_cpu_percent": 32.17342342342342,
+        "process_cpu_delta_s": 11.09375
+      },
+      {
+        "turn": 68,
+        "simulation_s": 6.391,
+        "wall_s": 563.0886697000242,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 335253504,
+        "private_bytes": 326967296,
+        "commit": 326967296,
+        "commit_peak": 365723648,
+        "working_set_peak": 372940800,
+        "system_idle_s": 3460078.234375,
+        "system_total_s": 4321865.671875,
+        "process_cpu_s": 535.265625,
+        "turn_wall_s": 10.716502800001763,
+        "boundary_s": 4.325502800001763,
+        "machine_cpu_percent": 27.41739552964043,
+        "process_cpu_delta_s": 10.171875
+      },
+      {
+        "turn": 69,
+        "simulation_s": 7.781,
+        "wall_s": 575.2364674999844,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 337965056,
+        "private_bytes": 329859072,
+        "commit": 329859072,
+        "commit_peak": 365723648,
+        "working_set_peak": 372940800,
+        "system_idle_s": 3460171.859375,
+        "system_total_s": 4322011.453125,
+        "process_cpu_s": 546.71875,
+        "turn_wall_s": 12.147797799960244,
+        "boundary_s": 4.366797799960245,
+        "machine_cpu_percent": 35.77706323687031,
+        "process_cpu_delta_s": 11.453125
+      },
+      {
+        "turn": 70,
+        "simulation_s": 8.032,
+        "wall_s": 587.5873294000048,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 348000256,
+        "private_bytes": 338968576,
+        "commit": 338968576,
+        "commit_peak": 369291264,
+        "working_set_peak": 376287232,
+        "system_idle_s": 3460277.1875,
+        "system_total_s": 4322159.671875,
+        "process_cpu_s": 558.390625,
+        "turn_wall_s": 12.35086190002039,
+        "boundary_s": 4.318861900020391,
+        "machine_cpu_percent": 28.937381404174577,
+        "process_cpu_delta_s": 11.671875
+      },
+      {
+        "turn": 71,
+        "simulation_s": 8.625,
+        "wall_s": 600.4092612999957,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 348794880,
+        "private_bytes": 339578880,
+        "commit": 339578880,
+        "commit_peak": 369942528,
+        "working_set_peak": 377196544,
+        "system_idle_s": 3460396.0625,
+        "system_total_s": 4322313.609375,
+        "process_cpu_s": 570.375,
+        "turn_wall_s": 12.821931899990886,
+        "boundary_s": 4.1969318999908864,
+        "machine_cpu_percent": 22.77710109622412,
+        "process_cpu_delta_s": 11.984375
+      },
+      {
+        "turn": 72,
+        "simulation_s": 7.547,
+        "wall_s": 612.3677842000034,
+        "rng": {
+          "seed": "430020",
+          "call_count": 0,
+          "reset_count": 1
+        },
+        "working_set": 347676672,
+        "private_bytes": 338485248,
+        "commit": 338485248,
+        "commit_peak": 369942528,
+        "working_set_peak": 377196544,
+        "system_idle_s": 3460504.171875,
+        "system_total_s": 4322457.046875,
+        "process_cpu_s": 581.671875,
+        "turn_wall_s": 11.958522900007665,
+        "boundary_s": 4.4115229000076654,
+        "machine_cpu_percent": 24.629629629629633,
+        "process_cpu_delta_s": 11.296875
+      },
+      {
+        "turn": 73,
+        "simulation_s": 8.047,
+        "wall_s": 624.750510199985,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 348925952,
+        "private_bytes": 339959808,
+        "commit": 339959808,
+        "commit_peak": 370446336,
+        "working_set_peak": 377360384,
+        "system_idle_s": 3460617.390625,
+        "system_total_s": 4322605.734375,
+        "process_cpu_s": 593.234375,
+        "turn_wall_s": 12.38272599998163,
+        "boundary_s": 4.33572599998163,
+        "machine_cpu_percent": 23.85456073980664,
+        "process_cpu_delta_s": 11.5625
+      },
+      {
+        "turn": 74,
+        "simulation_s": 8.031,
+        "wall_s": 637.150775999995,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 350715904,
+        "private_bytes": 342142976,
+        "commit": 342142976,
+        "commit_peak": 372629504,
+        "working_set_peak": 379211776,
+        "system_idle_s": 3460725.578125,
+        "system_total_s": 4322754.421875,
+        "process_cpu_s": 604.890625,
+        "turn_wall_s": 12.400265800009947,
+        "boundary_s": 4.369265800009947,
+        "machine_cpu_percent": 27.238335435056747,
+        "process_cpu_delta_s": 11.65625
+      },
+      {
+        "turn": 75,
+        "simulation_s": 10.125,
+        "wall_s": 651.6484152000048,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 350580736,
+        "private_bytes": 341692416,
+        "commit": 341692416,
+        "commit_peak": 372629504,
+        "working_set_peak": 379211776,
+        "system_idle_s": 3460854.96875,
+        "system_total_s": 4322928.421875,
+        "process_cpu_s": 618.21875,
+        "turn_wall_s": 14.497639200009871,
+        "boundary_s": 4.372639200009871,
+        "machine_cpu_percent": 25.637571839080465,
+        "process_cpu_delta_s": 13.328125
+      },
+      {
+        "turn": 76,
+        "simulation_s": 8.125,
+        "wall_s": 664.1475861000363,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 351141888,
+        "private_bytes": 342241280,
+        "commit": 342241280,
+        "commit_peak": 372813824,
+        "working_set_peak": 379740160,
+        "system_idle_s": 3460971.03125,
+        "system_total_s": 4323078.421875,
+        "process_cpu_s": 629.953125,
+        "turn_wall_s": 12.499170900031459,
+        "boundary_s": 4.374170900031459,
+        "machine_cpu_percent": 22.624999999999996,
+        "process_cpu_delta_s": 11.734375
+      },
+      {
+        "turn": 77,
+        "simulation_s": 8.687,
+        "wall_s": 677.1338901999989,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 353607680,
+        "private_bytes": 344838144,
+        "commit": 344838144,
+        "commit_peak": 375500800,
+        "working_set_peak": 382312448,
+        "system_idle_s": 3461086.65625,
+        "system_total_s": 4323234.234375,
+        "process_cpu_s": 642.046875,
+        "turn_wall_s": 12.986304099962581,
+        "boundary_s": 4.299304099962582,
+        "machine_cpu_percent": 25.792218210990768,
+        "process_cpu_delta_s": 12.09375
+      },
+      {
+        "turn": 78,
+        "simulation_s": 8.343,
+        "wall_s": 689.9434477000032,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 353779712,
+        "private_bytes": 344563712,
+        "commit": 344563712,
+        "commit_peak": 375500800,
+        "working_set_peak": 382566400,
+        "system_idle_s": 3461202.40625,
+        "system_total_s": 4323387.984375,
+        "process_cpu_s": 654.125,
+        "turn_wall_s": 12.809557500004303,
+        "boundary_s": 4.466557500004303,
+        "machine_cpu_percent": 24.715447154471548,
+        "process_cpu_delta_s": 12.078125
+      },
+      {
+        "turn": 79,
+        "simulation_s": 9.843,
+        "wall_s": 704.194265099999,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 354390016,
+        "private_bytes": 345247744,
+        "commit": 345247744,
+        "commit_peak": 376045568,
+        "working_set_peak": 383250432,
+        "system_idle_s": 3461326.640625,
+        "system_total_s": 4323558.984375,
+        "process_cpu_s": 667.484375,
+        "turn_wall_s": 14.250817399995867,
+        "boundary_s": 4.407817399995867,
+        "machine_cpu_percent": 27.348318713450293,
+        "process_cpu_delta_s": 13.359375
+      },
+      {
+        "turn": 80,
+        "simulation_s": 8.531,
+        "wall_s": 717.2311295000254,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 360222720,
+        "private_bytes": 351297536,
+        "commit": 351297536,
+        "commit_peak": 382222336,
+        "working_set_peak": 389177344,
+        "system_idle_s": 3461438.84375,
+        "system_total_s": 4323715.359375,
+        "process_cpu_s": 679.828125,
+        "turn_wall_s": 13.036864400026388,
+        "boundary_s": 4.505864400026388,
+        "machine_cpu_percent": 28.247402078337323,
+        "process_cpu_delta_s": 12.34375
+      },
+      {
+        "turn": 81,
+        "simulation_s": 8.766,
+        "wall_s": 730.4027421000064,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 354562048,
+        "private_bytes": 347680768,
+        "commit": 347680768,
+        "commit_peak": 382222336,
+        "working_set_peak": 389177344,
+        "system_idle_s": 3461547.40625,
+        "system_total_s": 4323873.421875,
+        "process_cpu_s": 692.3125,
+        "turn_wall_s": 13.171612599981017,
+        "boundary_s": 4.405612599981017,
+        "machine_cpu_percent": 31.316725978647685,
+        "process_cpu_delta_s": 12.484375
+      },
+      {
+        "turn": 82,
+        "simulation_s": 10.75,
+        "wall_s": 745.5150505999918,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 358875136,
+        "private_bytes": 351932416,
+        "commit": 351932416,
+        "commit_peak": 382926848,
+        "working_set_peak": 389177344,
+        "system_idle_s": 3461686.34375,
+        "system_total_s": 4324054.859375,
+        "process_cpu_s": 706.484375,
+        "turn_wall_s": 15.112308499985375,
+        "boundary_s": 4.3623084999853745,
+        "machine_cpu_percent": 23.424044092318297,
+        "process_cpu_delta_s": 14.171875
+      },
+      {
+        "turn": 83,
+        "simulation_s": 7.562,
+        "wall_s": 757.3781287000165,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 360157184,
+        "private_bytes": 352862208,
+        "commit": 352862208,
+        "commit_peak": 383930368,
+        "working_set_peak": 389341184,
+        "system_idle_s": 3461802.96875,
+        "system_total_s": 4324197.0625,
+        "process_cpu_s": 717.78125,
+        "turn_wall_s": 11.863078100024723,
+        "boundary_s": 4.301078100024722,
+        "machine_cpu_percent": 17.987034391825073,
+        "process_cpu_delta_s": 11.296875
+      },
+      {
+        "turn": 84,
+        "simulation_s": 9.328,
+        "wall_s": 771.081561900035,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 365731840,
+        "private_bytes": 357941248,
+        "commit": 357941248,
+        "commit_peak": 389066752,
+        "working_set_peak": 394977280,
+        "system_idle_s": 3461941.640625,
+        "system_total_s": 4324361.671875,
+        "process_cpu_s": 730.453125,
+        "turn_wall_s": 13.70343320001848,
+        "boundary_s": 4.375433200018481,
+        "machine_cpu_percent": 15.757000474608452,
+        "process_cpu_delta_s": 12.671875
+      },
+      {
+        "turn": 85,
+        "simulation_s": 10.547,
+        "wall_s": 785.9389950000332,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 365522944,
+        "private_bytes": 357031936,
+        "commit": 357031936,
+        "commit_peak": 389066752,
+        "working_set_peak": 394977280,
+        "system_idle_s": 3462087.75,
+        "system_total_s": 4324539.875,
+        "process_cpu_s": 744.34375,
+        "turn_wall_s": 14.857433099998161,
+        "boundary_s": 4.310433099998161,
+        "machine_cpu_percent": 18.00964489259097,
+        "process_cpu_delta_s": 13.890625
+      },
+      {
+        "turn": 86,
+        "simulation_s": 10.578,
+        "wall_s": 800.8109530000365,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 365957120,
+        "private_bytes": 357416960,
+        "commit": 357416960,
+        "commit_peak": 389066752,
+        "working_set_peak": 395444224,
+        "system_idle_s": 3462234.390625,
+        "system_total_s": 4324718.375,
+        "process_cpu_s": 758.25,
+        "turn_wall_s": 14.87195800000336,
+        "boundary_s": 4.293958000003361,
+        "machine_cpu_percent": 17.8483893557423,
+        "process_cpu_delta_s": 13.90625
+      },
+      {
+        "turn": 87,
+        "simulation_s": 10.203,
+        "wall_s": 815.4169036000385,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 368742400,
+        "private_bytes": 360255488,
+        "commit": 360255488,
+        "commit_peak": 391663616,
+        "working_set_peak": 398323712,
+        "system_idle_s": 3462379.6875,
+        "system_total_s": 4324893.609375,
+        "process_cpu_s": 772.09375,
+        "turn_wall_s": 14.605950600001961,
+        "boundary_s": 4.402950600001962,
+        "machine_cpu_percent": 17.084262148907715,
+        "process_cpu_delta_s": 13.84375
+      },
+      {
+        "turn": 88,
+        "simulation_s": 10.391,
+        "wall_s": 830.2446809000103,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 370798592,
+        "private_bytes": 362225664,
+        "commit": 362225664,
+        "commit_peak": 393748480,
+        "working_set_peak": 400474112,
+        "system_idle_s": 3462526.515625,
+        "system_total_s": 4325071.546875,
+        "process_cpu_s": 785.96875,
+        "turn_wall_s": 14.827777299971785,
+        "boundary_s": 4.436777299971785,
+        "machine_cpu_percent": 17.483315770987005,
+        "process_cpu_delta_s": 13.875
+      },
+      {
+        "turn": 89,
+        "simulation_s": 9.516,
+        "wall_s": 844.2005809000111,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 368607232,
+        "private_bytes": 360005632,
+        "commit": 360005632,
+        "commit_peak": 393748480,
+        "working_set_peak": 400474112,
+        "system_idle_s": 3462667.28125,
+        "system_total_s": 4325238.9375,
+        "process_cpu_s": 798.890625,
+        "turn_wall_s": 13.955900000000838,
+        "boundary_s": 4.439900000000838,
+        "machine_cpu_percent": 15.90590870904508,
+        "process_cpu_delta_s": 12.921875
+      },
+      {
+        "turn": 90,
+        "simulation_s": 9.813,
+        "wall_s": 858.4544623999973,
+        "rng": {
+          "seed": "7366168535112938978",
+          "call_count": 2,
+          "reset_count": 1
+        },
+        "working_set": 369176576,
+        "private_bytes": 360525824,
+        "commit": 360525824,
+        "commit_peak": 393748480,
+        "working_set_peak": 400474112,
+        "system_idle_s": 3462807.0,
+        "system_total_s": 4325410.109375,
+        "process_cpu_s": 812.34375,
+        "turn_wall_s": 14.253881499986164,
+        "boundary_s": 4.440881499986164,
+        "machine_cpu_percent": 18.37517115472387,
+        "process_cpu_delta_s": 13.453125
+      },
+      {
+        "turn": 91,
+        "simulation_s": 11.125,
+        "wall_s": 874.1101742000319,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 372088832,
+        "private_bytes": 363540480,
+        "commit": 363540480,
+        "commit_peak": 395227136,
+        "working_set_peak": 402034688,
+        "system_idle_s": 3462964.078125,
+        "system_total_s": 4325598.046875,
+        "process_cpu_s": 826.90625,
+        "turn_wall_s": 15.655711800034624,
+        "boundary_s": 4.530711800034624,
+        "machine_cpu_percent": 16.420019953441965,
+        "process_cpu_delta_s": 14.5625
+      },
+      {
+        "turn": 92,
+        "simulation_s": 10.766,
+        "wall_s": 889.3443563000183,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 374878208,
+        "private_bytes": 366600192,
+        "commit": 366600192,
+        "commit_peak": 398389248,
+        "working_set_peak": 404918272,
+        "system_idle_s": 3463116.890625,
+        "system_total_s": 4325780.8125,
+        "process_cpu_s": 841.125,
+        "turn_wall_s": 15.234182099986356,
+        "boundary_s": 4.468182099986356,
+        "machine_cpu_percent": 16.388817645550134,
+        "process_cpu_delta_s": 14.21875
+      },
+      {
+        "turn": 93,
+        "simulation_s": 12.781,
+        "wall_s": 906.6799527999829,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 378208256,
+        "private_bytes": 369766400,
+        "commit": 369766400,
+        "commit_peak": 404717568,
+        "working_set_peak": 408330240,
+        "system_idle_s": 3463288.640625,
+        "system_total_s": 4325988.78125,
+        "process_cpu_s": 857.5,
+        "turn_wall_s": 17.335596499964595,
+        "boundary_s": 4.554596499964594,
+        "machine_cpu_percent": 17.41547708489857,
+        "process_cpu_delta_s": 16.375
+      },
+      {
+        "turn": 94,
+        "simulation_s": 14.062,
+        "wall_s": 925.2595853999956,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 377962496,
+        "private_bytes": 369516544,
+        "commit": 369516544,
+        "commit_peak": 404717568,
+        "working_set_peak": 408330240,
+        "system_idle_s": 3463473.796875,
+        "system_total_s": 4326211.734375,
+        "process_cpu_s": 874.75,
+        "turn_wall_s": 18.5796326000127,
+        "boundary_s": 4.517632600012702,
+        "machine_cpu_percent": 16.952834816735585,
+        "process_cpu_delta_s": 17.25
+      },
+      {
+        "turn": 95,
+        "simulation_s": 10.343,
+        "wall_s": 940.0474488000036,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 378593280,
+        "private_bytes": 370089984,
+        "commit": 370089984,
+        "commit_peak": 404717568,
+        "working_set_peak": 408891392,
+        "system_idle_s": 3463618.703125,
+        "system_total_s": 4326389.15625,
+        "process_cpu_s": 888.578125,
+        "turn_wall_s": 14.787863400008064,
+        "boundary_s": 4.444863400008064,
+        "machine_cpu_percent": 18.32672831351827,
+        "process_cpu_delta_s": 13.828125
+      },
+      {
+        "turn": 96,
+        "simulation_s": 12.703,
+        "wall_s": 957.329532600008,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 378306560,
+        "private_bytes": 369860608,
+        "commit": 369860608,
+        "commit_peak": 404717568,
+        "working_set_peak": 408891392,
+        "system_idle_s": 3463792.109375,
+        "system_total_s": 4326596.5625,
+        "process_cpu_s": 904.671875,
+        "turn_wall_s": 17.28208380000433,
+        "boundary_s": 4.57908380000433,
+        "machine_cpu_percent": 16.39294862136508,
+        "process_cpu_delta_s": 16.09375
+      },
+      {
+        "turn": 97,
+        "simulation_s": 13.797,
+        "wall_s": 975.5858051999821,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 379764736,
+        "private_bytes": 371351552,
+        "commit": 371351552,
+        "commit_peak": 404717568,
+        "working_set_peak": 410243072,
+        "system_idle_s": 3463971.703125,
+        "system_total_s": 4326815.671875,
+        "process_cpu_s": 921.84375,
+        "turn_wall_s": 18.25627259997418,
+        "boundary_s": 4.459272599974181,
+        "machine_cpu_percent": 18.034657348641513,
+        "process_cpu_delta_s": 17.171875
+      },
+      {
+        "turn": 98,
+        "simulation_s": 12.5,
+        "wall_s": 992.657481000002,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 380407808,
+        "private_bytes": 372011008,
+        "commit": 372011008,
+        "commit_peak": 404717568,
+        "working_set_peak": 411000832,
+        "system_idle_s": 3464141.125,
+        "system_total_s": 4327020.609375,
+        "process_cpu_s": 937.765625,
+        "turn_wall_s": 17.071675800019875,
+        "boundary_s": 4.571675800019875,
+        "machine_cpu_percent": 17.329978652028053,
+        "process_cpu_delta_s": 15.921875
+      },
+      {
+        "turn": 99,
+        "simulation_s": 10.297,
+        "wall_s": 1007.5866140000289,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 379125760,
+        "private_bytes": 370769920,
+        "commit": 370769920,
+        "commit_peak": 404717568,
+        "working_set_peak": 411000832,
+        "system_idle_s": 3464292.0625,
+        "system_total_s": 4327199.671875,
+        "process_cpu_s": 951.65625,
+        "turn_wall_s": 14.929133000026923,
+        "boundary_s": 4.632133000026922,
+        "machine_cpu_percent": 15.706806282722518,
+        "process_cpu_delta_s": 13.890625
+      },
+      {
+        "turn": 100,
+        "simulation_s": 12.297,
+        "wall_s": 1024.423381200002,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 388128768,
+        "private_bytes": 380121088,
+        "commit": 380121088,
+        "commit_peak": 412577792,
+        "working_set_peak": 418942976,
+        "system_idle_s": 3464459.375,
+        "system_total_s": 4327401.796875,
+        "process_cpu_s": 967.390625,
+        "turn_wall_s": 16.83676719997311,
+        "boundary_s": 4.5397671999731095,
+        "machine_cpu_percent": 17.223252937538646,
+        "process_cpu_delta_s": 15.734375
+      }
+    ],
+    "peak": {
+      "working_set": 422686720,
+      "private_bytes": 427192320,
+      "commit": 427192320,
+      "commit_peak": 472936448,
+      "working_set_peak": 473796608
+    },
+    "last_live_sample": {
+      "wall_s": 1033.8088777000085,
+      "working_set": 157925376,
+      "private_bytes": 150171648,
+      "commit": 150171648,
+      "commit_peak": 472936448,
+      "working_set_peak": 473796608
+    },
+    "unsupported": [],
+    "result": {
+      "mode": "new",
+      "status": "pass",
+      "stages": {
+        "init": "pass",
+        "create": "pass",
+        "load": "skipped",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "pass",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "error": null,
+      "asserts": [],
+      "unsupported_calls": {},
+      "engine_calls": {
+        "engine.AutoSave": 102,
+        "engine.BeginSendBundle": 1,
+        "engine.DoMapSetup": 1,
+        "engine.EndSendBundle": 1,
+        "engine.FlushTurnReminders": 6402,
+        "engine.GameplayCityCombat": 149,
+        "engine.GameplayCityPopulationChanged": 1082,
+        "engine.GameplayCitySetDamage": 104,
+        "engine.GameplayFeatureChanged": 1929,
+        "engine.GameplayMetTeam": 970,
+        "engine.GameplayTechAcquired": 858,
+        "engine.GameplayUnitActivate": 5,
+        "engine.GameplayUnitCombat": 1904,
+        "engine.GameplayUnitDestroyedInCombat": 249,
+        "engine.GameplayUnitFortify": 10964,
+        "engine.GameplayUnitSetDamage": 6201,
+        "engine.GameplayUnitShouldDimFlag": 124731,
+        "engine.GameplayUnitVisibility": 7648,
+        "engine.GameplayUnitWork": 5422,
+        "engine.GameplayWarStateChanged": 194,
+        "engine.GameplayYieldMightHaveChanged": 46309,
+        "engine.GetAudioTagIndex": 13,
+        "engine.InitGlobals": 1,
+        "engine.IsModActivated": 302,
+        "engine.TradeVisuals_DestroyRoute": 2,
+        "engine.TradeVisuals_NewRoute": 8,
+        "engine.TradeVisuals_UpdateRouteDirection": 73,
+        "engine.UninitGlobals": 1,
+        "engine.openSlot": 64,
+        "script.FreeLuaThread": 2,
+        "ui.AddCityMessage": 32,
+        "ui.AddDeferredWonderCommand": 101,
+        "ui.AddMessage": 90,
+        "ui.AddPlotMessage": 2,
+        "ui.AddPopup": 26,
+        "ui.AddPopupText": 582,
+        "ui.PublishActivePlayerTurnEnd": 101,
+        "ui.PublishActivePlayerTurnStart": 101,
+        "ui.PublishEndTurnDirty": 12803,
+        "ui.PublishPlayerTurnStatus": 12803,
+        "ui.SetEndTurnBlockingChanged": 1,
+        "ui.SetSpecificCityInfoDirty": 21314,
+        "ui.UpdateCountryBorder": 1538,
+        "ui.UpdateEndTurn": 1,
+        "ui.doTurn": 100,
+        "ui.lookAt": 118
+      },
+      "injected": null,
+      "game": {
+        "turn": 100,
+        "players_alive": 43
+      },
+      "snapshots": [
+        "snap_initial.json",
+        "snap_turn_0.json",
+        "snap_turn_1.json",
+        "snap_turn_2.json",
+        "snap_turn_3.json",
+        "snap_turn_4.json",
+        "snap_turn_5.json",
+        "snap_turn_6.json",
+        "snap_turn_7.json",
+        "snap_turn_8.json",
+        "snap_turn_9.json",
+        "snap_turn_10.json",
+        "snap_turn_11.json",
+        "snap_turn_12.json",
+        "snap_turn_13.json",
+        "snap_turn_14.json",
+        "snap_turn_15.json",
+        "snap_turn_16.json",
+        "snap_turn_17.json",
+        "snap_turn_18.json",
+        "snap_turn_19.json",
+        "snap_turn_20.json",
+        "snap_turn_21.json",
+        "snap_turn_22.json",
+        "snap_turn_23.json",
+        "snap_turn_24.json",
+        "snap_turn_25.json",
+        "snap_turn_26.json",
+        "snap_turn_27.json",
+        "snap_turn_28.json",
+        "snap_turn_29.json",
+        "snap_turn_30.json",
+        "snap_turn_31.json",
+        "snap_turn_32.json",
+        "snap_turn_33.json",
+        "snap_turn_34.json",
+        "snap_turn_35.json",
+        "snap_turn_36.json",
+        "snap_turn_37.json",
+        "snap_turn_38.json",
+        "snap_turn_39.json",
+        "snap_turn_40.json",
+        "snap_turn_41.json",
+        "snap_turn_42.json",
+        "snap_turn_43.json",
+        "snap_turn_44.json",
+        "snap_turn_45.json",
+        "snap_turn_46.json",
+        "snap_turn_47.json",
+        "snap_turn_48.json",
+        "snap_turn_49.json",
+        "snap_turn_50.json",
+        "snap_turn_51.json",
+        "snap_turn_52.json",
+        "snap_turn_53.json",
+        "snap_turn_54.json",
+        "snap_turn_55.json",
+        "snap_turn_56.json",
+        "snap_turn_57.json",
+        "snap_turn_58.json",
+        "snap_turn_59.json",
+        "snap_turn_60.json",
+        "snap_turn_61.json",
+        "snap_turn_62.json",
+        "snap_turn_63.json",
+        "snap_turn_64.json",
+        "snap_turn_65.json",
+        "snap_turn_66.json",
+        "snap_turn_67.json",
+        "snap_turn_68.json",
+        "snap_turn_69.json",
+        "snap_turn_70.json",
+        "snap_turn_71.json",
+        "snap_turn_72.json",
+        "snap_turn_73.json",
+        "snap_turn_74.json",
+        "snap_turn_75.json",
+        "snap_turn_76.json",
+        "snap_turn_77.json",
+        "snap_turn_78.json",
+        "snap_turn_79.json",
+        "snap_turn_80.json",
+        "snap_turn_81.json",
+        "snap_turn_82.json",
+        "snap_turn_83.json",
+        "snap_turn_84.json",
+        "snap_turn_85.json",
+        "snap_turn_86.json",
+        "snap_turn_87.json",
+        "snap_turn_88.json",
+        "snap_turn_89.json",
+        "snap_turn_90.json",
+        "snap_turn_91.json",
+        "snap_turn_92.json",
+        "snap_turn_93.json",
+        "snap_turn_94.json",
+        "snap_turn_95.json",
+        "snap_turn_96.json",
+        "snap_turn_97.json",
+        "snap_turn_98.json",
+        "snap_turn_99.json",
+        "snap_turn_100.json",
+        "snap_final.json"
+      ],
+      "inputs": {
+        "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\gameplay.db",
+        "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\localization.db",
+        "save": "",
+        "map": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\big_43.lua",
+        "actions": "",
+        "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\r4_mods.json"
+      },
+      "elapsed_ms": 1033750
+    },
+    "manifest": {
+      "scenario": "new",
+      "repetition": 1,
+      "repeat": 1,
+      "started_utc": "2026-10-09T14:01:46.450883+00:00",
+      "timeout_s": null,
+      "command_line": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "--mode",
+        "new",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\gameplay.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\localization.db",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--map",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\big_43.lua",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\r4_mods.json",
+        "--turns",
+        "100",
+        "--command",
+        "none",
+        "--seed",
+        "430020",
+        "--profile",
+        "big-43",
+        "--turn-ack",
+        "stdio",
+        "--save-out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\checkpoint.c5rt"
+      ],
+      "runner_argv": [
+        "--scenario",
+        "new",
+        "--host",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "--db-source",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+        "--text-source",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+        "--map",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\big_43.lua",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+        "--runs-dir",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs",
+        "--turns",
+        "100",
+        "--seed",
+        "430020",
+        "--command",
+        "none",
+        "--repeat",
+        "1",
+        "--timeout",
+        "0"
+      ],
+      "git": {
+        "head": "361a7ab85ecac76272eb13c72e5f8575bf338ed4",
+        "dirty": true
+      },
+      "host": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "sha256": "96a562c109b701310583442ab8a875e127833e23d0c068d4892b72af377d9a92",
+        "size": 774656,
+        "mtime_utc": "2026-10-09T14:01:44.868146+00:00",
+        "fake": false,
+        "build_defines": [
+          "FXS_IS_DLL",
+          "WIN32",
+          "_WINDOWS",
+          "EXTERNAL_PAUSING",
+          "FINAL_RELEASE",
+          "_CRT_SECURE_NO_WARNINGS",
+          "STRONG_ASSUMPTIONS",
+          "NDEBUG",
+          "VPRELEASE_ERRORMSG",
+          "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+        ]
+      },
+      "inputs": {
+        "dll": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+          "sha256": "3e390bcd9c6801d6b3844b66e93fc137f6f2dc5078a8e55e2c26e48638eefaad",
+          "size": 17254400,
+          "mtime_utc": "2026-10-09T13:03:16.551642+00:00"
+        },
+        "db": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+            "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "size": 7582720,
+            "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\gameplay.db",
+            "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+            "size": 7582720,
+            "mtime_utc": "2026-10-09T14:01:45.384814+00:00"
+          }
+        },
+        "text": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+            "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "size": 53306368,
+            "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\localization.db",
+            "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+            "size": 53306368,
+            "mtime_utc": "2026-10-09T14:01:45.949495+00:00"
+          }
+        },
+        "game": {
+          "CvGameDatabaseWin32Final Release.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+            "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+            "size": 579584,
+            "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+          },
+          "CvLocalizationWin32Final Release.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+            "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+            "size": 822784,
+            "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+          },
+          "lua51_Win32.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+            "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+            "size": 151040,
+            "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+          },
+          "zlib1.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+            "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+            "size": 59904,
+            "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+          },
+          "Locale\\icudt44l.dat": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+            "size": 10107824,
+            "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+          }
+        },
+        "map": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\big_43.lua",
+            "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+            "size": 55416,
+            "mtime_utc": "2026-10-09T09:37:37.947679+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\big_43.lua",
+            "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+            "size": 55416,
+            "mtime_utc": "2026-10-09T09:37:37.947679+00:00"
+          }
+        },
+        "mods": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+            "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+            "size": 1665,
+            "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\r4_mods.json",
+            "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+            "size": 1665,
+            "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+          }
+        }
+      },
+      "references": {},
+      "observation_mode": "debug_control",
+      "observe_players": [],
+      "symbols": {
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.pdb",
+          "sha256": "4580dc7e0303d9f6febf5cbe1b9730e6fe0fb830db0307a4ade53bcb35150ab5",
+          "size": 2912256,
+          "mtime_utc": "2026-10-09T14:01:44.894652+00:00"
+        },
+        "dll": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.pdb",
+          "sha256": "8f2fa5a26d1b7316c11a0bf510c8e49830eacbcfc822dac57fd94ea9728c710a",
+          "size": 88625152,
+          "mtime_utc": "2026-10-09T13:03:16.751036+00:00"
+        }
+      },
+      "environment": {
+        "CIV5_P15_TRACE": null,
+        "CIV5_STATE_DUMP": null
+      },
+      "profile": "r4-big-43-ai-v1",
+      "summary_journal": 2,
+      "major_civs": 43,
+      "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+    },
+    "raw_artifacts": {
+      "calls.jsonl": {
+        "sha256": "57a0484b207ed6e6bb117101a322063a62191bb2bdc3c47ba7deedc04ac5d83a",
+        "bytes": 264275346
+      },
+      "city_damage.jsonl": {
+        "sha256": "94c83504877af5006722842f0bed98d471b4fad3a74cad330df4900d83ac01f6",
+        "bytes": 10017
+      },
+      "combat.jsonl": {
+        "sha256": "5aa0540188e1c06c6efe019d17241838c15c25a2f52daacb916b48e12975cec9",
+        "bytes": 837373
+      },
+      "commands.jsonl": {
+        "sha256": "ecc585cacf7329e9e592187a0c8836f57abb250e20d517862dc8a7b3d7031319",
+        "bytes": 9182
+      },
+      "curve.json": {
+        "sha256": "3979b80c885fcc2bcb5f961cc7807f3d497ff3291b47c825af069f568aeca717",
+        "bytes": 62090
+      },
+      "CustomMods.log": {
+        "sha256": "22b1ef69dd4c86e9d3882e7bb3f56320408f1a718f94df9704cf349ebe2698a3",
+        "bytes": 47771
+      },
+      "CvAssert.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "era_changed.jsonl": {
+        "sha256": "5b6eb1c694407cf3c8f7c2660ac748c0cf2b5d76c2bcb60398594f46bcaddd18",
+        "bytes": 2036
+      },
+      "host.log": {
+        "sha256": "11cbc4dc4f9b5460989e484606c59e73b8a06f77187bbdab583341f178bfd30e",
+        "bytes": 5648609
+      },
+      "manifest.json": {
+        "sha256": "2d7ce9bf408f02995390506c3ef0c2cd242044f8f21867605144c3837fcd039c",
+        "bytes": 8242
+      },
+      "measurement.json": {
+        "sha256": "92bde7760bdbb1cd70c909534282efff2b001147536e9c60f06261f21c6192c5",
+        "bytes": 168807
+      },
+      "memory-samples.json": {
+        "sha256": "d7c6e05dd70faa0849b9855f72346a862f94f7d8677f56ab844dd5f075384460",
+        "bytes": 200487
+      },
+      "minimap_selection.jsonl": {
+        "sha256": "c986e40e69ae582d14fde93c72b1fefcfd04c5d2c19ef34d4b3cb39dc20f42f0",
+        "bytes": 2201
+      },
+      "minor_bully_gold.jsonl": {
+        "sha256": "a1c74b4ded509e8200e01931070ddb9fabebd0ae10b1dacab5f7698fc4c1bb14",
+        "bytes": 95
+      },
+      "minor_protection.jsonl": {
+        "sha256": "2a78dbb085f250d558ea2433a2b41abb8ed97276ffc28403b3ba67032d91a8ed",
+        "bytes": 2484
+      },
+      "mod_queries.jsonl": {
+        "sha256": "42cd5093d22fca4d4e1d5fd9c22ea58bd11f20a10ba3a3b9e38d5acf0dec3791",
+        "bytes": 19630
+      },
+      "paths.json": {
+        "sha256": "cce8dee31fb0dd7be99fe3bd8f854e790c52f9b76474eeb84b42f56a70775008",
+        "bytes": 84735
+      },
+      "r4_mods.json": {
+        "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+        "bytes": 1665
+      },
+      "result.json": {
+        "sha256": "703293f4d46c3a1eaae9aff8fe5f76d94cbcffb776a06d0dd106630b876400e2",
+        "bytes": 4624
+      },
+      "selection.jsonl": {
+        "sha256": "69dbf9ad3f7275e8bd1fd72eef4b9d706a497feca43c0cdd1a37b41fefbe2588",
+        "bytes": 297
+      },
+      "snap_final.json": {
+        "sha256": "e65d7ad97770d36a04e2a03e1de1661204db874fecb0874e98fee090f1c425d3",
+        "bytes": 6420976
+      },
+      "snap_initial.json": {
+        "sha256": "a29fd314fa3f532c636ca463d73846214b73a09bbf59dcd8656950509dd28bb9",
+        "bytes": 5158369
+      },
+      "snap_turn_0.json": {
+        "sha256": "8d00901a9b3f7d07d7c367c4ddc9c93d3ce97a55a9352f5254a373e1f0ee2b77",
+        "bytes": 5158369
+      },
+      "snap_turn_1.json": {
+        "sha256": "6a8118a5bfb611568ad85fc797d2825a7e7f1f7a98ec75ceebcaf63bba0a400a",
+        "bytes": 5132442
+      },
+      "snap_turn_10.json": {
+        "sha256": "f9da0775099e7cb995e1a6e999c4c240d13a5f2fa8fedf52c7910ef2ac5e18de",
+        "bytes": 5183371
+      },
+      "snap_turn_100.json": {
+        "sha256": "e65d7ad97770d36a04e2a03e1de1661204db874fecb0874e98fee090f1c425d3",
+        "bytes": 6420976
+      },
+      "snap_turn_11.json": {
+        "sha256": "faa36cd5e64b1b33f5575d50089e6c4f95a74fe5f8080477839925267b198909",
+        "bytes": 5185868
+      },
+      "snap_turn_12.json": {
+        "sha256": "c34f8705ee7cfeadac4188a6d35697de50bb80f576d845e1753ea5bb2a0e9c45",
+        "bytes": 5187989
+      },
+      "snap_turn_13.json": {
+        "sha256": "f99c68a031979fcc9321500e1007e248e2ba9dba9392e6926fa36ac419d834aa",
+        "bytes": 5194325
+      },
+      "snap_turn_14.json": {
+        "sha256": "451fc8f870176bb4981470735d32ede876908dbf187db7dc9d0fcb43dadc279a",
+        "bytes": 5193648
+      },
+      "snap_turn_15.json": {
+        "sha256": "1df17b3c1982e3399bcf67a01536d60c839682c3bbdb46ccebb13c13a350d838",
+        "bytes": 5198565
+      },
+      "snap_turn_16.json": {
+        "sha256": "b0719f4f3c6484422b51501677b9da34180eb7b41e0f393d1e158f83461142a2",
+        "bytes": 5199957
+      },
+      "snap_turn_17.json": {
+        "sha256": "af22e9d492ed9e62c57d99d7da39ea6cb2b402634fb7e59df88fed60297393d0",
+        "bytes": 5205002
+      },
+      "snap_turn_18.json": {
+        "sha256": "16f1c89de27f75519ad430debdb2e2ca9f4d5b6f56578a3fa159b575e79eb5ee",
+        "bytes": 5209310
+      },
+      "snap_turn_19.json": {
+        "sha256": "f53219883e3dff2a17dadbac89f014b4e9d111716cfb79a07a2549c017180968",
+        "bytes": 5216025
+      },
+      "snap_turn_2.json": {
+        "sha256": "7f462b847c9f757bcebed332e2e4630b2115ab95143e65db025e8ea0b0fd8268",
+        "bytes": 5128720
+      },
+      "snap_turn_20.json": {
+        "sha256": "849765832c6276f0d11db7312a86b93c4ece328e0fe8ef5b1fb62937461806fc",
+        "bytes": 5219006
+      },
+      "snap_turn_21.json": {
+        "sha256": "bd1c4ab7d1c627edd6b25f9e828f79707f5e405eb41c05154284ec52a6701436",
+        "bytes": 5223521
+      },
+      "snap_turn_22.json": {
+        "sha256": "6453d2d4e10833b5e15df4a496852f69e4d7e25a772462c5af7fcb6544ba32e8",
+        "bytes": 5228347
+      },
+      "snap_turn_23.json": {
+        "sha256": "2e79a54da33c185f1d701f7d32aeb6d1a27909f5d41b9332dea54b87e4ead3b9",
+        "bytes": 5236458
+      },
+      "snap_turn_24.json": {
+        "sha256": "de1106c378f06e60ad4b49542801a40fe2d776d91fa3a34d4c64638e6110d1ce",
+        "bytes": 5245237
+      },
+      "snap_turn_25.json": {
+        "sha256": "e0d06ad06ff63579a391e5c6e57ebce681261ad786ec064ef2407537c98f3a83",
+        "bytes": 5253016
+      },
+      "snap_turn_26.json": {
+        "sha256": "cdc1808a60046ecbf964a4fc65150485916a939a22304da10b723609301c4558",
+        "bytes": 5260119
+      },
+      "snap_turn_27.json": {
+        "sha256": "5100f40b63c51dacd0f38f0da62add2dd95d04bfd2c984a97a883046ce677757",
+        "bytes": 5268216
+      },
+      "snap_turn_28.json": {
+        "sha256": "384db8dda55226effbd8fb5b19812943d9e6f7f0df49cd4a4881ba68351f8a06",
+        "bytes": 5279593
+      },
+      "snap_turn_29.json": {
+        "sha256": "a7aee9056718796cdd01f8d52b2bde5d2ecc5afe7ad624e3bfb8f75a2b44c3ad",
+        "bytes": 5292531
+      },
+      "snap_turn_3.json": {
+        "sha256": "6a079de5fa30b453f6ed64266727af1b5d7d3c552f04919c410384f425142d4a",
+        "bytes": 5176839
+      },
+      "snap_turn_30.json": {
+        "sha256": "0446c425ddb47b6d0084f1f3f23924d6cfa1fc3151804d2a674eba175f940f96",
+        "bytes": 5304943
+      },
+      "snap_turn_31.json": {
+        "sha256": "56f9cb8a92c194d59cf818d6f5ad0261c8f135155b8bdf5ee9b2ef79c5192173",
+        "bytes": 5317295
+      },
+      "snap_turn_32.json": {
+        "sha256": "b9f3f4c191d35f253efad53f7d3bc501bea6207a8eb89ae17713839fd5fc1c2c",
+        "bytes": 5329040
+      },
+      "snap_turn_33.json": {
+        "sha256": "413414edea0fccb1aff0f42d1c1a1ab58d154303893dd87f99c8b2f04bcb46ba",
+        "bytes": 5342607
+      },
+      "snap_turn_34.json": {
+        "sha256": "c964460b2eb7ca86b06f57ccbd54d1ea20944b59e059cec48b9a988f4a11732d",
+        "bytes": 5352765
+      },
+      "snap_turn_35.json": {
+        "sha256": "1801c326da60d6a1f7cb5705d055935f05d01e1a48cae417cfaf865fa810295f",
+        "bytes": 5368299
+      },
+      "snap_turn_36.json": {
+        "sha256": "90c7188cb9e91f58d7789eb03252f9287915a08c486d64e6b24df1d479fe50fc",
+        "bytes": 5378789
+      },
+      "snap_turn_37.json": {
+        "sha256": "37d7fa77ec25b49258448f95bb594bdeae2bb3f633d682b1935d85094bc1d288",
+        "bytes": 5384853
+      },
+      "snap_turn_38.json": {
+        "sha256": "6b480b44a6b8c04ae138a8ad63b8581140018226ce091ca1c627cc494e5931eb",
+        "bytes": 5396897
+      },
+      "snap_turn_39.json": {
+        "sha256": "416a27095bdb83b4a70fd89c8584bf91a7cb534f7f412d5752877dd2b44af6df",
+        "bytes": 5415472
+      },
+      "snap_turn_4.json": {
+        "sha256": "87f034f6b9e63c04c9ffcfea84fe3b0ccb1e181f51c1ff8a821e883ea84984b1",
+        "bytes": 5178661
+      },
+      "snap_turn_40.json": {
+        "sha256": "63c70f295724d0bb7cf29b57ac2e46e42ad59a830cd2bf78400323f74da53fca",
+        "bytes": 5428876
+      },
+      "snap_turn_41.json": {
+        "sha256": "da6a1ba393f5617994b31de7dcae6f3e232cd72c1f7d7257c738199798d78b42",
+        "bytes": 5443202
+      },
+      "snap_turn_42.json": {
+        "sha256": "528c36ea8fd8d32aa386895d3ea70efb57c9b7a187f89f2f093ed773bf859a44",
+        "bytes": 5458385
+      },
+      "snap_turn_43.json": {
+        "sha256": "2fe69e9e046a9d10d9e187694162fb3379c2495981b91a5ad060b852384cbf96",
+        "bytes": 5470840
+      },
+      "snap_turn_44.json": {
+        "sha256": "4a0ee35357d9ab345767b29ffb363dcf8b124f769aab60ae74f6729f20ace485",
+        "bytes": 5488119
+      },
+      "snap_turn_45.json": {
+        "sha256": "e84603f8755e9344f2764c30937b484973ad331ce21e5f18961842fe2546890a",
+        "bytes": 5505759
+      },
+      "snap_turn_46.json": {
+        "sha256": "aad22e0feb43c7b4bc49af704cc5bd2feaee932c4b14343638ff2a4ddeff9f58",
+        "bytes": 5521224
+      },
+      "snap_turn_47.json": {
+        "sha256": "49652d1d89e6457fb190938d186beb26efa399bfa5006a6d0823573e646db8ef",
+        "bytes": 5535244
+      },
+      "snap_turn_48.json": {
+        "sha256": "4212ca69560eafe4394c1c06f88ecd26ea40d06c643d8f8be8ca492042b3aaec",
+        "bytes": 5558131
+      },
+      "snap_turn_49.json": {
+        "sha256": "5878a67fb1999295ba9d384231425528ed516f53d71a977e3264a91d333a3b9c",
+        "bytes": 5582286
+      },
+      "snap_turn_5.json": {
+        "sha256": "b473653c2907c7d3ea7184462db0061b34982186059094c4e55f1169189b57fa",
+        "bytes": 5181544
+      },
+      "snap_turn_50.json": {
+        "sha256": "abb9de4af6361e29aac3636c1205894f6c1ff51c4537f3555072bb027fc4a0fb",
+        "bytes": 5596584
+      },
+      "snap_turn_51.json": {
+        "sha256": "c1f3196243ce92961a5a330b21bcac0a176d2317350cde77bc760d30df4f53e0",
+        "bytes": 5608212
+      },
+      "snap_turn_52.json": {
+        "sha256": "813ebe8b44b8f77b1a501948927ea21bab2b2a891bf0ceff97c8b111af0c33ae",
+        "bytes": 5623051
+      },
+      "snap_turn_53.json": {
+        "sha256": "79c5ccde66d43803d15564c3db32ddf238c09dac2ac74345cdce082af30fd51d",
+        "bytes": 5642218
+      },
+      "snap_turn_54.json": {
+        "sha256": "f0ba0e5bd4f16f26efa44805607ae76bda67cd6d7729858337931778c5cc2a99",
+        "bytes": 5653719
+      },
+      "snap_turn_55.json": {
+        "sha256": "6e2f853ceaa4b7b0400961f3debd5ad6c763cc200878229d103f89ad6b28cc87",
+        "bytes": 5664474
+      },
+      "snap_turn_56.json": {
+        "sha256": "2b65e7ba756cc11f1cdf115073270f2ecb3023f1ba51b8d840b71ae4c52887f8",
+        "bytes": 5678328
+      },
+      "snap_turn_57.json": {
+        "sha256": "f0e7d384b87f0ae549a9b84b1258e295323fe57ea4e6a191c506affa02b47af7",
+        "bytes": 5692528
+      },
+      "snap_turn_58.json": {
+        "sha256": "c098306c772079595ad9e1ec4e8f7349436156448ee1e8cf618dd85c19d1bd1a",
+        "bytes": 5701090
+      },
+      "snap_turn_59.json": {
+        "sha256": "7f88c39a621ace7d56098b07d887de2623ad5e971a4be0eeeb689d22b1fd3563",
+        "bytes": 5712044
+      },
+      "snap_turn_6.json": {
+        "sha256": "f8753c6d822a8e10c4cc70cc89769f8333565825c8f85d08874864a119382da7",
+        "bytes": 5181348
+      },
+      "snap_turn_60.json": {
+        "sha256": "d949c279ed7aee4657d322c260c500b8c95692a435ac5a6daf1d2cd45af2aa13",
+        "bytes": 5722083
+      },
+      "snap_turn_61.json": {
+        "sha256": "6c9bb2cb69870e897ac94f19d8bbbaffce6487328cf9a0bb22e9a8004291fff1",
+        "bytes": 5737407
+      },
+      "snap_turn_62.json": {
+        "sha256": "33ee0df8be9538ca791daf473fd54ef7a8d99e3d0be2d4fc6416d6a1f9aace50",
+        "bytes": 5751893
+      },
+      "snap_turn_63.json": {
+        "sha256": "f96f7507f1becec190cdc941daa109580ea44e9dc747cc0330778092bf94f2af",
+        "bytes": 5763290
+      },
+      "snap_turn_64.json": {
+        "sha256": "eeaa330d6d1c2227905d66d109e1d8a6a3ff10f7a4b55870c94f74b918664c62",
+        "bytes": 5776871
+      },
+      "snap_turn_65.json": {
+        "sha256": "fd12ea5c9890780e6ae97381795e3683d1e717ca7fc9754fa019770a7301ef09",
+        "bytes": 5792554
+      },
+      "snap_turn_66.json": {
+        "sha256": "ac9c43479f5a973e667c24ce0bb12df4dfe1227212982111c020e44ad28bcdc3",
+        "bytes": 5805174
+      },
+      "snap_turn_67.json": {
+        "sha256": "d5782c59296acb60ee13ed18551c3f46d1d6f75f4eb12b64cc64b192f59918b6",
+        "bytes": 5816271
+      },
+      "snap_turn_68.json": {
+        "sha256": "1b2ce5a9f7cfa426be729b406959a4c315a5a7e697b92fea4f6837688d31f6d8",
+        "bytes": 5829469
+      },
+      "snap_turn_69.json": {
+        "sha256": "9596f142a2ac4f57804d10bd6894bdff863e380b2701fc5722cece3073355caa",
+        "bytes": 5844971
+      },
+      "snap_turn_7.json": {
+        "sha256": "1de96c86a7af9bd3640a8f05f0d8c0e88b7de2c1552190d828fb6e7ea28000b2",
+        "bytes": 5181754
+      },
+      "snap_turn_70.json": {
+        "sha256": "f8f4ed70af6b40f51d5001f0ed0d8d934835ead5236115e6b933c2d22b1baeaa",
+        "bytes": 5855818
+      },
+      "snap_turn_71.json": {
+        "sha256": "ce9c4e7a145274aa7808133571688c4759cba5d8820f560dd4bc14e3bc9db93e",
+        "bytes": 5868260
+      },
+      "snap_turn_72.json": {
+        "sha256": "c68b65b7c7a7838723512a8430b8db6bfec82231088c81ac94e6f1acad90bee8",
+        "bytes": 5883799
+      },
+      "snap_turn_73.json": {
+        "sha256": "b4d314d2af2ec6eaf86bd9f8a1365caf37250d800209d2880921172acb13ee65",
+        "bytes": 5890494
+      },
+      "snap_turn_74.json": {
+        "sha256": "e04218a82003f28e87ce28ea50677edd6478cdd7296d05b2afd5a0ba4cc6e9fb",
+        "bytes": 5903392
+      },
+      "snap_turn_75.json": {
+        "sha256": "cc3a0286413eb0a85418ff29be9c4a8c2db20204fd293c62df5d7e4181fe416b",
+        "bytes": 5914607
+      },
+      "snap_turn_76.json": {
+        "sha256": "c8eda291f4a719d17cd7c4a6ca1caa2b94a21cb8eb2816a5757d25fdf5bbea27",
+        "bytes": 5927056
+      },
+      "snap_turn_77.json": {
+        "sha256": "22ef9f2627fe79e252a0a541c953cbe6a00f88526c902df318e051966e573f64",
+        "bytes": 5950666
+      },
+      "snap_turn_78.json": {
+        "sha256": "106ed3565aa5d20e588b97bacad7b54ea1cd63d73c239901204fb7eadcc419e6",
+        "bytes": 5969433
+      },
+      "snap_turn_79.json": {
+        "sha256": "122cdb44dbe01c46e6b5828eb91a8c2409774a023300bc4087066eacc08fe72b",
+        "bytes": 5985364
+      },
+      "snap_turn_8.json": {
+        "sha256": "82a535602ae898155362d859cf981dbc5dad1e1ed5c274ea00e81e4ec4b16c4c",
+        "bytes": 5180833
+      },
+      "snap_turn_80.json": {
+        "sha256": "228ab36c7ef73b0b7615038c8b3262d9cf0efd09ddd911770d995f9f340e85df",
+        "bytes": 6006559
+      },
+      "snap_turn_81.json": {
+        "sha256": "0950bc5d2f00a9b523d6170607ee5bdd65cf9a94976fc9c2784ecc9b5933bcd2",
+        "bytes": 6025334
+      },
+      "snap_turn_82.json": {
+        "sha256": "e8f98758f4f752c0953c97eb472ec21b6370d644bed7bae8a1bb2c3a532e41ab",
+        "bytes": 6037714
+      },
+      "snap_turn_83.json": {
+        "sha256": "06c0460bd8121b8ca21de9c062afee76ef456daa13393d605d84e65c3fa6e374",
+        "bytes": 6055165
+      },
+      "snap_turn_84.json": {
+        "sha256": "a374f5e58b532b0a85815649c3a0b253e7eea60957a7acfae03dde19f3ec520f",
+        "bytes": 6071073
+      },
+      "snap_turn_85.json": {
+        "sha256": "0d629553bb64ad5811e143fbbe6aedd92414df83ea14e00927c295312e6f2675",
+        "bytes": 6094648
+      },
+      "snap_turn_86.json": {
+        "sha256": "db732bdee2fefa1d4c6745c39fbb9f7189ed74abd1946ac7b6ee6f8131dc739d",
+        "bytes": 6124338
+      },
+      "snap_turn_87.json": {
+        "sha256": "794185f683cd045057cf24061544725f9c99754502d8218848e69aa9035485e5",
+        "bytes": 6143911
+      },
+      "snap_turn_88.json": {
+        "sha256": "05953d33f8a2cf249a56f6799d2b80e10680a4f671cc8577aee3dd2a7608b859",
+        "bytes": 6165105
+      },
+      "snap_turn_89.json": {
+        "sha256": "3d512cff1c58e7d073d7e8bdee3571dbf17a9d6316b9366742d63505029a106d",
+        "bytes": 6178673
+      },
+      "snap_turn_9.json": {
+        "sha256": "6584bba7124998b84db38ff7579ebc42855100e2f6a8d9cddf6f45cb00517d52",
+        "bytes": 5182206
+      },
+      "snap_turn_90.json": {
+        "sha256": "6bddb5a59f7c07a9044ed09c0e08f64ed5b7cca2fd9ebfc7e976c341d1004f1a",
+        "bytes": 6197195
+      },
+      "snap_turn_91.json": {
+        "sha256": "ac59db841f651b3ea18b1ee986283f2f2edea2b2a95be1adb5dc8e3c2923ad2a",
+        "bytes": 6224770
+      },
+      "snap_turn_92.json": {
+        "sha256": "c74e50cd304cd59db6aec10ed7815fd192077b61e51cdcf363419f378f19dda9",
+        "bytes": 6247999
+      },
+      "snap_turn_93.json": {
+        "sha256": "b94bfadea636c43dd91064d934dc05a6425f6197664f2c77ca5621b44f70bba5",
+        "bytes": 6264772
+      },
+      "snap_turn_94.json": {
+        "sha256": "b6d5a26a55125d0d26b27ab672e86f1d2060031baaf06591855e42411dccf416",
+        "bytes": 6281834
+      },
+      "snap_turn_95.json": {
+        "sha256": "6081e2edb2d6bde7ef1178d5f5be5456042e5ee7cc4ec30f5b41d2645fdab866",
+        "bytes": 6303991
+      },
+      "snap_turn_96.json": {
+        "sha256": "14a4ba54298067c31d018a65ddfc9c393fea5af091bd9f07b632e5d0d62b86ee",
+        "bytes": 6318000
+      },
+      "snap_turn_97.json": {
+        "sha256": "e7c5cc7d72ce88159efe6553c7c5430535d6414ef01123011df315961746e3e6",
+        "bytes": 6342932
+      },
+      "snap_turn_98.json": {
+        "sha256": "ee35eee68ea2f2cf449aee58ee912475860da054e3c338c92599e7a14db0e060",
+        "bytes": 6370132
+      },
+      "snap_turn_99.json": {
+        "sha256": "d52fb1ee54e1b29a73fd01919d0aa30e0ae30288e67865559b9dacf8781ab463",
+        "bytes": 6396229
+      },
+      "stopwatch.log": {
+        "sha256": "00ad24b4df58518019bc32300ac9f5841dd59e64a6ae1169a1321de2be8a957b",
+        "bytes": 188
+      },
+      "turn_status.jsonl": {
+        "sha256": "dc7ce18be961aee64a949c8ba7074a5977a658ca8b24f9fd1a24bb6391201c6f",
+        "bytes": 457629
+      },
+      "unit_embark.jsonl": {
+        "sha256": "b7739e7b34a3f87621ca3a0bad16d13fdb583d606969a753b7ce084e4e0b0bd3",
+        "bytes": 90896
+      },
+      "unit_messages.jsonl": {
+        "sha256": "c36e3d88eb8e7a2b5951379a8e566e0a426777f6c47643d6c5afc1854067911b",
+        "bytes": 253
+      },
+      "wall_changed.jsonl": {
+        "sha256": "55e19bd10dd01596434b19ef0e7e383b3f3ba9adbc5cf3c90481a6e787c48335",
+        "bytes": 2679
+      },
+      "xml-perf.log": {
+        "sha256": "4c9493c4f869c4efdfa80330cf65353237e8fcea5f2dd214325ffda9b15d5a07",
+        "bytes": 2799
+      },
+      "xml.log": {
+        "sha256": "50584624f5a256d60ef919924e01b10f72f46353f2d32603e17d94d203189bac",
+        "bytes": 507
+      }
+    },
+    "raw_directory_retained": true
+  },
+  "reload": {
+    "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1",
+    "pid": 28724,
+    "architecture": "x64",
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [],
+    "wall_s": 141.14855179999722,
+    "turns_reached": 105,
+    "completed_rounds": 5,
+    "curve": [
+      {
+        "turn": 100,
+        "simulation_s": 0.0,
+        "wall_s": 40.36418449995108,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 275628032,
+        "private_bytes": 271134720,
+        "commit": 271134720,
+        "commit_peak": 316702720,
+        "working_set_peak": 321617920,
+        "system_idle_s": 3464985.390625,
+        "system_total_s": 4328026.546875,
+        "process_cpu_s": 38.125,
+        "turn_wall_s": null,
+        "boundary_s": null
+      },
+      {
+        "turn": 101,
+        "simulation_s": 13.875,
+        "wall_s": 58.71318959997734,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 306262016,
+        "private_bytes": 295796736,
+        "commit": 295796736,
+        "commit_peak": 324935680,
+        "working_set_peak": 332951552,
+        "system_idle_s": 3465166.625,
+        "system_total_s": 4328246.828125,
+        "process_cpu_s": 55.390625,
+        "turn_wall_s": 18.34900510002626,
+        "boundary_s": 4.474005100026261,
+        "machine_cpu_percent": 17.725918570009934,
+        "process_cpu_delta_s": 17.265625
+      },
+      {
+        "turn": 102,
+        "simulation_s": 14.594,
+        "wall_s": 78.10615039995173,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 309444608,
+        "private_bytes": 299184128,
+        "commit": 299184128,
+        "commit_peak": 328421376,
+        "working_set_peak": 336261120,
+        "system_idle_s": 3465333.34375,
+        "system_total_s": 4328479.453125,
+        "process_cpu_s": 73.484375,
+        "turn_wall_s": 19.39296079997439,
+        "boundary_s": 4.79896079997439,
+        "machine_cpu_percent": 28.331542181622783,
+        "process_cpu_delta_s": 18.09375
+      },
+      {
+        "turn": 103,
+        "simulation_s": 14.844,
+        "wall_s": 97.51521429995773,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 302731264,
+        "private_bytes": 294494208,
+        "commit": 294494208,
+        "commit_peak": 328421376,
+        "working_set_peak": 338305024,
+        "system_idle_s": 3465500.484375,
+        "system_total_s": 4328712.421875,
+        "process_cpu_s": 91.65625,
+        "turn_wall_s": 19.409063900006004,
+        "boundary_s": 4.565063900006004,
+        "machine_cpu_percent": 28.256203890006702,
+        "process_cpu_delta_s": 18.171875
+      },
+      {
+        "turn": 104,
+        "simulation_s": 14.109,
+        "wall_s": 116.35414229996968,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 313671680,
+        "private_bytes": 303079424,
+        "commit": 303079424,
+        "commit_peak": 332517376,
+        "working_set_peak": 340717568,
+        "system_idle_s": 3465653.734375,
+        "system_total_s": 4328938.515625,
+        "process_cpu_s": 109.328125,
+        "turn_wall_s": 18.838928000011947,
+        "boundary_s": 4.729928000011947,
+        "machine_cpu_percent": 32.21838286109191,
+        "process_cpu_delta_s": 17.671875
+      },
+      {
+        "turn": 105,
+        "simulation_s": 15.141,
+        "wall_s": 136.26429599995026,
+        "rng": {
+          "seed": "366042009527313456",
+          "call_count": 4,
+          "reset_count": 1
+        },
+        "working_set": 319135744,
+        "private_bytes": 308289536,
+        "commit": 308289536,
+        "commit_peak": 337846272,
+        "working_set_peak": 346308608,
+        "system_idle_s": 3465827.234375,
+        "system_total_s": 4329177.421875,
+        "process_cpu_s": 127.921875,
+        "turn_wall_s": 19.910153699980583,
+        "boundary_s": 4.769153699980583,
+        "machine_cpu_percent": 27.37737083060824,
+        "process_cpu_delta_s": 18.59375
+      }
+    ],
+    "peak": {
+      "working_set": 333045760,
+      "private_bytes": 323551232,
+      "commit": 323551232,
+      "commit_peak": 337846272,
+      "working_set_peak": 346308608
+    },
+    "last_live_sample": {
+      "wall_s": 140.69814779999433,
+      "working_set": 333045760,
+      "private_bytes": 323551232,
+      "commit": 323551232,
+      "commit_peak": 337846272,
+      "working_set_peak": 346308608
+    },
+    "unsupported": [],
+    "result": {
+      "mode": "load",
+      "status": "pass",
+      "stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "pass",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "error": null,
+      "asserts": [],
+      "unsupported_calls": {},
+      "engine_calls": {
+        "engine.AutoSave": 5,
+        "engine.BeginSendBundle": 1,
+        "engine.DoMapSetup": 2,
+        "engine.EndSendBundle": 1,
+        "engine.FlushTurnReminders": 320,
+        "engine.GameplayCityCombat": 66,
+        "engine.GameplayCityPopulationChanged": 86,
+        "engine.GameplayCitySetDamage": 47,
+        "engine.GameplayFeatureChanged": 22,
+        "engine.GameplayMetTeam": 10,
+        "engine.GameplayTechAcquired": 59,
+        "engine.GameplayUnitCombat": 148,
+        "engine.GameplayUnitDestroyedInCombat": 11,
+        "engine.GameplayUnitFortify": 1046,
+        "engine.GameplayUnitSetDamage": 591,
+        "engine.GameplayUnitShouldDimFlag": 10774,
+        "engine.GameplayUnitVisibility": 907,
+        "engine.GameplayUnitWork": 1062,
+        "engine.GameplayWarStateChanged": 2,
+        "engine.GameplayYieldMightHaveChanged": 2916,
+        "engine.GetAudioTagIndex": 13,
+        "engine.InitGlobals": 1,
+        "engine.IsModActivated": 30,
+        "engine.TradeVisuals_NewRoute": 10,
+        "engine.TradeVisuals_UpdateRouteDirection": 47,
+        "engine.UninitGlobals": 1,
+        "script.FreeLuaThread": 1,
+        "ui.AddCityMessage": 4,
+        "ui.AddDeferredWonderCommand": 1,
+        "ui.AddMessage": 6,
+        "ui.AddPopupText": 25,
+        "ui.PublishActivePlayerTurnEnd": 5,
+        "ui.PublishActivePlayerTurnStart": 5,
+        "ui.PublishEndTurnDirty": 640,
+        "ui.PublishPlayerTurnStatus": 640,
+        "ui.SetSpecificCityInfoDirty": 3137,
+        "ui.UpdateCountryBorder": 133,
+        "ui.doTurn": 5,
+        "ui.lookAt": 7
+      },
+      "injected": null,
+      "game": {
+        "turn": 105,
+        "players_alive": 43
+      },
+      "snapshots": [
+        "snap_loaded.json",
+        "snap_post_load.json",
+        "snap_initial.json",
+        "snap_turn_100.json",
+        "snap_turn_101.json",
+        "snap_turn_102.json",
+        "snap_turn_103.json",
+        "snap_turn_104.json",
+        "snap_turn_105.json",
+        "snap_final.json"
+      ],
+      "inputs": {
+        "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "db": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\gameplay.db",
+        "text": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\localization.db",
+        "save": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\checkpoint.c5rt",
+        "map": "",
+        "actions": "",
+        "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\r4_mods.json"
+      },
+      "elapsed_ms": 140985
+    },
+    "manifest": {
+      "scenario": "load",
+      "repetition": 1,
+      "repeat": 1,
+      "started_utc": "2026-10-09T14:19:02.593075+00:00",
+      "timeout_s": null,
+      "command_line": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\gameplay.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\localization.db",
+        "--game",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\checkpoint.c5rt",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\r4_mods.json",
+        "--turns",
+        "5",
+        "--command",
+        "none",
+        "--seed",
+        "430020",
+        "--post-load",
+        "water",
+        "--profile",
+        "big-43",
+        "--turn-ack",
+        "stdio"
+      ],
+      "runner_argv": [
+        "--scenario",
+        "load",
+        "--host",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+        "--db-source",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+        "--text-source",
+        "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+        "--save",
+        "D:\\civ5-runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\checkpoint.c5rt",
+        "--post-load",
+        "water",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+        "--runs-dir",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload",
+        "--turns",
+        "5",
+        "--seed",
+        "430020",
+        "--command",
+        "none",
+        "--repeat",
+        "1",
+        "--timeout",
+        "0"
+      ],
+      "git": {
+        "head": "261fb2f6040ff2e64dff1a477b87b6e765f30917",
+        "dirty": false
+      },
+      "host": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.exe",
+        "sha256": "96a562c109b701310583442ab8a875e127833e23d0c068d4892b72af377d9a92",
+        "size": 774656,
+        "mtime_utc": "2026-10-09T14:01:44.868146+00:00",
+        "fake": false,
+        "build_defines": [
+          "FXS_IS_DLL",
+          "WIN32",
+          "_WINDOWS",
+          "EXTERNAL_PAUSING",
+          "FINAL_RELEASE",
+          "_CRT_SECURE_NO_WARNINGS",
+          "STRONG_ASSUMPTIONS",
+          "NDEBUG",
+          "VPRELEASE_ERRORMSG",
+          "MOD_GLOBAL_MAX_MAJOR_CIVS=43"
+        ]
+      },
+      "inputs": {
+        "dll": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.dll",
+          "sha256": "3e390bcd9c6801d6b3844b66e93fc137f6f2dc5078a8e55e2c26e48638eefaad",
+          "size": 17254400,
+          "mtime_utc": "2026-10-09T13:03:16.551642+00:00"
+        },
+        "db": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\modded.db",
+            "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "size": 7582720,
+            "mtime_utc": "2026-10-07T14:18:13.619434+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\gameplay.db",
+            "sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+            "size": 7582720,
+            "mtime_utc": "2026-10-09T14:19:01.406736+00:00"
+          }
+        },
+        "text": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\localization.db",
+            "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "size": 53306368,
+            "mtime_utc": "2026-10-07T14:18:13.671980+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\localization.db",
+            "sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6",
+            "size": 53306368,
+            "mtime_utc": "2026-10-09T14:19:02.070363+00:00"
+          }
+        },
+        "game": {
+          "CvGameDatabaseWin32Final Release.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvGameDatabaseWin32Final Release.dll",
+            "sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+            "size": 579584,
+            "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+          },
+          "CvLocalizationWin32Final Release.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CvLocalizationWin32Final Release.dll",
+            "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4",
+            "size": 822784,
+            "mtime_utc": "2026-10-04T23:55:42.391477+00:00"
+          },
+          "lua51_Win32.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\lua51_Win32.dll",
+            "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+            "size": 151040,
+            "mtime_utc": "2026-10-04T23:56:07.660534+00:00"
+          },
+          "zlib1.dll": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\zlib1.dll",
+            "sha256": "b09537250201236472ccd3caff5c0c12a5fad262e1e951350e9e5ed2a81d9dde",
+            "size": 59904,
+            "mtime_utc": "2026-10-04T23:56:28.559085+00:00"
+          },
+          "Locale\\icudt44l.dat": {
+            "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Locale\\icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda",
+            "size": 10107824,
+            "mtime_utc": "2026-10-04T23:55:42.409931+00:00"
+          }
+        },
+        "save": {
+          "source": {
+            "path": "D:\\civ5-runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\checkpoint.c5rt",
+            "sha256": "6dac7c2e99d37ef51833aed4af9cc79dfc593a0924147ef9b6ea325722fce126",
+            "size": 1930940,
+            "mtime_utc": "2026-10-09T14:19:00.102751+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\checkpoint.c5rt",
+            "sha256": "6dac7c2e99d37ef51833aed4af9cc79dfc593a0924147ef9b6ea325722fce126",
+            "size": 1930940,
+            "mtime_utc": "2026-10-09T14:19:00.102751+00:00"
+          }
+        },
+        "mods": {
+          "source": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\fixtures\\r4_mods.json",
+            "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+            "size": 1665,
+            "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+          },
+          "copy": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\stand\\runs\\20261009-140145-r4-i2-lifecycle-a-new-1\\reload\\20261009-141901-r4-i2-lifecycle-reload-load-1\\r4_mods.json",
+            "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+            "size": 1665,
+            "mtime_utc": "2026-10-09T11:03:39.986985+00:00"
+          }
+        }
+      },
+      "references": {},
+      "observation_mode": "debug_control",
+      "observe_players": [],
+      "symbols": {
+        "host": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\civ5host64.pdb",
+          "sha256": "4580dc7e0303d9f6febf5cbe1b9730e6fe0fb830db0307a4ade53bcb35150ab5",
+          "size": 2912256,
+          "mtime_utc": "2026-10-09T14:01:44.894652+00:00"
+        },
+        "dll": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\out\\x64-43-lifecycle\\CvGameCore_Expansion2.pdb",
+          "sha256": "8f2fa5a26d1b7316c11a0bf510c8e49830eacbcfc822dac57fd94ea9728c710a",
+          "size": 88625152,
+          "mtime_utc": "2026-10-09T13:03:16.751036+00:00"
+        }
+      },
+      "environment": {
+        "CIV5_P15_TRACE": null,
+        "CIV5_STATE_DUMP": null
+      },
+      "profile": "r4-big-43-ai-v1",
+      "summary_journal": 2,
+      "major_civs": 43,
+      "sampler": "GetProcessMemoryInfo; VirtualQueryEx for x86"
+    },
+    "raw_artifacts": {
+      "calls.jsonl": {
+        "sha256": "92238790503d87c9113b95a0cb9420d364338f35fb1bab105bc02545cd0b116d",
+        "bytes": 41939229
+      },
+      "city_captured.jsonl": {
+        "sha256": "55a03e909e2c7e4b3d2748e13937a49932f1d120e035be92838011ce86873975",
+        "bytes": 106
+      },
+      "city_damage.jsonl": {
+        "sha256": "c3015e51c480cab5244a788c0552857eeef169f59ff79bc5f9d1c1749e57a6a9",
+        "bytes": 4626
+      },
+      "combat.jsonl": {
+        "sha256": "7799ac76733af24ff7fa3d4c3e329fac26722ad9ac28f743e9b961efa78b3d36",
+        "bytes": 87252
+      },
+      "commands.jsonl": {
+        "sha256": "d9da2fa1e101dd18666c0bed0f686edd278c232453578516017759ad24354647",
+        "bytes": 460
+      },
+      "curve.json": {
+        "sha256": "86a23a130341dda2489f365e6b7318d41cf59148a402bf2f13dc505d8d8ff61b",
+        "bytes": 3657
+      },
+      "CustomMods.log": {
+        "sha256": "f88508f7e2959812fa6d85622e790819d6bca67809d1ef732c13c241c826b3e2",
+        "bytes": 42870
+      },
+      "CvAssert.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "era_changed.jsonl": {
+        "sha256": "36dcdc1e5147ec10e966a55d3276e051179144fabe90d22765e6d6783144b9ad",
+        "bytes": 34
+      },
+      "host.log": {
+        "sha256": "1bb5016b23ef94cebdd09ceba9df680a4fe98385637c44a0aafed6e389226874",
+        "bytes": 454454
+      },
+      "manifest.json": {
+        "sha256": "91160863fe51a09e07a109fed484004f9e8fa4ba6035df4c4288928ed3641293",
+        "bytes": 8756
+      },
+      "measurement.json": {
+        "sha256": "62f088a99780306a38609cc5c34d9581e971fdf74aea58b1ceeb8be7fdfaf404",
+        "bytes": 22337
+      },
+      "memory-samples.json": {
+        "sha256": "80078f1735ee819ffb5c721c1327ab7adca14417bdf9dc6a29f3991a172e7c36",
+        "bytes": 27292
+      },
+      "minor_protection.jsonl": {
+        "sha256": "d473d6468645375d984b608e73aad51901a2a9c5a0aa9a31736a891bb2a538fb",
+        "bytes": 348
+      },
+      "mod_queries.jsonl": {
+        "sha256": "1d50d00069188ee77bc227a8e9ba5ab6d64c6d198bae636d25f61f9710afcfc1",
+        "bytes": 1950
+      },
+      "paths.json": {
+        "sha256": "a1c52ce2be5e221e40b2839226e99101ea9e730e7d58e7a960fcfd9ae6db64e7",
+        "bytes": 5045
+      },
+      "r4_mods.json": {
+        "sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+        "bytes": 1665
+      },
+      "result.json": {
+        "sha256": "e2657d14135b2c30dc567fa8b8a8cac92b6112564ad0949d5b035f03e009dec7",
+        "bytes": 2676
+      },
+      "snap_final.json": {
+        "sha256": "2ecec95ae733632ef69748586719edeac658870444dacc92d3d3bf2c12508f95",
+        "bytes": 5707579
+      },
+      "snap_initial.json": {
+        "sha256": "d555f2c3cf918bf4f54372fa7b42847bda813ba1ade6d4cb2e213c72b8a07622",
+        "bytes": 5575343
+      },
+      "snap_loaded.json": {
+        "sha256": "28a6279dee9a6a590303ffb5137b150890e2277634fbcbaa8a6bc510cdbdbc41",
+        "bytes": 5583432
+      },
+      "snap_post_load.json": {
+        "sha256": "d555f2c3cf918bf4f54372fa7b42847bda813ba1ade6d4cb2e213c72b8a07622",
+        "bytes": 5575343
+      },
+      "snap_turn_100.json": {
+        "sha256": "d555f2c3cf918bf4f54372fa7b42847bda813ba1ade6d4cb2e213c72b8a07622",
+        "bytes": 5575343
+      },
+      "snap_turn_101.json": {
+        "sha256": "905c0067af91922e55136fa57589514a66bbefc4389ee083451844faafd50345",
+        "bytes": 5597842
+      },
+      "snap_turn_102.json": {
+        "sha256": "eed8f58de20c6631f747c25e83608b9dc4e533f14a8737a49f9eac91d9d16e33",
+        "bytes": 5627555
+      },
+      "snap_turn_103.json": {
+        "sha256": "a56adda8936830b31486d64a37cc3e185f333900a1c270f2922e1563a8a1fe45",
+        "bytes": 5657405
+      },
+      "snap_turn_104.json": {
+        "sha256": "b44997053f7d95d5945f8de3431e002a988ebc7e51448ab495ecf757acd2e3ae",
+        "bytes": 5679839
+      },
+      "snap_turn_105.json": {
+        "sha256": "2ecec95ae733632ef69748586719edeac658870444dacc92d3d3bf2c12508f95",
+        "bytes": 5707579
+      },
+      "turn_status.jsonl": {
+        "sha256": "918d0462469e9dae840aeaaab6cc0641478f7682dd7569075dd8fb4c887f6aa6",
+        "bytes": 23580
+      },
+      "unit_embark.jsonl": {
+        "sha256": "f9a3721ff6610974ecafc515212524a286c7743edbc019d862ff89f860fda15f",
+        "bytes": 14285
+      },
+      "wall_changed.jsonl": {
+        "sha256": "139f8c3f84d4d352f7f21b03e0b6ec6f497daa1a955ffd353cc9bcd352cde275",
+        "bytes": 1055
+      },
+      "xml-perf.log": {
+        "sha256": "b873f7df448cf815e6d1a5dcb959ea92e31efda55642de57a28f50f2e79cd59f",
+        "bytes": 2799
+      },
+      "xml.log": {
+        "sha256": "2b51270772bd1a32ab14c49989bcedb345b807a5fef934479830962288969ddd",
+        "bytes": 507
+      }
+    },
+    "raw_directory_retained": true
+  },
+  "fresh_comparison": {
+    "method": "direct parsed values via snapdiff.first_diff, not raw block hashes",
+    "checkpoints": 101,
+    "first_turn": 0,
+    "last_turn": 100,
+    "paths": [
+      "turn",
+      "active_player",
+      "players",
+      "map",
+      "diagnostics.rng.sync",
+      "diagnostics.economy",
+      "diagnostics.work",
+      "diagnostics.combat.events",
+      "diagnostics.city_health"
+    ],
+    "differences": [],
+    "status": "PASS"
+  },
+  "continuation": {
+    "first_turn": 100,
+    "last_turn": 105,
+    "paths": [
+      "turn",
+      "active_player",
+      "players",
+      "map",
+      "diagnostics.rng.sync",
+      "diagnostics.economy",
+      "diagnostics.work",
+      "diagnostics.combat.events",
+      "diagnostics.city_health"
+    ],
+    "differences": [
+      {
+        "turn": 100,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0]",
+          {
+            "seq": 1,
+            "turn": 3,
+            "phase": "engine_callback",
+            "type": "combat",
+            "attacker": {
+              "kind": "unit",
+              "player": 11,
+              "id": 1035
+            },
+            "defender": {
+              "kind": "unit",
+              "player": 63,
+              "id": 1240
+            },
+            "plot": {
+              "x": 8,
+              "y": 27
+            },
+            "ranged": false,
+            "attacker_advances": true,
+            "defender_retaliates": true,
+            "attacker_inflicts": 46,
+            "defender_inflicts": 20,
+            "attacker_before_damage": 0,
+            "defender_before_damage": 0,
+            "attacker_final_damage": 20,
+            "defender_final_damage": 46
+          },
+          "<missing>"
+        ]
+      },
+      {
+        "turn": 100,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0]",
+          {
+            "seq": 1,
+            "turn": 45,
+            "player": 58,
+            "id": 1213,
+            "old_damage": 0,
+            "new_damage": 11,
+            "observed_damage": 0
+          },
+          "<missing>"
+        ]
+      },
+      {
+        "turn": 101,
+        "path": "players",
+        "difference": [
+          "players[8].units[0].x",
+          117,
+          118
+        ]
+      },
+      {
+        "turn": 101,
+        "path": "map",
+        "difference": [
+          "map.plots_hash",
+          "3a77b783a0d69f07",
+          "65139b388cc98520"
+        ]
+      },
+      {
+        "turn": 101,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0].attacker.id",
+          1035,
+          1858
+        ]
+      },
+      {
+        "turn": 101,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0].id",
+          1213,
+          2888
+        ]
+      },
+      {
+        "turn": 102,
+        "path": "players",
+        "difference": [
+          "players[6].gold",
+          67,
+          69
+        ]
+      },
+      {
+        "turn": 102,
+        "path": "map",
+        "difference": [
+          "map.plots_hash",
+          "3e8bbd3d2e20bc37",
+          "a6bdbbd5be1258db"
+        ]
+      },
+      {
+        "turn": 102,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0].attacker.id",
+          1035,
+          1858
+        ]
+      },
+      {
+        "turn": 102,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0].id",
+          1213,
+          2888
+        ]
+      },
+      {
+        "turn": 103,
+        "path": "players",
+        "difference": [
+          "players[0].units[1].x",
+          68,
+          67
+        ]
+      },
+      {
+        "turn": 103,
+        "path": "map",
+        "difference": [
+          "map.plots_hash",
+          "c371a4c78bcda273",
+          "e33f9cef37884dc0"
+        ]
+      },
+      {
+        "turn": 103,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0].attacker.id",
+          1035,
+          1858
+        ]
+      },
+      {
+        "turn": 103,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0].id",
+          1213,
+          2888
+        ]
+      },
+      {
+        "turn": 104,
+        "path": "players",
+        "difference": [
+          "players[0].units[1].y",
+          33,
+          30
+        ]
+      },
+      {
+        "turn": 104,
+        "path": "map",
+        "difference": [
+          "map.plots_hash",
+          "2b822699e3feb4e3",
+          "f36150c2b46cff98"
+        ]
+      },
+      {
+        "turn": 104,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0].attacker.id",
+          1035,
+          1858
+        ]
+      },
+      {
+        "turn": 104,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0].id",
+          1213,
+          2888
+        ]
+      },
+      {
+        "turn": 105,
+        "path": "players",
+        "difference": [
+          "players[0].units[1].x",
+          71,
+          66
+        ]
+      },
+      {
+        "turn": 105,
+        "path": "map",
+        "difference": [
+          "map.owned",
+          1656,
+          1657
+        ]
+      },
+      {
+        "turn": 105,
+        "path": "diagnostics.combat.events",
+        "difference": [
+          "diagnostics.combat.events[0].attacker.id",
+          1035,
+          1858
+        ]
+      },
+      {
+        "turn": 105,
+        "path": "diagnostics.city_health",
+        "difference": [
+          "diagnostics.city_health.changes[0].id",
+          1213,
+          2888
+        ]
+      }
+    ],
+    "status": "FAIL"
+  },
+  "actual_player_map_differences": [
+    {
+      "turn": 101,
+      "path": "players",
+      "difference": [
+        "players[8].units[0].x",
+        117,
+        118
+      ]
+    },
+    {
+      "turn": 101,
+      "path": "map",
+      "difference": [
+        "map.plots_hash",
+        "3a77b783a0d69f07",
+        "65139b388cc98520"
+      ]
+    },
+    {
+      "turn": 102,
+      "path": "players",
+      "difference": [
+        "players[6].gold",
+        67,
+        69
+      ]
+    },
+    {
+      "turn": 102,
+      "path": "map",
+      "difference": [
+        "map.plots_hash",
+        "3e8bbd3d2e20bc37",
+        "a6bdbbd5be1258db"
+      ]
+    },
+    {
+      "turn": 103,
+      "path": "players",
+      "difference": [
+        "players[0].units[1].x",
+        68,
+        67
+      ]
+    },
+    {
+      "turn": 103,
+      "path": "map",
+      "difference": [
+        "map.plots_hash",
+        "c371a4c78bcda273",
+        "e33f9cef37884dc0"
+      ]
+    },
+    {
+      "turn": 104,
+      "path": "players",
+      "difference": [
+        "players[0].units[1].y",
+        33,
+        30
+      ]
+    },
+    {
+      "turn": 104,
+      "path": "map",
+      "difference": [
+        "map.plots_hash",
+        "2b822699e3feb4e3",
+        "f36150c2b46cff98"
+      ]
+    },
+    {
+      "turn": 105,
+      "path": "players",
+      "difference": [
+        "players[0].units[1].x",
+        71,
+        66
+      ]
+    },
+    {
+      "turn": 105,
+      "path": "map",
+      "difference": [
+        "map.owned",
+        1656,
+        1657
+      ]
+    }
+  ],
+  "limitations": [
+    "All nine required paths remain compared. Process-local old combat/city-damage histories are not restored by this control.",
+    "A candidate load lifecycle correction is not accepted as the sole cause unless the actual subsequent state differences disappear."
+  ],
+  "danger_trace": {
+    "danger-fresh.txt": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\danger-fresh.txt",
+      "sha256": "1c5dfea5868d6f9c3711cfa55bad957edd3204cb3b74d017e651406d2b5aff84",
+      "bytes": 3114,
+      "text": "symbol CvDangerPlots::UpdateDangerInternal 00007ffe8e817f3a\nARM pid=39760 tid=32928 success=1\nplayer=8 built=74 dirty=1 turn_change=1 war_change=0 tick=360245437 this=0000020b18b00870\nplayer=8 built=75 dirty=1 turn_change=1 war_change=0 tick=360257718 this=0000020b18b00870\nplayer=8 built=76 dirty=1 turn_change=1 war_change=0 tick=360271343 this=0000020b18b00870\nplayer=8 built=77 dirty=0 turn_change=1 war_change=0 tick=360284937 this=0000020b18b00870\nplayer=8 built=78 dirty=1 turn_change=1 war_change=0 tick=360298484 this=0000020b18b00870\nplayer=8 built=79 dirty=1 turn_change=0 war_change=1 tick=360298515 this=0000020b18b00870\nplayer=8 built=79 dirty=0 turn_change=1 war_change=0 tick=360311140 this=0000020b18b00870\nplayer=8 built=80 dirty=0 turn_change=1 war_change=0 tick=360324437 this=0000020b18b00870\nplayer=8 built=81 dirty=0 turn_change=1 war_change=0 tick=360339390 this=0000020b18b00870\nplayer=8 built=82 dirty=0 turn_change=1 war_change=0 tick=360351343 this=0000020b18b00870\nplayer=8 built=83 dirty=0 turn_change=1 war_change=0 tick=360364921 this=0000020b18b00870\nplayer=8 built=84 dirty=0 turn_change=1 war_change=0 tick=360379875 this=0000020b18b00870\nplayer=8 built=85 dirty=1 turn_change=1 war_change=0 tick=360395625 this=0000020b18b00870\nplayer=8 built=86 dirty=0 turn_change=0 war_change=1 tick=360395625 this=0000020b18b00870\nplayer=8 built=86 dirty=0 turn_change=1 war_change=0 tick=360409515 this=0000020b18b00870\nplayer=8 built=87 dirty=0 turn_change=1 war_change=0 tick=360423937 this=0000020b18b00870\nplayer=8 built=88 dirty=0 turn_change=1 war_change=0 tick=360438437 this=0000020b18b00870\nplayer=8 built=89 dirty=0 turn_change=1 war_change=0 tick=360452968 this=0000020b18b00870\nplayer=8 built=90 dirty=0 turn_change=1 war_change=0 tick=360468578 this=0000020b18b00870\nplayer=8 built=91 dirty=1 turn_change=0 war_change=1 tick=360475500 this=0000020b18b00870\nplayer=8 built=91 dirty=1 turn_change=1 war_change=0 tick=360485671 this=0000020b18b00870\nplayer=8 built=92 dirty=0 turn_change=0 war_change=1 tick=360485671 this=0000020b18b00870\nplayer=8 built=92 dirty=0 turn_change=1 war_change=0 tick=360501171 this=0000020b18b00870\nplayer=8 built=93 dirty=0 turn_change=1 war_change=0 tick=360519500 this=0000020b18b00870\nplayer=8 built=94 dirty=0 turn_change=1 war_change=0 tick=360534968 this=0000020b18b00870\nplayer=8 built=95 dirty=1 turn_change=0 war_change=1 tick=360543500 this=0000020b18b00870\nplayer=8 built=95 dirty=0 turn_change=1 war_change=0 tick=360551968 this=0000020b18b00870\nplayer=8 built=96 dirty=1 turn_change=1 war_change=0 tick=360570343 this=0000020b18b00870\nplayer=8 built=97 dirty=0 turn_change=0 war_change=1 tick=360570359 this=0000020b18b00870\nplayer=8 built=97 dirty=1 turn_change=0 war_change=1 tick=360579125 this=0000020b18b00870\nplayer=8 built=97 dirty=0 turn_change=1 war_change=0 tick=360587062 this=0000020b18b00870\nplayer=8 built=98 dirty=0 turn_change=1 war_change=0 tick=360602171 this=0000020b18b00870\nplayer=8 built=99 dirty=1 turn_change=0 war_change=1 tick=360611296 this=0000020b18b00870\nEXIT 00000000\n"
+    },
+    "danger-reload.txt": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\danger-reload.txt",
+      "sha256": "d9610ba3e8a242f99ce8bc243698850709d5eeffeb1e925b9d068d40a419e8b6",
+      "bytes": 754,
+      "text": "symbol CvDangerPlots::UpdateDangerInternal 00007ffe8e817f3a\nARM pid=28724 tid=35708 success=1\nplayer=8 built=-1 dirty=1 turn_change=0 war_change=0 tick=360655984 this=000001c874e108d0\nplayer=8 built=100 dirty=0 turn_change=0 war_change=1 tick=360671187 this=000001c874e108d0\nplayer=8 built=100 dirty=0 turn_change=1 war_change=0 tick=360689828 this=000001c874e108d0\nplayer=8 built=101 dirty=1 turn_change=0 war_change=1 tick=360699671 this=000001c874e108d0\nplayer=8 built=101 dirty=0 turn_change=1 war_change=0 tick=360709437 this=000001c874e108d0\nplayer=8 built=102 dirty=0 turn_change=1 war_change=0 tick=360728593 this=000001c874e108d0\nplayer=8 built=103 dirty=0 turn_change=1 war_change=0 tick=360747140 this=000001c874e108d0\nEXIT 00000000\n"
+    },
+    "danger_watch.cpp": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\danger_watch.cpp",
+      "sha256": "a3d99eddd26d34f9c725fec6220c921ccca0370e512f69c706f892236429683a",
+      "bytes": 3431,
+      "text": "#include <windows.h>\n#include <dbghelp.h>\n#include <tlhelp32.h>\n#include <cstdio>\n#include <cstdlib>\nstatic DWORD64 address=0;\nstatic BOOL CALLBACK symbol(PSYMBOL_INFO s,ULONG,void*) { address=s->Address;printf(\"symbol %s %016I64x\\n\",s->Name,address);return FALSE; }\nint main(int argc,char** argv) {\n    if(argc!=3)return 2;\n    DWORD pid=strtoul(argv[1],NULL,10);\n    if(!DebugActiveProcess(pid)){printf(\"attach error %lu\\n\",GetLastError());return 3;}\n    DebugSetProcessKillOnExit(FALSE);\n    HANDLE process=OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ,FALSE,pid);\n    SymSetOptions(SYMOPT_UNDNAME|SYMOPT_DEFERRED_LOADS|SYMOPT_LOAD_LINES);\n    DWORD mainThread=0,start=GetTickCount();bool armed=false;\n    for(;;) {\n        DEBUG_EVENT e={};\n        if(!WaitForDebugEvent(&e,1000)) {\n            if(GetTickCount()-start<600000)continue;\n            HANDLE t=OpenThread(THREAD_GET_CONTEXT|THREAD_SET_CONTEXT|THREAD_SUSPEND_RESUME,FALSE,mainThread);\n            if(t){SuspendThread(t);CONTEXT c={};c.ContextFlags=CONTEXT_DEBUG_REGISTERS;GetThreadContext(t,&c);c.Dr0=0;c.Dr7&=~3ull;SetThreadContext(t,&c);ResumeThread(t);CloseHandle(t);}\n            DebugActiveProcessStop(pid);CloseHandle(process);puts(\"detached after time limit; engine left running\");return 4;\n        }\n        DWORD continuation=DBG_CONTINUE;\n        if(e.dwDebugEventCode==CREATE_PROCESS_DEBUG_EVENT) {\n            mainThread=e.dwThreadId;\n            if(e.u.CreateProcessInfo.hFile)CloseHandle(e.u.CreateProcessInfo.hFile);\n            SymInitialize(process,argv[2],TRUE);\n            SymEnumSymbols(process,0,\"*!*UpdateDangerInternal*\",symbol,NULL);\n            CONTEXT c={};c.ContextFlags=CONTEXT_DEBUG_REGISTERS;\n            if(address&&GetThreadContext(e.u.CreateProcessInfo.hThread,&c)&&c.Dr7==0) {\n                c.Dr0=address;c.Dr6=0;c.Dr7=1;armed=SetThreadContext(e.u.CreateProcessInfo.hThread,&c)!=FALSE;\n            }\n            printf(\"ARM pid=%lu tid=%lu success=%d\\n\",pid,mainThread,armed);fflush(stdout);\n        } else if(e.dwDebugEventCode==EXCEPTION_DEBUG_EVENT) {\n            DWORD code=e.u.Exception.ExceptionRecord.ExceptionCode;\n            if(code==EXCEPTION_SINGLE_STEP&&armed) {\n                HANDLE t=OpenThread(THREAD_GET_CONTEXT|THREAD_SET_CONTEXT,FALSE,e.dwThreadId);\n                CONTEXT c={};c.ContextFlags=CONTEXT_FULL|CONTEXT_DEBUG_REGISTERS;\n                if(t&&GetThreadContext(t,&c)) {\n                    int fields[3]={};SIZE_T n=0;\n                    if(ReadProcessMemory(process,(void*)c.Rcx,fields,sizeof fields,&n)&&n==sizeof fields&&fields[0]==8)\n                        printf(\"player=8 built=%d dirty=%u turn_change=%u war_change=%u tick=%lu this=%016I64x\\n\",fields[2],fields[1]&255,(unsigned)c.R8&255,(unsigned)c.R9&255,GetTickCount(),c.Rcx);\n                    c.Dr6=0;c.EFlags|=0x10000;SetThreadContext(t,&c);\n                }\n                if(t)CloseHandle(t);fflush(stdout);\n            } else if(code!=EXCEPTION_BREAKPOINT)continuation=DBG_EXCEPTION_NOT_HANDLED;\n        } else if(e.dwDebugEventCode==LOAD_DLL_DEBUG_EVENT&&e.u.LoadDll.hFile)CloseHandle(e.u.LoadDll.hFile);\n        else if(e.dwDebugEventCode==EXIT_PROCESS_DEBUG_EVENT) {\n            printf(\"EXIT %08lx\\n\",e.u.ExitProcess.dwExitCode);ContinueDebugEvent(e.dwProcessId,e.dwThreadId,DBG_CONTINUE);CloseHandle(process);return armed?0:5;\n        }\n        ContinueDebugEvent(e.dwProcessId,e.dwThreadId,continuation);\n    }\n}\n"
+    },
+    "danger_watch.py": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\danger_watch.py",
+      "sha256": "c2cdcf116b47dc88f8319024f06fb555a4bfba190395d7a6382ac5046eec72d8",
+      "bytes": 1898,
+      "text": "import json,os,subprocess,sys,time\nfrom pathlib import Path\nroot=Path(__file__).resolve().parents[3];w=root/'host/work/r4';out=root/'host/out/x64-43-lifecycle'\nos.environ.update(CIV5_VP_SRC='C:/Dev/_Personal/_Mods/civ5/vp-src',CIV5_TOOLCHAIN='C:/Dev/_Personal/_Mods/civ5/toolchain')\nsys.path.insert(0,str(root/'host'));import build\nenv=dict(os.environ,INCLUDE=str(Path(build.SDK)/'Include')+';'+str(Path(build.VC)/'include'))\ncommands=[\n    [str(Path(build.TC)/'llvm19/bin/clang-cl.exe'),'-m64','/c','/MD','/O1',str(w/'danger_watch.cpp'),'/Fo'+str(w/'danger_watch.obj')],\n    [str(Path(build.TC)/'llvm19/bin/lld-link.exe'),'/MACHINE:x64','/SUBSYSTEM:CONSOLE','/OUT:'+str(w/'danger_watch.exe'),'/MANIFEST:EMBED','/MANIFESTINPUT:'+str(out/'host-amd64.manifest'),'/LIBPATH:'+str(Path(build.VC)/'lib/amd64'),'/LIBPATH:'+str(Path(build.SDK)/'Lib/x64'),'msvcrt.lib','kernel32.lib','dbghelp.lib',str(w/'danger_watch.obj')]]\nfor c in commands:subprocess.run(c,env=env,check=True,capture_output=True,text=True)\n(w/'danger-watch-build.json').write_text(json.dumps(commands,indent=2)+'\\n')\nseen=set()\nfor name in ['fresh','reload']:\n    while True:\n        result=subprocess.check_output(['powershell','-NoProfile','-Command',\"Get-CimInstance Win32_Process -Filter \\\"Name='civ5host64.exe'\\\" | Select-Object ProcessId,ExecutablePath | ConvertTo-Json -Compress\"],text=True)\n        rows=json.loads(result or '[]');rows=[rows] if isinstance(rows,dict) else rows\n        matches=[r for r in rows if r['ProcessId'] not in seen and r['ExecutablePath'].lower()==str(out/'civ5host64.exe').lower()]\n        if matches:break\n        time.sleep(1)\n    assert len(matches)==1;pid=matches[0]['ProcessId'];seen.add(pid)\n    with (w/('danger-'+name+'.txt')).open('w') as log:\n        result=subprocess.run([str(w/'danger_watch.exe'),str(pid),str(out)],stdout=log,stderr=log)\n    print(name,pid,result.returncode,flush=True)\n"
+    },
+    "danger-watch-build.json": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-r4\\host\\work\\r4\\danger-watch-build.json",
+      "sha256": "6066e3b5820313b5f20e760bd1097fab769677a274fd156d575a905db87c58a8",
+      "bytes": 1038,
+      "text": "[\n  [\n    \"C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5\\\\toolchain\\\\llvm19\\\\bin\\\\clang-cl.exe\",\n    \"-m64\",\n    \"/c\",\n    \"/MD\",\n    \"/O1\",\n    \"C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-r4\\\\host\\\\work\\\\r4\\\\danger_watch.cpp\",\n    \"/FoC:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-r4\\\\host\\\\work\\\\r4\\\\danger_watch.obj\"\n  ],\n  [\n    \"C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5\\\\toolchain\\\\llvm19\\\\bin\\\\lld-link.exe\",\n    \"/MACHINE:x64\",\n    \"/SUBSYSTEM:CONSOLE\",\n    \"/OUT:C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-r4\\\\host\\\\work\\\\r4\\\\danger_watch.exe\",\n    \"/MANIFEST:EMBED\",\n    \"/MANIFESTINPUT:C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-r4\\\\host\\\\out\\\\x64-43-lifecycle\\\\host-amd64.manifest\",\n    \"/LIBPATH:C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5\\\\toolchain\\\\sdk7.0\\\\Program Files\\\\Microsoft Visual Studio 9.0\\\\Vc7\\\\lib\\\\amd64\",\n    \"/LIBPATH:C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5\\\\toolchain\\\\sdk7.0\\\\Program Files\\\\Microsoft SDKs\\\\Windows\\\\v7.0\\\\Lib\\\\x64\",\n    \"msvcrt.lib\",\n    \"kernel32.lib\",\n    \"dbghelp.lib\",\n    \"C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-r4\\\\host\\\\work\\\\r4\\\\danger_watch.obj\"\n  ]\n]\n"
+    }
+  },
+  "danger_trace_method": "Native hardware execution breakpoint at the PDB-resolved CvDangerPlots::UpdateDangerInternal entry. Read player, prior build-turn marker and the two actual branch arguments for player 8. No engine code-byte or game-data writes; resume each original instruction. Debugger kill-on-exit disabled.",
+  "source_findings": {
+    "CvPlayer::gameStartInit": "Calls UpdateDanger to reconstruct non-serialized state; documented for initial game start and reload. Exposed as ICvPlayer::LaterInit.",
+    "CvDangerPlots::Serialize": "Stores player, known units and vanished units, but not m_iTurnBuilt.",
+    "CvDangerPlots::Read": "Sets m_iTurnBuilt=-1, marking reload.",
+    "CvDangerPlots::UpdateDanger": "Reload, new-turn and war/dirty updates differ: only a turn change clears vanished units and discovers newly vanished units from the previous known set.",
+    "causality": "Branch differences are a candidate explanation. The hardware trace does not by itself prove that they cause the first archer movement divergence."
+  }
+}
