@@ -1,7 +1,9 @@
 """Event IDs, legality filtering, terminal controls and deterministic mandatory choice."""
 import json
 import unittest
-from stand.test_choices import views_v2, ChoiceTests, run
+from stand import test_choices
+views_v2=test_choices.views_v2
+run=test_choices.run
 from stand.play.test_play import observation
 from stand.play.commands import parse
 from stand.bench import agent, llm_agent
@@ -21,12 +23,12 @@ class Events(unittest.TestCase):
             obs['choices']['events'] = [event()] if viewer == 0 else []
             audit['viewers'][viewer]['choices']['events'] = [dict(event(), active=viewer == 0,
                 options=[dict(event()['options'][0], allowed=viewer == 0)])]
-        ChoiceTests().check(values)
+        test_choices.ChoiceTests().check(values)
         observations[1]['choices']['events'] = [event()]
-        with self.assertRaises(run.Refused): ChoiceTests().check(values)
+        with self.assertRaises(run.Refused): test_choices.ChoiceTests().check(values)
         observations[1]['choices']['events'] = []
         audit['viewers'][0]['choices']['events'][0]['options'][0]['allowed'] = False
-        with self.assertRaises(run.Refused): ChoiceTests().check(values)
+        with self.assertRaises(run.Refused): test_choices.ChoiceTests().check(values)
 
     def test_client_ids_and_flat_llm_schema(self):
         obs = observation('city'); obs['choices']['events'] = [event()]

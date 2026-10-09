@@ -45,6 +45,8 @@ def main():
             report['steps'].append(dict(request=request,reply=reply));(out/'checks.json').write_text(json.dumps(report,indent=2)+'\n')
         def choice(event,option):return dict(type='event_choice',unit=-1,params=dict(event=event,choice=option))
         action(choice(0,1),'rejected')
+        action(dict(type='league_enact',unit=-1,params=dict(resolution=999999,choice=-1)),'rejected')
+        action(dict(type='league_repeal',unit=-1,params=dict(resolution=999999)),'rejected')
         while obs['turn']<5:
             c=agent.decide(obs)['command'];assert c;action(c,'ok')
         assert obs['mandatory']['blocking_type']==26

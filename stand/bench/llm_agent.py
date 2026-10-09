@@ -379,7 +379,7 @@ def mandatory_gap(obs):
     if required['blocking_type'] == 26:
         return not any(e['options'] for e in obs['choices'].get('events', []))
     if required['blocking_type'] not in (-1, 0, 1, 2, 3, 7, 8, 9, 11):
-        return True  # Includes event 26 and unsupported free-tech/diplomacy/congress choices.
+        return True  # Other blocking types still need an implemented decision path.
     commands = [dict(type=k, unit=-1, params={}) for k in ('research', 'policy')]
     commands += [dict(type='production', unit=-1, params=dict(x=c['x'], y=c['y'])) for c in obs['own']['cities']]
     commands += [dict(type='promotion', unit=u['id'], params={}) for u in obs['own']['units']]
