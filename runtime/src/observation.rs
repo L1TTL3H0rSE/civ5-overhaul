@@ -43,7 +43,32 @@ struct Viewer { player: i64, team: i64, can_issue_commands: bool }
 struct Map { width: i64, height: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct Own { units: Vec<OwnUnit>, cities: Vec<OwnCity>, economy: Economy }
+struct Own {
+    units: Vec<OwnUnit>, cities: Vec<OwnCity>, economy: Economy,
+    #[serde(default)] details: Option<OwnDetails>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct OwnDetails { version: i64, player: i64, units: Vec<UnitOrders>, cities: Vec<CityDetails>, economy: DisplayEconomy }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct UnitOrders {
+    id: i64, activity: i64, automated: bool,
+    #[serde(deserialize_with = "nullable")] mission: Option<Mission>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Mission { #[serde(rename = "type")] kind: i64, data1: i64, data2: i64, flags: i64, push_turn: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CityDetails { id: i64, food100: i64, growth_threshold: i64, growth_turns: i64, yields: Vec<Yield> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Yield { #[serde(rename = "type")] kind: String, rate100: i64 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct DisplayEconomy { treasury100: i64, gross_income100: i64, expenses: i64, net_income100: i64,
+    happiness: i64, unhappiness: i64, excess_happiness: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct OwnUnit {
@@ -98,7 +123,18 @@ struct Plot {
 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
-struct CurrentPlot { plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool }
+struct CurrentPlot {
+    plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool,
+    #[serde(default)] symbols: Option<PlotSymbols>,
+}
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct PlotSymbols {
+    terrain: String,
+    #[serde(deserialize_with = "nullable")] feature: Option<String>,
+    #[serde(deserialize_with = "nullable")] resource: Option<String>,
+    #[serde(deserialize_with = "nullable")] improvement: Option<String>,
+}
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct VisibleUnit {
@@ -189,6 +225,25 @@ impl Observation {
             }
         }
         if economy_ids != city_ids { return Err("observation economy omits an own city".into()); }
+        if let Some(d) = &self.own.details {
+            if self.version != 2 || d.version != 1 || d.player != player
+                || d.units.len() != unit_ids.len() || d.units.iter().map(|u| u.id).collect::<BTreeSet<_>>() != unit_ids
+                || d.cities.len() != city_ids.len() || d.cities.iter().map(|c| c.id).collect::<BTreeSet<_>>() != city_ids {
+                return Err("own display details version/identity/roster mismatch".into());
+            }
+            for u in &d.units {
+                if u.activity < -1 || u.mission.as_ref().is_some_and(|m| m.kind < 0 || m.push_turn < 0 || m.push_turn > self.turn) {
+                    return Err("invalid own unit orders".into());
+                }
+            }
+            for c in &d.cities {
+                if c.food100 < 0 || c.growth_threshold <= 0 || c.yields.is_empty()
+                    || c.yields.iter().any(|y| !valid_symbol(&y.kind, "YIELD_"))
+                    || c.yields.iter().map(|y| &y.kind).collect::<BTreeSet<_>>().len() != c.yields.len() {
+                    return Err("invalid own city food/yields".into());
+                }
+            }
+        }
         if self.version == 2 {
             let terminal = self.terminal.as_ref().ok_or("v2 observation requires terminal")?;
             let r = &terminal.reason;
@@ -231,6 +286,17 @@ impl Observation {
                 if c.plot_type < 0 || c.terrain < 0 || c.feature < -1 || c.resource < -1
                     || (p.improvement == -1 && c.improvement_pillaged) || (p.route == -1 && c.route_pillaged) {
                     return Err("invalid currently visible plot".into());
+                }
+                if c.symbols.is_some() != self.own.details.is_some() {
+                    return Err("visible plot symbols and own details must use the same v2 extension".into());
+                }
+                if let Some(s) = &c.symbols {
+                    if !valid_symbol(&s.terrain, "TERRAIN_") ||
+                        [(c.feature, &s.feature, "FEATURE_"), (c.resource, &s.resource, "RESOURCE_"),
+                         (p.improvement, &s.improvement, "IMPROVEMENT_")].iter().any(|(id, name, prefix)|
+                            (*id == -1) != name.is_none() || name.as_ref().is_some_and(|s| !valid_symbol(s, prefix))) {
+                        return Err("visible plot symbol/type mismatch".into());
+                    }
                 }
             }
         }

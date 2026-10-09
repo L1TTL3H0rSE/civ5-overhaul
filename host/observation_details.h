@@ -1,0 +1,59 @@
+// R5 own-side display data; no gameplay setters or foreign economy queries.
+#pragma once
+
+static std::string observationSymbols(ICvGameContext1* ctx, int terrain, int feature, int resource, int improvement) {
+    return "{\"terrain\":" + diagnosticType(ctx->GetTerrainInfo((TerrainTypes)terrain))
+        + ",\"feature\":" + (feature < 0 ? "null" : diagnosticType(ctx->GetFeatureInfo((FeatureTypes)feature)))
+        + ",\"resource\":" + (resource < 0 ? "null" : diagnosticType(ctx->GetResourceInfo((ResourceTypes)resource)))
+        + ",\"improvement\":" + (improvement < 0 ? "null" : diagnosticType(ctx->GetImprovementInfo((ImprovementTypes)improvement))) + "}";
+}
+
+static std::string observationDetails(ICvGameContext1* ctx, lua_State* L, Database::Connection* db,
+                                      int viewer, DiagnosticCoverage& coverage) {
+    ICvGame1* game = ctx->GetGame();
+    ICvPlayer1* player = game->GetPlayer((PlayerTypes)viewer);
+    std::string lp = "Players[" + num(viewer) + "]";
+    std::string out = "{\"version\":1,\"player\":" + num(viewer) + ",\"economy\":{";
+    const char* keys[] = { "treasury100", "gross_income100", "expenses", "net_income100", "happiness", "unhappiness", "excess_happiness" };
+    const char* getters[] = { "GetGoldTimes100()", "CalculateGrossGoldTimes100()", "CalculateInflatedCosts()", "CalculateGoldRateTimes100()",
+        "GetHappiness()", "GetUnhappiness()", "GetExcessHappiness()" };
+    for (int k = 0; k < 7; ++k)
+        out += std::string(k ? "," : "") + jstr(keys[k]) + ":" + diagnosticLua(L, lp + ":" + getters[k], "own.details." + std::string(keys[k]), coverage);
+    out += "},\"units\":[";
+    std::map<int, ICvUnit1*> units; int it = 0;
+    for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units[u->GetID()] = u;
+    for (std::map<int, ICvUnit1*>::iterator i = units.begin(); i != units.end(); ++i) {
+        std::string lu = lp + ":GetUnitByID(" + num(i->first) + ")";
+        out += std::string(i == units.begin() ? "" : ",") + "{\"id\":" + num(i->first)
+            + ",\"activity\":" + diagnosticLua(L, lu + ":GetActivityType()", "own.details.activity", coverage)
+            + ",\"automated\":" + diagnosticLua(L, lu + ":IsAutomated()", "own.details.automated", coverage) + ",\"mission\":";
+        ICvMissionData1* mission = i->second->GetHeadMissionData();
+        if (mission) {
+            out += "{\"type\":" + num(mission->GetMissionType()) + ",\"data1\":" + num(mission->GetData1())
+                + ",\"data2\":" + num(mission->GetData2()) + ",\"flags\":" + num(mission->GetFlags()) + ",\"push_turn\":" + num(mission->GetPushTurn()) + "}";
+            mission->Destroy();
+        } else out += "null"; // The engine reports an empty queue.
+        out += "}"; i->second->Destroy();
+    }
+    out += "],\"cities\":[";
+    std::map<int, ICvCity1*> cities;
+    for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
+    for (std::map<int, ICvCity1*>::iterator i = cities.begin(); i != cities.end(); ++i) {
+        std::string lc = lp + ":GetCityByID(" + num(i->first) + ")";
+        out += std::string(i == cities.begin() ? "" : ",") + "{\"id\":" + num(i->first)
+            + ",\"food100\":" + diagnosticLua(L, lc + ":GetFoodTimes100()", "own.details.food100", coverage)
+            + ",\"growth_threshold\":" + diagnosticLua(L, lc + ":GrowthThreshold()", "own.details.growth_threshold", coverage)
+            + ",\"growth_turns\":" + diagnosticLua(L, lc + ":GetFoodTurnsLeft()", "own.details.growth_turns", coverage) + ",\"yields\":[";
+        Database::Results yields; bool first = true;
+        if (!db || !db->Execute(yields, "SELECT ID,Type FROM Yields ORDER BY ID")) coverage.absent("own.details.yields", "yield registry unavailable");
+        else while (yields.Step()) {
+            out += std::string(first ? "" : ",") + "{\"type\":" + jstr(yields.GetText(1)) + ",\"rate100\":"
+                + diagnosticLua(L, lc + ":GetYieldRateTimes100(" + num(yields.GetInt(0)) + ")", "own.details.yield", coverage) + "}";
+            first = false;
+        }
+        if (first) coverage.absent("own.details.yields", "empty yield registry");
+        out += "]}"; i->second->Destroy();
+    }
+    player->Destroy(); game->Destroy();
+    return out + "]}";
+}

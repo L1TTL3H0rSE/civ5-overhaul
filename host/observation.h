@@ -1,6 +1,7 @@
 // Explicit viewer projection, separate from diagnostics. See diagnostics.md for sources and limits.
 #pragma once
 #include "observation_choices.h"
+#include "observation_details.h"
 
 static std::string observationTerminal(ICvGameContext1* ctx, lua_State* L, int viewer,
                                         bool& restricted, bool& active, DiagnosticCoverage& coverage) {
@@ -131,7 +132,9 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         out += std::string(i == cities.begin() ? "" : ",") + "{" + observationCity(i->second, L, coverage) + "}";
         i->second->Destroy();
     }
-    out += "],\"economy\":" + diagnosticEconomy(ctx, L, db, coverage, viewer, v2) + "},\"contacts\":" + contactJson + "],\"plots\":[";
+    out += "],\"economy\":" + diagnosticEconomy(ctx, L, db, coverage, viewer, v2);
+    if (v2) out += ",\"details\":" + observationDetails(ctx, L, db, viewer, coverage);
+    out += "},\"contacts\":" + contactJson + "],\"plots\":[";
     bool first = true;
     for (int i = 0; i < map->NumPlots(); ++i) {
         ICvPlot1* plot = map->GetPlotByIndex(i);
@@ -149,7 +152,9 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
         else out += "{\"plot_type\":" + num(plot->GetPlotType()) + ",\"terrain\":" + num(plot->GetTerrainType())
             + ",\"feature\":" + num(plot->GetFeatureType()) + ",\"resource\":" + num(plot->GetResourceType(teamId))
             + ",\"improvement_pillaged\":" + (plot->IsImprovementPillaged() ? "true" : "false")
-            + ",\"route_pillaged\":" + (plot->IsRoutePillaged() ? "true" : "false") + "}";
+            + ",\"route_pillaged\":" + (plot->IsRoutePillaged() ? "true" : "false")
+            + (v2 ? ",\"symbols\":" + observationSymbols(ctx, plot->GetTerrainType(), plot->GetFeatureType(),
+                plot->GetResourceType(teamId), plot->GetRevealedImprovementType(teamId, false)) : "") + "}";
         out += "}"; first = false; plot->Destroy();
     }
     std::string foreignUnits = "[", foreignCities = "["; bool firstUnit = true, firstCity = true;
@@ -197,7 +202,7 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
 
 // Full-world audit belongs to the verifier, never to the Observation DTO. Its Lua visibility path
 // independently checks projection filtering; it still shares the underlying VP getters, not a second engine.
-static bool observationAudit(ICvGameContext1* ctx, lua_State* L, std::string& out) {
+static bool observationAudit(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, std::string& out) {
     DiagnosticCoverage coverage;
     ICvGame1* game = ctx->GetGame(); ICvMap1* map = ctx->GetMap();
     out = "{\"version\":1,\"turn\":" + num(game->GetGameTurn()) + ",\"plots\":[";
@@ -223,6 +228,19 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, std::string& ou
             const char* getters[] = { "IsRevealed", "IsVisible", "GetRevealedOwner", "GetRevealedImprovementType", "GetRevealedRouteType", "GetResourceType" };
             for (int k = 0; k < 6; ++k)
                 out += "," + jstr(keys[k]) + ":" + diagnosticLua(L, lp + ":" + getters[k] + "(" + num(team) + ",false)", "audit.plot." + std::string(keys[k]), coverage);
+            if (!strcmp(g.arg("observation-version", "1"), "2")) {
+                int visible = -1, terrain = -1, feature = -1, resource = -1, improvement = -1;
+                if (!readOnlyScalar(L, lp + ":IsVisible(" + num(team) + ",false)", visible)) coverage.absent("audit.symbols", "visibility unavailable");
+                out += ",\"symbols\":";
+                if (!visible) out += "null";
+                else {
+                    if (!readOnlyScalar(L, lp + ":GetTerrainType()", terrain) || !readOnlyScalar(L, lp + ":GetFeatureType()", feature)
+                        || !readOnlyScalar(L, lp + ":GetResourceType(" + num(team) + ")", resource)
+                        || !readOnlyScalar(L, lp + ":GetRevealedImprovementType(" + num(team) + ",false)", improvement))
+                        coverage.absent("audit.symbols", "plot metadata unavailable");
+                    out += observationSymbols(ctx, terrain, feature, resource, improvement);
+                }
+            }
             out += "}";
         }
         out += "],\"units\":["; bool first = true;
@@ -245,6 +263,7 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, std::string& ou
             out += ",\"mandatory\":" + mandatory;
             bool restricted, active;
             out += ",\"terminal\":" + observationTerminal(ctx, L, viewer, restricted, active, coverage);
+            out += ",\"own_details\":" + observationDetails(ctx, L, db, viewer, coverage);
         }
         out += "}";
     }
@@ -270,7 +289,7 @@ static bool writePlayerObservations(ICvGameContext1* ctx, lua_State* L, Database
     }
     if (!g.observePlayers.empty()) {
         std::string audit;
-        if (!observationAudit(ctx, L, audit) || !writeObservationFile("observation_audit_" + std::string(name) + ".json", audit)) return false;
+        if (!observationAudit(ctx, L, db, audit) || !writeObservationFile("observation_audit_" + std::string(name) + ".json", audit)) return false;
     }
     return true;
 }

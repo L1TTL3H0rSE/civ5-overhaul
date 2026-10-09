@@ -360,6 +360,32 @@ lifecycle and the same player projection, private fog audit and Rust state/effec
 The human client's `reload` cleanly saves/closes the engine, then loads that copy in a fresh guarded
 engine session without exiting the client. Each segment retains its own audit/journal and save ancestry.
 R3 adds opt-in `--observation-version 2` (default 1). Version 1 preserves its exact output bytes.
+R-H1-02 extends v2 with `own.details` version 1 (its `player` must equal the viewer, and unit/city
+IDs must exactly cover the own rosters), plus `plots[].current.symbols`. Legacy v2 recordings
+remain readable; the current host always emits the extension and the stand requires it on both
+the observation and audit sides. Foreign entity records retain their original fields.
+
+| Field under `own.details` | Real engine getter (Lua binding unless stated) |
+|---|---|
+| `units[].activity`, `automated` | `Unit:GetActivityType()`, `Unit:IsAutomated()` |
+| `units[].mission` | `ICvUnit1::GetHeadMissionData()`; null is an empty queue |
+| mission `type`, `data1`, `data2`, `flags`, `push_turn` | `ICvMissionData1::GetMissionType/GetData1/GetData2/GetFlags/GetPushTurn` |
+| `cities[].food100`, `growth_threshold`, `growth_turns` | `City:GetFoodTimes100()`, `GrowthThreshold()`, `GetFoodTurnsLeft()` |
+| `cities[].yields[].type`, `rate100` | matched `Yields.Type` registry; `City:GetYieldRateTimes100(ID)` including trade/process defaults |
+| `economy.treasury100` | `Player:GetGoldTimes100()` -> `CvTreasury::GetGoldTimes100` |
+| `economy.gross_income100` | `Player:CalculateGrossGoldTimes100()` -> `CvTreasury::CalculateGrossGoldTimes100` |
+| `economy.expenses` (whole gold) | `Player:CalculateInflatedCosts()` -> `CvTreasury::CalculateTotalCosts` |
+| `economy.net_income100` | `Player:CalculateGoldRateTimes100()` -> `CvPlayer::calculateGoldRateTimes100` |
+| `economy.happiness`, `unhappiness`, `excess_happiness` | `Player:GetHappiness()`, `GetUnhappiness()`, `GetExcessHappiness()` |
+
+`current.symbols.{terrain,feature,resource,improvement}` uses the respective `ICvGameContext1`
+info `GetType()` on the visible plot's `GetTerrainType`, `GetFeatureType`, team-gated
+`GetResourceType(team)` and `GetRevealedImprovementType(team,false)`. Missing types are null,
+not guessed names. Under fog the **entire `current` is null**, including symbols. The private
+audit repeats visibility/type queries through Lua and checks complete own-side details.
+Growth turns and yields retain the engine's integer semantics, including stagnation/starvation;
+they are not a client prediction. Unit orders report the current activity and head mission.
+
 Version 2 adds `choices` and `mandatory` from actual per-viewer engine legality/readiness getters.
 The engine's loaded `GameInfoTypes` registry supplies symbols, not a database-derived availability
 list. Research, policy branches and policies are symbol arrays; production has one row per own

@@ -26,6 +26,7 @@ from contextlib import closing
 import snapdiff
 import decision_trace
 import pins
+from bench.agent import DETAILS, PLOT_SYMBOLS, check_shape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -525,6 +526,43 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False):
     return expected
 
 
+def validate_own_details(details, snapshot, viewer):
+    try:
+        check_shape(details, DETAILS, 'own details')
+    except ValueError as error:
+        raise Refused(str(error)) from error
+    if details['version'] != 1 or details['player'] != viewer:
+        raise Refused('own details version/player mismatch')
+    own = next((p for p in snapshot['players'] if p['id'] == viewer), {'units': [], 'cities': []})
+    for kind in ('units', 'cities'):
+        if [e['id'] for e in details[kind]] != sorted(e['id'] for e in own[kind]):
+            raise Refused('own details contain foreign, missing or duplicate entities')
+    for city in details['cities']:
+        yields = city['yields']
+        if (city['food100'] < 0 or city['growth_threshold'] <= 0 or not yields
+                or any(not re.fullmatch('YIELD_[A-Z0-9_]+', y['type']) for y in yields)
+                or len({y['type'] for y in yields}) != len(yields)):
+            raise Refused('invalid own city food/yields')
+    for unit in details['units']:
+        mission = unit['mission']
+        if unit['activity'] < -1 or mission and (mission['type'] < 0 or not 0 <= mission['push_turn'] <= snapshot['turn']):
+            raise Refused('invalid own unit orders')
+
+
+def validate_plot_symbols(symbols, feature, resource, improvement):
+    try:
+        check_shape(symbols, PLOT_SYMBOLS, 'visible plot symbols')
+    except ValueError as error:
+        raise Refused(str(error)) from error
+    if not re.fullmatch('TERRAIN_[A-Z0-9_]+', symbols['terrain']):
+        raise Refused('invalid terrain symbol')
+    for field, identity in (('feature', feature), ('resource', resource), ('improvement', improvement)):
+        value = symbols[field]
+        if ((identity == -1) != (value is None)
+                or value is not None and not re.fullmatch(field.upper() + '_[A-Z0-9_]+', value)):
+            raise Refused('plot symbol disagrees with visible type identity')
+
+
 def validate_observation_audit(audit, snapshot, viewers):
     """Debug-only getter evidence. It is never passed to a player observation consumer."""
     exact_keys(audit, 'version turn plots viewers', 'observation audit')
@@ -546,13 +584,19 @@ def validate_observation_audit(audit, snapshot, viewers):
     living = sorted((p['id'], u['id']) for p in snapshot['players'] for u in p['units'])
     for viewer in audit['viewers']:
         extended = 'choices' in viewer
-        exact_keys(viewer, 'player team plots units' + (' choices mandatory terminal' if extended else ''), 'audit viewer')
+        detailed = 'own_details' in viewer
+        exact_keys(viewer, 'player team plots units' + (' choices mandatory terminal' if extended else '')
+                   + (' own_details' if detailed else ''), 'audit viewer')
+        if detailed:
+            if not extended:
+                raise Refused('own details require v2 audit')
+            validate_own_details(viewer['own_details'], snapshot, viewer['player'])
         if any(type(viewer[k]) is not int or not 0 <= viewer[k] < 64 for k in ('player', 'team')):
             raise Refused('invalid audit viewer context')
         if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
             raise Refused('audit viewer requires plot/unit arrays')
         for plot in viewer['plots']:
-            exact_keys(plot, 'x y revealed visible owner improvement route resource', 'audit viewer plot')
+            exact_keys(plot, 'x y revealed visible owner improvement route resource' + (' symbols' if detailed else ''), 'audit viewer plot')
             if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('owner', 'improvement', 'route', 'resource') else 0)
                     for k in ('x', 'y', 'owner', 'improvement', 'route', 'resource'))
                     or plot['owner'] >= 64 or any(type(plot[k]) is not bool for k in ('revealed', 'visible'))
@@ -560,6 +604,12 @@ def validate_observation_audit(audit, snapshot, viewers):
                 raise Refused('invalid audit visibility/cached plot state')
         if [(p['x'], p['y']) for p in viewer['plots']] != coordinates:
             raise Refused('audit viewer omitted/reordered/duplicated a map plot')
+        if detailed:
+            for plot, raw in zip(viewer['plots'], audit['plots']):
+                if plot['visible']:
+                    validate_plot_symbols(plot['symbols'], raw['feature'], plot['resource'], plot['improvement'])
+                elif plot['symbols'] is not None:
+                    raise Refused('symbolic plot data under fog')
         for unit in viewer['units']:
             exact_keys(unit, 'player id invisible', 'audit unit')
             if (type(unit['player']) is not int or not 0 <= unit['player'] < 64
@@ -581,11 +631,14 @@ def validate_observation_audit(audit, snapshot, viewers):
 def validate_observation(value, snapshot, audit, viewer, promotion_types):
     """Strict player DTO plus separate debug cross-checks; no foreign private fields are allowed."""
     extended = value.get('version') == 2
+    detailed = 'details' in value.get('own', {})
     exact_keys(value, 'version turn viewer map own contacts plots visible_units visible_cities'
                + (' choices mandatory terminal' if extended else ''), 'player observation')
     exact_keys(value['viewer'], 'player team can_issue_commands', 'observation viewer')
     exact_keys(value['map'], 'width height', 'observation map')
-    exact_keys(value['own'], 'units cities economy', 'observation own')
+    exact_keys(value['own'], 'units cities economy' + (' details' if detailed else ''), 'observation own')
+    if detailed and not extended:
+        raise Refused('own details require v2')
     if (type(value['version']) is not int or value['version'] not in (1, 2)
             or type(value['turn']) is not int or value['turn'] != snapshot['turn']
             or any(type(value['viewer'][k]) is not int for k in ('player', 'team'))
@@ -603,6 +656,12 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
     players = {p['id']: p for p in snapshot['players']}
     ai = {p['id']: p for p in diagnostic['ai']['players']}
     facts = next(v for v in audit['viewers'] if v['player'] == viewer)
+    if detailed != ('own_details' in facts):
+        raise Refused('own details missing from observation or audit')
+    if detailed:
+        validate_own_details(value['own']['details'], snapshot, viewer)
+        if value['own']['details'] != facts['own_details']:
+            raise Refused('own display details disagree with engine getters')
     own = players.get(viewer)
     if own is None:
         # Closed setup slots are observers and never enter the IsEverAlive debug roster.
@@ -708,7 +767,10 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
                 or plot['owner'] is not None and (type(plot['owner']) is not int or not -1 <= plot['owner'] < 64)):
             raise Refused('invalid observed plot state')
         if plot['current'] is not None:
-            exact_keys(plot['current'], 'plot_type terrain feature resource improvement_pillaged route_pillaged', 'visible plot current state')
+            exact_keys(plot['current'], 'plot_type terrain feature resource improvement_pillaged route_pillaged'
+                       + (' symbols' if detailed else ''), 'visible plot current state')
+            if detailed:
+                validate_plot_symbols(plot['current']['symbols'], plot['current']['feature'], plot['current']['resource'], plot['improvement'])
             if (any(type(plot['current'][k]) is not int for k in ('plot_type', 'terrain', 'feature', 'resource'))
                     or any(type(plot['current'][k]) is not bool for k in ('improvement_pillaged', 'route_pillaged'))):
                 raise Refused('invalid visible plot current fields')
@@ -718,6 +780,8 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
             continue
         current = {k: raw[k] for k in ('plot_type', 'terrain', 'feature', 'resource', 'improvement_pillaged', 'route_pillaged')}
         current['resource'] = cached['resource']
+        if detailed:
+            current['symbols'] = cached['symbols']
         expected_plots.append(dict(x=raw['x'], y=raw['y'], visible=cached['visible'],
             owner=cached['owner'] if cached['owner'] in known else None, improvement=cached['improvement'], route=cached['route'],
             current=current if cached['visible'] else None))
