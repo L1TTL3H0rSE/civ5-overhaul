@@ -10,7 +10,8 @@ The reference 22-civ source and all prior profiles are unchanged. The define cha
 array lengths (including serialized diplomacy arrays): mandate category 2, no cross-variant save promise.
 The measured R4 VP profile is isolated base `91fe5e6` plus the tracked patches listed below.
 Iteration 2 reconstructs that profile under `host/work/r4/vp43`, from `91fe5e6` and the tracked patches,
-separate from the shared tree used by R5. The 173 VP object hashes remain equal to iteration 1.
+separate from the shared tree used by R5. The pre-repair controls retain all 173 iteration-1 VP objects;
+the treasury repair below recompiles only `CvTreasury.cpp`, retaining the other 172 objects.
 Do not build the R4 variant from the current shared HEAD or revert another task's tree.
 
 `host/fixtures/gen_big_map.py --db <assembled-VP-copy>` generates `big_43.lua` (seed 430020).
@@ -65,6 +66,10 @@ input and its derivation from the owner's cache, installed manifests, repository
 The `big-43` profile also accepts `--mode load --save <v1>` on x64. `--turns 5` advances five more rounds
 from the saved turn; turn samples use the actual restored turn. Creation requires all 63 nonbarbarian
 players alive; load permits legal eliminations but still requires AI majors and Huge dimensions.
+The v1 writer accepts a completed all-AI round only after the batch verifies every required `TURN_END`
+and acknowledges its checkpoint. Exactly one living AI must be turn-active for the next round, with
+no living human. Native player serialization preserves that actual turn-active state. The human
+checkpoint guard is unchanged. Continued saves use `continued.c5rt`, preserving the copied input.
 
 `CvUnit::DoUpgradeTo` can request selection of an upgraded unit belonging to active AI player 0.
 The host supports that reached replacement selection (`clear=true`, `toggle=false`, `sound=false`):
@@ -85,6 +90,18 @@ unsupported. These headless presentation records do not mutate buildings, units 
 `GameplayCityCaptured` records the old city after `PreKill`, before the DLL deletes/replaces it; it does
 not assign ownership. The reached `plural 1?is; 2?are;` localization form matches eleven original x86
 library controls, including the Venice/Brussels ally-loss notification; other unmeasured transforms refuse.
+The uppercase article grammar likewise matches eleven original-library controls, including the reached
+Worker/Askia capture notification (`r4-localization-article.json`).
+
+R4-07 is a confirmed category-3 VP defect on the fresh turn-zero path: city-founding instant gold
+reaches `CvTreasury::ChangeGoldTimes100` with an empty history vector, and its `back()` writes before
+the allocation. A hardware breakpoint measured turn 0, an empty range and the out-of-bounds destination;
+later teardown fails inside that vector's destruction. `vp_x64.patch` guards both positive-income and
+negative-upkeep history writers with `empty()`, initializing the first entry without changing treasury
+balances. This changes previously missing turn-zero income history used by `AverageIncome100`, so
+gameplay equality to the official unpatched x86 DLL is measured, not presumed. Legacy pins remain
+unchanged; any changed expectations belong to a separate repaired rules profile. Exact DLL hashes bind
+v1 saves to the appropriate rules. The official x86 teardown cause has not been independently traced.
 
 The legacy x86 `--command move --turns 1` boundary now calls the same `UpdateTestEndTurn` readiness
 refresh as the action path and x64. Pre-R4 `01ae171` reproduces its stale `blocking_type=-1`; the actual

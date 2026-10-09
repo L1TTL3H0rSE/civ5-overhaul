@@ -11,17 +11,19 @@ Iteration 4: removed the redundant TradeRouteInvulnerable guard after measuring 
 R2 isolated Git base: 170fdbe64ab60bc7148b3f7afeb62ee21a60ad54 (unmodified VP snapshot).
 R2 reason CvPlot::reset hunk: initialize m_iFreeMoveAcross to zero; accepted mandate category-3 fix for the plot-init rules profile.
 
-R4: no additional VP source hunk. The isolated tree also carries the already tracked R2
+R4 iteration 1: no additional VP source hunk. The isolated tree also carries the already tracked R2
 vp_x64_save_counts.patch, vp_x64_localization.patch, vp_team_flags.patch,
 vp_trait_yield_flags.patch and vp_trace.patch. The 43-major define is a build_x64.py
 variant, not a shared source edit. It changes serialized major/minor array lengths
 (for example CvDiplomacyAI::Serialize), mandate category 2; 22/43 saves are not interchangeable.
 R4 measured VP objects were compiled from isolated base 91fe5e6 with the patches above.
 The shared tree later received external R5 commit 77be150 (CvUnitCombat.cpp only).
-R4 neither reverted nor incorporated it: final relinks reused all 173 pre-existing VP objects.
+R4 neither reverted nor incorporated it: iteration-1 relinks reused all 173 pre-existing VP objects.
 Their hashes/timestamps are in stand/evidence/r4-big-game.json; current shared HEAD is not that profile.
 R4 iteration 2 reconstructs the same source profile at civ5-r4/host/work/r4/vp43 from 91fe5e6
 and these tracked patches. It uses its own copy and leaves the shared R5 tree untouched.
+
+R4 iteration 2 category 3: CvTreasury turn-zero instant income/negative upkeep calls back() on an empty history vector. Both history writers must initialize the first entry. This fixes an observed out-of-bounds write, retains real gold balances and may change AverageIncome100 consumers; repaired runs use a separate rules/profile identity and do not replace legacy pins.
 
 diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
 index 691b0dc..ad5add3 100644
@@ -111,3 +113,25 @@ index 21e2e22..b47688b 100644
  	return 0;
  }
 +#endif // !CIV5_HOST_X64
+
+diff --git a/CvGameCoreDLL_Expansion2/CvTreasury.cpp b/CvGameCoreDLL_Expansion2/CvTreasury.cpp
+--- a/CvGameCoreDLL_Expansion2/CvTreasury.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTreasury.cpp
+@@ -90,7 +90,7 @@
+ 	//but here we have to consider a negative gold rate, so fix it after the fact
+ 	if (iGoldChange < 0)
+ 	{
+-		if (m_GoldChangeForTurnTimes100.size() < (size_t)GC.getGame().getGameTurn())
++		if (m_GoldChangeForTurnTimes100.empty() || m_GoldChangeForTurnTimes100.size() < (size_t)GC.getGame().getGameTurn())
+ 			m_GoldChangeForTurnTimes100.push_back(iGoldChange);
+ 		else
+ 			m_GoldChangeForTurnTimes100.back() += iGoldChange;
+@@ -184,7 +184,7 @@
+ 	//track the income for each turn (instant yields and regular)
+ 	if (iChange > 0)
+ 	{
+-		if (m_GoldChangeForTurnTimes100.size() < (size_t)GC.getGame().getGameTurn())
++		if (m_GoldChangeForTurnTimes100.empty() || m_GoldChangeForTurnTimes100.size() < (size_t)GC.getGame().getGameTurn())
+ 			m_GoldChangeForTurnTimes100.push_back(iChange);
+ 		else
+ 			m_GoldChangeForTurnTimes100.back() += iChange;

@@ -1,8 +1,11 @@
 # Runtime save v1 (AMD64)
 
 `civ5host64 --save-out <new-file>` writes the final snapshot checkpoint, after the requested
-commands/turns or a clean session close and before teardown. The checkpoint must have an active
-player. `--mode load --save <file>` recognizes `C5RTSAVE`; original `CIV5` imports still use the
+commands/turns or a clean session close and before teardown. Ordinary checkpoints require the
+active perspective player's turn to be active. R4's all-AI batch instead certifies a completed round
+from real `TURN_END` callbacks and requires exactly one living AI turn-active for the next round,
+with no living humans. Native serialization retains that player's actual state.
+`--mode load --save <file>` recognizes `C5RTSAVE`; original `CIV5` imports still use the
 legacy reader below. The host uses the same post-load lifecycle, including `DoGameStarted`,
 `RecalculateLandmasses` by default, and the readiness refresh.
 
