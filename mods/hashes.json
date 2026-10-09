@@ -33,9 +33,9 @@
     "installed": "4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37",
     "previous": "07c7374c43cc7d81d8651190901b290d730f87f54671c577c5173424e29a7fde (V1+V2, 9 Oct) -> CvGameCore_Expansion2.dll.bak-v2-07c7374c; 23fb48dd8054bfb7 (our clang build of VP 5.4.6 without patches) -> .bak-23fb48dd",
     "original": "65b26615d1138ce4 (official VP 5.4.6 DLL) -> CvGameCore_Expansion2.dll.bak",
-    "source": "civ5-v3/host/out/v3 (V1 ten state fixes + plot-init + team-flag tails + trait yield caches + unit-name lifetime), x86, 43 civs",
+    "source": "civ5-v3/host/out/v3 (V1 ten state fixes + plot-init + team-flag tails + trait yield caches + unit-name lifetime), x86, 43 civs; CL0 measurement DLL 81e258bd was installed 02:11-02:5x on 10 Oct for one Astra session and restored from .bak-cl0-4e861bb0",
     "installed_at": "2026-10-10",
-    "installed_by": "Fable on the owner's word (\"устанавливай\", 9 Oct)",
+    "installed_by": "Fable on the owner's word (\"устанавливай\", 9 Oct); restored after CL0 session",
     "game_closed": true
   }
 ]
