@@ -96,6 +96,38 @@ class Decisions(unittest.TestCase):
         self.assertIsNone(response['command'])
         self.assertIn('no terminal status', response['reason'])
 
+    def test_mandatory_promotion_uses_first_listed_legal_option_only(self):
+        from stand.play.test_details import detailed_views
+        obs = detailed_views()[2][0]
+        economy = obs['own']['economy']['players'][0]
+        economy.update(research_bank=[], project_counts=[])
+        economy['policies']['finishers'] = []
+        for city in economy['cities']:
+            city['production_bank'] = []
+        unit = obs['own']['units'][0]
+        unit.update(promotion_ready=True, moves=0)
+        obs['choices']['promotions'] = [dict(unit=u['id'], promotions=[]) for u in obs['own']['units']]
+        options = obs['choices']['promotions'][0]['promotions']
+        options.extend(['PROMOTION_SURVIVALISM_1', 'PROMOTION_DRILL_1'])
+        obs['mandatory'].update(research=False, production=[], policy=False, blocking_type=9)
+        economy['blocking_type'] = 9
+        before = copy.deepcopy(obs)
+        response, payload = runner.call_agent(obs)
+        self.assertEqual(response['command'], dict(type='promotion', unit=unit['id'],
+            params=dict(promotion='PROMOTION_SURVIVALISM_1')))
+        self.assertEqual(json.loads(payload)['observation'], obs)
+        self.assertEqual(obs, before)
+        self.assertEqual(runner.wire_command(response['command'], 1, obs)['symbol'], options[0])
+        for blocker in (-1, 3, 8, 26, 28):
+            obs['mandatory']['blocking_type'] = economy['blocking_type'] = blocker
+            self.assertNotEqual((agent.decide(obs)['command'] or {}).get('type'), 'promotion')
+        obs['mandatory']['blocking_type'] = economy['blocking_type'] = 9
+        unit['promotion_ready'] = False
+        self.assertIsNone(agent.decide(obs)['command'])
+        unit['promotion_ready'] = True
+        options.clear()
+        self.assertIsNone(agent.decide(obs)['command'])
+
 
 class Boundary(unittest.TestCase):
     def test_actual_process_gets_only_exact_observation_and_constant_schemas(self):

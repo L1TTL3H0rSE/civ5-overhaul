@@ -1,0 +1,2507 @@
+{
+  "version": 1,
+  "task": "B5",
+  "status": "DONE",
+  "started_utc": "2026-10-09T17:23:15Z",
+  "deadline_utc": "2026-10-09T19:23:15Z",
+  "completed_utc": "2026-10-09T18:18:46.364453+00:00",
+  "base_commit": "964e0c6",
+  "rule_commit": "73ded0b",
+  "rule": "Mandate section 8f: blocking_type=9 only; own units by ID; first ready unit with a non-empty legal list; first listed promotion via promotion command.",
+  "profile": {
+    "method": "Read-only copy of final R6 x64 profile; tracked host/runtime/toolchain match after CRLF-to-LF normalization, git diff empty",
+    "source_head": "d68f70bc337339d0c45c70f49c225436e4e61c4d",
+    "base_head": "964e0c6",
+    "source_files": [
+      {
+        "path": "host/CONTRACT.md",
+        "local_sha256": "488a3648db8534f91ace1a4fdbb380063d6250cbbcb54abd9ebc7c15be09636f",
+        "reference_sha256": "399cc3884d69901ecd061509f058827de44f67e7d159671a1ebfa451cf02f7f9",
+        "lf_normalized_sha256": "377fd4751d573f390b86f3d71a898ebb3bf70a0ad6ea7e99ec7c424374ef1403"
+      },
+      {
+        "path": "host/REPORT.md",
+        "local_sha256": "8436296e3fe994c72223930c9cc3ada764da22adfc90332ef98daeb47c864a35",
+        "reference_sha256": "abdace791d52137de99d3317ae81c47530423d98b39a5555dbe5fd27281628e0",
+        "lf_normalized_sha256": "b067b34a633bfd5ac308b9749338af0aaa41e81931da1b6503c13f76d2211525"
+      },
+      {
+        "path": "host/actions.h",
+        "local_sha256": "5309d6817b7d7f9627a665407765a1e0244d495054a26f6f6a349bf524c729f6",
+        "reference_sha256": "657a4600c5df0931c740e222f6b0b8be78ff6fa5b2abcb4ef16550e1d31f8e67",
+        "lf_normalized_sha256": "b6ab35fd6ec4b1a42402febe4a6c849f2c3123d4f015f81638ff59d50095fff5"
+      },
+      {
+        "path": "host/allocator_boundary_probe.cpp",
+        "local_sha256": "327ccc26a999a572a55ffd414124692c7cef9910dd94d97d32d9de84e16a41a6",
+        "reference_sha256": "327ccc26a999a572a55ffd414124692c7cef9910dd94d97d32d9de84e16a41a6",
+        "lf_normalized_sha256": "c554241d5e04075c8f653ad2cd82965f02fbe9bcae0441174c7327e0023b0c83"
+      },
+      {
+        "path": "host/build.py",
+        "local_sha256": "001be763320298092cf379bc63a833f538531891303bd5973f728ca53a560c9b",
+        "reference_sha256": "001be763320298092cf379bc63a833f538531891303bd5973f728ca53a560c9b",
+        "lf_normalized_sha256": "5ec140fcb995e97897b59ef58ca98a0fcb12920139789d02cfb5adef054404bc"
+      },
+      {
+        "path": "host/build_v2_probe.py",
+        "local_sha256": "d08e8afac9614efb6572fc061942c2fb6d1d9b23334374bf06510884bbd1d91d",
+        "reference_sha256": "d08e8afac9614efb6572fc061942c2fb6d1d9b23334374bf06510884bbd1d91d",
+        "lf_normalized_sha256": "71e0d3a6ad694271b269c44300b860531ee571816dd5e1a9ba762f4e81cba4fe"
+      },
+      {
+        "path": "host/build_x64.py",
+        "local_sha256": "620a8f22d92cc9148f0cf011539b57850d7629813c0a34032f6e9e21fe17f34d",
+        "reference_sha256": "620a8f22d92cc9148f0cf011539b57850d7629813c0a34032f6e9e21fe17f34d",
+        "lf_normalized_sha256": "e11e0965ea4b6beaed5b2c697c17da64239f66ca7711ea6af633886c46e36c3f"
+      },
+      {
+        "path": "host/check_r2_cli.py",
+        "local_sha256": "14d1d1cd9c448b19722ccd6a593215975540b04a995d11f98698a4d36e389632",
+        "reference_sha256": "14d1d1cd9c448b19722ccd6a593215975540b04a995d11f98698a4d36e389632",
+        "lf_normalized_sha256": "50e82641533b4b4c4bc508e1718afcdad1baffb052f078f456b2c2fcf5233a17"
+      },
+      {
+        "path": "host/check_r2_import.py",
+        "local_sha256": "7874cf5d5760484717666ec2c22635ad5fe9fd116e0a86478159bf128bb03347",
+        "reference_sha256": "7874cf5d5760484717666ec2c22635ad5fe9fd116e0a86478159bf128bb03347",
+        "lf_normalized_sha256": "baaa04a40c5ca66bfe269f639c1a9f2dce7b0897ad12ac6b702d7a0a144a9116"
+      },
+      {
+        "path": "host/check_r2_roundtrip.py",
+        "local_sha256": "e45d625db3aa631e2fffa8c8177e7d3f4f4ea6db63471d02eaf12a4ec4c2475c",
+        "reference_sha256": "e45d625db3aa631e2fffa8c8177e7d3f4f4ea6db63471d02eaf12a4ec4c2475c",
+        "lf_normalized_sha256": "9aa1a98440b899c7f45bd0d9b3c86cf38f2a78c1878026338476f873ef0969c8"
+      },
+      {
+        "path": "host/check_r2_save.py",
+        "local_sha256": "6848e83296bc726fc163e79c0200b9a4d3b07abab4432621a556d2ca9722d7c7",
+        "reference_sha256": "6848e83296bc726fc163e79c0200b9a4d3b07abab4432621a556d2ca9722d7c7",
+        "lf_normalized_sha256": "14bdf80aa20503bc5c6b81cea5e5a34dddd0cebf69db1f00e1bacc966b885be3"
+      },
+      {
+        "path": "host/check_r5_actions.py",
+        "local_sha256": "3b2692f13d4f2458e07a2286db0d5e0f8d11712c241ef287dfbcb4aeb434ee98",
+        "reference_sha256": "3b2692f13d4f2458e07a2286db0d5e0f8d11712c241ef287dfbcb4aeb434ee98",
+        "lf_normalized_sha256": "8bae0ad8502d7ff5d164a2d6f0dfe72244a3221a0b910533cda21b453ea8d8a4"
+      },
+      {
+        "path": "host/check_r5_native.py",
+        "local_sha256": "85502a13d026e52ae3c60069b6408a1de2f8da566ada31f8808978a4187c3c81",
+        "reference_sha256": "85502a13d026e52ae3c60069b6408a1de2f8da566ada31f8808978a4187c3c81",
+        "lf_normalized_sha256": "e71dde105f951463a56c1d5d2a366f34e546673d96fbb59fa01444b7e3bef4c9"
+      },
+      {
+        "path": "host/check_r5_refusals.py",
+        "local_sha256": "5c28004ac4ff3f2951d0478df3f9351a6e87ebe1b7c5fb115e0843be2216e40f",
+        "reference_sha256": "5c28004ac4ff3f2951d0478df3f9351a6e87ebe1b7c5fb115e0843be2216e40f",
+        "lf_normalized_sha256": "c1609e8f7ed962a1b83892e5a6ebcfc89c089ab0ca1c72f0e93b363df062d4c0"
+      },
+      {
+        "path": "host/check_r6_congress.py",
+        "local_sha256": "8b93ea7826d0ec31460398af7328d5602b683a2a85abe62e6c9759094cb4f933",
+        "reference_sha256": "6b13f854856259b2b491590951e5e6069e8d4d3aedd6b3f79570e2c06b8770e4",
+        "lf_normalized_sha256": "2d30def8cf8cd8cca32a4c8857ca50a3c8ccd3f3a02f69f5a5540f394afa5664"
+      },
+      {
+        "path": "host/check_r6_details.py",
+        "local_sha256": "9183355444508fd1b6d88649185d693aacf69f9bdaff45b21c465fb95f554744",
+        "reference_sha256": "673a4a523ed2f76044ae0643e3d11660921d2f2e02f8942268601a2813bbf2b1",
+        "lf_normalized_sha256": "673a4a523ed2f76044ae0643e3d11660921d2f2e02f8942268601a2813bbf2b1"
+      },
+      {
+        "path": "host/check_r6_diplomacy.py",
+        "local_sha256": "b8ce33e234e4e0c08c86066cafb7fc427bbebeb50a5729086eb7642162cd6e45",
+        "reference_sha256": "f47546b601fca0eb3d442cb06980b3d602b0b7ef202772389a6f8b8f7dc807ae",
+        "lf_normalized_sha256": "f47546b601fca0eb3d442cb06980b3d602b0b7ef202772389a6f8b8f7dc807ae"
+      },
+      {
+        "path": "host/check_r6_events.py",
+        "local_sha256": "b68cc1e38dcea389c634006c56811c97be3dfc87fab3b3c1a8a522fbb65abc9a",
+        "reference_sha256": "52d3edec2ba38f8ce1fbf584b404c27812d6c7e60023793ed480ea8f1d48f1a4",
+        "lf_normalized_sha256": "52d3edec2ba38f8ce1fbf584b404c27812d6c7e60023793ed480ea8f1d48f1a4"
+      },
+      {
+        "path": "host/check_r6_missions.py",
+        "local_sha256": "2dc2fd62669c2210563133f4f7244afd2b0c85891b0ee61c05ae9f211ffce7ed",
+        "reference_sha256": "4ade2a8df81559aa61afa0df6e1a2be888f2eaf7f9d8f9e6a1b5d5091d1f216a",
+        "lf_normalized_sha256": "4e3f01736cb81cbd98de2e67077c8ee204f8b2957d17a9131a8b91177659aafc"
+      },
+      {
+        "path": "host/check_v2_state.py",
+        "local_sha256": "401a4a5300669e95ca78034c55e24bb89828c42b245a407e35c44f4e51a3efe2",
+        "reference_sha256": "401a4a5300669e95ca78034c55e24bb89828c42b245a407e35c44f4e51a3efe2",
+        "lf_normalized_sha256": "0723470116c5dbaa564dd81439538f181f1b5d0e4842aa415f873383cf5263f4"
+      },
+      {
+        "path": "host/db_probe.py",
+        "local_sha256": "ee24e8b9ecb1151a8c6e8a5d3bc1dc28824378e29b5f284def2faebcf423e403",
+        "reference_sha256": "ee24e8b9ecb1151a8c6e8a5d3bc1dc28824378e29b5f284def2faebcf423e403",
+        "lf_normalized_sha256": "d1b468a13e5f3b76d0ca5b19b32c5eed564462415ba932b9f053465bcc7f19a5"
+      },
+      {
+        "path": "host/db_read.cpp",
+        "local_sha256": "f76c60211bdd02c5c36380a5c376b4af5877d83390123de90864c404209b38a5",
+        "reference_sha256": "f76c60211bdd02c5c36380a5c376b4af5877d83390123de90864c404209b38a5",
+        "lf_normalized_sha256": "ee2627176274f85a718dce9d86a7aaa16053fb054e26989e10598ce6474f0f89"
+      },
+      {
+        "path": "host/db_x64.cpp",
+        "local_sha256": "8989f1d9bcbde8672809706606810f08575e0895426a1aa574b56268b6c0f85d",
+        "reference_sha256": "8989f1d9bcbde8672809706606810f08575e0895426a1aa574b56268b6c0f85d",
+        "lf_normalized_sha256": "7d4783ae28d4e37422b791cb41bcce79c4a0cd4b42ebc135314b0fe174da3924"
+      },
+      {
+        "path": "host/diagnostics.h",
+        "local_sha256": "6daf78c836ea851c63bb9da174f025621eb858230bacb835ffac0100e3a54be6",
+        "reference_sha256": "6daf78c836ea851c63bb9da174f025621eb858230bacb835ffac0100e3a54be6",
+        "lf_normalized_sha256": "bb5e793d19ca2bb4defd3044166ed991a725b0fe8ea39c21fa7b62463dbd767b"
+      },
+      {
+        "path": "host/diagnostics.md",
+        "local_sha256": "b7aef52f0433affc9a2ad5c8ac0d868112ca6852d59d76510fdb4a5c0b913fae",
+        "reference_sha256": "b7aef52f0433affc9a2ad5c8ac0d868112ca6852d59d76510fdb4a5c0b913fae",
+        "lf_normalized_sha256": "68be0f4f022ecdedae6fea79e1862899f9da51a38e39b3d120af72459dc12eab"
+      },
+      {
+        "path": "host/engine_policy.txt",
+        "local_sha256": "908f172e45ebf325a1304876931e9f241f0b6538f1d5ebf279f5242ccda137c3",
+        "reference_sha256": "908f172e45ebf325a1304876931e9f241f0b6538f1d5ebf279f5242ccda137c3",
+        "lf_normalized_sha256": "a789a61fc1943f51b0c50cdbd4d5e42c4f7548336677147426fbb9d242aa74fc"
+      },
+      {
+        "path": "host/fireworks.cpp",
+        "local_sha256": "f253b28affd20e429b428b0ec8d7f541ba555d49d1e78b8ef40412e8d4cd6939",
+        "reference_sha256": "f253b28affd20e429b428b0ec8d7f541ba555d49d1e78b8ef40412e8d4cd6939",
+        "lf_normalized_sha256": "b4fe016e95e32569f818103e42516b89752d99d930b8513a3d81ccb073c98404"
+      },
+      {
+        "path": "host/fireworks_x64.h",
+        "local_sha256": "2d24e44b0be55510653ec0e879e522b45637ccc590d21334887a4b847a177ae1",
+        "reference_sha256": "2d24e44b0be55510653ec0e879e522b45637ccc590d21334887a4b847a177ae1",
+        "lf_normalized_sha256": "c14e525a8eaf816326dbdf6ff75a1171a584e7416db8d34774d2082df906df50"
+      },
+      {
+        "path": "host/fixtures/big_43.lua",
+        "local_sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+        "reference_sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b",
+        "lf_normalized_sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b"
+      },
+      {
+        "path": "host/fixtures/gen_big_map.py",
+        "local_sha256": "77e90cb525fa50797ce8b2d06d98988a110c7d060632afa667ac10c86734aa97",
+        "reference_sha256": "77e90cb525fa50797ce8b2d06d98988a110c7d060632afa667ac10c86734aa97",
+        "lf_normalized_sha256": "fd2441ea3024ba2b7fbadf50bea8dfb8dac92ebe3b649cd8a73346903708831e"
+      },
+      {
+        "path": "host/fixtures/r4_mods.json",
+        "local_sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+        "reference_sha256": "293fcc9cd36ef2a629346394eb42c66b9995f0fbc987fda2e12eae4c21a352c0",
+        "lf_normalized_sha256": "89f2cd51e73c6aaccc8c29c72533baaeca840e1521c62907790cc3e479f178c8"
+      },
+      {
+        "path": "host/fixtures/tiny_hill_capitals.lua",
+        "local_sha256": "bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af",
+        "reference_sha256": "bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af",
+        "lf_normalized_sha256": "bb4ad4ba427a47a3c145c8896b2ec6f5b7f59e399d97d916d824b871f6d325af"
+      },
+      {
+        "path": "host/fixtures/tiny_map.lua",
+        "local_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "reference_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63",
+        "lf_normalized_sha256": "d157c2848e511c403bc462bd591d9f79157fc2fc29625782bce469c0f641de63"
+      },
+      {
+        "path": "host/fixtures/tiny_observation_resources.lua",
+        "local_sha256": "e04971237ec3daebcba7eb34db724c92f9b8d1379f082b61c6bbee4d164c592b",
+        "reference_sha256": "e04971237ec3daebcba7eb34db724c92f9b8d1379f082b61c6bbee4d164c592b",
+        "lf_normalized_sha256": "e04971237ec3daebcba7eb34db724c92f9b8d1379f082b61c6bbee4d164c592b"
+      },
+      {
+        "path": "host/gen_stubs.py",
+        "local_sha256": "d61f3d9f763ae59eed3c26c700c5fc146e9d9d22146282968b011d16d4e63f91",
+        "reference_sha256": "d61f3d9f763ae59eed3c26c700c5fc146e9d9d22146282968b011d16d4e63f91",
+        "lf_normalized_sha256": "8995acc7068b673b1afb6a76f479f3dbb4ccc5cc5268b8b798de05c7abbb75cf"
+      },
+      {
+        "path": "host/host.cpp",
+        "local_sha256": "45de0b8ce0b8a9e8ad004b87044013d4bd79acd9aaca2b5769aa5b6abeb87bf4",
+        "reference_sha256": "fb1f09b81e75c5a1aae6f829f2f00456daeedb95b9c1bede67e049dd7ad8dd48",
+        "lf_normalized_sha256": "8ac1d0a5c106a336f02f4c4eb962645827730ac60058018e435c427f6f68d6e0"
+      },
+      {
+        "path": "host/host.def",
+        "local_sha256": "9ff1ce187649c829746b2e91ba1e9e943524f87118f49e41f1ab347d723791ab",
+        "reference_sha256": "9ff1ce187649c829746b2e91ba1e9e943524f87118f49e41f1ab347d723791ab",
+        "lf_normalized_sha256": "6d9de9e6e92b0da9c9ebf2144a372a4d99796cbccf9fe3f3215daa5412bdeaa5"
+      },
+      {
+        "path": "host/host.manifest",
+        "local_sha256": "613231627a190ec88f9a8adb92c97ebb3a7b92aab1c4e146ab16d99693bafcdf",
+        "reference_sha256": "613231627a190ec88f9a8adb92c97ebb3a7b92aab1c4e146ab16d99693bafcdf",
+        "lf_normalized_sha256": "725911d7b733e8189853dc84e491e2f7f4b8e0b4d9e6a80ed388920fc76ac418"
+      },
+      {
+        "path": "host/localization_probe.cpp",
+        "local_sha256": "7c5364416e13bb2464284e745330e425ea9caf402c08effb42888734277253c7",
+        "reference_sha256": "7c5364416e13bb2464284e745330e425ea9caf402c08effb42888734277253c7",
+        "lf_normalized_sha256": "94fc34ad29981c55ca929ed7798ae9a61ee6f8c3de0df3938d5ab5f1dfa95339"
+      },
+      {
+        "path": "host/lua_boundary_probe.cpp",
+        "local_sha256": "4780ab2cedf38b93a9d31a325725418b668c5b1009f5ead41772fb0c481432fc",
+        "reference_sha256": "4780ab2cedf38b93a9d31a325725418b668c5b1009f5ead41772fb0c481432fc",
+        "lf_normalized_sha256": "198a82d5ed02daeda3ad001d9e6ead2e85e18dbe1000db6594211f4dda23f055"
+      },
+      {
+        "path": "host/mod_registry.h",
+        "local_sha256": "d3dd92ae3afc7913d15b59b71eb01c91da38cde44072f8761da9d9cc36d5a009",
+        "reference_sha256": "d3dd92ae3afc7913d15b59b71eb01c91da38cde44072f8761da9d9cc36d5a009",
+        "lf_normalized_sha256": "a784111fb29277629c8f3d4f661d17dadcc7deb9168d0bd11ecb9c5b7925f009"
+      },
+      {
+        "path": "host/observation.h",
+        "local_sha256": "eceeea220f02d82c16b0062d061d9b193af9f478f6d73439ce41a6f8d5ae11ec",
+        "reference_sha256": "fd10b237710059cc4b0c21491167baf115f8b67e788043967ea1d9f6f9c3a228",
+        "lf_normalized_sha256": "540149fb4bed5b8907650cd72c7dd701c0e93576ceca5109d269720901703ccb"
+      },
+      {
+        "path": "host/observation_choices.h",
+        "local_sha256": "91474ab6f8967894c99f117e1ef95a2b61113d0b419757acc2d0f0d37a102868",
+        "reference_sha256": "835007714d5819b7c8c529e69de009f00dd9adde1888ee630384ee553c22e3fd",
+        "lf_normalized_sha256": "4552bcebb8a64381fe7a885c5ea8ae73ff6f955320d47f3c542bcd83e9bc5b9e"
+      },
+      {
+        "path": "host/observation_congress.h",
+        "local_sha256": "95588337a1ca384832e0ebd7b5e802ac59b260f3ef1df8439c4e9c25eb352a7d",
+        "reference_sha256": "0c7e8122368a12359eea9a3ac28914bde36c128bfd000734e78eefed718b0400",
+        "lf_normalized_sha256": "0c7e8122368a12359eea9a3ac28914bde36c128bfd000734e78eefed718b0400"
+      },
+      {
+        "path": "host/observation_details.h",
+        "local_sha256": "eb9d7162aa5d443c56dea8e526caea77cb29dd7481ab750df2300a85fad2fcbc",
+        "reference_sha256": "eb9d7162aa5d443c56dea8e526caea77cb29dd7481ab750df2300a85fad2fcbc",
+        "lf_normalized_sha256": "ff0412982664353270430b78d61ebbfb22905235ce0b79ffd21183363c1d5254"
+      },
+      {
+        "path": "host/observation_events.h",
+        "local_sha256": "53c4e96be821c68facdde9c7cff451c8cec8bbefc399897ed7f5d3b770de4bab",
+        "reference_sha256": "7fd3a029de7ede5d393bc0d7e00cd9b43e4873e3a84c80c9625d7ba1b6415b73",
+        "lf_normalized_sha256": "7fd3a029de7ede5d393bc0d7e00cd9b43e4873e3a84c80c9625d7ba1b6415b73"
+      },
+      {
+        "path": "host/r1_closed_data.cpp",
+        "local_sha256": "763590f165165319474ed96457875aa1ba76bb6748c175e4615068b944c5ad2f",
+        "reference_sha256": "763590f165165319474ed96457875aa1ba76bb6748c175e4615068b944c5ad2f",
+        "lf_normalized_sha256": "3eb8cb36d9f6dd5d3b187039fcd75940106287a47aa453f85e84694abfd63549"
+      },
+      {
+        "path": "host/r1_journal.cpp",
+        "local_sha256": "b0fe1264922de16f4a1cdc390b8533f53eee1ad757ddae6350d2fc735664c4ba",
+        "reference_sha256": "b0fe1264922de16f4a1cdc390b8533f53eee1ad757ddae6350d2fc735664c4ba",
+        "lf_normalized_sha256": "faf75a2bdaaff7d69e3e436871b30df2ef25847bd963295c781ca17dc6fc5b1a"
+      },
+      {
+        "path": "host/r1_journal.h",
+        "local_sha256": "253fa7c881a64fb96e22c21890b14d5f3860a64950349c8d549adc17b563cd54",
+        "reference_sha256": "253fa7c881a64fb96e22c21890b14d5f3860a64950349c8d549adc17b563cd54",
+        "lf_normalized_sha256": "9821cdc56efea4dff23d5797bf13a7f323408d28beed0a37f5676db89f505aad"
+      },
+      {
+        "path": "host/r1_stubs.py",
+        "local_sha256": "19d53928824c352cf9c335f296d4a091291fc163dd55bc9a2de8ca62ded5ca27",
+        "reference_sha256": "19d53928824c352cf9c335f296d4a091291fc163dd55bc9a2de8ca62ded5ca27",
+        "lf_normalized_sha256": "b731badbf795f88ad1f208fe49f97da81a14d0cbbbc3630d753e5144761a1c17"
+      },
+      {
+        "path": "host/r1_varargs.cpp",
+        "local_sha256": "cffc8b0b3338afa64b18b732f716c498c524473282c31a37812201e18b6cef95",
+        "reference_sha256": "cffc8b0b3338afa64b18b732f716c498c524473282c31a37812201e18b6cef95",
+        "lf_normalized_sha256": "5fc486f66fe84074180bcb2db7c884dc7b9b379fac7b72f8d4ffe91b608a4ccd"
+      },
+      {
+        "path": "host/r2_file.h",
+        "local_sha256": "7cba9a9e9d33d96411515c2e7aa5f8d6630442570e8e54625e793987d8165a8f",
+        "reference_sha256": "7cba9a9e9d33d96411515c2e7aa5f8d6630442570e8e54625e793987d8165a8f",
+        "lf_normalized_sha256": "7fd17a70a4fda9906b246414c0ae2f9e2cf85c3e78be5a55e57178e80d2893b5"
+      },
+      {
+        "path": "host/r2_stream.h",
+        "local_sha256": "3a5781b03c67692652b9a589dd3356c72fde3875739698aea44b5119bd509cb1",
+        "reference_sha256": "3a5781b03c67692652b9a589dd3356c72fde3875739698aea44b5119bd509cb1",
+        "lf_normalized_sha256": "b0f392d96d9d63ab3478e78daf00787ec24cd8d516abe529bc218b68ca187258"
+      },
+      {
+        "path": "host/r5_getter_probe.h",
+        "local_sha256": "3234b4963947a088745b1228626bcfb398e0569149ff30364379240e88400df1",
+        "reference_sha256": "3234b4963947a088745b1228626bcfb398e0569149ff30364379240e88400df1",
+        "lf_normalized_sha256": "dc39e33b86798bb07959dbabe848e570c8864a6b711919571910fb60149e7f1f"
+      },
+      {
+        "path": "host/r5_rules_probe.h",
+        "local_sha256": "cecd2e97c1243794ec87db62b830f4648ff7a28798e69f864a99cc760b3b9f36",
+        "reference_sha256": "cecd2e97c1243794ec87db62b830f4648ff7a28798e69f864a99cc760b3b9f36",
+        "lf_normalized_sha256": "a74df515d6fee603a214473915c81e2d5799c277a1baaeea97ebf0e70875d528"
+      },
+      {
+        "path": "host/r6_details_probe.h",
+        "local_sha256": "15b50fc1bc4c15b9f57561a6f4e9470ef1b077c5b51d1ce1c1e9e40d345091ab",
+        "reference_sha256": "c0c6727b4c7e3be924ebd6f9951cf730a4575e587dd73fab6a5bb14a24f4dc50",
+        "lf_normalized_sha256": "c0c6727b4c7e3be924ebd6f9951cf730a4575e587dd73fab6a5bb14a24f4dc50"
+      },
+      {
+        "path": "host/save.cpp",
+        "local_sha256": "f83fccae70f974d6bcc8c7117dd09e4442827bf152a860805467dac56afec609",
+        "reference_sha256": "f83fccae70f974d6bcc8c7117dd09e4442827bf152a860805467dac56afec609",
+        "lf_normalized_sha256": "cc575250bf6cd34a7c7fee014a62ece116d630d7f66328291375bdf49464da2c"
+      },
+      {
+        "path": "host/save_format.md",
+        "local_sha256": "0ed62de503b19e086cd4e733ec31a783621180f6bbcf989f8c2106ab81b8dddf",
+        "reference_sha256": "995842f6c814ee7040abc9d4fbd45ce915c3f78e5987fad5b37b4bd0ea20d891",
+        "lf_normalized_sha256": "0f2fae8bd355606af69a238d7397ada34524ed155039df509c1d9cff0543e22d"
+      },
+      {
+        "path": "host/save_trace.py",
+        "local_sha256": "0fcb574d73d78be5a7ce23ba107ce4454b38188b94eed11aab408af7ae11ccef",
+        "reference_sha256": "0fcb574d73d78be5a7ce23ba107ce4454b38188b94eed11aab408af7ae11ccef",
+        "lf_normalized_sha256": "0acfbf7ec8b6972237825369ef23c51147657ee989d24238a77ef925e86ed005"
+      },
+      {
+        "path": "host/save_v1.h",
+        "local_sha256": "097f00ccf7945e96eb60aa80c3d0c7c119c1fe7f5685ee12596b346f2b5e1cca",
+        "reference_sha256": "097f00ccf7945e96eb60aa80c3d0c7c119c1fe7f5685ee12596b346f2b5e1cca",
+        "lf_normalized_sha256": "95333a329d90eb12846d37a7d0f8b092a4f3df7978c9a2483f87875150abc2cd"
+      },
+      {
+        "path": "host/session.h",
+        "local_sha256": "b39c8a9722400f161f3483330e3ff3b357bd83b9c6910827884b6692fe685eab",
+        "reference_sha256": "e2ae4affc71a79ae6a99672f2ce521c99beaabde5aa09ffb38d08efc19babdf9",
+        "lf_normalized_sha256": "5b8a2d1704639a255a43b45b42ae280bfa777ee581ad80e6c702259c344ffefe"
+      },
+      {
+        "path": "host/test_db_probe.py",
+        "local_sha256": "95eaea3fbc357eb0fd2f8053dedda62073095429dfa80220bed4154c17d7c3b4",
+        "reference_sha256": "95eaea3fbc357eb0fd2f8053dedda62073095429dfa80220bed4154c17d7c3b4",
+        "lf_normalized_sha256": "b329ff38457b27afcee6a5ddcac6a1ec47f3651a6eca747acd28f9c0014454ea"
+      },
+      {
+        "path": "host/test_mod_registry.cpp",
+        "local_sha256": "6d606af8d0009f4bd1f12103dd94ce86ec4205397a7fa0c6e6120854ab111235",
+        "reference_sha256": "6d606af8d0009f4bd1f12103dd94ce86ec4205397a7fa0c6e6120854ab111235",
+        "lf_normalized_sha256": "b25992e446ae3d8e2ff3b41bc37fa01dac2a4142d6cef6860c0967758f740b6d"
+      },
+      {
+        "path": "host/test_mod_registry.py",
+        "local_sha256": "50e18630ac05587884fe7f020e1922ebb8adc1e842b04e3594a3223d022f650d",
+        "reference_sha256": "50e18630ac05587884fe7f020e1922ebb8adc1e842b04e3594a3223d022f650d",
+        "lf_normalized_sha256": "90788ace8ffce4f45632b17792199eedb7b4097a24a8db72f8103ce10f932043"
+      },
+      {
+        "path": "host/test_r1.py",
+        "local_sha256": "f0a63fc50fa1ed516994aebbb14c6a348c4ea5d54fe531b0cc4968e40e068236",
+        "reference_sha256": "f0a63fc50fa1ed516994aebbb14c6a348c4ea5d54fe531b0cc4968e40e068236",
+        "lf_normalized_sha256": "df71978f48236514ffaa8eced01d109a98e2c7deb41d7acadf5aa1a44e3b3124"
+      },
+      {
+        "path": "host/test_vp_state_audit.py",
+        "local_sha256": "fc54be9cf73bd950eb201c18421f02320774c90d0ba509492754ca1f43f769b2",
+        "reference_sha256": "fc54be9cf73bd950eb201c18421f02320774c90d0ba509492754ca1f43f769b2",
+        "lf_normalized_sha256": "9af631933c9ee1bd8b839b9fc6ab201df55ef5b127f0eaacbd5c7650c25ebffb"
+      },
+      {
+        "path": "host/v2_probe.h",
+        "local_sha256": "6cf6374655968739d709e0b7ca1bb12d2dd448b1d29d92f11908f369fb438d0d",
+        "reference_sha256": "6cf6374655968739d709e0b7ca1bb12d2dd448b1d29d92f11908f369fb438d0d",
+        "lf_normalized_sha256": "8da93100849fb2dbe6f98c54b58f309194e9d87757b67639e041609974120593"
+      },
+      {
+        "path": "host/vp_plot_init.patch",
+        "local_sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "reference_sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+        "lf_normalized_sha256": "d2b344d79a2ca0627d8e5767b9b4aeb3e6d85ef6b0f0bc27bfc93c164139cf2c"
+      },
+      {
+        "path": "host/vp_state_audit.py",
+        "local_sha256": "ae47d65f38ef61d6783a35fcbbfd41fa9f63878321509bb971f263d4723f5652",
+        "reference_sha256": "ae47d65f38ef61d6783a35fcbbfd41fa9f63878321509bb971f263d4723f5652",
+        "lf_normalized_sha256": "ced0aa13c10b6853619d2ae8a91f37ecb593172710ba4ced5aa6f0574a6c3f48"
+      },
+      {
+        "path": "host/vp_state_build.py",
+        "local_sha256": "4a81326bda61d44c5c22372a5a2f7883e9d2ec42d26bd148c9783838ec9489c6",
+        "reference_sha256": "4a81326bda61d44c5c22372a5a2f7883e9d2ec42d26bd148c9783838ec9489c6",
+        "lf_normalized_sha256": "363fa884d4ca24c276f4d5f1ddfda3b55a3ee2be82f7809f773f9859bfadefb3"
+      },
+      {
+        "path": "host/vp_state_init.patch",
+        "local_sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "reference_sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+        "lf_normalized_sha256": "a06c5cc5c5959d6d196ea2861a2b2ff6c3a3cfc9a0d6e401ef7946ad8e0799c8"
+      },
+      {
+        "path": "host/vp_state_regression.py",
+        "local_sha256": "af8d8ab94e1031c5c3ab70ff4b822d6f22cf2cb8afdbc793831c79fd6e13c83f",
+        "reference_sha256": "af8d8ab94e1031c5c3ab70ff4b822d6f22cf2cb8afdbc793831c79fd6e13c83f",
+        "lf_normalized_sha256": "51f2d755c13ca686f24efabb9ddd05f350b07ddc481aa172efd1fbbf79ff21de"
+      },
+      {
+        "path": "host/vp_team_flags.patch",
+        "local_sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "reference_sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+        "lf_normalized_sha256": "825110a4b39ff82de933ecb850b7e7dbeca8e059e38fe5af69d44641cf7b0364"
+      },
+      {
+        "path": "host/vp_trace.patch",
+        "local_sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "reference_sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+        "lf_normalized_sha256": "10107a25cd3a44e7a0714b9814ae7079554d2638841816718e8cdaf6851c6329"
+      },
+      {
+        "path": "host/vp_trait_yield_flags.patch",
+        "local_sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "reference_sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+        "lf_normalized_sha256": "fa8ae0c4f48c87c55affba46f653135c17fa24df3f40ecef9629e95007c48ec4"
+      },
+      {
+        "path": "host/vp_x64.patch",
+        "local_sha256": "3b8bd73b3510c5a59335654beae06b0f66229a1a0e30334c5db8c3b7bb92b8a6",
+        "reference_sha256": "3b8bd73b3510c5a59335654beae06b0f66229a1a0e30334c5db8c3b7bb92b8a6",
+        "lf_normalized_sha256": "cbc95f0f5bb3cfd51e0d2e15df152851f6a36d3d1c7b1bb15871103a6f44401d"
+      },
+      {
+        "path": "host/vp_x64_localization.patch",
+        "local_sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "reference_sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+        "lf_normalized_sha256": "79831ad1b9abdb32bcdfaa5f670dba511d7a66e7fd33dca57fe2ac190f6dbe32"
+      },
+      {
+        "path": "host/vp_x64_save_counts.patch",
+        "local_sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "reference_sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+        "lf_normalized_sha256": "41f95a4762706d993ecd970480d837df64433df1477a5656b6ef3c4c10c3c7dc"
+      },
+      {
+        "path": "host/x64_probe.py",
+        "local_sha256": "3806055c278b7da84cbaa3d32c5339471a12f23fda1639ec5ffdfc1206a3b054",
+        "reference_sha256": "3806055c278b7da84cbaa3d32c5339471a12f23fda1639ec5ffdfc1206a3b054",
+        "lf_normalized_sha256": "57830e2393ceb792dbab35f571c4db91edb3cf510074f0c903d58c892aec6dc2"
+      },
+      {
+        "path": "runtime/.gitignore",
+        "local_sha256": "c6ea3ba2f345211798a4591983734374702ddef62a27ebf3d592e35430a08afa",
+        "reference_sha256": "c6ea3ba2f345211798a4591983734374702ddef62a27ebf3d592e35430a08afa",
+        "lf_normalized_sha256": "cbd80b9d3603d99e253c8a038079987c756fa0d9ca921a7f884b73ae25d437c4"
+      },
+      {
+        "path": "runtime/Cargo.lock",
+        "local_sha256": "58fe4e0a7c2400a072e5fc38207a60115c131a6a3a20253ec02e4e4e774a6c12",
+        "reference_sha256": "58fe4e0a7c2400a072e5fc38207a60115c131a6a3a20253ec02e4e4e774a6c12",
+        "lf_normalized_sha256": "9c252e65f87c9ad0f25c8132ffc5c0218c181284b18b6b29b9766d949cbfd62b"
+      },
+      {
+        "path": "runtime/Cargo.toml",
+        "local_sha256": "c076bdd8fedbc6765f0fd410ce5242dee0feb4b1035a7e19529d4cbeb24f301f",
+        "reference_sha256": "c076bdd8fedbc6765f0fd410ce5242dee0feb4b1035a7e19529d4cbeb24f301f",
+        "lf_normalized_sha256": "800b6df1b3c997383a8b1932bfd9c18d29528d2a800b080a41b3f27f844a9090"
+      },
+      {
+        "path": "runtime/README.md",
+        "local_sha256": "8708aeb841041741b9a4ac4ccb359182ab684a0306a4a4eb740bf2676ce68efc",
+        "reference_sha256": "8ccd93f78aa25d5ae2be2be3aa96f44bc57945233392765506f0869e29ccf842",
+        "lf_normalized_sha256": "b8e2e6f8a329cc17b6d043bee0ac5b10d1516f0ee6d6f79194c5112b1fa51d4d"
+      },
+      {
+        "path": "runtime/src/main.rs",
+        "local_sha256": "ec654f9597f7c0da858ab6f9294144e75d36f73e5102d99456907eb29b02e130",
+        "reference_sha256": "b4c18cb539e86c8ed0453302eff7b00fbfb663da5c5c7481a832da90e9021be2",
+        "lf_normalized_sha256": "3f7bcab5a2c13c0a87639f993f2da472ccca157806df8d3a23795cd48e5a8cc8"
+      },
+      {
+        "path": "runtime/src/observation.rs",
+        "local_sha256": "5e25204203e54de92052526fc550321c03274a863d6f906fbb586e01cf03339a",
+        "reference_sha256": "edce1fa9b12320e66f54d73f4352dc027a7a9f2df9e3d12dff52b81be964aa17",
+        "lf_normalized_sha256": "291502158d11fc6407ab928eacf309a7e51ae1090d31bdd230dd66215ae0ceda"
+      },
+      {
+        "path": "runtime/tests/fake_host.py",
+        "local_sha256": "6e1b3fc6befd78765f3a165a4d048f306b502f37bf5df721e683ef53e25eb8c8",
+        "reference_sha256": "6e1b3fc6befd78765f3a165a4d048f306b502f37bf5df721e683ef53e25eb8c8",
+        "lf_normalized_sha256": "53dd35cf81fae1806323c89c33b032e4e3c145f906f628d7d8cb9a1edbadaa5d"
+      },
+      {
+        "path": "runtime/tests/test_action_observation.py",
+        "local_sha256": "99a0563c68b12c1aa5f0a7d76317b4177966b39c4ff06eff92b4930d9ee43d49",
+        "reference_sha256": "99a0563c68b12c1aa5f0a7d76317b4177966b39c4ff06eff92b4930d9ee43d49",
+        "lf_normalized_sha256": "042ac9d7cd52d284b82e677886cd89900eae24ebd70edb8a2c994e56ec26a02a"
+      },
+      {
+        "path": "runtime/tests/test_congress_observation.py",
+        "local_sha256": "6d07ed562e639138f5a246885b393787a94a938d98608bcf87b6e2a3e3f73dcb",
+        "reference_sha256": "4b9402adc9d55bbb61716001bc21f738d7724723f556436f16ca3332b3cf1fd4",
+        "lf_normalized_sha256": "4b9402adc9d55bbb61716001bc21f738d7724723f556436f16ca3332b3cf1fd4"
+      },
+      {
+        "path": "runtime/tests/test_diplomacy_observation.py",
+        "local_sha256": "fdf1610fe4948cd624d99e778c1619122002b440c5732b1b4375a9686381f636",
+        "reference_sha256": "512161bb5809834fabc1ec0000052a1154c560ff7397df481f2333c2452c7c77",
+        "lf_normalized_sha256": "512161bb5809834fabc1ec0000052a1154c560ff7397df481f2333c2452c7c77"
+      },
+      {
+        "path": "runtime/tests/test_display_observation.py",
+        "local_sha256": "c9118479498a573f2167d593159096a18cb2cc866f0e3d383dd7dec3a35b9aef",
+        "reference_sha256": "c9118479498a573f2167d593159096a18cb2cc866f0e3d383dd7dec3a35b9aef",
+        "lf_normalized_sha256": "e53777e596314529845a3a6068d6448a75c9868b36aeb88393bc8b0e5dde17c8"
+      },
+      {
+        "path": "runtime/tests/test_event_observation.py",
+        "local_sha256": "904d5ab6573ca416c14f7da628378b2eea485a44ab644f0dd219c4c5b4a7b6d1",
+        "reference_sha256": "80470cd1a498880a56f8e18cc46bc3421b296f66e7bace40ac6c43abceaaf733",
+        "lf_normalized_sha256": "80470cd1a498880a56f8e18cc46bc3421b296f66e7bace40ac6c43abceaaf733"
+      },
+      {
+        "path": "runtime/tests/test_interactive.py",
+        "local_sha256": "c8be6410aa9821d9d3bdc5e4dadd07dced3a2c11ee9e446d775791be20a8c1a8",
+        "reference_sha256": "c8be6410aa9821d9d3bdc5e4dadd07dced3a2c11ee9e446d775791be20a8c1a8",
+        "lf_normalized_sha256": "56cc9b388783f442e09e963ac736e81373ed076885de59d38c3e527cccc48e04"
+      },
+      {
+        "path": "runtime/tests/test_loaded_observation.py",
+        "local_sha256": "8b159c9bbe105c969fb9d87b4dbe1eb8d9403771614717add67d330584061984",
+        "reference_sha256": "8b159c9bbe105c969fb9d87b4dbe1eb8d9403771614717add67d330584061984",
+        "lf_normalized_sha256": "83005c292ccb2c7f8e5e2a9b86b5df4603c73fec2b751d0d4f6c5356a7460fb4"
+      },
+      {
+        "path": "runtime/tests/test_observation.py",
+        "local_sha256": "160e9c28bab982815f36cc32201bf3a780de4b8967807c25432154e806311072",
+        "reference_sha256": "160e9c28bab982815f36cc32201bf3a780de4b8967807c25432154e806311072",
+        "lf_normalized_sha256": "fcdc130e0129986de47b6e1e454cac1e66c5b5857f85e50da9da49da55e0f804"
+      },
+      {
+        "path": "runtime/tests/test_observation_v2.py",
+        "local_sha256": "66299a0fcecd4ce016814201e7a279d251b726bb49e712312485370f770a2cb9",
+        "reference_sha256": "66299a0fcecd4ce016814201e7a279d251b726bb49e712312485370f770a2cb9",
+        "lf_normalized_sha256": "309daf557d20d964215e05fd481c86886221a3dfd0782af943b0033be41564f3"
+      },
+      {
+        "path": "runtime/tests/test_session.py",
+        "local_sha256": "3b2ed852c2ea883e70d485874a2b279399fe52e029689f189403ac753f38ea72",
+        "reference_sha256": "3b2ed852c2ea883e70d485874a2b279399fe52e029689f189403ac753f38ea72",
+        "lf_normalized_sha256": "2ec03b2df73ebb45ccd49f329f69ca3a293dec8884cf3e9aafe2c1cab11fdb0f"
+      },
+      {
+        "path": "runtime/tests/test_state_guard.py",
+        "local_sha256": "0deeef3e7043023667205cb7edcf919993291e7b228ba32e8e06c862d80875e3",
+        "reference_sha256": "0deeef3e7043023667205cb7edcf919993291e7b228ba32e8e06c862d80875e3",
+        "lf_normalized_sha256": "e54781bcc3a59edec2510d6b325f22a34355ffd7bfeb2148e76e280ea2c429a1"
+      },
+      {
+        "path": "toolchain/clang.cpp",
+        "local_sha256": "e9a78aedde8f38d28a7b9a796d5e0fc9c768208d85a57eec7d629731ba66a391",
+        "reference_sha256": "e9a78aedde8f38d28a7b9a796d5e0fc9c768208d85a57eec7d629731ba66a391",
+        "lf_normalized_sha256": "101045204d0403c9b096bc96cd3f8ffbcccf1021845331a37cab9ad53f47d89a"
+      },
+      {
+        "path": "toolchain/setup.py",
+        "local_sha256": "315ccdaa167a7316dfc1ad752995bff2a8d7a0d001061f4e279f11b4ed881d47",
+        "reference_sha256": "315ccdaa167a7316dfc1ad752995bff2a8d7a0d001061f4e279f11b4ed881d47",
+        "lf_normalized_sha256": "f25e28fd02721daa44672104ceb856c5d8ff5c8af8733fd8b5f1869e5ea70ddb"
+      },
+      {
+        "path": "toolchain/test_varargs.py",
+        "local_sha256": "ebf83f4a8d6c3661956d79fce5ff0142d85f15fe1525bbcffd1624773ed7aff2",
+        "reference_sha256": "ebf83f4a8d6c3661956d79fce5ff0142d85f15fe1525bbcffd1624773ed7aff2",
+        "lf_normalized_sha256": "18033cf544d5692a4bf9b59fea8c90304920d0125b63541f0a1491d212164aaa"
+      },
+      {
+        "path": "toolchain/test_varargs_format.cpp",
+        "local_sha256": "3b129a92d35f1f067a67776df733cd7f33e0dc9118c49ef6d314e3f761bab0f9",
+        "reference_sha256": "3b129a92d35f1f067a67776df733cd7f33e0dc9118c49ef6d314e3f761bab0f9",
+        "lf_normalized_sha256": "ad027c3ee3ab0b210e8360e503e3e7d52c08d499196d29e72a443b2733887873"
+      },
+      {
+        "path": "toolchain/test_varargs_sprintf.cpp",
+        "local_sha256": "e623fc591c39578d85ec0093c6b126f7c800ed541e45b98e5c098b8eb826b1fc",
+        "reference_sha256": "e623fc591c39578d85ec0093c6b126f7c800ed541e45b98e5c098b8eb826b1fc",
+        "lf_normalized_sha256": "b87366d88e3d870a93b934d902f7011ae6cc7c2f816d83b7bfd14fae0ddafab1"
+      }
+    ],
+    "copies": [
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\civ5host64.exe",
+          "size": 941056,
+          "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\civ5host64.exe",
+          "size": 941056,
+          "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "size": 17257984,
+          "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+          "size": 17257984,
+          "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\r1_lua.dll",
+          "size": 126464,
+          "sha256": "d943c9456191d6c4d76dc961a148b6c7cb20774698b5d517f498b6c042103cae"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\r1_lua.dll",
+          "size": 126464,
+          "sha256": "d943c9456191d6c4d76dc961a148b6c7cb20774698b5d517f498b6c042103cae"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\r1_sqlite.dll",
+          "size": 477184,
+          "sha256": "2843b493a5d99ecbdccccb1ae2d18db668b39b1f17c802f445809702316c9c0d"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\r1_sqlite.dll",
+          "size": 477184,
+          "sha256": "2843b493a5d99ecbdccccb1ae2d18db668b39b1f17c802f445809702316c9c0d"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\zlib1.dll",
+          "size": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\zlib1.dll",
+          "size": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\out\\x64\\build.json",
+          "size": 89359,
+          "sha256": "2d49606acc09035c97f21fecd29aba1557a3a1b1417288fc769f53448a09540a"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\build.json",
+          "size": 89359,
+          "sha256": "2d49606acc09035c97f21fecd29aba1557a3a1b1417288fc769f53448a09540a"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
+          "size": 27446723,
+          "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\target\\debug\\civ5-runtime.exe",
+          "size": 27446723,
+          "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\modded.db",
+          "size": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\modded.db",
+          "size": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\localization.db",
+          "size": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\localization.db",
+          "size": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\stand\\runs\\20261007-162151-load-1\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+          "size": 214960,
+          "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d"
+        },
+        "destination": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\austria.Civ5Save",
+          "size": 214960,
+          "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d"
+        }
+      }
+    ],
+    "b3_profile_alias": "host/out/x64-final-trace: identical executables and DLLs",
+    "downloads": [],
+    "setup_attempts": [
+      "Initial raw-byte source check stopped on host/CONTRACT.md line endings before copying; normalized comparison verified all files."
+    ],
+    "pe_architectures": [
+      {
+        "path": "host/out/x64/civ5host64.exe",
+        "machine": "AMD64 (0x8664)"
+      },
+      {
+        "path": "host/out/x64/CvGameCore_Expansion2.dll",
+        "machine": "AMD64 (0x8664)"
+      },
+      {
+        "path": "host/out/x64/r1_lua.dll",
+        "machine": "AMD64 (0x8664)"
+      },
+      {
+        "path": "host/out/x64/r1_sqlite.dll",
+        "machine": "AMD64 (0x8664)"
+      },
+      {
+        "path": "host/out/x64/zlib1.dll",
+        "machine": "AMD64 (0x8664)"
+      },
+      {
+        "path": "runtime/target/debug/civ5-runtime.exe",
+        "machine": "AMD64 (0x8664)"
+      }
+    ]
+  },
+  "loaded": {
+    "byte_identical_journals": true,
+    "fresh_host_processes": true,
+    "acceptance_30_turns": true,
+    "episodes": [
+      {
+        "directory": "stand/bench/b5-loaded-long-1",
+        "result": {
+          "acceptance_30_turns": true,
+          "agent_commands_dispatched": 176,
+          "agent_decisions": 176,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "bfe96674b56e1f37fd028bd08b2e9688f659b349ccd7ee827d7da900934aeac4",
+          "last_observed_turn": 30,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 25704,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 30,
+          "version": 2
+        },
+        "journal": {
+          "path": "stand/bench/b5-loaded-long-1/steps.jsonl",
+          "size": 140711,
+          "sha256": "bfe96674b56e1f37fd028bd08b2e9688f659b349ccd7ee827d7da900934aeac4"
+        },
+        "environment": {
+          "downloads": [],
+          "git": {
+            "dirty": false,
+            "head": "73ded0be4bc57f93ffc47ee4c94d280ad78ae929"
+          },
+          "inputs": {
+            "agent": {
+              "mtime_utc": "2026-10-09T17:24:48.102041+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\agent.py",
+              "sha256": "41a7f7158394dc1b13223fb9e1b72fc4e2c448c74b81c76db836b360ba922521",
+              "size": 18762
+            },
+            "controller": {
+              "mtime_utc": "2026-10-09T17:22:56.132726+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\run_episode.py",
+              "sha256": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+              "size": 26986
+            },
+            "db": {
+              "mtime_utc": "2026-10-09T17:26:10.100356+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720
+            },
+            "dll": {
+              "mtime_utc": "2026-10-09T17:26:09.703771+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+              "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+              "size": 17257984
+            },
+            "fixture": {
+              "mtime_utc": "2026-10-09T17:26:10.227285+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\austria.Civ5Save",
+              "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+              "size": 214960
+            },
+            "host": {
+              "mtime_utc": "2026-10-09T17:26:09.666317+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\civ5host64.exe",
+              "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f",
+              "size": 941056
+            },
+            "localization": {
+              "mtime_utc": "2026-10-09T17:26:10.131364+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368
+            },
+            "observation_source": {
+              "mtime_utc": "2026-10-09T17:22:56.117568+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\observation.rs",
+              "sha256": "5e25204203e54de92052526fc550321c03274a863d6f906fbb586e01cf03339a",
+              "size": 35193
+            },
+            "runtime_source": {
+              "mtime_utc": "2026-10-09T17:22:56.116563+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\main.rs",
+              "sha256": "ec654f9597f7c0da858ab6f9294144e75d36f73e5102d99456907eb29b02e130",
+              "size": 116731
+            },
+            "rust": {
+              "mtime_utc": "2026-10-09T17:26:09.827809+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\target\\debug\\civ5-runtime.exe",
+              "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76",
+              "size": 27446723
+            }
+          },
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation": "player_v1",
+          "observation_version": 2,
+          "observe_players": [
+            0,
+            1
+          ],
+          "player": 0,
+          "protocol": "runtime-interactive-v1",
+          "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+          "seed": 12345,
+          "version": 2
+        },
+        "initial_turn": 0,
+        "last_observation": {
+          "path": "stand/bench/b5-loaded-long-1/sessions/episode-interactive-1/obs_step_176_p0.json",
+          "size": 55856,
+          "sha256": "b735c4d0883057d91f0dfc9571493c9e92b6c695cf8f3e70b9ca876cb8e9ebd1"
+        },
+        "promotions": [
+          {
+            "step": 78,
+            "turn": 14,
+            "unit": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 97,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 1,
+              "promotion_ready": true,
+              "promotions": [
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "legal": [
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_TRAILBLAZER_1"
+            ],
+            "previous_agent_response": {
+              "command": null,
+              "reason": "end_turn blocking_type=9"
+            },
+            "unit_after": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 87,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 2,
+              "promotion_ready": false,
+              "promotions": [
+                "PROMOTION_SURVIVALISM_1",
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "command": {
+              "type": "promotion",
+              "unit": 1003,
+              "params": {
+                "promotion": "PROMOTION_SURVIVALISM_1"
+              }
+            },
+            "host_result": {
+              "error": null,
+              "id": 78,
+              "status": "ok"
+            },
+            "observation": {
+              "path": "stand/bench/b5-loaded-long-1/sessions/episode-interactive-1/obs_step_77_p0.json",
+              "size": 53788,
+              "sha256": "3db75de104796d95c019416c20b8af9a559f940bd630b2ee84574e5b1e8fb7e3"
+            }
+          }
+        ],
+        "refusals": [],
+        "unchanged_decisions_at_identical_observation": 175,
+        "changed_decisions": 1,
+        "initial_observation_sha256": "bff81f3b6f6fb21c983dab895338fa1cfac3c38f62c51140c4a09fe9304e9877"
+      },
+      {
+        "directory": "stand/bench/b5-loaded-long-2",
+        "result": {
+          "acceptance_30_turns": true,
+          "agent_commands_dispatched": 176,
+          "agent_decisions": 176,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "bfe96674b56e1f37fd028bd08b2e9688f659b349ccd7ee827d7da900934aeac4",
+          "last_observed_turn": 30,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 6188,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 30,
+          "version": 2
+        },
+        "journal": {
+          "path": "stand/bench/b5-loaded-long-2/steps.jsonl",
+          "size": 140711,
+          "sha256": "bfe96674b56e1f37fd028bd08b2e9688f659b349ccd7ee827d7da900934aeac4"
+        },
+        "environment": {
+          "downloads": [],
+          "git": {
+            "dirty": false,
+            "head": "73ded0be4bc57f93ffc47ee4c94d280ad78ae929"
+          },
+          "inputs": {
+            "agent": {
+              "mtime_utc": "2026-10-09T17:24:48.102041+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\agent.py",
+              "sha256": "41a7f7158394dc1b13223fb9e1b72fc4e2c448c74b81c76db836b360ba922521",
+              "size": 18762
+            },
+            "controller": {
+              "mtime_utc": "2026-10-09T17:22:56.132726+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\run_episode.py",
+              "sha256": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+              "size": 26986
+            },
+            "db": {
+              "mtime_utc": "2026-10-09T17:26:10.100356+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720
+            },
+            "dll": {
+              "mtime_utc": "2026-10-09T17:26:09.703771+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+              "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+              "size": 17257984
+            },
+            "fixture": {
+              "mtime_utc": "2026-10-09T17:26:10.227285+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\austria.Civ5Save",
+              "sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+              "size": 214960
+            },
+            "host": {
+              "mtime_utc": "2026-10-09T17:26:09.666317+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\civ5host64.exe",
+              "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f",
+              "size": 941056
+            },
+            "localization": {
+              "mtime_utc": "2026-10-09T17:26:10.131364+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368
+            },
+            "observation_source": {
+              "mtime_utc": "2026-10-09T17:22:56.117568+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\observation.rs",
+              "sha256": "5e25204203e54de92052526fc550321c03274a863d6f906fbb586e01cf03339a",
+              "size": 35193
+            },
+            "runtime_source": {
+              "mtime_utc": "2026-10-09T17:22:56.116563+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\main.rs",
+              "sha256": "ec654f9597f7c0da858ab6f9294144e75d36f73e5102d99456907eb29b02e130",
+              "size": 116731
+            },
+            "rust": {
+              "mtime_utc": "2026-10-09T17:26:09.827809+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\target\\debug\\civ5-runtime.exe",
+              "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76",
+              "size": 27446723
+            }
+          },
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation": "player_v1",
+          "observation_version": 2,
+          "observe_players": [
+            0,
+            1
+          ],
+          "player": 0,
+          "protocol": "runtime-interactive-v1",
+          "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+          "seed": 12345,
+          "version": 2
+        },
+        "initial_turn": 0,
+        "last_observation": {
+          "path": "stand/bench/b5-loaded-long-2/sessions/episode-interactive-1/obs_step_176_p0.json",
+          "size": 55856,
+          "sha256": "b735c4d0883057d91f0dfc9571493c9e92b6c695cf8f3e70b9ca876cb8e9ebd1"
+        },
+        "promotions": [
+          {
+            "step": 78,
+            "turn": 14,
+            "unit": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 97,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 1,
+              "promotion_ready": true,
+              "promotions": [
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "legal": [
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_TRAILBLAZER_1"
+            ],
+            "previous_agent_response": {
+              "command": null,
+              "reason": "end_turn blocking_type=9"
+            },
+            "unit_after": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 87,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 2,
+              "promotion_ready": false,
+              "promotions": [
+                "PROMOTION_SURVIVALISM_1",
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "command": {
+              "type": "promotion",
+              "unit": 1003,
+              "params": {
+                "promotion": "PROMOTION_SURVIVALISM_1"
+              }
+            },
+            "host_result": {
+              "error": null,
+              "id": 78,
+              "status": "ok"
+            },
+            "observation": {
+              "path": "stand/bench/b5-loaded-long-2/sessions/episode-interactive-1/obs_step_77_p0.json",
+              "size": 53788,
+              "sha256": "3db75de104796d95c019416c20b8af9a559f940bd630b2ee84574e5b1e8fb7e3"
+            }
+          }
+        ],
+        "refusals": [],
+        "unchanged_decisions_at_identical_observation": 175,
+        "changed_decisions": 1,
+        "initial_observation_sha256": "bff81f3b6f6fb21c983dab895338fa1cfac3c38f62c51140c4a09fe9304e9877"
+      }
+    ]
+  },
+  "save5": {
+    "status": "PASS",
+    "result": {
+      "commands": 26,
+      "end_reason": "save",
+      "journal_sha256": "a11fbd058a83bd78ad85b665785e852a18cb4f81cf9bd0da4d3e38dea840a86c",
+      "last_observed_turn": 5,
+      "observation_audit": "PASS",
+      "owner_playtest": "NOT_ASSESSED",
+      "refused_commands": 0,
+      "save": {
+        "mtime_utc": "2026-10-09T17:39:18.714435+00:00",
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\save5\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "4ab8bcdbcf9768ff5b727f9a21a42de58cd2284515d65bac3982634450e00f4b",
+        "size": 230127
+      },
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 33804,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "session_errors": [],
+      "status": "PASS",
+      "terminal": {
+        "reason": {
+          "alive": true,
+          "game_state": 0,
+          "observer": false,
+          "victory": null,
+          "winner_team": -1
+        },
+        "state": "alive"
+      },
+      "turns_completed": 5,
+      "version": 1
+    },
+    "exact_b1_prefix": true,
+    "commands": 26,
+    "stdin": {
+      "path": "host/work/b5/save5-stdin.txt",
+      "sha256": "4cbb0c2a8f31a14135ad74ddd7bb41eb48116a228d5551bfa7f4b5e391e0240f",
+      "content": "select 1001\nfound\nresearch TECH_ANIMAL_HUSBANDRY\nproduction 1023 BUILDING_MONUMENT\nselect 1002\nmove 36 13\nselect 1003\nmove 33 13\nselect 1003\nmove 33 12\nend_turn\nselect 1002\nmove 37 12\nselect 1003\nmove 32 11\nselect 1003\nmove 33 10\nend_turn\nselect 1002\nmove 36 11\nselect 1003\nmove 34 10\nselect 1003\nmove 33 10\nselect 1003\nmove 34 10\nend_turn\nselect 1002\nmove 37 10\nselect 1003\nmove 33 10\nselect 1003\nmove 34 10\nselect 1003\nmove 33 10\nend_turn\nselect 1002\nmove 36 9\nselect 1003\nmove 34 10\nselect 1003\nmove 33 10\nselect 1003\nmove 34 10\nend_turn\nsave\n"
+    },
+    "header": {
+      "version": 1,
+      "fields": {
+        "checkpoint": "final",
+        "commands_path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\save5\\sessions\\episode-interactive-1\\commands.jsonl",
+        "commands_sha256": "6a6d14ad2cd90a56d9b29171dd2f7e466e00a662d4a888dbfaafafa88fdd509e",
+        "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+        "dll_sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+        "fixture_sha256": "664f41202db575b76d6e03fc523b5a574f394858f1a1ae267fa259d97b67020d",
+        "host_sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f",
+        "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported",
+        "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "rules": "VP-5.4.6-43;dll-sha256=06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+        "runtime_sha256": "e69453e29ba8277998b0e9fdc4f85e59c43b4a7a3b71cb07127b0a8fba7a6b76",
+        "runtime_version": "civ5-x64-save-v1",
+        "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+      },
+      "numbers": [
+        5,
+        0,
+        12870,
+        13562246,
+        228953
+      ]
+    },
+    "save_sha256": "4ab8bcdbcf9768ff5b727f9a21a42de58cd2284515d65bac3982634450e00f4b",
+    "verification_note": "Initial private collector normalized CRLF incorrectly and stopped after successful play.py. Corrected comparison preserves exact input line endings; all 26 original journal rows match byte for byte. Native client, save, and guards unchanged."
+  },
+  "continued": {
+    "byte_identical_journals": true,
+    "fresh_host_processes": true,
+    "acceptance_30_turns": true,
+    "episodes": [
+      {
+        "directory": "stand/bench/b5-v1-1",
+        "result": {
+          "acceptance_30_turns": true,
+          "agent_commands_dispatched": 180,
+          "agent_decisions": 180,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "f70dfbbff3d6de55dacb14bccb559a48c82c4b7d7a132eb2167d1019cbf3b5c1",
+          "last_observed_turn": 35,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 12896,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 30,
+          "version": 2
+        },
+        "journal": {
+          "path": "stand/bench/b5-v1-1/steps.jsonl",
+          "size": 143883,
+          "sha256": "f70dfbbff3d6de55dacb14bccb559a48c82c4b7d7a132eb2167d1019cbf3b5c1"
+        },
+        "environment": {
+          "downloads": [],
+          "git": {
+            "dirty": false,
+            "head": "73ded0be4bc57f93ffc47ee4c94d280ad78ae929"
+          },
+          "inputs": {
+            "agent": {
+              "mtime_utc": "2026-10-09T17:24:48.102041+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\agent.py",
+              "sha256": "41a7f7158394dc1b13223fb9e1b72fc4e2c448c74b81c76db836b360ba922521",
+              "size": 18762
+            },
+            "controller": {
+              "mtime_utc": "2026-10-09T17:22:56.132726+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\run_episode.py",
+              "sha256": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+              "size": 26986
+            },
+            "db": {
+              "mtime_utc": "2026-10-09T17:26:10.100356+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720
+            },
+            "dll": {
+              "mtime_utc": "2026-10-09T17:26:09.703771+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+              "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+              "size": 17257984
+            },
+            "fixture": {
+              "mtime_utc": "2026-10-09T17:39:18.714435+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\save5\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "4ab8bcdbcf9768ff5b727f9a21a42de58cd2284515d65bac3982634450e00f4b",
+              "size": 230127
+            },
+            "host": {
+              "mtime_utc": "2026-10-09T17:26:09.666317+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\civ5host64.exe",
+              "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f",
+              "size": 941056
+            },
+            "localization": {
+              "mtime_utc": "2026-10-09T17:26:10.131364+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368
+            },
+            "observation_source": {
+              "mtime_utc": "2026-10-09T17:22:56.117568+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\observation.rs",
+              "sha256": "5e25204203e54de92052526fc550321c03274a863d6f906fbb586e01cf03339a",
+              "size": 35193
+            },
+            "runtime_source": {
+              "mtime_utc": "2026-10-09T17:22:56.116563+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\main.rs",
+              "sha256": "ec654f9597f7c0da858ab6f9294144e75d36f73e5102d99456907eb29b02e130",
+              "size": 116731
+            },
+            "rust": {
+              "mtime_utc": "2026-10-09T17:26:09.827809+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\target\\debug\\civ5-runtime.exe",
+              "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76",
+              "size": 27446723
+            }
+          },
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation": "player_v1",
+          "observation_version": 2,
+          "observe_players": [
+            0,
+            1
+          ],
+          "player": 0,
+          "protocol": "runtime-interactive-v1",
+          "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+          "seed": 12345,
+          "version": 2
+        },
+        "initial_turn": 5,
+        "last_observation": {
+          "path": "stand/bench/b5-v1-1/sessions/episode-interactive-1/obs_step_180_p0.json",
+          "size": 54501,
+          "sha256": "33f62a6e5c63581df23118e1bacf8da727c4840791c6e54b2b2fd1087d19cf2d"
+        },
+        "promotions": [
+          {
+            "step": 52,
+            "turn": 14,
+            "unit": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 97,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 1,
+              "promotion_ready": true,
+              "promotions": [
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "legal": [
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_TRAILBLAZER_1"
+            ],
+            "previous_agent_response": {
+              "command": null,
+              "reason": "end_turn blocking_type=9"
+            },
+            "unit_after": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 87,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 2,
+              "promotion_ready": false,
+              "promotions": [
+                "PROMOTION_SURVIVALISM_1",
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "command": {
+              "type": "promotion",
+              "unit": 1003,
+              "params": {
+                "promotion": "PROMOTION_SURVIVALISM_1"
+              }
+            },
+            "host_result": {
+              "error": null,
+              "id": 52,
+              "status": "ok"
+            },
+            "observation": {
+              "path": "stand/bench/b5-v1-1/sessions/episode-interactive-1/obs_step_51_p0.json",
+              "size": 53788,
+              "sha256": "3db75de104796d95c019416c20b8af9a559f940bd630b2ee84574e5b1e8fb7e3"
+            }
+          }
+        ],
+        "refusals": [],
+        "unchanged_decisions_at_identical_observation": 179,
+        "changed_decisions": 1,
+        "initial_observation_sha256": "948ef016fa4253201fe8b4b50189391d158de2debc785a7b2eb24daf9481188e"
+      },
+      {
+        "directory": "stand/bench/b5-v1-2",
+        "result": {
+          "acceptance_30_turns": true,
+          "agent_commands_dispatched": 180,
+          "agent_decisions": 180,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "f70dfbbff3d6de55dacb14bccb559a48c82c4b7d7a132eb2167d1019cbf3b5c1",
+          "last_observed_turn": 35,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 24064,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 30,
+          "version": 2
+        },
+        "journal": {
+          "path": "stand/bench/b5-v1-2/steps.jsonl",
+          "size": 143883,
+          "sha256": "f70dfbbff3d6de55dacb14bccb559a48c82c4b7d7a132eb2167d1019cbf3b5c1"
+        },
+        "environment": {
+          "downloads": [],
+          "git": {
+            "dirty": false,
+            "head": "73ded0be4bc57f93ffc47ee4c94d280ad78ae929"
+          },
+          "inputs": {
+            "agent": {
+              "mtime_utc": "2026-10-09T17:24:48.102041+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\agent.py",
+              "sha256": "41a7f7158394dc1b13223fb9e1b72fc4e2c448c74b81c76db836b360ba922521",
+              "size": 18762
+            },
+            "controller": {
+              "mtime_utc": "2026-10-09T17:22:56.132726+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\stand\\bench\\run_episode.py",
+              "sha256": "33620f8a43093770b263f8a6a4f1a1995dd28969d8ab1e08f9d586050cee1f51",
+              "size": 26986
+            },
+            "db": {
+              "mtime_utc": "2026-10-09T17:26:10.100356+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\modded.db",
+              "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+              "size": 7582720
+            },
+            "dll": {
+              "mtime_utc": "2026-10-09T17:26:09.703771+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\CvGameCore_Expansion2.dll",
+              "sha256": "06457548fba69d9ee55ef053db8a45670f30f8b0a542af672b5c98d181be56b6",
+              "size": 17257984
+            },
+            "fixture": {
+              "mtime_utc": "2026-10-09T17:39:18.714435+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\save5\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+              "sha256": "4ab8bcdbcf9768ff5b727f9a21a42de58cd2284515d65bac3982634450e00f4b",
+              "size": 230127
+            },
+            "host": {
+              "mtime_utc": "2026-10-09T17:26:09.666317+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\out\\x64\\civ5host64.exe",
+              "sha256": "d9ef171d1ac64f8e3efda835a9b9d0c574fc2ebad0fb238799f436b1198ac03f",
+              "size": 941056
+            },
+            "localization": {
+              "mtime_utc": "2026-10-09T17:26:10.131364+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\localization.db",
+              "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+              "size": 53306368
+            },
+            "observation_source": {
+              "mtime_utc": "2026-10-09T17:22:56.117568+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\observation.rs",
+              "sha256": "5e25204203e54de92052526fc550321c03274a863d6f906fbb586e01cf03339a",
+              "size": 35193
+            },
+            "runtime_source": {
+              "mtime_utc": "2026-10-09T17:22:56.116563+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\src\\main.rs",
+              "sha256": "ec654f9597f7c0da858ab6f9294144e75d36f73e5102d99456907eb29b02e130",
+              "size": 116731
+            },
+            "rust": {
+              "mtime_utc": "2026-10-09T17:26:09.827809+00:00",
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\runtime\\target\\debug\\civ5-runtime.exe",
+              "sha256": "079d35e24be4ad723df732f3a879c258dedf8d330036c3a5f51018edf0c03f76",
+              "size": 27446723
+            }
+          },
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 30
+          },
+          "observation": "player_v1",
+          "observation_version": 2,
+          "observe_players": [
+            0,
+            1
+          ],
+          "player": 0,
+          "protocol": "runtime-interactive-v1",
+          "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+          "seed": 12345,
+          "version": 2
+        },
+        "initial_turn": 5,
+        "last_observation": {
+          "path": "stand/bench/b5-v1-2/sessions/episode-interactive-1/obs_step_180_p0.json",
+          "size": 54501,
+          "sha256": "33f62a6e5c63581df23118e1bacf8da727c4840791c6e54b2b2fd1087d19cf2d"
+        },
+        "promotions": [
+          {
+            "step": 52,
+            "turn": 14,
+            "unit": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 97,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 1,
+              "promotion_ready": true,
+              "promotions": [
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "legal": [
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_TRAILBLAZER_1"
+            ],
+            "previous_agent_response": {
+              "command": null,
+              "reason": "end_turn blocking_type=9"
+            },
+            "unit_after": {
+              "id": 1003,
+              "type": "UNIT_SHOSHONE_PATHFINDER",
+              "x": 34,
+              "y": 10,
+              "moves": 180,
+              "damage": 87,
+              "max_hp": 100,
+              "experience100": 1575,
+              "level": 2,
+              "promotion_ready": false,
+              "promotions": [
+                "PROMOTION_SURVIVALISM_1",
+                "PROMOTION_RECONNAISSANCE"
+              ]
+            },
+            "command": {
+              "type": "promotion",
+              "unit": 1003,
+              "params": {
+                "promotion": "PROMOTION_SURVIVALISM_1"
+              }
+            },
+            "host_result": {
+              "error": null,
+              "id": 52,
+              "status": "ok"
+            },
+            "observation": {
+              "path": "stand/bench/b5-v1-2/sessions/episode-interactive-1/obs_step_51_p0.json",
+              "size": 53788,
+              "sha256": "3db75de104796d95c019416c20b8af9a559f940bd630b2ee84574e5b1e8fb7e3"
+            }
+          }
+        ],
+        "refusals": [],
+        "unchanged_decisions_at_identical_observation": 179,
+        "changed_decisions": 1,
+        "initial_observation_sha256": "948ef016fa4253201fe8b4b50189391d158de2debc785a7b2eb24daf9481188e"
+      }
+    ]
+  },
+  "native_b3": {
+    "byte_equal_replay": true,
+    "canary_scan": "PASS: all episode files",
+    "episodes": {
+      "b1": {
+        "directory": "stand/bench/b2-1f726d09-b1",
+        "result": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 21,
+          "agent_decisions": 21,
+          "detail": "N reached",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "journal_sha256": "737773751e7de25c3c044eee0990a884b51d245f6065b0afd4eee120258e6ee3",
+          "last_observed_turn": 3,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 3
+          },
+          "observation_audit": "PASS",
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 17748,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "turns_completed": 3,
+          "version": 2
+        }
+      },
+      "budget": {
+        "directory": "stand/bench/b2-1f726d09-budget",
+        "result": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 0,
+          "agent_decisions": 1,
+          "detail": "next request worst-case cost exceeds remaining budget",
+          "effort": "medium",
+          "end_reason": "budget",
+          "environment": "environment.json",
+          "final_score": {
+            "cities": 0,
+            "known_techs": 1,
+            "own_units": 3,
+            "total_pop": 0,
+            "turn": 0
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0
+            },
+            "cache_write": {
+              "token_share": 0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0
+            },
+            "plain": {
+              "token_share": 0,
+              "tokens": 0,
+              "usd": "0.000000000000",
+              "usd_share": 0
+            }
+          },
+          "invalid": 0,
+          "journal_sha256": "6e56792d579de8d5059aac35ee788b1cc8a230a596377bc389a592fadcc52b4a",
+          "last_observed_turn": 0,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 3
+          },
+          "loop_metrics": {
+            "identical_unit_commands": {
+              "count": 0,
+              "opportunities": 0,
+              "share": null
+            },
+            "repeated_refused_commands": {
+              "count": 0,
+              "opportunities": 0,
+              "share": null
+            },
+            "unit_back_and_forth": {
+              "count": 0,
+              "opportunities": 0,
+              "share": null
+            }
+          },
+          "max_latency_seconds": 0.009932,
+          "mean_latency_seconds": 0.009932,
+          "model": "claude-haiku-5-5",
+          "observation_audit": "PASS",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 0,
+            "unclassified": 0
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {},
+            "unclassified": {}
+          },
+          "refusals": 0,
+          "refused_by_reason": {},
+          "refused_commands": 0,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 27012,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PARTIAL",
+          "steps": 1,
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "total_usd": "0.000000000000",
+          "turns_completed": 0,
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "version": 2
+        }
+      },
+      "fake": {
+        "directory": "stand/bench/b2-1f726d09-fake",
+        "result": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 22,
+          "agent_decisions": 24,
+          "detail": "N reached",
+          "effort": "medium",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 3
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.2,
+              "tokens": 7200,
+              "usd": "0.000072000000",
+              "usd_share": 0.0234375
+            },
+            "cache_write": {
+              "token_share": 0.13333333333333333,
+              "tokens": 4800,
+              "usd": "0.000600000000",
+              "usd_share": 0.1953125
+            },
+            "plain": {
+              "token_share": 0.6666666666666666,
+              "tokens": 24000,
+              "usd": "0.002400000000",
+              "usd_share": 0.78125
+            }
+          },
+          "invalid": 2,
+          "journal_sha256": "b90511d23357f8766768009b800cfa91db636285673684c6a5a193f0c5e7a3a3",
+          "last_observed_turn": 3,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 3
+          },
+          "loop_metrics": {
+            "identical_unit_commands": {
+              "count": 0,
+              "opportunities": 14,
+              "share": 0.0
+            },
+            "repeated_refused_commands": {
+              "count": 0,
+              "opportunities": 2,
+              "share": 0.0
+            },
+            "unit_back_and_forth": {
+              "count": 5,
+              "opportunities": 15,
+              "share": 0.3333333333333333
+            }
+          },
+          "max_latency_seconds": 1.023147,
+          "mean_latency_seconds": 0.053634,
+          "model": "claude-haiku-5-5",
+          "observation_audit": "PASS",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 2,
+            "unclassified": 1
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {
+              "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)": 1,
+              "tech outside current research choices": 1
+            },
+            "unclassified": {
+              "move destination not applicable: cannot end movement on target": 1
+            }
+          },
+          "refusals": 1,
+          "refused_by_reason": {
+            "move destination not applicable: cannot end movement on target": 1
+          },
+          "refused_commands": 1,
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 18520,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "steps": 24,
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "total_usd": "0.004032000000",
+          "turns_completed": 3,
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 4800,
+            "cache_read_input_tokens": 7200,
+            "input_tokens": 24000,
+            "output_tokens": 1920
+          },
+          "version": 2
+        }
+      },
+      "replay": {
+        "directory": "stand/bench/b2-1f726d09-replay",
+        "result": {
+          "acceptance_30_turns": false,
+          "agent_commands_dispatched": 22,
+          "agent_decisions": 24,
+          "detail": "N reached",
+          "effort": "medium",
+          "end_reason": "turn_limit",
+          "environment": "environment.json",
+          "final_score": {
+            "cities": 1,
+            "known_techs": 1,
+            "own_units": 2,
+            "total_pop": 1,
+            "turn": 3
+          },
+          "input_billing": {
+            "cache_read": {
+              "token_share": 0.2,
+              "tokens": 7200,
+              "usd": "0.000072000000",
+              "usd_share": 0.0234375
+            },
+            "cache_write": {
+              "token_share": 0.13333333333333333,
+              "tokens": 4800,
+              "usd": "0.000600000000",
+              "usd_share": 0.1953125
+            },
+            "plain": {
+              "token_share": 0.6666666666666666,
+              "tokens": 24000,
+              "usd": "0.002400000000",
+              "usd_share": 0.78125
+            }
+          },
+          "invalid": 2,
+          "journal_sha256": "b90511d23357f8766768009b800cfa91db636285673684c6a5a193f0c5e7a3a3",
+          "last_observed_turn": 3,
+          "limits": {
+            "commands_per_turn": 12,
+            "turns": 3
+          },
+          "loop_metrics": {
+            "identical_unit_commands": {
+              "count": 0,
+              "opportunities": 14,
+              "share": 0.0
+            },
+            "repeated_refused_commands": {
+              "count": 0,
+              "opportunities": 2,
+              "share": 0.0
+            },
+            "unit_back_and_forth": {
+              "count": 5,
+              "opportunities": 15,
+              "share": 0.3333333333333333
+            }
+          },
+          "max_latency_seconds": 1.023147,
+          "mean_latency_seconds": 0.053634,
+          "model": "claude-haiku-5-5",
+          "observation_audit": "PASS",
+          "operating_point": {
+            "cache_mode": "system-explicit-ephemeral-5m",
+            "effort": "medium",
+            "history_steps": 4,
+            "max_tokens": 2048,
+            "prompt_version": "b3-v3",
+            "response_format_version": "b3e9640fdcbcfa9e6a68aabfc8a9f3743e268e5e70df03f88aa1c0d014bad202",
+            "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8"
+          },
+          "refusal_classes": {
+            "boundary": 0,
+            "model": 2,
+            "unclassified": 1
+          },
+          "refusal_reasons": {
+            "boundary": {},
+            "model": {
+              "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)": 1,
+              "tech outside current research choices": 1
+            },
+            "unclassified": {
+              "move destination not applicable: cannot end movement on target": 1
+            }
+          },
+          "refusals": 1,
+          "refused_by_reason": {
+            "move destination not applicable: cannot end movement on target": 1
+          },
+          "refused_commands": 1,
+          "replay": "PASS: byte-identical steps.jsonl and matching final result",
+          "session": {
+            "error": null,
+            "host_exit_code": 0,
+            "host_pid": 10172,
+            "observation_mode": "player_v1",
+            "observe_players": [
+              0,
+              1
+            ],
+            "status": "pass",
+            "version": 1
+          },
+          "session_errors": [],
+          "status": "PASS",
+          "steps": 24,
+          "terminal": {
+            "reason": {
+              "alive": true,
+              "game_state": 0,
+              "observer": false,
+              "victory": null,
+              "winner_team": -1
+            },
+            "state": "alive"
+          },
+          "total_usd": "0.004032000000",
+          "turns_completed": 3,
+          "usage_complete": true,
+          "usage_tokens": {
+            "cache_creation_input_tokens": 4800,
+            "cache_read_input_tokens": 7200,
+            "input_tokens": 24000,
+            "output_tokens": 1920
+          },
+          "version": 2
+        }
+      }
+    },
+    "fake_usage_per_message": {
+      "cache_creation_input_tokens": 200,
+      "cache_read_input_tokens": 300,
+      "input_tokens": 1000,
+      "output_tokens": 80
+    },
+    "real_models": "NOT RUN",
+    "scope": "real x64 engine + local fake HTTP only",
+    "status": "PASS",
+    "usage_scope": "Canned fault-test usage only; real-renderer text measurements belong to check_llm_native.py"
+  },
+  "native_b3_test": {
+    "corrected_main_commit": "96d50e7",
+    "source": {
+      "path": "stand/bench/test_llm_native.py",
+      "size": 5351,
+      "sha256": "1c0f1bca819d1aeb331a13675dbd423b136185fdae7e6d4881ac9baaa4c3963b"
+    },
+    "tests": 1,
+    "skips": 0
+  },
+  "pure_tests": {
+    "status": "PASS",
+    "tests": 25,
+    "skips": 0
+  },
+  "requests": [],
+  "commands": [
+    {
+      "name": "loaded-1",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "b5-loaded-1",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "host/work/b5/austria.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:26:14.527056+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 11048,
+      "exit": 2,
+      "end_utc": "2026-10-09T17:36:15.961597+00:00",
+      "log": "host\\work\\b5\\loaded-1.log",
+      "log_sha256": "6302f54a6ff0a69aba23bd038ee45b1a059cc58e3c71f0e60280eee190b4fb18"
+    },
+    {
+      "name": "loaded-2",
+      "argv": [
+        "python",
+        "stand/bench/run_episode.py",
+        "b5-loaded-2",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "host/work/b5/austria.Civ5Save",
+        "--turns",
+        "30"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:28:14.312712+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 19712,
+      "exit": 2,
+      "end_utc": "2026-10-09T17:38:15.463930+00:00",
+      "log": "host\\work\\b5\\loaded-2.log",
+      "log_sha256": "63cf553674699cf8ce11775c3611ba337bf36191eba8c54bf7f702dac6904f25"
+    },
+    {
+      "name": "loaded-long-1",
+      "argv": [
+        "python",
+        "host/work/b5/episode.py",
+        "b5-loaded-long-1",
+        "host/work/b5/austria.Civ5Save"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:38:23.417285+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 10048,
+      "exit": 0,
+      "end_utc": "2026-10-09T17:54:41.292767+00:00",
+      "log": "host\\work\\b5\\loaded-long-1.log",
+      "log_sha256": "0c23288a07b67a6d715ef985187e0e088055ecd8052be4cbbc1ccf0e73bdf3cb"
+    },
+    {
+      "name": "loaded-long-2",
+      "argv": [
+        "python",
+        "host/work/b5/episode.py",
+        "b5-loaded-long-2",
+        "host/work/b5/austria.Civ5Save"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:40:06.466785+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 17756,
+      "exit": 0,
+      "end_utc": "2026-10-09T17:56:50.314319+00:00",
+      "log": "host\\work\\b5\\loaded-long-2.log",
+      "log_sha256": "f7b6f466c1180d595890adc0b356c59f0bb8e96650dc5f940da73a81a742c4e0"
+    },
+    {
+      "name": "native-b3",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.bench.test_llm_native",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:40:42.791619+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1",
+        "CIV5_B2_NATIVE_TESTS": "1"
+      },
+      "pid": 25868,
+      "exit": 0,
+      "end_utc": "2026-10-09T17:47:43.363460+00:00",
+      "log": "host\\work\\b5\\native-b3.log",
+      "log_sha256": "6e56be1f5ce669c5852362b3f6733925be5d42e130473699780723132088c6ba"
+    },
+    {
+      "name": "pure-tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "stand.bench.test_bench",
+        "stand.play.test_events",
+        "-v"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:28:03.607423+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 22552,
+      "exit": 0,
+      "end_utc": "2026-10-09T17:28:04.717397+00:00",
+      "log": "host\\work\\b5\\pure-tests.log",
+      "log_sha256": "abfb16672a8e875bfc2aef1ba826e0f65daa0cb6bf90fd461a473a29eb6cc51a"
+    },
+    {
+      "name": "save5",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "stand/play/play.py",
+        "--host",
+        "host/out/x64/civ5host64.exe",
+        "--load",
+        "host/work/b5/austria.Civ5Save",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-b5\\host\\work\\b5\\save5"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:36:27.983262+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 18828,
+      "exit": 0,
+      "end_utc": "2026-10-09T17:39:21.096961+00:00",
+      "log": "host\\work\\b5\\save5.log",
+      "log_sha256": "cf28939e1d607f3b18d17972d3ef338c4b3fb76db09bbea7094cd8cec8bc9d8a"
+    },
+    {
+      "name": "v1-1",
+      "argv": [
+        "python",
+        "host/work/b5/episode.py",
+        "b5-v1-1",
+        "host/work/b5/save5/sessions/episode-interactive-1/checkpoint.c5rt"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:48:08.414999+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 38484,
+      "exit": 0,
+      "end_utc": "2026-10-09T18:09:14.543626+00:00",
+      "log": "host\\work\\b5\\v1-1.log",
+      "log_sha256": "2dc0fc4110e570f8124af5c84de3d4f0b9f9f17eaf5504fb6c8bb9f74bed87d5"
+    },
+    {
+      "name": "v1-2",
+      "argv": [
+        "python",
+        "host/work/b5/episode.py",
+        "b5-v1-2",
+        "host/work/b5/save5/sessions/episode-interactive-1/checkpoint.c5rt"
+      ],
+      "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-b5",
+      "start_utc": "2026-10-09T17:54:47.136472+00:00",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "CIV5_R1_JOURNAL_SUMMARY": "1"
+      },
+      "pid": 30832,
+      "exit": 0,
+      "end_utc": "2026-10-09T18:18:21.089522+00:00",
+      "log": "host\\work\\b5\\v1-2.log",
+      "log_sha256": "0b5245ac4e9c0d71563f59f80cfe9d9813bc40852d1521ea8035ed2ea8cf75f2"
+    }
+  ],
+  "preliminary_attempts": [
+    {
+      "directory": "stand/bench/b5-loaded-1",
+      "result": {
+        "acceptance_30_turns": false,
+        "agent_commands_dispatched": 127,
+        "agent_decisions": 127,
+        "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+        "end_reason": "error",
+        "environment": "environment.json",
+        "journal_sha256": "48d4f92831b4cb24968ec91b6cea3e6aca45c97cf952b099ab7d6e6ae355a8f2",
+        "last_observed_turn": 21,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "session": {
+          "error": "end_turn 127: timeout: session deadline exceeded",
+          "host_exit_code": 1,
+          "host_pid": 35652,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "fail",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PARTIAL",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 21,
+        "version": 2
+      }
+    },
+    {
+      "directory": "stand/bench/b5-loaded-2",
+      "result": {
+        "acceptance_30_turns": false,
+        "agent_commands_dispatched": 114,
+        "agent_decisions": 114,
+        "detail": "RuntimeError: missing/truncated/oversized runtime reply; see session_result.json",
+        "end_reason": "error",
+        "environment": "environment.json",
+        "journal_sha256": "2c3a84f3c71137659bcc826e0a6318d7aa001f07caf29dc0ce52b39746813171",
+        "last_observed_turn": 19,
+        "limits": {
+          "commands_per_turn": 12,
+          "turns": 30
+        },
+        "refused_by_reason": {},
+        "refused_commands": 0,
+        "session": {
+          "error": "end_turn 114: timeout: session deadline exceeded",
+          "host_exit_code": 1,
+          "host_pid": 14828,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "fail",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PARTIAL",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 19,
+        "version": 2
+      }
+    }
+  ],
+  "session_deadline_seconds": 1800,
+  "timeout_adjustment": "The original CLI attempts hit the default 600-second session deadline. Repeats use the existing run_episode overrides with --timeout 1800, N=30 and K=12 unchanged; no runtime/guard edits.",
+  "reproduction_scripts": [
+    {
+      "path": "host/work/b5/episode.py",
+      "size": 548,
+      "sha256": "54eb847b53392757c59a24037f1763b336ef5e878ce186f8083bec1c200013a5",
+      "source": "\"\"\"Invoke the existing B1 runner with a declared 30-minute session deadline.\"\"\"\nfrom pathlib import Path\nimport sys\n\nroot = Path(__file__).resolve().parents[3]\nsys.path.insert(0, str(root))\nfrom stand.bench.run_episode import is_x64, run_episode\n\nname, save = sys.argv[1:]\nhost = root / 'host/out/x64/civ5host64.exe'\nassert is_x64(host)\noverrides = ['--host', str(host), '--dll', str(host.parent / 'CvGameCore_Expansion2.dll'),\n             '--game', str(host.parent), '--timeout', '1800']\nsys.exit(run_episode(name, 30, 12, overrides, load=save))\n"
+    },
+    {
+      "path": "host/work/b5/run_logged.py",
+      "size": 1431,
+      "sha256": "5957115e86b335a053ea11d6e41ab4c524dec9a80507a91641d87077b289c82f",
+      "source": "\"\"\"B5 command ledger; all gameplay stays in the existing bench/play runners.\"\"\"\nimport datetime\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nroot = Path(__file__).resolve().parents[3]\nname, *argv = sys.argv[1:]\nassert name and argv\nwork = root / 'host/work/b5'\nlog = work / (name + '.log')\nassert not log.exists(), log\nenv = {k: v for k, v in os.environ.items() if k.upper() not in ('CLAUDE_API_KEY', 'ANTHROPIC_API_KEY')}\nenv.update(GIT_NO_LAZY_FETCH='1', CIV5_R1_JOURNAL_SUMMARY='1')\nrow = dict(name=name, argv=argv, cwd=str(root), start_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),\n           environment={k: env[k] for k in ('GIT_NO_LAZY_FETCH', 'CIV5_R1_JOURNAL_SUMMARY')})\nif 'CIV5_B2_NATIVE_TESTS' in env:\n    row['environment']['CIV5_B2_NATIVE_TESTS'] = env['CIV5_B2_NATIVE_TESTS']\nwith log.open('xb') as stream:\n    proc = subprocess.Popen(argv, cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT)\n    row['pid'] = proc.pid\n    (work / (name + '-running.json')).write_text(json.dumps(row, indent=2) + '\\n')\n    row['exit'] = proc.wait()\nrow.update(end_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), log=str(log.relative_to(root)),\n           log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())\n(work / (name + '-command.json')).write_text(json.dumps(row, indent=2) + '\\n')\nprint(json.dumps(row), flush=True)\nsys.exit(row['exit'])\n"
+    },
+    {
+      "path": "host/work/b5/create_save.py",
+      "size": 2913,
+      "sha256": "4b507a06101b4679f32815ab81125a3367439133127e97befd57f5283d4565c7",
+      "source": "\"\"\"Replay the first five loaded B1 turns through play.py, then request save.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nroot = Path(__file__).resolve().parents[3]\nsys.path.insert(0, str(root))\nsys.path.insert(0, str(root / 'host'))\nfrom stand.play.check_scripted import stdin_command\nfrom check_r2_save import inspect_save\n\nbench = root / 'stand/bench/b5-loaded-1'\nrows = [json.loads(line) for line in (bench / 'steps.jsonl').read_bytes().splitlines()]\nprefix = []\nscript = ''\nfor row in rows:\n    if row['turn'] >= 5:\n        break\n    prefix.append(row)\n    command = row['agent_response']['command']\n    if command['type'] in ('production', 'train'):\n        obs = json.loads((bench / row['observation']['path']).read_bytes())\n        p = command['params']\n        city = next(c for c in obs['own']['cities'] if (c['x'], c['y']) == (p['x'], p['y']))\n        script += f\"production {city['id']} {p.get('building', p.get('unit_type'))}\\n\"\n    else:\n        script += stdin_command(command)\nlast = json.loads((bench / prefix[-1]['next_observation']['path']).read_bytes())\nassert last['turn'] == 5\nwork = root / 'host/work/b5'\nstdin = work / 'save5-stdin.txt'\nstdin.write_text(script + 'save\\n', encoding='ascii')\nout = work / 'save5'\nargv = [sys.executable, 'host/work/b5/run_logged.py', 'save5', sys.executable,\n        'stand/play/play.py', '--host', 'host/out/x64/civ5host64.exe',\n        '--load', 'host/work/b5/austria.Civ5Save', '--out', str(out)]\nwith stdin.open('rb') as stream:\n    subprocess.run(argv, stdin=stream, cwd=root, check=True)\nresult = json.loads((out / 'result.json').read_bytes())\nassert result['status'] == 'PASS' and result['turns_completed'] == 5 and result['end_reason'] == 'save', result\nassert result['observation_audit'] == 'PASS' and result['refused_commands'] == 0\nexpected = b''.join((bench / 'steps.jsonl').read_bytes().splitlines(keepends=True)[:len(prefix)])\nassert expected == (out / 'steps.jsonl').read_bytes()\nsave = Path(result['save']['path'])\nchecked = inspect_save(save.read_bytes())\nassert checked['numbers'][:2] == [5, 0]\nfor key, path in [('host_sha256', root / 'host/out/x64/civ5host64.exe'),\n                  ('dll_sha256', root / 'host/out/x64/CvGameCore_Expansion2.dll'),\n                  ('commands_sha256', Path(checked['fields']['commands_path']))]:\n    assert checked['fields'][key] == hashlib.sha256(path.read_bytes()).hexdigest()\nevidence = dict(status='PASS', result=result, exact_b1_prefix=True, commands=len(prefix),\n                stdin=dict(path=str(stdin.relative_to(root)), sha256=hashlib.sha256(stdin.read_bytes()).hexdigest()),\n                header={k: checked[k] for k in ('version', 'fields', 'numbers')},\n                save_sha256=hashlib.sha256(save.read_bytes()).hexdigest())\n(work / 'save5-check.json').write_text(json.dumps(evidence, indent=2) + '\\n')\nprint(json.dumps(evidence), flush=True)\n"
+    }
+  ],
+  "scope": {
+    "game_launches": 0,
+    "x86_runs": 0,
+    "real_model_calls": 0,
+    "downloads": [],
+    "guard_changes": [],
+    "protected_tracked_changes": [],
+    "reference_write": "Only the explicitly requested host/work/pipeline/B5/impl-status.md",
+    "performance": "Not measured; isolated x64 runs can overlap.",
+    "limits": "These pairs establish repeatability from each input; large-game uninterrupted-versus-reloaded equivalence (R8) is NOT RUN.",
+    "audit": "PASS",
+    "changed_paths": [
+      "HANDOFF.md",
+      "host/REPORT.md",
+      "stand/bench/README.md",
+      "stand/bench/agent.py",
+      "stand/bench/test_bench.py",
+      "stand/evidence/b5-loaded-b1.json"
+    ],
+    "new_git_paths": [
+      "stand/evidence/b5-loaded-b1.json"
+    ],
+    "new_git_file_limit_bytes": 1048576,
+    "self_review": "Only five decision lines added; existing legal promotion command and observation guards retained. No independent review claimed."
+  }
+}
