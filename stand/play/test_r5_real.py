@@ -30,6 +30,11 @@ class R5Moves(unittest.TestCase):
         self.assertEqual([r['host_result']['status'] for r in rows], ['ok', 'rejected', 'ok'])
         self.assertIn('cannot end movement', rows[1]['host_result']['error'])
         result = json.loads((out / 'result.json').read_text())
+        self.assertEqual(result['status'], 'PASS')
+        self.assertEqual(result['session']['host_exit_code'], 0)
+        self.assertEqual(result['refused_commands'], 1)
         self.assertEqual(result['observation_audit'], 'PASS')
-        self.assertEqual(Path(result['save']['path']).read_bytes()[:8], b'C5RTSAVE')
+        from stand.play.check_scripted import inspect_save
+        saved = inspect_save(Path(result['save']['path']).read_bytes())
+        self.assertEqual(saved['numbers'][:2], [0, 0])
         self.assertEqual(rows[1]['observation']['sha256'], rows[1]['next_observation']['sha256'])
