@@ -1,3 +1,113 @@
+# R4 — PARTIAL (2026-10-09): Huge / 43 AI majors measured, 100 turns blocked
+
+**Product proof is NOT ESTABLISHED.** Two fresh final x64 processes completed **57 turns** each,
+then refused `engine.IsModActivated("2968ab37-29a3-4de7-8b84-ece688231e40")` while advancing the next turn.
+The official 43-civ x86 DLL completed **57 turns** and hit the same missing engine input.
+There was **no measured x86 address-space exhaustion**: its last sampled largest free block was
+1,160,314,880 bytes (1106.56 MiB).
+No turn-100 result, ceiling-removal claim, success stub, or changed old pin is published.
+
+Base `main@01ae171`, branch `codex/R4`; implementation commits `63f9a3d`, `ae46958`, `27265f9`.
+Owner-authorized manual R4 scope. Evidence: [r4-big-game.json](../stand/evidence/r4-big-game.json),
+new [partial scenario profile](../stand/scenarios/r4_big_43_ai.profile.json),
+[native localization comparison](../stand/evidence/r4-localization-null.json).
+
+| Run | Completed turns | Peak working set MiB | Peak private MiB | OS commit peak MiB | Turn 1 seconds | Turn 50 seconds | Turn 100 seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| x64 A | 57 | 318.95 | 310.49 | 338.87 | 8.625 | 6.562 | NOT RUN |
+| x64 B | 57 | 319.45 | 315.77 | 339.05 | 8.766 | 6.266 | NOT RUN |
+| x86 official 43 | 57 | 288.65 | 279.12 | 307.05 | 3.734 | 2.953 | NOT RUN |
+
+Times above are wall time inside the real AI round. Per-turn `turn_wall_s` additionally includes snapshot,
+sampling and acknowledgement work (x64 A: 13.927 / 12.706 seconds at turns 1/50).
+Every completed boundary records working set, private bytes, commit and OS commit peak using
+`GetProcessMemoryInfo`; one-second samples cover initialization/incomplete rounds. Peaks are sampled live,
+not guaranteed to include an allocation immediately before abrupt refusal. CPU/OS, PIDs, command lines,
+source/input/runtime hashes, raw artifact hashes and complete per-turn curves are in the evidence.
+The final pair ran concurrently; other x64 tasks also used the machine. x64 has additional library journaling,
+so these timings are measured run costs, not a controlled architecture speed comparison.
+
+All **58 checkpoints × nine semantic PATHS** agree between the two final processes,
+using direct parsed-value comparisons. The x86 comparison agrees at all **58 shared
+checkpoints × nine PATHS**. Final callback journals also match between the x64 processes; reached embark,
+pledge, era, combat, city-damage and turn-status callbacks are compared with the x86 reference in the evidence.
+RNG/turn and per-PATH SHA256 pins are a new partial profile, not original-client or full-state conformance.
+The observed sync RNG remains seed 430020 / call_count 0 / reset_count 1; other RNG streams are not measured.
+
+## Build and scenario
+
+`--major-civs 43` creates isolated `host/out/x64-43/` with exactly `MOD_GLOBAL_MAX_MAJOR_CIVS=43`.
+The original recipe already defined 43; omitting the option retains that existing output. The separate 22
+variant omits the define; 22/43 preprocessing passed, a full 22-civ rebuild was NOT RUN. No 22-civ output
+or reference source was changed. The official 43 package replaces the DLL and `AdvancedSetup.lua`, which
+uses 43 majors / 20 minors; its modinfo has no additional gameplay SQL/XML actions. Major/minor array
+lengths affect `CvDiplomacyAI` serialization: mandate category 2, no cross-22/43 save compatibility.
+
+The stdlib generator emits the committed **55,416-byte** `host/fixtures/big_43.lua`, SHA256
+`6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b`.
+Seed 430020, 128×80 wrapped Huge map, varied land/water/terrain/features/resources, 63 valid separated starts,
+43 real DB civilization/leader pairs, 20 minor types and barbarians. All major slots, including player 0,
+are AI. The host advances normal engine Update frames and checks real end-turn callbacks; it supplies no
+AI choices. Prince / Ancient / Standard use the pinned VP rules. Rivers, natural wonders and gameplay mod
+Lua are not generated; this is a deterministic stress fixture, not the stock map-generation algorithm.
+
+Full VP compilation covered 173 translation units; subsequent relinks reused those objects and rebuilt
+changed adapters. Existing tracked x64/R2/plot/trace patches were applied only in the allowed
+`civ5-vp-x64` tree, recorded by `host/vp_x64.patch`; no new VP gameplay change was needed.
+Those objects were built from `91fe5e6` before external R5 commit `77be150` changed `CvUnitCombat.cpp`
+in the shared tree. R4 neither reverted nor incorporated that change. All 173 object hashes/timestamps
+are retained; a fresh build of the current shared HEAD would be a different, unqualified profile.
+Lua used the cached 5.1.5 archive with the recipe's URL/SHA256; no download was performed.
+
+## Reached dependencies and failures (§3)
+
+| R4-01 | `engine.GameplayUnitEmbark` | 2 | IMPLEMENTED |
+| R4-02 | `R4 AI IsTurnActive polling guard` | 1 | FIXED |
+| R4-03 | `engine.sendMinorPledgeProtection` | 2 | IMPLEMENTED |
+| R4-04 | `engine.GameplayEraChanged` | 2 | IMPLEMENTED_MEASURED |
+| R4-05 | `Localization::Lookup.null_text` | 2 | IMPLEMENTED_MEASURED |
+| R4-06 | `engine.IsModActivated` | 2 | BLOCKED_INPUT |
+| R4-07 | `x86 teardown 0xc0000374 after unsupported callback` | 5 | UNRESOLVED_SECONDARY_FAILURE |
+| R4-08 | `MOD_GLOBAL_MAX_MAJOR_CIVS=43` | 2 | DECLARED_VARIANT |
+| R4-09 | x86 tiny-map `blocking_type` pin mismatch | 5 | NOT_RESOLVED |
+
+Real consumers and the concrete before/after behavior are recorded per item in the evidence.
+Embark and era callbacks validate existing DLL state and journal it; the pledge callback dispatches the
+actual `ResponsePledgeMinorProtection` and checks its effect. These are real implementations.
+SQL NULL localization was measured against the original x86 library: NULL/empty return an empty String,
+missing keys return their name, including after argument pushes. Four native cases match on x64.
+
+The remaining query comes from `CvBuildingClasses.cpp:6192`: the DLC-06 scenario overrides wonder-notification
+visibility. The assembled DB does not provide the loader's activated-mod registry. Returning false or
+inventing an empty registry would change that decision. It therefore remains an explicit category-2 refusal;
+the next required input is the GUID/version activation registry tied to this DB, followed by a measured adapter.
+No asserts were recorded. Earlier x86 attempts also hit a secondary `0xc0000374` during teardown after an
+unsupported path; its root cause remains category 5. Final refusal exits 78 before unsafe continuation,
+which does not claim to fix that heap error.
+
+## Checks and limits
+
+Five focused checks passed: deterministic fixture, sampling ABI/allocation, missing-PATH refusal,
+native summary journal preservation, and architecture preflight. The NULL probe has native assertions.
+The final x64 tiny-map baseline passes unchanged pins. The x86 tiny-map engine run passes execution but
+has one `blocking_type` pin mismatch (-1 vs 3). The base host refreshes readiness only on x64, a plausible
+explanation; a pre-R4 x86 binary was not rerun to establish causality. This remains category 5, not a full
+x86 regression PASS. No pin was changed.
+
+This headless test does not allocate the original 3D/UI world. The measured x86 host is non-LAA (2 GiB),
+not the owner's LAA 4 GiB game. Both runs are only a few hundred MiB, so they do not reproduce the user's
+large-game memory failure. Turns 58–100, long-game saves/reloads, gameplay Lua and unhit callbacks remain
+NOT RUN. This is a source/contract/Ponytail self-review, not independent acceptance.
+
+All run output used the existing D: target through the local junction. Only the two final R4 x64 directories
+are marked for retention. The other 13 R4 directories are recorded in `host/work/r4/cleanup.json` and excluded
+from the local `host/work/runs-keep.json` after evidence preservation. Physical deletion is BLOCKED:
+automatic tool approval rejected the validated PowerShell cleanup with "blocked by policy". Those directories
+still exist. Other runs and `p15-reference-bundle` remain untouched. No game launch, installed-game/save/reference
+mutation, push or merge. The stand never kills a process; reached unsupported paths self-abort with exit 78.
+
+---
+
 # H1 — PARTIAL (2026-10-09)
 
 The owner can start a tiny_map game in the Python terminal client, select/move/skip units, found a

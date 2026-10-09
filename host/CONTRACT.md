@@ -8,6 +8,10 @@ builds `host/out/x64-43/`, with the official `MOD_GLOBAL_MAX_MAJOR_CIVS=43` on h
 Omitting the option preserves the pre-existing `x64/` recipe (which already defined 43).
 The reference 22-civ source and all prior profiles are unchanged. The define changes major/minor
 array lengths (including serialized diplomacy arrays): mandate category 2, no cross-variant save promise.
+The measured R4 VP profile is isolated base `91fe5e6` plus the tracked patches listed below.
+The allowed shared tree later received external R5 commit `77be150`; it is not part of R4's cached
+173 VP objects. Rebuilding current shared HEAD produces a different profile. Evidence records the objects
+and their timestamps; do not revert another task's tree to reproduce a historical measurement.
 
 `host/fixtures/gen_big_map.py --db <assembled-VP-copy>` generates `big_43.lua` (seed 430020).
 The fixture declares 43 DB civilization/leader pairs, 20 DB minor types and 63 distinct land starts;

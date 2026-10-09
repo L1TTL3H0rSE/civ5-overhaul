@@ -16,6 +16,10 @@ vp_x64_save_counts.patch, vp_x64_localization.patch, vp_team_flags.patch,
 vp_trait_yield_flags.patch and vp_trace.patch. The 43-major define is a build_x64.py
 variant, not a shared source edit. It changes serialized major/minor array lengths
 (for example CvDiplomacyAI::Serialize), mandate category 2; 22/43 saves are not interchangeable.
+R4 measured VP objects were compiled from isolated base 91fe5e6 with the patches above.
+The shared tree later received external R5 commit 77be150 (CvUnitCombat.cpp only).
+R4 neither reverted nor incorporated it: final relinks reused all 173 pre-existing VP objects.
+Their hashes/timestamps are in stand/evidence/r4-big-game.json; current shared HEAD is not that profile.
 
 diff --git a/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp b/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp
 index 691b0dc..ad5add3 100644
