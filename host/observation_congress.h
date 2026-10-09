@@ -3,15 +3,17 @@
 static std::string observationCongress(Database::Connection* db, lua_State* L, int viewer,
                                        bool audit, DiagnosticCoverage& coverage) {
     Database::Results rows;
-    if (!db || !db->Execute(rows, "SELECT r.ID,r.Type,d.ID FROM Resolutions r JOIN ResolutionDecisions d ON d.Type=r.ProposerDecision ORDER BY r.ID"))
+    if (!db || !db->Execute(rows, "SELECT r.ID,r.Type,d.ID,d.Type FROM Resolutions r JOIN ResolutionDecisions d ON d.Type=r.ProposerDecision ORDER BY r.ID"))
         return coverage.absent("choices.congress", "resolution decision metadata unavailable");
     std::string metadata = "{";
-    while (rows.Step()) metadata += "[" + num(rows.GetInt(0)) + "]={" + jstr(rows.GetText(1)) + "," + num(rows.GetInt(2)) + "},";
+    while (rows.Step()) metadata += "[" + num(rows.GetInt(0)) + "]={" + jstr(rows.GetText(1)) + "," + num(rows.GetInt(2)) + "," + (strcmp(rows.GetText(3),"RESOLUTION_DECISION_NONE")==0 ? "true" : "false") + "},";
     metadata += "}";
     std::string code = "local l=Game.GetActiveLeague(); if not l or not l:IsMember(" + num(viewer) + ") then return {} end; local p=" + num(viewer)
         + "; local m=" + metadata + "; local o={}; "
         "for _,r in ipairs(l:GetInactiveResolutions()) do local d=m[r.Type]; assert(d,'resolution metadata missing'); "
-        "for _,c in ipairs(l:GetChoicesForDecision(d[2],p)) do local a=l:CanPropose(p) and l:CanProposeEnact(r.Type,p,c); "
+        // LeagueOverview.SelectProposal and CanProposeEnact both use CHOICE_NONE for this real decision type.
+        "local choices=l:GetChoicesForDecision(d[2],p); if #choices==0 and d[3] then choices={-1} end; "
+        "for _,c in ipairs(choices) do local a=l:CanPropose(p) and l:CanProposeEnact(r.Type,p,c); "
         "o[#o+1]={enact=true,id=r.Type,type=d[1],choice=c,allowed=a,description=l:GetResolutionName(r.Type,-1,c,false),choice_text=l:GetTextForChoice(d[2],c),help=l:GetResolutionDetails(r.Type,p,-1,c)} end end; "
         "for _,r in ipairs(l:GetActiveResolutions()) do local d=m[r.Type]; assert(d,'active resolution metadata missing'); "
         "o[#o+1]={enact=false,id=r.ID,type=d[1],choice=-1,allowed=l:CanPropose(p) and l:CanProposeRepeal(r.ID,p),description=l:GetResolutionName(r.Type,r.ID,r.ProposerDecision,false),choice_text='',help=l:GetResolutionDetails(r.Type,p,r.ID,r.ProposerDecision)} end; "

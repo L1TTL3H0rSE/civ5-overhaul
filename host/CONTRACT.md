@@ -26,6 +26,10 @@ policy; the measured state-12 objection after a Congress proposal is still a gap
 
 ## R6 Congress proposals
 
+Proposer decision `RESOLUTION_DECISION_NONE` uses the real UI's `CHOICE_NONE=-1`,
+even though `GetChoicesForDecision` returns an empty list. These candidates still
+require `CanProposeEnact`; an empty list for any other decision is not replaced.
+
 `choices.congress` exposes the active league to its member: native `CanPropose`,
 remaining proposal count, and legal enact/repeal options with localized resolution,
 choice and help text. The audit retains the native legality flag for every candidate.

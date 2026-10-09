@@ -32,6 +32,9 @@ class Congress(unittest.TestCase):
         self.assertEqual(llm_agent.parse_response(json.dumps(dict(command=cmd,why='Required proposal')),obs)['command'],cmd)
         with self.assertRaises(ValueError): parse('league_enact 3 2',obs,None)
         with self.assertRaises(ValueError): parse('league_repeal 3',obs,None)
+        obs['choices']['congress'][0]['options'][0]['choice'] = -1
+        cmd=parse('league_enact 3 -1',obs,None)[1]['command']
+        self.assertEqual(llm_agent.parse_response(json.dumps(dict(command=cmd,why='No target required')),obs)['command'],cmd)
         obs['choices']['congress'][0]['options'][0].update(enact=False,choice=-1)
         cmd=parse('league_repeal 3',obs,None)[1]['command']
         self.assertEqual(test_choices.run.action_text([dict(cmd,seq=1,turn=253,phase='human_active',player=0)]),'1 253 human_active 0 -1 league_repeal 3 -1 -\n')

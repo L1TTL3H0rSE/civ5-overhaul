@@ -64,7 +64,8 @@ def main():
                 report['congress'] = obs
                 league = obs['choices']['congress'][0]
                 legal = league['options']; assert legal, 'No legal native proposals'
-                option = next(o for o in legal if o['enact'])
+                # NONE resolutions have no choice list in the getter but remain legal proposals in the real UI.
+                option = next(o for o in legal if o['enact'] and o['choice']==-1)
                 report['selected'] = option
                 action('league_enact', resolution=option['id'], choice=option['choice'])
                 assert obs['choices']['congress'][0]['remaining'] == league['remaining'] - 1

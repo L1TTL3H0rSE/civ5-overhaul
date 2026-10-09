@@ -1965,7 +1965,8 @@
       "checks_sha256": "9603cc8123b5af563de3e9dbd9cb97d58efe854410f5bfc3cd304e6094759819"
     },
     "diplomacy_congress": {
-      "status": "NOT RUN"
+      "status": "PASS for measured state28 friendship and blocker20 proposals; see individual entries",
+      "other_dialogues": "NOT RUN except state12 measured unsupported"
     },
     "localization": {
       "status": "PASS",
@@ -2761,6 +2762,78 @@
               "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
               "id": 3,
               "type": "RESOLUTION_PLAYER_EMBARGO"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Global Peace Accords",
+              "enact": true,
+              "help": "Unit maintenance costs are raised by 25% [ICON_GOLD] Gold. 2.0x [ICON_VICTORY_DOMINATION] Warmonger penalties for capturing cities and declaring war, and 0.5x [ICON_VICTORY_DOMINATION] Warmonger scores decay.[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 5,
+              "type": "RESOLUTION_STANDING_ARMY_TAX"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Scholars In Residence",
+              "enact": true,
+              "help": "Civilizations have -20% [ICON_RESEARCH] Technology cost for Technologies already discovered by another Civilization. Additional -2% for every City-State Ally, up to -50%.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 6,
+              "type": "RESOLUTION_MEMBER_DISCOVERED_TECH_DISCOUNT"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Cultural Heritage Sites",
+              "enact": true,
+              "help": "Each World Wonder provides +2 [ICON_CULTURE] Culture to its city, and each Great Work provides +1 [ICON_RESEARCH] Science to its city.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 10,
+              "type": "RESOLUTION_CULTURAL_HERITAGE_SITES"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Natural Heritage Sites",
+              "enact": true,
+              "help": "Each Natural Wonder provides +2 to all Yields when worked.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 11,
+              "type": "RESOLUTION_NATURAL_HERITAGE_SITES"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Endowment for the Arts",
+              "enact": true,
+              "help": "Increases up to 33% generation of Great Writers, Artists, and Musicians. Decreases up to 33% generation of Great Scientists, Engineers, and Merchants.[NEWLINE][NEWLINE]Civilizations with Scores from Policies and Great Works [COLOR_POSITIVE_TEXT]below the global median[ENDCOLOR] will receive a boost to [ICON_PRODUCTION] Production and [ICON_CULTURE] Culture up to 33%.[NEWLINE][NEWLINE]Details: The boosts are proportional to the difference between the score of the Civilization and the leader.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_FADING_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 15,
+              "type": "RESOLUTION_ARTS_FUNDING"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "World Science Initiative",
+              "enact": true,
+              "help": "Increases up to 33% generation of Great Scientists, Engineers, and Merchants. Decreases up to 33% generation of Great Writers, Artists, and Musicians.[NEWLINE][NEWLINE]Civilizations with Scores from Technologies and Future Tech [COLOR_POSITIVE_TEXT]below the global median[ENDCOLOR] will receive a boost to [ICON_FOOD] Food and [ICON_RESEARCH] Science up to 33%.[NEWLINE][NEWLINE]Details: The boosts are proportional to the difference between the score of the Civilization and the leader.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_FADING_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 16,
+              "type": "RESOLUTION_SCIENCES_FUNDING"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Casus Belli",
+              "enact": true,
+              "help": "The world recognizes the need for justifiable war to resolve diplomatic disputes.[NEWLINE][NEWLINE]While this resolution is active, unit maintenance costs are lowered by 15% [ICON_GOLD] Gold. 0.5x [ICON_VICTORY_DOMINATION] Warmonger penalties for capturing cities and declaring war, and 2x [ICON_VICTORY_DOMINATION] Warmonger scores decay.[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 22,
+              "type": "RESOLUTION_WORLD_WAR"
+            },
+            {
+              "choice": -1,
+              "choice_text": "",
+              "description": "Treasure Fleet",
+              "enact": true,
+              "help": "Begins the Treasure Fleet project. Once underway, Civilizations can contribute [ICON_PRODUCTION] Production towards its completion by selecting it in the city production list. When complete, Civilizations receive bonuses based on how much they contributed.[NEWLINE][NEWLINE][ICON_TROPHY_GOLD]: Grand Canal wonder appears in [ICON_CAPITAL] Capital. (Receive 1 [COLOR_POSITIVE_TEXT]Additional[ENDCOLOR] [ICON_INTERNATIONAL_TRADE] Trade Route. Grants all Naval Units except Submarines and Carriers the [COLOR_POSITIVE_TEXT]Treasure Fleet[ENDCOLOR] Promotion, which grants +10% [ICON_STRENGTH] Combat Strength when attacking, +1 [ICON_VISION] Sight, and the ability to heal [COLOR_POSITIVE_TEXT]Outside of Friendly Territory[ENDCOLOR].)[NEWLINE][ICON_TROPHY_SILVER]: Receive a free Great Admiral and 3 of your military units will be maintenance-free.[NEWLINE][ICON_TROPHY_BRONZE]: Receive one Frigate. 300 points towards next [ICON_GOLDEN_AGE] Golden Age.[NEWLINE][NEWLINE]Civilizations positively affected by this:[COLOR_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_POSITIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+              "id": 27,
+              "type": "RESOLUTION_TREASURE_FLEET"
             }
           ],
           "remaining": 1
@@ -2775,43 +2848,43 @@
         }
       ],
       "selected": {
-        "choice": 1,
-        "choice_text": "Greece",
-        "description": "Sanction: Greece",
+        "choice": -1,
+        "choice_text": "",
+        "description": "Global Peace Accords",
         "enact": true,
-        "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
-        "id": 3,
-        "type": "RESOLUTION_PLAYER_EMBARGO"
+        "help": "Unit maintenance costs are raised by 25% [ICON_GOLD] Gold. 2.0x [ICON_VICTORY_DOMINATION] Warmonger penalties for capturing cities and declaring war, and 0.5x [ICON_VICTORY_DOMINATION] Warmonger scores decay.[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+        "id": 5,
+        "type": "RESOLUTION_STANDING_ARMY_TAX"
       },
       "checks": {
-        "path": "host\\work\\r6\\congress-options-save\\checks.json",
-        "sha256": "2e200bca1533129593db7813b2fbf6364ebdde7365de7521b221a704e240371a"
+        "path": "host/work/r6/congress-none-native/checks.json",
+        "sha256": "307f349ce0a48f3f80966f8ec45fe91756ea3d9192653c0c738f49d784cc489b"
       },
       "command": [
         "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\runtime\\target\\debug\\civ5-runtime.exe",
         "session",
         "--host",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin\\civ5host64.exe",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-bin\\civ5host64.exe",
         "--interactive",
         "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1",
         "--timeout-ms",
         "3600000",
         "--",
         "--mode",
         "new",
         "--out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1",
         "--dll",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin\\CvGameCore_Expansion2.dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-bin\\CvGameCore_Expansion2.dll",
         "--db",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\gameplay.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1\\gameplay.db",
         "--text",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\localization.db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1\\localization.db",
         "--game",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-bin",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-bin",
         "--map",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\tiny_map.lua",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1\\tiny_map.lua",
         "--seed",
         "12345",
         "--observe-players",
@@ -2823,18 +2896,18 @@
         "--command",
         "none",
         "--save-out",
-        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\checkpoint.c5rt"
+        "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1\\checkpoint.c5rt"
       ],
       "save": {
-        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\checkpoint.c5rt",
-        "sha256": "ff42bc2fcd506d5b11b552a9c7ed6104f45cd332150298f7c11829855a534975",
-        "size": 158234,
-        "mtime_utc": "2026-10-09T16:17:13.044744+00:00"
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-none-native\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+        "sha256": "9ff26948829c159e1bd6a9e97e2e7c42a2340548a429bb6b18c823c493137eef",
+        "size": 158246,
+        "mtime_utc": "2026-10-09T16:50:56.531213+00:00"
       },
       "session": {
         "error": null,
         "host_exit_code": 0,
-        "host_pid": 32272,
+        "host_pid": 38988,
         "observation_mode": "player_v1",
         "observe_players": [
           0,
@@ -2844,7 +2917,49 @@
         "version": 1
       },
       "audit": "PASS",
-      "limit": "Exploratory next end_turn hit real diplomatic objection state=12, still unsupported; no silent skip; first failure retained under congress-options-native"
+      "limit": "Exploratory next end_turn hit real diplomatic objection state=12, still unsupported; no silent skip; first failure retained under congress-options-native",
+      "earlier_measurement": {
+        "checks": {
+          "path": "host\\work\\r6\\congress-options-save\\checks.json",
+          "sha256": "2e200bca1533129593db7813b2fbf6364ebdde7365de7521b221a704e240371a"
+        },
+        "selected": {
+          "choice": 1,
+          "choice_text": "Greece",
+          "description": "Sanction: Greece",
+          "enact": true,
+          "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+          "id": 3,
+          "type": "RESOLUTION_PLAYER_EMBARGO"
+        },
+        "before": [
+          {
+            "can_propose": true,
+            "id": 0,
+            "options": [
+              {
+                "choice": 1,
+                "choice_text": "Greece",
+                "description": "Sanction: Greece",
+                "enact": true,
+                "help": "No [ICON_INTERNATIONAL_TRADE] Trade Routes, Deals, or Corporation Franchises can be established with the chosen Civilization (excluding Vassals). Their Corporation Franchises are removed from foreign cities. 0.5x Warmonger penalty when declaring war on the sanctioned Civilization or conquering cities owned by them.[ENDCOLOR][NEWLINE][NEWLINE]Civilizations negatively affected by this:[COLOR_FADING_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Rome[COLOR_NEGATIVE_TEXT][NEWLINE][ICON_BULLET]Greece[COLOR_WHITE][NEWLINE][NEWLINE]Civilizations will vote to help themselves and friends, and hurt their enemies/competitors.",
+                "id": 3,
+                "type": "RESOLUTION_PLAYER_EMBARGO"
+              }
+            ],
+            "remaining": 1
+          }
+        ],
+        "save": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r6\\host\\work\\r6\\congress-options-save\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "ff42bc2fcd506d5b11b552a9c7ed6104f45cd332150298f7c11829855a534975",
+          "size": 158234,
+          "mtime_utc": "2026-10-09T16:17:13.044744+00:00"
+        },
+        "qualification": "Execution PASS; option list incomplete before CHOICE_NONE fix"
+      },
+      "choice_none": "Real RESOLUTION_DECISION_NONE -> CHOICE_NONE=-1, then native CanProposeEnact; not a default for unknown decisions",
+      "legal_repeal": "NOT RUN; no eligible active repeal state measured"
     },
     "diplomacy": {
       "status": "PASS",

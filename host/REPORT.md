@@ -9,8 +9,12 @@ then accept skip and save with host exit 0 and full fog audit PASS. This is a Di
 state, not blocking type 28, and this reproduced R5 state is not the Austria load.
 
 Congress type 20: PASS for the requested decision boundary. The reproduced R5
-Industrial-start state at turn 253 offers real legal proposals; enact resolution 3,
-choice 1 consumes one proposal and clears the blocker through the native net handler.
+Industrial-start state at turn 253 offers real legal proposals, including resolutions
+whose native proposer decision is `NONE` (`CHOICE_NONE=-1`). Enact resolution 5,
+choice -1 consumes one proposal and clears the blocker through the native net handler.
+The earlier sanction-only observation omitted those choices; its execution check
+passed but it was not a complete option-list qualification. The corrected native run
+includes them and passes. A successful repeal on an eligible active resolution is NOT RUN.
 The next skip, v1 save, both-viewer fog audit and host exit 0 pass. The exploratory
 next turn separately exposed diplomacy state 12; it remains unsupported. This R5
 Congress state belongs to a new Industrial scenario, not the loaded Austria copy.
