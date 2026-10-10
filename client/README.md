@@ -1,5 +1,29 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C3d P2 measurements
+
+**PARTIAL / FAIL; 0 of 9 pixel discrepancies closed.** All nine gated rebuilds
+retain A4c's 577881 pixels >2 and label offsets -24 / -8. Each ran all 390
+vectors with unchanged 387 PASS / 3 GAMECORE-exposure FAIL, then captured three
+stable frames. Renderer/layout observations now include last-draw incoming
+and child clips, image/grid source/destination rectangles, texture extent and
+text origin/baseline, plus layout inputs. These are own-client observations.
+No layout, shader, clipping or source-selection behavior was tuned.
+
+To re-measure the retained final triplet against the unchanged A4c rectangles:
+
+```powershell
+python client/tools/c3d_measure.py --dir host/work/astra/20261010-c3d/a4c-09
+```
+
+The directory contains three read-only reference copies, three own frames
+named `own-p2-1.png` through `own-p2-3.png`, and `own-p2-tree.json`. The wrapper
+uses `a4_compare` with all 45 fixed regions from the committed A4c evidence;
+its original CLI remains compatible. No AA rim, registration or masks are
+introduced. See [questions](spec/c3d-open-questions.md),
+[evidence](../stand/evidence/c3d-m1-pixels.json) and [REPORT](../host/REPORT.md).
+Current native source/caption/clip/raster gaps prevent a justified pixel fix.
+
 **MainMenu shown and RestoreUI complete; overall M1 remains PARTIAL.**
 The unchanged FrontEnd/MainMenu run on the named cold-menu fixture. Of 45
 attempted contexts, 22 finish paired Lua and registered callbacks, 23 fail;

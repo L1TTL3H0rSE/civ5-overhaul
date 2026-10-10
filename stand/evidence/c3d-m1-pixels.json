@@ -4,7 +4,7 @@
   "verdict": "FAIL",
   "branch": "codex/C3d",
   "base_commit": "af3df7cf72833a1036e0f8d2ee817efe03d4ca3f",
-  "recorded_utc": "2026-10-10T17:09:14.932307+00:00",
+  "recorded_utc": "2026-10-10T17:11:22.965864+00:00",
   "authority": "Task C3d; decisions 21, 22/14a, 27, 37, 41-43; plan 8v/8x/8y/8z/9a/9b",
   "role_boundary": "COMPLIED: no analyst artifacts, Firaxis EXE/DLL, .env, original game/engine, Computer Use, downloads, installed-input modifications, push or merge. Game DATA through own loaders. Only authorized external write is owner C3d impl-status.md.",
   "changes": "Observation fields and fixed A4c comparison regions only. No rendering/layout correction is inferred from reference pixels.",
@@ -17694,7 +17694,8 @@
     "1c40e8b619748a8f528feb8f1d85da78b1c8e2fc C3d A4c-02: verify detail crop and source selection without substituting art",
     "f6b9936134ebd225aa8d2f6175a7286758d3434c C3d A4c-03: account for bottom trim source and clipped extent",
     "e24bb4ad5d07e0949d49c083aa3fcf266e916a68 C3d A4c-04: verify independent grid borders and identify trim extent question",
-    "46b3f66f5900ea8b8131efcb9d8f455079cdc732 C3d A4c-08: bound logo sampling and blend unknowns with unchanged source geometry"
+    "46b3f66f5900ea8b8131efcb9d8f455079cdc732 C3d A4c-08: bound logo sampling and blend unknowns with unchanged source geometry",
+    "bfac724335dd1d9ab67e79af560e83df7b169d8f C3d A4c-09: retain correct P2 crop and locate two background rounding failures"
   ],
   "reference_profile": {
     "label": "A4b separately labelled actual windowed profile",
@@ -17883,8 +17884,8 @@
   },
   "open_questions_artifact": {
     "path": "client\\spec\\c3d-open-questions.md",
-    "sha256": "42ac5a09f56cffdb0dead29d44f852f0e9d350c0a7b7ffc7736e3179669adc08",
-    "bytes": 14033
+    "sha256": "8986213fa9c3200e130a63af7ca58c3dd99a45dca9fb2102285caae2536cb346",
+    "bytes": 14334
   },
   "source_and_tool_hashes": [
     {
@@ -17926,8 +17927,8 @@
   "local_procedure_hashes": [
     {
       "path": "host\\work\\astra\\20261010-c3d\\checks.py",
-      "sha256": "ed7921530c03b64b52de3c81a76df3265ee19201a7b37feb6d0d731f2e2dc74a",
-      "bytes": 3214
+      "sha256": "af6ad587f929e02a303239df09831bd2578f2d04a2930f036fd07779ff720572",
+      "bytes": 3247
     },
     {
       "path": "host\\work\\astra\\20261010-c3d\\diagnostics.py",
@@ -17936,8 +17937,8 @@
     },
     {
       "path": "host\\work\\astra\\20261010-c3d\\documents.py",
-      "sha256": "81a3fe5b2ca5a84a9e0b1a85f73225bd93e23ae1c0a49308092f03185d258690",
-      "bytes": 11217
+      "sha256": "4e085d0d1e2e174dd7f7b9c973783b0bb1947660ad0085ed5d88c84feebcb356",
+      "bytes": 11390
     },
     {
       "path": "host\\work\\astra\\20261010-c3d\\evidence.py",
@@ -17970,6 +17971,628 @@
       "bytes": 4008
     }
   ],
+  "loader-results": {
+    "status_counts": {
+      "PASS": 728
+    },
+    "pixel_decode_counts": {
+      "PASS": 104,
+      "UNSUPPORTED": 13
+    },
+    "kinds": {
+      "fpk-package": 147,
+      "fpk-entry": 441,
+      "dds-header": 117,
+      "tile-pair-C1-zero-transparent": 11,
+      "ggxml": 12
+    },
+    "raw_artifact": "host/work/astra/20261010-c3d/native-loader.log",
+    "sha256": "7a6a02c8b70931657e7599b8fabdf07e97b9214efb8e4d73feb9bc2c4f4581b5"
+  },
+  "checks": {
+    "commands": [
+      {
+        "name": "native-self-test",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\client\\out\\client.exe",
+          "--self-test",
+          "--profile",
+          "client/out/c3c-profile.json"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "9644e9ee5a9b8a6461dc04b8af76ee5309f158d2ad22165c23c1d92ff099dee9",
+        "log_last_write_utc": "2026-10-10T17:09:41.690563+00:00"
+      },
+      {
+        "name": "python-tools",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "client/tools",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "9ac0c44239b9f1216a3028aa55fd3f8fe6f0efc27b4d3347ecf12189f45e442c",
+        "log_last_write_utc": "2026-10-10T17:09:43.010477+00:00"
+      },
+      {
+        "name": "a4-comparison-self-test",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/a4_compare.py",
+          "--self-test"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "9f37efeb2ac5f56ec730c2a937665d6f0a667403caacb1ed097df0ce64e93a39",
+        "log_last_write_utc": "2026-10-10T17:09:43.228910+00:00"
+      },
+      {
+        "name": "c3d-fixed-regions-self-test",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/c3d_measure.py",
+          "--self-test"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "4d0e0d11b39620e98f2779252e531499adcb93cc2d60c5520c63d4e61b3a62a2",
+        "log_last_write_utc": "2026-10-10T17:09:43.340226+00:00"
+      },
+      {
+        "name": "contract-schema-self-test",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/contract_vectors.py",
+          "--self-test"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "4f690afe998243f161df7bc6dbe7fa9995cd57bcf94c471bcd70c5533f7c7c9f",
+        "log_last_write_utc": "2026-10-10T17:09:43.429873+00:00"
+      },
+      {
+        "name": "contract-schema",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/contract_vectors.py"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "913be1f23abbfd96d689934a9252f79d7f6790dda1f2c4dcd88140e51bf13bb9",
+        "log_last_write_utc": "2026-10-10T17:09:43.596408+00:00"
+      },
+      {
+        "name": "native-loader",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\client\\out\\client.exe",
+          "--loader-tests",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "client/out/c3c-profile.json"
+        ],
+        "exit": 0,
+        "exit_source": "Observed checks.py run() success and PASS output before later source-path verification error; commands not rerun",
+        "log_sha256": "7a6a02c8b70931657e7599b8fabdf07e97b9214efb8e4d73feb9bc2c4f4581b5",
+        "log_last_write_utc": "2026-10-10T17:09:46.805294+00:00"
+      }
+    ],
+    "build_inputs_match": true,
+    "vector_sources_unchanged": true,
+    "native_loader_counts": {
+      "PASS": 728
+    },
+    "pixel_decode_counts": {
+      "PASS": 104,
+      "UNSUPPORTED": 13
+    },
+    "verification_completed_utc": "2026-10-10T17:10:29.789768+00:00",
+    "verification_recovery": "The first checks.py completed all seven commands successfully, then treated src\\assets.cpp as an out path. Final verification uses Path.parts and passes; no compiler, vector or loader run was repeated.",
+    "preview_visual_review": {
+      "status": "INSPECTED",
+      "files": [
+        "diff-preview.png",
+        "menu-preview.png"
+      ],
+      "scope": "Labels/titles legible; illustrative resizing and x4 difference clearly labelled; original metric inputs unchanged."
+    }
+  },
+  "independent-check": {
+    "status": "PASS",
+    "implementation": "Independent Pillow PNG decoding + NumPy integer channel differences/reductions",
+    "limit": "Independent arithmetic cross-check, not independent agent/native acceptance; plain RGB, no AA rim",
+    "steps": [
+      {
+        "step": "baseline",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-06",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-07",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-05",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-01",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-02",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-03",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-04",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-08",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "step": "a4c-09",
+        "regions_verified": 45,
+        "diff_png_exact": true,
+        "own_byte_stability": true,
+        "own_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+        "background_outliers": [
+          {
+            "x": 1338,
+            "y": 1470,
+            "reference": [
+              110,
+              91,
+              63
+            ],
+            "own": [
+              110,
+              88,
+              62
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "x": 1339,
+            "y": 1470,
+            "reference": [
+              133,
+              111,
+              76
+            ],
+            "own": [
+              133,
+              108,
+              75
+            ],
+            "difference": [
+              0,
+              3,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "preview-hashes": {
+    "diff-preview.png": {
+      "sha256": "e8b1fc50b93967165650a538aca2ec2c1747fcff6f78de772118db8a14514c6a",
+      "bytes": 1394488
+    },
+    "menu-preview.png": {
+      "sha256": "16093f76ce2a41ff17468eaf07fa1e38f82c6979a714379b72a059c2c07fa339",
+      "bytes": 893882
+    }
+  },
   "geometry-audit": {
     "status": "PASS own-implementation diagnostic assertions; native rules NOT VERIFIED",
     "basis": "Actual C3d draw arguments and unchanged shader clip predicate, not a proposed native behavior.",
@@ -18576,6 +19199,11 @@
       "status": "PROCESS NOT STARTED",
       "observed_error": "FileNotFoundError: [WinError 2] from subprocess.run with a relative client/out/client.exe path",
       "note": "The ignored step script now supplies the absolute own-client path. The already successful A4c-06 build and complete 390-vector result were retained. Actual capture then exited 2 with its explicit partial diagnostics."
+    },
+    "final_check_metadata_recovery": {
+      "status": "CORRECTED / VERIFIED",
+      "observed_error": "src\\assets.cpp was incorrectly joined below client/out by a slash-only prefix test",
+      "tests": "All seven check commands had already returned 0, including the sole 728-PASS loader run. Source/executable hashes and unchanged contract/vector files were then verified with Path.parts. The loader was not rerun."
     }
   }
 }

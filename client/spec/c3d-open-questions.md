@@ -78,7 +78,7 @@ Own draw order submits each Image after its button. Their physical y positions a
 
 C2-LAYOUT-03/04 defines outside anchoring, C2-STYLE-07 defines creation order and explicitly leaves the clipping pipeline unproved, and C2-SCALE-09 defines the predicate given a clip. None defines how ordinary Grid/GridButton/Stack parents produce that clip, or whether outside anchoring changes it. NoClip defaults to false here.
 
-**Analyst request:** specify clip inheritance for an outside-anchored Image under GridButton, for its ancestor Stack, and the receiver-versus-descendant meaning of NoClip. Supply pixel/clip vectors for inside/outside children with all relevant flag combinations. Separately reconcile the reference y values 840,930,1020,1110,1200,1424 with A4c-06/07; disabling our clip would not resolve those position differences. No clip was guessed or disabled. Repeat evidence: `a4c-05/`.
+**Analyst request:** specify clip inheritance for an outside-anchored Image under GridButton, for its ancestor Stack, and the receiver-versus-descendant meaning of NoClip. Supply pixel/clip vectors for inside/outside children with all relevant flag combinations. Separately reconcile the reference y values 840,930,1020,1110,1200,1424 with A4c-06/07; disabling our clip would not resolve those position differences. The M1 landmark table also describes the XML separator as 300x2, whereas the actual selected control and A4c measurement are 300x1 logical (600x2 physical); please reconcile that data statement without changing the measured region. No clip was guessed or disabled. Repeat evidence: `a4c-05/`.
 
 ## A4c-01: top ornament outside the grid
 
