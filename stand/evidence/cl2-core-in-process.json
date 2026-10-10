@@ -1,0 +1,2514 @@
+{
+  "task": "CL2",
+  "status": "DONE",
+  "scope": "Requested engine/library deliverables; M2 client/HUD and M3 acceptance are NOT RUN.",
+  "created_utc": "2026-10-10T20:42:19.972301+00:00",
+  "branch": "codex/CL2",
+  "base": "51eda9f8abe0a4571da5c4890596b8d4ce416cd5",
+  "implementation_commits": [
+    "b00ef440d8a9ebbf514083a4bf8e6c8f7b56b983 CL2: expose the x64 host core through an in-process C ABI",
+    "b62a79b667dd22c64fb5ec61effe4ab9918bcb4f CL2: probe caller Lua bindings against owner saves and host evidence",
+    "036d191c429187038e3944d9542031af81eed5aa CL2: record two-cycle lifetime bounds and measured failure paths",
+    "015e004803b5b8e97410278d3127bb277c54c1b1 CL2: document caller Lua ownership and client integration limits"
+  ],
+  "final_evidence_commit": "Containing commit; full ID in owner CL2 impl-status.md.",
+  "gates": {
+    "build": "PASS",
+    "patch_order": "PASS",
+    "native_probe": "PASS",
+    "caller_hud_values_vs_host": "PASS",
+    "r11_available_values": "PASS",
+    "r11_reference_coverage": "PARTIAL",
+    "two_cycle_lifetime": "PASS",
+    "standalone_host_byte_regression": "PASS",
+    "unit_tests": "PASS",
+    "deep_registration_allocation_failure": "FAIL",
+    "unchanged_vp_eui_hud": "NOT RUN",
+    "m3_turn_through_client": "NOT RUN"
+  },
+  "abi": {
+    "header": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\core\\civ5core64.h",
+      "bytes": 1311,
+      "sha256": "ef6ade70bc1c967a2c1d7790827b131ff739ba30dc3ab8eee81c205208565a83"
+    },
+    "functions": [
+      "open",
+      "load_save",
+      "lua_attach",
+      "last_error",
+      "close"
+    ],
+    "prefix": "civ5core_",
+    "handle": "uint64_t generation, zero is failure",
+    "threading": "One live core; opening thread only",
+    "ownership": "Caller shared r1_lua state; lua_close before core close; close refuses live state; stale handles refuse"
+  },
+  "binaries": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+      "bytes": 332288,
+      "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+      "bytes": 17271808,
+      "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+      "bytes": 477184,
+      "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+      "bytes": 120814,
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+      "bytes": 48128,
+      "sha256": "fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+      "bytes": 1056768,
+      "sha256": "78a32b34ca96447163d3e7cd5e461a32fcf87048f22729a6b5ad3e3b233bdb23"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+      "bytes": 1059328,
+      "sha256": "3d784569281070a5c6eb03867391e7d0f13094d57e16101e02b3822e8b7b2067"
+    }
+  ],
+  "binary_hash_scope": "All private runtime bundle DLLs and tested executables; system DLL/WinSxS runtime hashes are not captured.",
+  "inputs": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+      "bytes": 1010,
+      "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+      "bytes": 1356,
+      "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+    }
+  ],
+  "inputs_after": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+      "bytes": 1010,
+      "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+      "bytes": 1356,
+      "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+    }
+  ],
+  "environment": {
+    "CIV5_R1_JOURNAL_SUMMARY": "2",
+    "CIV5_R1_JOURNAL_PERSISTENT": "1",
+    "CIV5_R7_PERF": "0"
+  },
+  "probe": {
+    "command": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\memory_gate.py",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json"
+    ],
+    "inputs_before": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+        "bytes": 1356,
+        "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+      }
+    ],
+    "binaries": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+        "bytes": 48128,
+        "sha256": "fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+        "bytes": 332288,
+        "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "bytes": 17271808,
+        "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+        "bytes": 120814,
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    ],
+    "environment": {
+      "CIV5_R1_JOURNAL_SUMMARY": "2",
+      "CIV5_R1_JOURNAL_PERSISTENT": "1",
+      "CIV5_R7_PERF": "0"
+    },
+    "pid": 18472,
+    "exit": 0,
+    "wall_seconds": 39.263964500045404,
+    "inputs_after": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+        "bytes": 1356,
+        "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+      }
+    ],
+    "probe": {
+      "status": "PASS",
+      "error": "",
+      "pid": 18472,
+      "initial_private_bytes": 1069056,
+      "final_private_bytes": 34283520,
+      "initial_handles": 63,
+      "final_handles": 132,
+      "retained_growth_bound_bytes": 16777216,
+      "cycles": [
+        {
+          "turn": 128,
+          "values": {
+            "science": 16.0,
+            "city_population": 6.0,
+            "city_id": 1174.0,
+            "turn": 128.0,
+            "happiness": 26.0,
+            "gold": 62.0,
+            "gold_times100": 6290.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 13.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 96.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.02333,
+          "load_seconds": 19.986145,
+          "close_seconds": 0.066242,
+          "private_loaded_bytes": 195366912,
+          "private_closed_bytes": 26275840,
+          "handles_closed": 131,
+          "lifetime": "PASS"
+        },
+        {
+          "turn": 139,
+          "values": {
+            "science": 21.0,
+            "city_population": 7.0,
+            "city_id": 1174.0,
+            "turn": 139.0,
+            "happiness": 26.0,
+            "gold": 232.0,
+            "gold_times100": 23230.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 14.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 84.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.028091,
+          "load_seconds": 16.243553,
+          "close_seconds": 0.080285,
+          "private_loaded_bytes": 207290368,
+          "private_closed_bytes": 34213888,
+          "handles_closed": 131,
+          "lifetime": "PASS"
+        }
+      ]
+    },
+    "unsupported": [],
+    "status": "PASS"
+  },
+  "journals": [
+    {
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\cycle1\\calls.jsonl",
+        "bytes": 10446522,
+        "sha256": "7193650cb80791987f71fb890189c13698fa3474642db7b5cbb6c67a7fbfe791"
+      },
+      "loaded_lock_depth": [
+        0
+      ],
+      "unsupported_count": 0
+    },
+    {
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\cycle2\\calls.jsonl",
+        "bytes": 10447193,
+        "sha256": "0858f4e03cb0c8bbe352e5fa809bb9a3c5f26099e1dbe2dd278a7bb15375d263"
+      },
+      "loaded_lock_depth": [
+        0
+      ],
+      "unsupported_count": 0
+    }
+  ],
+  "comparison": {
+    "status": "PARTIAL",
+    "r11_status": "PARTIAL",
+    "host_status": "PASS",
+    "inputs": {
+      "128": {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+        "bytes": 1842543
+      },
+      "139": {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\astra-cl0-20261010.Civ5Save",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\astra-cl0-20261010.Civ5Save",
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+        "bytes": 1983032
+      }
+    },
+    "artifacts": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\probe.json",
+        "bytes": 1633,
+        "sha256": "d6baf9e04d51527b13cd48853574d4dbdb556f9039b80909a0fc416be81c540a"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\stand\\evidence\\r11-owner-game.json",
+        "bytes": 194802,
+        "sha256": "740419c183a1197dd8dfdb845cc17d54bd95bae3ff3fcc0cc4b8e1d166d53a26"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-load-final3-00-load-1\\snap_final.json",
+        "bytes": 6861772,
+        "sha256": "90b45d36673a107ceeb44cc1c7f79501cd6ec9a680ef0571c5980d1b6d691d7c",
+        "expected_sha256": "90b45d36673a107ceeb44cc1c7f79501cd6ec9a680ef0571c5980d1b6d691d7c"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\measurement.json",
+        "bytes": 451993,
+        "sha256": "45ba995a684c3d2e1c451239f07e5c0f9a7e477bb66424a17e782d26640a91e1",
+        "expected_sha256": "45ba995a684c3d2e1c451239f07e5c0f9a7e477bb66424a17e782d26640a91e1"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_initial_p0.json",
+        "bytes": 414742,
+        "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59",
+        "expected_sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-load-final3-01-load-1\\snap_final.json",
+        "bytes": 6904914,
+        "sha256": "53433873db2b5d7126dc3568b1b54d78a54880d0da213a2976f6ca49ff48042b",
+        "expected_sha256": "53433873db2b5d7126dc3568b1b54d78a54880d0da213a2976f6ca49ff48042b"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\measurement.json",
+        "bytes": 178871,
+        "sha256": "8e72b1e28989ffa3e49b54becb103ac66fd20c7c9275d077e3bdaeeeb1436696",
+        "expected_sha256": "8e72b1e28989ffa3e49b54becb103ac66fd20c7c9275d077e3bdaeeeb1436696"
+      },
+      {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_initial_p0.json",
+        "bytes": 400278,
+        "sha256": "a916bf4ab9b99ce9b0cde0e7f406877a13af5f2a88e89dc90f58efd3b0fc9c6d",
+        "expected_sha256": "a916bf4ab9b99ce9b0cde0e7f406877a13af5f2a88e89dc90f58efd3b0fc9c6d"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\snap_initial.json",
+        "bytes": 7081884,
+        "sha256": "ef28be3bbd2c3c28fd21e4f27641920416d7a64c7ca6db40cdf7e377db43b0fd"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\obs_initial_p0.json",
+        "bytes": 414742,
+        "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\cl2-values.json",
+        "bytes": 413,
+        "sha256": "85d54c0e77377f1c76fb52adf97f7aec34e514bd5b7fa7e32eb0dc3b454c3eb1"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\snap_initial.json",
+        "bytes": 7127469,
+        "sha256": "d92015c417a990d826f9b834b576dfe838fb7e7a22ba2f666276fb5746ac0e19"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\obs_initial_p0.json",
+        "bytes": 400278,
+        "sha256": "a916bf4ab9b99ce9b0cde0e7f406877a13af5f2a88e89dc90f58efd3b0fc9c6d"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\cl2-values.json",
+        "bytes": 415,
+        "sha256": "ff5dd0a41cb51d13d5fcecf408d85ba6daf50e9b3739fb0749a169097c8c2fe3"
+      }
+    ],
+    "cycles": [
+      {
+        "cycle": 0,
+        "turn": 128,
+        "comparisons": {
+          "turn": {
+            "actual": 128.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 128
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 128
+            }
+          },
+          "active_player": {
+            "actual": 0.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 0
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 0
+            }
+          },
+          "player_name": {
+            "actual": "Augustus Caesar",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Augustus Caesar"
+            }
+          },
+          "civilization_short": {
+            "actual": "Rome",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Rome"
+            }
+          },
+          "civilization_type": {
+            "actual": "CIVILIZATION_ROME",
+            "r11": {
+              "status": "PASS",
+              "expected": "CIVILIZATION_ROME"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "CIVILIZATION_ROME"
+            }
+          },
+          "gold": {
+            "actual": 62.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 62
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 62
+            }
+          },
+          "gold_times100": {
+            "actual": 6290.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 6290
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 6290
+            }
+          },
+          "num_cities": {
+            "actual": 3.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 3
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 3
+            }
+          },
+          "science": {
+            "actual": 16.0,
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 16
+            }
+          },
+          "happiness": {
+            "actual": 26.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 26
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 26
+            }
+          },
+          "excess_happiness": {
+            "actual": 96.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 96
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 96
+            }
+          },
+          "team": {
+            "actual": 0.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 0
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 0
+            }
+          },
+          "tech_count": {
+            "actual": 13.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 13
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 13
+            }
+          },
+          "city_id": {
+            "actual": 1174.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 1174
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 1174
+            }
+          },
+          "city_name": {
+            "actual": "Rome",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Rome"
+            }
+          },
+          "city_name_key": {
+            "actual": "TXT_KEY_CITY_NAME_ROME",
+            "r11": {
+              "status": "PASS",
+              "expected": "TXT_KEY_CITY_NAME_ROME"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "TXT_KEY_CITY_NAME_ROME"
+            }
+          },
+          "city_population": {
+            "actual": 6.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 6
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 6
+            }
+          },
+          "unit_id": {
+            "actual": 1002.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 1002
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 1002
+            }
+          },
+          "unit_type": {
+            "actual": "UNIT_WARRIOR",
+            "r11": {
+              "status": "PASS",
+              "expected": "UNIT_WARRIOR"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "UNIT_WARRIOR"
+            }
+          },
+          "unit_x": {
+            "actual": 68.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 68
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 68
+            }
+          },
+          "unit_y": {
+            "actual": 32.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 32
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 32
+            }
+          }
+        }
+      },
+      {
+        "cycle": 1,
+        "turn": 139,
+        "comparisons": {
+          "turn": {
+            "actual": 139.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 139
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 139
+            }
+          },
+          "active_player": {
+            "actual": 0.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 0
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 0
+            }
+          },
+          "player_name": {
+            "actual": "Augustus Caesar",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Augustus Caesar"
+            }
+          },
+          "civilization_short": {
+            "actual": "Rome",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Rome"
+            }
+          },
+          "civilization_type": {
+            "actual": "CIVILIZATION_ROME",
+            "r11": {
+              "status": "PASS",
+              "expected": "CIVILIZATION_ROME"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "CIVILIZATION_ROME"
+            }
+          },
+          "gold": {
+            "actual": 232.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 232
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 232
+            }
+          },
+          "gold_times100": {
+            "actual": 23230.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 23230
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 23230
+            }
+          },
+          "num_cities": {
+            "actual": 3.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 3
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 3
+            }
+          },
+          "science": {
+            "actual": 21.0,
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 21
+            }
+          },
+          "happiness": {
+            "actual": 26.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 26
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 26
+            }
+          },
+          "excess_happiness": {
+            "actual": 84.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 84
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 84
+            }
+          },
+          "team": {
+            "actual": 0.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 0
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 0
+            }
+          },
+          "tech_count": {
+            "actual": 14.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 14
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 14
+            }
+          },
+          "city_id": {
+            "actual": 1174.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 1174
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 1174
+            }
+          },
+          "city_name": {
+            "actual": "Rome",
+            "r11": {
+              "status": "NOT RECORDED",
+              "reason": "reference value missing"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "Rome"
+            }
+          },
+          "city_name_key": {
+            "actual": "TXT_KEY_CITY_NAME_ROME",
+            "r11": {
+              "status": "PASS",
+              "expected": "TXT_KEY_CITY_NAME_ROME"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "TXT_KEY_CITY_NAME_ROME"
+            }
+          },
+          "city_population": {
+            "actual": 7.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 7
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 7
+            }
+          },
+          "unit_id": {
+            "actual": 1002.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 1002
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 1002
+            }
+          },
+          "unit_type": {
+            "actual": "UNIT_WARRIOR",
+            "r11": {
+              "status": "PASS",
+              "expected": "UNIT_WARRIOR"
+            },
+            "host": {
+              "status": "PASS",
+              "expected": "UNIT_WARRIOR"
+            }
+          },
+          "unit_x": {
+            "actual": 68.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 68
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 68
+            }
+          },
+          "unit_y": {
+            "actual": 32.0,
+            "r11": {
+              "status": "PASS",
+              "expected": 32
+            },
+            "host": {
+              "status": "PASS",
+              "expected": 32
+            }
+          }
+        }
+      }
+    ],
+    "limits": [
+      "R11 did not record player_name, civilization_short, science or localized city_name.",
+      "A missing reference is NOT RECORDED; a missing probe value is FAIL.",
+      "This compares values only; execution, lifetime and input identity are separate gates."
+    ]
+  },
+  "lifetime": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\stand\\evidence\\cl2-lifetime.json",
+      "bytes": 10348,
+      "sha256": "2d659f081ef98a168628d3beaf45805e5f11a73e232f70365807996b30ec4d67"
+    },
+    "status": "PASS",
+    "scope": "Two required cycles in one process: T128 then T139; no general leak-free claim.",
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\run.json",
+      "bytes": 7312,
+      "sha256": "d8df7f2c442781bd84b597a4a09d0d7442256d412a14ded8808da911719bc844"
+    },
+    "probe_source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\main.cpp",
+      "bytes": 9365,
+      "sha256": "293d395027837d1bd7c77bb15c95bafdec93e7b80ce2d58b6495141ac8a2fe07"
+    },
+    "checks": [
+      {
+        "check": "attach before load refused",
+        "status": "PASS"
+      },
+      {
+        "check": "second live core refused",
+        "status": "PASS"
+      },
+      {
+        "check": "wrong-thread close refused",
+        "status": "PASS"
+      },
+      {
+        "check": "first attachment allocation failure returns last_error",
+        "status": "PASS"
+      },
+      {
+        "check": "caller fixture proxies replaced and UI preserved",
+        "status": "PASS"
+      },
+      {
+        "check": "same-state repeat attach succeeds",
+        "status": "PASS"
+      },
+      {
+        "check": "second independent Lua state refused",
+        "status": "PASS"
+      },
+      {
+        "check": "close with live caller state refused and bindings stay usable",
+        "status": "PASS"
+      },
+      {
+        "check": "lua_close then core close succeeds",
+        "status": "PASS"
+      },
+      {
+        "check": "closed handle attach refused",
+        "status": "PASS"
+      },
+      {
+        "check": "duplicate close refused",
+        "status": "PASS"
+      },
+      {
+        "check": "closed generation refused after replacement core opens",
+        "status": "PASS"
+      }
+    ],
+    "measurement": {
+      "status": "PASS",
+      "error": "",
+      "pid": 18472,
+      "initial_private_bytes": 1069056,
+      "final_private_bytes": 34283520,
+      "initial_handles": 63,
+      "final_handles": 132,
+      "retained_growth_bound_bytes": 16777216,
+      "cycles": [
+        {
+          "turn": 128,
+          "values": {
+            "science": 16.0,
+            "city_population": 6.0,
+            "city_id": 1174.0,
+            "turn": 128.0,
+            "happiness": 26.0,
+            "gold": 62.0,
+            "gold_times100": 6290.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 13.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 96.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.02333,
+          "load_seconds": 19.986145,
+          "close_seconds": 0.066242,
+          "private_loaded_bytes": 195366912,
+          "private_closed_bytes": 26275840,
+          "handles_closed": 131,
+          "lifetime": "PASS"
+        },
+        {
+          "turn": 139,
+          "values": {
+            "science": 21.0,
+            "city_population": 7.0,
+            "city_id": 1174.0,
+            "turn": 139.0,
+            "happiness": 26.0,
+            "gold": 232.0,
+            "gold_times100": 23230.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 14.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 84.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.028091,
+          "load_seconds": 16.243553,
+          "close_seconds": 0.080285,
+          "private_loaded_bytes": 207290368,
+          "private_closed_bytes": 34213888,
+          "handles_closed": 131,
+          "lifetime": "PASS"
+        }
+      ]
+    },
+    "retained_growth_bytes": 7938048,
+    "handles_growth": 0,
+    "binaries": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+        "bytes": 48128,
+        "sha256": "fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+        "bytes": 332288,
+        "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "bytes": 17271808,
+        "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+        "bytes": 120814,
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    ],
+    "inputs_before": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+        "bytes": 1356,
+        "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+      }
+    ],
+    "inputs_after": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+        "bytes": 1356,
+        "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+      }
+    ],
+    "memory_gate_log": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\memory-gates.jsonl",
+      "bytes": 413,
+      "sha256": "7d4a922a06218265191b6aeefaeeca042e8941701cb0f087754f73b589776190"
+    },
+    "prior_failed_handle_run": {
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-3\\run.json",
+        "bytes": 7348,
+        "sha256": "5eb0e312fc68bb3e50a8da6ebec2393ce14a386cf8cc9054ff4b3249ae5c76d5"
+      },
+      "status": "FAIL",
+      "cause": "Three FireWorks log handles survived each cycle; corrected by core-owned manager closed after VP detach."
+    },
+    "deep_allocation_failure": {
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\run.json",
+        "bytes": 5117,
+        "sha256": "bbc179501dc82e35cd3a884628db73fafc2dcee4cce71adc63b897d97781a2fb"
+      },
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\main.cpp",
+        "bytes": 9385,
+        "sha256": "b1a3276024878a09c837eb7debacec07e3f4b8849ac7bd744d6238798dbddbb3"
+      },
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\cl2_probe.exe",
+        "bytes": 46080,
+        "sha256": "341852730f2317b4f776fc5f156458b6e5774961a1a67f5853b3bb7cc2e6358a"
+      },
+      "status": "FAIL",
+      "exit": 78,
+      "reason": "Existing FLua::Details::CCallWithErrorHandling.error refuses registration allocation failure. Not made recoverable."
+    },
+    "limits": [
+      "Private bytes are samples after load+attach and after close, not peaks or working set.",
+      "First cycle includes one-time process/runtime initialization; cold retention is also recorded, not asserted zero.",
+      "131 handles after each closed cycle; final_handles=132 includes the open probe.json output file.",
+      "16 MiB second-cycle retained-private-commit bound was declared before measurement; attribution between allocator retention and leaks is not measured.",
+      "Wrong-thread negative control covers close, not arbitrary raw Lua calls; all binding use must stay on opening thread.",
+      "Reopening on a different thread, unloading/reloading civ5core64.dll itself, many-cycle soak, unchanged VP/EUI HUD and M3 are NOT RUN."
+    ]
+  },
+  "host_runs": [
+    {
+      "name": "baseline-t128",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\cl2-run.json",
+        "bytes": 4729,
+        "sha256": "dfbf172d7118908bac5e7dbae6d867872200b9e738130673eb230d1c2489c76b"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\civ5host64.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\civ5host64.exe",
+          "bytes": 1044992,
+          "sha256": "c531e6b21e72a3cec3afc9cb2d4ccea944a3086c51d932f6fb90974bacb61714"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "7ecea8064933352bed937f389057c98fb0339ab9d4b6f4a1927f2484410bf443"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "7801bde000484e20be93484e5f7f789baed919f96308a4a2c351cf24ea47d2b0"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "7ba135920661407194997daf88ab72f6667a5791e2981ad26e2335faa8e527f5"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 15048,
+      "exit": 0,
+      "wall_seconds": 46.93799820001004,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 5,
+          "engine.TradeVisuals_UpdateRouteDirection": 5,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 128,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\mods.json"
+        },
+        "elapsed_ms": 46859
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "baseline-t139",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\cl2-run.json",
+        "bytes": 4696,
+        "sha256": "8279fd2cc29288104edba1884831dd5a3376dff716e01b04c8857c4b869689ac"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\civ5host64.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\civ5host64.exe",
+          "bytes": 1044992,
+          "sha256": "c531e6b21e72a3cec3afc9cb2d4ccea944a3086c51d932f6fb90974bacb61714"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "7ecea8064933352bed937f389057c98fb0339ab9d4b6f4a1927f2484410bf443"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "7801bde000484e20be93484e5f7f789baed919f96308a4a2c351cf24ea47d2b0"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "7ba135920661407194997daf88ab72f6667a5791e2981ad26e2335faa8e527f5"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 3040,
+      "exit": 0,
+      "wall_seconds": 51.73061809997307,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 9,
+          "engine.TradeVisuals_UpdateRouteDirection": 9,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 139,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\mods.json"
+        },
+        "elapsed_ms": 51672
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "final-host-t128",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\cl2-run.json",
+        "bytes": 4887,
+        "sha256": "2bfded37ca28162e13f4356a5bd80cebfe18756cf6d8ffa51ab9c32148b88b61"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+          "bytes": 1056768,
+          "sha256": "78a32b34ca96447163d3e7cd5e461a32fcf87048f22729a6b5ad3e3b233bdb23"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+          "bytes": 332288,
+          "sha256": "b0c3f97d64164fb68cde37221509c8038057c2a9ddb2580d5bd17b5a9b00b669"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 31344,
+      "exit": 0,
+      "wall_seconds": 46.04902800003765,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 5,
+          "engine.TradeVisuals_UpdateRouteDirection": 5,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 128,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\mods.json"
+        },
+        "elapsed_ms": 45968
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "final-host-t139",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\cl2-run.json",
+        "bytes": 4855,
+        "sha256": "36579f21184e1547e552f06d4e85dd08b505fbaecb92c47d8e9e79df3214c328"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+          "bytes": 1056768,
+          "sha256": "78a32b34ca96447163d3e7cd5e461a32fcf87048f22729a6b5ad3e3b233bdb23"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+          "bytes": 332288,
+          "sha256": "b0c3f97d64164fb68cde37221509c8038057c2a9ddb2580d5bd17b5a9b00b669"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 38760,
+      "exit": 0,
+      "wall_seconds": 46.71096799999941,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 9,
+          "engine.TradeVisuals_UpdateRouteDirection": 9,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 139,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\mods.json"
+        },
+        "elapsed_ms": 46672
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "final-reference-t128",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\cl2-run.json",
+        "bytes": 4938,
+        "sha256": "b6b686d01457b608ce2b9301694ca1ebdd8ea9c3b18ce2c94112d3b696189ae4"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+          "bytes": 1059328,
+          "sha256": "c46b7445970bea77cd8c56896d409b1d0078664f141aee12633f7433163ac789"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+          "bytes": 332288,
+          "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 13600,
+      "exit": 0,
+      "wall_seconds": 45.82487380004022,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 5,
+          "engine.TradeVisuals_UpdateRouteDirection": 5,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 128,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t128\\mods.json"
+        },
+        "elapsed_ms": 45750
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "final-reference-t139",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\cl2-run.json",
+        "bytes": 4907,
+        "sha256": "9e8e0554dd4decfe03b1a6f81afc493698bf2d2d52b0559214dc09ea8fc17a55"
+      },
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+        "--mode",
+        "load",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139",
+        "--game",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43",
+        "--dll",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "--db",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\modded.db",
+        "--text",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\localization.db",
+        "--save",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "--turns",
+        "0",
+        "--command",
+        "none",
+        "--diagnostics",
+        "full",
+        "--observe-players",
+        "0",
+        "--observation-version",
+        "2",
+        "--mods",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\mods.json"
+      ],
+      "input_before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "binaries": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+          "bytes": 1059328,
+          "sha256": "3d784569281070a5c6eb03867391e7d0f13094d57e16101e02b3822e8b7b2067"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+          "bytes": 332288,
+          "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "bytes": 17271808,
+          "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      ],
+      "db_before": [
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      ],
+      "pid": 16868,
+      "exit": 0,
+      "wall_seconds": 50.584231699991506,
+      "input_after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "result": {
+        "mode": "load",
+        "status": "pass",
+        "stages": {
+          "init": "pass",
+          "create": "skipped",
+          "load": "pass",
+          "validate": "pass",
+          "command": "skipped",
+          "turn": "skipped",
+          "snapshot": "pass",
+          "teardown": "pass"
+        },
+        "error": null,
+        "asserts": [],
+        "unsupported_calls": {},
+        "engine_calls": {
+          "engine.DoMapSetup": 2,
+          "engine.GameplayYieldMightHaveChanged": 334,
+          "engine.GetAudioTagIndex": 13,
+          "engine.InitGlobals": 1,
+          "engine.TradeVisuals_NewRoute": 9,
+          "engine.TradeVisuals_UpdateRouteDirection": 9,
+          "engine.UninitGlobals": 1,
+          "script.FreeLuaThread": 1
+        },
+        "injected": null,
+        "game": {
+          "turn": 139,
+          "players_alive": 20
+        },
+        "snapshots": [
+          "snap_loaded.json",
+          "snap_post_load.json",
+          "snap_initial.json",
+          "snap_final.json"
+        ],
+        "inputs": {
+          "dll": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+          "db": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\modded.db",
+          "text": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\localization.db",
+          "save": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+          "map": "",
+          "actions": "",
+          "mods": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-reference-t139\\mods.json"
+        },
+        "elapsed_ms": 50516
+      },
+      "status": "PASS"
+    }
+  ],
+  "standalone_regression": [
+    {
+      "turn": 128,
+      "boundary": "initial",
+      "status": "PASS",
+      "comparison": "byte-identical entire snapshot",
+      "before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\snap_initial.json",
+        "bytes": 7081884,
+        "sha256": "ef28be3bbd2c3c28fd21e4f27641920416d7a64c7ca6db40cdf7e377db43b0fd"
+      },
+      "after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\snap_initial.json",
+        "bytes": 7081884,
+        "sha256": "ef28be3bbd2c3c28fd21e4f27641920416d7a64c7ca6db40cdf7e377db43b0fd"
+      }
+    },
+    {
+      "turn": 128,
+      "boundary": "final",
+      "status": "PASS",
+      "comparison": "byte-identical entire snapshot",
+      "before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t128\\snap_final.json",
+        "bytes": 7081884,
+        "sha256": "ef28be3bbd2c3c28fd21e4f27641920416d7a64c7ca6db40cdf7e377db43b0fd"
+      },
+      "after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t128\\snap_final.json",
+        "bytes": 7081884,
+        "sha256": "ef28be3bbd2c3c28fd21e4f27641920416d7a64c7ca6db40cdf7e377db43b0fd"
+      }
+    },
+    {
+      "turn": 139,
+      "boundary": "initial",
+      "status": "PASS",
+      "comparison": "byte-identical entire snapshot",
+      "before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\snap_initial.json",
+        "bytes": 7127469,
+        "sha256": "d92015c417a990d826f9b834b576dfe838fb7e7a22ba2f666276fb5746ac0e19"
+      },
+      "after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\snap_initial.json",
+        "bytes": 7127469,
+        "sha256": "d92015c417a990d826f9b834b576dfe838fb7e7a22ba2f666276fb5746ac0e19"
+      }
+    },
+    {
+      "turn": 139,
+      "boundary": "final",
+      "status": "PASS",
+      "comparison": "byte-identical entire snapshot",
+      "before": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline-t139\\snap_final.json",
+        "bytes": 7127469,
+        "sha256": "d92015c417a990d826f9b834b576dfe838fb7e7a22ba2f666276fb5746ac0e19"
+      },
+      "after": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\final-host-t139\\snap_final.json",
+        "bytes": 7127469,
+        "sha256": "d92015c417a990d826f9b834b576dfe838fb7e7a22ba2f666276fb5746ac0e19"
+      }
+    }
+  ],
+  "shared_lua_imports": {
+    "civ5core64.dll": {
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+        "bytes": 332288,
+        "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+      },
+      "imports": [
+        "MSVCR90.dll",
+        "MSVCP90.dll",
+        "KERNEL32.dll",
+        "PSAPI.DLL",
+        "ADVAPI32.dll",
+        "r1_sqlite.dll",
+        "r1_lua.dll"
+      ],
+      "shared_lua": true
+    },
+    "CvGameCore_Expansion2.dll": {
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "bytes": 17271808,
+        "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+      },
+      "imports": [
+        "MSVCR90.dll",
+        "MSVCP90.dll",
+        "KERNEL32.dll",
+        "ole32.dll",
+        "WINMM.dll",
+        "ADVAPI32.dll",
+        "USER32.dll",
+        "r1_sqlite.dll",
+        "r1_lua.dll"
+      ],
+      "shared_lua": true
+    },
+    "cl2_probe.exe": {
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+        "bytes": 48128,
+        "sha256": "fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2"
+      },
+      "imports": [
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "MSVCP90.dll",
+        "PSAPI.DLL",
+        "r1_lua.dll",
+        "civ5core64.dll"
+      ],
+      "shared_lua": true
+    },
+    "civ5host64.exe": {
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5host64.exe",
+        "bytes": 1056768,
+        "sha256": "78a32b34ca96447163d3e7cd5e461a32fcf87048f22729a6b5ad3e3b233bdb23"
+      },
+      "imports": [
+        "MSVCR90.dll",
+        "MSVCP90.dll",
+        "KERNEL32.dll",
+        "ADVAPI32.dll",
+        "r1_sqlite.dll",
+        "r1_lua.dll"
+      ],
+      "shared_lua": true
+    },
+    "cl2_reference.exe": {
+      "binary": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_reference.exe",
+        "bytes": 1059328,
+        "sha256": "3d784569281070a5c6eb03867391e7d0f13094d57e16101e02b3822e8b7b2067"
+      },
+      "imports": [
+        "MSVCR90.dll",
+        "MSVCP90.dll",
+        "KERNEL32.dll",
+        "ADVAPI32.dll",
+        "r1_sqlite.dll",
+        "r1_lua.dll"
+      ],
+      "shared_lua": true
+    }
+  },
+  "memory_gate": {
+    "samples": 448,
+    "waits": 0,
+    "wait_seconds": 0,
+    "minimum_mb": 10640.890625,
+    "logs": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\memory-gates.jsonl",
+        "bytes": 46751,
+        "sha256": "281efdb59fcf82650c446588f78e2d86fb6e78109f85382ce3a57ee9ca511746"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\memory-gates.jsonl",
+        "bytes": 1096,
+        "sha256": "a66f27a9e3430aec14aa4c7d0bc5db3bf5fa1004b00b39fca3712e0766378bdf"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-1\\memory-gates.jsonl",
+        "bytes": 414,
+        "sha256": "45dbd5e46eabf22f7441b444e959e05aeea127cd1546c63bac7acde7df164052"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-2\\memory-gates.jsonl",
+        "bytes": 412,
+        "sha256": "ee3e53e6d1c62456df696592e56af355ed3cc38970efa8f67968310259b8165f"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-3\\memory-gates.jsonl",
+        "bytes": 410,
+        "sha256": "5f3d5e1b9b3f11f8a11992d001569ef9bf4a08be8090770f0d58579a6286a6a1"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-4\\memory-gates.jsonl",
+        "bytes": 411,
+        "sha256": "54f0dbccb0c993d2f4c3bd894b2aa324da0081ad38b90aef67b593b459a99775"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\memory-gates.jsonl",
+        "bytes": 208,
+        "sha256": "f978305c9505fcc7382106d4e47eba09c221ae8129eae04214f0d9562e53a2d7"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\memory-gates.jsonl",
+        "bytes": 413,
+        "sha256": "7d4a922a06218265191b6aeefaeeca042e8941701cb0f087754f73b589776190"
+      }
+    ]
+  },
+  "patches": {
+    "status": "PASS",
+    "count": 17,
+    "order": [
+      {
+        "patch": "vp_x64.patch",
+        "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2"
+      },
+      {
+        "patch": "vp_x64_save_counts.patch",
+        "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727"
+      },
+      {
+        "patch": "vp_x64_localization.patch",
+        "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220"
+      },
+      {
+        "patch": "vp_trace.patch",
+        "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7"
+      },
+      {
+        "patch": "vp_plot_init.patch",
+        "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221"
+      },
+      {
+        "patch": "vp_state_init.patch",
+        "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e"
+      },
+      {
+        "patch": "vp_team_flags.patch",
+        "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14"
+      },
+      {
+        "patch": "vp_trait_yield_flags.patch",
+        "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e"
+      },
+      {
+        "patch": "vp_unit_name_lifetime.patch",
+        "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc"
+      },
+      {
+        "patch": "vp_espionage_reader.patch",
+        "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb"
+      },
+      {
+        "patch": "vp_trait_combat_improvement_init.patch",
+        "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3"
+      },
+      {
+        "patch": "vp_team_counter_init.patch",
+        "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14"
+      },
+      {
+        "patch": "vp_city_unhappiness_getters.patch",
+        "sha256": "bc1a8a80c9e3a37590be5c8007d5133f6157fd13029885359e25ba4292a31ffe"
+      },
+      {
+        "patch": "vp_x64_game_name_hashes.patch",
+        "sha256": "6cbc0723b3129f917f6a42e184cb6154f8a003fa4331d2f1221f71bf45eeaa4b"
+      },
+      {
+        "patch": "vp_runtime_save_v2.patch",
+        "sha256": "679d588222359d18e54e23e7f5ed3c664eda1c0c31ebef2bd5f04073733d3bfc"
+      },
+      {
+        "patch": "vp_great_diplomat_notification.patch",
+        "sha256": "ef8577c02fdf55629471d0a94e8af518acbb23211f7f77333e3fa933bab3ebcc"
+      },
+      {
+        "patch": "vp_world_estimate_restore.patch",
+        "sha256": "476e4cf51e568a25ef78ee6e8bd3d137f8ea3d3b6fd7fe3c89060c6f63da1f3b"
+      }
+    ],
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\patch-check\\apply-check.json",
+      "bytes": 12697,
+      "sha256": "1480a758011f15409b7f5c5a642db06fbad21b8c44e93e995139efc596ac2347"
+    },
+    "added": 0,
+    "x86": "11 source-only apply checks PASS; no x86 execution"
+  },
+  "build": {
+    "jobs": 2,
+    "major_civs": 43,
+    "receipts": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\build.json",
+        "bytes": 135255,
+        "sha256": "b47634d2b946bd9c094c4cd79c469a159b16d350494f155b909bad0ea56989c9"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2-probe-build.json",
+        "bytes": 4693,
+        "sha256": "cf4aa723d95bd54f9b5620768479ba4bdc576185ce3ff898a0968e9ff90be93a"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\core-rebuild.json",
+        "bytes": 2774,
+        "sha256": "940313aa51194b57ad543e0128c3b5ccd63fb08277b49c8ad9de4a5e5666577c"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\baseline\\build.json",
+        "bytes": 543054,
+        "sha256": "4fe057a35d89b7b998ebceec6e5e1a00acadc41b214838b152a67d87a4b28fbd"
+      }
+    ],
+    "recipe": "Full baseline 173 VP TU build, final common adapter build with --reuse-vp --core, gated latest core-only rebuild, probe/reference build.",
+    "full_vp_source_archive": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\vp-source.tar",
+      "bytes": 363960320,
+      "sha256": "67dc816a484066585ac9c9ef669cbe872ead6fa03323d7bdde0f792b4d834b14"
+    },
+    "version_header": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\vp\\commit_id.inc",
+      "bytes": 118,
+      "sha256": "165574b884be5df7116b6be55f98064badedd7f2761c2a99a30e7421d05c2b8e"
+    },
+    "lua_source_archive": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\r1\\lua-5.1.5.tar.gz",
+      "bytes": 221213,
+      "sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
+    },
+    "downloads": 0,
+    "logs": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-baseline.log",
+        "bytes": 9733,
+        "sha256": "eb6eb54cfecc6106b74d160eca783c1e92244e37d8a5fe3f8bed917881e80d52"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-core-3.log",
+        "bytes": 1964,
+        "sha256": "f9da0755c89e6ac61464c1218fcf3f11c54df1f5a6d62b42a860b715c172c851"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-core-4.log",
+        "bytes": 124,
+        "sha256": "80adc97ac7174995b7343edc8c0a7dc08c27af40009a748c9257fa7705b8d256"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-probe-7.log",
+        "bytes": 178,
+        "sha256": "56a58f17efd5ff0cde1387b7b860e4d06be7be3855b78b7845c2a109e17c9964"
+      }
+    ]
+  },
+  "tests": {
+    "command": "python -m unittest host.test_memory_gate stand.test_cl2_compare",
+    "count": 7,
+    "status": "PASS",
+    "fake_memory_wait": "Unit test simulates 6143.5 -> 6144 MB with mocked sleep; excluded from real gate counts."
+  },
+  "earlier_failures": [
+    {
+      "status": "FAIL",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-baseline-missing-version.log",
+        "bytes": 4442,
+        "sha256": "503aab05533a1913efb8be53b59abb75e3d7eaa6ccca3bf45b06148bf8a52536"
+      },
+      "reason": "Private git archive omitted ignored commit_id.inc; copied exact existing version header, then built successfully."
+    },
+    {
+      "status": "FAIL",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-core-1.log",
+        "bytes": 2398,
+        "sha256": "6cfef31d55ed27219f2db5f788cb17b2b0b8a0e27d0cfc97e505bfebe760f23f"
+      },
+      "reason": "Core link lacked existing db_read object; added same source object."
+    },
+    {
+      "status": "FAIL",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-probe-1.log",
+        "bytes": 1603,
+        "sha256": "703b69fce4013cdd6af62632b6506374ab5b93951bf376f217ef6a8a098da4c0"
+      },
+      "reason": "Probe linked before core import library existed; built dependency."
+    },
+    {
+      "status": "FAIL",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-probe-2.log",
+        "bytes": 1936,
+        "sha256": "395fec17c26cd7a35854d46170478c35af21089e158b3b407f030110ff1596dd"
+      },
+      "reason": "VC90 terminate bridge missing; added existing abort behavior."
+    },
+    {
+      "status": "FAIL",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\build-probe-6.log",
+        "bytes": 941,
+        "sha256": "f34f1b73d9061334f066445e1429c0b1b62d9cb452b6fb6112f8ceb31758e1c7"
+      },
+      "reason": "Reference EXE was running during relink; no process killed; build retried after exit."
+    }
+  ],
+  "constraints": {
+    "original_game": "Not launched, opened, patched or inspected; no game process killed",
+    "x86_engine": "NOT RUN",
+    "client": "No client/src, client/build.py or client/spec edits",
+    "protected_inputs": "Owner save and base DB hashes unchanged; no patch/fixture/pin/reference/source changes",
+    "main_write": "Only requested host/work/pipeline/CL2/impl-status.md",
+    "local_git": "Only codex/CL2 commits; no push or merge",
+    "deviation": "Initial six pure Python comparator tests used OS temporary files; corrected to own host/work/cl2/tests and reran."
+  },
+  "limits": [
+    "Only the requested first HUD reads are exercised; registering native namespaces does not prove every binding works.",
+    "R11 has no player_name, civilization_short, science or localized city_name: NOT RECORDED; all four match fresh native host Lua readback.",
+    "GameEvents/callbacks remain in the internal script state; client event forwarding is not implemented.",
+    "M3 commands via player_v1, turn advancement, rejected-command guards and save-v2 client integration are not implemented here.",
+    "Inherited unsupported operations/native assertions can terminate the embedding process. Deep registration allocation failure exited 78 and remains FAIL.",
+    "Two cycles only; the 16 MiB retained-commit bound is not proof of leak-free unlimited use. Memory samples are not peaks.",
+    "Cross-thread reopen and unloading/reloading the core DLL itself are NOT RUN. DLL stays loaded across measured close/open.",
+    "Private snapshot equality establishes the measured host regression, not original-client causality or full game compatibility."
+  ]
+}

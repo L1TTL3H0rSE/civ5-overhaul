@@ -1171,18 +1171,19 @@ static bool snapshot(ICvGameContext1* ctx, const char* name) {
 }
 
 static bool validate(ICvGameContext1* ctx, std::string& err) {
-    ICvGame1* game = ctx->GetGame();
-    ICvMap1* map = ctx->GetMap();
+    CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+    CvInterfacePtr<ICvMap1> map(ctx->GetMap());
     int w = map->GetGridWidth(), h = map->GetGridHeight();
     if (w <= 0 || h <= 0 || map->NumPlots() != w * h) { err = "map grid " + num(w) + "x" + num(h) + " with " + num(map->NumPlots()) + " plots"; return false; }
     if (!game->IsFinalInitialized()) { err = "game is not final-initialized"; return false; }
     int majors = 0, humans = 0;
     for (int p = 0; p < MAX_MAJOR_CIVS; ++p) {
-        ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p);
+        CvInterfacePtr<ICvPlayer1> pl(game->GetPlayer((PlayerTypes)p));
         if (!pl->IsAlive()) continue;
         ++majors; humans += pl->IsHuman();
         int it = 0;
-        if (!pl->FirstUnit(&it) && !pl->GetNumCities()) { err = "player " + num(p) + " is alive with no unit and no city"; return false; }
+        CvInterfacePtr<ICvUnit1> first(pl->FirstUnit(&it));
+        if (!first && !pl->GetNumCities()) { err = "player " + num(p) + " is alive with no unit and no city"; return false; }
     }
     if (!strcmp(g.arg("profile"), "big-43")) {
         int minors = 0;
@@ -1378,6 +1379,10 @@ static bool bigSample(ICvGameContext1* ctx, int turn, DWORD elapsed, std::string
 }
 
 typedef ICvGameContext1* (*GetContext)();
+
+#ifdef CIV5_CL2_REFERENCE
+#include "cl2_probe/readback.h"
+#endif
 
 static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--mods <registry.json>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
@@ -1627,6 +1632,9 @@ static int runHost(int argc, char** argv) {
     // snapshots and rejected requests must only read it. Auto-end-turn is disabled by this host.
     if (go && mode != "init") CvInterfacePtr<ICvGame1>(ctx->GetGame())->UpdateTestEndTurn();
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
+#ifdef CIV5_CL2_REFERENCE
+    if (go && mode == "load") go = cl2Readback(engine.script.state(), out);
+#endif
     if (go && *g.arg("session")) {
         go = runSession(ctx, engine, err);
         if (!go) {

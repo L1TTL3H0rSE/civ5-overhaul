@@ -31,6 +31,11 @@ struct z_stream {
 // "complete" = all input consumed, the last 4 bytes are that marker, and inflate did not stop inside a block.
 static bool inflateGame(const unsigned char* data, size_t size, std::vector<unsigned char>& out, std::string& error) {
     HMODULE z = LoadLibraryA("zlib1.dll");
+    struct ModuleRelease {
+        HMODULE module;
+        explicit ModuleRelease(HMODULE value) : module(value) {}
+        ~ModuleRelease() { if (module) FreeLibrary(module); }
+    } release(z);
     int (*init)(z_stream*, const char*, int) = z ? (int (*)(z_stream*, const char*, int))GetProcAddress(z, "inflateInit_") : NULL;
     int (*run)(z_stream*, int) = z ? (int (*)(z_stream*, int))GetProcAddress(z, "inflate") : NULL;
     int (*done)(z_stream*) = z ? (int (*)(z_stream*))GetProcAddress(z, "inflateEnd") : NULL;

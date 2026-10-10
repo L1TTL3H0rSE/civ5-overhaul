@@ -136,6 +136,9 @@ struct R1LogFile : FILogFile {
 };
 struct R1LogMgr : FILogFileMgr {
     std::map<std::wstring, R1LogFile*> logs;
+    ~R1LogMgr() {
+        for (std::map<std::wstring, R1LogFile*>::iterator i = logs.begin(); i != logs.end(); ++i) delete i->second;
+    }
     void EnableLogging() { r1_unsupported("FILogFileMgr::EnableLogging"); }
     void DisableLogging() { r1_unsupported("FILogFileMgr::DisableLogging"); }
     FILogFile* GetLog(LPCWSTR name, uint flags, const TCHAR* title) {
@@ -155,11 +158,19 @@ struct R1LogMgr : FILogFileMgr {
     bool DeleteLog(LPCWSTR) { r1_unsupported("FILogFileMgr::DeleteLog"); }
     bool IsLoggingEnabled() { r1_unsupported("FILogFileMgr::IsLoggingEnabled"); }
 };
+static R1LogMgr* localLogManager = NULL;
+extern "C" __declspec(dllexport) FILogFileMgr* r1_log_manager() {
+    if (!localLogManager) localLogManager = new R1LogMgr;
+    return localLogManager;
+}
+void r1_close_logs() { delete localLogManager; localLogManager = NULL; }
 FILogFileMgr& FILogFileMgr::GetInstance() {
     r1_call("FILogFileMgr::GetInstance");
-    // The DLL logs during detach, so the manager outlives CRT destruction.
-    static R1LogMgr* manager = new R1LogMgr;
-    return *manager;
+    // Keep embedding logs in the core until after VP's DllMain has written its shutdown line.
+    typedef FILogFileMgr* (*Manager)();
+    HMODULE core = GetModuleHandleA("civ5core64.dll");
+    Manager manager = core ? (Manager)GetProcAddress(core, "r1_log_manager") : NULL;
+    return *(manager ? manager() : r1_log_manager());
 }
 
 FCriticalSection::FCriticalSection() { r1_call("FCriticalSection::FCriticalSection"); InitializeCriticalSection(&m_kCriticalSection); }

@@ -1,0 +1,282 @@
+{
+  "status": "PASS",
+  "scope": "Two required cycles in one process: T128 then T139; no general leak-free claim.",
+  "source": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\run.json",
+    "bytes": 7312,
+    "sha256": "d8df7f2c442781bd84b597a4a09d0d7442256d412a14ded8808da911719bc844"
+  },
+  "probe_source": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\main.cpp",
+    "bytes": 9365,
+    "sha256": "293d395027837d1bd7c77bb15c95bafdec93e7b80ce2d58b6495141ac8a2fe07"
+  },
+  "checks": [
+    {
+      "check": "attach before load refused",
+      "status": "PASS"
+    },
+    {
+      "check": "second live core refused",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong-thread close refused",
+      "status": "PASS"
+    },
+    {
+      "check": "first attachment allocation failure returns last_error",
+      "status": "PASS"
+    },
+    {
+      "check": "caller fixture proxies replaced and UI preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "same-state repeat attach succeeds",
+      "status": "PASS"
+    },
+    {
+      "check": "second independent Lua state refused",
+      "status": "PASS"
+    },
+    {
+      "check": "close with live caller state refused and bindings stay usable",
+      "status": "PASS"
+    },
+    {
+      "check": "lua_close then core close succeeds",
+      "status": "PASS"
+    },
+    {
+      "check": "closed handle attach refused",
+      "status": "PASS"
+    },
+    {
+      "check": "duplicate close refused",
+      "status": "PASS"
+    },
+    {
+      "check": "closed generation refused after replacement core opens",
+      "status": "PASS"
+    }
+  ],
+  "measurement": {
+    "status": "PASS",
+    "error": "",
+    "pid": 18472,
+    "initial_private_bytes": 1069056,
+    "final_private_bytes": 34283520,
+    "initial_handles": 63,
+    "final_handles": 132,
+    "retained_growth_bound_bytes": 16777216,
+    "cycles": [
+      {
+        "turn": 128,
+        "values": {
+          "science": 16.0,
+          "city_population": 6.0,
+          "city_id": 1174.0,
+          "turn": 128.0,
+          "happiness": 26.0,
+          "gold": 62.0,
+          "gold_times100": 6290.0,
+          "civilization_short": "Rome",
+          "player_name": "Augustus Caesar",
+          "tech_count": 13.0,
+          "unit_y": 32.0,
+          "unit_x": 68.0,
+          "city_name": "Rome",
+          "excess_happiness": 96.0,
+          "unit_id": 1002.0,
+          "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+          "unit_type": "UNIT_WARRIOR",
+          "team": 0.0,
+          "civilization_type": "CIVILIZATION_ROME",
+          "active_player": 0.0,
+          "num_cities": 3.0
+        },
+        "open_seconds": 0.02333,
+        "load_seconds": 19.986145,
+        "close_seconds": 0.066242,
+        "private_loaded_bytes": 195366912,
+        "private_closed_bytes": 26275840,
+        "handles_closed": 131,
+        "lifetime": "PASS"
+      },
+      {
+        "turn": 139,
+        "values": {
+          "science": 21.0,
+          "city_population": 7.0,
+          "city_id": 1174.0,
+          "turn": 139.0,
+          "happiness": 26.0,
+          "gold": 232.0,
+          "gold_times100": 23230.0,
+          "civilization_short": "Rome",
+          "player_name": "Augustus Caesar",
+          "tech_count": 14.0,
+          "unit_y": 32.0,
+          "unit_x": 68.0,
+          "city_name": "Rome",
+          "excess_happiness": 84.0,
+          "unit_id": 1002.0,
+          "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+          "unit_type": "UNIT_WARRIOR",
+          "team": 0.0,
+          "civilization_type": "CIVILIZATION_ROME",
+          "active_player": 0.0,
+          "num_cities": 3.0
+        },
+        "open_seconds": 0.028091,
+        "load_seconds": 16.243553,
+        "close_seconds": 0.080285,
+        "private_loaded_bytes": 207290368,
+        "private_closed_bytes": 34213888,
+        "handles_closed": 131,
+        "lifetime": "PASS"
+      }
+    ]
+  },
+  "retained_growth_bytes": 7938048,
+  "handles_growth": 0,
+  "binaries": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\cl2_probe.exe",
+      "bytes": 48128,
+      "sha256": "fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+      "bytes": 332288,
+      "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+      "bytes": 17271808,
+      "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_sqlite.dll",
+      "bytes": 477184,
+      "sha256": "9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\zlib1.dll",
+      "bytes": 120814,
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+    }
+  ],
+  "inputs_before": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+      "bytes": 1010,
+      "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+      "bytes": 1356,
+      "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+    }
+  ],
+  "inputs_after": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-mods.json",
+      "bytes": 1010,
+      "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\cl2_probe\\hud.lua",
+      "bytes": 1356,
+      "sha256": "5b3671449cb1316b2c7fb5afecb94ac16f7b28981eecdd3038408b05d21005c0"
+    }
+  ],
+  "memory_gate_log": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-6\\memory-gates.jsonl",
+    "bytes": 413,
+    "sha256": "7d4a922a06218265191b6aeefaeeca042e8941701cb0f087754f73b589776190"
+  },
+  "prior_failed_handle_run": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-3\\run.json",
+      "bytes": 7348,
+      "sha256": "5eb0e312fc68bb3e50a8da6ebec2393ce14a386cf8cc9054ff4b3249ae5c76d5"
+    },
+    "status": "FAIL",
+    "cause": "Three FireWorks log handles survived each cycle; corrected by core-owned manager closed after VP detach."
+  },
+  "deep_allocation_failure": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\run.json",
+      "bytes": 5117,
+      "sha256": "bbc179501dc82e35cd3a884628db73fafc2dcee4cce71adc63b897d97781a2fb"
+    },
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\main.cpp",
+      "bytes": 9385,
+      "sha256": "b1a3276024878a09c837eb7debacec07e3f4b8849ac7bd744d6238798dbddbb3"
+    },
+    "binary": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\work\\cl2\\probe-5\\cl2_probe.exe",
+      "bytes": 46080,
+      "sha256": "341852730f2317b4f776fc5f156458b6e5774961a1a67f5853b3bb7cc2e6358a"
+    },
+    "status": "FAIL",
+    "exit": 78,
+    "reason": "Existing FLua::Details::CCallWithErrorHandling.error refuses registration allocation failure. Not made recoverable."
+  },
+  "limits": [
+    "Private bytes are samples after load+attach and after close, not peaks or working set.",
+    "First cycle includes one-time process/runtime initialization; cold retention is also recorded, not asserted zero.",
+    "131 handles after each closed cycle; final_handles=132 includes the open probe.json output file.",
+    "16 MiB second-cycle retained-private-commit bound was declared before measurement; attribution between allocator retention and leaks is not measured.",
+    "Wrong-thread negative control covers close, not arbitrary raw Lua calls; all binding use must stay on opening thread.",
+    "Reopening on a different thread, unloading/reloading civ5core64.dll itself, many-cycle soak, unchanged VP/EUI HUD and M3 are NOT RUN."
+  ]
+}
