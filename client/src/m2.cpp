@@ -141,6 +141,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     LuaHost lua(ui);
     core.bind(lua);
     startCoreTrace(lua);
+    lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"game_view_present\":false,\"core_busy\":false,\"city_screen_up\":false}");
+    core.report["ui_state_basis"] = "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED";
     // Probe the real root without constructing or caching a context environment.
     const char *probe = "return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize())}";
     require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
