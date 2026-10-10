@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "r11_owner_game",
+  "architecture": "AMD64",
+  "major_civs": 43,
+  "observation": "player_v1",
+  "observation_version": 2,
+  "runtime_save_version": 2,
+  "profile": "owner-game",
+  "state_hash_every": 10,
+  "journal_summary": 2,
+  "journal_persistent": 1,
+  "perf": 0,
+  "binaries": {
+    "civ5host64.exe": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\civ5host64.exe",
+      "bytes": 1044992,
+      "sha256": "1a94c91609f4f689d281aade8ad37a5dd92ab4d556e806196fbb8ba2ba33d6cc"
+    },
+    "CvGameCore_Expansion2.dll": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\CvGameCore_Expansion2.dll",
+      "bytes": 17268736,
+      "sha256": "7b2ebfc050c6e7f6d4f5b0e21e919faab4abea6053a78e9401cd621ec6067b4a"
+    },
+    "r1_lua.dll": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "77a0253e800aa7e9643ac0f48e917e58ab5c09b49ee51bde279a14990c93c35c"
+    },
+    "r1_sqlite.dll": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\r1_sqlite.dll",
+      "bytes": 477184,
+      "sha256": "17e48b18bd5f17e09c2cc46092e5ec859edf6eeb4751382c92a6ff089315705e"
+    },
+    "zlib1.dll": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\zlib1.dll",
+      "bytes": 120814,
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+    },
+    "civ5-runtime.exe": {
+      "path": "D:\\civ5-r11\\work\\final3-bin\\civ5-runtime.exe",
+      "bytes": 27872539,
+      "sha256": "39cd954d2f649d99452c4ccb343e3941ded9346ad50a0ad925a1e00e7c723fc9"
+    }
+  },
+  "build": {
+    "path": "D:\\civ5-r11\\work\\final3-bin\\build.json",
+    "bytes": 486894,
+    "sha256": "699f24c5b9fa17dcba85717b5252e4af7e560a7f968df1b2fd6d3a5d7f8c5561"
+  },
+  "vp_commit": "9e8ef4dcc79f7418128e2aec92fe903130a8b095",
+  "inputs": {
+    "db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    "localization": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    "mods": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\scenarios\\r11_owner_mods.json",
+      "bytes": 1010,
+      "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+    }
+  },
+  "agent": {
+    "kind": "deterministic B1",
+    "models": false,
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\bench\\agent.py",
+      "bytes": 21648,
+      "sha256": "b9a9542dc639c2c7939a77848ba2a7244c88b47ddc760bdf381c95e63fc0253d"
+    }
+  },
+  "observation_changes": [
+    "own.details.units[].needs_order and can_continue_mission, present together",
+    "Explicit continue_mission for saved native MOVE_TO",
+    "Diplomacy state12 button0 Back, state4 button0 Refuse with native offered item tuples, state13 button1 Sorry",
+    "Private diagnostics.production_refunds carries exact current-process native proof; outside nine semantic PATHS",
+    "Private diagnostics.world_estimated_cities reads the actual selected WorldInfo rule; restored from Worlds after load"
+  ],
+  "limits": [
+    "R11-04: trade Accept/counteroffer unsupported",
+    "R11-09: hostile state13 button2 unsupported",
+    "Other saved mission types do not gain a general command API",
+    "Old pins/profiles unchanged; equality is within this profile, not original-client conformance"
+  ],
+  "host_ownership": "CvInterfacePtr releases temporary ICvGame and chained ICvPlayer wrappers; no engine state/query change."
+}

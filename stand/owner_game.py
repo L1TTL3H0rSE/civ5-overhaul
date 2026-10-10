@@ -30,21 +30,38 @@ def environment():
                 CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
 
 
+def journal_prefixes(directory, tracked):
+    """Hash only newly flushed bytes; protocol contains the process PID."""
+    result = {}
+    for path in sorted(directory.glob('*.jsonl')):
+        if path.name == 'protocol.jsonl':
+            continue
+        offset, digest = tracked.setdefault(path.name, (0, hashlib.sha256()))
+        with path.open('rb') as stream:
+            stream.seek(offset)
+            for block in iter(lambda: stream.read(1024*1024), b''):
+                digest.update(block)
+                offset += len(block)
+        tracked[path.name] = (offset, digest)
+        result[path.name] = dict(bytes=offset, sha256=digest.hexdigest())
+    return result
+
+
 def register(directory):
     path = ROOT / 'host/work/r11/cleanup.json'
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding='utf-8'))
     data['disposable'].append(str(directory))
     write(path, data)
 
 
 def load_result(directory, code, wall):
     path = directory / 'result.json'
-    result = json.loads(path.read_text()) if path.exists() else None
+    result = json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
     verdict, reasons = stand.judge(result, code, False, 'load', 0, 'none',
                                   run_dir=str(directory), diagnostics='final')
     unsupported = []
     if (directory / 'calls.jsonl').exists():
-        with (directory / 'calls.jsonl').open() as source:
+        with (directory / 'calls.jsonl').open(encoding='utf-8') as source:
             for line in source:
                 if '"event":"unsupported"' in line:
                     unsupported.append(json.loads(line))
@@ -68,7 +85,7 @@ def sweep(args):
                   dll=stand.file_info(dll), runs=[], environment={k: v for k, v in environment().items()
                   if k.startswith('CIV5_R')}, timeout='none; never kill an engine')
     write(args.output, report)
-    for index, item in enumerate(json.loads(args.inputs.read_text())):
+    for index, item in enumerate(json.loads(args.inputs.read_text(encoding='utf-8'))):
         source = Path(item['copy'])
         match = re.search(r'_(\d{4}) ', source.name)
         if match and int(match[1]) < 90:
@@ -118,7 +135,7 @@ def play(args):
     directory, command, native = prepare(setup, out)
     assert native, 'R11 requires x64'
     command += ['--profile', 'owner-game', '--state-hash-every', str(args.state_hash_every)]
-    manifest = json.loads((directory/'manifest.json').read_text())
+    manifest = json.loads((directory/'manifest.json').read_text(encoding='utf-8'))
     manifest.update(command_line=command, profile='r11-owner-game', state_hash_every=args.state_hash_every,
                     journal_summary=2, journal_persistent=1, perf=0)
     write(directory/'manifest.json', manifest)
@@ -130,7 +147,7 @@ def play(args):
         child = subprocess.Popen(command, cwd=directory, stdin=subprocess.PIPE,
                                  stdout=subprocess.PIPE, stderr=log, env=environment())
         transport = bench.Transport(child, setup.timeout)
-        sequence, initial = 0, None
+        sequence, initial, journal_state = 0, None, {}
         try:
             reply = transport.receive()
             path = bench.audit_reply(directory, reply, 0, 'ready')
@@ -140,18 +157,19 @@ def play(args):
                 turn = obs['turn']
                 snapshot = directory/('snap_initial.json' if sequence==0 else f'snap_step_{sequence}.json')
                 if not report['turns'] or turn != report['turns'][-1]['turn']:
-                    data = json.loads(snapshot.read_text())
+                    data = json.loads(snapshot.read_text(encoding='utf-8'))
                     projection = {p: snapdiff.get_path(data, p) for p in pins.PATHS}
                     assert all(v is not snapdiff.MISSING and v is not None for v in projection.values())
                     now = time.perf_counter()
                     row = dict(turn=turn, snapshot=stand.file_info(snapshot),
+                        journal_prefixes=journal_prefixes(directory,journal_state),
                         wall_seconds=now-started, turn_seconds=None if sequence==0 else now-previous,
                         paths={p: hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()
                                for p,v in projection.items()})
                     previous = now
                     report['turns'].append(row)
                     if turn in (initial, initial+args.turns, 139, 149):
-                        pid = json.loads((directory/'session_result.json').read_text())['host_pid']
+                        pid = json.loads((directory/'session_result.json').read_text(encoding='utf-8'))['host_pid']
                         sample = client_memmap.sample(pid)
                         memory_path = out/f'memory-t{turn}.json'
                         write(memory_path, sample)
@@ -202,7 +220,7 @@ def play(args):
         report['wall_seconds'] = time.perf_counter()-started
     report['journals'] = {p.name: stand.file_info(p) for p in directory.glob('*.jsonl')}
     if (directory/'session_result.json').exists():
-        report['session'] = json.loads((directory/'session_result.json').read_text())
+        report['session'] = json.loads((directory/'session_result.json').read_text(encoding='utf-8'))
     report['refusal_counts'] = bench.count_refusals(out)
     write(out/'measurement.json', report)
     print(report['status'], report.get('reason'), flush=True)
