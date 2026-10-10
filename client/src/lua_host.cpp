@@ -16,7 +16,8 @@ LuaHost::LuaHost(UI &u)
     lua_setfield(state, -2, "__mode"); lua_setmetatable(state, -2);
     instanceTableRoots = luaL_ref(state, LUA_REGISTRYINDEX);
     ui.hooks = this;
-    providerState = ui.vfs.profile["provider_state"];
+    const J &profile = ui.vfs.profile;
+    providerState = profile["provider_state"];
     if (providerState.type == J::Null) providerState = J::object();
     effects = J::object();
     const char *empty[] = {"events", "state_changes", "activation_requests", "store_writes", "backend_calls", "downloads_started", "resolution_changes"};
@@ -563,6 +564,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         if (method == "GetValue" || method == "GetScrollValue") { lua_pushnumber(L, n->value); return 1; }
         if (method == "RegisterCheckHandler" || method == "RegisterSliderCallback" || method == "RegisterSelectionCallback" ||
             (method == "RegisterCallback" && n->type == "EditBox")) {
+            require(lua_gettop(L) == at, "Lua argument error: expected one callback");
             require(lua_isfunction(L, at), "Lua argument error: callback must be function");
             if (n->handlers.count(method)) luaL_unref(L, LUA_REGISTRYINDEX, n->handlers[method]);
             lua_pushvalue(L, at); n->handlers[method] = luaL_ref(L, LUA_REGISTRYINDEX); return 0;

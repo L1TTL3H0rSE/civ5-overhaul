@@ -5,6 +5,26 @@ import math
 from pathlib import Path
 import subprocess
 import sys
+import copy
+
+
+def stimulus_input(vector):
+    value = copy.deepcopy(vector['input'])
+    # The ENV vector explicitly requests supplied core providers. These small,
+    # nonempty test records exercise the unchanged include, not gamecore semantics.
+    if any(op['call'] == 'execute EUI_utilities branch with core providers supplied'
+           for op in value.get('operations', [])):
+        value['core_fixture'] = dict(label='isolated C2-ENV test backend; never used by --m1',
+            player=0, civilization=0, color=0, max_player=0, acquire_plot_distance=3,
+            origin_plot=dict(x=0, y=0, city_purchase_id=0),
+            yields=[dict(ID=0, Type='YIELD_GOLD', IconString='[ICON_GOLD]', Description='fixture gold')],
+            units=[dict(ID=0, Type='UNIT_FIXTURE', Class='UNITCLASS_SCIENTIST')],
+            civilization_row=dict(ID=0, Type='CIVILIZATION_FIXTURE', DefaultPlayerColor=0),
+            minor_row=dict(ID=1, Type='CIVILIZATION_MINOR'),
+            player_color=dict(PrimaryColor=0, SecondaryColor=1),
+            colors=[dict(Red=1, Green=1, Blue=1, Alpha=1), dict(Red=0, Green=0, Blue=0, Alpha=1)],
+            tradeable_items={'TRADE_ITEM_MAPS': 1, 'TRADE_ITEM_RESOURCES': 2})
+    return value
 
 
 def differences(actual, expected, path='actual'):
@@ -29,7 +49,8 @@ def arguments(argv=None):
     parser.add_argument('--client', '--exe', dest='client', type=Path, default=here / 'out/client.exe')
     parser.add_argument('--install', default=r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V")
     parser.add_argument('--mods', default=r"C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS")
-    parser.add_argument('--family', help='diagnostic subset; omitted runs all 190')
+    parser.add_argument('--profile', type=Path, default=here / 'out/c3b-profile.json')
+    parser.add_argument('--family', help='diagnostic subset; omitted runs all 291')
     return parser.parse_args(argv)
 
 
@@ -38,16 +59,17 @@ def main():
     args = arguments()
     out = here / 'out/vectors'
     out.mkdir(parents=True, exist_ok=True)
-    summary = {'families': {}, 'vectors': [], 'expected_total': 190 if not args.family else None}
+    summary = {'families': {}, 'vectors': [], 'expected_total': 291 if not args.family else None}
     for path in sorted((here / 'spec/contract-vectors').glob('C2-*.json')):
         if args.family and path.stem != args.family:
             continue
         doc = json.loads(path.read_text(encoding='utf-8'))
         # The executable cannot echo an expected result: it never receives one.
-        stimulus = {'family': doc['family'], 'vectors': [dict(id=v['id'], input=v['input']) for v in doc['vectors']]}
+        stimulus = {'family': doc['family'], 'vectors': [dict(id=v['id'], input=stimulus_input(v)) for v in doc['vectors']]}
         input_path = out / path.name
         input_path.write_text(json.dumps(stimulus, ensure_ascii=False), encoding='utf-8')
-        command = [str(args.client), '--vectors', str(input_path), '--install', args.install, '--mods', args.mods]
+        command = [str(args.client.resolve()), '--vectors', str(input_path), '--install', args.install, '--mods', args.mods,
+                   '--profile', str(args.profile.resolve())]
         result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=here.parent)
         (out / f'{path.stem}.stderr.log').write_text(result.stderr, encoding='utf-8')
         (out / f'{path.stem}.result.json').write_text(result.stdout, encoding='utf-8')
@@ -72,7 +94,7 @@ def main():
     summary['FAIL'] = sum(x['FAIL'] for x in summary['families'].values())
     (out / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in summary.items() if k != 'vectors'}, indent=2))
-    return int(summary['FAIL'] != 0 or (not args.family and len(summary['vectors']) != 190))
+    return int(summary['FAIL'] != 0 or (not args.family and len(summary['vectors']) != 291))
 
 
 if __name__ == '__main__':

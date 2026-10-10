@@ -48,8 +48,6 @@ Vec mousePoint(Vec p, double s) {
     return Vec(floor((short)p.x * reciprocal / 65536), floor((short)p.y * reciprocal / 65536));
 }
 TextRun measure(const Font &f, const std::string &text, double wrap, double truncate, double leading) {
-    require(!(wrap > 0 && truncate <= 0 && text.find(' ') != std::string::npos),
-            "UNKNOWN word-boundary wrapping beyond C2's unbroken-word contract");
     TextRun run;
     run.baseline = f.baseline();
     std::vector<unsigned> chars;
@@ -89,18 +87,34 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
         }
     }
     double x = 0, y = 0, max = 0;
+    bool suppressSpaces = false;
     for (size_t i = 0; i < chars.size(); ++i) {
         if (chars[i] == '\n') {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
+            suppressSpaces = false;
             continue;
+        }
+        if (wrap > 0) require(chars[i] < 128, "UNKNOWN non-ASCII word wrapping");
+        if (suppressSpaces && chars[i] == ' ') continue;
+        if (chars[i] != ' ') suppressSpaces = false;
+        if (wrap > 0 && chars[i] != ' ' && (i == 0 || chars[i - 1] == ' ')) {
+            double word = 0;
+            for (size_t j = i; j < chars.size() && chars[j] != ' ' && chars[j] != '\n'; ++j)
+                word += f.glyph(chars[j]).advance();
+            if (word < wrap && x + word >= wrap) {
+                max = std::max(max, x); x = 0; y += f.lineStep() + leading;
+            }
         }
         const Glyph &g = f.glyph(chars[i]);
         if (wrap > 0 && x > 0 && x + g.advance() > wrap) {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
+            suppressSpaces = true;
+            if (chars[i] == ' ') continue;
+            suppressSpaces = false;
         }
         TextGlyph placed;
         placed.glyph = &g;

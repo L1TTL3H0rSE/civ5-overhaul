@@ -317,6 +317,8 @@ struct VectorFixture {
                 lua_pop(L, 1);
             }
             lua_pop(L, 1);
+            output["executed_sources"] = output["executed_paths"];
+            output["returned_paths"] = output["return"];
         } else if (call.substr(0, 7) == "Events.")
             eventOperation(call, a);
         else if (call == "dispatch_pending_event")
@@ -426,6 +428,14 @@ struct VectorFixture {
         if (n->assigned) {
             output["text"] = n->text;
             output["baseline"] = n->run.baseline;
+            output["line_advances"] = J::array();
+            double line = -1, advance = 0;
+            for (size_t k = 0; k < n->run.glyphs.size(); ++k) {
+                const TextGlyph &g = n->run.glyphs[k];
+                if (g.y != line) { if (line >= 0) output["line_advances"].add(advance); line = g.y; advance = 0; }
+                advance = g.x + g.glyph->advance();
+            }
+            output["line_advances"].add(advance);
             output["glyph_codepoints"] = J::array();
             for (size_t i = 0; i < n->run.glyphs.size(); ++i)
                 output["glyph_codepoints"].add(n->run.glyphs[i].glyph->ch);
@@ -449,6 +459,8 @@ struct VectorFixture {
     }
 };
 static J evaluateVector(Vfs &v, const std::string &family, const J &in) {
+    J extended;
+    if (c2bVector(v, family, in, extended)) return extended;
     Vec viewport = vec(in["viewport"]);
     double scale = in["scale"].num();
     UI ui(v, viewport.x, viewport.y, scale);
@@ -531,6 +543,7 @@ J runVectors(Vfs &vfs, const J &doc) {
         J row = J::object();
         row["id"] = vector["id"];
         try {
+            vfs.refreshIncludes();
             row["actual"] = evaluateVector(vfs, doc["family"].str(), vector["input"]);
         } catch (const std::exception &e) {
             row["error"] = e.what();
