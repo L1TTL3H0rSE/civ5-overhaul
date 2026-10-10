@@ -1,5 +1,14 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+The active WorldInfo's nonserialized `EstimatedNumCities` rule is restored from
+its current Worlds row after reading. The owner's copied T128 has WorldSize5,
+custom grid166×118 and database estimate132. A fresh old reader leaves estimate0;
+its T136 end_turn then divides by zero in religious belief scoring. The new
+reader restores132 without changing the scoring formula or saved grid/stream.
+`diagnostics.world_estimated_cities` uses the read-only native Lua getter and is
+outside the nine PATHS. This is a category2 cache dependency, not an original
+client conformance claim. The rules database must be attached before reading.
+
 State13 (`BLANK_DISCUSSION_MEAN_HUMAN`) supports explicit button1, Sorry.
 The native UI's `OnButton1` calls `OnBack(true)` and sends no diplomatic event;
 the host completes the active request and requires friendship and the speaker's

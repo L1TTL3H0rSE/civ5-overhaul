@@ -540,6 +540,7 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"combat\": " + diagnosticCombat(ctx, L, db, coverage);
     out += ", \"city_health\": " + diagnosticCityHealth(ctx, L, coverage);
     if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        out += ",\"world_estimated_cities\":"+diagnosticLua(L,"Map.GetEstimatedNumCities()","diagnostics.world_estimated_cities",coverage);
         std::string refunds="[";
         for (size_t i=0;i<g.productionRefunds.size();++i) refunds += std::string(i?",":"")+g.productionRefunds[i];
         out += ",\"production_refunds\":"+coverage.seen("diagnostics.production_refunds",refunds+"]");

@@ -12,7 +12,7 @@ X64 = ['vp_x64.patch', 'vp_x64_save_counts.patch', 'vp_x64_localization.patch', 
 NAME = ['vp_unit_name_lifetime.patch']
 R10 = ['vp_espionage_reader.patch', 'vp_trait_combat_improvement_init.patch', 'vp_team_counter_init.patch', 'vp_city_unhappiness_getters.patch']
 R10_X64 = ['vp_x64_game_name_hashes.patch', 'vp_runtime_save_v2.patch']
-R11 = ['vp_great_diplomat_notification.patch']
+R11 = ['vp_great_diplomat_notification.patch', 'vp_world_estimate_restore.patch']
 
 
 def main():

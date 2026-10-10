@@ -3522,7 +3522,12 @@
       "coverage": "All 42 copied inputs in range: even T90..T128 pre/post, the separate CL0 input T128, and T139. No copies for every intervening turn were supplied. Three T0 inputs copied but outside requested sweep."
     },
     "2": {
-      "status": "NOT RUN"
+      "status": "PARTIAL",
+      "prior_profile_checks": {
+        "t139_repeat": "host/work/r11/compare-t139.json",
+        "v2_reload": "host/work/r11/compare-reload-a.json",
+        "note": "PASS on the previous candidate. Final profile repeats and T128 are still in progress; not promoted to final acceptance."
+      }
     },
     "3": {
       "status": "PASS",
@@ -3579,7 +3584,7 @@
   },
   "tests": {
     "load_verdict": "PASS; missing stage, nonzero exit and unsupported journal cannot pass",
-    "patch_order": "PASS: unchanged 15 x64 prefix + R11 defect patch; 10 x86 source apply checks, no x86 execution"
+    "patch_order": "PASS: unchanged original 15 x64 prefix plus 2 R11 defect patches; 17 x64 / 11 x86 source apply checks, no x86 execution"
   },
   "constraints": {
     "downloads": [],
@@ -4207,6 +4212,61 @@
       "engine_effect_from_source": "Button2 reduces recent assistance by300 and may declare war; cannot be mapped to Back.",
       "native_button2": "NOT RUN",
       "limit": "Dialog explicitly reports unsupported hostile response; button2 is never advertised as executable."
+    },
+    {
+      "id": "R11-10",
+      "category": 2,
+      "status": "FIXED_NATIVE_T128_T138",
+      "before": "stand/runs/r11-t128-e",
+      "zero_probe": "stand/runs/r11-world-before",
+      "after_probe": "stand/runs/r11-world-after",
+      "continuation": {
+        "status": "PASS",
+        "run": "stand/runs/r11-t128-f",
+        "turns": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138
+        ],
+        "commands": 112,
+        "native_exit": 0,
+        "repeat": "Pending separate final acceptance"
+      },
+      "engine_reason": "0xc0000094 integer divide by zero in CvReligionAI::ScoreBeliefForPlayer",
+      "turn": 136,
+      "command": 100,
+      "source": "CvReligionClasses.cpp:10086, iSpreadTemp /= GC.getMap().getWorldInfo().GetEstimatedNumCities()",
+      "symbol_lookup": "host/work/analysis/r11/divzero-symbol.txt",
+      "cause": "CvWorldInfo constructor initializes EstimatedNumCities to0; the stream omits this rule and the fresh reader never restores it. The selected Worlds row5 has132. Custom grid166x118 retains the Huge template.",
+      "measurement": {
+        "world_size": 5,
+        "grid": [
+          166,
+          118
+        ],
+        "native_before": 0,
+        "database": 132,
+        "native_after": 132,
+        "nine_PATHS_at_T128": "PASS unchanged"
+      },
+      "patch": "host/vp_world_estimate_restore.patch",
+      "vp_commit": "9e8ef4d",
+      "check": "host/work/r11/world-restore-check.json",
+      "fix": "Restore only the nonserialized rule from the selected Worlds row; preserve saved grid/stream and belief formula. No divisor clamp/default.",
+      "limits": [
+        "Original-client lifecycle/cause NOT RUN",
+        "Pre-versioning WorldInfo reader NOT RUN",
+        "Belief/player identity was not captured; named cause is the measured zero rule and exact crash source line."
+      ],
+      "native_rule_regression": "host/work/r11/world-restore-check.json"
     }
   ]
 }
