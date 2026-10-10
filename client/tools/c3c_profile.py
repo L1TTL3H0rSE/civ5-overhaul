@@ -163,6 +163,18 @@ def freeze(game, mods, inputs):
     state.update(cold_frontend=True, mode_list=modes, desktop=desktop,
                  medium_leaders_allowed=True, aa_samples=[0, 1, 2, 4, 8], gpu_decode=True,
                  smtp_credential_present=False, committed_options=options, cached_options=copy.deepcopy(options))
+    state.update(active_language=language,
+                 language_tables={table: rows(localization, 'SELECT * FROM ' + table)
+                                  for table in ('Languages', 'SpokenLanguages')},
+                 settings={'Language': language, 'AudioLanguage': next(
+                     values['AudioLanguage'] for values in config.values() if 'AudioLanguage' in values)},
+                 audio_initialized=True, sound_types_file='game/Assets/Sounds/XML/AudioParams.xml',
+                 persisted_volumes={key: int(user.get('User Settings', {}).get(key, 100))
+                                    for key in ('Music.Volume', 'Effects.Volume', 'Speech.Volume', 'Ambience.Volume')})
+    corpus.record(game / 'Assets/Sounds/XML/AudioParams.xml')
+    corpus.record(game / 'Locale/icudt44l.dat')
+    profile['provenance'].update(audio='initialized own read-only knob model fixture; four persisted percentages; native readiness UNKNOWN',
+        locale='language rows from this hashed localization snapshot; explicit en_US Windows ICU backend, full ICU 4.4 parity NOT VERIFIED')
     profile['data_reads'].update(corpus.reads)
     corpus.check_unchanged()
     return profile

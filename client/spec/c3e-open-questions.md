@@ -22,3 +22,17 @@ promoting to a Lua number. Differences exceed the unchanged runner's 1e-9
 numeric tolerance. Please reconcile the component expectations with C2-DB's
 conversion rule and the shared numeric tolerance. C3e does not round returned
 components, change expected values, or weaken the comparator.
+
+## C3e-02 — Options eagerly validates the cached SMTP password
+
+The fresh Options context reaches `OptionsMenu.lua:1394`,
+`ValidateSmtpPassword` → `OptionsManager.SetTurnNotifySmtpPassword_Cached`.
+Both EditBox getters return the declared empty string; Lua treats it as true,
+so equal fields enter this branch. This is top-level construction through
+`UpdateOptionsDisplay`, not an edit/slider/language callback synthesized by
+the client. `SetText`, `SetValue` and `SetCheck` remain silent.
+
+C2-OPTIONS-menu-11 places setters at the later callback boundary, but this
+unchanged source reaches this setter eagerly. Please specify its in-memory
+cache behavior and whether subsequent `SetColorByName` is covered. No
+credential is read from the owner or persisted, and no setter stub was added.

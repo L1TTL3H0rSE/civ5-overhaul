@@ -24,6 +24,14 @@ J c2dVector(Vfs &v, const std::string &family, const J &in) {
         results.add(values(last));
     }
     out["call_results"] = results;
+    out["settings_writes"] = p.lua.effects["store_writes"];
+    if (!in["operations"].a.empty() && in["operations"][0]["call"].str().find("Locale.GetSupported") == 0 &&
+        !last.a.empty() && !last[0]["value"].a.empty()) {
+        const J &record = last[0]["value"][0]; J fields = J::array();
+        const char *names[] = {"Type", "DisplayName", "Path"};
+        for (int i = 0; i < 3; ++i) if (record.has(names[i])) fields.add(names[i]);
+        require(record.o.size() == fields.a.size(), "language record has unexpected fields"); out["record_fields_exact"] = fields;
+    }
     if (!last.a.empty()) {
         out["last_return_type"] = last[0]["type"];
         out["last_return_fields"] = last[0]["value"];

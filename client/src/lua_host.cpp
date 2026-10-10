@@ -208,7 +208,7 @@ int LuaHost::providerIndex(lua_State *L) {
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name);
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -331,6 +331,8 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "print");
     closure(L, n, "InStrategicView");
     lua_setfield(L, -2, "InStrategicView");
+    const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
+    for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -596,6 +598,10 @@ static Node *argumentControl(lua_State *L, int at) {
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     int environmental = environmentCall(L, name);
     if (environmental >= 0) return environmental;
+    int localized = localeCall(L, name);
+    if (localized >= 0) return localized;
+    int audio = audioCall(L, name);
+    if (audio >= 0) return audio;
     int dbResult = database(L, n, name);
     if (dbResult >= 0) return dbResult;
     int pregameResult = preGame(L, n, name);
