@@ -122,6 +122,7 @@ def freeze():
     state['active_mods'] = [dict(id=m['id'], version=m['version']) for m in mods]
     # Session selection comes from the owner's nine-mod mandate, never from Enabled.
     source_db = MODS.parent / 'cache/Civ5ModsDatabase.db'
+    assert not any(Path(str(source_db) + suffix).exists() for suffix in ('-wal', '-shm', '-journal')), 'Mods DB needs a stable DATA snapshot'
     db_bytes = corpus.read(source_db)
     input_db, session_db = core / 'mods-input.db', core / 'session-mods.db'
     if not input_db.exists():
