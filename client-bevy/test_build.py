@@ -18,7 +18,7 @@ class BuildTests(unittest.TestCase):
 
     def test_own_cargo_home_and_jobs(self):
         env = environment()
-        self.assertIn('civ5-bv1', env['CARGO_HOME'])
+        self.assertIn('client-bevy', env['CARGO_HOME']); self.assertTrue(env['CARGO_HOME'].endswith('.cargo-home'))
         self.assertEqual('4', env['CARGO_BUILD_JOBS'])
 
 
