@@ -311,7 +311,7 @@ static std::string diagnosticWork(ICvGameContext1* ctx, lua_State* L, Diagnostic
     std::vector<int> humans; std::map<int, bool> occupied;
     ICvMap1* map = ctx->GetMap();
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         if (player->IsAlive() && player->IsHuman()) {
             humans.push_back(p); int it = 0;
@@ -368,7 +368,7 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Database
     }
     out += ",\"units\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         int it = 0; std::vector<ICvUnit1*> units;
         if (player->IsAlive()) for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units.push_back(u);
@@ -395,7 +395,7 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Database
 static std::string diagnosticCityHealth(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
     std::string out = "{\"version\":1,\"cities\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         std::map<int, ICvCity1*> cities; int it = 0;
         if (player->IsAlive()) for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
@@ -433,7 +433,7 @@ static std::string diagnosticProductionDecay(ICvGameContext1* ctx, lua_State* L,
     }
     out += "],\"cities\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         if (player->IsAlive() && player->IsHuman()) {
             int it = 0;

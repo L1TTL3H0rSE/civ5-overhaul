@@ -57,7 +57,7 @@ static bool v2Probe(ICvGameContext1* ctx, const char* checkpoint) {
         }
         fprintf(report, "],\"status\":\"%s\"}\n", ok ? "PASS" : "FAIL");
     } else {
-        ICvPlayer1* api = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+        ICvPlayer1* api = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
         CvPlayerTraits* traits = static_cast<CvDllPlayer*>(api)->m_pPlayer->m_pTraits;
         bool* flags[] = {&traits->m_bHasYieldFromTileCultureBomb, &traits->m_bHasYieldFromTileEarn, &traits->m_bHasYieldFromTilePurchase};
         if (!strcmp(mode, "load")) {

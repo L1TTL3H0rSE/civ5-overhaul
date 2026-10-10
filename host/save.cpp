@@ -217,7 +217,7 @@ static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& pr
     SaveStream s(game);
     startTrace(s);
     unsigned at = 0;
-    ctx->GetGame()->Read(s);
+    CvInterfacePtr<ICvGame1>(ctx->GetGame())->Read(s);
     if (!block(s, at, "game", error)) return false;
     at = s.GetPosition(); ctx->GetMap()->Read(s);
     if (!block(s, at, "map", error)) return false;
@@ -228,10 +228,10 @@ static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& pr
     }
     for (int p = 0; p < MAX_PLAYERS; ++p) {
         char what[32]; sprintf(what, "player %d", p);
-        at = s.GetPosition(); ctx->GetGame()->GetPlayer((PlayerTypes)p)->Read(s);
+        at = s.GetPosition(); CvInterfacePtr<ICvPlayer1>(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p))->Read(s);
         if (!block(s, at, what, error)) return false;
     }
-    at = s.GetPosition(); ctx->GetGame()->ReadSupportingClassData(s);
+    at = s.GetPosition(); CvInterfacePtr<ICvGame1>(ctx->GetGame())->ReadSupportingClassData(s);
     if (!block(s, at, "supporting class data", error)) return false;
     if (s.trace) fclose(s.trace);
     if (s.GetPosition() != game.size()) {

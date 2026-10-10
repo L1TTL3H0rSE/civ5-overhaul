@@ -4317,6 +4317,59 @@
       ],
       "native_rule_regression": "host/work/r11/world-restore-check.json",
       "pre_defect_nine_paths": "PASS T128..T136: host/work/r11/world-prefix-comparison.json"
+    },
+    {
+      "id": "R11-11",
+      "category": 1,
+      "status": "FIXED_NATIVE_T128",
+      "cause": "GetGame returns a new reference-counted wrapper; chained calls never destroyed it, retaining both the wrapper and its gamecore lock acquisition. Direct chained player wrappers also lacked Destroy.",
+      "source_contract": "CvDllGame.cpp constructor GetGameCoreLock, destructor ReleaseGameCoreLock; SDK CvInterfacePtr calls Destroy at expression end.",
+      "change": "Existing CvInterfacePtr owns temporary game and chained player wrappers throughout connected host/load/save/probe paths.",
+      "control": {
+        "path": "host\\work\\r11\\ownership-t128-state-control.json",
+        "sha256": "b9c7e3c0d3a83c3408bbf3fbdc1a1325e7398ceb96def597f567a2aa4c3305b4",
+        "size": 14305,
+        "mtime_utc": "2026-10-10T11:34:48.882983+00:00"
+      },
+      "strict_cross_build_control": {
+        "path": "host\\work\\r11\\ownership-t128-commit-control.json",
+        "sha256": "ad5601ee4cfc8fb96f2f413f321dccd7daffc6b09aa042751553f33fc7c0b718",
+        "size": 167,
+        "mtime_utc": "2026-10-10T11:33:07.769421+00:00"
+      },
+      "memory": [
+        {
+          "run": "r11-t128-f",
+          "samples": [
+            {
+              "turn": 128,
+              "PrivateUsage": 206434304
+            },
+            {
+              "turn": 138,
+              "PrivateUsage": 473784320
+            }
+          ]
+        },
+        {
+          "run": "r11-t128-h",
+          "samples": [
+            {
+              "turn": 128,
+              "PrivateUsage": 207028224
+            },
+            {
+              "turn": 138,
+              "PrivateUsage": 472952832
+            }
+          ]
+        }
+      ],
+      "limits": [
+        "calls.jsonl is not byte-identical across this code change: only aggregate ReleaseGameCoreLock count increases by32763; non-summary callback sequence and all other gameplay journals match.",
+        "Whole-host memory changes little in this T128 control; no general leak-free or large memory-saving claim.",
+        "Final same-build repeats and T139 memory controls are still in progress."
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@ static int actionInfo(ICvGameContext1* ctx, const Action& a, Database::Connectio
 // The batch action file can name the new city by its exact coordinates. Live requests must carry its ID.
 static bool resolveActionCity(ICvGameContext1* ctx, Action& a, std::string& err) {
     if (!productionAction(a.type) || a.unit != -1) return true;
-    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)a.player);
+    ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)a.player);
     int it = 0, matches = 0;
     for (ICvCity1* city = player->FirstCity(&it); city; city = player->NextCity(&it)) {
         if (city->GetOwner() == a.player && city->GetX() == a.x && city->GetY() == a.y) { a.unit = city->GetID(); ++matches; }
@@ -453,7 +453,7 @@ static bool runActions(ICvGameContext1* ctx, Engine& engine, const std::vector<A
     for (size_t i = 0; i < actions.size(); ++i) {
         Action a = actions[i];
         stageBegin(a.type == "end_turn" ? "turn" : "command");
-        if (ctx->GetGame()->GetGameTurn() != a.turn || ctx->GetGame()->GetActivePlayer() != a.player)
+        if (CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn() != a.turn || CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer() != a.player)
             return stageEnd(false, "action " + num(a.seq) + ": wrong turn or active player");
         if (a.phase == "human_active" && !activateHuman(ctx, engine, err)) return stageEnd(false, err);
         bool ok = resolveActionCity(ctx, a, err) && checkAction(ctx, engine, a, err) && executeAction(ctx, engine, a, err);

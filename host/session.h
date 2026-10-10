@@ -17,8 +17,8 @@ static bool sessionReply(const char* status, const char* file, const std::string
 }
 
 static void sessionState(ICvGameContext1* ctx) {
-    sessionTurn = ctx->GetGame()->GetGameTurn();
-    sessionPlayer = ctx->GetGame()->GetActivePlayer();
+    sessionTurn = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn();
+    sessionPlayer = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer();
 }
 
 static bool sessionLine(std::string& line, std::string& err) {
@@ -88,7 +88,7 @@ static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& 
         row+="}\n";
         bool wrote=fwrite(row.data(),1,row.size(),log)==row.size(); int closed=fclose(log);
         if (!wrote || closed) { err="diplomacy acknowledgment write failed"; return false; }
-        ICvPlayer1* human=ctx->GetGame()->GetPlayer((PlayerTypes)player); human->ActiveDiplomacyRequestComplete(); human->Destroy();
+        ICvPlayer1* human=CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)player); human->ActiveDiplomacyRequestComplete(); human->Destroy();
         g.diplomacyFrom=-1; g.diplomacyTo=-1; g.diplomacyState=-1; g.diplomacyMessage.clear(); engine.ui.diploActive=false;
         return true;
     }

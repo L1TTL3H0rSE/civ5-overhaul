@@ -3,7 +3,7 @@ static bool r5MeasureRules(ICvGameContext1* ctx, Engine& engine, std::string& er
     lua_State* L = engine.script.state();
     const int pottery = infoType(ctx, "TECH_POTTERY"), mining = infoType(ctx, "TECH_MINING");
     const int monument = infoType(ctx, "BUILDING_MONUMENT"), warrior = infoType(ctx, "UNIT_WARRIOR");
-    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+    ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
     int it = 0; ICvCity1* city = player->FirstCity(&it);
     if (!city) { player->Destroy(); err = "rules experiment requires city"; return false; }
     int cityId = city->GetID(); city->Destroy(); player->Destroy();
@@ -51,7 +51,7 @@ static bool r5MeasureRules(ICvGameContext1* ctx, Engine& engine, std::string& er
         int amount = -1, turns = -1;
         if (!readOnlyScalar(L, c + ":GetOrderProductionTimes100(0," + num(warrior) + ")", amount)
             || !readOnlyScalar(L, c + ":GetOrderProductionDecayTurns(0," + num(warrior) + ")", turns)) return false;
-        out += std::string(step ? "," : "") + "{\"step\":" + num(step) + ",\"turn\":" + num(ctx->GetGame()->GetGameTurn()) + ",\"warrior100\":" + num(amount) + ",\"inactive_turns\":" + num(turns) + "}";
+        out += std::string(step ? "," : "") + "{\"step\":" + num(step) + ",\"turn\":" + num(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn()) + ",\"warrior100\":" + num(amount) + ",\"inactive_turns\":" + num(turns) + "}";
         if (!snapshot(ctx, ("decay_" + num(step)).c_str())) return false;
     }
     return writeObservationFile("decay-measurements.json", out + "]\n");

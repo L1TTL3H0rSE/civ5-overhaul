@@ -1,5 +1,17 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+`ICvGameContext1::GetGame` returns a newly allocated reference-counted wrapper,
+not a borrowed global interface. Host chains now use the existing
+`CvInterfacePtr<ICvGame1>` to call `Destroy()` at expression end; direct chained
+player operations similarly own their `ICvPlayer1` wrapper. The underlying game
+and players remain owned by the DLL. No pointer is cached across create/load.
+This covers connected host callbacks, diagnostics, actions and save/load paths;
+the before/after owner-game checks record semantic/gameplay-journal equality and
+whole-host PrivateUsage. calls.jsonl changes because the wrapper destructor now
+calls ReleaseGameCoreLock; its extra calls are measured explicitly. Same-build
+repeats still require exact native journals. Other interface types are not claimed
+to be leak-free.
+
 The active WorldInfo's nonserialized `EstimatedNumCities` rule is restored from
 its current Worlds row after reading. The owner's copied T128 has WorldSize5,
 custom grid166×118 and database estimate132. A fresh old reader leaves estimate0;

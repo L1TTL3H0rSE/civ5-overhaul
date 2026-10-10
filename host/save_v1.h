@@ -353,7 +353,7 @@ static bool loadRuntimeSave(ICvGameContext1* ctx, const std::vector<unsigned cha
         std::vector<unsigned char> pre(header.raw.begin(), header.raw.begin() + header.preSize);
         std::vector<unsigned char> game(header.raw.begin() + header.preSize, header.raw.begin() + header.engineEnd);
         if (!readSaveStreams(ctx, pre, game, error)) return false;
-        if (ctx->GetGame()->GetGameTurn() != (int)header.turn || ctx->GetGame()->GetActivePlayer() != (int)header.player)
+        if (CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn() != (int)header.turn || CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer() != (int)header.player)
             throw std::runtime_error("runtime save checkpoint disagrees with engine state");
         restoreRuntimeSaveHistory(header.history);
         printf("runtime save diagnostic history: %s (%u combat, %u city damage)\n",
