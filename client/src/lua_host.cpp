@@ -1,10 +1,20 @@
 #include "lua_host.h"
 namespace c3 {
+Node *luaControl(lua_State *L, int i) {
+    if (!lua_istable(L, i) || !lua_getmetatable(L, i)) return NULL;
+    lua_getfield(L, -1, "__node");
+    Node *node = (Node *)lua_touserdata(L, -1);
+    lua_pop(L, 2);
+    return node;
+}
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
       closeRequested(false) {
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
+    lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
+    lua_setfield(state, -2, "__mode"); lua_setmetatable(state, -2);
+    instanceTableRoots = luaL_ref(state, LUA_REGISTRYINDEX);
     ui.hooks = this;
     providerState = ui.vfs.profile["provider_state"];
     if (providerState.type == J::Null) providerState = J::object();
@@ -76,6 +86,8 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         return out;
     }
     if (t == LUA_TTABLE && depth < 8) {
+        Node *node = luaControl(L, i);
+        if (node) { J out = J::object(); out["control"] = node->id; return out; }
         size_t length = lua_objlen(L, i);
         J out = length ? J::array() : J::object();
         if (length) {
@@ -149,9 +161,10 @@ void LuaHost::control(lua_State *L, Node *n) {
         lua_rawgeti(L, LUA_REGISTRYINDEX, handles[n]);
         return;
     }
-    Node **p = (Node **)lua_newuserdata(L, sizeof(Node *));
-    *p = n;
     lua_newtable(L);
+    lua_newtable(L);
+    lua_pushlightuserdata(L, n);
+    lua_setfield(L, -2, "__node");
     closure(L, n, "control", controlIndex);
     lua_setfield(L, -2, "__index");
     lua_pushboolean(L, 0);
@@ -159,6 +172,11 @@ void LuaHost::control(lua_State *L, Node *n) {
     lua_setmetatable(L, -2);
     lua_pushvalue(L, -1);
     handles[n] = luaL_ref(L, LUA_REGISTRYINDEX);
+}
+void LuaHost::fillInstance(lua_State *L, int table, Node *n) {
+    if (table < 0) table += lua_gettop(L) + 1;
+    if (!n->id.empty()) { control(L, n); lua_setfield(L, table, n->id.c_str()); }
+    for (size_t i = 0; i < n->children.size(); ++i) fillInstance(L, table, n->children[i]);
 }
 int LuaHost::controlIndex(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
@@ -491,8 +509,7 @@ int LuaHost::call(lua_State *L) {
     return lua_error(L);
 }
 static Node *argumentControl(lua_State *L, int at) {
-    require(lua_isuserdata(L, at) != 0, "expected control handle");
-    Node *n = *(Node **)lua_touserdata(L, at);
+    Node *n = luaControl(L, at);
     require(n && n->alive, "destroyed control");
     return n;
 }
@@ -512,7 +529,44 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (name.substr(0, 8) == "Control.") {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
-        int at = lua_isuserdata(L, 1) ? 2 : 1;
+        int at = luaControl(L, 1) ? 2 : 1;
+        if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildEntry") {
+            require(lua_istable(L, at + 1), "UNKNOWN malformed instance output table");
+            Node *parent = NULL;
+            if (method == "BuildInstanceForControl" && !lua_isnil(L, at + 2)) parent = argumentControl(L, at + 2);
+            Node *root = ui.buildInstance(n, luaL_checkstring(L, at), parent);
+            fillInstance(L, at + 1, root);
+            lua_rawgeti(L, LUA_REGISTRYINDEX, instanceTableRoots);
+            lua_pushvalue(L, at + 1); control(L, root); lua_rawset(L, -3); lua_pop(L, 1);
+            control(L, root); return 1;
+        }
+        if (method == "DestroyAllChildren") { ui.destroyChildren(n); return 0; }
+        if (method == "DestroyChild") {
+            Node *child = luaControl(L, at);
+            if (!child && lua_istable(L, at)) {
+                lua_rawgeti(L, LUA_REGISTRYINDEX, instanceTableRoots);
+                lua_pushvalue(L, at); lua_rawget(L, -2); child = luaControl(L, -1); lua_pop(L, 2);
+            }
+            require(child && child->alive, "DestroyChild requires live instance/control");
+            require(child->parent == n, "DestroyChild requires owned child");
+            ui.destroy(child); n->children.erase(std::find(n->children.begin(), n->children.end(), child));
+            ui.retired.push_back(child); return 0;
+        }
+        if (method == "ClearEntries") { require(n->entryStack != NULL, "not a PullDown"); ui.destroyChildren(n->entryStack); return 0; }
+        if (method == "GetButton") { require(n->displayButton != NULL, "no embedded button"); control(L, n->displayButton); return 1; }
+        if (method == "CalculateInternals") { require(n->type == "PullDown", "not a PullDown"); ui.calculatePullDown(n); return 0; }
+        if (method == "CalculateInternalSize") { require(n->type == "ScrollPanel", "not a ScrollPanel"); ui.calculateScroll(n); return 0; }
+        if (method == "SetCheck") { n->checked = lua_toboolean(L, at) != 0; if (n->checkImage) n->checkImage->hidden = !n->checked; return 0; }
+        if (method == "IsChecked") { lua_pushboolean(L, n->checked); return 1; }
+        if (method == "SetValue") { ui.setValue(n, luaL_checknumber(L, at)); return 0; }
+        if (method == "SetScrollValue") { ui.setScroll(n, luaL_checknumber(L, at)); return 0; }
+        if (method == "GetValue" || method == "GetScrollValue") { lua_pushnumber(L, n->value); return 1; }
+        if (method == "RegisterCheckHandler" || method == "RegisterSliderCallback" || method == "RegisterSelectionCallback" ||
+            (method == "RegisterCallback" && n->type == "EditBox")) {
+            require(lua_isfunction(L, at), "Lua argument error: callback must be function");
+            if (n->handlers.count(method)) luaL_unref(L, LUA_REGISTRYINDEX, n->handlers[method]);
+            lua_pushvalue(L, at); n->handlers[method] = luaL_ref(L, LUA_REGISTRYINDEX); return 0;
+        }
         if (method == "GetID") {
             lua_pushstring(L, n->id.c_str());
             return 1;
@@ -591,6 +645,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 n->offset = Vec(floor(value.x), floor(value.y));
             else
                 n->size = value;
+            if (method == "SetSizeVal" && n->type == "ScrollPanel") ui.calculateScroll(n);
+            if (method == "SetSizeVal" && n->type == "Slider") ui.setValue(n, n->value);
             ui.layout(n);
             return 0;
         }
@@ -618,6 +674,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 n->size.x = luaL_checknumber(L, at);
             else
                 n->size.y = luaL_checknumber(L, at);
+            if (n->type == "ScrollPanel") ui.calculateScroll(n);
+            if (n->type == "Slider") ui.setValue(n, n->value);
             ui.layout(n);
             return 0;
         }
@@ -672,8 +730,13 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             }
             return 0;
         }
-        if (method == "SetToolTipString" || method == "SetToolTipType") {
-            n->xml.attr[method == "SetToolTipString" ? "ToolTip" : "ToolTipType"] = luaL_checkstring(L, at);
+        if (method == "SetToolTipString" || method == "SetToolTipType" || method == "LocalizeAndSetToolTip") {
+            std::string text = luaL_checkstring(L, at);
+            if (method == "LocalizeAndSetToolTip") {
+                J args = J::array(); for (int i = at + 1; i <= lua_gettop(L); ++i) args.add(get(L, i));
+                text = ui.locale.lookup(text, args);
+            }
+            n->xml.attr[method == "SetToolTipType" ? "ToolTipType" : "ToolTip"] = text;
             return 0;
         }
         if (method == "SetFont") {
@@ -717,12 +780,12 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         return 2;
     }
     if (name == "UIManager.QueuePopup") {
-        int at = lua_istable(L, 1) ? 2 : 1;
+        int at = lua_istable(L, 1) && !luaControl(L, 1) ? 2 : 1;
         ui.queue(argumentControl(L, at), (unsigned)luaL_checknumber(L, at + 1));
         return 0;
     }
     if (name == "UIManager.DequeuePopup") {
-        int at = lua_istable(L, 1) ? 2 : 1;
+        int at = lua_istable(L, 1) && !luaControl(L, 1) ? 2 : 1;
         if (!lua_isnil(L, at))
             ui.dequeue(argumentControl(L, at));
         return 0;

@@ -15,7 +15,8 @@ int main(int argc, char **argv) {
             Vfs v("", "", "client/spec");
             UI ui(v, 3840, 2160, 2, false);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
-            Node *b = ui.create(parseXml("<Context ID='B'/>"), a, a);
+            Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
+                "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
@@ -26,6 +27,13 @@ int main(int argc, char **argv) {
                     "MapModData mutable Lua state");
             require(lua.evaluate(a, "Controls.Probe:SetHide(true); return Controls.Probe:IsHidden() and not ContextPtr:IsHidden()").boolean()
                     && label->hidden && !a->hidden, "bound control dispatch preserves receiving control");
+            require(lua.evaluate(b, "local calls=0; Controls.Check:RegisterCheckHandler(function() calls=calls+1 end); "
+                "Controls.Slider:RegisterSliderCallback(function() calls=calls+1 end); Controls.Check:SetCheck(0); Controls.Slider:SetValue(2); "
+                "return calls==0 and Controls.Check:IsChecked() and Controls.Slider:GetValue()==1").boolean(), "silent programmatic composite setters");
+            require(lua.evaluate(b, "local out={sentinel=17}; local root=ContextPtr:BuildInstanceForControl('Row',out,Controls.Rows); "
+                "local ok=type(root)=='table' and out.sentinel==17 and Controls.RowRoot==nil and out.RowRoot:GetSizeY()==20; "
+                "Controls.Rows:DestroyAllChildren(); return ok and not pcall(function() out.RowRoot:SetHide(false) end)").boolean(),
+                "instance output ownership and stale handle rejection");
             require(lua.evaluate(a, "return UI.GetVersionInfo()=='1.0.3.279 (403694)' and select('#',Network.IsConnectedToSteam())==0").boolean(),
                     "version and absent-interface arity");
             require(lua.evaluate(a, "return UIManager:SetUICursor(1)==0 and UIManager:SetUICursor(0)==1 and UI:CheckForCommandLineInvitation()==false").boolean(),

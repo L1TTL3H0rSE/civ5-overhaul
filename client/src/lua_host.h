@@ -7,6 +7,7 @@ extern "C" {
 #include <lualib.h>
 }
 namespace c3 {
+Node *luaControl(lua_State *L, int index);
 struct LuaContext {
     lua_State *thread;
     int threadRef, environment;
@@ -35,6 +36,7 @@ class LuaHost : public Hooks {
     lua_State *state;
     std::map<Node *, LuaContext> contexts;
     int managerRef;
+    int instanceTableRoots;
     std::map<std::string, int> services;
     std::map<std::string, std::vector<Subscription>> subscribers;
     std::vector<PendingEvent> pending;
@@ -56,6 +58,7 @@ class LuaHost : public Hooks {
     int menu(lua_State *L, Node *node, const std::string &name);
     J modRows(const std::string &sql, const J &args = J::array());
     void control(lua_State *L, Node *node);
+    void fillInstance(lua_State *L, int table, Node *node);
     void environment(Node *node);
     bool execute(Node *node, const std::string &bytes, const std::string &name);
     J evaluate(Node *node, const std::string &source);
