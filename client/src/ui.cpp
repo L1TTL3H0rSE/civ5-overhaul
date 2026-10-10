@@ -159,6 +159,7 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
     return run;
 }
 ImageRegions imageRegions(Vec size, Vec texture, Vec off, const std::string &stretch) {
+    // C2-TEXTURE-09–12: omitted stretch keeps the crop; named grid borders are separate data.
     require(texture.x > 0 && texture.y > 0, "texture extent");
     ImageRegions r;
     r.source = Rect(off.x, off.y, size.x, size.y);

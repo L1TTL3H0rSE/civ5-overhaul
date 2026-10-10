@@ -90,12 +90,39 @@ static J captionVector(Vfs &v, const J &in) {
     out["baseline_from_origin"] = button.run.baseline; out["absolute_baseline_y"] = caption.y + button.run.baseline;
     return out;
 }
+static std::string xmlPair(const J &value) {
+    require(value.a.size() == 2, "expected XML pair"); return value[0].dump() + "," + value[1].dump();
+}
+static J extentVector(Vfs &v, const J &in) {
+    bool grid = in["case"].str() == "nine_slice_center";
+    UI ui(v, in["viewport"][0].num(), in["viewport"][1].num(), in["scale"].num(), grid);
+    Xml x; x.tag = grid ? "Grid" : "Image"; x.attr["Size"] = xmlPair(in["control_size"]);
+    if (grid) x.attr["Style"] = in["style"].str();
+    else {
+        x.attr["TextureOffset"] = xmlPair(in["TextureOffset"]);
+        if (in["StretchMode"].type != J::Null) x.attr["StretchMode"] = in["StretchMode"].str();
+        if (in["TextureSize"].type != J::Null) x.attr["TextureSize"] = xmlPair(in["TextureSize"]);
+    }
+    Node *n = ui.create(x); J out = J::object();
+    if (grid) {
+        ImageRegions center = nineRegions(n->grid, n->size, ui.screen)["C"];
+        out["source_rect"] = center.source.json(); out["destination_rect"] = center.dest.json();
+    } else {
+        Vec texture(in["logical_texture_size"][0].num(), in["logical_texture_size"][1].num());
+        ImageRegions region = imageRegions(n->size, texture, n->textureOffset, n->stretch);
+        out["source_rect"] = region.source.json(); out["destination_extent"] = numbers(region.dest.w, region.dest.h);
+        out["uv_rect"] = numbers(region.source.x / texture.x, region.source.y / texture.y,
+                                  region.source.w / texture.x, region.source.h / texture.y);
+    }
+    require(ui.missing.a.empty(), "extent fixture emitted a diagnostic"); return out;
+}
 J c2eVector(Vfs &v, const std::string &family, const J &in) {
     J out = J::object(); std::string kind = in["case"].str();
     if (kind == "clip_support" || kind == "scroll_clip_support") return clipVector(v, in);
     if (kind == "draw_order") return orderVector(v, in);
     if (kind == "menu_geometry" || kind == "menu_geometry_all") return geometryVector(v, in);
     if (kind == "gridbutton_caption") return captionVector(v, in);
+    if (kind == "image_extent" || kind == "nine_slice_center") return extentVector(v, in);
     if (kind == "skin_set_filter") {
         out["retained_skin_ids"] = J::array();
         for (size_t i = 0; i < in["registered_skins"].a.size(); ++i) {
