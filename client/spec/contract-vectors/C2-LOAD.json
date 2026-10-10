@@ -1251,6 +1251,1254 @@
         "failure": "fixture failure"
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-BaseGame-PC",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "BaseGame",
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-BaseGame-Touch",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "BaseGame",
+        "current_platform": "Touch",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-Touch"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-BaseGame-Linux",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "BaseGame",
+        "current_platform": "Linux",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion1-PC",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion1",
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC",
+          "Expansion1-Common",
+          "Expansion1-PC"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion1-Touch",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion1",
+        "current_platform": "Touch",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-Touch",
+          "Expansion1-Common",
+          "Expansion1-Touch"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion1-Linux",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion1",
+        "current_platform": "Linux",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "Expansion1-Common"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion2-PC",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion2",
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC",
+          "Expansion2-Common",
+          "Expansion2-PC"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion2-Touch",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion2",
+        "current_platform": "Touch",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-Touch",
+          "Expansion2-Common",
+          "Expansion2-Touch"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-Expansion2-Linux",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion2",
+        "current_platform": "Linux",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "Expansion2-Common"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-no-selected-set",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": null,
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-missing-platform",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Expansion2",
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "missing",
+            "attributes": {
+              "set": "Expansion2"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC",
+          "Expansion2-Common",
+          "Expansion2-PC"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-skin-custom-set",
+      "rules": [
+        "C2-LOAD-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-SKIN-SET"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "skin_set_filter",
+        "selected_set": "Custom",
+        "current_platform": "PC",
+        "registered_skins": [
+          {
+            "id": "BaseGame-Common",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "BaseGame-PC",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "BaseGame-Touch",
+            "attributes": {
+              "set": "BaseGame",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion1-Common",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion1-PC",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion1-Touch",
+            "attributes": {
+              "set": "Expansion1",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "Expansion2-Common",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Common"
+            }
+          },
+          {
+            "id": "Expansion2-PC",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "PC"
+            }
+          },
+          {
+            "id": "Expansion2-Touch",
+            "attributes": {
+              "set": "Expansion2",
+              "platform": "Touch"
+            }
+          },
+          {
+            "id": "custom-common",
+            "attributes": {
+              "set": "Custom",
+              "platform": "Common"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "retained_skin_ids": [
+          "BaseGame-Common",
+          "BaseGame-PC",
+          "custom-common"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2e-menu-winner-Expansion2",
+      "rules": [
+        "C2-LOAD-25",
+        "C2-LOAD-26"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "UI-C2E-SKIN-SET; game:Assets/DLC/Expansion/Expansion1.Civ5Pkg UISkin; game:Assets/DLC/Expansion2/Expansion2.Civ5Pkg UISkin; installed MainMenu.xml inventory"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "menu_source_selection",
+        "selected_set": "Expansion2",
+        "current_platform": "PC",
+        "overriding_imports": [],
+        "known_mainmenu_candidates": [
+          "game/Assets/UI/FrontEnd/MainMenu.xml",
+          "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+        ]
+      },
+      "expected": {
+        "selected_xml": "game/Assets/UI/FrontEnd/MainMenu.xml",
+        "detail_image_declared": false,
+        "main_grid_style": "Grid9Detail140"
+      }
+    },
+    {
+      "id": "C2-LOAD.c2e-menu-winner-Expansion1",
+      "rules": [
+        "C2-LOAD-25",
+        "C2-LOAD-26"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "UI-C2E-SKIN-SET; game:Assets/DLC/Expansion/Expansion1.Civ5Pkg UISkin; game:Assets/DLC/Expansion2/Expansion2.Civ5Pkg UISkin; installed MainMenu.xml inventory"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "menu_source_selection",
+        "selected_set": "Expansion1",
+        "current_platform": "PC",
+        "overriding_imports": [],
+        "known_mainmenu_candidates": [
+          "game/Assets/UI/FrontEnd/MainMenu.xml",
+          "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+        ]
+      },
+      "expected": {
+        "selected_xml": "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "detail_image_declared": true,
+        "main_grid_style": "Grid9Detail162"
+      }
     }
+  ],
+  "changelog": [
+    "2026-10-10 C2e: Added BaseGame plus one selected UI-set filtering and conditional MainMenu source cases. BINARY UI-C2E-SKIN-SET; DATA Expansion1/2.Civ5Pkg UISkin and installed MainMenu.xml inventory. Existing fixtures supply eligible mounts and are unchanged; installed packages do not automatically make all UI directories eligible."
   ]
 }

@@ -16,9 +16,9 @@ FAMILIES = {"C2-" + x for x in (
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
 COMPUTATION = {"C2-" + x for x in (
-    "LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
+    "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
-RULE_ROW = r"^\| (C2-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|"
+RULE_ROW = r"^\| (C2-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -53,7 +53,10 @@ def strings(value, label):
 
 def validate_document(doc, known_rules, known_assets):
     require(isinstance(doc, dict), "document must be an object")
-    require(set(doc) == {"schema", "family", "profile", "vectors"}, "document fields")
+    required_fields = {"schema", "family", "profile", "vectors"}
+    require(required_fields <= set(doc) <= required_fields | {"changelog"}, "document fields")
+    if "changelog" in doc:
+        strings(doc["changelog"], "changelog")
     require(type(doc["schema"]) is int and doc["schema"] == 1, "schema must be 1")
     family = doc["family"]
     require(isinstance(family, str) and family in FAMILIES, "unknown family")
@@ -74,7 +77,7 @@ def validate_document(doc, known_rules, known_assets):
             require(rule.startswith(family + "-") and rule in known_rules, ident + ": unknown rule")
             require(known_rules[rule] != "UNKNOWN", ident + ": unresolved rule cannot be a passing vector")
         provenance = vector["provenance"]
-        require(isinstance(provenance, str) and provenance in {"CORPUS", "DATA", "BINARY"}, ident + ": invalid provenance")
+        require(isinstance(provenance, str) and provenance in {"CORPUS", "CORPUS-public", "DATA", "BINARY"}, ident + ": invalid provenance")
         if provenance == "BINARY":
             confidence = vector.get("confidence")
             require(isinstance(confidence, str) and confidence in {"high", "medium"}, ident + ": binary confidence required")
@@ -137,6 +140,9 @@ def self_test():
         lambda d: d["vectors"][0]["input"].update(operations=[{"call":"SetHide", "target":17, "args":[True]}]),
         lambda d: d["vectors"][1].update(id=d["vectors"][0]["id"]),
         lambda d: d.update(vectors=d["vectors"][:2]),
+        lambda d: d.update(changelog=[]),
+        lambda d: d.update(changelog="not a list"),
+        lambda d: d.update(changelog=[""]),
     ]
     for mutate in mutations:
         bad = copy.deepcopy(documents[0])
@@ -174,6 +180,12 @@ def self_test():
     assert dict(re.findall(RULE_ROW, rows, re.M)) == rules
     assert not re.findall(RULE_ROW, "| C2-GAME-menu-extra-01 | BINARY |", re.M)
     assert not re.findall(RULE_ROW, "| C2-GAMECORE-exposure-extra-01 | BINARY |", re.M)
+    public = copy.deepcopy(documents[0])
+    public["changelog"] = ["C2e: add independently sourced public reference vectors."]
+    public["vectors"][0].update(provenance="CORPUS-public", evidence=["https://example.org/spec section 1"])
+    public["vectors"][0].pop("confidence")
+    validate_document(public, rules, {asset})
+    assert re.findall(RULE_ROW, "| C2-TEXTURE-13 | CORPUS-public |", re.M) == [("C2-TEXTURE-13", "CORPUS-public")]
     print(f"PASS: {len(documents)} synthetic family sets; {len(mutations) + 1 + extra_rejections} rejection cases; rule-name parsing. Schema only.")
 
 

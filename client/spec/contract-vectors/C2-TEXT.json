@@ -2916,6 +2916,1135 @@
         "literal_token_glyphs": 0,
         "pixel_or_baseline_assertion": false
       }
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-SinglePlayerButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "SinglePlayerButton",
+        "button_rect": [
+          799,
+          376,
+          320,
+          45
+        ],
+        "resolved_text": "SINGLE PLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          135,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "SinglePlayerButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          892,
+          391
+        ],
+        "text_size": [
+          135,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 406
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-MultiplayerButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "MultiplayerButton",
+        "button_rect": [
+          799,
+          421,
+          320,
+          45
+        ],
+        "resolved_text": "MULTIPLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          117,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "MultiplayerButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          901,
+          436
+        ],
+        "text_size": [
+          117,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 451
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-ModsButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ModsButton",
+        "button_rect": [
+          799,
+          466,
+          320,
+          45
+        ],
+        "resolved_text": "MODS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          57,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ModsButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          931,
+          481
+        ],
+        "text_size": [
+          57,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 496
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-OptionsButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "OptionsButton",
+        "button_rect": [
+          799,
+          511,
+          320,
+          45
+        ],
+        "resolved_text": "OPTIONS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          84,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "OptionsButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          917,
+          526
+        ],
+        "text_size": [
+          84,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 541
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-OtherButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "OtherButton",
+        "button_rect": [
+          799,
+          556,
+          320,
+          45
+        ],
+        "resolved_text": "OTHER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          60,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "OtherButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          929,
+          571
+        ],
+        "text_size": [
+          60,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 586
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-ExpansionRulesSwitch",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ExpansionRulesSwitch",
+        "button_rect": [
+          799,
+          601,
+          320,
+          45
+        ],
+        "resolved_text": "DLC",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          34,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ExpansionRulesSwitch",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          942,
+          616
+        ],
+        "text_size": [
+          34,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 631
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-p2-ExitButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ExitButton",
+        "button_rect": [
+          799,
+          713,
+          320,
+          45
+        ],
+        "resolved_text": "EXIT",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          35,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ExitButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          942,
+          728
+        ],
+        "text_size": [
+          35,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 743
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-SinglePlayerButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "SinglePlayerButton",
+        "button_rect": [
+          800,
+          386,
+          320,
+          45
+        ],
+        "resolved_text": "SINGLE PLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          135,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "SinglePlayerButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          893,
+          401
+        ],
+        "text_size": [
+          135,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 416
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-MultiplayerButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "MultiplayerButton",
+        "button_rect": [
+          800,
+          431,
+          320,
+          45
+        ],
+        "resolved_text": "MULTIPLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          117,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "MultiplayerButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          902,
+          446
+        ],
+        "text_size": [
+          117,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 461
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-ModsButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ModsButton",
+        "button_rect": [
+          800,
+          476,
+          320,
+          45
+        ],
+        "resolved_text": "MODS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          57,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ModsButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          932,
+          491
+        ],
+        "text_size": [
+          57,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 506
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-OptionsButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "OptionsButton",
+        "button_rect": [
+          800,
+          521,
+          320,
+          45
+        ],
+        "resolved_text": "OPTIONS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          84,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "OptionsButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          918,
+          536
+        ],
+        "text_size": [
+          84,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 551
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-OtherButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "OtherButton",
+        "button_rect": [
+          800,
+          566,
+          320,
+          45
+        ],
+        "resolved_text": "OTHER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          60,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "OtherButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          930,
+          581
+        ],
+        "text_size": [
+          60,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 596
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-ExpansionRulesSwitch",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ExpansionRulesSwitch",
+        "button_rect": [
+          800,
+          611,
+          320,
+          45
+        ],
+        "resolved_text": "DLC",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          34,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ExpansionRulesSwitch",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          943,
+          626
+        ],
+        "text_size": [
+          34,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 641
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-default-ExitButton",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28",
+        "C2-TEXT-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT",
+        "UI-C2E-CAPTION-OFFSET",
+        "UI-C2E-CAPTION-DRAW",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml metrics"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "ExitButton",
+        "button_rect": [
+          800,
+          723,
+          320,
+          45
+        ],
+        "resolved_text": "EXIT",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "ascent": 19,
+        "descent": 6,
+        "ascadj": 4,
+        "measured_label_size": [
+          35,
+          15
+        ],
+        "TextOffset": [
+          0,
+          0
+        ],
+        "selected_ui_set": "Expansion2",
+        "xml_source": "game/Assets/UI/FrontEnd/MainMenu.xml"
+      },
+      "expected": {
+        "caption_parent": "ExitButton",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          943,
+          738
+        ],
+        "text_size": [
+          35,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 753
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-fractional-negative",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT; UI-C2E-CAPTION-OFFSET; UI-C2E-CAPTION-DRAW"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "B",
+        "button_rect": [
+          10,
+          20,
+          320,
+          45
+        ],
+        "measured_label_size": [
+          13,
+          15
+        ],
+        "baseline": 15,
+        "TextOffset": [
+          -0.2,
+          2.8
+        ]
+      },
+      "expected": {
+        "caption_parent": "B",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          163,
+          37
+        ],
+        "text_size": [
+          13,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 52
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-odd-width",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT; UI-C2E-CAPTION-OFFSET; UI-C2E-CAPTION-DRAW"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "B",
+        "button_rect": [
+          10,
+          20,
+          321,
+          44
+        ],
+        "measured_label_size": [
+          84,
+          15
+        ],
+        "baseline": 15,
+        "TextOffset": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "caption_parent": "B",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          129,
+          35
+        ],
+        "text_size": [
+          84,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 50
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-multiline",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT; UI-C2E-CAPTION-OFFSET; UI-C2E-CAPTION-DRAW"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "B",
+        "button_rect": [
+          10,
+          20,
+          320,
+          90
+        ],
+        "measured_label_size": [
+          13,
+          45
+        ],
+        "baseline": 15,
+        "TextOffset": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "caption_parent": "B",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          164,
+          43
+        ],
+        "text_size": [
+          13,
+          45
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 58
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2e-caption-caption-wider",
+      "rules": [
+        "C2-TEXT-27",
+        "C2-TEXT-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-CAPTION-INIT; UI-C2E-CAPTION-OFFSET; UI-C2E-CAPTION-DRAW"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "gridbutton_caption",
+        "button_id": "B",
+        "button_rect": [
+          10,
+          20,
+          20,
+          45
+        ],
+        "measured_label_size": [
+          35,
+          15
+        ],
+        "baseline": 15,
+        "TextOffset": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "caption_parent": "B",
+        "caption_anchor": "C,C",
+        "text_origin": [
+          2,
+          35
+        ],
+        "text_size": [
+          35,
+          15
+        ],
+        "baseline_from_origin": 15,
+        "absolute_baseline_y": 50
+      },
+      "confidence": "high"
     }
+  ],
+  "changelog": [
+    "2026-10-10 C2e: Added GridButton caption vectors for all seven buttons at both viewports, plus offset/odd-size/multiline boundaries. BINARY UI-C2E-CAPTION-INIT/OFFSET/DRAW; DATA TwCenMT22.ggxml. Existing font input/expected objects unchanged; no baseline correction."
   ]
 }

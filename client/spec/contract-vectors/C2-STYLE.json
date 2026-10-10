@@ -602,6 +602,462 @@
         }
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-grid-0",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Grid",
+        "receiver_id": "Grid",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": false
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "Grid.primitive",
+          "A.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-grid-1",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Grid",
+        "receiver_id": "Grid",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": true
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "Grid.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-image-0",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Image",
+        "receiver_id": "Image",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": false
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "Image.primitive",
+          "A.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-image-1",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Image",
+        "receiver_id": "Image",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": true
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "Image.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-gridbutton-0",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "GridButton",
+        "receiver_id": "GridButton",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": false
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": "caption",
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "GridButton.grid",
+          "A.primitive",
+          "B.primitive",
+          "caption"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-gridbutton-1",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "GridButton",
+        "receiver_id": "GridButton",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": true
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": "caption",
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "GridButton.grid",
+          "B.primitive",
+          "caption"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-stack-0",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Stack",
+        "receiver_id": "Stack",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": false
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "A.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-stack-1",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Stack",
+        "receiver_id": "Stack",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": true
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-container-0",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Container",
+        "receiver_id": "Container",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": false
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "A.primitive",
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.c2e-order-container-1",
+      "rules": [
+        "C2-STYLE-07",
+        "C2-STYLE-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2E-DRAW-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "draw_order",
+        "receiver_type": "Container",
+        "receiver_id": "Container",
+        "children": [
+          {
+            "id": "A",
+            "type": "Image",
+            "Hidden": true
+          },
+          {
+            "id": "B",
+            "type": "Image",
+            "AnchorSide": "O,O"
+          }
+        ],
+        "built_in_caption": null,
+        "draw_path": "ordinary"
+      },
+      "expected": {
+        "primitive_order": [
+          "B.primitive"
+        ]
+      },
+      "confidence": "high"
     }
+  ],
+  "changelog": [
+    "2026-10-10 C2e: Added primitive-order fixtures from BINARY UI-C2E-DRAW-ORDER. Existing color/opacity inputs and expectations unchanged. No blend-state candidate is promoted to a passing vector."
   ]
 }
