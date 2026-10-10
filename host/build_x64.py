@@ -15,6 +15,7 @@ import urllib.request
 
 import build
 import r1_stubs
+import memory_gate
 from x64_probe import verify_sqlite, SQLITE_DEFINES
 
 LUA_URL = 'https://www.lua.org/ftp/lua-5.1.5.tar.gz'
@@ -40,6 +41,7 @@ def main(argv=None):
     parser.add_argument('--major-civs', type=int, choices=(22, 43), help='isolated variant; omitted preserves the existing x64 build')
     parser.add_argument('--opt', choices=('O1', 'O2'), default='O1', help='explicit optimization variant; default flags stay O1')
     parser.add_argument('--host-source', type=Path, help='explicit isolated host source for a preserved measurement profile')
+    parser.add_argument('--core', action='store_true', help='also build the in-process CL2 library')
     args = parser.parse_args(argv)
     vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
     if vp == reference or reference in vp.parents:
@@ -68,6 +70,7 @@ def main(argv=None):
     def call(name, command, required=True):
         command = [str(x) for x in command]
         response_files = {arg[1:]: Path(arg[1:]).read_text() for arg in command if arg.startswith('@')}
+        memory_gate.wait(name, out / 'memory-gates.jsonl')
         p = subprocess.run(command, env=env, capture_output=True, text=True)
         log = p.stdout + p.stderr
         (out / (name + '.log')).write_text(log, encoding='utf-8')
@@ -134,6 +137,8 @@ def main(argv=None):
                         print(f'AMD64 VP: {i + 1}/{len(vp_sources)} TU compiled', flush=True)
             for source in host_sources + common_sources:
                 compile_source(here / source, Path(source).stem, ['/I' + str(sqlite)])
+            if args.core:
+                compile_source(here / 'core/civ5core64.cpp', 'civ5core64', ['/I' + str(sqlite)])
             compile_source(here / 'r1_closed_data.cpp', 'r1_closed_data')
             compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/DSQLITE_API=__declspec(dllexport)', *('/D' + d for d in SQLITE_DEFINES)])
             for source in lua_sources:
@@ -143,11 +148,15 @@ def main(argv=None):
         libpaths = ['/LIBPATH:' + str(Path(build.VC) / 'lib/amd64'), '/LIBPATH:' + str(Path(build.SDK) / 'Lib/x64')]
         libs = ['msvcrt.lib', 'msvcprt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
                 'shell32.lib', 'ole32.lib', 'psapi.lib']
-        for name, objects, flags in [
+        targets = [
             ('r1_sqlite', [out / 'sqlite3.obj'], ['/DLL', '/include:_DllMainCRTStartup']),
             ('r1_lua', lua_objects, ['/DLL', '/include:_DllMainCRTStartup']),
             ('CvGameCore_Expansion2', dll_objects, ['/DLL', '/include:_DllMainCRTStartup', '/DEF:' + str(vp / config['DEF_FILE'])]),
-            ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE', '/EXPORT:r1_record'])]:
+            ('civ5host64', host_objects + common_objects, ['/SUBSYSTEM:CONSOLE', '/EXPORT:r1_record'])]
+        if args.core:
+            targets.append(('civ5core64', [out / 'civ5core64.obj', out / 'fireworks.obj', out / 'save.obj', out / 'db_read.obj'] + common_objects,
+                            ['/DLL', '/include:_DllMainCRTStartup', '/EXPORT:r1_record']))
+        for name, objects, flags in targets:
             extension = '.dll' if '/DLL' in flags else '.exe'
             link = [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/DEBUG', '/OPT:REF', '/OPT:ICF',
                     '/NODEFAULTLIB:libcmt.lib', '/NODEFAULTLIB:libcpmt.lib',

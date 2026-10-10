@@ -18,9 +18,9 @@ std::string r1_quote(const char* text) {
     return out + "\"";
 }
 
+static int persistent = -1;
+static HANDLE kept = INVALID_HANDLE_VALUE;
 static void write_record(const char* event, const char* symbol, const char* args) {
-    static int persistent = -1;
-    static HANDLE kept = INVALID_HANDLE_VALUE;
     if (persistent < 0) {
         char value[2];
         persistent = GetEnvironmentVariableA("CIV5_R1_JOURNAL_PERSISTENT", value, 2) == 1 && value[0] == '1';
@@ -49,6 +49,8 @@ struct Summary {
     unsigned __int64 calls, orderHash;
     Summary() : calls(0), orderHash(14695981039346656037ULL) {}
 };
+static volatile LONG owner = 0;
+static Summary* summary = NULL;
 
 static void flush_summary(Summary& summary) {
     if (!summary.calls) return;
@@ -70,7 +72,6 @@ static void record_impl(const char* event, const char* symbol, const char* args)
     char mode[2];
     bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && (mode[0] == '1' || mode[0] == '2');
     if (!compact) { write_record(event, symbol, args); return; }
-    static volatile LONG owner = 0;
     LONG thread = (LONG)GetCurrentThreadId();
     LONG previous = InterlockedCompareExchange(&owner, thread, 0);
     if (previous && previous != thread) {
@@ -78,7 +79,6 @@ static void record_impl(const char* event, const char* symbol, const char* args)
         TerminateProcess(GetCurrentProcess(), 78);
     }
     // Lazy process-lifetime state also works before DLL static initialization has completed.
-    static Summary* summary = NULL;
     if (!summary) summary = new Summary;
     if (!strcmp(event, "call") && !strcmp(args, "[]") &&
         (mode[0] == '2' || !strncmp(symbol, "Database::", 10) || !strncmp(symbol, "FLua::", 6) || !strncmp(symbol, "FDataStream::", 13) || !strcmp(symbol, "FCRC::Calc"))) {
@@ -123,7 +123,18 @@ extern "C" void r1_record(const char* event, const char* symbol, const char* arg
 static void record(const char* event, const char* symbol, const char* args) {
     typedef void (*Writer)(const char*, const char*, const char*);
     static Writer writer = (Writer)GetProcAddress(GetModuleHandleA(NULL), "r1_record");
+    if (!writer) {
+        HMODULE core = GetModuleHandleA("civ5core64.dll");
+        if (core) writer = (Writer)GetProcAddress(core, "r1_record");
+    }
     (writer ? writer : r1_record)(event, symbol, args);
+}
+
+void r1_journal_close() {
+    if (summary) { flush_summary(*summary); delete summary; summary = NULL; }
+    if (kept != INVALID_HANDLE_VALUE) { CloseHandle(kept); kept = INVALID_HANDLE_VALUE; }
+    persistent = -1; owner = 0;
+    r1_perf_reset();
 }
 
 void r1_call(const char* symbol, const char* args) { record("call", symbol, args); }
