@@ -29,11 +29,14 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         require(state.has(key), "UNKNOWN selection provider state");
         const J &selected = state[key];
         if (name == "UI.GetSelectedUnitID") { push(L, selected.type == J::Null ? J(-1) : selected["id"]); return 1; }
-        require(selected.type == J::Null, "UNKNOWN CL2 selected-object push bridge (non-null selection)");
+        require(selected.type == J::Null || (key == "selected_unit" && selected["delayed_death"].boolean()),
+                "UNKNOWN CL2 selected-object push bridge (non-null selection)");
         lua_pushnil(L); return 1;
     }
-    if (name == "UI.GetScratchDeal")
+    if (name == "UI.GetScratchDeal") {
+        if (state.has("scratch_deal") && state["scratch_deal"].type == J::Null) { lua_pushnil(L); return 1; }
         throw std::runtime_error("UNKNOWN CL2 scratch-deal object push bridge; cold-menu nil is not loaded state");
+    }
     if (name == "InStrategicView" || name == "GetGameViewRenderType" || name == "IsGameCoreBusy") {
         if (lua_gettop(L) != 0) { ui.issue(name, "invalid arity; zero results", n); return 0; }
         if (name == "IsGameCoreBusy") {
