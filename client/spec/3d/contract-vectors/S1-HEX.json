@@ -1,0 +1,1156 @@
+{
+  "schema": 1,
+  "family": "S1-HEX",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-HEX.center-7-0-0",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          0,
+          0
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -4.763139720814422,
+          0.0,
+          4.5
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-7-1-0",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          1,
+          0
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -3.03108891324554,
+          0.0,
+          4.5
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-7-0-1",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          0,
+          1
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -5.629165124598856,
+          0.0,
+          3.0
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-7-1-1",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          1,
+          1
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -3.897114317029974,
+          0.0,
+          3.0
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-7-3-3",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          3,
+          3
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -0.4330127018922241,
+          0.0,
+          0.0
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-7-6-6",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          7,
+          7
+        ],
+        "local_plot": [
+          6,
+          6
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          5.629165124598842,
+          0.0,
+          -4.5
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.population-7",
+      "rules": [
+        "S1-HEX-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: crop repetition and evenly distributed eligible unit plots"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "workload_population",
+        "workload": [
+          7,
+          7
+        ]
+      },
+      "expected": {
+        "plots": 49,
+        "trees": 42,
+        "units": 1,
+        "eligible_plots": 13,
+        "first_unit": [
+          3,
+          3
+        ],
+        "last_unit": [
+          3,
+          3
+        ],
+        "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+        "logical_vertices": 46223,
+        "logical_triangles": 76274
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-0-0",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          0,
+          0
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -33.3419780457009,
+          0.0,
+          29.25
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-1-0",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          1,
+          0
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -31.609927238132016,
+          0.0,
+          29.25
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-0-1",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          0,
+          1
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -34.20800344948533,
+          0.0,
+          27.75
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-1-1",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          1,
+          1
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          -32.47595264191645,
+          0.0,
+          27.75
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-20-20",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          20,
+          20
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          1.2990381056766438,
+          0.0,
+          -0.75
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.center-40-39-39",
+      "rules": [
+        "S1-HEX-01",
+        "S1-HEX-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: hex basis and workload recentering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_center",
+        "workload": [
+          40,
+          40
+        ],
+        "local_plot": [
+          39,
+          39
+        ],
+        "global_origin": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "center": [
+          33.34197804570087,
+          0.0,
+          -29.25
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.population-40",
+      "rules": [
+        "S1-HEX-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: crop repetition and evenly distributed eligible unit plots"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "workload_population",
+        "workload": [
+          40,
+          40
+        ]
+      },
+      "expected": {
+        "plots": 1600,
+        "trees": 1368,
+        "units": 50,
+        "eligible_plots": 416,
+        "first_unit": [
+          0,
+          2
+        ],
+        "last_unit": [
+          11,
+          39
+        ],
+        "unit_plot_sha256": "94154ff4bf7ac36fff69c5b2b87f3eb74f55a75117f290c54eb681a16e6fa35c",
+        "logical_vertices": 1524262,
+        "logical_triangles": 2502244
+      }
+    },
+    {
+      "id": "S1-HEX.corner-0",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 0
+      },
+      "expected": {
+        "xz": [
+          0.0,
+          -1.0
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.corner-1",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 1
+      },
+      "expected": {
+        "xz": [
+          -0.8660254037844386,
+          -0.5
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.corner-2",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 2
+      },
+      "expected": {
+        "xz": [
+          -0.8660254037844386,
+          0.5
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.corner-3",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 3
+      },
+      "expected": {
+        "xz": [
+          0.0,
+          1.0
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.corner-4",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 4
+      },
+      "expected": {
+        "xz": [
+          0.8660254037844386,
+          0.5
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.corner-5",
+      "rules": [
+        "S1-HEX-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: corner basis"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "corner",
+        "corner": 5
+      },
+      "expected": {
+        "xz": [
+          0.8660254037844386,
+          -0.5
+        ],
+        "radius": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-HEX.subdivision",
+      "rules": [
+        "S1-HEX-04",
+        "S1-HEX-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: barycentric grid ordering"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "hex_topology",
+        "subdivision": 16
+      },
+      "expected": {
+        "vertices": 918,
+        "triangles": 1536,
+        "first_triangles": [
+          [
+            0,
+            17,
+            1
+          ],
+          [
+            17,
+            18,
+            1
+          ],
+          [
+            1,
+            18,
+            2
+          ],
+          [
+            18,
+            19,
+            2
+          ]
+        ],
+        "last_triangles": [
+          [
+            912,
+            915,
+            913
+          ],
+          [
+            915,
+            916,
+            913
+          ],
+          [
+            913,
+            916,
+            914
+          ],
+          [
+            915,
+            917,
+            916
+          ]
+        ],
+        "indices_sha256": "134a6f8a638ebd99930c3989950879f0268468cadebedf1cc43b67148bc5e5bf"
+      }
+    },
+    {
+      "id": "S1-HEX.projection-0",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "eye": [
+          9,
+          12,
+          14
+        ]
+      },
+      "expected": {
+        "ndc": [
+          0.0,
+          -0.01705289461902075,
+          0.9955243538671821
+        ],
+        "screen": [
+          1917.0,
+          1078.076068296162
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-1",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          0,
+          0.2,
+          0
+        ],
+        "eye": [
+          9,
+          12,
+          14
+        ]
+      },
+      "expected": {
+        "ndc": [
+          0.0,
+          4.667945391688009e-17,
+          0.9954967089925315
+        ],
+        "screen": [
+          1917.0,
+          1060.0
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-2",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          0,
+          1.6,
+          0
+        ],
+        "eye": [
+          9,
+          12,
+          14
+        ]
+      },
+      "expected": {
+        "ndc": [
+          0.0,
+          0.12500848547146728,
+          0.9952940546052078
+        ],
+        "screen": [
+          1917.0,
+          927.4910054002447
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-3",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          -5,
+          0,
+          -4
+        ],
+        "eye": [
+          9,
+          12,
+          14
+        ]
+      },
+      "expected": {
+        "ndc": [
+          -0.0951158735883173,
+          0.2818056201834011,
+          0.9964721145020574
+        ],
+        "screen": [
+          1734.6628703311958,
+          761.2860426055947
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-4",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          5,
+          0,
+          4
+        ],
+        "eye": [
+          9,
+          12,
+          14
+        ]
+      },
+      "expected": {
+        "ndc": [
+          0.15561148588315393,
+          -0.5059914471736128,
+          0.993973798370075
+        ],
+        "screen": [
+          2215.307218438006,
+          1596.3509340040293
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-5",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          -30,
+          0,
+          -25
+        ],
+        "eye": [
+          52,
+          70,
+          82
+        ]
+      },
+      "expected": {
+        "ndc": [
+          -0.09451333711175422,
+          0.30816493770698244,
+          0.9997327274210325
+        ],
+        "screen": [
+          1735.817932756767,
+          733.3451660305986
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-HEX.projection-6",
+      "rules": [
+        "S1-HEX-06",
+        "S1-HEX-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: camera/projection"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "project",
+        "point": [
+          30,
+          0,
+          25
+        ],
+        "eye": [
+          52,
+          70,
+          82
+        ]
+      },
+      "expected": {
+        "ndc": [
+          0.15826392511127438,
+          -0.5238078457789375,
+          0.9992825346255908
+        ],
+        "screen": [
+          2220.3919444383127,
+          1615.2363165256736
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    }
+  ]
+}

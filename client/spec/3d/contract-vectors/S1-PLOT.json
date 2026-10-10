@@ -1,0 +1,1760 @@
+{
+  "schema": 1,
+  "family": "S1-PLOT",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-PLOT.mediterranean-83-0",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 83,
+        "y": 0
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          4,
+          1,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": "FEATURE_FLOOD_PLAINS",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": true,
+            "flow": "N"
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-83-1",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 83,
+        "y": 1
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          4,
+          36,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": "FEATURE_FLOOD_PLAINS",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": true,
+            "flow": "NW"
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-81-11",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 81,
+        "y": 11
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          5,
+          9,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": "FEATURE_FOREST",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": true,
+            "flow": "S"
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-83-11",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 83,
+        "y": 11
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          2,
+          47,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": "FEATURE_MARSH",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": true,
+            "flow": "S"
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "SW"
+          },
+          "NE_OF_RIVER": {
+            "present": true,
+            "flow": "NW"
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-84-12",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 84,
+        "y": 12
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          5,
+          2,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": "FEATURE_FOREST",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "SW"
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-100-29",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 100,
+        "y": 29
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          4,
+          22,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": "FEATURE_FLOOD_PLAINS",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "NE"
+          },
+          "NE_OF_RIVER": {
+            "present": true,
+            "flow": "SE"
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-103-29",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 103,
+        "y": 29
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          4,
+          4,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": "FEATURE_FLOOD_PLAINS",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": true,
+            "flow": "SE"
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-5-33",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 5,
+        "y": 33
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          11,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": true,
+            "flow": "S"
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "SW"
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-7-35",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 7,
+        "y": 35
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          2,
+          38,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": "FEATURE_MARSH",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "SW"
+          },
+          "NE_OF_RIVER": {
+            "present": true,
+            "flow": "NW"
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-68-50",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 68,
+        "y": 50
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          18,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": true,
+            "flow": "NE"
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-44-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 44,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-45-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 45,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-46-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 46,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-47-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 47,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          1,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "hills",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-48-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 48,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          5,
+          0,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": "FEATURE_FOREST",
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-49-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 49,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-50-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 50,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-44-56",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 44,
+        "y": 56
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          0,
+          2,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "mountains",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-47-58",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 47,
+        "y": 58
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          0,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-48-59",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 48,
+        "y": 59
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          0,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.mediterranean-50-61",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP PlotMapData/PlotFlags/loader; measured Mediterranean record"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "x": 50,
+        "y": 61
+      },
+      "expected": {
+        "raw": [
+          0,
+          255,
+          255,
+          0,
+          0,
+          2,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_GRASS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 2,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.crop",
+      "rules": [
+        "S1-PLOT-04",
+        "S1-PLOT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/Mediterranean.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "crop",
+        "asset": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "origin": [
+          44,
+          55
+        ],
+        "size": [
+          7,
+          7
+        ]
+      },
+      "expected": {
+        "plots": 49,
+        "sha256": "82dabfa65ef74c91f4d7d9be9db3d6c3d1e5e7fd14c6d3bbda99c2bcee3c8cc4",
+        "terrain_counts": {
+          "TERRAIN_GRASS": 37,
+          "TERRAIN_PLAINS": 12
+        },
+        "elevation_counts": {
+          "0": 22,
+          "1": 16,
+          "2": 11
+        },
+        "forests": 14,
+        "river_plots": 0
+      }
+    },
+    {
+      "id": "S1-PLOT.M_AncientLake.Civ5Map.base",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "base_array",
+        "asset": "game/Assets/Maps/M_AncientLake.Civ5Map"
+      },
+      "expected": {
+        "version": 11,
+        "width": 56,
+        "height": 56,
+        "record_count": 3136,
+        "sha256": "0916c79149f697b96208c3dd30aad70918bcdc0282769d34eb1f72ca7fef10cc"
+      }
+    },
+    {
+      "id": "S1-PLOT.M_AncientLake.Civ5Map.0-0",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/M_AncientLake.Civ5Map",
+        "x": 0,
+        "y": 0
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          255,
+          0,
+          0,
+          3,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 3,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.M_AncientLake.Civ5Map.28-28",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/M_AncientLake.Civ5Map",
+        "x": 28,
+        "y": 28
+      },
+      "expected": {
+        "raw": [
+          5,
+          255,
+          255,
+          0,
+          0,
+          0,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_COAST",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 0,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.M_AncientLake.Civ5Map.55-55",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/M_AncientLake.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/M_AncientLake.Civ5Map",
+        "x": 55,
+        "y": 55
+      },
+      "expected": {
+        "raw": [
+          1,
+          255,
+          255,
+          0,
+          0,
+          3,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_PLAINS",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 3,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.Earth_Duel.Civ5Map.base",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "base_array",
+        "asset": "game/Assets/Maps/Earth_Duel.Civ5Map"
+      },
+      "expected": {
+        "version": 12,
+        "width": 40,
+        "height": 24,
+        "record_count": 960,
+        "sha256": "8ef9e47ecf4b0d07954271cef4c3d9d536e536d783ffac44ef062e63fb89f225"
+      }
+    },
+    {
+      "id": "S1-PLOT.Earth_Duel.Civ5Map.0-0",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Earth_Duel.Civ5Map",
+        "x": 0,
+        "y": 0
+      },
+      "expected": {
+        "raw": [
+          6,
+          255,
+          0,
+          0,
+          0,
+          4,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_OCEAN",
+        "resource": null,
+        "feature": "FEATURE_ICE",
+        "elevation": "flat",
+        "continent": 4,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.Earth_Duel.Civ5Map.20-12",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Earth_Duel.Civ5Map",
+        "x": 20,
+        "y": 12
+      },
+      "expected": {
+        "raw": [
+          2,
+          255,
+          255,
+          0,
+          0,
+          3,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_DESERT",
+        "resource": null,
+        "feature": null,
+        "elevation": "flat",
+        "continent": 3,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    },
+    {
+      "id": "S1-PLOT.Earth_Duel.Civ5Map.39-23",
+      "rules": [
+        "S1-PLOT-01",
+        "S1-PLOT-02",
+        "S1-PLOT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "assets": [
+        "game/Assets/Maps/Earth_Duel.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "plot",
+        "asset": "game/Assets/Maps/Earth_Duel.Civ5Map",
+        "x": 39,
+        "y": 23
+      },
+      "expected": {
+        "raw": [
+          5,
+          255,
+          0,
+          0,
+          0,
+          4,
+          255,
+          0
+        ],
+        "terrain": "TERRAIN_COAST",
+        "resource": null,
+        "feature": "FEATURE_ICE",
+        "elevation": "flat",
+        "continent": 4,
+        "natural_wonder": null,
+        "resource_amount": 0,
+        "rivers": {
+          "W_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NW_OF_RIVER": {
+            "present": false,
+            "flow": null
+          },
+          "NE_OF_RIVER": {
+            "present": false,
+            "flow": null
+          }
+        },
+        "major_start": false,
+        "minor_start": false
+      }
+    }
+  ]
+}

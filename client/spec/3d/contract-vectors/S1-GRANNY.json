@@ -1,0 +1,2028 @@
+{
+  "schema": 1,
+  "family": "S1-GRANNY",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-GRANNY.warrior.gr2.header",
+      "rules": [
+        "S1-GRANNY-01",
+        "S1-GRANNY-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "header",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      },
+      "expected": {
+        "version": 7,
+        "file_bytes": 31048,
+        "sections": 8,
+        "type_tag": 2147483697,
+        "crc32": 1617519364
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.section-0",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 0
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 6040,
+        "sha256": "2f12655ced93e7b2d16c7aaad3a9111641c10f934e45ace1ed381b5c290f7743",
+        "stops": [
+          6040,
+          6040,
+          6040
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.fixups-0",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 0
+      },
+      "expected": {
+        "count": 116,
+        "sha256": "22c7df0b98cb4f77e357333fd3de1f3ff1e9be44fec4510ce57bf1e5ea4c6f5c",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.section-3",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 3
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 58684,
+        "sha256": "56104434706e2921b8fe142de65b07e2aad67aa64008b95be80d532892eac9c0",
+        "stops": [
+          0,
+          0,
+          58684
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.section-4",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 4
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 4044,
+        "sha256": "96007ab145913f21639dd52aa180d6bf73acdaeb40a906ef020bb0ef2e9ec408",
+        "stops": [
+          0,
+          4044,
+          4044
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.section-6",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 6
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 7392,
+        "sha256": "e76a98da5145e7398bca2d3b98ce681a3f47aabfbfa2c699e1d2066f37d8d83a",
+        "stops": [
+          7392,
+          7392,
+          7392
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.fixups-6",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "section": 6
+      },
+      "expected": {
+        "count": 70,
+        "sha256": "c2a8b7ae7c61e2e00f65aa9743ccae38b91e14dd16a8f877809d8a2030629f68",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.header",
+      "rules": [
+        "S1-GRANNY-01",
+        "S1-GRANNY-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "header",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      },
+      "expected": {
+        "version": 7,
+        "file_bytes": 6120,
+        "sections": 8,
+        "type_tag": 2147483697,
+        "crc32": 10424659
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.section-0",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "section": 0
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 2156,
+        "sha256": "6923d531bc307584d9f48148886faba695bccdf283f3abc8b46af682cf73f6f4",
+        "stops": [
+          1104,
+          1168,
+          2156
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.fixups-0",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "section": 0
+      },
+      "expected": {
+        "count": 160,
+        "sha256": "57ed3311efd63b662a539ae05d75ccabe970eb9f295b4122dfbb058d1a4c5840",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.section-6",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "section": 6
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 6848,
+        "sha256": "aecefb1debbc767cff2802fe292cf945ced10695d2f1d8e6604d0105bd3045b4",
+        "stops": [
+          6848,
+          6848,
+          6848
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.fixups-6",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "section": 6
+      },
+      "expected": {
+        "count": 64,
+        "sha256": "77f459156d5387ca398d727273edcf9c968b937e463ea119c8b93d173670069c",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.header",
+      "rules": [
+        "S1-GRANNY-01",
+        "S1-GRANNY-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "header",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      },
+      "expected": {
+        "version": 7,
+        "file_bytes": 11636,
+        "sections": 8,
+        "type_tag": 2147483697,
+        "crc32": 3935971480
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.section-0",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 0
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 6820,
+        "sha256": "007238c73ecffc9b1716bfa25930dbc49c78bf59ac77e23c129acce24018670b",
+        "stops": [
+          6820,
+          6820,
+          6820
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.fixups-0",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 0
+      },
+      "expected": {
+        "count": 255,
+        "sha256": "e2036f390beb65ffc0f3fabdeeab4c9896465c30960b82f9657c31b8866b5661",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.section-1",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 1
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 7260,
+        "sha256": "248476202c81a8f022363d754566d0ce0c9c15c5f25fdd852b11247471ab4e95",
+        "stops": [
+          7260,
+          7260,
+          7260
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.section-2",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 2
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 624,
+        "sha256": "a7e2e23463202a95bcb2b1cc71c09c6c6842281e9646fc8c134d0f7ea766850a",
+        "stops": [
+          0,
+          624,
+          624
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.section-6",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 6
+      },
+      "expected": {
+        "compression": 2,
+        "decoded_bytes": 7040,
+        "sha256": "94be5d686d461edcedcdaaf812fc62e3ac29d92718c72dd7d40c0ecd2ef9781f",
+        "stops": [
+          7040,
+          7040,
+          7040
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.fixups-6",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "section": 6
+      },
+      "expected": {
+        "count": 68,
+        "sha256": "35a4ece80aaa7c83aae445bd5baa8bcf0513b72e04003a7e667486082e64ab4c",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.header",
+      "rules": [
+        "S1-GRANNY-01",
+        "S1-GRANNY-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "header",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      },
+      "expected": {
+        "version": 7,
+        "file_bytes": 160004,
+        "sections": 8,
+        "type_tag": 2147483697,
+        "crc32": 1730868232
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-0",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "section": 0
+      },
+      "expected": {
+        "compression": 0,
+        "decoded_bytes": 115736,
+        "sha256": "ac0485c629a75584421cc22038046076c935e8c7d8e16629822a3f3b309ed443",
+        "stops": [
+          14536,
+          14536,
+          115736
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-0",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "section": 0
+      },
+      "expected": {
+        "count": 3630,
+        "sha256": "b652838ca0d7654fd8c1fe1b68ceb60a82c03fe4b6cdd7cffa5c0a7583726eb2",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-6",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "section": 6
+      },
+      "expected": {
+        "compression": 0,
+        "decoded_bytes": 192,
+        "sha256": "7708be1b089f4bd01bef7a7e9d0a423444d82a1fd4af51b0762977b1260fa2c1",
+        "stops": [
+          192,
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-6",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "section": 6
+      },
+      "expected": {
+        "count": 5,
+        "sha256": "20ead6b2c3ff552514bc73b04f4c306891f4eb906f1a8917f45a6c3561674ba5",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.header",
+      "rules": [
+        "S1-GRANNY-01",
+        "S1-GRANNY-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "header",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      },
+      "expected": {
+        "version": 7,
+        "file_bytes": 8760,
+        "sections": 8,
+        "type_tag": 2147483697,
+        "crc32": 4007835475
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-0",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "section": 0
+      },
+      "expected": {
+        "compression": 0,
+        "decoded_bytes": 5100,
+        "sha256": "43fb01574adfd3850f7cc11ab003dc0b9904ecc69b405bc12d9e1676114d1bf4",
+        "stops": [
+          1000,
+          1000,
+          5100
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-0",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "section": 0
+      },
+      "expected": {
+        "count": 246,
+        "sha256": "71d93ac2675dfbc89fd2bd1b34ce7e40690c01690e24e2389191da8e0387a4a4",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-6",
+      "rules": [
+        "S1-GRANNY-03",
+        "S1-GRANNY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "decode_section",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "section": 6
+      },
+      "expected": {
+        "compression": 0,
+        "decoded_bytes": 192,
+        "sha256": "7708be1b089f4bd01bef7a7e9d0a423444d82a1fd4af51b0762977b1260fa2c1",
+        "stops": [
+          192,
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-6",
+      "rules": [
+        "S1-GRANNY-06",
+        "S1-GRANNY-09"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "fixup_digest",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "section": 6
+      },
+      "expected": {
+        "count": 5,
+        "sha256": "718053de1659290c95506a718e37064ad39053a5f4c51b03f548cd263b37de35",
+        "all_references_in_bounds": true,
+        "duplicate_sources": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.dictionary",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dictionary_digest",
+        "asset": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      },
+      "expected": {
+        "strings": 3629,
+        "unique_keys": 3629,
+        "sha256": "01d66165d9d51f61933740a61ecf37585724bfd132b8abb32d4617ad3f33d448"
+      }
+    },
+    {
+      "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.dictionary",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dictionary_digest",
+        "asset": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      },
+      "expected": {
+        "strings": 245,
+        "unique_keys": 245,
+        "sha256": "5d3495fc6461bdb648e69a4481c9886c0e84fb157a2c3036c1b7f9985198ab18"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.FromArtToolName",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.FromArtToolName"
+      },
+      "expected": {
+        "value": "3D Studio MAX"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.UnitsPerMeter",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.UnitsPerMeter"
+      },
+      "expected": {
+        "value": 39.370079040527344
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMajorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMajorRevision"
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMinorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMinorRevision"
+      },
+      "expected": {
+        "value": 8
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Models",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Models"
+      },
+      "expected": {
+        "count": 1
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Meshes",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes"
+      },
+      "expected": {
+        "count": 1
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Skeletons",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Skeletons"
+      },
+      "expected": {
+        "count": 1
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Animations",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Animations"
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.MaterialBindings.0.Material.ExtendedData.ShaderSet",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes.0.MaterialBindings.0.Material.ExtendedData.ShaderSet"
+      },
+      "expected": {
+        "value": "UnitShader_Skinned"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.BoneBindings.0.BoneName",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes.0.BoneBindings.0.BoneName"
+      },
+      "expected": {
+        "value": "Base HumanPelvis"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Models.0.Skeleton.Name",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Models.0.Skeleton.Name"
+      },
+      "expected": {
+        "value": "Point_WORLD"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryVertexData.Vertices",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes.0.PrimaryVertexData.Vertices"
+      },
+      "expected": {
+        "count": 863
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryTopology.Indices16",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes.0.PrimaryTopology.Indices16"
+      },
+      "expected": {
+        "count": 2022
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.FromArtToolName",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.FromArtToolName"
+      },
+      "expected": {
+        "value": "3D Studio MAX"
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.UnitsPerMeter",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.UnitsPerMeter"
+      },
+      "expected": {
+        "value": 39.370079040527344
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMajorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMajorRevision"
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMinorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMinorRevision"
+      },
+      "expected": {
+        "value": 8
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Models",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Models"
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Meshes",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Meshes"
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Skeletons",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Skeletons"
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Animations"
+      },
+      "expected": {
+        "count": 1
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Animations.0.TrackGroups.0.TransformTracks"
+      },
+      "expected": {
+        "count": 23
+      }
+    },
+    {
+      "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks.0.OrientationCurve.CurveData",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "dictionary": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "path": "Animations.0.TrackGroups.0.TransformTracks.0.OrientationCurve.CurveData"
+      },
+      "expected": {
+        "keys": [
+          "CurveDataHeader_D4nK8uC7u",
+          "KnotsControls",
+          "OneOverKnotScale",
+          "ScaleOffsetTableEntries"
+        ]
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.FromArtToolName",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.FromArtToolName"
+      },
+      "expected": {
+        "value": "3D Studio MAX"
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.UnitsPerMeter",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "ArtToolInfo.UnitsPerMeter"
+      },
+      "expected": {
+        "value": 39.370079040527344
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMajorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMajorRevision"
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMinorRevision",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "ExporterInfo.ExporterMinorRevision"
+      },
+      "expected": {
+        "value": 8
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-Models",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "Models"
+      },
+      "expected": {
+        "count": 12
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-Meshes",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "Meshes"
+      },
+      "expected": {
+        "count": 12
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-Skeletons",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "Skeletons"
+      },
+      "expected": {
+        "count": 12
+      }
+    },
+    {
+      "id": "S1-GRANNY.forest_europe.gr2.path-Animations",
+      "rules": [
+        "S1-GRANNY-07",
+        "S1-GRANNY-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "object_path",
+        "asset": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "dictionary": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "path": "Animations"
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "S1-GRANNY.reject-magic-byte",
+      "rules": [
+        "S1-GRANNY-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: checked reader boundary; in-memory seed mutation"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "reject_mutation",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "mutation": "magic"
+      },
+      "expected": {
+        "result": "REJECT"
+      }
+    },
+    {
+      "id": "S1-GRANNY.reject-declared-file-size",
+      "rules": [
+        "S1-GRANNY-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: checked reader boundary; in-memory seed mutation"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "reject_mutation",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "mutation": "file_size"
+      },
+      "expected": {
+        "result": "REJECT"
+      }
+    },
+    {
+      "id": "S1-GRANNY.reject-compressed-crc",
+      "rules": [
+        "S1-GRANNY-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: checked reader boundary; in-memory seed mutation"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "reject_mutation",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "mutation": "crc"
+      },
+      "expected": {
+        "result": "REJECT"
+      }
+    },
+    {
+      "id": "S1-GRANNY.reject-version",
+      "rules": [
+        "S1-GRANNY-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: checked reader boundary; in-memory seed mutation"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "reject_mutation",
+        "asset": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "mutation": "version"
+      },
+      "expected": {
+        "result": "REJECT"
+      }
+    }
+  ]
+}
