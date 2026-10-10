@@ -3,6 +3,7 @@
 namespace c3 {
 void requireOutputPath(const std::string &path);
 class Database {
+    friend class Statement;
     HMODULE library;
     void *db;
     Database(const Database &);
@@ -11,5 +12,18 @@ class Database {
     explicit Database(const std::string &path, bool write = false, bool create = false);
     ~Database();
     J query(const std::string &sql, const J &args = J::array());
+};
+class Statement {
+    Database &database;
+    void *statement;
+    Statement(const Statement &);
+    Statement &operator=(const Statement &);
+  public:
+    J columns;
+    Statement(Database &db, const std::string &sql);
+    ~Statement();
+    void bind(const J &args);
+    bool next(J &row);
+    void reset();
 };
 }

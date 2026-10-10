@@ -210,6 +210,151 @@ All **6/6 selected protected hashes** match preflight: installed DLL `4e861bb0b3
 [Evidence](../stand/evidence/a4b-m1-reference.json) contains complete PNG/log artifact SHA256, exact capture metadata, profile relocation, own source identities and numbers. All PNGs stay in this worktree's ignored `host/work/astra/20261010-a4b/`.
 
 Still NOT VERIFIED: same-profile reference comparison, native source/package order and reload/context trace, native provider state, exact logical/hit rectangles, glyph/layer coverage and current vector completion. No broad masks, adjusted tolerance, window resize or INI edit used to conceal these gaps. Final combined A4b/Ponytail self-review; not independent acceptance.
+# C3c
+
+**STATUS: PARTIAL, 10 October 2026, `codex/C3c`.** MainMenu shown и RestoreUI завершились. Общая M1-приёмка PARTIAL: 22/45 paired-контекста завершены, 21 без диагностик; 23 paired и 24/96 include не завершились. Векторы 387 PASS / 3 FAIL во всех 25 семействах; прежние 291 PASS сохранены. Loader 728 PASS. Диагностики 202→123. Три стабильных кадра побайтно совпадают с C3b.
+
+Implementer 14a; C++/Win32/D3D11 per decision 37. Base `ed4c1999c3fb44ee8733116bb9a31ba9943cc419`.
+Started 14:57:40 UTC; 6-hour limit 20:57:40 UTC; report 2026-10-10T16:20:00.005546+00:00.
+Eight ordered implementation/execution commits precede this ninth documentation commit.
+[Evidence](../stand/evidence/c3c-m1.json), [README/schema](../client/README.md),
+[own frame](../client/out/m1.png); full status in owner `host/work/pipeline/C3c/impl-status.md`.
+
+## Handoff steps
+
+| Step | Status | Result |
+|---|---|---|
+| 1 | IMPLEMENTED / owner parity NOT VERIFIED | Named cold profile freezes DATA hashes, mounts, language, history/INI, 64-slot initial state, separate committed/cache options, measured desktop and ordered fixture modes with index 2; owner FSResID 146 is provenance only. |
+| 2 | IMPLEMENTED in bounded contract | Read-only SQLite, reusable binders and cursor exhaustion/restart, scalar row/metatable behavior, callable GameInfo userdata with shared ID/Type cache, filters and lazy GameDefines; required profile tables/constants validated. DB 16/16 PASS. |
+| 3 | IMPLEMENTED in bounded contract | INI then advanced history then current quick/version state before FrontEnd; real Lua reload uses the same adapter, preserves -1, empty overrides, limits and named options; no engine. PreGame 18/18 PASS. |
+| 4 | IMPLEMENTED getters/exposure; hidden Options PARTIAL | Game/Map/Players/Teams absent; DB/PreGame available. All 20 EUI cores finish ResetCache, zero Map.GetPlot observations. Options 12/12 PASS; hidden construction stops at uncontracted Locale.GetSupportedLanguages. |
+| 5 | IMPLEMENTED bounded text/edit; wider repertoire UNKNOWN | Named-key upper without dummy arg, absent positional form empty plus diagnostic, colors/reset/pop/icons/newline/copyright and actual-font Obscure stars with raw GetText; EULA Unicode remains explicit. |
+| 6 | IMPLEMENTED in bounded contract | Synchronous no-replay LuaEvents, no CallImmediate, distinct ordinary system queue records and silent programmatic assignments; no option/store writes. |
+| 7 | EXECUTED / PARTIAL | All 390 vectors attempted: 387 PASS, 3 FAIL; all earlier 291 PASS. Loader 728 PASS. All 45 contexts and 96 includes accounted for with source/hash/stage. SetCivNames 3/3 completes; new UNKNOWNs retained. |
+| 8 | SHOWN + RESTOREUI COMPLETE / all-hidden PARTIAL | MainMenu show and RestoreUI return normally; 22/45 paired contexts complete, 21 diagnostic-free. 202 to 123 diagnostics. Three stable frames are byte-identical to C3b. Own M1 exit 2; native/reference NOT RUN. |
+| 9 | DELIVERED | README schema, HANDOFF paragraph below H1, top C3c REPORT, committed evidence and authorized external pipeline status; documentation is the ninth local commit, full final IDs in pipeline status. |
+
+## Profile, build and safety
+
+`C3c-debug-snapshot-runtime-fixture-v1`, schema `C3c-cold-menu-profile-1`, owner parity **NOT VERIFIED**.
+Readonly Debug `d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd`, localization `cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01`,
+history `d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f`. Existing mount trace retained. INI/history inputs and 64 initial slots are declared before bootstrap.
+Desktop measured 3840×2160 in system-DPI-aware context; ordered fixture modes 1280×720, 1920×1080, 3840×2160 at 60 Hz, selected index 2.
+Owner FSResID 146 is provenance only. Committed/cache options are separate; startup equality, AA/capabilities and absent SMTP credential are named fixture assumptions.
+Live database, installed-DLL/profile bounds, native cache, credential presence and owner mode-list parity remain unverified.
+
+Final executable SHA256 `2dd8672411325d7ffdc7a402d045cbdb82b7bbc1646e0c0b8758d3c4d87132ca`; own Lua DLL `7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`.
+Offline build and 44 Python checks, native self-checks, 390-vector schema plus 29 rejection cases PASS.
+Source hashes match the final build. Self-check negative diagnostics are expected controlled rejection cases, separate from M1 diagnostics.
+Memory gate: 210 checks, 198 admitted, minimum admitted 8078.1015625 MB; 12×60 s waits (720 s), minimum waiting sample 5287.5078125 MB.
+No compiler/linker/shader compiler ran below 6144 MB; no process was killed. Exact waits and all readings are in evidence/status.
+
+Role boundary **COMPLIED**: no analyst artifacts, `.env`, Firaxis DLL/EXE inspection, game or engine run.
+Game DATA came through own loaders. No download, protected-input edit, install, push or merge.
+Owner My Games was not written; copied mod DB/stores stayed byte-identical; store writes/resolution changes/apply interactions zero.
+Concurrent A4b processes/outputs were not touched. Only authorized outside-tree output is the C3c pipeline status.
+
+## Vectors and loader checks
+
+| Family | PASS | FAIL |
+|---|---|---|
+| C2-DB | 16 | 0 |
+| C2-DEFAULTS | 14 | 0 |
+| C2-EDIT | 23 | 0 |
+| C2-ENV | 7 | 0 |
+| C2-EVENT | 14 | 0 |
+| C2-GAME-menu | 8 | 0 |
+| C2-GAMECORE-exposure | 9 | 3 |
+| C2-INPUT | 10 | 0 |
+| C2-INSTANCE | 12 | 0 |
+| C2-LAYOUT | 18 | 0 |
+| C2-LIFETIME | 6 | 0 |
+| C2-LOAD | 28 | 0 |
+| C2-LOCALE | 18 | 0 |
+| C2-MOD-menu | 10 | 0 |
+| C2-NET-menu | 7 | 0 |
+| C2-OPTIONS-menu | 12 | 0 |
+| C2-POPUP | 12 | 0 |
+| C2-PREGAME-menu | 18 | 0 |
+| C2-SCALE | 16 | 0 |
+| C2-SCROLL | 15 | 0 |
+| C2-STACK | 14 | 0 |
+| C2-STYLE | 17 | 0 |
+| C2-TEXT | 66 | 0 |
+| C2-TEXTURE | 11 | 0 |
+| C2-TIME | 6 | 0 |
+
+- `C2-GAMECORE-exposure.missing-civilization-color-fallback`: actual.slot_0.PrimaryColors_components: expected [1, 1, 1, 1], got None; actual.slot_0.BackgroundColors_components: expected [0, 0, 0, 1], got None
+- `C2-GAMECORE-exposure.rome-default-colors`: actual.slot_0.PrimaryColors_components: expected [0.941, 0.78, 0.0, 1.0], got None; actual.slot_0.BackgroundColors_components: expected [0.275, 0.0, 0.463, 1.0], got None
+- `C2-GAMECORE-exposure.minor-colors-swap`: actual.slot_0.PrimaryColors_components: expected [0.9, 0.9, 0.9, 1.0], got None; actual.slot_0.BackgroundColors_components: expected [0.0, 0.0, 0.0, 1.0], got None
+
+These three failures expose missing `InStrategicView` availability semantics: unchanged EUI selects packed numeric Color in the absent-global fixture, while vectors expect component tables.
+The global read remains UNKNOWN; no callable stub, substituted EUI.Color or expectation change.
+All old 291 expectations PASS; new 99 give 96 PASS / 3 FAIL. Loader: 147 packages + 441 entry digests + 117 DDS headers + 12 ggxml + 11 tile pairs = 728 PASS.
+Pixel decode separately 104 PASS / 13 UNSUPPORTED.
+
+## MainMenu and remaining frontier
+
+All three SetCivNames resolve slot 0 Rome: Augustus Caesar / Roman Empire / Rome / Roman.
+All 20 EUI core includes complete ResetCache with DATA. Map.GetPlot has zero observations because the guarded block is skipped with absent Game/Map.
+The EUI lazy GameInfoCache PRAGMA/query/index path is additionally exercised by the GAMECORE vectors.
+Shown sequence 37617→37633, own post 37631 `[6,"MainMenu"]`, RestoreUI 37643→37648, both return arity 0.
+Settings loads occur before FrontEnd construction and again through Lua LoadPreGameSettings; the provider itself does not post RestoreUI.
+Ordinary system queue records remain distinct; early LuaEvents calls are synchronous and never replayed. Native drain-frame timing is NOT RUN.
+
+| C3b label | Before | After |
+|---|---|---|
+| Control.SetText | 1 | 0 |
+| Locale/XML.String | 24 | 1 |
+| Lua.callback | 2 | 0 |
+| Lua.execute | 83 | 47 |
+| include | 57 | 24 |
+| EditBox.Obscure | 8 | 0 |
+| Locale.Lookup | 1 | 0 |
+| LuaEvents.ModBrowserSetDeleteButtonState.__call | 1 | 0 |
+| Map.GetPlot | 20 | 0 |
+| OptionsManager.GetMaxResolution | 1 | 0 |
+| PreGame.GetCivilization | 3 | 0 |
+| PreGame.LoadPreGameSettings | 1 | 0 |
+
+Old-label remainder 72 plus 51 newly reached diagnostics = 123. Includes/cascades are counted separately; none are suppressed.
+
+| New diagnostic | Count | Reason |
+|---|---|---|
+| Control.BuildInstanceForControlAtIndex | 3 | UNKNOWN/unsupported control method BuildInstanceForControlAtIndex |
+| Control.SetToolTipString | 6 | UNKNOWN C2-TOOLTIP setter contract; passive string storage alone is not provider completion |
+| InStrategicView | 28 | UNKNOWN cold-menu global exposure; absent in declared fixture, EUI selects non-Civ5 Color representation |
+| Locale.Compare | 2 | UNKNOWN provider member: contract has no default |
+| Locale.GetSupportedLanguages | 1 | UNKNOWN provider member: contract has no default |
+| Locale.ToLower | 8 | UNKNOWN provider member: contract has no default |
+| Path | 3 | UNKNOWN Path namespace/helper contract; absent in declared fixture |
+
+The tooltip audit deliberately changed the intermediate 28 completed contexts / 111 diagnostics to final 22 / 123:
+inherited passive SetToolTipString/SetToolTipType storage is not a contracted C2-TOOLTIP provider. Cold calls now reject it explicitly.
+Separately contracted NET-menu LocalizeAndSetToolTip remains available.
+Options stops at UI_4K OptionsMenu.lua:78 Locale.GetSupportedLanguages; spoken/current language, volume-knob and percentage calls after that point are **NOT RUN**.
+`Path.GetFileName` is a later source expression; the observed failure is absent Path, before calling the function.
+Every new provider has a public-contract/UNKNOWN mapping in evidence; all 18,817 exact typed call/callback records are retained in `client/out/m1-providers.json`.
+All 45 paired contexts and all 96 includes have source/hash/result/failure-stage records in evidence and `client/out/m1-contexts.json`.
+
+## Pixels and acceptance limits
+
+The PNG shows industrial background, BNW logo, seven English menu labels, ornamental frame and version 1.0.3.279 at 3840×2160 / scale 2.
+Three same-process hidden-window D3D11 backbuffer captures, after 600 ms settle, intervals 1378.3706 and 1066.2715 ms: **STABLE**, all RGB pairs have zero changed pixels/max difference/RMSE.
+All SHA256 `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d`: byte-identical to C3b. Execution progress did not change the frame.
+M1 exit 2 is retained. No original/reference acceptance is inferred from this stability or screenshot.
+
+- Overall M1 and all-hidden-context acceptance remain PARTIAL: 23 paired failures, 24 include failures, 123 diagnostics and 3 vector FAILs.
+- InStrategicView cold-menu exposure has no public contract. The fixture keeps it absent and logs UNKNOWN. Unchanged EUI chooses packed numeric Color; three component-table expectations fail. No stub or expectation/tolerance change.
+- After the exposure contract is supplied, native float32 row values versus exact decimal color expectations should also be reviewed; no additional native outcome is claimed here.
+- Reached Locale.ToLower, Locale.Compare, Locale.GetSupportedLanguages, BuildInstanceForControlAtIndex, SetToolTipString and Path namespace behavior require public contracts. Path.GetFileName is the source reference; its function was not called because Path is absent.
+- Options spoken/current language and audio knob APIs after line 78 are NOT RUN; no exception suppression, fabricated knob conversion or language list.
+- EULA Unicode wrapping beyond the LegalScreen repertoire, rich-text/Unicode/IME edge cases, mixed-font baseline, exotic SQL/filter/cache behavior and M3 gameplay remain UNKNOWN or NOT RUN as specified.
+- Profile is a Debug last-game DATA snapshot plus separately named runtime fixture. Live FrontEnd database/exposure, owner DLL bounds/bootstrap/cache/credentials/capabilities and ordered display-mode parity NOT VERIFIED.
+- Original game, engine, native producer/frame scheduling, reference capture/pixel acceptance, interactive navigation and M3 are NOT RUN. This run did not inspect or use concurrent A4b processes/outputs.
+- Final review is implementer/Ponytail self-review only; independent analyst/native acceptance is not claimed.
+
+---
 
 # A4 — M1 reference capture blocked before game launch
 

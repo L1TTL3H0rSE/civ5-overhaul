@@ -20,13 +20,26 @@ struct PendingEvent {
     std::string name;
     J args;
 };
+struct QueryCursor {
+    Statement *statement;
+    int table;
+    bool exhausted, reusable;
+    QueryCursor(Statement *s, int t = -1) : statement(s), table(t), exhausted(false), reusable(t < 0) {}
+};
+struct InfoTable {
+    std::string name;
+    J columns;
+    int cache;
+};
 class LuaHost : public Hooks {
     std::map<Node *, int> handles;
     static int call(lua_State *L);
     static int controlIndex(lua_State *L);
     static int providerIndex(lua_State *L);
+    static int globalIndex(lua_State *L);
     static int eventIndex(lua_State *L);
     static int readOnly(lua_State *L);
+    static int rowIndex(lua_State *L);
     int dispatch(lua_State *L, Node *node, const std::string &name);
     void closure(lua_State *L, Node *node, const std::string &name, lua_CFunction fn = call);
     void proxy(lua_State *L, const char *library);
@@ -42,11 +55,17 @@ class LuaHost : public Hooks {
     std::vector<PendingEvent> pending;
     J calls;
     J executed;
+    J lastFailure;
     J providerState, effects;
+    J pregame;
     std::vector<Database *> stores;
     std::vector<J> iterators;
     std::vector<size_t> iteratorPositions;
+    Database *data;
+    std::vector<QueryCursor> queries;
+    std::vector<InfoTable> infoTables;
     bool closeRequested;
+    unsigned sequence;
     // In-memory instrumentation chunks supplied only by the headless vector driver.
     std::map<std::string, std::string> includeFixtures;
     explicit LuaHost(UI &ui);
@@ -55,7 +74,24 @@ class LuaHost : public Hooks {
     J get(lua_State *L, int index, int depth = 0);
     J typed(lua_State *L, int index);
     static bool menuProvider(const std::string &name);
+    static bool pregameProvider(const std::string &name);
+    static bool optionsProvider(const std::string &name);
+    int options(lua_State *L, const std::string &name);
+    int preGame(lua_State *L, Node *node, const std::string &name);
+    void bootstrap();
+    void loadPreGameSettings(const std::string &phase);
+    void resetSlots();
+    void setMapScript(const std::string &path);
+    void setWorldSize(int world);
+    void setGameSpeed(int speed);
+    J &slot(int id);
+    J dataRow(const std::string &table, const J &key);
+    int define(const std::string &name);
     int menu(lua_State *L, Node *node, const std::string &name);
+    std::string versionInfo();
+    int database(lua_State *L, Node *node, const std::string &name);
+    Database &dataView();
+    void row(lua_State *L, Node *node, const J &value, const J &columns, int table = -1);
     J modRows(const std::string &sql, const J &args = J::array());
     void control(lua_State *L, Node *node);
     void fillInstance(lua_State *L, int table, Node *node);
@@ -66,6 +102,7 @@ class LuaHost : public Hooks {
     void initialize(Node *node);
     void cleanup(Node *node);
     void dispatchEvent(const std::string &name, const J &args);
+    void dispatchLuaEvent(lua_State *L, const std::string &name, int first);
     void pump();
     J include(Node *node, const std::string &pattern, bool all);
 };

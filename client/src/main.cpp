@@ -22,7 +22,7 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
-            Vfs v("", "", "client/spec");
+            Vfs v("", "", "client/spec", profile);
             require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
             const char *badSizes[] = {"1", "0x2", "-1x2", "2x0", "2x3tail", "2x3x4", "16385x2", "4294967297x1"};
             for (unsigned i = 0; i < sizeof(badSizes) / sizeof(*badSizes); ++i) {
@@ -40,7 +40,9 @@ int main(int argc, char **argv) {
             LuaHost lua(ui);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
                     "MapModData missing field is nil");
-            require(lua.evaluate(b, "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
+            require(lua.evaluate(b, profile["provider_state"]["cold_frontend"].boolean() ?
+                    "return sentinel==nil and Game==nil and Map==nil and Players==nil and Teams==nil and type(PreGame)=='table'" :
+                    "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
                     "context isolation and exposure boundary");
             require(lua.evaluate(a, "MapModData.UI_bc1={}; return MapModData.UI_bc1~=nil").boolean(),
                     "MapModData mutable Lua state");
@@ -59,10 +61,45 @@ int main(int argc, char **argv) {
                     "cursor round trip and invitation guard");
             require(lua.evaluate(a, "return not pcall(Steam.SetOverlayNotificationPosition,'invalid')").boolean(),
                     "absent Steam still validates options");
+            require(lua.evaluate(a, "local e=LuaEvents.Test; local calls=0; e(false,false); local function f(a,b) "
+                "assert(a==false and b==false); calls=calls+1 end; assert(e.Add(f)==f and calls==0); "
+                "e.Add(f); assert(e.Count()==2 and e.CallImmediate==nil); e(false,false); assert(calls==2); "
+                "e.RemoveAll(); e.Add(function() error('controlled bus failure') end); return not pcall(e.Call,false,false)").boolean(),
+                "LuaEvents synchronous no-replay, duplicate/local count and error propagation");
+            lua.evaluate(a, "Events.SystemUpdateUI(6,'MainMenu'); Events.SystemUpdateUI(6,'MainMenu'); return nil");
+            require(lua.pending.size() == 2, "system posts must retain distinct queue records"); lua.pending.clear();
             requireOutputPath("client/out/userdata/test.db");
             bool rejected = false;
             try { requireOutputPath("../unsafe.db"); } catch (...) { rejected = true; }
             require(rejected, "user-data write boundary");
+            if (profile.has("database")) {
+                require(lua.evaluate(a, "local q=DB.CreateQuery('SELECT ? AS value'); local first=q(7); "
+                    "assert(first().value==7 and first()==nil and first().value==7); local second=q(9); "
+                    "assert(first().value==9 and second()==nil); local r=DB.Query('SELECT NULL AS empty, 0 AS id')(); "
+                    "assert(r.empty==nil and r.id==0 and type(getmetatable(r))=='table'); r.id=8; "
+                    "assert(not pcall(function() r.new=1 end)); "
+                    "assert(not pcall(DB.Query,'DELETE FROM Civilizations')); "
+                    "local t=GameInfo.Civilizations; local row=t[14]; "
+                    "assert(type(t)=='userdata' and row==t.CIVILIZATION_ROME and row==t({ID=14})()); "
+                    "assert(not pcall(t,{Playable=true})); assert(not pcall(DB.Query,'SELECT ?',{})); "
+                    "local it=t({ID=-1}); return it()==nil and it()==nil and GameInfo.AbsentTable==nil").boolean(),
+                    "C2-DB retained cursors, row rules, cache identity, exhaustion and read-only boundary");
+                lua.bootstrap();
+                require(lua.effects["pregame_loads"].a.size() == 1 && lua.pregame["slots"].o.size() == 64,
+                        "pregame bootstrap before any FrontEnd construction");
+                require(lua.evaluate(a, "local civ=PreGame.GetCivilization(0); assert(civ==14); "
+                    "assert(PreGame.GetLeaderName(0)==''); PreGame.SetCivilization(0,999); "
+                    "assert(PreGame.GetCivilization(0)==-1); "
+                    "assert(select('#',PreGame.LoadPreGameSettings())==0); "
+                    "return PreGame.GetCivilization(0)==civ and not pcall(PreGame.GetCivilization,64)").boolean(),
+                    "pregame repeated load, advanced civilization, empty overrides and slot bounds");
+                require(lua.pending.empty(), "settings provider must not post RestoreUI");
+                require(lua.evaluate(a, "return select('#',OptionsManager.GetMaxResolution())==2 and "
+                    "select('#',OptionsManager.GetWindowResolution_Cached())==2 and "
+                    "type(OptionsManager.GetFullscreen_Cached())=='boolean' and "
+                    "OptionsManager.GetTurnNotifySmtpPassword_Cached()=='' and "
+                    "not pcall(function() OptionsManager.CommitGameOptions() end)").boolean(), "Options getter arity and unsupported commit");
+            }
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
         }
@@ -82,19 +119,28 @@ int main(int argc, char **argv) {
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             require(profile.type == J::Object, "M1 requires explicit --profile (client/tools/m1_profile.py)");
             UI ui(v, physical.x, physical.y);
-            ui.loadContext("FrontEnd", NULL);
             LuaHost lua(ui);
+            lua.bootstrap();
+            ui.loadContext("FrontEnd", NULL);
             ui.initialize(ui.root);
             lua.pump();
             ui.layout(ui.root);
-            Renderer render((unsigned)physical.x, (unsigned)physical.y, 2, true);
             bool capture = args.count("--screenshot") != 0;
+            Renderer render((unsigned)physical.x, (unsigned)physical.y, 2, !capture);
+            int captured = 0;
             bool running = true;
             LARGE_INTEGER frequency, previous;
             QueryPerformanceFrequency(&frequency);
             QueryPerformanceCounter(&previous);
             render.probe["clock"] = "QPC elapsed seconds; native delta units remain MEASURE-TIME";
             render.probe["capture_input"] = "no hover/click stimulus in screenshot mode";
+            render.probe["capture_frames"] = J::array();
+            render.probe["capture_visibility"] = capture ? "hidden own window; exact D3D11 backbuffer" : "visible own window";
+            if (capture) {
+                require(args["--screenshot"].size() >= 4 && lower(args["--screenshot"]).substr(args["--screenshot"].size() - 4) == ".png", "screenshot path must end in .png");
+                render.probe["capture_settle_ms"] = 600; render.probe["capture_interval_ms"] = 600;
+                Sleep(600);
+            }
             while (running) {
                 MSG msg;
                 while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
@@ -125,13 +171,19 @@ int main(int argc, char **argv) {
                 render.begin();
                 ui.draw(render, ui.root, Rect(0, 0, ui.screen.x, ui.screen.y));
                 // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
-                if (capture)
-                    render.screenshot(args["--screenshot"]);
+                if (capture) {
+                    std::string path = args["--screenshot"];
+                    if (captured) path.insert(path.size() - 4, "-" + J(captured + 1).dump());
+                    render.screenshot(path);
+                    J frame = J::object(); frame["file"] = path; frame["sha256"] = hash(readFile(path));
+                    frame["qpc_ticks"] = (double)now.QuadPart; frame["qpc_frequency"] = (double)frequency.QuadPart;
+                    render.probe["capture_frames"].add(frame); ++captured;
+                }
                 render.present();
-                if (capture || lua.closeRequested)
+                if ((capture && captured == 3) || lua.closeRequested)
                     break;
                 lua.pump();
-                Sleep(16);
+                Sleep(capture ? 600 : 16);
             }
             std::string tree = args.count("--dump-tree") ? args["--dump-tree"] : "client/out/m1-tree.json";
             writeText(tree, ui.dump(ui.root).dump() + "\n");
@@ -140,6 +192,7 @@ int main(int argc, char **argv) {
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
             writeText(args.count("--dump-providers") ? args["--dump-providers"] : "client/out/m1-providers.json", lua.calls.dump() + "\n");
             writeText("client/out/m1-provider-state.json", lua.providerState.dump() + "\n");
+            writeText("client/out/m1-pregame.json", lua.pregame.dump() + "\n");
             writeText("client/out/m1-provider-effects.json", lua.effects.dump() + "\n");
             writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
             writeText("client/out/m1-assets.json", v.reads.dump() + "\n");

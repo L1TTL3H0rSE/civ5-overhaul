@@ -1,63 +1,76 @@
-# C3b independent C++ / Win32 / D3D11 client
+# C3c independent C++ / Win32 / D3D11 client
 
-**First visible unchanged MainMenu frame achieved; overall M1 remains PARTIAL.**
-The own client displays the original industrial background, Brave New World
-logo, seven menu buttons and version `1.0.3.279` at 3840×2160 / scale 2.
-FrontEnd.lua and MainMenu.lua complete top-level execution. The shown MainMenu
-handler stops at the uncontracted `PreGame.LoadPreGameSettings`; 26 of 45 eager
-contexts still fail. All **202 diagnostics** remain in the capture, including
-hidden screens. This is an implementation result under declared synthetic
-provider inputs, not original-client reference acceptance.
+**MainMenu shown and RestoreUI complete; overall M1 remains PARTIAL.**
+The unchanged FrontEnd/MainMenu run on the named cold-menu fixture. Of 45
+attempted contexts, 22 finish paired Lua and registered callbacks, 23 fail;
+21 are diagnostic-free. All three SetCivNames default-name flows complete.
+All 20 EUI core includes finish ResetCache against SQLite data, and the former
+20 Map.GetPlot lookups are absent because Game/Map are absent. EUI's separate
+InStrategicView exposure/color-representation uncertainty remains a blocker.
 
-C++/D3D11 remains the working spike under decision 35. `client-bevy/` was not
-extended. See [C3b evidence](../stand/evidence/c3b-m1.json),
-[report](../host/REPORT.md), [ordered contract handoff](spec/m1-main-menu-contract.md)
-and [remaining analyst scope](spec/c2b-unresolved.md).
+Behavior vectors: **387 PASS / 3 FAIL**, 390 in 25 families. All 291 earlier
+expectations pass unchanged. The three failures concern EUI color components;
+no expectation or tolerance was changed. Native loader checks: **728 PASS**.
+The 202 C3b diagnostics become **123**, including new explicit UNKNOWNs.
+This is an implementation result, not owner-profile or reference acceptance.
 
-## Build and prepare inputs
+The screenshot shows the industrial background, BNW logo, seven English menu
+buttons, central ornamental frame and version `1.0.3.279` at 3840×2160 / scale 2.
+Its SHA256 `7f1a77cf…` equals C3b's frame. Handler progress alone does not change
+these pixels. See [C3c evidence](../stand/evidence/c3c-m1.json),
+[REPORT](../host/REPORT.md), [handoff](spec/m1-main-menu-contract.md) and
+[remaining measurements](spec/c2c-unresolved.md).
+
+## Build and profile
 
 Run from the repository root in PowerShell:
 
 ```powershell
 python client/build.py
-client/out/client.exe --self-test
-python client/tools/m1_profile.py --inputs client/m1-inputs.json
+python client/tools/c3c_profile.py
+client/out/client.exe --self-test --profile client/out/c3c-profile.json
 ```
 
-Builds offline with the existing LLVM 19 / VC9 / SDK 7.0 toolchain, installed
-AMD64 VC90 CRT, system D3D11 and `d3dcompiler_47.dll`. Defaults use sibling
+Builds offline with the existing LLVM 19 / VC9 / SDK 7.0 toolchain, AMD64 VC90
+CRT, system D3D11, d3dcompiler_47 and winsqlite3. Defaults use the sibling
 `civ5/toolchain`, our own `civ5-r10/host/out/x64/r1_lua.{lib,dll}` and VP Lua51
-headers. No Firaxis binary is opened, linked or loaded. Override existing local
-paths with `--toolchain`, `--lua-dir`, `--lua-include`; no download is needed.
+headers. No Firaxis binary is opened, linked or loaded; no engine is initialized.
+`--toolchain`, `--lua-dir`, `--lua-include` select existing local paths.
 
-Before **each compiler/linker invocation**, the builder queries free system
-commit using the task's PowerShell CIM expression. Below 6144 MB it records a
-60-second wait and retries without killing processes. The renderer applies the
-same gate before each runtime shader compile. Logs are in
-`client/out/memory-gates.jsonl`; this run recorded 180 checks, minimum
-13084.14 MB, **zero waits**. `build.json` records commands, exits and hashes.
+Before every compiler/linker and runtime shader compiler, free commit must be
+at least 6144 MB. A lower result logs a 60-second wait, then retries, without
+killing processes. Every reading/wait is retained in
+`client/out/memory-gates.jsonl`; `build.json` records source hashes, commands,
+exit codes and executable hash. This run recorded 210 readings, 198 admissions
+and 12 waits of 60 seconds; minimum admitted free commit was 8078.10 MB.
 
-[Input declarations](m1-inputs.json) identify eligible descriptors/order,
-Expansion1/2 skin chain, base FPKs, override flags, active mod records, map
-roots, graphics modes/capability and absent-session network state. They are
-explicit implementation assumptions, not owner-session measurements. The
-profile builder derives DATA identities through our loaders and writes
-`client/out/c3b-profile.json`. Use `--install` / `--mods` on the profile builder
-for different input roots, and pass those same roots to the client.
+`c3c_profile.py` retains the C3b mount declarations and freezes
+`client/out/c3c-profile.json`. Its schema is **C3c-cold-menu-profile-1**, name
+**C3c-debug-snapshot-runtime-fixture-v1**, owner parity **NOT VERIFIED**:
 
-The current profile registers 23 eligible descriptors and six UI/import mounts;
-Assets contains 2156 indexed entries. Expansion FPKs belong to their DLC mounts.
-UI lookup uses normalized basenames, including packed entry names, and reverse
-priority traversal. Includes preserve reverse mount traversal and each supplied
-index order without cross-mount deduplication. Mod imports require matching
-Activated and ImportIntoVFS state; cached last-game Enabled flags do not mount
-mods. Source winners and within-mount order remain MEASURE-C2B-LOAD.
+| Field | Meaning |
+|---|---|
+| database / localization / history | Immutable DATA copy under out/data, source identity, SHA256; localization also declares en_US |
+| data_reads / copy_inputs | Original read identities and user-store source/copy hashes |
+| settings.UserSettings | Whitelisted INI load inputs, with declared types |
+| advanced_settings | Five persisted history tables; diagnostic snapshot of the same hashed history DB |
+| file_availability | Hashed map-file availability; no map execution/loading |
+| pregame_bounds / initial_pregame | Open-VP computational fixture, 64 initialized slots and global state; installed DLL parity unknown |
+| provider_state.committed_options / cached_options | Separate objects keyed by getter name without _Cached; initialization equality is a fixture choice |
+| provider_state.desktop | GetSystemMetrics in system-DPI-aware context, 3840×2160 in this run |
+| provider_state.mode_list | Full ordered fixture list of six-result mode tuples; 1280×720, 1920×1080, 3840×2160, 60 Hz |
+| provider_state.aa_samples / medium_leaders_allowed / gpu_decode | Declared capabilities, not owner measurements |
+| provider_state.smtp_credential_present | Fixture false; no credential provider read or secret exported |
+| provenance | DATA versus computational/display/cache/capability assumptions and owner parity limits |
 
-The builder copies the mod database and three named user stores beneath
-`client/out/data` / `client/out/userdata`. Existing copies are retained and their
-hashes recorded. `Modding.OpenUserData` writes only to a guarded path under
-`client/out`; it never opens My Games for writing. This M1 run created/wrote no
-store values; original and copied database hashes remained unchanged.
+The fixture's valid selected index is **2**. Owner FSResID **146** is retained
+only as `provenance.persisted_FSResID`, never paired with the fixture list.
+Missing required INI fields, database tables, columns or constants fail with a
+profile/schema diagnostic. No missing value becomes a successful empty query
+or universal zero. The Debug DB is a last-game snapshot, not a captured live
+FrontEnd connection. Regenerating a profile reads current DATA. Vector runs reuse the already frozen
+hash-named copies; absent copies are prepared through the same loader. Any hash
+drift is an error, not permission to rewrite the vectors.
 
 ## A4c measured physical viewport
 
@@ -81,98 +94,123 @@ see [evidence](../stand/evidence/a4c-m1-comparison.json) and the
 [measured C3d discrepancies](spec/a4c-c3d-discrepancies.md).
 
 ## Capture M1
+The existing mount trace retains 23 eligible descriptors and six UI/import
+mounts, 2156 indexed root entries, reverse priority traversal, exact include
+order and selected source hashes. Cached enabled mods are not mounted as active
+FrontEnd imports. `client/m1-inputs.json` and every public contract/vector remain
+unchanged. No game DATA bytes enter git.
+
+The mod DB and three user stores are copies beneath `client/out/data` and
+`client/out/userdata`. Modding.OpenUserData enforces that boundary, including
+reparse-point rejection. The M1 run writes no store values or owner options.
+
+## Providers and execution
+
+DB.Query returns restartable row iterators; CreateQuery retains a reusable
+bound cursor. GameInfo uses callable table userdata and shared ID/Type row
+caching; rows retain the specified NULL/boolean/float and metatable semantics.
+GameDefines is a lazy data lookup. EUI.GameInfoCache remains unchanged Lua and
+runs its PRAGMA/query/cache builder on these primitives. Read-only SQL is
+required; boolean table-filter coercion and exotic column cases remain UNKNOWN.
+
+The pre-game adapter loads INI, then advanced history, then current quick
+options/version **before FrontEnd construction**. MainMenu reloads that shared
+state through the real LoadPreGameSettings call. It retains -1/random, empty
+name overrides, all 64 slots and named option sets. No Game, Map, Players or
+Teams namespace is installed in the cold profile.
+
+Options has the complete contracted cached getter table, the four current
+getters, desktop/window result arities, capabilities, SMTP masking and bounded
+resolution-cache synchronization. Apply/commit/reset operations remain separate
+unsupported callbacks. Hidden Options currently stops at the uncontracted
+Locale.GetSupportedLanguages lookup before its later audio calls; their
+execution is **NOT RUN**, not implied by getter-vector results.
+
+Text supports the bounded named-key upper forms without a dummy argument,
+missing positional argument as empty evaluated form plus diagnostic, literal
+and named colors, reset versus pop, real icon/font lookup, NEWLINE, LegalScreen
+copyright glyphs and Obscure stars in the EditBox's actual font. GetText keeps
+the raw string. EULA curly quotes, mixed-font alignment, wider Unicode and IME
+remain outside the bounded text contract.
+
+LuaEvents dispatches synchronously, does not replay the early InstalledPanel
+calls, and has no CallImmediate. SystemUpdateUI keeps distinct queue records.
+Programmatic check/edit/slider/pulldown changes do not synthesize interaction
+callbacks. Trace sequences show ActivateDLC return, settings reload return,
+cursor restore, MainMenu's own post, shown return, explicit fixture queue drain
+and RestoreUI entry/exit. This establishes the own-client order, not native
+frame scheduling or DLL-triggered rebuild events.
+
+## Capture and accounting
 
 ```powershell
-client/out/client.exe --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3b-profile.json --m1 --screenshot client/out/m1.png --dump-tree client/out/m1-tree.json --dump-providers client/out/m1-providers.json
-python client/tools/m1_report.py
+client/out/client.exe --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3c-profile.json --m1 --screenshot client/out/m1.png --dump-tree client/out/m1-tree.json --dump-providers client/out/m1-providers.json
+python client/tools/c3c_report.py
 ```
 
-Screenshot mode provides no hover/click stimulus, saves the exact backbuffer and
-exits. Exit **2** means output with explicit unresolved behavior; exit 1 is fatal.
-Exit 0 would still mean rendered, not reference-verified. Without `--screenshot`,
-the own window runs until closed. This command never launches the game/engine.
+M1 screenshot mode uses a hidden own window and the exact D3D11 backbuffer,
+without hover/click input, pointer, masks, resampling or overlays. After a
+600 ms settle it records `m1.png`, `m1-2.png`, `m1-3.png` at least 600 ms apart
+in the same process, with QPC timestamps and hashes. The report reuses A4's PNG
+decoder and strict RGB stability comparison. Exit **2** means an explicit
+partial result; exit 1 is fatal. Exit 0 alone cannot qualify owner acceptance.
+Without --screenshot the own window is visible and runs until closed.
 
-- `m1.png`: actual first frame with background, logo, central frame, seven
-  buttons and version. No debug band replaces or obscures the menu.
-- `m1-tree.json`: logical/physical rects, visibility, ownership, chrome,
-  initialization, top-level Lua failure flags and selected context sources.
-- `m1-providers.json` / `m1-calls.json`: every observed call with arguments,
-  result/arity or diagnostic; member-lookup failures and show/hide callbacks.
-- `m1-provider-state.json` / `m1-provider-effects.json`: declared/current state,
-  activation request, cursor state and event/store/backend effects.
-- `m1-missing.json`: all 202 diagnostics; failed eager contexts remain included.
-- `m1-lua.json`: all 115 paired/include attempts with source hashes and completion.
-- `m1-mounts.json`: ordered eligible mounts, root index, assumptions, complete
-  IncludeFileList, selected companions/hashes and all source reads, including
-  same-source font/texture index DDS companions.
-- `m1-assets.json`, `m1-include-list.json`, `m1-unresolved-includes.json`:
-  read identities, actual enumeration and unresolved include candidates.
-- `m1-profile.json`: measured client pixels/device, shader compiler and clock.
-- `m1-comparison.json`: reproducible individual comparison of all 27 C3 labels,
-  new labels, failed eager contexts, visible controls and artifact hashes.
+- `m1-tree.json`: geometry, ownership, visibility, initialization and selected sources.
+- `m1-providers.json` / `m1-calls.json`: calls, arguments, typed results/arity or diagnostics, callback entry/exit sequences.
+- `m1-contexts.json`: all 45 paired attempts and 96 includes, source/XML hashes, generation, completion, failure stage, callbacks and diagnostics. Lua completion and diagnostic-free status are separate.
+- `m1-lua.json`: exact paired/include execution records and failure text.
+- `m1-events.json`: shown/post/RestoreUI observations and synchronous/queued event records.
+- `m1-provider-state.json`, `m1-pregame.json`, `m1-provider-effects.json`: caches, all slots, both settings-load stages, activation and side effects.
+- `m1-missing.json`: every direct, global-exposure, XML, callback and cascade diagnostic, including hidden contexts.
+- `m1-mounts.json`, `m1-assets.json`, `m1-include-list.json`, `m1-unresolved-includes.json`: ordered mounts, source winners, read identities and include candidates.
+- `m1-profile.json` / `m1-stability.json`: measured own viewport/device, three frame identities/timing and A4-equivalent RGB stability; byte comparison to C3b.
+- `m1-comparison.json`: every one of C3b's 12 remaining labels (202 records), new labels/providers, context counts and artifact hashes.
 
-## Verification
+## Verification and remaining frontier
 
 ```powershell
 python client/tools/run_vectors.py
-client/out/client.exe --loader-tests --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3b-profile.json > client/out/loader-results.json
+client/out/client.exe --loader-tests --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3c-profile.json > client/out/loader-results.json
 python -m unittest discover -s client/tools -p 'test_*.py'
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
 ```
 
-**291 PASS / 0 FAIL in all 21 families**, including
-`C2-TIME.promotions-expired` after unchanged MainMenu.lua completes. Expected
-values remain exclusively in Python; the executable receives only family,
-IDs and input stimuli. Missing results and failures are never skipped.
-`--family` is a diagnostic subset and overwrites the summary; use a full run for
-acceptance of this bounded corpus. Results are in `client/out/vectors/summary.json`.
+The vector executable receives only IDs and input stimuli; expected values and
+comparison tolerances stay in Python. Missing results are FAIL, never skipped.
+The old ENV supplied-gamecore vector retains its explicit isolated test profile,
+which is distinct from cold M1. `--family` is a diagnostic subset and overwrites
+the summary; final evidence must use a full 390-vector run.
 
-The ENV fallback vector explicitly asks for supplied core providers. Its small,
-nonempty isolated fixture is declared in the Python stimulus and runs the real
-EUI include files; it is never installed into M1. Instance vectors run the real
-InstanceManager pooling code with original template DATA. Initialization and
-programmatic check/slider/text changes do not invoke input/persistence handlers.
+**387 PASS / 3 FAIL**; failed vectors are GAMECORE-exposure missing-civilization
+color fallback, Rome colors and minor colors. EUI tests `InStrategicView ~= nil`
+to select its Color representation. Its cold exposure is uncontracted; the
+fixture leaves it absent and logs UNKNOWN. EUI finishes with packed numeric
+colors instead of the vector's Civ5 component tables. No callable success stub
+or substituted EUI.Color fixes this discrepancy. A new analyst contract is
+needed; native float conversion versus decimal color expectations also needs
+review once that branch is specified.
 
-Native loader checks: **728 PASS** (147 packages, 441 entry digests, 117 DDS
-headers, 12 ggxml, 11 reconstructed tile digests). Pixel decode is independently
-**104 PASS / 13 UNSUPPORTED**; header PASS does not imply display support.
-C1 tile digests retain C1's zero-transparent convention; rendering uses C2's
-ordinary tile-zero sampling. **38 Python tests PASS**; schema checks cover
-21 families/291 vectors and 26 rejection cases but are not behavior tests.
+The inherited SetToolTipString/SetToolTipType storage-only adapters now reject
+cold-profile calls explicitly: C2-TOOLTIP is not contracted. The separately
+contracted NET-menu localized tooltip assignment remains available.
 
-Additional own-provider probes returned 10 actual installed listings and 29
-map records, idle download table and zero install results. Nonempty CanEnableMod
-and an unsupplied valid-map preview report UNKNOWN. A malformed disposable
-store returns zero results plus its SQL diagnostic. These probes do not claim
-that blocked eager M1 callers ran or establish original failure semantics.
+Other reached blockers are Locale.GetSupportedLanguages, Locale.ToLower,
+Locale.Compare, BuildInstanceForControlAtIndex, SetToolTipString, Path.GetFileName and EULA
+Unicode wrapping. Exact sites/cascades are in the evidence. Unreached audio
+knob/language APIs remain NOT RUN under C2-OPTIONS-menu-14. Later navigation,
+input/IME, SQL edge cases/cache rebuilds, MapModData identity, native activation/
+event timing and live owner data/display/cache/source selection remain UNKNOWN.
 
-## Remaining boundary
+Loader totals: 147 FPK packages, 441 entry digests, 117 DDS headers, 12 ggxml and
+11 tile pairs = 728 PASS. Pixel decoding is separately 104 PASS / 13 UNSUPPORTED.
+44 Python checks pass; schema checks cover 390 vectors/25 families plus 29
+rejection cases. Schema validity is not behavioral conformance.
 
-All 45 eager contexts are attempted: 19 paired completions / 26 failures;
-70 include attempts: 13 complete / 57 failed. Totals are 32 completed / 83 failed
-chunks, versus C3's 30 / 65. Includes now reach the real EUI core 20 times and
-stop at `Map.GetPlot`; the deeper errors explain the increased cascade counts.
-Diagnostics fell from 575 to 202. The full 27-label table is in the evidence.
-
-Next analyst contracts concern OptionsManager cached values, PreGame settings
-and civilization slots, Game/Map exposure with DB/GameInfo/GameDefines data,
-LuaEvents mod-browser producer semantics, and the missing VPUI description key.
-DB/GameInfo data calls are not yet reached in M1. The MainMenu shown callback
-fails before posting RestoreUI; later navigation is NOT RUN. No empty database
-or removed Game table bypasses these branches.
-
-Plain-space wrapping is implemented. Twenty-two missing localization arguments,
-one non-ASCII wrap and one XML inline-markup case remain, along with
-ContentSwitch's inline SetText markup and eight obscure EditBox cases.
-Interactive typing/IME, check/slider/dropdown payloads, ScrollAnim pixels,
-degenerate scroll geometry, cold DLC reload order, live online state and
-cross-context MapModData identity remain the documented UNKNOWN measurements.
-
-Straight-alpha blending, glyph composition, raster edges/sampling and QPC
-seconds are own-client candidates pending the reference gates. No Astra session,
-reference screenshot/pixel comparison, interactive acceptance, game/engine run,
-installation, download, push or merge was performed. IMPLEMENTER role boundary
-14a was respected: no private analyst artifacts, `.env`, Firaxis EXE/DLL or
-protected input changes. Final review was a combined implementer/Ponytail
-self-review, not independent acceptance.
+No original game/engine run, reference pixel comparison, installation, download,
+push or merge occurred. The 14a boundary was respected: no analyst artifacts,
+.env or Firaxis EXE/DLL inspection; no protected input or other-worktree changes.
+The only authorized outside-tree write is the C3c pipeline status. Final review
+is implementer/Ponytail self-review, not independent acceptance. All-hidden and
+owner M1 acceptance remain blocked; unverified native/reference work is NOT RUN.

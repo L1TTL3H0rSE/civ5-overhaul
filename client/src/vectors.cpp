@@ -460,6 +460,7 @@ struct VectorFixture {
 };
 static J evaluateVector(Vfs &v, const std::string &family, const J &in) {
     J extended;
+    if (in["c3c_protocol"].boolean()) return c2cVector(v, family, in);
     if (c2bVector(v, family, in, extended)) return extended;
     Vec viewport = vec(in["viewport"]);
     double scale = in["scale"].num();
@@ -535,6 +536,7 @@ static J evaluateVector(Vfs &v, const std::string &family, const J &in) {
     return out;
 }
 J runVectors(Vfs &vfs, const J &doc) {
+    J profile = vfs.profile;
     J output = J::object();
     output["family"] = doc["family"];
     output["results"] = J::array();
@@ -543,6 +545,7 @@ J runVectors(Vfs &vfs, const J &doc) {
         J row = J::object();
         row["id"] = vector["id"];
         try {
+            vfs.profile = profile;
             vfs.refreshIncludes();
             row["actual"] = evaluateVector(vfs, doc["family"].str(), vector["input"]);
         } catch (const std::exception &e) {
