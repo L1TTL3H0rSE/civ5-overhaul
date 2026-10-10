@@ -105,3 +105,13 @@ The mount trace chooses Expansion1 for this basename under the declared six-moun
 The outside-bottom Image has offset `(0,-113)`, size 512x128. C2-LAYOUT-04 gives `310 + 504 - 113 = 701`, so its rect is `[703,701,512,128]`. It samples all of the reconstructed 512x128 Expansion2 bottomframe with its matching index. The incoming grid clip ends at logical y=814; the child ends at 829. Our shader therefore clips 30 physical rows below the grid and 28 physical columns on each side. The remaining 484x113 logical intersection is drawn before subsequent detail/side/button siblings.
 
 **Analyst request:** supply the outside-bottom clipping rule together with A4c-01/05, and confirm the reference's bottomframe/index source and final geometry. Clipping explains the own truncation but does not prove the cause of every differing pixel inside the large comparison rectangle, which also contains later overlapping controls. C2-TEXTURE-04/05 is not permission to modify this Image as if it were a nine-slice Grid. C2-STYLE-07 fixes ordinary sibling order; native source/blend gates are still open. Repeat `bottomframe.dds`: `a4c-03/`.
+
+## A4c-04: side trims and frame
+
+**Disposition: OPEN; the observed Grid9Detail162 regions agree with C2-TEXTURE-04/05.**
+
+The main grid keeps 80x80 corners. Its center source is `[80,80,1,1]`; the absolute center destination is `[797,390,324,344]`, or local `[80,80,324,344]` in the 484x504 grid. Horizontal edge source strips are 1x80 and vertical strips 80x1. Button grids separately retain 4-pixel borders and center `[4,4,312,37]`. The draw dump records all nine independent source/destination regions. No zero interior or shared-border-size substitution occurs.
+
+The side flourishes themselves are Images, not Grid regions: destinations `[735,355,82,396]` and `[1102,355,82,396]`, reconstructed Expansion2 extents 98x394, and source crops `[0,0,82,396]`. Under C2-TEXTURE-03 their omitted StretchMode does not imply Fill or None. The crop omits 16 rightmost logical source columns and reaches two units beyond the texture bottom; the current shader clamps. Both destination rectangles lie within the grid clip.
+
+**Analyst request:** confirm native side texture/index and Grid9Detail162 stylesheet/source identities, final Image size/crop, and the sampler address/edge policy for the over-height crop. Reconcile the declared 82x396 controls with 98x394 resources without editing XML or borrowing nine-slice semantics. Any proposed different grid border sizes must revise the explicit 80-pixel contract and vectors first. Repeat both WindowTrim regions plus frame: `a4c-04/`.
