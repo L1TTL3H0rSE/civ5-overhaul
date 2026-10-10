@@ -74,6 +74,31 @@ static void rgb565(unsigned c, Byte *p) {
     p[2] = Byte((c & 31) * 255 / 31);
     p[3] = 255;
 }
+// C2-TEXTURE-13/14: named public reference arithmetic, deliberately separate from runtime decodeDds.
+J bc1Reference(const Bytes &block) {
+    require(block.size() == 8, "BC1 reference block must be eight bytes");
+    unsigned endpoints[2] = {u16(block, 0), u16(block, 2)}, selectors = u32(block, 4);
+    unsigned palette[4][4] = {{0}};
+    J out = J::object(); out["endpoints_rgb565"] = numbers(endpoints[0], endpoints[1]); out["endpoints_rgb8"] = J::array();
+    for (int i = 0; i < 2; ++i) {
+        unsigned r = endpoints[i] >> 11, g = (endpoints[i] >> 5) & 63, b = endpoints[i] & 31;
+        palette[i][0] = (r << 3) + (r >> 2); palette[i][1] = (g << 2) + (g >> 4); palette[i][2] = (b << 3) + (b >> 2); palette[i][3] = 255;
+        J rgb = J::array(); for (int k = 0; k < 3; ++k) rgb.add(palette[i][k]); out["endpoints_rgb8"].add(rgb);
+    }
+    bool four = endpoints[0] > endpoints[1]; out["mode"] = four ? "four-color" : "three-color-alpha";
+    for (int k = 0; k < 3; ++k) {
+        palette[2][k] = four ? (2 * palette[0][k] + palette[1][k]) / 3 : (palette[0][k] + palette[1][k]) / 2;
+        if (four) palette[3][k] = (palette[0][k] + 2 * palette[1][k]) / 3;
+    }
+    palette[2][3] = 255; palette[3][3] = four ? 255 : 0;
+    out["reference_palette_rgba8"] = J::array(); out["selectors_row_major"] = J::array(); out["reference_pixels_rgba8"] = J::array();
+    for (int i = 0; i < 4; ++i) out["reference_palette_rgba8"].add(numbers(palette[i][0], palette[i][1], palette[i][2], palette[i][3]));
+    for (int i = 0; i < 16; ++i) {
+        unsigned index = (selectors >> (2 * i)) & 3;
+        out["selectors_row_major"].add(index); out["reference_pixels_rgba8"].add(out["reference_palette_rgba8"][index]);
+    }
+    out["native_gpu_exact"] = false; return out;
+}
 Texture decodeDds(const Bytes &d, bool pixels) {
     require(d.size() >= 128 && memcmp(&d[0], "DDS ", 4) == 0, "DDS signature/size");
     Texture t;

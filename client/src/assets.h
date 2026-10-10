@@ -22,6 +22,7 @@ struct Texture {
     Texture() : w(0), h(0), tile(0), bpp(0) {}
 };
 Texture decodeDds(const Bytes &bytes, bool pixels = true);
+J bc1Reference(const Bytes &block);
 Texture reconstruct(const Texture &atlas, const Texture &index, bool zeroTransparent = false);
 struct Glyph {
     int ch, u, v, w, h, a, b, c, ox, oy;

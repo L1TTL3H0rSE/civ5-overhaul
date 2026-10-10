@@ -123,6 +123,27 @@ J c2eVector(Vfs &v, const std::string &family, const J &in) {
     if (kind == "menu_geometry" || kind == "menu_geometry_all") return geometryVector(v, in);
     if (kind == "gridbutton_caption") return captionVector(v, in);
     if (kind == "image_extent" || kind == "nine_slice_center") return extentVector(v, in);
+    if (kind == "bc1_reference_decode") {
+        require(in["decoder_profile"].str() == "D3D11-public-UNORM8-truncate", "unsupported BC1 reference profile");
+        std::string hex = in["block_hex"].str(); require(hex.size() == 16, "BC1 block hex length"); Bytes block;
+        for (size_t i = 0; i < hex.size(); i += 2) {
+            require(isxdigit((unsigned char)hex[i]) && isxdigit((unsigned char)hex[i+1]), "invalid BC1 hex");
+            block.push_back((Byte)strtoul(hex.substr(i, 2).c_str(), NULL, 16));
+        }
+        return bc1Reference(block);
+    }
+    if (kind == "smooth_lookup_math") {
+        int group = (int)in["shader_group"].num();
+        require(in["smooth"].num() == 1 && (group == 0 || group == 2 || group == 4 || group == 7 || group == 9 || group == 10), "unsupported smooth shader group");
+        return smoothLookupReference(Vec(in["uv"][0].num(), in["uv"][1].num()),
+            Vec(in["logical_texture_extent"][0].num(), in["logical_texture_extent"][1].num()), in["taps_rgba"]);
+    }
+    if (kind == "screen_and_sample") {
+        UI ui(v, in["viewport"][0].num(), in["viewport"][1].num(), in["scale"].num(), false);
+        Vec physical(in["pixel_index"][0].num() + .5, in["pixel_index"][1].num() + .5);
+        out["logical_screen"] = ui.screen.json(); out["physical_sample_center"] = physical.json();
+        out["logical_sample_position"] = numbers(physical.x / ui.scale, physical.y / ui.scale); out["projection_scale"] = ui.scale; return out;
+    }
     if (kind == "skin_set_filter") {
         out["retained_skin_ids"] = J::array();
         for (size_t i = 0; i < in["registered_skins"].a.size(); ++i) {
