@@ -22,30 +22,30 @@ Texture decodeDds(const Bytes& d,bool pixels){
     require(d.size()>=128&&memcmp(&d[0],"DDS ",4)==0,"DDS signature/size");Texture t;
     unsigned header=u32(d,4),pf=u32(d,80),four=u32(d,84),bits=u32(d,88);t.h=u32(d,12);t.w=u32(d,16);
     require((header==124||header==24)&&u32(d,76)==32&&t.w&&t.h&&t.w<=16384&&t.h<=16384,"DDS header/dimensions");
-    if((pf&4)&&four){if(four==0x31545844)t.format="DXT1";else if(four==0x33545844)t.format="DXT3";else if(four==0x35545844)t.format="DXT5";else if(four==36)t.format="FOURCC_36";else if(four==114)t.format="FOURCC_114";else throw std::runtime_error("unsupported DDS FourCC");}
+    if((pf&4)&&four){if(four==0x31545844)t.format="DXT1";else if(four==0x33545844)t.format="DXT3";else if(four==0x35545844)t.format="DXT5";else if(four==36)t.format="D3DFMT_36";else if(four==114)t.format="D3DFMT_114";else if(four<256)t.format="D3DFMT_"+J(four).dump();else throw std::runtime_error("unsupported DDS FourCC");}
     else if(pf==2&&bits==8&&u32(d,104)==255)t.format="A8";
     else if((pf&0x20000)&&bits==8&&u32(d,92)==255)t.format="L8";
     else if((pf&0x20000)&&bits==16&&u32(d,92)==65535)t.format="L16";
-    else if(bits==32&&u32(d,92)==0xff0000&&u32(d,96)==0xff00&&u32(d,100)==0xff)t.format="BGRA8";
-    else throw std::runtime_error("unsupported DDS masks");
+    else if(bits==32&&u32(d,92)==0xff0000&&u32(d,96)==0xff00&&u32(d,100)==0xff&&u32(d,104)==0xff000000)t.format="BGRA8";
+    else t.format="MASKED_UNKNOWN";
     if(d[116]=='B'&&d[117]=='C'){std::string n(d.begin()+118,d.begin()+121);char* end;t.tile=strtoul(n.c_str(),&end,16);require(*end==0&&t.tile&&!(t.tile&(t.tile-1)),"DDS tile marker");}
     t.header=J::object();const char* names[]={"header_size","flags","height","width","pitch_or_linear_size","depth","mip_count"};for(int i=0;i<7;++i)t.header[names[i]]=u32(d,4+4*i);
     t.header["pixel_format_size"]=u32(d,76);t.header["pixel_flags"]=pf;t.header["fourcc_hex"]=hexBytes(d,84,4);t.header["rgb_bit_count"]=bits;
     t.header["masks"]=numbers(u32(d,92),u32(d,96),u32(d,100),u32(d,104));t.header["caps"]=u32(d,108);t.header["caps2"]=u32(d,112);t.header["reserved_116_120_hex"]=hexBytes(d,116,5);t.header["format"]=t.format;
     if(t.tile)t.header["tile_size"]=t.tile;if(header!=124)t.header["nonstandard_header_size"]=true;
     if(!pixels)return t;
-    require(t.format!="FOURCC_114","UNKNOWN FIC reconstruction; no success fallback");
-    bool dxt=t.format.substr(0,3)=="DXT";t.bpp=t.format=="BGRA8"?4:t.format=="L16"?2:t.format=="FOURCC_36"?8:1;
+    require(t.format!="D3DFMT_114"&&t.format!="D3DFMT_113"&&t.format!="D3DFMT_116"&&t.format!="MASKED_UNKNOWN","UNKNOWN DDS/FIC pixel interpretation; no success fallback");
+    bool dxt=t.format.substr(0,3)=="DXT";t.bpp=t.format=="BGRA8"?4:t.format=="L16"?2:t.format=="D3DFMT_36"?8:1;
     size_t count=dxt?size_t((t.w+3)/4)*((t.h+3)/4)*(t.format=="DXT1"?8:16):size_t(t.w)*t.h*t.bpp;
     require(count<=d.size()-128,"DDS base payload truncated");t.raw=Bytes(d.begin()+128,d.begin()+128+count);t.rgba.resize(size_t(t.w)*t.h*4);
-    if(!dxt){for(size_t i=0;i<size_t(t.w)*t.h;++i){Byte* out=&t.rgba[i*4];const Byte* in=&t.raw[i*t.bpp];if(t.format=="BGRA8"){out[0]=in[2];out[1]=in[1];out[2]=in[0];out[3]=in[3];}else if(t.format=="A8"){out[0]=out[1]=out[2]=255;out[3]=*in;}else if(t.format=="FOURCC_36"){for(int k=0;k<4;++k)out[k]=in[k*2+1];}else{out[0]=out[1]=out[2]=in[t.bpp-1];out[3]=255;}}return t;}
+    if(!dxt){for(size_t i=0;i<size_t(t.w)*t.h;++i){Byte* out=&t.rgba[i*4];const Byte* in=&t.raw[i*t.bpp];if(t.format=="BGRA8"){out[0]=in[2];out[1]=in[1];out[2]=in[0];out[3]=in[3];}else if(t.format=="A8"){out[0]=out[1]=out[2]=255;out[3]=*in;}else if(t.format=="D3DFMT_36"){for(int k=0;k<4;++k)out[k]=in[k*2+1];}else{out[0]=out[1]=out[2]=in[t.bpp-1];out[3]=255;}}return t;}
     for(unsigned by=0;by<(t.h+3)/4;++by)for(unsigned bx=0;bx<(t.w+3)/4;++bx){size_t p=(by*((t.w+3)/4)+bx)*(t.format=="DXT1"?8:16);size_t cp=p+(t.format=="DXT1"?0:8);unsigned c0=u16(t.raw,cp),c1=u16(t.raw,cp+2),indices=u32(t.raw,cp+4);Byte colors[4][4];rgb565(c0,colors[0]);rgb565(c1,colors[1]);
         if(c0>c1||t.format!="DXT1"){for(int k=0;k<3;++k){colors[2][k]=(2*colors[0][k]+colors[1][k])/3;colors[3][k]=(colors[0][k]+2*colors[1][k])/3;}colors[2][3]=colors[3][3]=255;}else{for(int k=0;k<3;++k)colors[2][k]=(colors[0][k]+colors[1][k])/2;colors[2][3]=255;memset(colors[3],0,4);}
         Byte alpha[8];unsigned __int64 ai=0;if(t.format=="DXT5"){alpha[0]=t.raw[p];alpha[1]=t.raw[p+1];for(int k=0;k<6;++k)ai|=(unsigned __int64)t.raw[p+2+k]<<(8*k);if(alpha[0]>alpha[1])for(int k=1;k<=6;++k)alpha[k+1]=((7-k)*alpha[0]+k*alpha[1])/7;else{for(int k=1;k<=4;++k)alpha[k+1]=((5-k)*alpha[0]+k*alpha[1])/5;alpha[6]=0;alpha[7]=255;}}
         for(unsigned i=0;i<16;++i){unsigned x=bx*4+i%4,y=by*4+i/4;if(x>=t.w||y>=t.h)continue;Byte* out=&t.rgba[(y*t.w+x)*4];memcpy(out,colors[(indices>>(2*i))&3],4);if(t.format=="DXT3")out[3]=((t.raw[p+i/2]>>(4*(i%2)))&15)*17;else if(t.format=="DXT5")out[3]=alpha[(ai>>(3*i))&7];}
     }return t;
 }
-Texture reconstruct(const Texture& a,const Texture& idx,bool zeroTransparent){require(a.tile&&a.w%a.tile==0&&a.h%a.tile==0&&(idx.format=="L8"||idx.format=="L16"),"tile pair dimensions/format");Texture t;t.w=idx.w*a.tile;t.h=idx.h*a.tile;t.format=a.format;t.bpp=a.bpp;require(t.w<=16384&&t.h<=16384,"logical texture limit");t.rgba.resize(size_t(t.w)*t.h*4);t.raw.resize(size_t(t.w)*t.h*t.bpp);unsigned cols=a.w/a.tile;
+Texture reconstruct(const Texture& a,const Texture& idx,bool zeroTransparent){require(a.tile&&idx.tile==a.tile&&(a.format=="A8"||a.format=="BGRA8")&&a.w%a.tile==0&&a.h%a.tile==0&&(idx.format=="L8"||idx.format=="L16"),"tile pair dimensions/format");Texture t;t.w=idx.w*a.tile;t.h=idx.h*a.tile;t.format=a.format;t.bpp=a.bpp;require(t.w<=16384&&t.h<=16384,"logical texture limit");t.rgba.resize(size_t(t.w)*t.h*4);t.raw.resize(size_t(t.w)*t.h*t.bpp);unsigned cols=a.w/a.tile;
     for(unsigned y=0;y<idx.h;++y)for(unsigned x=0;x<idx.w;++x){size_t off=(y*idx.w+x)*idx.bpp;unsigned tile=idx.bpp==1?idx.raw[off]:u16(idx.raw,off);require(tile<(a.w/a.tile)*(a.h/a.tile),"tile index bounds");for(unsigned yy=0;yy<a.tile;++yy)for(unsigned xx=0;xx<a.tile;++xx){size_t dest=(size_t(y*a.tile+yy)*t.w+x*a.tile+xx),src=(size_t(tile/cols*a.tile+yy)*a.w+tile%cols*a.tile+xx);if(tile==0&&zeroTransparent)continue;memcpy(&t.rgba[dest*4],&a.rgba[src*4],4);memcpy(&t.raw[dest*t.bpp],&a.raw[src*a.bpp],t.bpp);}}
     return t;
 }
@@ -83,5 +83,7 @@ void assetSelfTest(){
     rejected=false;try{Fpk bad(Bytes(14));}catch(...){rejected=true;}require(rejected,"bad FPK rejected");
     rejected=false;try{decodeDds(Bytes(128));}catch(...){rejected=true;}require(rejected,"bad DDS rejected");
     require(hash(Bytes())=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","SHA256 empty");
+    for(unsigned kind=1;kind<=5;kind+=2){Bytes d(128+(kind==1?8:16),0);memcpy(&d[0],"DDS ",4);d[4]=124;d[12]=d[16]=4;d[76]=32;d[80]=4;memcpy(&d[84],"DXT1",4);d[87]=Byte('0'+kind);size_t color=kind==1?128:136;d[color+1]=248;if(kind==3)for(size_t i=128;i<136;++i)d[i]=255;if(kind==5)d[128]=255;Texture decoded=decodeDds(d);require(decoded.rgba.size()==64&&decoded.rgba[0]==255&&decoded.rgba[1]==0&&decoded.rgba[2]==0&&decoded.rgba[3]==255,"DXT synthetic red block");d.resize(128);bool shortRejected=false;try{decodeDds(d);}catch(...){shortRejected=true;}require(shortRejected,"truncated DXT block rejected");}
+    std::string metric="<glyphgen><textures width='8' height='8'/><glyphs ascent='11' descent='2'><glyph ch='32' b='3'/><glyph ch='65' a='1' b='4' c='2' width='4' height='5'/></glyphs></glyphgen>";Font f(Bytes(metric.begin(),metric.end()));require(f.baseline()==9&&f.glyph(65).advance()==7&&f.glyph(9731).ch==32,"ggxml defaults and fallback");
 }
 }
