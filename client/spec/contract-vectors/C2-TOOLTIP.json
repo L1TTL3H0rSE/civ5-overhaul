@@ -844,7 +844,8 @@
             "out": {
               "sentinel": 7
             }
-          }
+          },
+          "context_id": "TipOwner"
         },
         "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
         "operations": [
@@ -903,7 +904,8 @@
             "out": {
               "sentinel": 7
             }
-          }
+          },
+          "context_id": "TipOwner"
         },
         "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
         "operations": [
@@ -970,7 +972,8 @@
             "out": {
               "sentinel": 7
             }
-          }
+          },
+          "context_id": "TipOwner"
         },
         "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
         "operations": [
@@ -1034,7 +1037,8 @@
             "out": {
               "sentinel": 7
             }
-          }
+          },
+          "context_id": "TipOwner"
         },
         "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
         "operations": [
@@ -1094,7 +1098,8 @@
           "output_tables": {
             "out1": {},
             "out2": {}
-          }
+          },
+          "context_id": "TipOwner"
         },
         "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
         "operations": [
