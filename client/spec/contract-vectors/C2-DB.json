@@ -1,0 +1,928 @@
+{
+  "schema": 1,
+  "family": "C2-DB",
+  "profile": "C2c isolated computational/provider fixtures; declared state and immutable owner DATA, no native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-DB.query-bound-rome",
+      "rules": [
+        "C2-DB-02",
+        "C2-DB-03",
+        "C2-DB-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-QUERY; UI-DB-BIND; UI-DB-ITERATOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID, Type FROM Civilizations WHERE Type = ?",
+              "CIVILIZATION_ROME"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "ID": 14,
+              "Type": "CIVILIZATION_ROME"
+            }
+          ],
+          [
+            null
+          ]
+        ],
+        "row_lua_types": {
+          "ID": "number",
+          "Type": "string"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.query-id-zero-not-empty",
+      "rules": [
+        "C2-DB-02",
+        "C2-DB-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-QUERY; UI-DB-ITERATOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID, Type FROM Yields WHERE ID = ?",
+              0
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "ID": 0,
+              "Type": "YIELD_FOOD"
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.query-empty-exhaustion",
+      "rules": [
+        "C2-DB-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-ITERATOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID FROM Civilizations WHERE ID = ?",
+              -1
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<iterator>"
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.null-absent-from-pairs",
+      "rules": [
+        "C2-DB-02",
+        "C2-DB-05",
+        "C2-DB-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-BIND; UI-DB-ROW-TYPES; UI-DB-ROW-METATABLE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ? AS Description, Type FROM Civilizations WHERE ID = 14",
+              null
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "row_subset": {
+          "Type": "CIVILIZATION_ROME"
+        },
+        "Description": null,
+        "pairs_keys": [
+          "Type"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.declared-boolean-versus-integer-id",
+      "rules": [
+        "C2-DB-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-ROW-TYPES"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID, Playable FROM Civilizations WHERE Type = ?",
+              "CIVILIZATION_ROME"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "row_subset": {
+          "ID": 14,
+          "Playable": true
+        },
+        "row_lua_types": {
+          "ID": "number",
+          "Playable": "boolean"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.db-query-reset-after-exhaustion",
+      "rules": [
+        "C2-DB-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-ITERATOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID FROM Civilizations WHERE Type = ?",
+              "CIVILIZATION_ROME"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "ID": 14
+            }
+          ],
+          [
+            null
+          ],
+          [
+            {
+              "ID": 14
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.create-query-rebinds-retained-cursor",
+      "rules": [
+        "C2-DB-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-CREATEQUERY"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.CreateQuery",
+            "args": [
+              "SELECT ID, Type FROM Civilizations WHERE Type = ?"
+            ]
+          },
+          {
+            "call": "bind_query",
+            "args": [
+              "CIVILIZATION_ROME"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "bind_query",
+            "args": [
+              "CIVILIZATION_ENGLAND"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<binder>"
+          ],
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "ID": 14,
+              "Type": "CIVILIZATION_ROME"
+            }
+          ],
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "ID": 5,
+              "Type": "CIVILIZATION_ENGLAND"
+            }
+          ]
+        ],
+        "retained_statement_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-callable-userdata",
+      "rules": [
+        "C2-DB-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-TABLE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "type",
+            "args": [
+              "GameInfo"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "GameInfo.Civilizations"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameInfo.Civilizations"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameInfo.Civilizations"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "table"
+          ],
+          [
+            "userdata"
+          ],
+          [
+            "<civilizations-proxy>"
+          ],
+          [
+            "<civilizations-proxy>"
+          ]
+        ],
+        "last_two_results_identical": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-id-type-share-row",
+      "rules": [
+        "C2-DB-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-INDEX"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "index",
+            "args": [
+              "GameInfo.Civilizations",
+              14
+            ]
+          },
+          {
+            "call": "index",
+            "args": [
+              "GameInfo.Civilizations",
+              "CIVILIZATION_ROME"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "rows_subset": [
+          {
+            "ID": 14,
+            "Type": "CIVILIZATION_ROME"
+          },
+          {
+            "ID": 14,
+            "Type": "CIVILIZATION_ROME"
+          }
+        ],
+        "results_identical": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-missing-id-nil",
+      "rules": [
+        "C2-DB-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-INDEX"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "index",
+            "args": [
+              "GameInfo.Civilizations",
+              -1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-where-and-cache",
+      "rules": [
+        "C2-DB-08",
+        "C2-DB-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-CALL; UI-DB-GAMEINFO-ITERATOR"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "GameInfo.Civilizations",
+            "args": [
+              "Type = 'CIVILIZATION_ROME'"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "index",
+            "args": [
+              "GameInfo.Civilizations",
+              14
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "rows_subset": [
+          {
+            "ID": 14,
+            "Type": "CIVILIZATION_ROME"
+          },
+          {
+            "ID": 14,
+            "Type": "CIVILIZATION_ROME"
+          }
+        ],
+        "row_and_index_identical": true,
+        "exhausted_returns": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-string-table-filter",
+      "rules": [
+        "C2-DB-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-CALL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "GameInfo.Civilizations",
+            "args": [
+              {
+                "Type": "CIVILIZATION_ROME"
+              }
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "row_subset": {
+          "ID": 14,
+          "Type": "CIVILIZATION_ROME"
+        },
+        "exhausted_returns": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.gameinfo-count-is-row-count",
+      "rules": [
+        "C2-DB-10",
+        "C2-DB-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-GAMEINFO-LENGTH; user:cache/Civ5DebugDatabase.db Civilizations"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "length",
+            "args": [
+              "GameInfo.Civilizations"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            45
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.pragma-supports-lua-cache-builder",
+      "rules": [
+        "C2-DB-01",
+        "C2-DB-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:364-450"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "PRAGMA table_info(Yields)"
+            ]
+          },
+          {
+            "call": "consume_iterator",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "column_names_in_order": [
+          "ID",
+          "Type",
+          "Description",
+          "IconString",
+          "HillsChange",
+          "MountainChange",
+          "LakeChange",
+          "CityChange",
+          "PopulationChangeOffset",
+          "PopulationChangeDivisor",
+          "MinCity",
+          "GoldenAgeYield",
+          "GoldenAgeYieldThreshold",
+          "GoldenAgeYieldMod",
+          "AIWeightPercent",
+          "ColorString",
+          "ImageTexture",
+          "ImageOffset",
+          "MinCityFlatFreshWater",
+          "MinCityFlatNoFreshWater",
+          "MinCityHillFreshWater",
+          "MinCityHillNoFreshWater",
+          "MinCityMountainFreshWater",
+          "MinCityMountainNoFreshWater"
+        ],
+        "required_columns": [
+          "ID",
+          "Type",
+          "Description",
+          "IconString"
+        ]
+      }
+    },
+    {
+      "id": "C2-DB.row-known-replacement-does-not-write-db",
+      "rules": [
+        "C2-DB-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-ROW-METATABLE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID, Type FROM Civilizations WHERE ID=14"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "assign_row_field",
+            "args": [
+              "Type",
+              "CIVILIZATION_ENGLAND"
+            ]
+          },
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT Type FROM Civilizations WHERE ID=14"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "modified_row_type": "CIVILIZATION_ENGLAND",
+        "queried_database_type": "CIVILIZATION_ROME",
+        "database_writes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DB.row-new-field-rejected",
+      "rules": [
+        "C2-DB-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-ROW-METATABLE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT ID, Type FROM Civilizations WHERE ID=14"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "assign_row_field",
+            "args": [
+              "Description",
+              "TXT_KEY_CIV_ROME_DESC"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lua_error": true,
+        "database_writes": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

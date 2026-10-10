@@ -13,10 +13,12 @@ import re
 FAMILIES = {"C2-" + x for x in (
     "LOAD", "ENV", "LIFETIME", "LAYOUT", "DEFAULTS", "STACK", "TEXT", "LOCALE",
     "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME",
-    "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL")}
+    "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
+    "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB")}
 COMPUTATION = {"C2-" + x for x in (
-    "LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL")}
-RULE_ROW = r"^\| (C2-[A-Z]+(?:-menu)?-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|"
+    "LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
+    "PREGAME-menu", "GAMECORE-exposure", "DB")}
+RULE_ROW = r"^\| (C2-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -171,6 +173,7 @@ def self_test():
     rows = "\n".join(f"| {f}-01 | BINARY | UI-AREA | behavior |" for f in sorted(FAMILIES))
     assert dict(re.findall(RULE_ROW, rows, re.M)) == rules
     assert not re.findall(RULE_ROW, "| C2-GAME-menu-extra-01 | BINARY |", re.M)
+    assert not re.findall(RULE_ROW, "| C2-GAMECORE-exposure-extra-01 | BINARY |", re.M)
     print(f"PASS: {len(documents)} synthetic family sets; {len(mutations) + 1 + extra_rejections} rejection cases; rule-name parsing. Schema only.")
 
 

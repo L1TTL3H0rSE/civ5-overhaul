@@ -1663,6 +1663,1259 @@
         "baseline": 15
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-modding_single_player",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODDING_SINGLE_PLAYER:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "SINGLE PLAYER"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-load_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_LOAD_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "LOAD GAME"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-no_saved_games",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_NO_SAVED_GAMES:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "NO SAVED GAMES"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-tutorial_title_bar",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_TUTORIAL_TITLE_BAR:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "TUTORIAL"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_select_multiplayer_type",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_SELECT_MULTIPLAYER_TYPE:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "MULTIPLAYER"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_standard_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_STANDARD_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "STANDARD"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_internet_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_INTERNET_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "INTERNET"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_lan_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_LAN_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "LOCAL NETWORK"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_hotseat_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_HOTSEAT_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "HOT SEAT"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-multiplayer_pitboss_game",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MULTIPLAYER_PITBOSS_GAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "PITBOSS"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-modding_browser_title",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/ModsBrowser.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODDING_BROWSER_TITLE:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "MODS"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-modding_nomodsinstalled",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODDING_NOMODSINSTALLED:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "NO MODS INSTALLED"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-mods",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODS:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "MODS"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-modding_customgame",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/CustomMod.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODDING_CUSTOMGAME:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "CUSTOM GAME"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-upper-mods_select_multiplayer_type",
+      "rules": [
+        "C2-TEXT-17",
+        "C2-TEXT-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-PARAMETER-PARSE; UI-LOCALE-KEY-EVALUATE; UI-LOCALE-UPPER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMultiplayer.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "{TXT_KEY_MODS_SELECT_MULTIPLAYER_TYPE:upper}"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "MODS MULTIPLAYER"
+          ]
+        ],
+        "missing_argument_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-absent-argument-txt_key_research_halted",
+      "rules": [
+        "C2-TEXT-18",
+        "C2-TEXT-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-MISSING-ARGUMENT; UI-LOCALE-FORM-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "TXT_KEY_RESEARCH_HALTED"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ],
+        "diagnostic": "missing positional argument 1",
+        "lua_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-absent-argument-txt_key_pop_cstate_quest_destroy_barbarians_near",
+      "rules": [
+        "C2-TEXT-18",
+        "C2-TEXT-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-MISSING-ARGUMENT; UI-LOCALE-FORM-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "TXT_KEY_POP_CSTATE_QUEST_DESTROY_BARBARIANS_NEAR"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ],
+        "diagnostic": "missing positional argument 1",
+        "lua_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-missing-key-literal",
+      "rules": [
+        "C2-TEXT-18",
+        "C2-TEXT-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-KEY-EVALUATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "language": "en_US",
+        "localization_snapshot": {
+          "file": "user:cache/Localization-Merged.db",
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "TXT_KEY_570F793EFC33417FAE187CECCCDD5F85_DESCRIPTION"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "TXT_KEY_570F793EFC33417FAE187CECCCDD5F85_DESCRIPTION"
+          ]
+        ],
+        "lua_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-copyright-wrap-39",
+      "rules": [
+        "C2-TEXT-12",
+        "C2-TEXT-13",
+        "C2-TEXT-24",
+        "C2-TEXT-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-UTF8-LEGAL-WRAP; UI-TEXT-WORD-BOUNDARY"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"39\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "© ©"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "© ©",
+        "size": [
+          38,
+          15
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-copyright-wrap-38",
+      "rules": [
+        "C2-TEXT-12",
+        "C2-TEXT-13",
+        "C2-TEXT-24",
+        "C2-TEXT-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-UTF8-LEGAL-WRAP; UI-TEXT-WORD-BOUNDARY"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"38\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "© ©"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "© ©",
+        "size": [
+          22,
+          45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-copyright-wrap-37",
+      "rules": [
+        "C2-TEXT-12",
+        "C2-TEXT-13",
+        "C2-TEXT-24",
+        "C2-TEXT-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-UTF8-LEGAL-WRAP; UI-TEXT-WORD-BOUNDARY"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"37\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "© ©"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "© ©",
+        "size": [
+          22,
+          45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-copyright-wrap-32",
+      "rules": [
+        "C2-TEXT-12",
+        "C2-TEXT-13",
+        "C2-TEXT-24",
+        "C2-TEXT-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-UTF8-LEGAL-WRAP; UI-TEXT-WORD-BOUNDARY"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"32\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "©©"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "©©",
+        "size": [
+          32,
+          15
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-copyright-wrap-31",
+      "rules": [
+        "C2-TEXT-12",
+        "C2-TEXT-13",
+        "C2-TEXT-24",
+        "C2-TEXT-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-UTF8-LEGAL-WRAP; UI-TEXT-WORD-BOUNDARY"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"31\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "©©"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "©©",
+        "size": [
+          16,
+          45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-content-switch-color",
+      "rules": [
+        "C2-TEXT-21",
+        "C2-TEXT-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-INLINE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"Title\" Font=\"TwCenMT22\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "[COLOR:198:136:50:255]Tip[ENDCOLOR]"
+            ],
+            "target": "Title"
+          }
+        ]
+      },
+      "expected": {
+        "stored_text": "[COLOR:198:136:50:255]Tip[ENDCOLOR]",
+        "visible_text": "Tip",
+        "primary_rgba": [
+          198,
+          136,
+          50,
+          255
+        ],
+        "size": [
+          26,
+          15
+        ],
+        "markup_glyph_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-endcolor-restores-original",
+      "rules": [
+        "C2-TEXT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-INLINE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\"/>",
+        "original_primary_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "[COLOR:198:136:50:255]A[COLOR:255:0:0:255]V[ENDCOLOR]A"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "visible_text": "AVA",
+        "run_primary_rgba": [
+          [
+            198,
+            136,
+            50,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "size": [
+          39,
+          15
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-slash-color-pops-one",
+      "rules": [
+        "C2-TEXT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-INLINE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\"/>",
+        "original_primary_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "[COLOR:198:136:50:255]A[COLOR:255:0:0:255]V[/COLOR]A"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "visible_text": "AVA",
+        "run_primary_rgba": [
+          [
+            198,
+            136,
+            50,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            198,
+            136,
+            50,
+            255
+          ]
+        ],
+        "size": [
+          39,
+          15
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-color-does-not-suppress-newline",
+      "rules": [
+        "C2-TEXT-10",
+        "C2-TEXT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-INLINE-COLOR; UI-TEXT-MARKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "[COLOR:198:136:50:255]A[NEWLINE]A[ENDCOLOR]"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "visible_lines": [
+          "A",
+          "A"
+        ],
+        "size": [
+          13,
+          45
+        ],
+        "markup_glyph_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2c-icon-data-resolution",
+      "rules": [
+        "C2-TEXT-22",
+        "C2-TEXT-25"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Civ5DebugDatabase.db IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "resolve_inline_icon",
+            "args": [
+              "[ICON_GOLD]"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "glyph_runs": [
+          {
+            "font_texture": "ICON_FONT_TEXTURE_DEFAULT",
+            "font_file": "FontIcons",
+            "glyph": 3
+          }
+        ],
+        "literal_token_glyphs": 0,
+        "pixel_or_baseline_assertion": false
+      }
     }
   ]
 }

@@ -1031,6 +1031,397 @@
         "selection_callbacks": 0
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-obscure-names-empty",
+      "rules": [
+        "C2-EDIT-18",
+        "C2-EDIT-19",
+        "C2-EDIT-20",
+        "C2-EDIT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-OBSCURE-XML; UI-EDIT-OBSCURE-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"EditPassword\" Font=\"TwCenMT14\" Size=\"256,18\" Obscure=\"1\" CallOnChar=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              ""
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditPassword"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            ""
+          ]
+        ],
+        "mask_glyph": "*",
+        "mask_glyph_count": 0,
+        "text_advance": 0,
+        "text_baseline": 10,
+        "edit_size": [
+          256,
+          18
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-obscure-names-ascii",
+      "rules": [
+        "C2-EDIT-18",
+        "C2-EDIT-19",
+        "C2-EDIT-20",
+        "C2-EDIT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-OBSCURE-XML; UI-EDIT-OBSCURE-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"EditPassword\" Font=\"TwCenMT14\" Size=\"256,18\" Obscure=\"1\" CallOnChar=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "Rome"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditPassword"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            "Rome"
+          ]
+        ],
+        "mask_glyph": "*",
+        "mask_glyph_count": 4,
+        "text_advance": 28,
+        "text_baseline": 10,
+        "edit_size": [
+          256,
+          18
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-obscure-names-utf8",
+      "rules": [
+        "C2-EDIT-18",
+        "C2-EDIT-19",
+        "C2-EDIT-20",
+        "C2-EDIT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-OBSCURE-XML; UI-EDIT-OBSCURE-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"EditPassword\" Font=\"TwCenMT14\" Size=\"256,18\" Obscure=\"1\" CallOnChar=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "©éA"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditPassword"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            "©éA"
+          ]
+        ],
+        "mask_glyph": "*",
+        "mask_glyph_count": 3,
+        "text_advance": 21,
+        "text_baseline": 10,
+        "edit_size": [
+          256,
+          18
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-obscure-smtp-placeholder",
+      "rules": [
+        "C2-EDIT-18",
+        "C2-EDIT-19",
+        "C2-EDIT-20",
+        "C2-EDIT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-OBSCURE-XML; UI-EDIT-OBSCURE-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"EditPassword\" Font=\"TwCenMT16\" Size=\"80,18\" Obscure=\"1\" CallOnChar=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "*****"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditPassword"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            "*****"
+          ]
+        ],
+        "mask_glyph": "*",
+        "mask_glyph_count": 5,
+        "text_advance": 40,
+        "text_baseline": 12,
+        "edit_size": [
+          80,
+          18
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-obscure-smtp-utf8",
+      "rules": [
+        "C2-EDIT-18",
+        "C2-EDIT-19",
+        "C2-EDIT-20",
+        "C2-EDIT-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-OBSCURE-XML; UI-EDIT-OBSCURE-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"EditPassword\" Font=\"TwCenMT16\" Size=\"80,18\" Obscure=\"1\" CallOnChar=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "©éA"
+            ],
+            "target": "EditPassword"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditPassword"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            "©éA"
+          ]
+        ],
+        "mask_glyph": "*",
+        "mask_glyph_count": 3,
+        "text_advance": 24,
+        "text_baseline": 12,
+        "edit_size": [
+          80,
+          18
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.c2c-initialization-is-not-input",
+      "rules": [
+        "C2-EDIT-22"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_4K/Fonts/OptionsMenu.lua:527-549,705-855,1662-1695"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "controls": "real Options template; supplied providers; isolated assignment phase",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "OnDragSpeedSlider"
+            ],
+            "target": "DragSpeedSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              0.5
+            ],
+            "target": "DragSpeedSlider"
+          },
+          {
+            "call": "RegisterCheckHandler",
+            "args": [
+              "OnAutoUIAssets"
+            ],
+            "target": "AutoUIAssetsCheck"
+          },
+          {
+            "call": "SetCheck",
+            "args": [
+              true
+            ],
+            "target": "AutoUIAssetsCheck"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "*****"
+            ],
+            "target": "TurnNotifySmtpPassEdit"
+          }
+        ]
+      },
+      "expected": {
+        "slider_callbacks": 0,
+        "check_callbacks": 0,
+        "edit_callbacks": 0,
+        "CommitGameOptions_calls": 0,
+        "configuration_writes": 0
+      }
     }
   ]
 }

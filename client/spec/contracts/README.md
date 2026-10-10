@@ -132,3 +132,24 @@ enumeration are separate profile inputs. `returns: []` means zero Lua results;
 the named fields. Fixture operations describe observations or public calls,
 not native implementation logic. C2c provenance and remaining measurements
 are recorded in `../c2c-provenance.md` and `../c2c-unresolved.md`.
+
+C2c vectors add these explicit driver conventions. `provider_state`,
+`settings`, `committed_options`, `file_availability` and named SQLite snapshots
+are fixture inputs, not instructions to modify installed data. Unlisted slot
+fields use the declared profile's reset defaults; a sparse slot override does
+not shrink the slot array. `state_subset` asserts only the listed fields.
+`call_results` contains one result-array per observed call; `null` is one Lua
+nil when contained in that array. Angle-bracket result labels such as
+`<iterator>`, `<binder>`, `<civilizations-proxy>` and `<callback-name>` identify
+function/userdata/callback objects, not literal strings. Identity is asserted
+only where the expected fields explicitly request it.
+
+`iterator_next` / `consume_iterator` use the last selected iterator;
+`bind_query` calls the retained CreateQuery binder. An intervening row-index
+observation does not change the selected iterator. `index`, `length` and
+`assign_row_field` are ordinary Lua observations/assignment on the named
+proxy or last row. `execute_unchanged_include` requests the named existing
+Lua source; `LoadDefaults` and `EUI.ResetCache` invoke its public functions.
+`resolve_inline_icon` observes the token's data-resolved glyph run without
+asserting a raster or baseline. Color component observations unpack the
+corpus Color representation and do not prescribe a different vector type.
