@@ -221,6 +221,15 @@ int LuaHost::providerIndex(lua_State *L) {
                     n);
         return luaL_error(L, "UNKNOWN provider member %s", name.c_str());
     }
+    if (name == "UI.GetHeadSelectedCity" || name == "UI.GetNumCurrentDeals" || name == "UI.LoadCurrentDeal") {
+        J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
+        record["stage"] = "member capture"; record["value_type"] = "function"; record["sequence"] = h->sequence++;
+        lua_Debug where;
+        if (lua_getstack(L, 1, &where) && lua_getinfo(L, "Sl", &where)) {
+            record["source"] = where.source ? where.source : ""; record["line"] = where.currentline;
+        }
+        h->calls.add(record);
+    }
     h->closure(L, n, name);
     return 1;
 }
@@ -384,6 +393,7 @@ void LuaHost::initialize(Node *n) {
         r["sha256"] = hash(bytes);
         r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
         r["support_context"] = n == ui.tooltipContext;
+        r["environment_ref"] = contexts[n].environment;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
         n->luaFailed = !completed;
         r["completed"] = completed;
@@ -502,6 +512,7 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
             row["failure"] = ok ? J() : lastFailure;
             row["failure_stage"] = ok ? J() : lastFailure["stage"];
             row["generation"] = 0;
+            row["environment_ref"] = contexts[n].environment;
             executed.add(row);
             require(ok, "include execution failed " + path);
         }

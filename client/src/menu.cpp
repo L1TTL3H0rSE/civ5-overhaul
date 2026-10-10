@@ -21,6 +21,7 @@ bool LuaHost::menuProvider(const std::string &name) {
     const char *names[] = {
         "UI.GetVersionInfo", "UI.CheckForCommandLineInvitation", "UI.IsDX9", "UI.IsTouchScreenEnabled",
         "UI.AreMediumLeadersAllowed", "UI.GetMapPreview", "UI.GetScratchDeal", "UIManager.GetResCount",
+        "UI.GetHeadSelectedCity", "UI.GetNumCurrentDeals", "UI.LoadCurrentDeal",
         "UIManager.GetResInfo", "UIManager.SetUICursor", "UIManager.GetVisibleNamedContext",
         "Network.IsConnectedToSteam", "Network.IsDedicatedServer", "Network.HasReconnectCache",
         "Matchmaking.IsLaunchingGame", "Matchmaking.IsHost", "Steam.SetOverlayNotificationPosition",
@@ -69,6 +70,8 @@ std::string LuaHost::versionInfo() {
 }
 int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
     int at = (name.substr(0, 10) == "UIManager." || name.substr(0, 3) == "UI.") && lua_istable(L, 1) ? 2 : 1;
+    if (name == "UI.GetHeadSelectedCity" || name == "UI.GetNumCurrentDeals" || name == "UI.LoadCurrentDeal")
+        throw std::runtime_error("UNKNOWN gameplay invocation of " + name + "; C2-LOAD-22 contracts capture only");
     if (name == "UI.GetVersionInfo") { push(L, versionInfo()); return 1; }
     if (name == "UI.CheckForCommandLineInvitation") {
         require(providerState["pending_invitation_tokens"].a.empty(), "UNKNOWN positive invitation navigation");

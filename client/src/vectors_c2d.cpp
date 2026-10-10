@@ -196,6 +196,20 @@ J c2dVector(Vfs &v, const std::string &family, const J &in) {
     for (std::map<std::string, J>::const_iterator i = in["provider_state"].o.begin(); i != in["provider_state"].o.end(); ++i)
         p.lua.providerState[i->first] = i->second;
     J out = J::object(), results = J::array(), last;
+    if (in.has("fixture_chunks")) {
+        v.includeList.clear();
+        for (size_t i = 0; i < in["include_file_list"].a.size(); ++i) v.includeList.push_back(in["include_file_list"][i].str());
+        for (std::map<std::string,J>::const_iterator i = in["fixture_chunks"].o.begin(); i != in["fixture_chunks"].o.end(); ++i)
+            p.lua.includeFixtures[i->first] = i->second.str();
+        try { p.call("include", in["operations"][0]["args"]); }
+        catch (const std::exception &) { }
+        require(!p.lua.executed.a.empty(), "include fixture produced no execution record");
+        out["include_completed"] = p.lua.executed.a.back()["completed"];
+        out["global_fields"] = p.lua.evaluate(p.context, "return {fixture_sentinel=fixture_sentinel}");
+        std::string failure = p.lua.executed.a.back()["failure"]["error"].str();
+        size_t location = failure.find(": "); out["failure"] = location == std::string::npos ? failure : failure.substr(location+2);
+        out["execution"] = p.lua.executed; out["diagnostics"] = ui.missing; return out;
+    }
     for (size_t i = 0; i < in["operations"].a.size(); ++i) {
         const J &op = in["operations"][i]; std::string call = op["call"].str();
         if (call == "execute_unchanged_include") {
@@ -207,6 +221,12 @@ J c2dVector(Vfs &v, const std::string &family, const J &in) {
     }
     out["call_results"] = results;
     out["settings_writes"] = p.lua.effects["store_writes"];
+    out["gameplay_invocations"] = J::array();
+    for (size_t i = 0; i < p.lua.calls.a.size(); ++i) {
+        const J &call = p.lua.calls[i]; std::string name = call["api"].str();
+        if (call.has("enter_sequence") && (name == "UI.GetHeadSelectedCity" || name == "UI.GetNumCurrentDeals" || name == "UI.LoadCurrentDeal"))
+            out["gameplay_invocations"].add(call);
+    }
     if (!in["operations"].a.empty() && in["operations"][0]["call"].str().find("Locale.GetSupported") == 0 &&
         !last.a.empty() && !last[0]["value"].a.empty()) {
         const J &record = last[0]["value"][0]; J fields = J::array();
