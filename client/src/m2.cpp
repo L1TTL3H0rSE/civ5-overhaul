@@ -183,7 +183,20 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     core.report["state"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
     writeText("client/out/m2-core.json", core.report.dump() + "\n");
     if (args.count("--core-only")) return 0;
-    ui.bootstrapTooltips();
+    J support = J::object(); support["ordinal"] = 0; support["instance"] = "ToolTips";
+    support["parent"] = J(); support["status"] = "ATTEMPTED"; support["source_basis"] = "existing C2 tooltip bootstrap";
+    ui.contextLoads.add(support);
+    try {
+        ui.bootstrapTooltips();
+        Node *tip = ui.tooltipContext;
+        ui.contextLoads[0]["status"] = "CONSTRUCTED";
+        ui.contextLoads[0]["xml"] = tip->source; ui.contextLoads[0]["lua"] = tip->luaSource;
+        ui.contextLoads[0]["xml_sha256"] = hash(v.read(tip->source));
+        ui.contextLoads[0]["lua_sha256"] = hash(v.read(tip->luaSource));
+    } catch (const std::exception &e) {
+        ui.contextLoads[0]["status"] = "SOURCE FAILED"; ui.contextLoads[0]["error"] = e.what();
+        writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n"); throw;
+    }
     ui.loadContext("InGame", NULL);
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
