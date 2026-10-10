@@ -1,3 +1,51 @@
+# BV1 — PARTIAL: Bevy comparison delivered; M1 retains C3's provider blockers (10 October 2026)
+
+**Proposal study, not a stack decision. C++/D3D11 remains the working spike.**
+Bevy 0.20.0 / Rust 1.99.0 GNU builds with an isolated Cargo home and the bundled
+rust-lld; mlua hosts Lua 5.1 through our existing host DLL. Final cold/warm release
+builds: **452.956 / 0.781 s**; executable **101,492,224 bytes**, SHA256
+`4249e5421cf898c5e46d7a2869a30879a251ac3976d3519bd046c29680efc6fe`.
+All 15 build attempts passed the >=8192 MiB free-commit gate without waiting,
+with four jobs. Cold sampled compiler/linker PrivateUsage peaked at
+3,492,343,808 bytes. Early compile successes with a pre-main GNU-ld crash and
+the initial missing-shader capture are retained as diagnostic failures.
+
+The final **3840×2160 / scale-2** screenshot shows the industrial background
+and diagnostic band, **no logo/buttons**. The same UI.GetVersionInfo and
+UI.CheckForCommandLineInvitation calls block unchanged Lua. All **2,282 tree
+nodes** and the source/order/completion trace match C3: 45 eager contexts,
+95 Lua chunks, 30 complete / 65 failed, 575 diagnostics / 27 labels.
+Vectors: **189 PASS / 1 FAIL**, all 190 attempted; promotions-expired remains
+FAIL. Rust C1 loaders: **728 PASS**, with 104 pixel-decode PASS and 13 explicit
+UNSUPPORTED DDS samples. Rust rejection/lifecycle checks and 4 + 37 Python
+tests pass. PNG structure and saved images were checked.
+
+Windows DXGI ETW re-measured the existing C3 executable read-only. Startup to
+first PresentStop / median of 300 intervals / menu PrivateUsage:
+**BV1 Vulkan 1.716640 s / 6.249650 ms / 693,553,152 bytes**;
+**C3 0.766928 s / 20.943750 ms / 309,121,024 bytes**. C3 includes Sleep(16),
+so this is application cadence, not a GPU-throughput ranking. Default BV1
+selected RTX 3060 Ti, Vulkan, driver 616.92. Separate D3D12 run:
+2.037810 s / 7.895350 ms / 1,066,733,568 bytes; PNG identical to Vulkan.
+First present is not full UI readiness; reference acceptance remains NOT RUN.
+
+Cargo.lock pins 416 registry packages; 298 downloaded crate archives total
+39,853,664 bytes. Index-cache disk bytes are separately recorded; exact HTTP
+metadata/transport bytes are NOT MEASURED. Official Rustfmt component provenance
+was recorded before use and checked against the official manifest. Every
+archive URL/SHA256, gate check, attempt and final artifact hash is retained.
+[Assessment](../client-bevy/ASSESSMENT.md), [commands](../client-bevy/README.md),
+[evidence](../stand/evidence/bv1-bevy-spike.json). Raw outputs: `client-bevy/out`.
+
+**14a complied:** no analyst artifacts or Firaxis DLL/EXE were read/inspected;
+no game/engine run, protected inputs or other worktrees modified, process killed,
+push or merge. C2b was not read/touched. Persistent outside-tree output is the
+owner status. Scope deviation: the ETW parser unit test initially created and
+removed a synthetic XML fixture in OS Temp; corrected to ignored out and
+re-tested. Self-review only. C shim/gamecore integration, map/units/gr2/terrain,
+43-civ performance, long stability and original-client pixel acceptance are
+NOT RUN; the assessment describes their design/coverage limits.
+
 # C3 — PARTIAL: own x64 client runs; unchanged main-menu startup blocked (10 October 2026)
 
 The client stack is **C++ / Win32 / D3D11 on the existing AMD64 host toolchain**.

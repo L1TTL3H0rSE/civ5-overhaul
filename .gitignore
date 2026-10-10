@@ -30,4 +30,7 @@ host/stubs.h
 CvAssert.log
 .env
 client/out/
+client-bevy/out/
+client-bevy/target/
+client-bevy/.cargo-home/
 
