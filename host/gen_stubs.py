@@ -30,6 +30,61 @@ def policy():
     return noops, allows
 
 
+def event_method(prefix, name, result):
+    if prefix == 'engine':
+        return name.startswith(('Gameplay', 'Publish', 'TradeVisuals_'))
+    return prefix == 'ui' and (result == 'void' or name in ('AddMessage', 'AddUnitMessage', 'AddPlotMessage',
+        'AddCityMessage', 'RemoveFromSelectionList', 'DoAutoUnitCycle', 'updateCursorType')) and name != 'Destroy'
+
+
+def event_parameters(params):
+    """Name the one unnamed callback argument, keeping the native declarations intact."""
+    result = []
+    for index, param in enumerate(params.split(',') if params.strip() not in ('', 'void') else []):
+        param = re.sub(r'\b_\w+_\b\s*', '', param.strip())
+        match = re.match(r'^(.*?)\b(\w+)(\s*\[[^]]*\])?$', param)
+        if not match or not match[1].strip():
+            param += f' cl3_arg{index}'
+            match = re.match(r'^(.*?)\b(\w+)(\s*\[[^]]*\])?$', param)
+        result.append((param, match[1].strip() + (match[3] or ''), match[2]))
+    return result
+
+
+def event_value(typ, name, method):
+    simple = re.sub(r'\bconst\b|\s+', '', typ)
+    if simple == 'bool':
+        return f'boolean({name})'
+    if simple in ('char*', 'LPCTSTR', 'LPCSTR'):
+        return f'string({name})'
+    if simple in ('CvString', 'CvString&', 'std::string', 'std::string&'):
+        return f'string({name}.c_str())'
+    if simple in ('double', 'float'):
+        return f'number({name})'
+    helper = {'ICvUnit1*': 'unit', 'ICvCity1*': 'city', 'ICvPlot1*': 'plot', 'IDInfo&': 'id',
+              'CvPopupInfo&': 'popup', 'CvPlotIndexVector&': 'plots', 'ICvCombatInfo1*': 'combat'}.get(simple)
+    if helper:
+        return f'{helper}({name})'
+    if method == 'TradeVisuals_NewRoute' and simple == 'int[]':
+        return f'integers({name}, nPlots)'
+    if method == 'AddPopup' and name == 'pIntArray':
+        return 'integers(pIntArray, iIntArraySize)'
+    if method == 'AddPopup' and name == 'pBoolArray':
+        return 'booleans(pBoolArray, iBoolArraySize)'
+    if '*' in simple or '[]' in simple:
+        return f'opaque({name} != NULL)'
+    if '&' in simple:
+        return 'opaque(true)'
+    return f'integer({name})'
+
+
+def event_capture(prefix, name, params):
+    expressions = [f'cl3events::Event cl3_event("{prefix}", "{prefix}.{name}");']
+    for _, typ, arg in event_parameters(params):
+        expressions.append(f'cl3_event.arg("{arg}", "{typ}", cl3events::{event_value(typ, arg, name)});')
+    expressions.append('cl3_event.emit();')
+    return 'if (cl3events::active()) { ' + ' '.join(expressions) + ' } '
+
+
 def methods(text, cls, prefix, noops):
     body = re.search(rf'^class {cls}\b.*?^}};', text, re.S | re.M).group(0)
     for m in re.finditer(r'virtual\s+(.*?)\s*=\s*0\s*;', body, re.S):
@@ -50,7 +105,11 @@ def methods(text, cls, prefix, noops):
             value = f' return {ret}();'
         full = f'{prefix}.{name}'
         call = f'engineNoop("{full}")' if full in noops else f'engineUnsupported("{full}")'
-        yield f'    {head}{name}({params}){" " + const if const else ""} {{ {call};{value} }}'
+        capture = ''
+        if event_method(prefix, name, ret):
+            params = ', '.join(p[0] for p in event_parameters(params))
+            capture = event_capture(prefix, name, params)
+        yield f'    {head}{name}({params}){" " + const if const else ""} {{ {capture}{call};{value} }}'
 
 
 def overrides():
@@ -87,7 +146,7 @@ def main(show_report=False):
         for cls in classes:
             out.append(f'    // {cls}')
             for line in methods(text, cls, prefix, noops):
-                seen.add(re.search(r'"([^"]+)"', line).group(1))
+                seen.add(re.search(r'engine(?:Noop|Unsupported)\("([^"]+)"', line).group(1))
                 out.append(line)
         out += ['};', '']
     unknown = set(noops) - seen

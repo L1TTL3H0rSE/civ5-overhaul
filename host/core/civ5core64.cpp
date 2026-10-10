@@ -12,6 +12,7 @@ struct Core {
     ICvGameContext1* context;
     Database::Connection db, text;
     Engine engine;
+    cl3events::Queue events;
     bool initialized, localized, loaded, attachmentReady, busy, failed, humanPhase, pendingDiplomacy;
     lua_State* attached;
     DWORD thread;
@@ -180,6 +181,7 @@ void existingFile(const std::string& path) {
 void destroyCore() {
     Core* closing = core;
     if (!closing) return;
+    cl3events::install(NULL);
     closing->loaded = false;
     if (closing->initialized) closing->context->Uninit();
     // The internal state can own gamecore finalizers, so close it before unloading VP.
@@ -264,6 +266,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         DWORD attr = GetFileAttributesA(out.c_str());
         requireCore(attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY), "output directory must exist");
         core = new Core; core->id = ++generation; core->directory = directory;
+        cl3events::install(&core->events);
         char journal[32768]; DWORD journalSize = GetEnvironmentVariableA("CIV5_R1_JOURNAL", journal, sizeof journal);
         requireCore(journalSize < sizeof journal, "journal environment path too long");
         core->hadJournal = journalSize != 0; if (journalSize) core->previousJournal = journal;
@@ -396,6 +399,15 @@ extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
         coreTurnControl = NULL;
         return result;
     } catch (const std::exception& error) { if (entered) { coreTurnControl = NULL; core->failed = true; } coreError = error.what(); return NULL; }
+}
+extern "C" const char* civ5core_drain_events(civ5core_handle id) {
+    coreError.clear();
+    try {
+        requireCore(core && id && core->id == id, "invalid or closed core handle");
+        requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+        coreJson = core->events.drain();
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();

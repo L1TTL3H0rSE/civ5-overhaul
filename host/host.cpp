@@ -6,7 +6,6 @@
 #include "CvGameCoreDLLPCH.h"           // the DLL's own precompiled header: every type the interfaces mention
 #include "CvDllInterfaces2.h"
 #include "ICvDLLDatabaseUtility.h"
-#include "stubs.h"
 #include <lua.hpp>
 #include <intrin.h>
 #include <cstdio>
@@ -102,6 +101,9 @@ static std::string jstr(const std::string& s) {
 }
 
 static std::string num(int v) { char b[16]; sprintf(b, "%d", v); return b; }       // VC9's STL has no to_string
+
+#include "core/events.h"
+#include "stubs.h"
 
 #ifdef CIV5_HOST_X64
 bool CvAssertDlg(const char* expr, const char* file, unsigned line, bool& ignore, const char* message) {
@@ -324,6 +326,7 @@ struct ScriptSystem : ScriptSystemStubs {
             lua_newtable(L); lua_setglobal(L, "Threads");
             lua_newtable(L); lua_setglobal(L, "IncludeFileList");
             if (luaL_dostring(L, kGameEvents)) { luaError("GameEvents", lua_tostring(L, -1)); lua_pop(L, 1); }
+            if (!cl3events::attach(L)) { luaError("core events", lua_tostring(L, -1)); lua_pop(L, 1); }
         }
         return L;
     }
@@ -416,10 +419,33 @@ struct UserInterface : UserInterfaceStubs {
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
     UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
     void AddDeferredWonderCommand(WonderCommandType command, ICvCity1* city, BuildingTypes building, int state) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.AddDeferredWonderCommand");
+            cl3_event.arg("command", "WonderCommandType", cl3events::integer(command));
+            cl3_event.arg("city", "ICvCity1*", cl3events::city(city));
+            cl3_event.arg("building", "BuildingTypes", cl3events::integer(building));
+            cl3_event.arg("state", "int", cl3events::integer(state));
+            cl3_event.emit();
+        }
+
         engineNoop("ui.AddDeferredWonderCommand");
         if (command==WONDER_REMOVED && city && state==0) captureWonderRemoval(ctx,*script,db,city,(int)building);
     }
     void AddNotification(int id, NotificationTypes type, const char* text, const char* summary, int data, int extra, PlayerTypes player, int x, int y) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.AddNotification");
+            cl3_event.arg("id", "int", cl3events::integer(id));
+            cl3_event.arg("type", "NotificationTypes", cl3events::integer(type));
+            cl3_event.arg("text", "const char*", cl3events::string(text));
+            cl3_event.arg("summary", "const char*", cl3events::string(summary));
+            cl3_event.arg("data", "int", cl3events::integer(data));
+            cl3_event.arg("extra", "int", cl3events::integer(extra));
+            cl3_event.arg("player", "PlayerTypes", cl3events::integer(player));
+            cl3_event.arg("x", "int", cl3events::integer(x));
+            cl3_event.arg("y", "int", cl3events::integer(y));
+            cl3_event.emit();
+        }
+
         engineNoop("ui.AddNotification");
         if (type==NOTIFICATION_WONDER_BEATEN) completeWonderRefund(ctx,*script,player,extra,data,x,y,text);
     }
@@ -427,7 +453,13 @@ struct UserInterface : UserInterfaceStubs {
         if (scratchDeal==UINT_MAX) { fail("scratch deal not initialized"); return NULL; }
         ICvGameDeals1* deals=CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameDeals(); ICvDeal1* result=deals->GetDeal(scratchDeal); deals->Destroy(); return result;
     }
-    void SetScratchDeal(ICvDeal1* source) override { R1_ICV("ui.SetScratchDeal")
+    void SetScratchDeal(ICvDeal1* source) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetScratchDeal");
+            cl3_event.arg("source", "ICvDeal1*", cl3events::opaque(source != NULL));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetScratchDeal")
         if (!source) { fail("null scratch deal"); return; }
         ICvGameDeals1* deals=CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameDeals();
         if (scratchDeal==UINT_MAX) scratchDeal=deals->CreateDeal();
@@ -440,13 +472,44 @@ struct UserInterface : UserInterfaceStubs {
         ICvGameDeals1* deals=CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameDeals(); deals->DestroyDeal(scratchDeal); deals->Destroy(); scratchDeal=UINT_MAX;
     }
     bool aiRequestingConcessions=false, humanMakingDemand=false;
-    void SetAIRequestingConcessions(bool value) override { R1_ICV("ui.SetAIRequestingConcessions") aiRequestingConcessions=value; }
+    void SetAIRequestingConcessions(bool value) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetAIRequestingConcessions");
+            cl3_event.arg("value", "bool", cl3events::boolean(value));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetAIRequestingConcessions") aiRequestingConcessions=value; }
     bool IsAIRequestingConcessions() const override { R1_ICV("ui.IsAIRequestingConcessions") return aiRequestingConcessions; }
-    void SetHumanMakingDemand(bool value) override { R1_ICV("ui.SetHumanMakingDemand") humanMakingDemand=value; }
+    void SetHumanMakingDemand(bool value) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetHumanMakingDemand");
+            cl3_event.arg("value", "bool", cl3events::boolean(value));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetHumanMakingDemand") humanMakingDemand=value; }
     bool IsHumanMakingDemand() const override { R1_ICV("ui.IsHumanMakingDemand") return humanMakingDemand; }
     uint AddUnitMessage(uint parent, const IDInfo& unit, PlayerTypes player, bool force, int length, const char* text,
                         LPCTSTR sound, InterfaceMessageTypes type, LPCSTR icon, ColorTypes color, int x, int y,
                         bool offscreen, bool onscreen) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.AddUnitMessage");
+            cl3_event.arg("parent", "uint", cl3events::integer(parent));
+            cl3_event.arg("unit", "const IDInfo&", cl3events::id(unit));
+            cl3_event.arg("player", "PlayerTypes", cl3events::integer(player));
+            cl3_event.arg("force", "bool", cl3events::boolean(force));
+            cl3_event.arg("length", "int", cl3events::integer(length));
+            cl3_event.arg("text", "const char*", cl3events::string(text));
+            cl3_event.arg("sound", "LPCTSTR", cl3events::string(sound));
+            cl3_event.arg("type", "InterfaceMessageTypes", cl3events::integer(type));
+            cl3_event.arg("icon", "LPCSTR", cl3events::string(icon));
+            cl3_event.arg("color", "ColorTypes", cl3events::integer(color));
+            cl3_event.arg("x", "int", cl3events::integer(x));
+            cl3_event.arg("y", "int", cl3events::integer(y));
+            cl3_event.arg("offscreen", "bool", cl3events::boolean(offscreen));
+            cl3_event.arg("onscreen", "bool", cl3events::boolean(onscreen));
+            cl3_event.emit();
+        }
+
         R1_ICV("ui.AddUnitMessage")
         // All reached core callers discard the handle; return the durable headless message's real ID.
         if (parent || !text || player < 0 || player >= MAX_PLAYERS || unit.eOwner < 0 || unit.eOwner >= MAX_PLAYERS ||
@@ -465,7 +528,13 @@ struct UserInterface : UserInterfaceStubs {
         return id;
     }
     bool IsSelectedUnitRevealingNewPlots() const override { R1_ICV("ui.IsSelectedUnitRevealingNewPlots") return selectedUnitRevealing; }
-    void SetSelectedUnitRevealingNewPlots(bool value) override { R1_ICV("ui.SetSelectedUnitRevealingNewPlots") selectedUnitRevealing = value; }
+    void SetSelectedUnitRevealingNewPlots(bool value) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetSelectedUnitRevealingNewPlots");
+            cl3_event.arg("value", "bool", cl3events::boolean(value));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetSelectedUnitRevealingNewPlots") selectedUnitRevealing = value; }
     bool selectionEvent(const char* operation, ICvUnit1* unit) {
         FILE* f = fopen((std::string(g.arg("out")) + "\\selection.jsonl").c_str(), "a");
         if (!f) { fail("cannot write selection journal"); return false; }
@@ -477,6 +546,15 @@ struct UserInterface : UserInterfaceStubs {
         return true;
     }
     void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.selectUnit");
+            cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit));
+            cl3_event.arg("clear", "bool", cl3events::boolean(clear));
+            cl3_event.arg("toggle", "bool", cl3events::boolean(toggle));
+            cl3_event.arg("sound", "bool", cl3events::boolean(sound));
+            cl3_event.emit();
+        }
+
         R1_ICV("ui.selectUnit")
         // shortcut: only replacement selection reached by DoUpgradeTo; group/toggle/audio modes still refuse.
         if (!ctx || !unit || !clear || toggle || sound || unit->GetOwner() != CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer()) {
@@ -491,17 +569,36 @@ struct UserInterface : UserInterfaceStubs {
         selectionEvent("replace", unit);
     }
     void ClearSelectionList() override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.ClearSelectionList");
+            cl3_event.emit();
+        }
+
         R1_ICV("ui.ClearSelectionList")
         selectedPlayer = selectedUnit = -1;
         selectionEvent("clear", NULL);
     }
     void VisuallyDeselectUnit(ICvUnit1* unit) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.VisuallyDeselectUnit");
+            cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit));
+            cl3_event.emit();
+        }
+
         R1_ICV("ui.VisuallyDeselectUnit")
         // The renderer event precedes CvUnit::kill's logical RemoveFromSelectionList.
         if (!unit || !IsUnitSelected(unit->GetOwner(), unit->GetID())) { fail("visual deselection is not selected"); return; }
         selectionEvent("visually_deselect", unit);
     }
     void PublishPlayerTurnStatus(CvDLLInterfaceIFaceBase::TURN_STATUS_TYPE status, PlayerTypes player, const char* tag) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.PublishPlayerTurnStatus");
+            cl3_event.arg("status", "CvDLLInterfaceIFaceBase::TURN_STATUS_TYPE", cl3events::integer(status));
+            cl3_event.arg("player", "PlayerTypes", cl3events::integer(player));
+            cl3_event.arg("tag", "const char*", cl3events::string(tag));
+            cl3_event.emit();
+        }
+
         engineNoop("ui.PublishPlayerTurnStatus");
         if (strcmp(g.arg("profile"), "big-43")) return;
         if (player < 0 || player >= MAX_PLAYERS) { fail("invalid turn-status player"); return; }
@@ -513,18 +610,48 @@ struct UserInterface : UserInterfaceStubs {
     }
     // User-invoked CvNotifications::Dismiss sets this; CvPlayerPolicies resets it after adopting a policy.
     bool IsPolicyNotificationSeen() const override { R1_ICV("ui.IsPolicyNotificationSeen") return policyNotificationSeen; }
-    void SetPolicyNotificationSeen(bool value) override { R1_ICV("ui.SetPolicyNotificationSeen") policyNotificationSeen = value; }
+    void SetPolicyNotificationSeen(bool value) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetPolicyNotificationSeen");
+            cl3_event.arg("value", "bool", cl3events::boolean(value));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetPolicyNotificationSeen") policyNotificationSeen = value; }
     // CvUnit sets and clears camera focus around synchronous combat resolution.
     bool isCombatFocus() override { R1_ICV("ui.isCombatFocus") return combatFocus; }
-    void setCombatFocus(bool value) override { R1_ICV("ui.setCombatFocus") combatFocus = value; }
+    void setCombatFocus(bool value) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setCombatFocus");
+            cl3_event.arg("value", "bool", cl3events::boolean(value));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setCombatFocus") combatFocus = value; }
     bool isFocused() override { R1_ICV("ui.isFocused") return false; }        // no UI widget holds the keyboard focus, so hotkey controls are allowed (CvGame::canDoControl)
     bool isFocusedWidget() override { R1_ICV("ui.isFocusedWidget") return false; }
     InterfaceModeTypes getInterfaceMode() override { R1_ICV("ui.getInterfaceMode") return mode; }
-    void setInterfaceMode(InterfaceModeTypes m) override { R1_ICV("ui.setInterfaceMode") mode = m; }
+    void setInterfaceMode(InterfaceModeTypes m) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setInterfaceMode");
+            cl3_event.arg("m", "InterfaceModeTypes", cl3events::integer(m));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setInterfaceMode") mode = m; }
     bool isHasMovedUnit() override { R1_ICV("ui.isHasMovedUnit") return movedUnit; }
-    void setHasMovedUnit(bool b) override { R1_ICV("ui.setHasMovedUnit") movedUnit = b; }
+    void setHasMovedUnit(bool b) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setHasMovedUnit");
+            cl3_event.arg("b", "bool", cl3events::boolean(b));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setHasMovedUnit") movedUnit = b; }
     bool IsDontShowPopups() const override { R1_ICV("ui.IsDontShowPopups") return noPopups; }
-    void SetDontShowPopups(bool b) override { R1_ICV("ui.SetDontShowPopups") noPopups = b; }
+    void SetDontShowPopups(bool b) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.SetDontShowPopups");
+            cl3_event.arg("b", "bool", cl3events::boolean(b));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.SetDontShowPopups") noPopups = b; }
     bool IsUnitSelected(PlayerTypes player, int unit) override { R1_ICV("ui.IsUnitSelected") return selectedUnit >= 0 && selectedPlayer == player && selectedUnit == unit; }
     ICvPlot1* getSelectionPlot() override {
         R1_ICV("ui.getSelectionPlot")
@@ -535,17 +662,41 @@ struct UserInterface : UserInterfaceStubs {
     }
     bool isCitySelected(ICvCity1*) override { R1_ICV("ui.isCitySelected") return false; }
     bool RemoveFromSelectionList(ICvUnit1* unit) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.RemoveFromSelectionList");
+            cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit));
+            cl3_event.emit();
+        }
+
         R1_ICV("ui.RemoveFromSelectionList")
         if (!unit || !IsUnitSelected(unit->GetOwner(), unit->GetID())) return false;
         selectedPlayer = selectedUnit = -1;
         selectionEvent("remove", unit);
         return true;
     }
-    void setNoSelectionListCycle(bool b) override { R1_ICV("ui.setNoSelectionListCycle") noCycle = b; }
+    void setNoSelectionListCycle(bool b) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setNoSelectionListCycle");
+            cl3_event.arg("b", "bool", cl3events::boolean(b));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setNoSelectionListCycle") noCycle = b; }
     bool IsOptionNoRewardPopups() override { R1_ICV("ui.IsOptionNoRewardPopups") return false; }   // user option at its default
     int getCycleSelectionCounter() override { R1_ICV("ui.getCycleSelectionCounter") return cycle; }
-    void setCycleSelectionCounter(int v) override { R1_ICV("ui.setCycleSelectionCounter") cycle = v; }
-    void changeCycleSelectionCounter(int d) override { R1_ICV("ui.changeCycleSelectionCounter") cycle += d; }
+    void setCycleSelectionCounter(int v) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setCycleSelectionCounter");
+            cl3_event.arg("v", "int", cl3events::integer(v));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setCycleSelectionCounter") cycle = v; }
+    void changeCycleSelectionCounter(int d) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.changeCycleSelectionCounter");
+            cl3_event.arg("d", "int", cl3events::integer(d));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.changeCycleSelectionCounter") cycle += d; }
     int GetLengthSelectionList() override { R1_ICV("ui.GetLengthSelectionList") return selectedUnit < 0 ? 0 : 1; }
     void* DLLCALL QueryInterface(GUID g) override { R1_ICV("ui.QueryInterface")
         return same(g, guidICvUnknown) || same(g, guidICvUserInterface1) || same(g, guidICvUserInterface2) ? this : NULL;
@@ -563,9 +714,22 @@ struct UserInterface : UserInterfaceStubs {
         return unit;
     }
     bool canEndTurn() const override { R1_ICV("ui.canEndTurn") return endTurn; }
-    void setCanEndTurn(bool b) override { R1_ICV("ui.setCanEndTurn") endTurn = b; }
+    void setCanEndTurn(bool b) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setCanEndTurn");
+            cl3_event.arg("b", "bool", cl3events::boolean(b));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setCanEndTurn") endTurn = b; }
     bool isDirty(InterfaceDirtyBits e) override { R1_ICV("ui.isDirty") return dirty[e]; }
-    void setDirty(InterfaceDirtyBits e, bool b) override { R1_ICV("ui.setDirty") dirty[e] = b; }
+    void setDirty(InterfaceDirtyBits e, bool b) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.setDirty");
+            cl3_event.arg("e", "InterfaceDirtyBits", cl3events::integer(e));
+            cl3_event.arg("b", "bool", cl3events::boolean(b));
+            cl3_event.emit();
+        }
+        R1_ICV("ui.setDirty") dirty[e] = b; }
     bool IsMPAutoEndTurnEnabled() override { R1_ICV("ui.IsMPAutoEndTurnEnabled") return false; }
     bool IsSPAutoEndTurnEnabled() override { R1_ICV("ui.IsSPAutoEndTurnEnabled") return false; }   // the turn ends only on the scripted End Turn press
 
@@ -637,6 +801,13 @@ struct Engine : EngineStubs {
     }
 
     void GameplayUnitEmbark(ICvUnit1* unit, bool embarked) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayUnitEmbark");
+            cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit));
+            cl3_event.arg("embarked", "bool", cl3events::boolean(embarked));
+            cl3_event.emit();
+        }
+
         R1_ICV("engine.GameplayUnitEmbark")
         // CvUnit::embark/disembark has already changed state; the headless consumer validates and records it.
         if (!unit || unit->IsEmbarked() != embarked) { fail("embark callback disagrees with unit state"); return; }
@@ -647,6 +818,13 @@ struct Engine : EngineStubs {
         if (fclose(f) || wrote < 0) fail("embark callback write failed");
     }
     void GameplayMinimapUnitSelect(int x, int y) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayMinimapUnitSelect");
+            cl3_event.arg("x", "int", cl3events::integer(x));
+            cl3_event.arg("y", "int", cl3events::integer(y));
+            cl3_event.emit();
+        }
+
         R1_ICV("engine.GameplayMinimapUnitSelect")
         // Both callers publish the selected unit's already-applied map position.
         ICvUnit1* unit = ui.GetHeadSelectedUnit();
@@ -661,6 +839,12 @@ struct Engine : EngineStubs {
         if (fclose(f) || wrote < 0) fail("minimap selection write failed");
     }
     void GameplayWallCreated(ICvPlot1* plot) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayWallCreated");
+            cl3_event.arg("plot", "ICvPlot1*", cl3events::plot(plot));
+            cl3_event.emit();
+        }
+
         R1_ICV("engine.GameplayWallCreated")
         // VP requests a graphics refresh after real/free wall changes, including removal.
         ICvCity1* city = plot ? plot->GetPlotCity() : NULL;
@@ -678,6 +862,13 @@ struct Engine : EngineStubs {
         if (fclose(f) || wrote < 0) fail("wall callback write failed");
     }
     void GameplayCityCaptured(ICvCity1* city, PlayerTypes newOwner) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayCityCaptured");
+            cl3_event.arg("city", "ICvCity1*", cl3events::city(city));
+            cl3_event.arg("newOwner", "PlayerTypes", cl3events::integer(newOwner));
+            cl3_event.emit();
+        }
+
         R1_ICV("engine.GameplayCityCaptured")
         // acquireCity publishes the old city after PreKill, before deletion and replacement.
         if (!city || newOwner < 0 || newOwner >= MAX_PLAYERS || city->GetOwner() == newOwner) {
@@ -690,6 +881,13 @@ struct Engine : EngineStubs {
         if (fclose(f) || wrote < 0) fail("city capture callback write failed");
     }
     void GameplayEraChanged(PlayerTypes player, EraTypes era) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayEraChanged");
+            cl3_event.arg("player", "PlayerTypes", cl3events::integer(player));
+            cl3_event.arg("era", "EraTypes", cl3events::integer(era));
+            cl3_event.emit();
+        }
+
         R1_ICV("engine.GameplayEraChanged")
         if (player < 0 || player >= MAX_PLAYERS) { fail("invalid era callback player"); return; }
         ICvPlayer1* owner = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer(player);
@@ -728,8 +926,18 @@ struct Engine : EngineStubs {
         if (fclose(file) || !wrote) { fail("golden age callback write failed"); return; }
         ++g.calls[started ? "engine.GameplayGoldenAgeStarted" : "engine.GameplayGoldenAgeEnded"];
     }
-    void GameplayGoldenAgeStarted() override { R1_ICV("engine.GameplayGoldenAgeStarted") goldenAgeEvent(true); }
-    void GameplayGoldenAgeEnded() override { R1_ICV("engine.GameplayGoldenAgeEnded") goldenAgeEvent(false); }
+    void GameplayGoldenAgeStarted() override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayGoldenAgeStarted");
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayGoldenAgeStarted") goldenAgeEvent(true); }
+    void GameplayGoldenAgeEnded() override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayGoldenAgeEnded");
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayGoldenAgeEnded") goldenAgeEvent(false); }
 
     void recordArtEvent(const std::string& event) {
         FILE* f = fopen((std::string(g.arg("out")) + "\\era_art.jsonl").c_str(), "a");
@@ -737,7 +945,14 @@ struct Engine : EngineStubs {
         int wrote = fprintf(f, "%s\n", event.c_str());
         if (fclose(f) || wrote < 0) fail("era artwork event write failed");
     }
-    void GameplayBridgeChanged(bool bridge, unsigned char style) override { R1_ICV("engine.GameplayBridgeChanged")
+    void GameplayBridgeChanged(bool bridge, unsigned char style) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayBridgeChanged");
+            cl3_event.arg("bridge", "bool", cl3events::boolean(bridge));
+            cl3_event.arg("style", "unsigned char", cl3events::integer(style));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayBridgeChanged")
         ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer());
         if (!player) { fail("bridge callback active player missing"); return; }
         ICvTeam1* team = ctx->GetTeam(player->GetTeam()); player->Destroy();
@@ -764,9 +979,29 @@ struct Engine : EngineStubs {
         if (!readOnlyScalar(L, "Players[" + num(player) + "]:GetCityByID(" + num(id) + "):GetDamage()", damage)) fail("city combat damage getter unavailable");
         return "{\"kind\":\"city\",\"player\":" + num(player) + ",\"id\":" + num(id) + "}";
     }
-    uint GameplayUnitCombat(ICvCombatInfo1* info) override { R1_ICV("engine.GameplayUnitCombat") return recordCombat(info, "engine.GameplayUnitCombat"); }
-    uint GameplayCityCombat(ICvCombatInfo1* info) override { R1_ICV("engine.GameplayCityCombat") return recordCombat(info, "engine.GameplayCityCombat"); }
-    void GameplayCitySetDamage(ICvCity1* city, int damage, int oldDamage) override { R1_ICV("engine.GameplayCitySetDamage")
+    uint GameplayUnitCombat(ICvCombatInfo1* info) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayUnitCombat");
+            cl3_event.arg("info", "ICvCombatInfo1*", cl3events::combat(info));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayUnitCombat") return recordCombat(info, "engine.GameplayUnitCombat"); }
+    uint GameplayCityCombat(ICvCombatInfo1* info) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayCityCombat");
+            cl3_event.arg("info", "ICvCombatInfo1*", cl3events::combat(info));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayCityCombat") return recordCombat(info, "engine.GameplayCityCombat"); }
+    void GameplayCitySetDamage(ICvCity1* city, int damage, int oldDamage) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayCitySetDamage");
+            cl3_event.arg("city", "ICvCity1*", cl3events::city(city));
+            cl3_event.arg("damage", "int", cl3events::integer(damage));
+            cl3_event.arg("oldDamage", "int", cl3events::integer(oldDamage));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayCitySetDamage")
         ++g.calls["engine.GameplayCitySetDamage"];
         if (!city) { fail("city damage callback has no city"); return; }
         int player = city->GetOwner(), id = city->GetID(), observed = -1;
@@ -830,7 +1065,17 @@ struct Engine : EngineStubs {
         if (!ok) fail(std::string("native scratch deal call failed: ")+(lua_tostring(L,-1)?lua_tostring(L,-1):"non-string result"));
         lua_settop(L,top); deal->Destroy(); return ok;
     }
-    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override { R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayDiplomacyAILeaderMessage");
+            cl3_event.arg("player", "PlayerTypes", cl3events::integer(player));
+            cl3_event.arg("state", "DiploUIStateTypes", cl3events::integer(state));
+            cl3_event.arg("message", "const char*", cl3events::string(message));
+            cl3_event.arg("animation", "LeaderheadAnimationTypes", cl3events::integer(animation));
+            cl3_event.arg("data", "int", cl3events::integer(data));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
 #ifdef CIV5_HOST_X64
         if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
@@ -947,8 +1192,20 @@ struct Engine : EngineStubs {
             CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(), major, minor, gold, allowed ? "true" : "false", before, after);
         if (fclose(f) || wrote < 0) fail("gold tribute response write failed");
     }
-    void PublishNewGameTurn(int turn) override { R1_ICV("engine.PublishNewGameTurn") g.turn = turn; }
-    void GameplayTurnChanged(int turn) override { R1_ICV("engine.GameplayTurnChanged") g.turn = turn; }
+    void PublishNewGameTurn(int turn) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.PublishNewGameTurn");
+            cl3_event.arg("turn", "int", cl3events::integer(turn));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.PublishNewGameTurn") g.turn = turn; }
+    void GameplayTurnChanged(int turn) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayTurnChanged");
+            cl3_event.arg("turn", "int", cl3events::integer(turn));
+            cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayTurnChanged") g.turn = turn; }
 
 };
 
