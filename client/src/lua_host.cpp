@@ -9,7 +9,7 @@ Node *luaControl(lua_State *L, int i) {
 }
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
-      data(NULL), closeRequested(false) {
+      data(NULL), closeRequested(false), sequence(0) {
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
@@ -228,8 +228,9 @@ int LuaHost::eventIndex(lua_State *L) {
     std::string prefix = lua_tostring(L, lua_upvalueindex(3));
     std::string name = prefix + "." + luaL_checkstring(L, 2);
     lua_newtable(L);
-    const char *methods[] = {"Add", "Remove", "CallImmediate"};
-    for (int i = 0; i < 3; ++i) {
+    const char *methods[] = {"Add", "Remove", "Call", "Count", "RemoveAll", "CallImmediate"};
+    for (int i = 0; i < 6; ++i) {
+        if (prefix == "LuaEvents" ? i == 5 : i >= 2 && i <= 4) continue;
         h->closure(L, n, name + "." + methods[i]);
         lua_setfield(L, -2, methods[i]);
     }
@@ -380,6 +381,7 @@ void LuaHost::initialize(Node *n) {
 }
 J LuaHost::invoke(Node *n, int ref, const J &args) {
     J trace = J::object(); trace["api"] = "Lua.callback"; trace["context"] = n->instance;
+    trace["enter_sequence"] = sequence++;
     trace["args"] = args; trace["diagnostic"] = J(); trace["phase"] = "callback";
     for (std::map<std::string, int>::const_iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
         if (i->second == ref) trace["phase"] = i->first;
@@ -399,13 +401,14 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     }
     if (lua_pcall(L, (int)args.a.size(), 1, 0)) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
-        calls[index]["diagnostic"] = error; calls[index]["completed"] = false;
+        calls[index]["diagnostic"] = error; calls[index]["completed"] = false; calls[index]["exit_sequence"] = sequence++;
         ui.issue("Lua.callback", error, n);
         lua_settop(L, base);
         return J();
     }
     J result = get(L, -1);
     calls[index]["result"] = typed(L, -1); calls[index]["completed"] = true;
+    calls[index]["exit_sequence"] = sequence++;
     lua_settop(L, base);
     return result;
 }
@@ -490,12 +493,48 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
 }
 void LuaHost::dispatchEvent(const std::string &name, const J &args) {
     J trace = J::object(); trace["event"] = name; trace["args"] = args;
+    trace["stage"] = "explicit fixture dispatch"; trace["sequence"] = sequence++;
     trace["call_sequence"] = (int)calls.a.size(); effects["events"].add(trace);
     std::vector<Subscription> &list = subscribers[name];
     size_t count = list.size();
     for (size_t i = 0; i < count && i < list.size(); ++i) {
         Subscription current = list[i];
+        size_t index = calls.a.size();
         invoke(current.node, current.ref, args);
+        calls[index]["event"] = name;
+        require(calls[index]["completed"].boolean(), "event callback failed: " + calls[index]["diagnostic"].str());
+    }
+}
+void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first) {
+    int arguments = lua_gettop(L) - first + 1;
+    J trace = J::object(); trace["event"] = name; trace["stage"] = "synchronous LuaEvents";
+    trace["sequence"] = sequence++; trace["args"] = J::array();
+    for (int i = first; i <= lua_gettop(L); ++i) trace["args"].add(get(L, i));
+    effects["events"].add(trace);
+    std::map<Node *, std::vector<Subscription>> lists;
+    const std::vector<Subscription> &all = subscribers[name];
+    for (size_t i = 0; i < all.size(); ++i) lists[all[i].node].push_back(all[i]);
+    for (std::map<Node *, std::vector<Subscription>>::const_iterator list = lists.begin(); list != lists.end(); ++list) {
+        const std::vector<Subscription> &entries = list->second;
+        for (size_t i = 0; i < entries.size(); ++i) {
+            Node *node = entries[i].node; lua_State *target = contexts[node].thread;
+            int base = lua_gettop(target);
+            J call = J::object(); call["api"] = "Lua.callback"; call["context"] = node->instance;
+            call["phase"] = name; call["event"] = name; call["args"] = trace["args"];
+            call["enter_sequence"] = sequence++; call["diagnostic"] = J(); size_t at = calls.a.size(); calls.add(call);
+            lua_rawgeti(target, LUA_REGISTRYINDEX, entries[i].ref);
+            for (int a = 0; a < arguments; ++a) {
+                lua_pushvalue(L, first + a); if (target != L) lua_xmove(L, target, 1);
+            }
+            int rc = lua_pcall(target, arguments, 0, 0);
+            calls[at]["completed"] = rc == 0; calls[at]["exit_sequence"] = sequence++;
+            if (rc) {
+                std::string error = lua_tostring(target, -1) ? lua_tostring(target, -1) : "nonstring LuaEvents callback error";
+                calls[at]["diagnostic"] = error; ui.issue("Lua.callback", error, node);
+                lua_settop(target, base); throw std::runtime_error(error);
+            }
+            lua_settop(target, base);
+        }
     }
 }
 void LuaHost::pump() {
@@ -513,6 +552,7 @@ int LuaHost::call(lua_State *L) {
             if (i->second.thread == L) { n = i->first; break; }
     J record = J::object();
     record["api"] = name; record["context"] = n ? n->instance : "";
+    record["enter_sequence"] = h->sequence++;
     record["args"] = J::array(); record["results"] = J::array(); record["diagnostic"] = J();
     for (int i = 1; i <= lua_gettop(L); ++i) record["args"].add(h->typed(L, i));
     size_t traceIndex = h->calls.a.size();
@@ -523,9 +563,11 @@ int LuaHost::call(lua_State *L) {
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
         h->calls[traceIndex]["results"] = values;
         h->calls[traceIndex]["return_arity"] = results;
+        h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         return results;
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
+        h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         h->ui.issue(name, e.what(), n);
         lua_pushstring(L, e.what());
     }
@@ -824,6 +866,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         name.substr(0, 11) == "GameEvents.") {
         size_t split = name.find_last_of('.');
         std::string event = name.substr(0, split), method = name.substr(split + 1);
+        bool luaEvent = name.substr(0, 10) == "LuaEvents.";
         std::vector<Subscription> &list = subscribers[event];
         if (method == "Add") {
             require(lua_isfunction(L, 1) != 0, "event Add function");
@@ -832,6 +875,17 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             lua_pushvalue(L, 1);
             sub.ref = luaL_ref(L, LUA_REGISTRYINDEX);
             list.push_back(sub);
+            if (luaEvent) { lua_pushvalue(L, 1); return 1; }
+            return 0;
+        }
+        if (luaEvent && method == "Count") {
+            int count = 0; for (size_t i = 0; i < list.size(); ++i) if (list[i].node == n) ++count;
+            lua_pushinteger(L, count); return 1;
+        }
+        if (luaEvent && method == "RemoveAll") {
+            for (size_t i = list.size(); i > 0; --i) if (list[i - 1].node == n) {
+                luaL_unref(L, LUA_REGISTRYINDEX, list[i - 1].ref); list.erase(list.begin() + i - 1);
+            }
             return 0;
         }
         if (method == "Remove") {
@@ -851,6 +905,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             closeRequested = true;
             return 0;
         }
+        if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
         require(event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
         J a = J::array();
         for (int i = method == "__call" ? 2 : 1; i <= lua_gettop(L); ++i)
@@ -862,6 +917,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             p.name = event;
             p.args = a;
             pending.push_back(p);
+            J trace = J::object(); trace["event"] = event; trace["stage"] = "post"; trace["args"] = a;
+            trace["sequence"] = sequence++; effects["events"].add(trace);
         }
         return 0;
     }

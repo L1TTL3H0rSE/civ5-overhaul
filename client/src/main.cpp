@@ -42,6 +42,13 @@ int main(int argc, char **argv) {
                     "cursor round trip and invitation guard");
             require(lua.evaluate(a, "return not pcall(Steam.SetOverlayNotificationPosition,'invalid')").boolean(),
                     "absent Steam still validates options");
+            require(lua.evaluate(a, "local e=LuaEvents.Test; local calls=0; e(false,false); local function f(a,b) "
+                "assert(a==false and b==false); calls=calls+1 end; assert(e.Add(f)==f and calls==0); "
+                "e.Add(f); assert(e.Count()==2 and e.CallImmediate==nil); e(false,false); assert(calls==2); "
+                "e.RemoveAll(); e.Add(function() error('controlled bus failure') end); return not pcall(e.Call,false,false)").boolean(),
+                "LuaEvents synchronous no-replay, duplicate/local count and error propagation");
+            lua.evaluate(a, "Events.SystemUpdateUI(6,'MainMenu'); Events.SystemUpdateUI(6,'MainMenu'); return nil");
+            require(lua.pending.size() == 2, "system posts must retain distinct queue records"); lua.pending.clear();
             requireOutputPath("client/out/userdata/test.db");
             bool rejected = false;
             try { requireOutputPath("../unsafe.db"); } catch (...) { rejected = true; }

@@ -63,6 +63,7 @@ class LuaHost : public Hooks {
     std::vector<QueryCursor> queries;
     std::vector<InfoTable> infoTables;
     bool closeRequested;
+    unsigned sequence;
     // In-memory instrumentation chunks supplied only by the headless vector driver.
     std::map<std::string, std::string> includeFixtures;
     explicit LuaHost(UI &ui);
@@ -98,6 +99,7 @@ class LuaHost : public Hooks {
     void initialize(Node *node);
     void cleanup(Node *node);
     void dispatchEvent(const std::string &name, const J &args);
+    void dispatchLuaEvent(lua_State *L, const std::string &name, int first);
     void pump();
     J include(Node *node, const std::string &pattern, bool all);
 };
