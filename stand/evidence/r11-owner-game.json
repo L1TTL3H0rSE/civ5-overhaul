@@ -4633,7 +4633,35 @@
       ]
     },
     "5": {
-      "status": "NOT RUN"
+      "status": "PASS",
+      "documents": {
+        "host/REPORT.md": {
+          "path": "host\\REPORT.md",
+          "sha256": "cff20d4080e3f58ee4acb1e728c799bbbaf0c5b66fc3f715e0eceaa17cca99f8",
+          "size": 265202,
+          "mtime_utc": "2026-10-10T12:25:59.320311+00:00"
+        },
+        "HANDOFF.md": {
+          "path": "HANDOFF.md",
+          "sha256": "7b87e708af462c7223d34894ef86466f212edba2aa11ca55d5b8dd4d39aa4ea4",
+          "size": 64761,
+          "mtime_utc": "2026-10-10T12:25:59.321362+00:00"
+        },
+        "host/CONTRACT.md": {
+          "path": "host\\CONTRACT.md",
+          "sha256": "6a76e6103fbc943bc96d8ef47cea6bfc6b8210baed3a9edc70472314c2e9dac9",
+          "size": 88581,
+          "mtime_utc": "2026-10-10T11:35:30.241570+00:00"
+        },
+        "stand/play/README.md": {
+          "path": "stand\\play\\README.md",
+          "sha256": "e51b35723a1b3707889298ad25a0ab96ed5da2f1d2aebdd2d10fe48f58c3db57",
+          "size": 13745,
+          "mtime_utc": "2026-10-10T10:28:11.213265+00:00"
+        }
+      },
+      "owner_status": "C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R11/impl-status.md",
+      "note": "The owner status is written after this final documentation commit so it can contain every actual root and VP commit."
     }
   },
   "tests": {
@@ -4828,6 +4856,12 @@
       "sha256": "2a4cb3219cbe400e92143602fb0666ce03530280479535da2ad207cf126f8daa",
       "size": 3011,
       "mtime_utc": "2026-10-10T11:43:46.716065+00:00"
+    },
+    "final_audit": {
+      "path": "host\\work\\r11\\final-audit.json",
+      "sha256": "9d323db1669c7694a023f71e3f86eb012cfbe1984c655e1f7b1ff676ff3f0c12",
+      "size": 1592,
+      "mtime_utc": "2026-10-10T12:26:00.104563+00:00"
     }
   },
   "constraints": {
@@ -4865,7 +4899,13 @@
       "size": 16915,
       "mtime_utc": "2026-10-10T10:29:43.080979+00:00"
     },
-    "final_audit": "host/work/r11/final-audit.json"
+    "final_audit": "host/work/r11/final-audit.json",
+    "cleanup_manifest": {
+      "path": "host\\work\\r11\\cleanup.json",
+      "sha256": "a45b62cf91b7f770398a7b1a77ca4d7e3223b123f9e419eaf6747b1bf27f2ba4",
+      "size": 11657,
+      "mtime_utc": "2026-10-10T12:26:00.050187+00:00"
+    }
   },
   "limits": [
     "Named R11-04/R11-09 alternative human diplomacy choices remain unsupported.",
