@@ -115,3 +115,13 @@ The main grid keeps 80x80 corners. Its center source is `[80,80,1,1]`; the absol
 The side flourishes themselves are Images, not Grid regions: destinations `[735,355,82,396]` and `[1102,355,82,396]`, reconstructed Expansion2 extents 98x394, and source crops `[0,0,82,396]`. Under C2-TEXTURE-03 their omitted StretchMode does not imply Fill or None. The crop omits 16 rightmost logical source columns and reaches two units beyond the texture bottom; the current shader clamps. Both destination rectangles lie within the grid clip.
 
 **Analyst request:** confirm native side texture/index and Grid9Detail162 stylesheet/source identities, final Image size/crop, and the sampler address/edge policy for the over-height crop. Reconcile the declared 82x396 controls with 98x394 resources without editing XML or borrowing nine-slice semantics. Any proposed different grid border sizes must revise the explicit 80-pixel contract and vectors first. Repeat both WindowTrim regions plus frame: `a4c-04/`.
+
+## A4c-08: logo
+
+**Disposition: OPEN; no replacement sampler/blend convention is established.**
+
+The own logo uses Expansion2 `civilzationv_logo.dds`, SHA256 `a38558797abfef41d2ec5f5ee2eed9a1adb7020cbb51be81a2ddf3d2addfa2ae`, with its same-source tiled index. Its logical texture extent is 630x200, source `[0,0,630,200]`, destination `[1287,0,630,200]`, full-screen incoming clip and branch opacity 1. The image is not clipped by another control.
+
+Our loader reconstructs every tile including tile zero; C2-SCALE-07 is not implemented as unconditional transparency for tile zero. The shader forms `UV*extent-0.5`, clamps, fetches four neighbors, sums alpha-weighted RGB and alpha with the 1e-9 term, then divides RGB by alpha. The blend state is explicitly the inherited straight-alpha candidate (SRC_ALPHA / INV_SRC_ALPHA); the output is R8G8B8A8_UNORM. No extra image UV half-texel offset was inserted.
+
+**Analyst request:** establish native source/index identity, applicable smooth shader path, default sampler, raster center/precision and straight-versus-premultiplied/gamma/output behavior. C2-TEXTURE-02/08, C2-STYLE-09 and C2-SCALE-08 deliberately do not select those final conventions. The smoothing formula alone does not establish the entire pipeline. Point/linear, alpha, gamma or half-texel candidates must not be selected merely by lowest reference error. Repeat `logo`: `a4c-08/`.
