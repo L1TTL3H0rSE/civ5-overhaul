@@ -136,6 +136,30 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
     requestAudit(line, coreJson);
     return coreJson.c_str();
 }
+bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& error) {
+    if (!coreTurnControl || !coreTurnControl->progress) {
+        error = "unsupported: pending diplomacy requires a progress callback and an explicit player response";
+        return false;
+    }
+    const std::string name = "step_" + num(core->sequence);
+    requireCore(snapshot(ctx, name.c_str()), "diplomacy snapshot/audit failed");
+    requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    core->boundary = name;
+    requireCore(core->sequence < INT_MAX, "command sequence exhausted");
+    std::string pending = commandReply("pending", name, "");
+    pending.erase(pending.size() - 1);
+    pending += ",\"legal\":" + coreLegalCommands(ctx, engine, core->sequence + 1) + "}";
+    core->pendingDiplomacy = true;
+    try { coreTurnControl->progress(coreTurnControl->user, pending.c_str()); }
+    catch (...) { core->pendingDiplomacy = false; throw; }
+    core->pendingDiplomacy = false;
+    if (core->failed) { error = "pending diplomacy response failed; close the core"; return false; }
+    if (g.diplomacyFrom >= 0) {
+        error = "unsupported: pending diplomacy callback returned without an accepted player response";
+        return false;
+    }
+    return true;
+}
 void commitGate() {
     PERFORMANCE_INFORMATION info = {}; info.cb = sizeof info;
     requireCore(GetPerformanceInfo(&info, sizeof info) != FALSE, "cannot read free system commit");
@@ -352,6 +376,26 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
         return submitRequest(request, diplomacy);
     }
     catch (const std::exception& error) { if (entered) core->failed = true; coreError = error.what(); return NULL; }
+}
+extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
+    civ5core_progress_callback progress, void* user) {
+    coreError.clear();
+    bool entered = false;
+    try {
+        checkLoaded(id); CoreOperation operation;
+        requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms");
+        requireCore(core->sequence < INT_MAX, "command sequence exhausted");
+        entered = true;
+        CoreTurnControl control(timeout, progress, user);
+        control.diplomacy = corePendingDiplomacy;
+        coreTurnControl = &control;
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        std::string request = "1 " + num(core->sequence + 1) + " " + num(game->GetGameTurn())
+            + " human_active " + num(core->player) + " -1 end_turn -1 -1 -";
+        const char* result = submitRequest(request.c_str());
+        coreTurnControl = NULL;
+        return result;
+    } catch (const std::exception& error) { if (entered) { coreTurnControl = NULL; core->failed = true; } coreError = error.what(); return NULL; }
 }
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();

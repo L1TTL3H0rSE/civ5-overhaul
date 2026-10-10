@@ -98,6 +98,7 @@ static bool applyDiplomacyChoice(ICvGameContext1* ctx, Engine& engine, const Dip
 
 // Keep the enclosing end_turn stack and its AI/movement guards until the player's real answer arrives.
 static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err) {
+    if (coreTurnControl && coreTurnControl->diplomacy) return coreTurnControl->diplomacy(ctx, engine, err);
     if (sessionOutput == INVALID_HANDLE_VALUE) { err = "unsupported: diplomacy requires an interactive player response"; return false; }
     std::string disposition = "pending", reason;
     for (;;) {
