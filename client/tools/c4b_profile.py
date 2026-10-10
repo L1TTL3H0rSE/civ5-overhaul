@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sqlite3
+from contextlib import closing
 
 from asset_inventory import Corpus, GAME, MODS, parse_xml
 from m1_profile import DATA, destination
@@ -110,9 +112,34 @@ def freeze():
     profile['core'] = dict(bundle=str(core), database=identity(core / 'modded.db'),
                            localization=identity(core / 'localization.db'),
                            save=identity(core / source['inputs'][0]['name']), registry=str(core / 'probe-mods.json'))
+    profile['core']['bundle_files'] = {p.name: identity(p) for p in core.iterdir()
+                                      if p.is_file() and p.suffix in ('.dll', '.lib', '.manifest')}
     state = profile['provider_state']
     state['cold_frontend'] = False
+    state.pop('scratch_deal', None)
+    state['dlc_state_initialized'] = False
     state['active_mods'] = [dict(id=m['id'], version=m['version']) for m in mods]
+    # Session selection comes from the owner's nine-mod mandate, never from Enabled.
+    source_db = MODS.parent / 'cache/Civ5ModsDatabase.db'
+    db_bytes = corpus.read(source_db)
+    input_db, session_db = core / 'mods-input.db', core / 'session-mods.db'
+    if not input_db.exists():
+        input_db.write_bytes(db_bytes)
+    assert input_db.read_bytes() == db_bytes, 'persisted Mods DATA drift'
+    if not session_db.exists():
+        session_db.write_bytes(db_bytes)
+        with closing(sqlite3.connect(session_db)) as db, db:
+            db.execute('UPDATE Mods SET Activated=0')
+            for mod in mods:
+                changed = db.execute('UPDATE Mods SET Activated=1 WHERE lower(ModID)=? AND Version=?',
+                                     (mod['id'], str(mod['version']))).rowcount
+                assert changed == 1, 'declared mod/version absent from private session registry'
+    with closing(sqlite3.connect(session_db.as_uri() + '?mode=ro&immutable=1', uri=True)) as db:
+        activated = {(r[0].lower(), int(r[1])) for r in db.execute('SELECT ModID,Version FROM Mods WHERE Activated=1')}
+        assert activated == {(m['id'], m['version']) for m in mods}
+    state['mods_database'] = str(session_db)
+    profile['m2_mod_registry'] = dict(persisted_input=identity(input_db), session=identity(session_db),
+        basis='private session initialized from explicit owner-selected ID/version pairs; Enabled is not consulted')
     # EXE metadata uses the same gameplay/text input copies as the core.
     for field, name in [('database', 'modded.db'), ('localization', 'localization.db')]:
         info = identity(core / name)
