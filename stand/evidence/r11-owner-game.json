@@ -3579,7 +3579,7 @@
   },
   "tests": {
     "load_verdict": "PASS; missing stage, nonzero exit and unsupported journal cannot pass",
-    "patch_order": "PASS: 15 x64, 9 x86 apply checks; no x86 execution"
+    "patch_order": "PASS: unchanged 15 x64 prefix + R11 defect patch; 10 x86 source apply checks, no x86 execution"
   },
   "constraints": {
     "downloads": [],
@@ -4040,6 +4040,56 @@
       "registry": "stand/scenarios/r11_owner_mods.json",
       "registry_sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577",
       "tests": "19 parser/measurement/client tests PASS; native T146->T147 PASS"
+    },
+    {
+      "id": "R11-06",
+      "category": 3,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-e",
+      "after": "stand/runs/r11-t139-f",
+      "call": "Localization::String::toUTF8.argument",
+      "argument": "4_Num",
+      "cause": "CvUnit::trade supplied 3 values for the 4-argument Great Diplomat notification.",
+      "consumer": "Any observer of the native diplomatic mission notification, including this T149 AI mission.",
+      "patch": "host/vp_great_diplomat_notification.patch",
+      "vp_commit": "f9a1bb5",
+      "measurement": {
+        "turn": 149,
+        "influence": 115,
+        "city_state": "Genoa",
+        "resting_point_change": 0,
+        "native_database_resting_point_change": 0,
+        "resolved_trace": [
+          {
+            "event": "call",
+            "symbol": "Localization::String::toUTF8.composed",
+            "args": [
+              "Your {1_UnitType} increased your [ICON_INFLUENCE] Influence in {3_CivShortDesc} by [COLOR_POSITIVE_TEXT]{2_Num}[ENDCOLOR], and reduced the Influence of all Major Civilizations known to the City-State by the same amount! Your minimum [ICON_INFLUENCE] Influence with the City-State has also increased by [COLOR_POSITIVE_TEXT]{4_Num}[ENDCOLOR]!",
+              "Your Great Diplomat increased your [ICON_INFLUENCE] Influence in Genoa by [COLOR_POSITIVE_TEXT]115[ENDCOLOR], and reduced the Influence of all Major Civilizations known to the City-State by the same amount! Your minimum [ICON_INFLUENCE] Influence with the City-State has also increased by [COLOR_POSITIVE_TEXT]0[ENDCOLOR]!"
+            ]
+          }
+        ],
+        "pre_defect_nine_paths_equal": [
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "completed_turn": 152
+      },
+      "effect": "Notification gets the existing resting-point delta; no gameplay or localization fallback change.",
+      "checks": [
+        "Full x64 173-TU build PASS",
+        "Native guarded T139->T152 and clean v2 save PASS",
+        "Original 15 x64 patches then R11 patch all apply; x86 source-only 10 apply PASS"
+      ]
     }
   ]
 }
