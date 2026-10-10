@@ -1,3 +1,89 @@
+# C3 — PARTIAL: own x64 client runs; unchanged main-menu startup blocked (10 October 2026)
+
+The client stack is **C++ / Win32 / D3D11 on the existing AMD64 host toolchain**.
+Offline compile/link, hardware feature-level 11.0 device, system D3DCompile,
+3840×2160 client pixels and scale-2 projection all run successfully. This is our
+independent process; no original executable/library or gamecore was loaded.
+[Build/run/test instructions](../client/README.md), [decision](../client/DECISION-stack.md),
+[full evidence](../stand/evidence/c3-m1-spike.json).
+
+**M1 is not achieved.** `client/out/m1.png` shows the real installed industrial
+background and a red diagnostic band drawn with the owner's bitmap pages. It
+has **no menu buttons and no Civ5 logo**. MainMenu stays hidden: unchanged
+MainMenu.lua fails at `UI.GetVersionInfo`; the FrontEnd shown handler fails at
+`UI.CheckForCommandLineInvitation`. The supplied specs do not define these
+providers/defaults. They raise errors, rather than fabricate successful values.
+The native M1 command exits **2** and preserves the tree, source hashes, Lua/API
+trace and missing list. PNG CRC/dimensions/decompression pass; the saved image
+was visually inspected. Reference capture/comparison: **NOT RUN** (later Astra).
+
+All **45 eager contexts** are attempted, with **95 paired/include chunks**;
+**30 chunks complete**, 65 fail and remain recorded. There are **575 diagnostic
+entries / 27 distinct API or control labels**; counts are observations at these
+failure frontiers, not a complete dependency inventory. The absent-gamecore
+Game/Players/Map tables reject access; none was reached past the earlier
+blockers, so M3 call coverage is **NOT RUN**. Missing providers include the EUI
+MapModData bridge, Modding/content/Steam services and P1 control behavior. The
+requested Instance factory still lacks its C2-INSTANCE ownership/lookup contract.
+
+Behavior vectors: **189 PASS / 1 FAIL**, all 190 attempted. The executable is
+passed inputs only, and Python compares retained expectations. Include-order
+fixtures execute instrumented chunks in memory through the same Lua include
+path; they do not claim successful full game-script startup. The failing
+`C2-TIME.promotions-expired` cannot reach the unchanged promotion function after
+the provider failure; FAIL is not converted to SKIP/PASS.
+
+| Family | PASS | FAIL |
+|---|---:|---:|
+| C2-DEFAULTS | 14 | 0 |
+| C2-ENV | 4 | 0 |
+| C2-EVENT | 7 | 0 |
+| C2-INPUT | 10 | 0 |
+| C2-LAYOUT | 18 | 0 |
+| C2-LIFETIME | 6 | 0 |
+| C2-LOAD | 12 | 0 |
+| C2-LOCALE | 18 | 0 |
+| C2-POPUP | 12 | 0 |
+| C2-SCALE | 16 | 0 |
+| C2-STACK | 14 | 0 |
+| C2-STYLE | 17 | 0 |
+| C2-TEXT | 25 | 0 |
+| C2-TEXTURE | 11 | 0 |
+| C2-TIME | 5 | 1 |
+
+C1 native loader results: **147 FPK package identities, 441 extracted ranges,
+117 DDS headers, 12 ggxml metric/style inputs and 11 logical tile digests PASS**
+(728 checks). Pixel decoding executes for **104/117 DDS samples**; **13 are
+UNSUPPORTED**, with numeric float/FIC or unknown-mask interpretations retained
+as limits. The tile hash check uses C1's zero-transparent measurement convention;
+actual rendering samples tile zero per C2. No header/digest result is a rendered
+pixel-conformance claim. Native synthetic checks PASS; 36 Python tests PASS;
+C2 schema/reference validation and its 14 rejection cases PASS separately.
+
+The VFS uses named C2 conditional sources, never C1 rank as native winner proof.
+It verifies source hashes, records the include list and refuses unresolved
+choices. Native mount order, blend/gamma/layer composition, sampling edges,
+full markup/word wrapping, focus and reentrant lifecycle remain measurement
+limits. Animation is the brief's static final-state M1 approximation. QPC
+seconds drive our updates; original cadence/units are unverified.
+
+Build SHA256: `5d9ac16f88f5db00dc6fd3f8adba09fed49d1ffcc756948907f3c2509433bae7`.
+Our-host Lua SHA256: `7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`.
+Screenshot SHA256: `d354d7855ba81eafaddfd6c873a134c52700f41093374cba071d5224f5065a9b`.
+Implementation commit: `b1683a952bfa928b33a27c0bca0b023516955331`; the documentation commit
+only adds this report, README, handoff and evidence. Exact inputs/commands/hashes
+and all per-vector results are in the evidence JSON; outputs stay ignored.
+
+**14a COMPLIED:** no analyst artifacts, no Firaxis DLL/EXE opening, inspection or
+disassembly, no `.env` read, game/engine launch, installed-data modification,
+fixture/pin/reference/VP/main/other-worktree change, download, push or merge.
+Game data was read only by our loaders; the only outside-worktree write is the
+explicitly requested owner C3 status file. Local `codex/C3` commits only.
+Ponytail self-review, not independent acceptance. Further M1 execution requires
+public provider/Instance/bridge contracts; the question has been sent to the owner.
+
+---
+
 # CL1 — PARTIAL: client session measured; x64 continuation blocked (2026-10-10)
 
 CL1 analyzes the completed CL0 Europe Giant / Rome / 20-major session and runs only
