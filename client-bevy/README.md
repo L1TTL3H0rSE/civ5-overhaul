@@ -12,7 +12,17 @@ jobs. Every build first requires 8192 MiB of free system commit; otherwise it
 waits at 60-second intervals for at most 90 minutes. It never kills processes.
 Use `--label warm` for a repeat. Build logs, command/environment/source hashes,
 timings, memory samples, executable size and SHA256 are in `out/build.json`.
-The bootstrap build is recorded separately from the final comparison builds.
+The bootstrap and failed diagnostic builds are recorded separately from the
+final comparison builds. Cold means an empty target directory with the already
+downloaded registry; warm means an unchanged no-op release build. Gate waiting
+is recorded separately from command wall time.
+
+The GNU target uses the toolchain's bundled **rust-lld**. The default GNU linker
+produced an unresolved GetModuleHandleA import and a pre-main access violation
+in this dependency graph; the lld-linked executable was actually run. RUSTFLAGS
+remains exactly the runtime README value. The resource build uses existing LLVM
+tools and an application-local VC90 CRT manifest for our Lua DLL. No shared
+toolchain files or global environment settings are changed.
 
 Feature rationale (default features disabled):
 
@@ -48,4 +58,36 @@ private bytes. Samples currently include all visible compiler/linker PIDs, so
 concurrent builds are a stated attribution limit. Registry download bytes mean
 compressed .crate payload bytes; index disk bytes are separate, not wire bytes.
 Every archive URL/SHA256 is written to the requested owner status and ignored
-`out/downloads.json`. No Rust component download has been needed.
+`out/downloads.json`. The optional Rustfmt 1.99.0 component was downloaded from
+static.rust-lang.org into ignored `out/components`, verified against the official
+manifest and recorded in the owner status before extraction/use. It is not a
+build dependency; `out/components.json` preserves its provenance.
+
+## Run from repository root
+
+```powershell
+$exe = 'client-bevy/target/release/civ5-client-bevy.exe'
+& $exe --self-test
+python client/tools/run_vectors.py --exe $exe
+& $exe --install "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V" --mods "C:/Users/Maks/Documents/My Games/Sid Meier's Civilization 5/MODS" --loader-tests
+& $exe --install "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V" --mods "C:/Users/Maks/Documents/My Games/Sid Meier's Civilization 5/MODS" --m1 --screenshot client-bevy/out/m1.png --dump-tree client-bevy/out/m1-tree.json
+```
+
+`--vectors <json>` accepts the same input-only protocol as C3. Expectations stay
+in Python. All 190 are attempted; a blocked promotion function remains FAIL.
+No original Lua/XML bytes are patched. The VFS loads installed data read-only
+using the same conditional C1/C2 winners and traces source hashes. P1 controls,
+Instance ownership and unresolved providers remain explicit failures.
+
+The screenshot run collects 300 intervals after 30 render warmup frames,
+captures the real window, exports tree/Lua/missing/asset/profile JSON and exits
+2 when contracts are missing. A static background with diagnostic text does
+not satisfy full M1. MainMenu remains hidden at UI.GetVersionInfo and
+UI.CheckForCommandLineInvitation. Animation nodes use C3's authorized static
+final state. No gamecore DLL is loaded; Game/Players/Map use the absent-gamecore
+contract. Bevy uploads our DDS pixels and renders custom Material2d quads with
+an embedded C2 sampling/clipping shader and ggxml glyph layers.
+
+Default backend selection is recorded from RenderAdapterInfo, not assumed.
+The owner profile is 3840×2160 physical / 1920×1080 logical / scale 2. Window
+input is forwarded to our tree; capture mode sends no hover/click stimulus.
