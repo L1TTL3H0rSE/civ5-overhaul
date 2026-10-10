@@ -1,0 +1,850 @@
+{
+  "schema": "C4b-M2-preflight-1",
+  "status": "BLOCKED",
+  "recorded_utc": "2026-10-10T21:13:33.168424+00:00",
+  "branch": "codex/C4b",
+  "base_commit": "88ec9418a14108c1ca454f18e0c5569ff6b31401",
+  "stop_condition": "Owner: r1_lua.dll must be the SAME file the client links; verify hash, stop and report if they differ.",
+  "gate": {
+    "status": "FAIL",
+    "kind": "default build-input DLL identity",
+    "client_executable_present": false,
+    "client_built": false,
+    "core_loaded": false,
+    "lua_dll_equal": false,
+    "lua_import_library_equal": true,
+    "limitation": "Not a runtime ABI test. No deployment override was selected after the explicit stop gate."
+  },
+  "binaries": {
+    "client_default_lua_dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444"
+    },
+    "client_default_lua_import": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib",
+      "bytes": 24188,
+      "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+    },
+    "cl2_lua_dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00"
+    },
+    "cl2_lua_import": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\r1_lua.lib",
+      "bytes": 24188,
+      "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+    },
+    "cl2_core": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\civ5core64.dll",
+      "bytes": 332288,
+      "sha256": "476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd"
+    },
+    "cl2_gamecore": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl2\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+      "bytes": 17271808,
+      "sha256": "9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f"
+    }
+  },
+  "build_configuration": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4b\\client\\build.py",
+    "bytes": 5170,
+    "sha256": "77cfab51701a741ee9d93e8ebbe1d839d5e821e5d561731c447f85431326ffad"
+  },
+  "slices": [
+    {
+      "slice": 1,
+      "status": "PARTIAL",
+      "detail": "Contract and input preflight only; no frozen profile or creation manifest"
+    },
+    {
+      "slice": 2,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 3,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 4,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 5,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 6,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 7,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    },
+    {
+      "slice": 8,
+      "status": "NOT RUN",
+      "detail": "Stopped before deployment/build/core load"
+    }
+  ],
+  "results": {
+    "execution": "NOT RUN",
+    "repeatability": "NOT RUN",
+    "conformance": "NOT VERIFIED",
+    "coverage": "No runtime calls reached; source review only"
+  },
+  "contexts": {
+    "complete": 0,
+    "attempted": 0,
+    "declared_envelope": 183,
+    "ledger": [],
+    "native_visibility": "UNKNOWN"
+  },
+  "core_load": {
+    "status": "NOT RUN",
+    "seconds": null,
+    "memory": null
+  },
+  "events": {
+    "status": "NOT RUN",
+    "emissions": [],
+    "deliveries": []
+  },
+  "visible_controls": [],
+  "draw_ownership_manifest": null,
+  "frames": [],
+  "frame_stability": "NOT RUN",
+  "preview": null,
+  "m1": {
+    "families": [
+      {
+        "family": "C2-AUDIO-menu",
+        "count": 9,
+        "sha256": "ac2ff8f2cbeec5d7a5c664e080deb511c638d6eab2cefa19c7144dfe76be12a3"
+      },
+      {
+        "family": "C2-DB",
+        "count": 19,
+        "sha256": "f03306adcec05dbeb41fe3e2367a9b0990da25b30e8f15b002ea140bf6f454b8"
+      },
+      {
+        "family": "C2-DEFAULTS",
+        "count": 14,
+        "sha256": "dd333212b24e69caedb408e8dd792192468adc02f3bb96ca1587383dcd3be466"
+      },
+      {
+        "family": "C2-EDIT",
+        "count": 23,
+        "sha256": "b3961a009dc626da1505d1dce43fa2aee355b8d73ed1a5beb04c0561b08b9e9b"
+      },
+      {
+        "family": "C2-ENV",
+        "count": 34,
+        "sha256": "63e72602f3741e93131677fbcbbca969c6f955d44ba0601aac88848cf91bb02c"
+      },
+      {
+        "family": "C2-EVENT",
+        "count": 14,
+        "sha256": "e857706a13e516517bc17ff4a5fa02a31303d322a5c4e7aee46734c194bd74b6"
+      },
+      {
+        "family": "C2-GAME-menu",
+        "count": 32,
+        "sha256": "abf21278b25f3ad2ab921023870ceda459ebf3e9761d86d10dca0741910988d9"
+      },
+      {
+        "family": "C2-GAMECORE-exposure",
+        "count": 12,
+        "sha256": "166194095fcc69fc1aa35c47cf0a13e47d2dc80e344ef9651d6a859989b012b7"
+      },
+      {
+        "family": "C2-INPUT",
+        "count": 10,
+        "sha256": "80011755befcceac5761dc19b149b123535d072b5134bd36a1ebf63f8d749892"
+      },
+      {
+        "family": "C2-INSTANCE",
+        "count": 24,
+        "sha256": "506c5a9561b3d3d9599717691a34df625aae37f83a7ffc82a6d6d159f09b9199"
+      },
+      {
+        "family": "C2-LAYOUT",
+        "count": 91,
+        "sha256": "9b910ad1c3e267a717bd5776136a61e3537da45fcc25df91d0a92b62bc1fce09"
+      },
+      {
+        "family": "C2-LIFETIME",
+        "count": 6,
+        "sha256": "e86aeacdf717f9f8361a3a3b0a3c2e41b94d25d459855e74228f132613621553"
+      },
+      {
+        "family": "C2-LOAD",
+        "count": 44,
+        "sha256": "2e15930533e88b1f329bddfefa3ed54e563ab20ff5423ff74931db74e94d674f"
+      },
+      {
+        "family": "C2-LOCALE",
+        "count": 50,
+        "sha256": "7f08457abaa3f63763b01b8d612d28dde64b73eedafba9fcdbed3f6549846461"
+      },
+      {
+        "family": "C2-MOD-menu",
+        "count": 28,
+        "sha256": "cf15e997144bd2584319c050c62b45ed08424672eb674f4dc7082a593fd97c41"
+      },
+      {
+        "family": "C2-NET-menu",
+        "count": 7,
+        "sha256": "7b933360bd80ec02c9bd1f0b090f21c82ade71fb15c5bafb7de99b3b638354ea"
+      },
+      {
+        "family": "C2-OPTIONS-menu",
+        "count": 17,
+        "sha256": "7f3c3ab0fa8bf78b55e9f1e104dc7cccbeb4d8e0dcd230e251698d5df2a241ed"
+      },
+      {
+        "family": "C2-POPUP",
+        "count": 12,
+        "sha256": "deda0102da56cb9fa0a9fef37bb168f1494f1d6ec099c45ebb20c798e208104d"
+      },
+      {
+        "family": "C2-PREGAME-menu",
+        "count": 18,
+        "sha256": "8f00b6baf6fb93842eb8b8f0f3a31cbe7b9affd8cfb32f879406710ad06fb6ac"
+      },
+      {
+        "family": "C2-SCALE",
+        "count": 38,
+        "sha256": "d9d8d6babb2872e130bbccf60d50d82460b0f069d27711024b7be07235ca9d08"
+      },
+      {
+        "family": "C2-SCROLL",
+        "count": 15,
+        "sha256": "7f8e558ef6fa3a5b0aca0dc5fbfa1bcd74df38954848a9576d1098145509e874"
+      },
+      {
+        "family": "C2-STACK",
+        "count": 14,
+        "sha256": "19a82bbba8b6cf92f1dce39eb80091a2e1b43f06743a21524be9b8a8b9e1eca5"
+      },
+      {
+        "family": "C2-STYLE",
+        "count": 27,
+        "sha256": "68077d7e601a5e3dc1c3c631b9f011849f156b455a94834120eaf27a41c013a1"
+      },
+      {
+        "family": "C2-TEXT",
+        "count": 84,
+        "sha256": "82215943b6dd63101a88b21a7869ced27df20724b10f56e9b29850486e0bda1e"
+      },
+      {
+        "family": "C2-TEXTURE",
+        "count": 43,
+        "sha256": "7955a5adadb542c4c6aed709da2a8c58e6974b5a6e4de8cbf29a63a1d601bd20"
+      },
+      {
+        "family": "C2-TIME",
+        "count": 6,
+        "sha256": "bb8fd593cb9feb0b66d21cd4b97be3f56a73d1d3ca37f745d5ee6e5b94d597ea"
+      },
+      {
+        "family": "C2-TOOLTIP",
+        "count": 16,
+        "sha256": "902b27f48405c8589ca6eae95df7a4823bd9ce411e89ac71d7d0366531e147c8"
+      }
+    ],
+    "total": 707,
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_RUN": 707,
+    "execution": "NOT RUN",
+    "source_unchanged": true,
+    "frame_regression": "NOT RUN",
+    "expected_frame_sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+  },
+  "c4": {
+    "families": [
+      {
+        "family": "C4-CORE",
+        "count": 6,
+        "sha256": "064fcbc955e2d2226fd57a79e3919cc0bb82965ae7ed5761f200f556b7e06667"
+      },
+      {
+        "family": "C4-EVENT",
+        "count": 13,
+        "sha256": "07ecd5ecc164288bb39ef2328479bedd4a819725738058eea2466548b6e3b405"
+      },
+      {
+        "family": "C4-LOAD",
+        "count": 8,
+        "sha256": "0ae625b435a64850c1fe4a72378461145729b587b382a3af3c65cbcf5f60bea5"
+      },
+      {
+        "family": "C4-MINIMAP",
+        "count": 8,
+        "sha256": "83fccf74686e50804e1d127e89318d77082b4c661a514640871c4f5b548aff06"
+      },
+      {
+        "family": "C4-PROGRESS",
+        "count": 23,
+        "sha256": "28600d0c86b478e62436d036a0e6680b398afaa20c18bba586e4dc72eee2a291"
+      },
+      {
+        "family": "C4-STATE",
+        "count": 16,
+        "sha256": "49d5b1c4c842453cd4427e2d33c3daf3ecc849701d81c3d80aef6ce2e64dfc75"
+      },
+      {
+        "family": "C4-TEXTBUTTON",
+        "count": 10,
+        "sha256": "092adfdf0d538cab1854e3b4923bd252660c4f108f896a480959296fa45f3cbb"
+      }
+    ],
+    "total": 84,
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_RUN": 84,
+    "execution": "NOT RUN"
+  },
+  "memory_gate": {
+    "gated_operations": 0,
+    "samples": 0,
+    "waits": 0,
+    "wait_seconds": 0,
+    "log": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4b\\client\\out\\m2-memory-gates.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "admission": "NOT RUN"
+  },
+  "next_frontier": "Explicitly deploy/link the CL2 Lua pair, recheck hashes, gated build + M1 vectors/self-test/P2 before any core load.",
+  "questions": "client/spec/c4b-open-questions.md",
+  "role_boundary": {
+    "complied": true,
+    "analysis_artifacts_read": false,
+    "firaxis_binaries_inspected": false,
+    "original_game_launched": false,
+    "x86_engine": false,
+    "computer_use": false,
+    "env_read": false,
+    "downloads": false,
+    "host_implementation_changed": false,
+    "other_worktree_changed": false,
+    "exception": "Only explicitly requested main-worktree C4b impl-status.md report is written."
+  },
+  "protected_source_identities": [
+    {
+      "path": "client/build.py",
+      "git_blob": "f9e045c0751afe85cd9b2118c3a3c16aa98aff61",
+      "sha256": "77cfab51701a741ee9d93e8ebbe1d839d5e821e5d561731c447f85431326ffad"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-AUDIO-menu.json",
+      "git_blob": "582eddb6d7f207c043c7018c3fba4f89ef5e90df",
+      "sha256": "ac2ff8f2cbeec5d7a5c664e080deb511c638d6eab2cefa19c7144dfe76be12a3"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-DB.json",
+      "git_blob": "72f846c2c86e6aee1cb0929d508fa4f30fb556c1",
+      "sha256": "f03306adcec05dbeb41fe3e2367a9b0990da25b30e8f15b002ea140bf6f454b8"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-DEFAULTS.json",
+      "git_blob": "a8525e42ad83f68b0b2ad63e2cd53414a6699727",
+      "sha256": "dd333212b24e69caedb408e8dd792192468adc02f3bb96ca1587383dcd3be466"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-EDIT.json",
+      "git_blob": "0e8ce22c75461da4bda0143532f729be765f4270",
+      "sha256": "b3961a009dc626da1505d1dce43fa2aee355b8d73ed1a5beb04c0561b08b9e9b"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-ENV.json",
+      "git_blob": "8f0ee2b6412e986425deedb5573fa5df9b1b4b18",
+      "sha256": "63e72602f3741e93131677fbcbbca969c6f955d44ba0601aac88848cf91bb02c"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-EVENT.json",
+      "git_blob": "a161ded492502648584e430feb8477b1ebac9e4a",
+      "sha256": "e857706a13e516517bc17ff4a5fa02a31303d322a5c4e7aee46734c194bd74b6"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-GAME-menu.json",
+      "git_blob": "fee250a6d54b28db3c1ee668823073d1dbdb1658",
+      "sha256": "abf21278b25f3ad2ab921023870ceda459ebf3e9761d86d10dca0741910988d9"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-GAMECORE-exposure.json",
+      "git_blob": "c25210c7e016d6586ffb308ff94d4c24ef885b9f",
+      "sha256": "166194095fcc69fc1aa35c47cf0a13e47d2dc80e344ef9651d6a859989b012b7"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-INPUT.json",
+      "git_blob": "4443c360718252be9ea544fef6eda62c597d181e",
+      "sha256": "80011755befcceac5761dc19b149b123535d072b5134bd36a1ebf63f8d749892"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-INSTANCE.json",
+      "git_blob": "5e64ee09064ebeac36468b504eb713afe9135eaa",
+      "sha256": "506c5a9561b3d3d9599717691a34df625aae37f83a7ffc82a6d6d159f09b9199"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LAYOUT.json",
+      "git_blob": "1cb9cd0c1294c40311486ac964e2111b182a06bb",
+      "sha256": "9b910ad1c3e267a717bd5776136a61e3537da45fcc25df91d0a92b62bc1fce09"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LIFETIME.json",
+      "git_blob": "140203237e9a29d7785b1f40cb25e773ddc25ebd",
+      "sha256": "e86aeacdf717f9f8361a3a3b0a3c2e41b94d25d459855e74228f132613621553"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LOAD.json",
+      "git_blob": "4dac764e62497e1223da75f40231e8e263440bfa",
+      "sha256": "2e15930533e88b1f329bddfefa3ed54e563ab20ff5423ff74931db74e94d674f"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LOCALE.json",
+      "git_blob": "5122af80df12b9bac4b49c12d76ccc8465530087",
+      "sha256": "7f08457abaa3f63763b01b8d612d28dde64b73eedafba9fcdbed3f6549846461"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-MOD-menu.json",
+      "git_blob": "e4175d42d2a184e06d0915f4db8997d5e5417fe5",
+      "sha256": "cf15e997144bd2584319c050c62b45ed08424672eb674f4dc7082a593fd97c41"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-NET-menu.json",
+      "git_blob": "30e47d980d7431f5e236bad65ee2866196386a1b",
+      "sha256": "7b933360bd80ec02c9bd1f0b090f21c82ade71fb15c5bafb7de99b3b638354ea"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-OPTIONS-menu.json",
+      "git_blob": "d51af2c64e6829ebe9e984b19f7857904a0ef0b2",
+      "sha256": "7f3c3ab0fa8bf78b55e9f1e104dc7cccbeb4d8e0dcd230e251698d5df2a241ed"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-POPUP.json",
+      "git_blob": "04ed4ee6d850724a577be0691a2a1cc95742a8a1",
+      "sha256": "deda0102da56cb9fa0a9fef37bb168f1494f1d6ec099c45ebb20c798e208104d"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-PREGAME-menu.json",
+      "git_blob": "10e12c491b301cc9f4f601b772cd1d92f812a1fe",
+      "sha256": "8f00b6baf6fb93842eb8b8f0f3a31cbe7b9affd8cfb32f879406710ad06fb6ac"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-SCALE.json",
+      "git_blob": "afabea82ea14e7bf2b934cdce9a7b94b256c57e0",
+      "sha256": "d9d8d6babb2872e130bbccf60d50d82460b0f069d27711024b7be07235ca9d08"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-SCROLL.json",
+      "git_blob": "94ab83935d50d26500d0179c2d585e7dec7d3496",
+      "sha256": "7f8e558ef6fa3a5b0aca0dc5fbfa1bcd74df38954848a9576d1098145509e874"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-STACK.json",
+      "git_blob": "13544040a9375a36957d6b5e49e49b190ffda109",
+      "sha256": "19a82bbba8b6cf92f1dce39eb80091a2e1b43f06743a21524be9b8a8b9e1eca5"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-STYLE.json",
+      "git_blob": "96c77fd66f10834f2bc4a70b8cc3d5314009dfbf",
+      "sha256": "68077d7e601a5e3dc1c3c631b9f011849f156b455a94834120eaf27a41c013a1"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TEXT.json",
+      "git_blob": "423783762daf1f213c9be1cbe3e2d5965f5a35e3",
+      "sha256": "82215943b6dd63101a88b21a7869ced27df20724b10f56e9b29850486e0bda1e"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TEXTURE.json",
+      "git_blob": "612d701bf2d1ef57085c3424e2cdf0f906b2c9b8",
+      "sha256": "7955a5adadb542c4c6aed709da2a8c58e6974b5a6e4de8cbf29a63a1d601bd20"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TIME.json",
+      "git_blob": "5fae3be2e05187fba6bb798ab3256db9f7e12b50",
+      "sha256": "bb8fd593cb9feb0b66d21cd4b97be3f56a73d1d3ca37f745d5ee6e5b94d597ea"
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TOOLTIP.json",
+      "git_blob": "466653860e1ded3379ef122154bed1798605c2f8",
+      "sha256": "902b27f48405c8589ca6eae95df7a4823bd9ce411e89ac71d7d0366531e147c8"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-CORE.json",
+      "git_blob": "bfe78d001ceb4d48cadfa8a7bb679cbccd0e2334",
+      "sha256": "064fcbc955e2d2226fd57a79e3919cc0bb82965ae7ed5761f200f556b7e06667"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-EVENT.json",
+      "git_blob": "77d75185cbced8f7293363c8c0b8991df40d3f7b",
+      "sha256": "07ecd5ecc164288bb39ef2328479bedd4a819725738058eea2466548b6e3b405"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-LOAD.json",
+      "git_blob": "f4b0d7d896af32bad3b093b409ad7f98603e258f",
+      "sha256": "0ae625b435a64850c1fe4a72378461145729b587b382a3af3c65cbcf5f60bea5"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-MINIMAP.json",
+      "git_blob": "09a63c64a1a06fb4783c6c7e747de6b48eb7ffd9",
+      "sha256": "83fccf74686e50804e1d127e89318d77082b4c661a514640871c4f5b548aff06"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-PROGRESS.json",
+      "git_blob": "e986ce5f428c07a1a758b3aa38ab89350e74a712",
+      "sha256": "28600d0c86b478e62436d036a0e6680b398afaa20c18bba586e4dc72eee2a291"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-STATE.json",
+      "git_blob": "3abfd759e6a9785c54277f3f8dcaaa99917a1a1f",
+      "sha256": "49d5b1c4c842453cd4427e2d33c3daf3ecc849701d81c3d80aef6ce2e64dfc75"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-TEXTBUTTON.json",
+      "git_blob": "77e5f915d9cf90f7b6cf013b8fb4e450e9d82433",
+      "sha256": "092adfdf0d538cab1854e3b4923bd252660c4f108f896a480959296fa45f3cbb"
+    },
+    {
+      "path": "client/src/assets.cpp",
+      "git_blob": "179e882ebc8ef70d582888d0a3a0f6cfb4aec026",
+      "sha256": "236bc7a79b507f04250d8b7285e3164d1898cc843ac5096fb34229b5c6db9385"
+    },
+    {
+      "path": "client/src/assets.h",
+      "git_blob": "070f32e59936624fd90b0f0970c13bebdcb0597f",
+      "sha256": "46cbc408ca59248e7077070832036c7fa0b53cf03520df695e14611b741ecfae"
+    },
+    {
+      "path": "client/src/audio_menu.cpp",
+      "git_blob": "b4b46810e4a6727108008110c8fed2be5419d3c5",
+      "sha256": "ab8588e5fc0a5a1cb805a035da9f5ea5e023fdeaae3450fad08142237b545ae2"
+    },
+    {
+      "path": "client/src/common.cpp",
+      "git_blob": "a4796668d713aa873ea8603d28203f66e6c099f7",
+      "sha256": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b"
+    },
+    {
+      "path": "client/src/common.h",
+      "git_blob": "cb1639de51d577066bdfc1d9bd730bbfb768b1b8",
+      "sha256": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5"
+    },
+    {
+      "path": "client/src/composite.cpp",
+      "git_blob": "fdce0aa08927afac0d7314182d58345ac74728d5",
+      "sha256": "fe58d3aefaf7f1cfa5b0ac8500792e3b69e295ba8998ca6072637f6ae2cd7f91"
+    },
+    {
+      "path": "client/src/database.cpp",
+      "git_blob": "f5c6050a01eb33e15520aba3fb6450e00826d184",
+      "sha256": "00d1599144577bfccfe717c7469492806286962ab43975d0311954f9f11e168b"
+    },
+    {
+      "path": "client/src/database.h",
+      "git_blob": "d057a7ad34f218e51509e2e4117ad3637e09c079",
+      "sha256": "4fa60e743619c222b3b4d575e733f88f0e7dd518fd33be6e7a9c965f5a929a05"
+    },
+    {
+      "path": "client/src/environment.cpp",
+      "git_blob": "919536fc0b58741973ae11232692af46ddccfd2e",
+      "sha256": "e58198e4399a66b115ac52044097cbeb14d9e3b9c5230584b17e558db66cd5a3"
+    },
+    {
+      "path": "client/src/loader_tests.cpp",
+      "git_blob": "6edbf21624b3926ae8f6e54f4fc03915b3d6a4dc",
+      "sha256": "b69ce166de8772f20879322d96372c4bbb4124a4571a5ad40c94722adb826e05"
+    },
+    {
+      "path": "client/src/locale.cpp",
+      "git_blob": "9806c0315abdb0e1b3eb420912da1a2acb21af70",
+      "sha256": "0fca3bc748ffbabc8ae817aff2711868e523d2d25fdb88e8e8b5e03332c8f460"
+    },
+    {
+      "path": "client/src/locale_menu.cpp",
+      "git_blob": "b19855d5ea99c406fe7d2a68e4fe7a69dc4215a9",
+      "sha256": "9124b12052e5746608bdd2fa78f8e3b887ce710a41f9cbc190d6e0d68d02850a"
+    },
+    {
+      "path": "client/src/lua_database.cpp",
+      "git_blob": "b4869b648389995fed7c8fc93f569657cccee23e",
+      "sha256": "56ed4fa4c85c909ee962a579cf9ca836df55fd7f052a0c3dfdf591f901a612fd"
+    },
+    {
+      "path": "client/src/lua_host.cpp",
+      "git_blob": "28e7e1abddd641168c0618a709d2aeb07bfda71c",
+      "sha256": "a7bcf1fdead0525d3436b1bf100fe034398c8d70cd9dded3c923ffe9ad0b46d4"
+    },
+    {
+      "path": "client/src/lua_host.h",
+      "git_blob": "3999d340970bc8068dfb790b7e6f647aa78498a8",
+      "sha256": "a29bea344220b6d491c3a11f339d9978f541e6e837b35b84599783862993a94f"
+    },
+    {
+      "path": "client/src/main.cpp",
+      "git_blob": "75a191167a0ff210bdcf1c0b7ca0cb39c2531428",
+      "sha256": "8aa8eda6b67d0e8cd27677f3f51b0b6f0cb7da4e67b31dfccfe7287dc7b36f6b"
+    },
+    {
+      "path": "client/src/map_preview.cpp",
+      "git_blob": "0f2b366b92c36b0f6cb03d8c0768aa80e9d59a95",
+      "sha256": "3a1715bd437076e0e5c833517b6ae8bb1a1ba568e90db055f305777fb1e76180"
+    },
+    {
+      "path": "client/src/menu.cpp",
+      "git_blob": "afe521d43f2fcdbceb461cfb9f5afe2aeefd65bd",
+      "sha256": "9c2446b6fcc78e6506a5c25c4e6e899a27eaf0c95e6cc5880398a70e121a677f"
+    },
+    {
+      "path": "client/src/mod_enable.cpp",
+      "git_blob": "c4a7cf517fb10e50ec6ee602312a498410617ab5",
+      "sha256": "11531dc7a985decc8e56a024235efc93b20ee775998af9de9c45e709249d0ec1"
+    },
+    {
+      "path": "client/src/options.cpp",
+      "git_blob": "e2c0dd1e836d1a2d76f328851a6d59680da9bf4b",
+      "sha256": "6a99a536b80456ca548585a150833739490300c10751e8da098b7aecd08e1842"
+    },
+    {
+      "path": "client/src/pregame.cpp",
+      "git_blob": "aff35a4b84a398cd8ff740b4d56250e7fb92a5e9",
+      "sha256": "e0c21baa3872375c920cd028efd9df16b5518ea5050c023505bebca770870b5b"
+    },
+    {
+      "path": "client/src/render.cpp",
+      "git_blob": "59362584a5dfd5a0c2e968bc748ebc88f89fb59e",
+      "sha256": "5119d170aa0e327802ecdf4bd1a432ecf6ddb08a7eb01d30f3bcf15ce947c02b"
+    },
+    {
+      "path": "client/src/render.h",
+      "git_blob": "87e4ca3e1959ac6d8bf06f269fc7aceafe1d6038",
+      "sha256": "e6317539d06f8338531ece04e11fb7e2f1ef21d01ba5b6ffee122fe32091b857"
+    },
+    {
+      "path": "client/src/tests.h",
+      "git_blob": "13614de8ba023d3a98dcc01acc7d7893dba68b67",
+      "sha256": "c2c168587f889dd22f42581754a9ba88e7cfebaf5e1b63f0c099fa3868b20114"
+    },
+    {
+      "path": "client/src/tooltip.cpp",
+      "git_blob": "0952e3178a972063ecf577c1a3a49640af016527",
+      "sha256": "1c934a02b521f3dcc068b8be9bf1a44ddf4d990724f1ff2b27639986c22f4fca"
+    },
+    {
+      "path": "client/src/ui.cpp",
+      "git_blob": "b48842def0075b0444a24038013a9b0eb70b94ca",
+      "sha256": "70e0976c4673d4f578f62a8a38129435c8b53ae43696e1430713eb10e143bc46"
+    },
+    {
+      "path": "client/src/ui.h",
+      "git_blob": "3c628a21170d8387ce2bd16528abc111b9ed8436",
+      "sha256": "3023dc5fbf208cde593c6e68ee6cd50d3b1180c88d0bde14da1c3fb787d44075"
+    },
+    {
+      "path": "client/src/vector_probe.h",
+      "git_blob": "0ed577f13ecbcd01a0046e9650f6e08b37073b2f",
+      "sha256": "ec5bba35e155a62342510dd90d2a04effaf7acea1243d2bbf7a1351be3e6a0d1"
+    },
+    {
+      "path": "client/src/vectors.cpp",
+      "git_blob": "024c934350a20cfeb3beb420dbec95766677d705",
+      "sha256": "2eb256fccc7b931eab9740d907bb2613beabbb432a210c3bc2c8dab60b67dcfb"
+    },
+    {
+      "path": "client/src/vectors_c2b.cpp",
+      "git_blob": "9ad3034347862fd757a3454fcaa4e9067a3a70ef",
+      "sha256": "c52bef983848905b0050d1437a7c14b13baa541b7d3a39dc89bbab4fe5d4243d"
+    },
+    {
+      "path": "client/src/vectors_c2c.cpp",
+      "git_blob": "7875c5e57ac28b3ddb39b4f4f7a872d70708c017",
+      "sha256": "db001fe8acf578a04232d55c39bc5cbfc4d66ed5b7e13473e119e50d3f569397"
+    },
+    {
+      "path": "client/src/vectors_c2d.cpp",
+      "git_blob": "dcf790ce65e41dd5263870628afb30b383d932d4",
+      "sha256": "41ece5c1d7cea4368e2ea9983b4e30f7081418ac01872851db2666e6a3a8269e"
+    },
+    {
+      "path": "client/src/vectors_c2e.cpp",
+      "git_blob": "c4968e49276574c8f1b25559c04d4af7e07e745b",
+      "sha256": "699b844d0626bc499e48df44f54e729f25cd8eb1806e2014ac44c1e56dbfaa58"
+    },
+    {
+      "path": "client/src/vectors_c2f.cpp",
+      "git_blob": "6cef7b7f39e3bbc3af397605d23331fd9ee69047",
+      "sha256": "386e042df0168eb882a5332fdeecb2d3445a065ec34a4ded613b53f7efc81dac"
+    },
+    {
+      "path": "client/tools/README-C1.md",
+      "git_blob": "673b7497d41be81a5bf4596dffdbb66c2813f21d",
+      "sha256": "e3a83b1019ab80debb99d1cd89507e37f80595720c2df5d0b0baab3c872abb59"
+    },
+    {
+      "path": "client/tools/a4_capture.py",
+      "git_blob": "d0cbc5ae6e748d60db143caa737223e27ba66ebc",
+      "sha256": "db7119e7eb0a37140c5d3ab392fd84d3eb1f4c314cc2b52cc3fee6c60d50f8af"
+    },
+    {
+      "path": "client/tools/a4_compare.py",
+      "git_blob": "577c323281f2d3db65225ded3fb2e3bfca73087c",
+      "sha256": "d37c2b8b29d2484ec4690652a51ac4264adcad0290d0c474c53822e4b16aaba3"
+    },
+    {
+      "path": "client/tools/asset_formats.py",
+      "git_blob": "f806e33fa15086f47bb52de8187171462945416f",
+      "sha256": "b25dc1a0ed30f35c634af16fb4c55c900a980e08ef4f31ec63d92f70e61daaef"
+    },
+    {
+      "path": "client/tools/asset_inventory.py",
+      "git_blob": "4e3eacda1c6771d6bdc1d663966b572547f209ff",
+      "sha256": "d7676915d2894f8fd252d995fa207206fb30b0bea1437fbe4454e678d2c46290"
+    },
+    {
+      "path": "client/tools/c3c_profile.py",
+      "git_blob": "f824fcdd8c920811f4934df0b0ad73c0d7610db0",
+      "sha256": "33f378ce40a5f00a15d48bd809ea0d1887cf75f54c297cc5602a68fe7fe17a7d"
+    },
+    {
+      "path": "client/tools/c3c_report.py",
+      "git_blob": "96cd0552adc8e5216ca5ae81c5fb417cdf95e213",
+      "sha256": "95f816def832bb3a56de813b926250d987c5188caaadc23efc6730fbaf2d545b"
+    },
+    {
+      "path": "client/tools/c3d_measure.py",
+      "git_blob": "d7208bb9726f601994a9906245eb8817d89d8d05",
+      "sha256": "b2e62ad740c8c6d542458bcffe29bde3b1af184ef0702e40375ac394e924daf2"
+    },
+    {
+      "path": "client/tools/c3e_capture.py",
+      "git_blob": "dfb7258aadab715b5432398bcdc4ec47da9a3ad9",
+      "sha256": "20b3bbb9ca9580e7255499f8c0011ac5fa45e4d05e83f8332173f3296279d905"
+    },
+    {
+      "path": "client/tools/c3e_report.py",
+      "git_blob": "37293437e86dd5eec8f126923e4bdb5056883d64",
+      "sha256": "d51504162716209540976a5895e43b5354cb1d1a0e38d8832806242a292d766f"
+    },
+    {
+      "path": "client/tools/c3f_check.py",
+      "git_blob": "680c9f7be9b5c52bdc26bc49413b0c89698e3ef8",
+      "sha256": "afa7cbff4f5ba9d6168aa59416276f34b6daead206e51a00a2f85521f41bd2da"
+    },
+    {
+      "path": "client/tools/c3f_report.py",
+      "git_blob": "dda8b88af6a7fdea9fb4a5ff1f803824026a1d61",
+      "sha256": "ac141f844a8f349824bbe19eb81ade77e9596d57c1a7d1bb111278f42fcbad71"
+    },
+    {
+      "path": "client/tools/c3g_check.py",
+      "git_blob": "8fafe95559044748ad2671f3073b08e44d256f1e",
+      "sha256": "780d77f6cdbd6af4920767fb6671a241b38296522451d86066dcdb48cf693fad"
+    },
+    {
+      "path": "client/tools/c3g_report.py",
+      "git_blob": "f25129c1ed17505042541c9538158d4dc342cc39",
+      "sha256": "d59aec9c56546408ee35d856736b976e2848d2992f9e04577f80a938239c84f8"
+    },
+    {
+      "path": "client/tools/contract_vectors.py",
+      "git_blob": "9a6250f9c9c50a6aa5b2d580dc0e85959accf59a",
+      "sha256": "7bc340748c454a4bd7f2e685c3295a642aba5c94ba3d55b76adbd109d542de46"
+    },
+    {
+      "path": "client/tools/fpk_probe.py",
+      "git_blob": "f0c209aab9f769d40a2e74e24602093224ab5106",
+      "sha256": "3fd86523bf95d94adb2d95efd0b369c63aff7e1b37630251b1bd30833199db80"
+    },
+    {
+      "path": "client/tools/m1_profile.py",
+      "git_blob": "4d7ce175c3f518d6e2185a4c5a68349a8de5266c",
+      "sha256": "660cdf76655e90c047fac9da4959c601a122beea54f2a167f301c31634845014"
+    },
+    {
+      "path": "client/tools/m1_report.py",
+      "git_blob": "a1f640c63cc8e575adbb9d16e761f11e1a2d8511",
+      "sha256": "2772184b45d6694c286c59c06d03922e04fa31d0ba6a1d71ac46f263ff85b473"
+    },
+    {
+      "path": "client/tools/run_vectors.py",
+      "git_blob": "685bad98fa4ae010d6d29cf24c1783ae3edb5882",
+      "sha256": "3903e1df2e8753df3a02053d86febfc50c657b799a142c990af89340d55614b2"
+    },
+    {
+      "path": "client/tools/test_asset_formats.py",
+      "git_blob": "6b3d1a5673a42b2d258be29bd65f66c648c03263",
+      "sha256": "23ef88b602c77a329c39e3f0315a749d803ee154f984379dacc4034e086ab323"
+    },
+    {
+      "path": "client/tools/test_asset_inventory.py",
+      "git_blob": "397d5602a8cd4b532f849b84c57d130500c53974",
+      "sha256": "b54fa1eeeaf0fb17def49a2e0c7009fba6e65f8f0cfd63264b69a1258843bb41"
+    },
+    {
+      "path": "client/tools/test_c3c_profile.py",
+      "git_blob": "3bfd280bbb8fd39fb2562f4d84ba1df915998289",
+      "sha256": "66124cc5bd08da70662cfabfa72454fd8862ad9e594b639858ff86203f5da5f9"
+    },
+    {
+      "path": "client/tools/test_c3c_report.py",
+      "git_blob": "3cb0b13a2bd4dd42fde27607ea2bf4c5799c935a",
+      "sha256": "d5f121a5a2b565a1f0392a5b2d0b3977a59603e1c7a283777ac7f5bd2fdcab36"
+    },
+    {
+      "path": "client/tools/test_c3e_report.py",
+      "git_blob": "4a9f79726fecbce93a1e2ec8e4df6e4895e469d1",
+      "sha256": "5d7e37095db12d1029fa499c442d851039b83a8a549110d45ab112f3f0dfb0c6"
+    },
+    {
+      "path": "client/tools/test_c3f_check.py",
+      "git_blob": "c4f74595255a4ea8dd6dad1593095eab5d2b9f1a",
+      "sha256": "f3ddbd006f6d59ae4df905f7644f4feefe56c084c24ce0a812c2adc38c397e9b"
+    },
+    {
+      "path": "client/tools/test_fpk_probe.py",
+      "git_blob": "0eb8115fcacbcb87d373ab324c4b9f57702a1194",
+      "sha256": "08a5cf20cd1260714ff2aa42a3feb468ae16dca7d918cf863c3fdc259575c2aa"
+    },
+    {
+      "path": "client/tools/test_m1_report.py",
+      "git_blob": "a334cb9d2eaa2e890c4bf83c63e8b2fdb69ba6ab",
+      "sha256": "f099a9dfe74fa64cfacccec630e953d8ebce31c7d347e857387184ebf2c2bde8"
+    },
+    {
+      "path": "client/tools/test_run_vectors.py",
+      "git_blob": "24c2bee6c9c6e677096a198921075ec22dcadf49",
+      "sha256": "0c930ca3d9cb8fda78c6c93038322b1996f59701687b224a17c591d82644d88d"
+    },
+    {
+      "path": "client/tools/test_ui_catalog.py",
+      "git_blob": "85f8ca65e483faea7a93227621f8d3787b5c2188",
+      "sha256": "b0b032c08d14fcff5494b3eae041b90838d3ab489de7fe7f93e928b4d26fad07"
+    },
+    {
+      "path": "client/tools/ui_catalog.py",
+      "git_blob": "29aec14a98a7765e95bea8610a87eac5d167412c",
+      "sha256": "5065770752f7318a4244fe73d83a2fd8974a773f9351d8b2ef29cd64601efeb3"
+    }
+  ],
+  "limits": [
+    "No save/DB copies prepared or loaded",
+    "No client.exe build hash exists for this pass",
+    "No M2 execution or M1 runtime preservation claim",
+    "No independent Astra M2 reference",
+    "Core callback transport absent per public README; runtime effect NOT RUN"
+  ],
+  "local_commit": "Commit containing this evidence; full commit ID in explicitly requested impl-status.md",
+  "push": false,
+  "merge": false
+}

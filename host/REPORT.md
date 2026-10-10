@@ -1,3 +1,50 @@
+# C4b
+
+**STATUS: BLOCKED at the mandatory shared-Lua identity preflight.** No compiler,
+linker, shader compiler, client executable or core was run in this pass.
+Branch `codex/C4b` started clean at main `88ec9418a14108c1ca454f18e0c5569ff6b31401`.
+
+The current `client/build.py` default resolves `--lua-dir` to
+`C:\Dev\_Personal\_Mods\civ5-r10\host\out\x64`. Its DLL SHA256 is
+`7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`;
+CL2's required `r1_lua.dll` is
+`f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00`.
+Both `r1_lua.lib` files hash to
+`251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf`.
+These are deployment-input identities, not a measured Lua ABI failure. There
+is no built client in this worktree to claim a loaded-module identity for.
+The owner's explicit instruction to stop on differing Lua hashes caused this
+stop; no alternate library was silently selected.
+
+The supplied CL2 core and VP DLL hashes match the requested
+`476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd` and
+`9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f`.
+No runtime bundle, database or save was deployed or loaded after the gate.
+
+Slice 1 reached contract/build-input review only; profile freeze and actual
+context/source manifest are NOT RUN. Slices 2–8 are NOT RUN. Execution:
+0 contexts attempted, no callbacks/providers/draws. Repeatability: NOT RUN.
+Conformance: NOT VERIFIED, with the owner-away Astra reference still absent
+from this pass. Coverage: no runtime frontier; 183 declared contexts remain a
+contract envelope. C4: 0 PASS / 0 FAIL / 84 NOT RUN. M1: 0 PASS / 0 FAIL /
+707 NOT RUN this pass; all existing source and vector bytes remain unchanged.
+The historical `8f206612…` frame is an inherited target, not a fresh capture.
+No own preview was produced. Memory gate: 0 gated operations, 0 samples,
+0 waits; no memory admission is claimed.
+
+Next step is an explicit deployment using CL2's copied `r1_lua.lib` and DLL,
+followed by equality verification, the gated build, all 707 M1 vectors,
+`--self-test`, and P2 baseline capture. Core callback transport is separately
+documented as absent by the public CL2 README; its M2 effect was not executed.
+
+**14a complied:** no `host/work/analysis/**`, Firaxis DLL/EXE, original game,
+Computer Use or `.env` was accessed. No host implementation, other worktree,
+installed data, save, fixture, pin or reference was modified. Only this
+worktree's reports/evidence and the explicitly requested shared status path
+were written. No downloads, push or merge. See
+[evidence](../stand/evidence/c4b-m2.json); full owner status:
+`C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C4b\impl-status.md`.
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.

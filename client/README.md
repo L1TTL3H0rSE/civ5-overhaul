@@ -1,5 +1,23 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C4b preflight — BLOCKED
+
+The required Lua identity gate stopped this pass before any build or core load.
+`client/build.py` defaults to `civ5-r10/host/out/x64`: its `r1_lua.dll` hashes to
+`7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`.
+CL2's required copy hashes to
+`f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00`.
+The import libraries have identical hashes; that does not satisfy the DLL
+identity requirement. No client executable was built in this worktree.
+
+Continuation requires explicitly selecting the copied CL2 Lua import library
+and DLL for the client, verifying the deployed DLL hashes, then running the
+gated build and all M1 checks before a core load. This correction was not made
+after the task's explicit "stop and report if they differ" condition fired.
+M2 implementation, all 84 C4 outcomes, M1 runtime regression and frames are
+**NOT RUN**. Existing source/vector bytes remain unchanged. See
+[evidence](../stand/evidence/c4b-m2.json) and [report](../host/REPORT.md).
+
 ## C3g provider checkpoint
 
 **DONE for the declared profile: 45/45 contexts; 707 PASS / 0 FAIL / 0 NOT RUN,
