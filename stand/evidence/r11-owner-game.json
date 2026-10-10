@@ -3596,5 +3596,20 @@
   "limits": [
     "Continuation and mission controls are not accepted by this load sweep.",
     "No original-client conformance claim."
+  ],
+  "findings": [
+    {
+      "id": "R11-01",
+      "category": 1,
+      "status": "FIXED",
+      "call": "engine.GameplayGoldenAgeStarted",
+      "before": "stand/runs/r11-t139-a",
+      "after": "stand/runs/r11-t139-b",
+      "cause": "Unimplemented native notification exited 78 during the first AI turn.",
+      "measurement": "T139 player 2 entered a 15-turn golden age; callback now persists every alive player native golden-age counter and turn-active bit.",
+      "limits": [
+        "GameplayGoldenAgeEnded implemented symmetrically but not yet executed."
+      ]
+    }
   ]
 }

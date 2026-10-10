@@ -669,6 +669,33 @@ struct Engine : EngineStubs {
         recordArtEvent("{\"type\":\"era\",\"player\":" + num(player) + ",\"era\":" + num(era) + ",\"observed\":" + num(era) + "}");
     }
 
+    void goldenAgeEvent(bool started) {
+        ICvGame1* game = ctx->GetGame();
+        std::string row = "{\"turn\":" + num(game->GetGameTurn()) + ",\"started\":" + (started ? "true" : "false") + ",\"players\":[";
+        bool first = true;
+        for (int p = 0; p < MAX_PLAYERS; ++p) {
+            ICvPlayer1* player = game->GetPlayer((PlayerTypes)p);
+            bool alive = player && player->IsAlive(), active = player && player->IsTurnActive();
+            if (player) player->Destroy();
+            if (!alive) continue;
+            int turns = -1;
+            if (!readOnlyScalar(script.state(), "Players[" + num(p) + "]:GetGoldenAgeTurns()", turns) || turns < 0) {
+                game->Destroy(); fail("golden age callback native counter unavailable"); return;
+            }
+            row += std::string(first ? "" : ",") + "{\"player\":" + num(p) + ",\"turn_active\":" + (active ? "true" : "false") + ",\"turns\":" + num(turns) + "}";
+            first = false;
+        }
+        game->Destroy(); row += "]}\n";
+        // The callback has no player argument; preserve all native counters without inventing its owner.
+        FILE* file = fopen((std::string(g.arg("out")) + "\\golden_age.jsonl").c_str(), "a");
+        if (!file) { fail("cannot write golden age callback"); return; }
+        bool wrote = fwrite(row.data(), 1, row.size(), file) == row.size();
+        if (fclose(file) || !wrote) { fail("golden age callback write failed"); return; }
+        ++g.calls[started ? "engine.GameplayGoldenAgeStarted" : "engine.GameplayGoldenAgeEnded"];
+    }
+    void GameplayGoldenAgeStarted() override { R1_ICV("engine.GameplayGoldenAgeStarted") goldenAgeEvent(true); }
+    void GameplayGoldenAgeEnded() override { R1_ICV("engine.GameplayGoldenAgeEnded") goldenAgeEvent(false); }
+
     void recordArtEvent(const std::string& event) {
         FILE* f = fopen((std::string(g.arg("out")) + "\\era_art.jsonl").c_str(), "a");
         if (!f) { fail("cannot write era artwork event"); return; }
