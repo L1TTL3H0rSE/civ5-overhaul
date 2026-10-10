@@ -50,13 +50,22 @@ Both hosts rebuilt and the34 host tests passed again. Final ordinary identities:
 After the cache fix, five further engines pass: ordinary default-v2 triplet,
 original Austria R6 events/refusals and its frozen v2 B3 load.
 
-Final Python suites: stand133 (34 skips), host34 (3 skips), bench64 (2 skips and
+Final Python suites: stand134 (34 skips), host34 (3 skips), bench64 (2 skips and
 one expected failure), play31 (2 skips), all PASS. The closing run passes all
 11 Rust protocol files/96 methods, including four display tests; cargo4 unit
 tests also PASS. Final historical `stand.test_real`: **PASS**, 48 engines
 with explicit x64 identity with unchanged fixture/pin/assertion inputs.
 Its defect/name-hash/river profile is distinct from the later needs/v2 profile;
 the latter has final production save/load, B3 and Huge43 byte controls.
+The unchanged full/final method was additionally repeated for all six scenarios
+on the final production DLL and host: **PASS**, 12 native engines.
+The private runner waits without terminating a native process; it changes no
+assertion, fixture or pin. The 36-engine batch/Rust method was not repeated on
+this last profile. All 38 patched source files match the final apply-check tree.
+The final Python self-review also caught v2 details being accepted in observation
+v1. A new negative test reproduced it; the one-line version condition restores
+the legacy boundary. Stand/bench/play suites pass again and one further native
+B3 v2 load/audit passes. The Rust validator already enforced this boundary.
 Native B3 v1/v2 and final-production v2 frozen loads PASS. Final B4 uses34 engines:
 eight supported recipes repeat in 32 build/load processes, while M1 build/load
 again succeeds at turn44 but fails the20..40 design limit. S4 remains approved

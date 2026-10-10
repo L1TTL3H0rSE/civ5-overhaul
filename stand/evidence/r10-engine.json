@@ -20938,7 +20938,7 @@
     ],
     "protected_count": 36,
     "final_process_inventory": {
-      "utc": "2026-10-10T02:04:29.422542+00:00",
+      "utc": "2026-10-10T02:13:57.442690+00:00",
       "engine_inventory": [],
       "watcher_stopped": true,
       "note": "Read-only process inventory. No process was stopped by this check. The supplementary watcher is not an authoritative unique engine count."
@@ -23525,6 +23525,8 @@
   },
   "commits": {
     "main": [
+      "d33eae73b8a32a98c7575990b0398cb02b217e90 Keep v2 display extensions outside legacy observation v1",
+      "845a7556d5132c60321716a13b21b5d7c37537fd Record R10 native qualification and retained engine limits",
       "4508a71eb247b4a8134c49ad7f0b83d9fd7368c1 Preserve deterministic native checkpoints in runtime save v2",
       "ae586e8198a854cbc831303fb7c49927b1e469f5 Expose native citizen needs and city unhappiness without changing old counters",
       "5be1277bcb915c1bf66575c30edf3acb37238de5 Restore owner turn-47 import with 32-bit game name hashes",
@@ -23566,12 +23568,14 @@
     "extended_writer_trace": 1,
     "extended_final": 4,
     "final_cache_ordinary_controls": 5,
+    "final_profile_diagnostics": 12,
+    "legacy_shape_guard": 1,
     "global_unique_total": "NOT ESTABLISHED: supplementary watcher has an early sampling gap and PID/path keys can collapse PID reuse; retained runner manifests are authoritative."
   },
-  "updated_utc": "2026-10-10T02:04:30.416562+00:00",
+  "updated_utc": "2026-10-10T02:13:58.731138+00:00",
   "remaining_limits": [
     "Historical enabled R1 NULL-Text native assertion FAIL retained; measured R4 empty-String contract differs.",
-    "Final 48-engine stand.test_real uses the defects/name-hash/river profile. Later citizen-needs/save-v2/cache changes have targeted final-binary native checks, not another full 48-engine run.",
+    "Final 48-engine stand.test_real uses the defects/name-hash/river profile. Later citizen-needs/save-v2/cache changes have targeted final-binary native checks and six-scenario full/final diagnostics; the 36-engine batch/Rust method was not repeated on the final profile.",
     "Official straight/smoke x86 teardown CRASH retained; both reloads PASS. Original client NOT RUN.",
     "B4 M1 turn44 does not satisfy20..40; R-B4-05 expectedFailure retained; S4 approved skip.",
     "One early full-journal x64 process was killed by the inherited 600-second runner timeout; this hard-constraint violation is retained.",
@@ -23955,5 +23959,754 @@
     },
     "rust_protocol_files": 11,
     "rust_protocol_tests": 96
+  },
+  "post_review_suites": [
+    {
+      "name": "stand",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand",
+        "-p",
+        "test_*.py"
+      ],
+      "pid": 34236,
+      "exit": 0,
+      "wall_s": 17.929367542266846,
+      "log": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-stand-tests.log",
+      "tests": 134,
+      "log_identity": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-stand-tests.log",
+        "bytes": 37606,
+        "sha256": "d06d0814d0f872dc1889d82c9a0d05ef560dadabf6c9d973c3b96cdea07f8ed9"
+      }
+    },
+    {
+      "name": "bench",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand/bench",
+        "-p",
+        "test_*.py"
+      ],
+      "pid": 13076,
+      "exit": 0,
+      "wall_s": 45.32264256477356,
+      "log": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-bench-tests.log",
+      "tests": 64,
+      "log_identity": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-bench-tests.log",
+        "bytes": 202,
+        "sha256": "d326a58334f02e28bf3ea9003628af9e06236c65c46575c53aeb7efce8e096e2"
+      }
+    },
+    {
+      "name": "play",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "stand/play",
+        "-p",
+        "test_*.py"
+      ],
+      "pid": 9964,
+      "exit": 0,
+      "wall_s": 0.5526087284088135,
+      "log": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-play-tests.log",
+      "tests": 31,
+      "log_identity": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\post-review-play-tests.log",
+        "bytes": 147,
+        "sha256": "71b7e8162335c3c141b973f8aaf6ba7023ea0260c935a2835356de0c9a90fd0d"
+      }
+    }
+  ],
+  "legacy_shape_guard": {
+    "status": "PASS",
+    "category": 5,
+    "reason": "The new details shape could accept a v2 block in observation v1. Limit the additive shape to v2; Rust already rejects it.",
+    "before": {
+      "status": "FAIL",
+      "tests": 1,
+      "log": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\legacy-shape-before.log",
+        "bytes": 812,
+        "sha256": "f1e283d3c3d171e6a93868cc4a40f5ae2e4710599bf0d36d0f13bf644480b774"
+      }
+    },
+    "after": {
+      "status": "PASS",
+      "tests": 5,
+      "log": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\legacy-shape-after.log",
+        "bytes": 855,
+        "sha256": "846b9d0ad7e6638f8f48e4ce5e085fe3e48af3920fc06770f6221daca96f6034"
+      }
+    },
+    "native": {
+      "status": "PASS",
+      "engine_processes": 1,
+      "provider_calls": 0,
+      "source_sha256": "298d2239cd2208b665c48a3c93a333b66888727a8b56aaf20594ab2776197c97",
+      "origin": {
+        "source": {
+          "kind": "save_v2",
+          "path": "D:\\civ5-r10\\work\\cache-final-events\\checkpoint.c5rt",
+          "sha256": "298d2239cd2208b665c48a3c93a333b66888727a8b56aaf20594ab2776197c97",
+          "environment": "state-load/environment.json"
+        },
+        "observation_sha256": "3d28a92ce713130e4778127eead4512afc0c18023cced7649323d95bdba48cf3",
+        "rendered_sha256": "2488bd6ed63525e42be2039647456ff049df9467e188c4b501487767bd0abb41",
+        "system_sha256": "7dad8a91f4130fbabbfa55cfc45609bf426de4fcf14ebad687dc606adab749c8",
+        "prompt_version": "b3-v3"
+      },
+      "load": {
+        "commands": 0,
+        "end_reason": "quit",
+        "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_observed_turn": 5,
+        "observation_audit": "PASS",
+        "owner_playtest": "NOT_ASSESSED",
+        "refused_commands": 0,
+        "save": {
+          "mtime_utc": "2026-10-10T02:12:55.500807+00:00",
+          "path": "D:\\civ5-r10\\work\\b3-v2-post-review\\state-load\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "c7b1c21c80889a94b9a6025f366be440c9cffd90b10cef7bf9412c08b0c67531",
+          "size": 251366
+        },
+        "session": {
+          "error": null,
+          "host_exit_code": 0,
+          "host_pid": 18816,
+          "observation_mode": "player_v1",
+          "observe_players": [
+            0,
+            1
+          ],
+          "status": "pass",
+          "version": 1
+        },
+        "session_errors": [],
+        "status": "PASS",
+        "terminal": {
+          "reason": {
+            "alive": true,
+            "game_state": 0,
+            "observer": false,
+            "victory": null,
+            "winner_team": -1
+          },
+          "state": "alive"
+        },
+        "turns_completed": 0,
+        "version": 1
+      }
+    },
+    "engine_processes": 1,
+    "commands": [
+      "python -m unittest stand.test_r10_observation.CitizenNeeds.test_v1_cannot_accept_v2_display_details -v",
+      "python -m unittest stand.test_r10_observation -v",
+      "python host/work/r10/post_review_suites.py",
+      "python host/work/r10/check_b3_v2_post_review.py"
+    ]
+  },
+  "final_profile_diagnostics": {
+    "status": "PASS",
+    "tests": 1,
+    "scenarios": [
+      "tiny_map_move_turn",
+      "tiny_map_city_five_turns",
+      "tiny_map_worker_farm",
+      "tiny_map_combat_promotion",
+      "tiny_map_policy_completion",
+      "tiny_map_policy_completion_plot_init"
+    ],
+    "engine_processes": 12,
+    "runs": [
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 15968,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-full.3",
+        "started_utc": "2026-10-10T02:06:39.087208+00:00",
+        "exit": 0,
+        "wall_s": 14.683090209960938
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 27832,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_city_five_turns-final.3",
+        "started_utc": "2026-10-10T02:06:54.942790+00:00",
+        "exit": 0,
+        "wall_s": 5.450777292251587
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 8460,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-full.3",
+        "started_utc": "2026-10-10T02:07:01.618524+00:00",
+        "exit": 0,
+        "wall_s": 54.86383605003357
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 33912,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_combat_promotion-final.3",
+        "started_utc": "2026-10-10T02:07:57.681977+00:00",
+        "exit": 0,
+        "wall_s": 6.326678514480591
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "reject",
+          "--seed",
+          "12345"
+        ],
+        "pid": 10664,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-full.3",
+        "started_utc": "2026-10-10T02:08:04.996074+00:00",
+        "exit": 0,
+        "wall_s": 9.375093936920166
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "reject",
+          "--seed",
+          "12345"
+        ],
+        "pid": 22176,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_move_turn-final.3",
+        "started_utc": "2026-10-10T02:08:15.647150+00:00",
+        "exit": 0,
+        "wall_s": 5.237925291061401
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 11868,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-full.3",
+        "started_utc": "2026-10-10T02:08:22.120355+00:00",
+        "exit": 0,
+        "wall_s": 45.02854919433594
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 12512,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion-final.3",
+        "started_utc": "2026-10-10T02:09:08.433739+00:00",
+        "exit": 0,
+        "wall_s": 6.407351970672607
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 38800,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-full.3",
+        "started_utc": "2026-10-10T02:09:15.991160+00:00",
+        "exit": 0,
+        "wall_s": 45.302918910980225
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 9232,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_policy_completion_plot_init-final.3",
+        "started_utc": "2026-10-10T02:10:02.596223+00:00",
+        "exit": 0,
+        "wall_s": 6.3002707958221436
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3\\actions.txt",
+          "--diagnostics",
+          "full",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 8516,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-full.3",
+        "started_utc": "2026-10-10T02:10:10.196088+00:00",
+        "exit": 0,
+        "wall_s": 45.64823246002197
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+          "--mode",
+          "new",
+          "--out",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3",
+          "--db",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3\\gameplay.db",
+          "--text",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3\\localization.db",
+          "--dll",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+          "--game",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3",
+          "--map",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3\\map.lua",
+          "--command",
+          "none",
+          "--actions",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3\\actions.txt",
+          "--diagnostics",
+          "final",
+          "--intro-greeting",
+          "close",
+          "--seed",
+          "12345"
+        ],
+        "pid": 38660,
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\stand\\runs\\test-session-tiny_map_worker_farm-final.3",
+        "started_utc": "2026-10-10T02:10:57.177634+00:00",
+        "exit": 0,
+        "wall_s": 6.352983474731445
+      }
+    ],
+    "skipped": [],
+    "failures": [],
+    "errors": [],
+    "scope": "Original full/final assertions and fixture inputs unchanged; DLL rebound to final R10 profile. Private runner replaces native timeout termination with indefinite wait to obey no-kill constraint; no new launch after 02:25 UTC.",
+    "full_report": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\last-diagnostics.json",
+      "bytes": 18627,
+      "sha256": "861d28fc583f2c49f7818c211b4692b0f0d3fe0949f1e35c51e2c948eef33170"
+    }
+  },
+  "final_source_patch_equivalence": {
+    "status": "PASS",
+    "files": [
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvAStar.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvBuilderTaskingAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvCity.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvCityCitizens.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvCityStrategyAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvCultureClasses.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvDangerPlots.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvEconomicAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvEconomicAI.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvEspionageClasses.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvGame.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvGame.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvGameCoreDLL.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvHomelandAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvInfosSerializationHelper.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvNotifications.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvPlayer.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvPlot.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvRandom.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTacticalAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTeam.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTeamFlagsSerialization.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTradeClasses.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTraitClasses.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTraitYieldFlags.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvTreasury.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvUnitClasses.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvUnitCombat.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvWonderProductionAI.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\CvWorldBuilderMapLoader.cpp",
+        "equal": true
+      },
+      {
+        "path": "FirePlace\\include\\FireWorks\\FStlContainerSerialization.h",
+        "equal": true
+      },
+      {
+        "path": "CvLocalization\\include\\CvLocalization.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaCity.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaCity.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaPlayer.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaPlayer.h",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaUnit.cpp",
+        "equal": true
+      },
+      {
+        "path": "CvGameCoreDLL_Expansion2\\Lua\\CvLuaUnit.h",
+        "equal": true
+      }
+    ]
   }
 }
