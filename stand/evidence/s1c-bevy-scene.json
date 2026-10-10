@@ -1,0 +1,1358 @@
+{
+  "schema": 1,
+  "task": "S1c",
+  "status": "PARTIAL",
+  "updated_utc": "2026-10-10T22:02:38Z",
+  "revision": "533786aaafbc3ec01f87ed4ccc0027c0ff4fa198",
+  "launch_commit": "ce74fdd3809e373035731e5686d719703670c3b2",
+  "profile_commit": "c6afea28ee8a86a26c857d3f87449d87f7fbbf91",
+  "profile": "S1-3D-v1",
+  "schema_checks": {
+    "S1": "PASS 303",
+    "C2_C4": "PASS 791",
+    "self_tests": "PASS"
+  },
+  "vectors": {
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "NOT RUN": 303,
+    "outcomes": [
+      {
+        "id": "S1-ANIMATION.idle-metadata",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanLCalf-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanLFoot-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanNeck2-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanPelvis-PositionCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanPelvis-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRCalf-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRFoot-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRForearm-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRThigh-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanSpine1-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanSpine2-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-bone_CLUB-PositionCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.controls-bone_CLUB-OrientationCurve",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-00",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-01",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-02",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-03",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-04",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-05",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-06",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-07",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-08",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-09",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-10",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-12",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-13",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-14",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-90-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-180-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-360-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-49",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-90-17",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-1800-49",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-3600-25",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-1-38",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.header",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.fixups-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.fixups-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.header",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.section-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.fixups-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.section-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.fixups-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.header",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.fixups-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.fixups-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.header",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.header",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.dictionary",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.dictionary",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Models",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Skeletons",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Animations",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.MaterialBindings.0.Material.ExtendedData.ShaderSet",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.BoneBindings.0.BoneName",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Models.0.Skeleton.Name",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryVertexData.Vertices",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryTopology.Indices16",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Models",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Meshes",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Skeletons",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks.0.OrientationCurve.CurveData",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Models",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Meshes",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Skeletons",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Animations",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.reject-magic-byte",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.reject-declared-file-size",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.reject-compressed-crc",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-GRANNY.reject-version",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-0-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-1-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-0-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-1-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-3-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-7-6-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.population-7",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-0-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-1-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-0-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-1-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-20-20",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.center-40-39-39",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.population-40",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.corner-5",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.subdivision",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-5",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-HEX.projection-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.binding-BaseTextureMap",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.binding-SREFMap",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.binding-IrradianceCubeMap",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.binding-DullEnvironmentCubeMap",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.binding-EnvironmentCubeMap",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.unit-state-metadata",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-warrior_diff.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-forest_europe.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_grassland_d.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_plain_d.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_mountain_base_d.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_mountain_top_d.dds",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-00",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-01",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-02",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-03",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-04",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-05",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-06",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-07",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-08",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-09",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-10",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.lighting-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-127",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-128",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-255",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.backface-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MATERIAL.backface-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-streams",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-17",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-86",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-172",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-258",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-431",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-603",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-690",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-861",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-862",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-73",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-171",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-333",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-500",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-673",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-5",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-7",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-8",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-9",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-10",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-MESH.forest-mesh-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-81-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-84-12",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-100-29",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-103-29",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-5-33",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-7-35",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-68-50",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-44-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-45-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-46-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-47-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-48-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-49-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-50-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-44-56",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-47-58",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-48-59",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.mediterranean-50-61",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.crop",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.base",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.0-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.28-28",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.55-55",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.base",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.0-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.20-12",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.39-23",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.binding-map",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-5",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-6",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-7",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-8",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-9",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-10",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-11",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-12",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-13",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-14",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-15",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-16",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-17",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-18",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-19",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-20",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-21",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-22",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-86",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-172",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-258",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-431",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-603",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-690",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-861",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-862",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.descriptor",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.descriptor",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.descriptor",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.descriptor",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.descriptor",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-3",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-4",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS0",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS1",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS2",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-00",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-01",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-02",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-03",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-04",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-05",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-06",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-07",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-08",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "S1-TERRAIN.blend-09",
+        "status": "NOT RUN"
+      }
+    ]
+  },
+  "scene_audit": "NOT RUN",
+  "screenshots": "NOT RUN",
+  "bv1": {
+    "sources": "unchanged",
+    "tool_tests": "PASS 4",
+    "binary_checks": "NOT RUN"
+  },
+  "s1_tool_tests": "PASS 3",
+  "build": {
+    "status": "WAITING FOR MEMORY",
+    "jobs": 2,
+    "lock_delta": [],
+    "feature_delta": [],
+    "timings": "NOT RUN"
+  },
+  "timing_campaign": "NOT RUN: separate paired S1d task; smoke timing would be NOT VALID - interference",
+  "memory_gates": [
+    {
+      "time": 1791668959.9104218,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4197.17578125,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669020.5214925,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4315.48046875,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669081.301858,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4193.18359375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669141.9032753,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4289.30078125,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669202.4990945,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4240.546875,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669263.0967512,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4217.53515625,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669323.777985,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4040.09375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669384.387917,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4119.2421875,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669445.0001523,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4162.5703125,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669505.6272337,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3847.703125,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669566.7833364,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4138.484375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669627.3740838,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 4063.734375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669687.9284494,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3615.1328125,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669748.5632386,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3584.1953125,
+      "wait_seconds": 60
+    }
+  ],
+  "role_boundary": "COMPLIED: no S1b worktree/branch, host/work/analysis, Firaxis EXE/DLL, third-party Granny readers, .env, game/engine runs or Computer Use.",
+  "limits": [
+    "CPU sources written but not compiled; no conformance claimed",
+    "GPU work deferred until all 303 computational vectors pass",
+    "All eight native UNKNOWN areas retained"
+  ]
+}

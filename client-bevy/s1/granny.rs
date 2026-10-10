@@ -13,6 +13,7 @@ struct Member {
     name: String,
     child: Option<Ref>,
     count: usize,
+    fixed_array: bool,
 }
 pub struct Granny {
     pub header: [u32; 18],
@@ -221,6 +222,7 @@ impl Granny {
                 name,
                 child: self.reference((p.0, p.1 + 8))?,
                 count: (self.word((p.0, p.1 + 12))? as usize).max(1),
+                fixed_array: self.word((p.0, p.1 + 12))? != 0,
             });
         }
         Err("unterminated descriptor".into())
@@ -279,7 +281,7 @@ impl Granny {
             }
             out.insert(
                 m.name,
-                if m.count == 1 {
+                if !m.fixed_array {
                     values.remove(0)
                 } else {
                     json!(values)

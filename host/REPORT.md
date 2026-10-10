@@ -1,3 +1,9 @@
+# S1c
+
+**STATUS: PARTIAL / IN PROGRESS.** Isolated S1 CPU sources are written; the first Cargo build is waiting for the explicit 8192 MiB commit gate. Computational conformance: **0 PASS / 0 FAIL / 303 NOT RUN**. Scene audit, screenshots and BV1 binary regression are NOT RUN. Schema checks pass separately (303 S1; 791 current C2+C4). Existing four BV1 Python checks and three S1 runner/gate tests PASS. No GPU work before the computational gate; no timing campaign or stack recommendation.
+
+Profile c6afea2 / S1-3D-v1; launch ce74fdd; local commits 264f85b and 533786a. Cargo.lock and dependency versions/features unchanged. 298 fetched archives (39853664 bytes) match lock checksums. Rust 1.99.0 GNU, Bevy 0.20.0, crate-local Cargo home, two jobs and per-link gates. Role 14a complied; no game/engine/Computer Use/Firaxis inspection, private analysis, S1b or .env reads. See [README](../client-bevy/S1-README.md), [evidence](../stand/evidence/s1c-bevy-scene.json), and the owner S1c impl-status.md. S1d owns the paired campaign; any smoke time is NOT VALID — interference.
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.
