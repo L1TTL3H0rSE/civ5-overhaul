@@ -1,6 +1,8 @@
 #pragma once
 #include "render.h"
+#include "database.h"
 namespace c3 {
+class UI;
 std::vector<std::string> tokens(const std::string &value);
 Vec pair(const std::string &text, Vec screen);
 double anchor(double parent, double size, double offset, char anchor, bool outside);
@@ -10,15 +12,19 @@ bool hit(const Rect &r, Vec point, const Rect &clip);
 Vec mousePoint(Vec physical, double scale);
 struct TextGlyph {
     const Glyph *glyph;
+    const Font *font;
+    Color primary;
     double x, y;
 };
 struct TextRun {
     Vec size;
     int baseline;
     std::vector<TextGlyph> glyphs;
+    std::string visible;
+    bool mixedFonts;
 };
 TextRun measure(const Font &font, const std::string &text, double wrap = -1, double truncate = -1,
-                double leading = 0);
+                double leading = 0, UI *ui = NULL, Color primary = Color());
 struct ImageRegions {
     Rect source, dest;
 };
@@ -29,10 +35,11 @@ class Locale {
     bool loaded;
 
   public:
+    mutable std::string diagnostic;
     explicit Locale() : loaded(false) {}
     void load(Vfs &vfs);
     bool has(const std::string &key) const { return rows.count(key) != 0; }
-    std::string lookup(const std::string &format, const J &args) const;
+    std::string lookup(const std::string &format, const J &args, int depth = 0) const;
 };
 struct Node {
     std::string type, id, instance, source, luaSource, font, fontStyle, text, texture, stretch, growth;
@@ -79,6 +86,7 @@ class UI {
     void apply(Node *node, const Xml &xml);
     void append(Node *node, const std::vector<Xml> &children, bool hoverOnly);
     bool instanceConstruction;
+    Database *textDatabase;
     Node *embedded(Node *parent, Xml xml, const std::string &type);
     void composite(Node *node);
 
@@ -114,6 +122,10 @@ class UI {
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL);
     void layout(Node *node);
     void setText(Node *node, const std::string &text, bool localized = false);
+    std::string localize(const std::string &text, const J &args, Node *node = NULL);
+    J inlineIcon(const std::string &name);
+    Color inlineColor(const std::string &name);
+    Database &textData();
     void setHide(Node *node, bool hide);
     void queue(Node *node, unsigned priority);
     void dequeue(Node *node);

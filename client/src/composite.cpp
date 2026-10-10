@@ -45,7 +45,6 @@ void UI::composite(Node *n) {
             Node *c = embedded(n, caret, "Box"); c->color = editColor(x.get("CursorColor", "1,1,0.75,1"));
             Xml selection; selection.attr["Hidden"] = "1";
             Node *s = embedded(n, selection, "Box"); s->color = editColor(x.get("HighlightColor", "0.35,0.35,0.35,1"));
-            if (flag(x.get("Obscure"))) issue("EditBox.Obscure", "UNKNOWN obscure glyph choice", n);
         }
     }
     if (n->type == "Slider") {

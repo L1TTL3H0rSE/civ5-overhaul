@@ -47,80 +47,112 @@ Vec mousePoint(Vec p, double s) {
     double reciprocal = ceil(65536 / s);
     return Vec(floor((short)p.x * reciprocal / 65536), floor((short)p.y * reciprocal / 65536));
 }
-TextRun measure(const Font &f, const std::string &text, double wrap, double truncate, double leading) {
+struct TextAtom {
+    unsigned ch;
+    const Font *font;
+    Color color;
+    TextAtom(unsigned c, const Font *f, Color p) : ch(c), font(f), color(p) {}
+    int advance() const { return ch == '\n' ? 0 : font->glyph(ch).advance(); }
+};
+TextRun measure(const Font &f, const std::string &text, double wrap, double truncate, double leading, UI *ui, Color primary) {
     TextRun run;
     run.baseline = f.baseline();
-    std::vector<unsigned> chars;
-    std::string plain;
+    run.mixedFonts = false;
+    std::vector<TextAtom> chars;
+    std::vector<Color> colors(1, primary);
     for (size_t i = 0; i < text.size();) {
         if (text.compare(i, 9, "[NEWLINE]") == 0) {
-            plain += '\n';
+            chars.push_back(TextAtom('\n', &f, colors.back()));
             i += 9;
         } else if (text.compare(i, 2, "[[") == 0) {
-            plain += '[';
+            chars.push_back(TextAtom('[', &f, colors.back()));
             i += 2;
+        } else if (text[i] == '[') {
+            size_t end = text.find(']', i);
+            require(end != std::string::npos, "UNKNOWN malformed rich-text token");
+            std::string token = text.substr(i + 1, end - i - 1);
+            if (token == "ENDCOLOR") { colors.clear(); colors.push_back(primary); }
+            else if (token == "/COLOR") { if (colors.size() > 1) colors.pop_back(); }
+            else if (token.substr(0, 6) == "COLOR:") {
+                std::string channels = token.substr(6); std::replace(channels.begin(), channels.end(), ':', ' ');
+                std::istringstream in(channels); double r, g, b, a; std::string extra;
+                require(bool(in >> r >> g >> b >> a) && !(in >> extra) && r >= 0 && r <= 255 && g >= 0 && g <= 255 &&
+                        b >= 0 && b <= 255 && a >= 0 && a <= 255, "UNKNOWN malformed/out-of-range inline color");
+                colors.push_back(Color(r/255, g/255, b/255, a/255));
+            } else if (token.substr(0, 6) == "COLOR_") {
+                require(ui != NULL, "inline named color requires DATA view"); colors.push_back(ui->inlineColor(token));
+            } else if (token.substr(0, 5) == "ICON_") {
+                require(ui != NULL, "inline icon requires DATA view"); J icon = ui->inlineIcon(token);
+                const Font &font = ui->vfs.font(icon["font_file"].str());
+                chars.push_back(TextAtom((unsigned)icon["glyph"].num(), &font, colors.back())); run.mixedFonts = true;
+            } else throw std::runtime_error("UNKNOWN rich-text token [" + token + "]");
+            i = end + 1;
         } else {
-            require(text[i] != '[', "UNKNOWN inline font color/icon markup");
-            plain += text[i++];
+            size_t end = text.find('[', i);
+            if (end == std::string::npos) end = text.size();
+            std::vector<unsigned> decoded = codepoints(text.substr(i, end - i));
+            for (size_t c = 0; c < decoded.size(); ++c) chars.push_back(TextAtom(decoded[c], &f, colors.back()));
+            i = end;
         }
     }
-    chars = codepoints(plain);
     double width = 0;
     bool single = true;
     for (size_t i = 0; i < chars.size(); ++i) {
-        if (chars[i] == '\n')
+        if (chars[i].ch == '\n')
             single = false;
         else
-            width += f.glyph(chars[i]).advance();
+            width += chars[i].advance();
     }
     if (truncate > 0) {
         wrap = -1;
         if (single && width > truncate) {
             double pen = 0, marker = f.glyph('.').advance() * 3;
             size_t n = 0;
-            while (n < chars.size() && pen + f.glyph(chars[n]).advance() + marker <= truncate)
-                pen += f.glyph(chars[n++]).advance();
-            chars.resize(n);
-            chars.push_back('.');
-            chars.push_back('.');
-            chars.push_back('.');
+            while (n < chars.size() && pen + chars[n].advance() + marker <= truncate)
+                pen += chars[n++].advance();
+            chars.erase(chars.begin() + n, chars.end());
+            for (int i = 0; i < 3; ++i) chars.push_back(TextAtom('.', &f, primary));
         }
     }
     double x = 0, y = 0, max = 0;
     bool suppressSpaces = false;
     for (size_t i = 0; i < chars.size(); ++i) {
-        if (chars[i] == '\n') {
+        if (chars[i].ch == '\n') {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
             suppressSpaces = false;
+            run.visible += '\n';
             continue;
         }
-        if (wrap > 0) require(chars[i] < 128, "UNKNOWN non-ASCII word wrapping");
-        if (suppressSpaces && chars[i] == ' ') continue;
-        if (chars[i] != ' ') suppressSpaces = false;
-        if (wrap > 0 && chars[i] != ' ' && (i == 0 || chars[i - 1] == ' ')) {
+        if (wrap > 0) require(chars[i].ch < 128 || chars[i].ch == 169, "UNKNOWN Unicode word wrapping beyond LegalScreen repertoire");
+        if (suppressSpaces && chars[i].ch == ' ') continue;
+        if (chars[i].ch != ' ') suppressSpaces = false;
+        if (wrap > 0 && chars[i].ch != ' ' && (i == 0 || chars[i - 1].ch == ' ')) {
             double word = 0;
-            for (size_t j = i; j < chars.size() && chars[j] != ' ' && chars[j] != '\n'; ++j)
-                word += f.glyph(chars[j]).advance();
+            for (size_t j = i; j < chars.size() && chars[j].ch != ' ' && chars[j].ch != '\n'; ++j)
+                word += chars[j].advance();
             if (word < wrap && x + word >= wrap) {
                 max = std::max(max, x); x = 0; y += f.lineStep() + leading;
             }
         }
-        const Glyph &g = f.glyph(chars[i]);
+        const Glyph &g = chars[i].font->glyph(chars[i].ch);
         if (wrap > 0 && x > 0 && x + g.advance() > wrap) {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
             suppressSpaces = true;
-            if (chars[i] == ' ') continue;
+            if (chars[i].ch == ' ') continue;
             suppressSpaces = false;
         }
         TextGlyph placed;
         placed.glyph = &g;
+        placed.font = chars[i].font;
+        placed.primary = chars[i].color;
         placed.x = x;
         placed.y = y;
         run.glyphs.push_back(placed);
+        if (chars[i].font == &f) run.visible += encode(chars[i].ch);
         x += g.advance();
     }
     run.size = Vec(std::max(max, x), f.baseline() + y);
@@ -211,7 +243,7 @@ bool Node::flow() const {
     return alive && !hidden && size.x != 0 && size.y != 0 && !outsideX && !outsideY;
 }
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
-    : instanceConstruction(false), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
+    : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -230,6 +262,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
     }
 }
 UI::~UI() {
+    delete textDatabase;
     delete root;
     for (size_t i = 0; i < retired.size(); ++i) delete retired[i];
 }
@@ -512,10 +545,12 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
 }
 void UI::calculate(Node *n) {
     if (n->type == "Label" && n->assigned) {
-        n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading);
+        n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading, this, n->palette[0]);
         n->size = n->run.size;
     } else if (n->button() && n->assigned)
-        n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading);
+        n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading, this, n->palette[0]);
+    if ((n->type == "Label" || n->button()) && n->assigned && n->run.mixedFonts)
+        issue("Text.inline_icon_alignment", "UNKNOWN MEASURE-C2C-TEXT: mixed-font baseline/wrap/truncation", n);
     if (n->type == "Stack") {
         bool vertical = n->growth == "Bottom" || n->growth == "Top";
         double along = 0, cross = 0;
@@ -532,7 +567,9 @@ void UI::calculate(Node *n) {
     if (n->type == "Slider" && n->shuttle) setValue(n, n->value);
     if (n->type == "ScrollPanel") calculateScroll(n);
     if (n->type == "EditBox" && n->caption) {
-        setText(n->caption, n->text);
+        bool obscure = flag(n->xml.get("Obscure"));
+        if (obscure) require(n->text.find('[') == std::string::npos, "UNKNOWN obscure markup-like text/IME");
+        setText(n->caption, obscure ? std::string(codepoints(n->text).size(), '*') : n->text);
         if (n->text.empty()) { n->xml.attr["CursorPosition"] = "0"; n->xml.attr["SelectionPosition"] = "0"; }
     }
     if (n->type == "CheckBox" && n->caption && n->assigned) setText(n->caption, n->text);
@@ -568,10 +605,42 @@ void UI::layout(Node *n) {
     for (size_t i = 0; i < n->chrome.size(); ++i) layout(n->chrome[i]);
 }
 void UI::setText(Node *n, const std::string &text, bool localized) {
-    n->text = localized ? locale.lookup(text, J::array()) : text;
+    n->text = localized ? localize(text, J::array(), n) : text;
     n->assigned = true;
     calculate(n);
     layout(n);
+}
+std::string UI::localize(const std::string &text, const J &args, Node *n) {
+    std::string value = locale.lookup(text, args);
+    if (!locale.diagnostic.empty()) {
+        issue("Locale.Lookup", locale.diagnostic, n); missing.a.back()["status"] = "DIAGNOSTIC";
+    }
+    return value;
+}
+Database &UI::textData() {
+    if (!textDatabase) {
+        const J &snapshot = vfs.profile["database"];
+        std::string path = snapshot["file"].str(); requireOutputPath(path);
+        require(hash(readFile(path)) == snapshot["sha256"].str(), "text database snapshot hash mismatch");
+        textDatabase = new Database(path);
+    }
+    return *textDatabase;
+}
+Color UI::inlineColor(const std::string &name) {
+    J args = J::array(); args.add(name);
+    J rows = textData().query("SELECT Red, Green, Blue, Alpha FROM Colors WHERE Type=?", args);
+    require(rows.a.size() == 1, "UNKNOWN inline named color " + name);
+    return Color(rows[0]["Red"].num(), rows[0]["Green"].num(), rows[0]["Blue"].num(), rows[0]["Alpha"].num());
+}
+J UI::inlineIcon(const std::string &name) {
+    J args = J::array(); args.add(name);
+    J rows = textData().query("SELECT m.IconMapping AS glyph, m.IconFontTexture AS font_texture, "
+        "t.IconFontTextureFile AS font_file FROM IconFontMapping m JOIN IconFontTextures t "
+        "ON m.IconFontTexture=t.IconFontTexture WHERE m.IconName=?", args);
+    require(rows.a.size() == 1, "UNKNOWN inline icon/font data " + name);
+    // Resolve real installed font bytes now, even for a token-only data probe.
+    vfs.font(rows[0]["font_file"].str()).glyph((unsigned)rows[0]["glyph"].num());
+    return rows[0];
 }
 void UI::initialize(Node *n) {
     if (n->defer || n->initialized || n->luaFailed)
@@ -772,19 +841,25 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     return inside && (msg == 512 ? n->consumeOver : n->consumeButton);
 }
 void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opacity) {
-    Font &f = vfs.font(n->font);
     std::string style = n->fontStyle.empty() ? "Base" : n->fontStyle;
-    require(f.layers.count(style) != 0, "missing ggxml style " + style);
-    const std::vector<Xml> &layers = f.layers[style];
-    for (size_t reverse = layers.size(); reverse > 0; --reverse) {
+    size_t layerCount = 0;
+    for (size_t k = 0; k < n->run.glyphs.size(); ++k) {
+        const Font &font = *n->run.glyphs[k].font;
+        require(font.layers.count(style) != 0, "missing ggxml style " + style);
+        layerCount = std::max(layerCount, font.layers.find(style)->second.size());
+    }
+    for (size_t reverse = layerCount; reverse > 0; --reverse) {
         size_t i = reverse - 1;
-        std::string name = layers[i].get("tex");
-        require(f.textures.count(name) != 0, "ggxml texture reference");
-        Texture &t = vfs.texture(f.textures[name]);
-        Color c = n->palette[std::min(i, size_t(3))];
-        c.a *= opacity;
         for (size_t k = 0; k < n->run.glyphs.size(); ++k) {
             const TextGlyph &p = n->run.glyphs[k];
+            const Font &f = *p.font;
+            const std::vector<Xml> &layers = f.layers.find(style)->second;
+            if (i >= layers.size()) continue;
+            std::string name = layers[i].get("tex");
+            require(f.textures.count(name) != 0, "ggxml texture reference");
+            Texture &t = vfs.texture(f.textures.find(name)->second);
+            Color c = i == 0 ? p.primary : n->palette[std::min(i, size_t(3))];
+            c.a *= opacity;
             const Glyph &g = *p.glyph;
             if (g.ch == 32 || g.w == 0 || g.h == 0)
                 continue;
@@ -923,6 +998,10 @@ J constants() {
     return c;
 }
 void uiSelfTest() {
+    Locale locale;
+    require(locale.lookup("{plain:upper}", J::array()) == "PLAIN" && locale.diagnostic.empty(), "named upper needs no positional argument");
+    require(locale.lookup("prefix {1_Name} suffix", J::array()).empty() && locale.diagnostic == "missing positional argument 1",
+            "absent argument empties entire form with diagnostic");
     require(anchor(101, 20, 0, 'C', false) == 41 && anchor(101, 104, 0, 'C', false) == -2, "anchor ties");
     require(pair("20.5,10.25", Vec()).json().dump() == "[20,5]", "pair delimiter");
     require(mousePoint(Vec(-1, -3), 2).json().dump() == "[-1,-2]", "signed mouse floor");

@@ -643,7 +643,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 J args = J::array();
                 for (int i = at + 1; i <= lua_gettop(L); ++i)
                     args.add(get(L, i));
-                s = ui.locale.lookup(s, args);
+                s = ui.localize(s, args, n);
             }
             ui.setText(n, s);
             return 0;
@@ -764,7 +764,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             std::string text = luaL_checkstring(L, at);
             if (method == "LocalizeAndSetToolTip") {
                 J args = J::array(); for (int i = at + 1; i <= lua_gettop(L); ++i) args.add(get(L, i));
-                text = ui.locale.lookup(text, args);
+                text = ui.localize(text, args, n);
             }
             n->xml.attr[method == "SetToolTipType" ? "ToolTipType" : "ToolTip"] = text;
             return 0;
@@ -796,7 +796,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         J args = J::array();
         for (int i = 2; i <= lua_gettop(L); ++i)
             args.add(get(L, i));
-        std::string result = ui.locale.lookup(luaL_checkstring(L, 1), args);
+        std::string result = ui.localize(luaL_checkstring(L, 1), args, n);
         lua_pushlstring(L, result.data(), result.size());
         return 1;
     }
