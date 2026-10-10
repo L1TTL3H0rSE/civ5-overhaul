@@ -1921,6 +1921,7 @@ fn session(args: &[String]) -> Result<i32> {
         args.remove(args[..split].iter().position(|a| a == "--interactive").unwrap());
         options(&args, &["--host", "--out", "--timeout-ms"])?
     } else { options(&args, &["--host", "--actions", "--out", "--timeout-ms"])? };
+    let owner_game = host_args.windows(2).any(|w| w[0]=="--profile" && w[1]=="owner-game");
     let out = PathBuf::from(&opts["--out"]);
     fs::create_dir_all(&out).map_err(|e| format!("run directory: {e}"))?;
     let out = out.canonicalize().map_err(|e| e.to_string())?;
@@ -1983,7 +1984,8 @@ fn session(args: &[String]) -> Result<i32> {
         drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers, interactive, observation_version)
     })();
     if let Some(owned) = child.as_mut() {
-        if outcome.is_err() { let _ = owned.0.kill(); }
+        // R11's no-kill profile closes the command pipe and waits for native EOF teardown.
+        if outcome.is_err() && !owner_game { let _ = owned.0.kill(); }
         match owned.0.wait() {
             Ok(exit) => record["host_exit_code"] = json!(exit.code()),
             Err(e) => record["reap_error"] = json!(e.to_string()),

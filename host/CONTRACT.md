@@ -64,6 +64,12 @@ player observations. It permits R7 sparse raw serialization while retaining ever
 semantic snapshot, player audit and Rust guard. The measurement driver uses interval10,
 summary journal2, persistent IO and perf0; initial/final snapshots always serialize.
 The original profiles and their sparse/session refusal are unchanged.
+For `owner-game`, a Rust guard failure remains FAIL, closes the native command
+pipe and waits for the host's EOF teardown. It does not terminate the child.
+Other profiles retain their historical containment behavior. A native T139
+control with a non-owned unit fails at the Rust boundary and the host exits2
+itself on `EOF before close`; the first pre-fix T42 control's child termination
+is retained as a failed control, not claimed compliant.
 
 # R8 native save qualification boundary
 

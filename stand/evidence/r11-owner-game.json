@@ -3591,7 +3591,22 @@
     "reference_bundle": "untouched",
     "source_inputs": "copies with SHA256; main .env not read",
     "vp_tree": "host/work/r11/vp-x64 (independent local clone on codex/R11)",
-    "cleanup": "host/work/r11/cleanup.json"
+    "cleanup": "host/work/r11/cleanup.json",
+    "native_child_terminations": [
+      {
+        "run": "stand/runs/r11-t42-guarded",
+        "cause": "Pre-existing Rust containment killed its own child after the new checker used null instead of the native empty [] mission schema.",
+        "status": "CONSTRAINT_DEVIATION_RETAINED"
+      }
+    ],
+    "owner_error_cleanup": {
+      "status": "PASS",
+      "run": "stand/runs/r11-native-eof",
+      "runtime_error": "observed own unit is missing",
+      "native_exit_code": 2,
+      "native_reason": "EOF before close",
+      "behavior": "Guard remains FAIL; close pipe and wait for native exit, no terminate call."
+    }
   },
   "limits": [
     "Continuation and mission controls are not accepted by this load sweep.",
