@@ -140,6 +140,19 @@ def freeze():
     state['mods_database'] = str(session_db)
     profile['m2_mod_registry'] = dict(persisted_input=identity(input_db), session=identity(session_db),
         basis='private session initialized from explicit owner-selected ID/version pairs; Enabled is not consulted')
+    userdata = core / 'userdata'
+    userdata.mkdir(exist_ok=True)
+    profile['m2_userdata_inputs'] = []
+    for name in ('civ5_uiscale', 'Enhanced User Interface Options', 'df3333a4-44be-4fc3-9143-21706ff451d5'):
+        original = MODS.parent / 'ModUserData' / (name + '-1.db')
+        assert not any(Path(str(original) + suffix).exists() for suffix in ('-wal', '-shm', '-journal'))
+        data = corpus.read(original)
+        target = userdata / original.name
+        if not target.exists():
+            target.write_bytes(data)
+        profile['m2_userdata_inputs'].append(dict(source=corpus.key(original),
+            source_sha256=hashlib.sha256(data).hexdigest(), copy=identity(target)))
+    state['userdata_root'] = str(userdata)
     # EXE metadata uses the same gameplay/text input copies as the core.
     for field, name in [('database', 'modded.db'), ('localization', 'localization.db')]:
         info = identity(core / name)
