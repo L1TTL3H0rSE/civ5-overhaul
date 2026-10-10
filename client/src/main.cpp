@@ -108,9 +108,12 @@ int main(int argc, char **argv) {
                     if (call["api"].str() == "Steam.SetOverlayNotificationPosition") callLocation = located;
                 }
                 require(lookupLocation && callLocation, "caught provider lookup/invocation keep Lua callsite");
-                lua.providerState["can_enable_mod_statuses"]["[\"fixture-mod\",1]"] = 3;
+                lua.providerState["enabled_pairs"] = J::array();
+                lua.providerState["eligible_packages"] = J::array();
+                lua.providerState["relationship_tables"] = parseJson("{\"ModRelationships\":[{\"ModID\":\"fixture-mod\",\"Version\":1,\"Type\":2,"
+                    "\"RelModId\":\"missing-dependency\",\"MinVersion\":1,\"MaxVersion\":1}],\"DlcRelationships\":[],\"GameVersionRelationships\":[],\"ModProperties\":[]}");
                 require(lua.evaluate(a, "return Modding.CanEnableMod({{'fixture-mod',1,Controls.Probe}})[1]==3").boolean(),
-                        "declared fixture status uses mod/version pair, not caller's extra button");
+                        "computed missing dependency uses mod/version pair, not caller's extra button");
             }
             puts("PASS parser/hash/loader rejection self-checks");
             {
