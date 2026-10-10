@@ -55,13 +55,17 @@ static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& 
         sessionId=id;
         bool valid = version=="1" && (in >> turn >> phase >> player >> unit >> type >> from >> choice >> symbol) && !(in >> extra)
             && turn==sessionTurn && phase=="diplomacy" && player==g.diplomacyTo && unit==-1 && type=="diplomacy_choice"
-            && from==g.diplomacyFrom && (g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION ? choice==0 : choice==1 || choice==2) && symbol=="-";
+            && from==g.diplomacyFrom && (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US ? choice==1 || choice==2 : choice==0) && symbol=="-";
         if (!valid) { disposition="rejected"; reason="diplomacy choice not applicable: requires the pending speaker and an observed button"; continue; }
         int beforeHuman=-1, beforeAI=-1, afterHuman=-1, afterAI=-1;
         std::string humanFriend="Players["+num(player)+"]:IsDoF("+num(from)+")", aiFriend="Players["+num(from)+"]:IsDoF("+num(player)+")";
         if (!readOnlyScalar(engine.script.state(),humanFriend,beforeHuman) || !readOnlyScalar(engine.script.state(),aiFriend,beforeAI)) { err="native friendship state unavailable"; return false; }
         if (!journal(ctx,"diplomacy",player,-1,"diplomacy_choice","{\"player\":" + num(from) + ",\"choice\":" + num(choice) + "}")) return false;
         g.diplomacyReply=g.diplomacyMessage;
+        if (g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
+            if (!engine.scratchCall("deal:ClearItems(); Players["+num(from)+"]:DoTradeScreenClosed(true); assert(deal:GetNumItems()==0)")) { err=g.errMsg; return false; }
+            engine.ui.releaseScratchDeal();
+        }
         if (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) {
             g.diplomacyResponding=true; g.diplomacyReply.clear();
             ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);

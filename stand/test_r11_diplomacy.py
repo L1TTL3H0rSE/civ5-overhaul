@@ -16,7 +16,10 @@ class BlankDiscussion(unittest.TestCase):
         answer=agent.decide(obs)['command']
         self.assertEqual(answer,parse('diplomacy_choice 1 0',obs,None)[1]['command'])
         self.assertEqual(run_episode.wire_command(answer,1,obs)['phase'],'diplomacy')
-        for state,ids in [(12,[1,2]),(28,[0]),(13,[0])]:
+        trade=copy.deepcopy(obs);trade['choices']['diplomacy'][0]['state']=4
+        self.assertEqual(agent.decide(trade)['command'],answer)
+        with self.assertRaises(ValueError):parse('diplomacy_choice 1 1',trade,None)
+        for state,ids in [(4,[1,2]),(12,[1,2]),(28,[0]),(13,[0])]:
             bad=copy.deepcopy(obs); bad['choices']['diplomacy'][0].update(state=state,options=[dict(id=i,text_key='TXT_KEY_BACK_BUTTON',text='Back') for i in ids])
             with self.subTest(state=state,ids=ids),self.assertRaises(ValueError):agent.validate_observation(bad)
 

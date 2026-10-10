@@ -395,8 +395,8 @@ impl Observation {
             }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
             if let Some(dialogs) = &choices.diplomacy {
-                if dialogs.len()>1 || dialogs.iter().any(|d| ![12,28].contains(&d.state) || !contacts.contains(&d.from) || d.message.is_empty()
-                    || d.options.iter().map(|o| o.id).collect::<Vec<_>>() != if d.state==12 { vec![0] } else { vec![1,2] }
+                if dialogs.len()>1 || dialogs.iter().any(|d| ![4,12,28].contains(&d.state) || !contacts.contains(&d.from) || d.message.is_empty()
+                    || d.options.iter().map(|o| o.id).collect::<Vec<_>>() != if d.state==28 { vec![1,2] } else { vec![0] }
                     || d.options.iter().any(|o| !o.text_key.starts_with("TXT_KEY_") || o.text.is_empty())) {
                     return Err("invalid mandatory diplomacy dialog".into());
                 }

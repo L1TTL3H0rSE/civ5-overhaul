@@ -3636,6 +3636,395 @@
         "3 Rust observation/pending controls PASS",
         "Native guarded T139->T140 PASS"
       ]
+    },
+    {
+      "id": "R11-03",
+      "category": 1,
+      "status": "FIXED_FOR_EXPLICIT_REFUSAL",
+      "before": "stand/runs/r11-t139-c",
+      "after": "stand/runs/r11-t139-d",
+      "call": "ui.SetScratchDeal",
+      "cause": "Human trade offer required native scratch storage and a real explicit response.",
+      "observed_offers": [
+        {
+          "turn": 142,
+          "from": 8,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 3,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 9,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 9
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            }
+          ]
+        },
+        {
+          "turn": 144,
+          "from": 2,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            }
+          ]
+        },
+        {
+          "turn": 145,
+          "from": 7,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 2,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            }
+          ]
+        }
+      ],
+      "measurement": "All recorded offers were explicitly refused through the guarded pending-turn boundary; T142->T143 and later turns completed. Friendship bits remained unchanged."
+    },
+    {
+      "id": "R11-04",
+      "category": 1,
+      "status": "UNSUPPORTED",
+      "consumer": "human choosing Accept or editing an AI trade offer",
+      "observed_offers": [
+        {
+          "turn": 142,
+          "from": 8,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 3,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 9,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 9
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            }
+          ]
+        },
+        {
+          "turn": 144,
+          "from": 2,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            }
+          ]
+        },
+        {
+          "turn": 145,
+          "from": 7,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 2,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            }
+          ]
+        }
+      ],
+      "legal_original_options": [
+        "Accept / propose current native deal",
+        "Refuse",
+        "Edit offer / seek an agreeable deal"
+      ],
+      "supported_options": [
+        "Refuse (button 0)"
+      ],
+      "limit": "No accept or counteroffer command; dialog declares the limitation. No game engine refusal is invented for unimplemented client commands."
     }
   ]
 }

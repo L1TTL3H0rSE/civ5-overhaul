@@ -1,5 +1,16 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+State4 trade offers retain a deep native scratch-deal copy until an explicit
+answer. Offered item tuples (type, duration, final turn, data1/2/3, flag, giving
+player) are recorded in `trade_offers.jsonl` and shown in the dialog. Button0
+Refuse clears the native scratch items, calls the AI's `DoTradeScreenClosed(true)`
+and completes the request. Native UI concession/demand flags retain their real
+setter/getter values. The scratch allocation is released after refusal.
+**R11-04: Accept and counteroffers are not implemented**: these are legal in the
+original trade UI but are not advertised as executable commands by this boundary.
+The displayed dialog states that limit. Do not interpret its button list as the
+complete trade UI. Other trade states (demand, request, gift) still refuse.
+
 Golden-age start/end callbacks journal the turn and native golden-age duration of
 every alive player, including turn-active flags. The callback has no player
 argument, so the host does not invent one. The original unsupported call is

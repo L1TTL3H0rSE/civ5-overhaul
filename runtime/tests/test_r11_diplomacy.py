@@ -12,6 +12,7 @@ class BackObservation(unittest.TestCase):
     def test_back_only_for_blank_discussion(self):
         blank=DIALOG+"; obs['choices']['diplomacy'][0].update(state=12,options=[dict(id=0,text_key='TXT_KEY_BACK_BUTTON',text='Back')])"
         self.passed(self.invoke(flags=self.flags,condition='True',mutation=blank))
+        self.passed(self.invoke(flags=self.flags,condition='True',mutation=blank+"; obs['choices']['diplomacy'][0]['state']=4"))
         for mutation in ("['state']=13", "['state']=28", "['options'][0]['id']=1"):
             with self.subTest(mutation=mutation):self.refused(self.invoke(flags=self.flags,condition='True',mutation=blank+"; obs['choices']['diplomacy'][0]"+mutation))
 

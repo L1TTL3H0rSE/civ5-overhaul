@@ -402,13 +402,35 @@ struct ScriptSystem : ScriptSystemStubs {
 struct UserInterface : UserInterfaceStubs {
     ICvGameContext1* ctx;
     int selectedPlayer, selectedUnit;
+    unsigned scratchDeal;
     unsigned unitMessageSequence;
     bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
     int cycle;
     bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    ICvDeal1* GetScratchDeal() override { R1_ICV("ui.GetScratchDeal")
+        if (scratchDeal==UINT_MAX) { fail("scratch deal not initialized"); return NULL; }
+        ICvGameDeals1* deals=ctx->GetGame()->GetGameDeals(); ICvDeal1* result=deals->GetDeal(scratchDeal); deals->Destroy(); return result;
+    }
+    void SetScratchDeal(ICvDeal1* source) override { R1_ICV("ui.SetScratchDeal")
+        if (!source) { fail("null scratch deal"); return; }
+        ICvGameDeals1* deals=ctx->GetGame()->GetGameDeals();
+        if (scratchDeal==UINT_MAX) scratchDeal=deals->CreateDeal();
+        ICvDeal1* copy=deals->GetDeal(scratchDeal);
+        if (!copy) { deals->Destroy(); fail("scratch deal allocation failed"); return; }
+        copy->CopyFrom(source); copy->Destroy(); deals->Destroy();
+    }
+    void releaseScratchDeal() {
+        if (scratchDeal==UINT_MAX) return;
+        ICvGameDeals1* deals=ctx->GetGame()->GetGameDeals(); deals->DestroyDeal(scratchDeal); deals->Destroy(); scratchDeal=UINT_MAX;
+    }
+    bool aiRequestingConcessions=false, humanMakingDemand=false;
+    void SetAIRequestingConcessions(bool value) override { R1_ICV("ui.SetAIRequestingConcessions") aiRequestingConcessions=value; }
+    bool IsAIRequestingConcessions() const override { R1_ICV("ui.IsAIRequestingConcessions") return aiRequestingConcessions; }
+    void SetHumanMakingDemand(bool value) override { R1_ICV("ui.SetHumanMakingDemand") humanMakingDemand=value; }
+    bool IsHumanMakingDemand() const override { R1_ICV("ui.IsHumanMakingDemand") return humanMakingDemand; }
     uint AddUnitMessage(uint parent, const IDInfo& unit, PlayerTypes player, bool force, int length, const char* text,
                         LPCTSTR sound, InterfaceMessageTypes type, LPCSTR icon, ColorTypes color, int x, int y,
                         bool offscreen, bool onscreen) override {
@@ -786,11 +808,29 @@ struct Engine : EngineStubs {
     PlayerTypes active() { return ctx->GetGame()->GetActivePlayer(); }
     void sendTurnComplete() override { R1_ICV("engine.sendTurnComplete") turnComplete[active()] = true; }
     bool sendTurnUnready() override { R1_ICV("engine.sendTurnUnready") turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
+    bool scratchCall(const std::string& code, std::string* result=NULL) {
+        lua_State* L=script.state(); int top=lua_gettop(L);
+        ICvDeal1* deal=ui.GetScratchDeal(); if (!deal) return false;
+        bool ok=luaL_loadstring(L,("local deal=...; "+code).c_str())==0;
+        if (ok) { ctx->GetScriptSystemUtility()->PushCvDealInstance(L,deal); ok=lua_pcall(L,1,result?1:0,0)==0; }
+        if (ok && result) { ok=lua_type(L,-1)==LUA_TSTRING; if(ok) *result=lua_tostring(L,-1); }
+        if (!ok) fail(std::string("native scratch deal call failed: ")+(lua_tostring(L,-1)?lua_tostring(L,-1):"non-string result"));
+        lua_settop(L,top); deal->Destroy(); return ok;
+    }
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override { R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
 #ifdef CIV5_HOST_X64
-        if (!strcmp(g.arg("session"), "stdio") && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION) && data == -1 && g.diplomacyFrom == -1 && message) {
+        if (!strcmp(g.arg("session"), "stdio") && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyMessage = message;
+            if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
+                std::string items;
+                if (!scratchCall("local rows={}; deal:ResetIterator(); assert(deal:GetNumItems()>0); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&items)) return;
+                g.diplomacyMessage += "\nOffered items: " + items + "\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).";
+                FILE* log=fopen((std::string(g.arg("out"))+"\\trade_offers.jsonl").c_str(),"a");
+                if (!log) { fail("cannot journal offered trade"); return; }
+                int wrote=fprintf(log,"{\"turn\":%d,\"from\":%d,\"to\":%d,\"state\":%d,\"items\":%s}\n",ctx->GetGame()->GetGameTurn(),player,active(),state,items.c_str());
+                if(fclose(log)||wrote<0) { fail("trade offer journal failed"); return; }
+            }
             ui.diploActive = true; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
         }
         if (g.diplomacyResponding && player == g.diplomacyFrom && state == DIPLO_UI_STATE_BLANK_DISCUSSION && message && data == -1) {
