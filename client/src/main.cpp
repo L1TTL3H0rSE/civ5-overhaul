@@ -12,7 +12,7 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
-            Vfs v("", "", "client/spec");
+            Vfs v("", "", "client/spec", profile);
             UI ui(v, 3840, 2160, 2, false);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
             Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
@@ -44,6 +44,18 @@ int main(int argc, char **argv) {
             bool rejected = false;
             try { requireOutputPath("../unsafe.db"); } catch (...) { rejected = true; }
             require(rejected, "user-data write boundary");
+            if (profile.has("database")) {
+                require(lua.evaluate(a, "local q=DB.CreateQuery('SELECT ? AS value'); local first=q(7); "
+                    "assert(first().value==7 and first()==nil and first().value==7); local second=q(9); "
+                    "assert(first().value==9 and second()==nil); local r=DB.Query('SELECT NULL AS empty, 0 AS id')(); "
+                    "assert(r.empty==nil and r.id==0 and type(getmetatable(r))=='table'); r.id=8; "
+                    "assert(not pcall(function() r.new=1 end)); "
+                    "assert(not pcall(DB.Query,'DELETE FROM Civilizations')); "
+                    "local t=GameInfo.Civilizations; local row=t[14]; "
+                    "assert(type(t)=='userdata' and row==t.CIVILIZATION_ROME and row==t({ID=14})()); "
+                    "local it=t({ID=-1}); return it()==nil and it()==nil and GameInfo.AbsentTable==nil").boolean(),
+                    "C2-DB retained cursors, row rules, cache identity, exhaustion and read-only boundary");
+            }
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
         }

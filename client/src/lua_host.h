@@ -20,6 +20,17 @@ struct PendingEvent {
     std::string name;
     J args;
 };
+struct QueryCursor {
+    Statement *statement;
+    int table;
+    bool exhausted, reusable;
+    QueryCursor(Statement *s, int t = -1) : statement(s), table(t), exhausted(false), reusable(t < 0) {}
+};
+struct InfoTable {
+    std::string name;
+    J columns;
+    int cache;
+};
 class LuaHost : public Hooks {
     std::map<Node *, int> handles;
     static int call(lua_State *L);
@@ -27,6 +38,7 @@ class LuaHost : public Hooks {
     static int providerIndex(lua_State *L);
     static int eventIndex(lua_State *L);
     static int readOnly(lua_State *L);
+    static int rowIndex(lua_State *L);
     int dispatch(lua_State *L, Node *node, const std::string &name);
     void closure(lua_State *L, Node *node, const std::string &name, lua_CFunction fn = call);
     void proxy(lua_State *L, const char *library);
@@ -46,6 +58,9 @@ class LuaHost : public Hooks {
     std::vector<Database *> stores;
     std::vector<J> iterators;
     std::vector<size_t> iteratorPositions;
+    Database *data;
+    std::vector<QueryCursor> queries;
+    std::vector<InfoTable> infoTables;
     bool closeRequested;
     // In-memory instrumentation chunks supplied only by the headless vector driver.
     std::map<std::string, std::string> includeFixtures;
@@ -56,6 +71,9 @@ class LuaHost : public Hooks {
     J typed(lua_State *L, int index);
     static bool menuProvider(const std::string &name);
     int menu(lua_State *L, Node *node, const std::string &name);
+    int database(lua_State *L, Node *node, const std::string &name);
+    Database &dataView();
+    void row(lua_State *L, Node *node, const J &value, const J &columns, int table = -1);
     J modRows(const std::string &sql, const J &args = J::array());
     void control(lua_State *L, Node *node);
     void fillInstance(lua_State *L, int table, Node *node);

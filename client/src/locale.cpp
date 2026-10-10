@@ -5,13 +5,20 @@ void Locale::load(Vfs &vfs) {
     if (loaded)
         return;
     std::string path = "user/cache/Localization-Merged.db";
-    Bytes identity = vfs.read(path);
+    const J &snapshot = vfs.profile["localization"];
+    bool frozen = snapshot.type == J::Object;
+    if (frozen) { path = snapshot["file"].str(); requireOutputPath(path); }
+    Bytes identity = frozen ? readFile(path) : vfs.read(path);
     require(identity.size() > 16 && memcmp(&identity[0], "SQLite format 3", 15) == 0,
             "localization SQLite header");
-    Database db(vfs.physical(path));
+    if (frozen) require(hash(identity) == snapshot["sha256"].str(), "localization snapshot hash mismatch");
+    Database db(frozen ? path : vfs.physical(path));
     J values;
     try { values = db.query("SELECT Tag, Text FROM Language_en_US"); }
-    catch (const std::exception &) { values = db.query("SELECT Tag, Text FROM LocalizedText"); }
+    catch (const std::exception &) {
+        J args = J::array(); args.add(frozen ? snapshot["language"].str() : "en_US");
+        values = db.query("SELECT Tag, Text FROM LocalizedText WHERE Language=?", args);
+    }
     for (size_t i = 0; i < values.a.size(); ++i)
         if (values[i]["Tag"].type == J::String && values[i]["Text"].type == J::String)
             rows[values[i]["Tag"].str()] = values[i]["Text"].str();

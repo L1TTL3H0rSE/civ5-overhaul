@@ -28,7 +28,7 @@ bool LuaHost::menuProvider(const std::string &name) {
         "Modding.GetLatestInstalledModVersion", "Modding.GetModBrowserInstalledListings",
         "Modding.GetModBrowserDownloadingListings", "Modding.GetInstallProgress", "Modding.CanEnableMod",
         "Modding.GetMapFiles", "Modding.ActivateDLC", "ContentManager.GetAllPackageIDs",
-        "ContentManager.GetPackageDescription", "ContentManager.IsUpgrade", "ContentManager.IsActive", "DB.Query"
+        "ContentManager.GetPackageDescription", "ContentManager.IsUpgrade", "ContentManager.IsActive", "DB.Query", "DB.CreateQuery"
     };
     for (size_t i = 0; i < sizeof(names) / sizeof(*names); ++i) if (name == names[i]) return true;
     return false;
@@ -304,7 +304,6 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
         effects["activation_effect"] = "no change: initialized DLC registry and empty active-mod import state already match target";
         return 0;
     }
-    if (name == "DB.Query") throw std::runtime_error("UNKNOWN DB.Query: next analyst provider scope");
     return -1;
 }
 }

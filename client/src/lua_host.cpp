@@ -9,7 +9,7 @@ Node *luaControl(lua_State *L, int i) {
 }
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
-      closeRequested(false) {
+      data(NULL), closeRequested(false) {
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
@@ -27,6 +27,8 @@ LuaHost::LuaHost(UI &u)
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
     lua_close(state);
+    for (size_t i = 0; i < queries.size(); ++i) delete queries[i].statement;
+    delete data;
     for (size_t i = 0; i < stores.size(); ++i) delete stores[i];
 }
 void LuaHost::push(lua_State *L, const J &v) {
@@ -75,6 +77,11 @@ J LuaHost::get(lua_State *L, int i, int depth) {
     }
     if (t == LUA_TUSERDATA) {
         lua_getmetatable(L, i);
+        lua_getfield(L, -1, "__info_table");
+        if (lua_isstring(L, -1)) {
+            J out = J::object(); out["gameinfo_table"] = lua_tostring(L, -1); lua_pop(L, 2); return out;
+        }
+        lua_pop(L, 1);
         lua_getfield(L, -1, "__store");
         bool store = lua_toboolean(L, -1) != 0;
         lua_pop(L, 2);
@@ -289,7 +296,8 @@ void LuaHost::environment(Node *n) {
             lua_setfield(L, -2, "__absent_gamecore");
         }
         lua_newtable(L);
-        closure(L, n, providers[i], providerIndex);
+        closure(L, n, service == "GameInfo" || service == "GameDefines" ? service + ".lookup" : service,
+                service == "GameInfo" || service == "GameDefines" ? call : providerIndex);
         lua_setfield(L, -2, "__index");
         lua_setmetatable(L, -2);
         lua_pushvalue(L, -1);
@@ -525,6 +533,8 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int dbResult = database(L, n, name);
+    if (dbResult >= 0) return dbResult;
     int provided = menu(L, n, name);
     if (provided >= 0) return provided;
     if (name == "print") return 0; // Lua console messages are retained in calls, never mixed into vector JSON.
