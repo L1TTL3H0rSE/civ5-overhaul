@@ -288,7 +288,7 @@ void LuaHost::environment(Node *n) {
         lua_setfield(L, -2, i->first.c_str());
     }
     lua_setfield(L, -2, "Controls");
-    J all = constants();
+    J all = menuConstants();
     for (std::map<std::string, J>::const_iterator i = all.o.begin(); i != all.o.end(); ++i) {
         push(L, i->second);
         lua_setfield(L, -2, i->first.c_str());

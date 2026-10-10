@@ -8,6 +8,7 @@ extern "C" {
 }
 namespace c3 {
 Node *luaControl(lua_State *L, int index);
+J menuConstants();
 J decodeMapHeader(const Bytes &bytes);
 J mapPreviewFromHeader(const J &header, const J &info);
 int modEnableStatus(const J &state, const J &candidate);
