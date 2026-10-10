@@ -238,6 +238,8 @@ def compare(directory):
     if ref[:2] != (3840, 2160) or own[:2] != ref[:2]:
         for row in report['regions']:
             row['status'] = 'NOT VERIFIED: client viewport gate failed'
+        for row in report['label_offsets']:
+            row['status'] = 'NOT VERIFIED: client viewport gate failed'
         report['reason'] = 'separate profile: viewport gate failed; comparison stopped'
         return report
     if any(report[g+'_stability']['status'] != 'STABLE' for g in ('ref', 'own')):
@@ -307,6 +309,23 @@ def self_test():
     for x, y in [(0, 0), (0, 1), (0, 2), (3, 2), (4, 2), (3, 3), (4, 3)]:
         test_rgb[(y*7+x)*3:(y*7+x)*3+3] = bytes([200]*3)
     assert text_bbox((7, 5, test_rgb), [0, 0, 7, 5], True)['bbox'] == [3, 2, 2, 2]
+    # A4b supplied a real reference at a different viewport; it was not missing.
+    import tempfile
+    from unittest.mock import patch
+    out = Path(__file__).resolve().parents[1] / 'out'
+    out.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out) as temporary:
+        directory = Path(temporary)
+        for group in ('ref', 'own'):
+            for i in range(1, 4):
+                (directory / f'{group}-{i}.png').write_bytes(png_bytes(2, 1, bytes(6)))
+        (directory / 'own-tree.json').write_text('{}', encoding='utf-8')
+        with patch(__name__ + '.regions', return_value=[dict(name='test.label', rect=[0, 0, 2, 1], kind='label')]):
+            gated = compare(directory)
+        assert gated['ref_stability']['status'] == gated['own_stability']['status'] == 'STABLE'
+        assert gated['verdict'] == 'NOT VERIFIED' and not (directory / 'diff.png').exists()
+        assert gated['label_offsets'][0]['status'] == 'NOT VERIFIED: client viewport gate failed'
+        assert gated['label_offsets'][0]['own_minus_reference_xywh'] is None
     print('PASS compare PNG/CRC/RGB metrics/strict threshold/bounds/stability checks')
 
 
