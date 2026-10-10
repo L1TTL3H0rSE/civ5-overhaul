@@ -298,6 +298,25 @@ const Glyph &Font::glyph(unsigned ch) const {
     require(i != glyphs.end(), "font lacks requested and fallback space glyph");
     return i->second;
 }
+// C2-LOAD-25: eligibility precedes rank; Common art has no UI-skin predicate.
+bool eligibleSkin(const J &a, const std::string &selectedSet, const std::string &platform, const J &criteria) {
+    if (!a.has("set") || !a.has("platform")) return false;
+    if (a["set"].str() != "BaseGame" && (selectedSet.empty() || a["set"].str() != selectedSet)) return false;
+    if (a["platform"].str() != "Common" && a["platform"].str() != platform) return false;
+    for (std::map<std::string, J>::const_iterator i = criteria.o.begin(); i != criteria.o.end(); ++i)
+        if (!a.has(i->first) || a[i->first].dump() != i->second.dump()) return false;
+    return true;
+}
+J eligibleMounts(const J &registered, const J &profile) {
+    J out = J::array();
+    for (size_t i = 0; i < registered.a.size(); ++i) {
+        const J &m = registered[i];
+        if (!profile.has("selected_ui_set") || !m.has("skin") ||
+            eligibleSkin(m["skin"], profile["selected_ui_set"].str(), profile["current_platform"].str(),
+                         profile["skin_criteria"])) out.add(m);
+    }
+    return out;
+}
 J orderMounts(const J &registered) {
     J out = J::array();
     for (size_t i = 0; i < registered.a.size(); ++i) {
@@ -365,7 +384,7 @@ Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spe
 void Vfs::configureMounts(const J &input) {
     resolved.clear();
     profile = input;
-    mounts = orderMounts(input["mounts_in_registration_order"]);
+    mounts = orderMounts(eligibleMounts(input["mounts_in_registration_order"], input));
     rootEntries = input["root_entries"];
     refreshIncludes();
 }
@@ -379,6 +398,8 @@ J Vfs::mountReport() const {
     J r = J::object();
     r["profile"] = profile;
     r["ordered_mounts"] = mounts;
+    r["selected_ui_set"] = profile["selected_ui_set"];
+    r["current_platform"] = profile["current_platform"];
     r["root_entries"] = rootEntries;
     r["include_file_list"] = enumerateLua(mounts, rootEntries);
     r["selections"] = selections;

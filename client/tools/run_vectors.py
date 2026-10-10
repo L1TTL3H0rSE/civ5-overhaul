@@ -11,6 +11,9 @@ import hashlib
 
 def stimulus_input(vector):
     value = copy.deepcopy(vector['input'])
+    # C2-STYLE-13 retains explicitly source-qualified Expansion1 fixtures.
+    value['fixture_styles'] = [path for path in vector.get('assets', [])
+                               if path.rsplit('/', 1)[-1].startswith('Styles') and path.endswith('.xml')]
     value['c2d_protocol'] = vector['id'].startswith(('C2-AUDIO-menu.', 'C2-TOOLTIP.')) or any(
         rule.startswith(prefix) and int(rule.rsplit('-', 1)[1]) >= minimum
         for rule in vector.get('rules', []) for prefix, minimum in [('C2-ENV-', 11), ('C2-LOCALE-', 8), ('C2-INSTANCE-', 12), ('C2-LOAD-', 20)])

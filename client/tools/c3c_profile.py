@@ -186,8 +186,12 @@ def main():
     parser.add_argument('--mods', type=Path, default=MODS)
     parser.add_argument('--inputs', type=Path, default=Path('client/m1-inputs.json'))
     parser.add_argument('--out', type=Path, default=Path('client/out/c3c-profile.json'))
+    parser.add_argument('--selected-ui-set', default='Expansion2', help='C2-LOAD-25 declared UI set; owner source parity unknown')
+    parser.add_argument('--ui-platform', default='PC')
     args = parser.parse_args()
-    profile = freeze(args.install.resolve(), args.mods.resolve(), json.loads(args.inputs.read_text(encoding='utf-8')))
+    inputs = json.loads(args.inputs.read_text(encoding='utf-8'))
+    inputs.update(selected_ui_set=args.selected_ui_set, current_platform=args.ui_platform)
+    profile = freeze(args.install.resolve(), args.mods.resolve(), inputs)
     destination(args.out).write_text(json.dumps(profile, indent=2) + '\n', encoding='utf-8')
     print(profile['name'], 'owner parity NOT VERIFIED;', len(profile['data_reads']), 'DATA identities')
 
