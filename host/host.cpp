@@ -48,7 +48,7 @@ static struct Run {
     std::string errStage, errMsg;
     std::vector<std::string> asserts, snapshots;
     std::map<std::string, int> calls, unsupported;
-    int turn, alive, movedUnit, movesAfterCommand;
+    int turn, alive, movedUnit, movesAfterCommand, commandSequence;
     int combatSequence, combatAttackerPlayer, combatAttackerUnit, combatDefenderPlayer, combatDefenderUnit;
     int combatFinalAttacker, combatFinalDefender;
     std::string lastCombat;
@@ -62,7 +62,7 @@ static struct Run {
     std::string diplomacyMessage, diplomacyReply;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
-    Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0),
+    Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
         combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyState(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
@@ -131,11 +131,10 @@ static void fail(const std::string& msg);
 // Ordered protocol records, deliberately without wall-clock alignment.
 static bool journal(ICvGameContext1* ctx, const char* phase, int player, int unit,
                     const char* type, const std::string& params) {
-    static int seq = 0;
     FILE* f = fopen((std::string(g.arg("out")) + "\\commands.jsonl").c_str(), "a");
     if (!f) { fail("cannot write command journal"); return false; }
     int wrote = fprintf(f, "{\"seq\":%d,\"turn\":%d,\"phase\":%s,\"player\":%d,\"unit\":%d,\"type\":%s,\"params\":%s}\n",
-            ++seq, CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(), jstr(phase).c_str(), player, unit, jstr(type).c_str(), params.c_str());
+            ++g.commandSequence, CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(), jstr(phase).c_str(), player, unit, jstr(type).c_str(), params.c_str());
     if (fclose(f) || wrote < 0) { fail("command journal write failed"); return false; }
     return true;
 }

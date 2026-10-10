@@ -53,6 +53,10 @@ CIV5CORE_API const char* civ5core_submit(civ5core_handle handle, const char* req
 typedef void (*civ5core_progress_callback)(void* user, const char* progress_json);
 CIV5CORE_API const char* civ5core_end_turn(civ5core_handle handle, uint32_t timeout_ms,
     civ5core_progress_callback progress, void* user);
+/* Writes save v2 at a healthy human checkpoint, never overwrites an existing file.
+ * Keep the matching bundle, original DB copies and mods registry for a fresh-core load.
+ */
+CIV5CORE_API int civ5core_save(civ5core_handle handle, const char* new_save_path);
 /* At most 4096 ordered native records per pull; [] means empty. Safe in progress callbacks.
  * Copy immediately; close discards undrained events. No caller Lua code runs during capture.
  */

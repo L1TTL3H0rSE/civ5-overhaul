@@ -201,6 +201,7 @@ void destroyCore() {
     std::string previousJournal = closing->previousJournal;
     DeleteCriticalSection(&closing->engine.lock);
     g_snapshotLua = NULL; g_snapshotDb = NULL; saveUI = NULL;
+    pendingWonderRefunds.clear();
     delete closing; core = NULL;
     r1_journal_close();
     SetEnvironmentVariableA("CIV5_R1_JOURNAL", hadJournal ? previousJournal.c_str() : NULL);
@@ -312,6 +313,7 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         DWORD n = GetModuleFileNameA(module, self, MAX_PATH);
         requireCore(n && n < MAX_PATH, "cannot identify core library path");
         if (!prepareRuntimeSave(self, g.arg("dll"), g.arg("db"), g.arg("text"), path, g.arg("mods"), coreError)) throw std::runtime_error(coreError);
+        configureRuntimeSaveVersion(2);
         initializeCore();
         if (!loadSave(core->context, save.c_str(), coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->DoGameStarted();
@@ -399,6 +401,22 @@ extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
         coreTurnControl = NULL;
         return result;
     } catch (const std::exception& error) { if (entered) { coreTurnControl = NULL; core->failed = true; } coreError = error.what(); return NULL; }
+}
+extern "C" int civ5core_save(civ5core_handle id, const char* path) {
+    coreError.clear();
+    try {
+        checkLoaded(id); CoreOperation operation; ensureBoundary();
+        requireCore(g.diplomacyFrom < 0, "save refused during pending diplomacy");
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)core->player));
+        requireCore(game->GetActivePlayer() == core->player && player->IsHuman() && player->IsTurnActive(), "save requires active human control");
+        std::string save = absolutePath(path);
+        requireCore(GetFileAttributesA(save.c_str()) == INVALID_FILE_ATTRIBUTES, "save output already exists");
+        requireCore(snapshot(core->context, "final"), "save checkpoint audit failed");
+        configureRuntimeSaveVersion(2);
+        if (!writeRuntimeSave(core->context, save.c_str(), coreError, -1)) throw std::runtime_error(coreError);
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
 extern "C" const char* civ5core_drain_events(civ5core_handle id) {
     coreError.clear();

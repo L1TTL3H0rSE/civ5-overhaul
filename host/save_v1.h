@@ -1,5 +1,6 @@
 // Included by save.cpp on AMD64 only. Wire contract: save_format.md.
 #include <wincrypt.h>
+#include <psapi.h>
 #include <stdexcept>
 #include <map>
 #include "save_history.h"
@@ -73,9 +74,30 @@ static std::string saveFileHash(const char* path) {
     } catch (...) { if (f) fclose(f); throw; }
 }
 
+static HMODULE runtimeSaveDependency(const char* name) {
+    HMODULE module = GetModuleHandleA(name);
+    if (module) return module;
+    // An embedding caller need not have the DLL's VC90 activation context.
+    HMODULE modules[1024]; DWORD bytes = 0;
+    if (!EnumProcessModules(GetCurrentProcess(), modules, sizeof modules, &bytes) || bytes > sizeof modules)
+        throw std::runtime_error("cannot enumerate loaded save runtime dependencies");
+    for (unsigned i = 0; i < bytes / sizeof modules[0]; ++i) {
+        char path[MAX_PATH]; DWORD n = GetModuleFileNameA(modules[i], path, MAX_PATH);
+        if (!n || n >= MAX_PATH) throw std::runtime_error("cannot identify loaded runtime dependency");
+        const char* file = strrchr(path, '\\'); file = file ? file + 1 : path;
+        if (_stricmp(file, name)) continue;
+        if (module) throw std::runtime_error("ambiguous loaded save runtime dependency");
+        module = modules[i];
+    }
+    return module;
+}
+
 bool prepareRuntimeSave(const char* executable, const char* dll, const char* db,
                         const char* text, const char* fixture, const char* mods, std::string& error) {
     try {
+        loadedRuntimeSave = false;
+        runtimeSaveParent.clear();
+        runtimeSaveIdentity.clear();
         runtimeSaveModule = GetModuleHandleA(dll);
         runtimeSaveIdentity["runtime_version"] = "civ5-x64-save-v1";
         runtimeSaveIdentity["host_sha256"] = saveFileHash(executable);
@@ -88,7 +110,7 @@ bool prepareRuntimeSave(const char* executable, const char* dll, const char* db,
         const char* libraries[] = {"r1_sqlite.dll", "r1_lua.dll", "zlib1.dll", "MSVCR90.dll", "MSVCP90.dll"};
         for (unsigned i = 0; i < sizeof libraries / sizeof *libraries; ++i) {
             char path[MAX_PATH];
-            HMODULE module = GetModuleHandleA(libraries[i]);
+            HMODULE module = runtimeSaveDependency(libraries[i]);
             if (module) {
                 DWORD n = GetModuleFileNameA(module, path, MAX_PATH);
                 if (!n || n >= MAX_PATH) throw std::runtime_error("cannot identify runtime library");
