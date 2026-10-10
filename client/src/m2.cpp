@@ -127,6 +127,18 @@ static void diagnostics(UI &ui, LuaHost &lua) {
     writeText("client/out/m2-assets.json", ui.vfs.reads.dump() + "\n");
     writeText("client/out/m2-mounts.json", ui.vfs.mountReport().dump() + "\n");
 }
+static void lifecycle(LuaHost &lua, const std::string &name) {
+    J event = J::object(); event["event"] = name; event["stage"] = "own client lifecycle producer";
+    event["args"] = J::array(); event["sequence"] = lua.sequence++;
+    event["native_order"] = "UNKNOWN; own creation/subscription order, no T128 replay";
+    lua.effects["events"].add(event); m2Trace(lua, "lifecycle producer", event);
+    std::vector<Subscription> list = lua.subscribers[name];
+    for (size_t i = 0; i < list.size(); ++i) {
+        size_t index = lua.calls.a.size();
+        lua.invoke(list[i].node, list[i].ref, J::array());
+        lua.calls[index]["event"] = name;
+    }
+}
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
     require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
     require(args.count("--save") && args.count("--core-output"), "M2 requires --save and fresh --core-output");
@@ -154,6 +166,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     ui.loadContext("InGame", NULL);
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
+    diagnostics(ui, lua);
+    lifecycle(lua, "Events.SequenceGameInitComplete");
+    lifecycle(lua, "Events.LoadScreenClose");
+    try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
+    ui.layout(ui.root);
     diagnostics(ui, lua);
     ui.destroy(ui.root);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);

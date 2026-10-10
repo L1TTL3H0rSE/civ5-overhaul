@@ -255,7 +255,8 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_newtable(L);
     const char *methods[] = {"Add", "Remove", "Call", "Count", "RemoveAll", "CallImmediate"};
     for (int i = 0; i < 6; ++i) {
-        if (prefix == "LuaEvents" ? i == 5 : i >= 2 && i <= 4) continue;
+        bool c4 = name == "Events.SequenceGameInitComplete" || name == "Events.LoadScreenClose" || name == "Events.NotificationAdded";
+        if (prefix == "LuaEvents" ? i == 5 : (i >= 2 && i <= 4 && !(c4 && i == 2))) continue;
         h->closure(L, n, name + "." + methods[i]);
         lua_setfield(L, -2, methods[i]);
     }
@@ -559,8 +560,10 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
 }
 void LuaHost::dispatchEvent(const std::string &name, const J &args) {
     J trace = J::object(); trace["event"] = name; trace["args"] = args;
-    trace["stage"] = "explicit fixture dispatch"; trace["sequence"] = sequence++;
+    trace["stage"] = ui.vfs.profile["m2"].boolean() ? "client event delivery; native order NOT VERIFIED" : "explicit fixture dispatch";
+    trace["sequence"] = sequence++;
     trace["call_sequence"] = (int)calls.a.size(); effects["events"].add(trace);
+    m2Trace(*this, "event delivery", trace);
     std::vector<Subscription> &list = subscribers[name];
     size_t count = list.size();
     for (size_t i = 0; i < count && i < list.size(); ++i) {
@@ -997,9 +1000,11 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 0;
         }
         if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
-        require(event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
+        require(event != "Events.NotificationAdded", "Use UI.AddNotification to produce NotificationAdded");
+        bool emptyPayload = event == "Events.SequenceGameInitComplete" || event == "Events.LoadScreenClose";
+        require(emptyPayload || event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
         J a = J::array();
-        for (int i = method == "__call" ? 2 : 1; i <= lua_gettop(L); ++i)
+        for (int i = method == "__call" ? 2 : 1; !emptyPayload && i <= lua_gettop(L); ++i)
             a.add(get(L, i));
         if (method == "CallImmediate")
             dispatchEvent(event, a);
