@@ -50,7 +50,7 @@ def arguments(argv=None):
     parser.add_argument('--install', default=r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V")
     parser.add_argument('--mods', default=r"C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS")
     parser.add_argument('--profile', type=Path, default=here / 'out/c3b-profile.json')
-    parser.add_argument('--family', help='diagnostic subset; omitted runs all 291')
+    parser.add_argument('--family', help='diagnostic subset; omitted runs all 390')
     return parser.parse_args(argv)
 
 
@@ -59,7 +59,7 @@ def main():
     args = arguments()
     out = here / 'out/vectors'
     out.mkdir(parents=True, exist_ok=True)
-    summary = {'families': {}, 'vectors': [], 'expected_total': 291 if not args.family else None}
+    summary = {'families': {}, 'vectors': [], 'expected_total': 390 if not args.family else None}
     for path in sorted((here / 'spec/contract-vectors').glob('C2-*.json')):
         if args.family and path.stem != args.family:
             continue
@@ -94,7 +94,7 @@ def main():
     summary['FAIL'] = sum(x['FAIL'] for x in summary['families'].values())
     (out / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in summary.items() if k != 'vectors'}, indent=2))
-    return int(summary['FAIL'] != 0 or (not args.family and len(summary['vectors']) != 291))
+    return int(summary['FAIL'] != 0 or (not args.family and len(summary['vectors']) != 390))
 
 
 if __name__ == '__main__':

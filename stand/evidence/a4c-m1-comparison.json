@@ -1,0 +1,6055 @@
+{
+  "schema": "a4c-m1-comparison-v1",
+  "task": "A4c",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "started_utc": "2026-10-10T16:01:51+00:00",
+  "recorded_utc": "2026-10-10T16:15:04.963968+00:00",
+  "branch": "codex/A4c",
+  "base_commit": "5ac85c795db79286c02799d9f91fc14abafc72c2",
+  "authority": "Owner decision 41; implementer 14a; P2 measurement comparison only",
+  "build": {
+    "started": 1791648349.7715697,
+    "completed": true,
+    "commands": [
+      {
+        "name": "assets",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\assets.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\assets.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "common",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\common.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\common.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "composite",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\composite.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\composite.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "database",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\database.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\database.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "loader_tests",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\loader_tests.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\loader_tests.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "locale",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\locale.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\locale.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "lua_host",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\lua_host.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\lua_host.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "main",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\main.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\main.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "menu",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\menu.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\menu.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "render",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\render.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\render.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "ui",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\ui.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\ui.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\vectors.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors_c2b",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\vectors_c2b.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors_c2b.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "link",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OPT:REF",
+          "/OPT:ICF",
+          "/INCREMENTAL:NO",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.manifest",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "user32.lib",
+          "gdi32.lib",
+          "advapi32.lib",
+          "ole32.lib",
+          "d3d11.lib",
+          "dxgi.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\assets.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\common.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\composite.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\database.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\loader_tests.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\locale.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\lua_host.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\main.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\menu.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\render.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\ui.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors_c2b.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib"
+        ],
+        "exit": 0
+      }
+    ],
+    "inputs": {
+      "src\\assets.cpp": "f170d8315eb42e4e8356121974a0658c6a681dc5de798bade9467f8dab802e89",
+      "src\\common.cpp": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b",
+      "src\\composite.cpp": "51ad54508faf8ee144db5f59dacd8a085337e8be6a5fd82d9a2c46954630c801",
+      "src\\database.cpp": "77429df76578f74d221abe088b8ccb61c71c40d1664057b6fbf66d794c554d7a",
+      "src\\loader_tests.cpp": "b69ce166de8772f20879322d96372c4bbb4124a4571a5ad40c94722adb826e05",
+      "src\\locale.cpp": "d5ec9190a35e33eebb62da93d5a0e552f1be09c63107c53bb4f4842e165e6bd3",
+      "src\\lua_host.cpp": "958e2f538ef07860eadb6a206e6846739c4c4d1eaad60fe2f30300115269b499",
+      "src\\main.cpp": "8756443ad5ed14e151aede20d9d9e42f330a57de4e343feec53bf525d30e880a",
+      "src\\menu.cpp": "d4a75e2609808e38fff926db3c34562d594df33fce8588805c3b75d74785e582",
+      "src\\render.cpp": "46e5daffaf9a97799dad9d96988c1e62ba5a87f5b4c3f00b8d46b153d3b65411",
+      "src\\ui.cpp": "3d7451f335cc68f8936734557f0a801e0e71417a8d072223739ba3f2019f3984",
+      "src\\vectors.cpp": "f3ace4b73c60461ab079f7204f66db468518cbdef89a0a6713f209b94f42fce8",
+      "src\\vectors_c2b.cpp": "736627a3c9106a639f4e7200f666e786d6c0f6cfd4e518766c3525933272b4c0",
+      "r1_lua.dll": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+      "src\\assets.h": "c1e55208963a39d6d3880d3d56c8df95245a3f0e48dc07f1ba649cdb87414f9c",
+      "src\\common.h": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5",
+      "src\\database.h": "0c8924d8bf4154a965f5ad4f810d48843d7e540b00ac9f811568e963a782ba5e",
+      "src\\lua_host.h": "dc90d5c563206a6d71d98ddd017a96bd715b495456dfcc815294263dee982aef",
+      "src\\render.h": "ff793800770186a245da8d70876fb090556015b9c3a6f58bb557cf67ce51204c",
+      "src\\tests.h": "457fc2155edbd6990ffa6efe204c8e1419e5550f6eaea947d13b71645ea9cb28",
+      "src\\ui.h": "3b4a645d239795d3ac8de3515c3b3d115fd9764fbd2227f8f3e6eddc1eee804f"
+    },
+    "memory_gates": [
+      {
+        "command": "assets",
+        "time": 1791648350.3297234,
+        "free_commit_mb": 9535.44921875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "common",
+        "time": 1791648352.8561528,
+        "free_commit_mb": 9545.76953125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "composite",
+        "time": 1791648354.6938024,
+        "free_commit_mb": 9531.8125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "database",
+        "time": 1791648356.383955,
+        "free_commit_mb": 9528.28125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "loader_tests",
+        "time": 1791648357.877001,
+        "free_commit_mb": 9531.4375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "locale",
+        "time": 1791648360.0425138,
+        "free_commit_mb": 9498.82421875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "lua_host",
+        "time": 1791648361.6330347,
+        "free_commit_mb": 9559.734375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "main",
+        "time": 1791648364.2256646,
+        "free_commit_mb": 9406.28125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "menu",
+        "time": 1791648366.0287027,
+        "free_commit_mb": 9548.19140625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "render",
+        "time": 1791648367.8329,
+        "free_commit_mb": 9538.3359375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "ui",
+        "time": 1791648369.574255,
+        "free_commit_mb": 9516.41015625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors",
+        "time": 1791648372.4648156,
+        "free_commit_mb": 9533.91015625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors_c2b",
+        "time": 1791648375.2177327,
+        "free_commit_mb": 9552.05078125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "link",
+        "time": 1791648378.2024431,
+        "free_commit_mb": 9573.36328125,
+        "wait_seconds": 0
+      }
+    ],
+    "executable_sha256": "7108b03f8cf7038acb2e2112aae01f9fe9978500d87674bd8366a77f268277cb",
+    "elapsed_seconds": 28.723952531814575
+  },
+  "baseline_build": {
+    "started": 1791648154.0330696,
+    "completed": true,
+    "commands": [
+      {
+        "name": "assets",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\assets.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\assets.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "common",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\common.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\common.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "composite",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\composite.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\composite.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "database",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\database.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\database.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "loader_tests",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\loader_tests.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\loader_tests.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "locale",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\locale.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\locale.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "lua_host",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\lua_host.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\lua_host.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "main",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\main.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\main.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "menu",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\menu.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\menu.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "render",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\render.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\render.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "ui",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\ui.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\ui.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\vectors.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors_c2b",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\src\\vectors_c2b.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors_c2b.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "link",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OPT:REF",
+          "/OPT:ICF",
+          "/INCREMENTAL:NO",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.manifest",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "user32.lib",
+          "gdi32.lib",
+          "advapi32.lib",
+          "ole32.lib",
+          "d3d11.lib",
+          "dxgi.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\assets.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\common.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\composite.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\database.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\loader_tests.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\locale.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\lua_host.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\main.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\menu.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\render.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\ui.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\vectors_c2b.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib"
+        ],
+        "exit": 0
+      }
+    ],
+    "inputs": {
+      "src\\assets.cpp": "f170d8315eb42e4e8356121974a0658c6a681dc5de798bade9467f8dab802e89",
+      "src\\common.cpp": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b",
+      "src\\composite.cpp": "51ad54508faf8ee144db5f59dacd8a085337e8be6a5fd82d9a2c46954630c801",
+      "src\\database.cpp": "77429df76578f74d221abe088b8ccb61c71c40d1664057b6fbf66d794c554d7a",
+      "src\\loader_tests.cpp": "b69ce166de8772f20879322d96372c4bbb4124a4571a5ad40c94722adb826e05",
+      "src\\locale.cpp": "d5ec9190a35e33eebb62da93d5a0e552f1be09c63107c53bb4f4842e165e6bd3",
+      "src\\lua_host.cpp": "958e2f538ef07860eadb6a206e6846739c4c4d1eaad60fe2f30300115269b499",
+      "src\\main.cpp": "3b0bf0f6a0580c3237bf3ed29fb35fe4054bce68d97684fd5151398f1d61573d",
+      "src\\menu.cpp": "d4a75e2609808e38fff926db3c34562d594df33fce8588805c3b75d74785e582",
+      "src\\render.cpp": "46e5daffaf9a97799dad9d96988c1e62ba5a87f5b4c3f00b8d46b153d3b65411",
+      "src\\ui.cpp": "3d7451f335cc68f8936734557f0a801e0e71417a8d072223739ba3f2019f3984",
+      "src\\vectors.cpp": "f3ace4b73c60461ab079f7204f66db468518cbdef89a0a6713f209b94f42fce8",
+      "src\\vectors_c2b.cpp": "736627a3c9106a639f4e7200f666e786d6c0f6cfd4e518766c3525933272b4c0",
+      "r1_lua.dll": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+      "src\\assets.h": "c1e55208963a39d6d3880d3d56c8df95245a3f0e48dc07f1ba649cdb87414f9c",
+      "src\\common.h": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5",
+      "src\\database.h": "0c8924d8bf4154a965f5ad4f810d48843d7e540b00ac9f811568e963a782ba5e",
+      "src\\lua_host.h": "dc90d5c563206a6d71d98ddd017a96bd715b495456dfcc815294263dee982aef",
+      "src\\render.h": "ff793800770186a245da8d70876fb090556015b9c3a6f58bb557cf67ce51204c",
+      "src\\tests.h": "457fc2155edbd6990ffa6efe204c8e1419e5550f6eaea947d13b71645ea9cb28",
+      "src\\ui.h": "3b4a645d239795d3ac8de3515c3b3d115fd9764fbd2227f8f3e6eddc1eee804f"
+    },
+    "memory_gates": [
+      {
+        "command": "assets",
+        "time": 1791648155.2687306,
+        "free_commit_mb": 8499.99609375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "common",
+        "time": 1791648158.0369942,
+        "free_commit_mb": 8008.48046875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "composite",
+        "time": 1791648160.0004282,
+        "free_commit_mb": 7776.9140625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "database",
+        "time": 1791648161.7855515,
+        "free_commit_mb": 7846.92578125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "loader_tests",
+        "time": 1791648163.353188,
+        "free_commit_mb": 7784.5546875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "locale",
+        "time": 1791648165.799951,
+        "free_commit_mb": 9271.8671875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "lua_host",
+        "time": 1791648167.425941,
+        "free_commit_mb": 9271.265625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "main",
+        "time": 1791648170.0168853,
+        "free_commit_mb": 9275.80859375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "menu",
+        "time": 1791648171.8588738,
+        "free_commit_mb": 9213.93359375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "render",
+        "time": 1791648173.6874416,
+        "free_commit_mb": 9319.01171875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "ui",
+        "time": 1791648175.4947143,
+        "free_commit_mb": 9394.02734375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors",
+        "time": 1791648178.5137677,
+        "free_commit_mb": 9355.0625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors_c2b",
+        "time": 1791648181.3347764,
+        "free_commit_mb": 9432.92578125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "link",
+        "time": 1791648184.434609,
+        "free_commit_mb": 9369.76171875,
+        "wait_seconds": 0
+      }
+    ],
+    "executable_sha256": "31363da96028d390b493d8f5da13909093bc22723ee79b3e610d35c9d4c11c20",
+    "elapsed_seconds": 30.704469919204712
+  },
+  "build_retry": {
+    "reason": "Own baseline vector run held r1_lua.dll; first changed build stopped copying it before link. Retried after baseline completion; no process killed.",
+    "failed_record_sha256": "23f7dd915fe281c15f4ea332a35cab908828f6d9f451f22fa6d6bcf34041fa25"
+  },
+  "vectors": {
+    "command": "python client/tools/run_vectors.py",
+    "exit": 1,
+    "default_physical": [
+      3840,
+      2160
+    ],
+    "total": 390,
+    "PASS": 291,
+    "FAIL": 99,
+    "skipped": 0,
+    "families": {
+      "C2-DB": {
+        "PASS": 0,
+        "FAIL": 16
+      },
+      "C2-DEFAULTS": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-EDIT": {
+        "PASS": 17,
+        "FAIL": 6
+      },
+      "C2-ENV": {
+        "PASS": 7,
+        "FAIL": 0
+      },
+      "C2-EVENT": {
+        "PASS": 7,
+        "FAIL": 7
+      },
+      "C2-GAME-menu": {
+        "PASS": 8,
+        "FAIL": 0
+      },
+      "C2-GAMECORE-exposure": {
+        "PASS": 0,
+        "FAIL": 12
+      },
+      "C2-INPUT": {
+        "PASS": 10,
+        "FAIL": 0
+      },
+      "C2-INSTANCE": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-LAYOUT": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-LIFETIME": {
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "C2-LOAD": {
+        "PASS": 28,
+        "FAIL": 0
+      },
+      "C2-LOCALE": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-MOD-menu": {
+        "PASS": 10,
+        "FAIL": 0
+      },
+      "C2-NET-menu": {
+        "PASS": 7,
+        "FAIL": 0
+      },
+      "C2-OPTIONS-menu": {
+        "PASS": 0,
+        "FAIL": 12
+      },
+      "C2-POPUP": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-PREGAME-menu": {
+        "PASS": 0,
+        "FAIL": 18
+      },
+      "C2-SCALE": {
+        "PASS": 16,
+        "FAIL": 0
+      },
+      "C2-SCROLL": {
+        "PASS": 15,
+        "FAIL": 0
+      },
+      "C2-STACK": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-STYLE": {
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "C2-TEXT": {
+        "PASS": 38,
+        "FAIL": 28
+      },
+      "C2-TEXTURE": {
+        "PASS": 11,
+        "FAIL": 0
+      },
+      "C2-TIME": {
+        "PASS": 6,
+        "FAIL": 0
+      }
+    },
+    "failures": [
+      {
+        "id": "C2-DB.query-bound-rome",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.query-id-zero-not-empty",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.query-empty-exhaustion",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.null-absent-from-pairs",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.declared-boolean-versus-integer-id",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.db-query-reset-after-exhaustion",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.create-query-rebinds-retained-cursor",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.CreateQuery"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-callable-userdata",
+        "status": "FAIL",
+        "errors": [
+          "[string \"C3 synthetic test fixture\"]:1: UNKNOWN provider member GameInfo.Civilizations"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-id-type-share-row",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus index"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-missing-id-nil",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus index"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-where-and-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus GameInfo.Civilizations"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-string-table-filter",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus GameInfo.Civilizations"
+        ]
+      },
+      {
+        "id": "C2-DB.gameinfo-count-is-row-count",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus length"
+        ]
+      },
+      {
+        "id": "C2-DB.pragma-supports-lua-cache-builder",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.row-known-replacement-does-not-write-db",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-DB.row-new-field-rejected",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus DB.Query"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-obscure-names-empty",
+        "status": "FAIL",
+        "errors": [
+          "composite vector emitted diagnostic"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-obscure-names-ascii",
+        "status": "FAIL",
+        "errors": [
+          "composite vector emitted diagnostic"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-obscure-names-utf8",
+        "status": "FAIL",
+        "errors": [
+          "composite vector emitted diagnostic"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-obscure-smtp-placeholder",
+        "status": "FAIL",
+        "errors": [
+          "composite vector emitted diagnostic"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-obscure-smtp-utf8",
+        "status": "FAIL",
+        "errors": [
+          "composite vector emitted diagnostic"
+        ]
+      },
+      {
+        "id": "C2-EDIT.c2c-initialization-is-not-input",
+        "status": "FAIL",
+        "errors": [
+          "[string \"C2b vector stimulus\"]:1: attempt to index field 'DragSpeedSlider' (a nil value)"
+        ]
+      },
+      {
+        "id": "C2-EVENT.lua-event-before-subscription-no-replay",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus LuaEvents.ModBrowserSetDeleteButtonState"
+        ]
+      },
+      {
+        "id": "C2-EVENT.lua-event-synchronous-two-argument-payload",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus LuaEvents.ModBrowserSetDeleteButtonState.Add"
+        ]
+      },
+      {
+        "id": "C2-EVENT.lua-event-call-three-argument-payload",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus LuaEvents.ModBrowserSetDeleteButtonState.Add"
+        ]
+      },
+      {
+        "id": "C2-EVENT.lua-event-duplicates-and-local-count",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus LuaEvents.ModBrowserSetDeleteButtonState.Add"
+        ]
+      },
+      {
+        "id": "C2-EVENT.lua-event-no-system-immediate-method",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-EVENT.system-duplicate-posts-retain-two-records",
+        "status": "FAIL",
+        "errors": [
+          "actual.pending_event_records: absent",
+          "actual.callbacks_before_explicit_dispatch: absent",
+          "actual.native_drain_frame_asserted: absent"
+        ]
+      },
+      {
+        "id": "C2-EVENT.shown-handler-post-is-after-load-return",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus show_handler"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.ordinary-frontend-game-absent",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.ordinary-frontend-map-absent",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.ordinary-frontend-players-absent",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.ordinary-frontend-teams-absent",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.menu-data-and-pregame-available",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.guard-skips-map-member-lookups",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus execute_unchanged_include"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.inclusive-eui-slot-bound",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus EUI.ResetCache"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.missing-civilization-color-fallback",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus EUI.ResetCache"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.rome-default-colors",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus EUI.ResetCache"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.minor-colors-swap",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus EUI.ResetCache"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.yield-fallback-preserves-id-zero-and-type",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus EUI.ResetCache"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.defines-no-universal-zero",
+        "status": "FAIL",
+        "errors": [
+          "actual.call_results: absent",
+          "actual.profile_can_run_eui_slot_loop: absent"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.desktop-metrics-are-not-largest-mode",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetMaxResolution"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.owner-mode-fields-preserve-index-and-arity",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetFullscreen_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.game-booleans-declared-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.IsNoCitizenWarning_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.quick-and-interface-declared-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetSinglePlayerQuickCombatEnabled_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.game-numeric-declared-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetTurnsBetweenAutosave_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.graphics-declared-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetVSync_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.notifications-declared-cache",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetTurnNotifySteamInvite_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.raw-current-tooltip-and-speed-units",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetTooltip1Seconds"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.smtp-empty",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetTurnNotifySmtpPassword_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.smtp-placeholder",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.GetTurnNotifySmtpPassword_Cached"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.aa-capability-is-separate-from-choice",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.IsAALevelSupported"
+        ]
+      },
+      {
+        "id": "C2-OPTIONS-menu.resolution-sync-copies-without-applying-mode",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus OptionsManager.SyncResolutionOptionsCache"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.getcivilization--1",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.GetCivilization"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.getcivilization-14",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.GetCivilization"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.getcivilizationcolor--1",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.GetCivilizationColor"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.stored-name-override-is-not-default",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.GetLeaderName"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.slot-state-roundtrip",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.SetCivilization"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.random-last-civ-preserves-prior",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.out-of-range-last-civ-preserves-prior",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.nonplayable-last-civ-preserves-prior",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.playable-last-civ-applied",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.invalid-speed-falls-back-zero",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.later-random-setting-overwrites-file-check",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.owner-advanced-settings-overlay",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.LoadPreGameSettings"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.same-map-preserves-options",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.SetMapScript"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.different-map-resets-options",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.SetMapScript"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.single-player-clears-internet",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.SetGameType"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.reset-slots-preserves-human-and-assigned-computer",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.ResetSlots"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.invalid-world-row-does-not-replace-world",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus PreGame.SetWorldSize"
+        ]
+      },
+      {
+        "id": "C2-PREGAME-menu.set-civ-names-invalid-selection-repair",
+        "status": "FAIL",
+        "errors": [
+          "vector target missing SetCivNames"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-modding_single_player",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-load_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-no_saved_games",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-tutorial_title_bar",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_select_multiplayer_type",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_standard_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_internet_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_lan_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_hotseat_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-multiplayer_pitboss_game",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-modding_browser_title",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-modding_nomodsinstalled",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-mods",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-modding_customgame",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-upper-mods_select_multiplayer_type",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-absent-argument-txt_key_research_halted",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-absent-argument-txt_key_pop_cstate_quest_destroy_barbarians_near",
+        "status": "FAIL",
+        "errors": [
+          "localization argument missing"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-missing-key-literal",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN missing localization key TXT_KEY_570F793EFC33417FAE187CECCCDD5F85_DESCRIPTION"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-copyright-wrap-39",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN non-ASCII word wrapping"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-copyright-wrap-38",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN non-ASCII word wrapping"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-copyright-wrap-37",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN non-ASCII word wrapping"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-copyright-wrap-32",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN non-ASCII word wrapping"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-copyright-wrap-31",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN non-ASCII word wrapping"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-content-switch-color",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN inline font color/icon markup"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-endcolor-restores-original",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN inline font color/icon markup"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-slash-color-pops-one",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN inline font color/icon markup"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-color-does-not-suppress-newline",
+        "status": "FAIL",
+        "errors": [
+          "UNKNOWN inline font color/icon markup"
+        ]
+      },
+      {
+        "id": "C2-TEXT.c2c-icon-data-resolution",
+        "status": "FAIL",
+        "errors": [
+          "unsupported vector stimulus resolve_inline_icon"
+        ]
+      }
+    ],
+    "baseline": {
+      "PASS": 291,
+      "FAIL": 99,
+      "summary_sha256": "d05c4ed3cd559f99633678131f56b84bf7918239a31d26ee7ae2793e5ec125c4"
+    },
+    "summary_sha256": "fd7a3171f6029abaf60e246b747edebf7712207651a8e454f8b35b07d4f77cd6",
+    "every_result_and_error_unchanged": true,
+    "qualification": "Requirement all 390 PASS is unmet on launch main and after A4c. All 99 C2c failures preserved; C3c implementation is concurrent and untouched."
+  },
+  "checks": {
+    "physical_cli": [
+      {
+        "args": [
+          "--self-test"
+        ],
+        "exit": 0,
+        "stdout": "PASS parser/hash/loader rejection self-checks\r\n",
+        "stderr": "MISSING Control.SetHide: control is destroyed\r\nMISSING Steam.SetOverlayNotificationPosition: Lua argument error: invalid overlay position\r\n"
+      },
+      {
+        "args": [
+          "--physical",
+          "0x2120",
+          "--self-test"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "FAIL: --physical requires WxH integers in 1..16384 (for example 3834x2120)\r\n"
+      },
+      {
+        "args": [
+          "--physical",
+          "3834x2120oops",
+          "--self-test"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "FAIL: --physical requires WxH integers in 1..16384 (for example 3834x2120)\r\n"
+      }
+    ],
+    "run_vectors_python_tests": "2 PASS",
+    "a4_compare_self_test": "PASS, including explicit viewport selection, unchanged default viewport gate, own-p2 prefix, measured FAIL, and detached trim exclusion",
+    "diff_png_independent_Pillow_bytes": "PASS",
+    "independent_histogram_region_metrics": "PASS 45 rectangles: max channel, RGB RMSE, pixels>2, changed pixels",
+    "reference_donor_profile_and_four_stores_final_hashes": "PASS unchanged",
+    "preview_visual_inspection": "PASS two 1280x720 labelled previews; text readable, left reference/right own, top-detail crop shown equally",
+    "combined_self_review": "A4c requirements + Ponytail; not independent acceptance"
+  },
+  "physical_size": {
+    "default": [
+      3840,
+      2160
+    ],
+    "P2": [
+      3834,
+      2120
+    ],
+    "logical_P2": [
+      1917,
+      1060
+    ],
+    "scale": 2,
+    "rule": "C2-SCALE-02 ceil(W/S), ceil(H/S); projection remains exactly S; odd 3839x2159 self-check -> 1920x1080"
+  },
+  "role_boundary": "COMPLIED: IMPLEMENTER 14a. No host/work/analysis, Firaxis EXE/DLL, .env, game launch, Computer Use or engine. Game DATA consumed through own loaders only. C3c processes/outputs untouched; no protected input changes, downloads, push or merge. Only authorized owner impl-status.md outside this worktree.",
+  "limits": [
+    "All 390 PASS requirement remains unmet: 291 PASS / 99 FAIL, exactly identical result/error rows on launch main and after A4c. All 25 families and all vectors executed; no skip. C3c implementation work is concurrent and was neither read nor changed.",
+    "M1 client still returns PARTIAL exit 2 with 202 diagnostics and unresolved eager contexts. No engine/game/Computer Use run in A4c. Interaction/hover/click behavior NOT RUN.",
+    "P2 viewport/scale match is established. Native source/package/reload and provider state, logical/hit rectangles, baseline/shadow geometry and actual glyph/layer coverage remain NOT VERIFIED; A4b measurement metadata was reused read-only.",
+    "AA rim NOT APPLIED. Plain numbers only; label threshold bounds are diagnostics, not native geometry or glyph identity assertions. Source/root-cause hypotheses are not findings of native causality.",
+    "Background region from tree is the entire composed viewport, overlapping foreground regions. Additional left-background rectangle avoids menu/logo but is a bounded sample, not a masked whole-layer measurement.",
+    "No raster, layout, texture or text mismatch was fixed here. Nine measured discrepancy entries and six individually measured separators are handed to C3d.",
+    "Only local codex/A4c commits, no push/merge. No installed game/mod/save/launcher, fixture, pin, reference bundle, vp-src, main or other worktree changes; sole authorized outside-tree output is owner A4c impl-status.md. No downloads or process kills.",
+    "Self-review plus an independent calculation using Pillow, not an independent human/agent acceptance."
+  ],
+  "implementation_commit": "3fc0cef",
+  "profile_relocation": {
+    "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\c3b-profile.json",
+    "source_sha256": "1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9",
+    "used": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+    "used_sha256": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6",
+    "changes": [
+      {
+        "key": "provider_state.mods_database",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db"
+      },
+      {
+        "key": "provider_state.userdata_root",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata"
+      },
+      {
+        "key": "copy_inputs[0].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db"
+      },
+      {
+        "key": "copy_inputs[1].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\civ5_uiscale-1.db"
+      },
+      {
+        "key": "copy_inputs[2].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\Enhanced User Interface Options-1.db"
+      },
+      {
+        "key": "copy_inputs[3].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db"
+      }
+    ],
+    "copied_stores": [
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db",
+        "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb",
+        "bytes": 1286144,
+        "source_after_sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb",
+        "copy_after_sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae",
+        "bytes": 12288,
+        "source_after_sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae",
+        "copy_after_sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb",
+        "bytes": 3072,
+        "source_after_sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb",
+        "copy_after_sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912",
+        "bytes": 3072,
+        "source_after_sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912",
+        "copy_after_sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+      }
+    ],
+    "only_six_output_paths_changed": true
+  },
+  "captures": [
+    {
+      "name": "own-default",
+      "started_utc": "2026-10-10T16:06:42.573134+00:00",
+      "finished_utc": "2026-10-10T16:06:45.652295+00:00",
+      "elapsed_seconds": 3.079153199971188,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+      "tree_sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "providers_sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "physical_client": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-1",
+      "started_utc": "2026-10-10T16:06:46.283645+00:00",
+      "finished_utc": "2026-10-10T16:06:49.309928+00:00",
+      "elapsed_seconds": 3.0262803999939933,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-1.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-2",
+      "started_utc": "2026-10-10T16:06:49.937595+00:00",
+      "finished_utc": "2026-10-10T16:06:52.955207+00:00",
+      "elapsed_seconds": 3.0176088999724016,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-2.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-3",
+      "started_utc": "2026-10-10T16:06:53.585530+00:00",
+      "finished_utc": "2026-10-10T16:06:56.654333+00:00",
+      "elapsed_seconds": 3.0688053999911062,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-3.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    }
+  ],
+  "stability": {
+    "ref_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-2.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "own_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-2.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    }
+  },
+  "default_png_matches_A4b": true,
+  "reference_profile": {
+    "label": "A4b separately labelled actual windowed profile",
+    "client_rect": [
+      0,
+      0,
+      3834,
+      2120
+    ],
+    "screen_origin": [
+      3,
+      37
+    ],
+    "dpi": 144,
+    "windows_scale_percent": 150,
+    "desktop": [
+      3840,
+      2160
+    ],
+    "launcher_scale": 2,
+    "smoothing": 1,
+    "launcher_logical_screen": [
+      1917,
+      1060
+    ],
+    "gpu": [
+      {
+        "Name": "NVIDIA GeForce RTX 3060 Ti",
+        "DriverVersion": "32.0.16.1692",
+        "DriverDate": "2026-09-04T03:00:00+03:00",
+        "CurrentHorizontalResolution": 3840,
+        "CurrentVerticalResolution": 2160,
+        "CurrentRefreshRate": 159
+      }
+    ],
+    "language": "en_US / English",
+    "displayed_version": "1.0.3.279",
+    "full_version_provider_return": "NOT VERIFIED",
+    "captures": [
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:35.843348+00:00",
+        "finished_utc": "2026-10-10T15:49:36.691111+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-1.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      },
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:37.305149+00:00",
+        "finished_utc": "2026-10-10T15:49:38.120186+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-2.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      },
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:38.734419+00:00",
+        "finished_utc": "2026-10-10T15:49:39.611533+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-3.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      }
+    ],
+    "start_intervals_seconds": [
+      1.461801,
+      1.42927
+    ]
+  },
+  "reference_inputs": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-1.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-2.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-3.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    }
+  ],
+  "input_state": {
+    "reference": "A4b pointer at client [120,2040], outside controls; PNG capture excludes cursor",
+    "own": "Screenshot mode ignores mouse/keyboard stimulus; exact backbuffer excludes OS cursor; no hover or pressed controls. No OS pointer manipulation."
+  },
+  "own_provider_effects": {
+    "activation_effect": "no change: initialized DLC registry and empty active-mod import state already match target",
+    "activation_requests": [
+      {
+        "active_mods": [],
+        "kind": "DLC"
+      }
+    ],
+    "backend_calls": [],
+    "create_attempts": 0,
+    "downloads_started": [],
+    "events": [],
+    "resolution_changes": [],
+    "state_changes": [],
+    "store_writes": [],
+    "validated_position": "bottom_left"
+  },
+  "own_source_inputs": [
+    {
+      "bytes": 2133,
+      "path": "game/Assets/UI/ColorAtlas.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f5796603d1d904a711765c48750ea5e10380b36bd17f36cb5cb3658017ae8561"
+    },
+    {
+      "bytes": 182,
+      "path": "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b7da4c046a1c5f246e57863e7fd75d27cc27506e638143b8de9bcff573f8ea7b"
+    },
+    {
+      "bytes": 54465,
+      "path": "game/Assets/UI/Styles.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "99294277279db2462fbf15dee401905351b80dc4dd5ecb151c0b4db1770d4374"
+    },
+    {
+      "bytes": 10478,
+      "path": "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0b415c193b759217b302b6544f186fee82b9868830b036ec30d4b6499e561038"
+    },
+    {
+      "bytes": 610,
+      "path": "game/Assets/DLC/Expansion2/UI/Styles_Expansion2.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "e3f22aed79e910d5d11d3fe1eedde4897e8fdb52c09d72b07e56a26f3115050e"
+    },
+    {
+      "bytes": 50404352,
+      "path": "user/cache/Localization-Merged.db",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+    },
+    {
+      "bytes": 806,
+      "path": "game/Assets/UI/FrontEnd/FrontEnd.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2d00c329b4a0a8f4fd8aeb11beb760a21d24b2d172cc74d8d269e5002d5f49d6"
+    },
+    {
+      "bytes": 3015,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f1f6731695736ec6f2eae45d61d41c6d8c47f59089e7abbeed3358aec2e5b79c"
+    },
+    {
+      "bytes": 23234,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+    },
+    {
+      "bytes": 23558,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+    },
+    {
+      "bytes": 215,
+      "path": "game/Assets/UI/FrontEnd/LegalScreen.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3e7a73b338efba1eb7ee3a81bf1421fc3c8211560516317035dc61a9d7c19b36"
+    },
+    {
+      "bytes": 12928,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6bbedbae42552bb76ac1a5f583b3e70016f3262726be5ffd767d3fde1f606138"
+    },
+    {
+      "bytes": 23601,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36"
+    },
+    {
+      "bytes": 23438,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+    },
+    {
+      "bytes": 32235,
+      "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6b8ad454df80453f6400df40a9e71a8965389498519c0ef49e05ebbc9aa0b8e8"
+    },
+    {
+      "bytes": 23468,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT18.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "8bcd4627341b7a06c49097cf7711fcc56c83f980861f10be18034a3515425429"
+    },
+    {
+      "bytes": 23673,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT24.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "637041b2ed571fe70fc45681fc148385b5eaebe76166a69cfd4287197d5f0a59"
+    },
+    {
+      "bytes": 72731,
+      "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23"
+    },
+    {
+      "bytes": 9016,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d51aebc589bc6fb82e041633fe300e2bf4405ee60f55ae7af3014c2a5c98e026"
+    },
+    {
+      "bytes": 10950,
+      "path": "game/Assets/UI/FrontEnd/LoadMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "53da17679b16d34cdcbf161bbfce60e05d90019b8f6a7d2ad0a1a3794bd8c738"
+    },
+    {
+      "bytes": 25300,
+      "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+    },
+    {
+      "bytes": 5642,
+      "path": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "4274d1ed6d7752e941030c7456822bf5ee28e7e7cd55ce6a7cd0dc27d8fe5352"
+    },
+    {
+      "bytes": 8040,
+      "path": "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f168557edaf2df2ca9f609670be196a336e8edd462e36b1db4ebb7de20bc062d"
+    },
+    {
+      "bytes": 10288,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0"
+    },
+    {
+      "bytes": 3025,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893"
+    },
+    {
+      "bytes": 5065,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+    },
+    {
+      "bytes": 3267,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b"
+    },
+    {
+      "bytes": 2873,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+    },
+    {
+      "bytes": 3322,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746"
+    },
+    {
+      "bytes": 2455,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+    },
+    {
+      "bytes": 2745,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e"
+    },
+    {
+      "bytes": 11069,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+    },
+    {
+      "bytes": 3280,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979"
+    },
+    {
+      "bytes": 5729,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+    },
+    {
+      "bytes": 7282,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820"
+    },
+    {
+      "bytes": 10100,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+    },
+    {
+      "bytes": 16011,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+    },
+    {
+      "bytes": 4245,
+      "path": "game/Assets/UI/FrontEnd/ScenariosMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0bc0b14d7aadc7ae5559042f5e279c62722f48e07f6b90fb4d74389ab326a94b"
+    },
+    {
+      "bytes": 8021,
+      "path": "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0560e4ab738c2f6b47b5a5c26f1fd1168ce110a74b20479fed4be25dcac9500f"
+    },
+    {
+      "bytes": 6331,
+      "path": "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dec1ef86cfb0b4e414a3f28538ed96a224ef09b2632575c3062f04ec7232eacc"
+    },
+    {
+      "bytes": 8665,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "18ae250b02de95e644f70bd9c16add2231619a6562a8ea8fdd9e90086952f0d2"
+    },
+    {
+      "bytes": 6668,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f05d14c8a8b2cdc8ab8b44edaa351b31dec19a55f27833472626e713233afbb1"
+    },
+    {
+      "bytes": 2996,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/EULA.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7293521e2f948de434ab7c0bd72032158171b4130379236a5203d0862ec4eff6"
+    },
+    {
+      "bytes": 2362,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b41cd6b797bd35572a8836cacded979be586ed8a7dcd7260c4d4d4d7b2eeadab"
+    },
+    {
+      "bytes": 12257,
+      "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2f94789ec66b2ca99792c1f8a44c6db1cc5fb515189e0684ab7ffc995e2c669e"
+    },
+    {
+      "bytes": 28907,
+      "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e"
+    },
+    {
+      "bytes": 5583,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6cd146e32493f24ce9d071a4ef122fdf94e2ac2bddc93ac108242e1b6c402f75"
+    },
+    {
+      "bytes": 6994,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsSinglePlayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "449a4c1bd3fa427523cef6a692daa4d7717732f73d59a36cd4f135a2b3aec858"
+    },
+    {
+      "bytes": 4512,
+      "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "782aea137ae65ae548eeb0cdc1f5f86e69340920c6ca92aeda37435cee98e7d4"
+    },
+    {
+      "bytes": 4960,
+      "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5f3790a2c9552ac926efc0f1db8ef5f74764c25c5036f92ed01c3b85c8d4ffa6"
+    },
+    {
+      "bytes": 2802,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "34f526d2ea3922cbb6ce9484e8fc7edd173a12ab2131e0c75cf7e27663d4dc47"
+    },
+    {
+      "bytes": 8025,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMultiplayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "816559ffa367299089a85bc9f39d901b3776e32d20ce0c2b1540bd4e77b58633"
+    },
+    {
+      "bytes": 4384,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3b0de3ff79ff82f13b69acd291fbac9132baa24b8187f656c18fa8a01bbb0e91"
+    },
+    {
+      "bytes": 3125,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ab0670053aff5aad8931f0fe390c5fb4a69b0074e43f1f8becf384d63f657195"
+    },
+    {
+      "bytes": 2598,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c7c8f6c3766785b36071d85256fd0d53455819f25c03b5f674b743c55c3eae97"
+    },
+    {
+      "bytes": 1637,
+      "path": "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6f1fe08efd250dcd86581fe167114fbea1add348a016b8f5952fce1d52110d9a"
+    },
+    {
+      "bytes": 8403,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/OtherMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "601b370801420a128b26b4f4d5a8745e0b9541c03a5cd205093f90e57ae924dd"
+    },
+    {
+      "bytes": 3265,
+      "path": "game/Assets/UI/FrontEnd/OtherMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "85fa949346966b5ef29e7b7c5972f2ae612e19802463f4fda6d5b7b95f1b53f6"
+    },
+    {
+      "bytes": 1087,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0a93cb47bf674bcbe835e9b088ef1d9711f6a44f00356af639baa8fd16e88548"
+    },
+    {
+      "bytes": 8321,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c58fa3d011040aedb7d794895cd01ddc1faeac2cb1db39e5d8cf8c958d4108cd"
+    },
+    {
+      "bytes": 4242,
+      "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "1ae3366fdf7075a9f5ac19e0480a914de35c485183abd2a2cd08c89d40ab809d"
+    },
+    {
+      "bytes": 4238,
+      "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0c576f9b7f9af57cdeac898afe9d996eef40890bc15c218c8feb7b9a291498bb"
+    },
+    {
+      "bytes": 261,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bca3dd564fed2a534cba728fbc719589a776472a095a07e773f39f44b0d9bed5"
+    },
+    {
+      "bytes": 565,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "20a83188b1f607256ae7e431e10ce5447d8b0db1b92420e5c03542914c96fdfc"
+    },
+    {
+      "bytes": 9170,
+      "path": "game/Assets/UI/FrontEnd/MainMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ba20efc79f50b7ceeecc4a1fc6c2531ecfd64eaa06bd1dce7c0eec96b0251bc5"
+    },
+    {
+      "bytes": 670,
+      "path": "game/Assets/UI/FrontEnd/FrontEndPopup.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d54871c50144eeb648bdd50e481572c0ebf22349076f46ee5714924b517be6fb"
+    },
+    {
+      "bytes": 991,
+      "path": "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b1c918b053dede609dc698b2de63ae954f2b1905b29c43b5bd5f77c617dd5231"
+    },
+    {
+      "bytes": 1510,
+      "path": "game/Assets/UI/FrontEnd/ExitConfirm.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d9794963c43a2df9de43974c219fb35d9423071ec1b98c8c2a24b696d09fe32"
+    },
+    {
+      "bytes": 1929,
+      "path": "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7682db382ff5e1dc104165ba1d8a787d8e64e75fb1e550f223f2bb40ef08a5ae"
+    },
+    {
+      "bytes": 988,
+      "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "70b2ae1b63b959e5bc8910d792ac77168cbd66085a438e0a5a2a914f15f7c448"
+    },
+    {
+      "bytes": 2153,
+      "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "554dc9efcdce6aa2cb1214d50e8bc4af5087e448ead4f660923056819127a769"
+    },
+    {
+      "bytes": 917,
+      "path": "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f"
+    },
+    {
+      "bytes": 8183,
+      "path": "game/Assets/UI/InstanceManager.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+    },
+    {
+      "bytes": 817,
+      "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+    },
+    {
+      "bytes": 2914,
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+    },
+    {
+      "bytes": 25032,
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+    },
+    {
+      "bytes": 7707,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+    },
+    {
+      "bytes": 1808,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+    },
+    {
+      "bytes": 1152128,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "fb139d18f02169b40ac5b3270f703aec62e076da6cd51b22f444f71b09991dd7"
+    },
+    {
+      "bytes": 115232,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationv_logo.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "a38558797abfef41d2ec5f5ee2eed9a1adb7020cbb51be81a2ddf3d2addfa2ae"
+    },
+    {
+      "bytes": 63128,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationv_logo-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2ba1261124bc5175c4d2437a47ec5872277a4eb99da79d2383a13427df36c65f"
+    },
+    {
+      "bytes": 349652,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "694d323892b2e970c6cd79d81eba03de7290431492e5dd4fc03642fb5b842773"
+    },
+    {
+      "bytes": 160064,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::topframe.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "e94cbc4df662df588be99cdb9869d7c804d0edd098dfac962719839728e20827"
+    },
+    {
+      "bytes": 8320,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::topframe-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "aa68c4e04b38bb5a6c42c7fb8860c539b4e861ab0b71605366192aa4c569de78"
+    },
+    {
+      "bytes": 62528,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bottomframe.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ee795ee7ddfb518b2613476135ca33d3e37c2aa2de029c328e9da9bc73c17414"
+    },
+    {
+      "bytes": 8320,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bottomframe-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "699e35848432f228486614146ed4c696fb6a19babd0b49e20649c1574a734833"
+    },
+    {
+      "bytes": 3600,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::topframe_mainmenu_detail.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6f43f9139cb1ba2c5b8460a2ffd900724e4396efe2b3a57ebd04bf3fb0258f72"
+    },
+    {
+      "bytes": 4224,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::topframe_mainmenu_detail-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d44ea7aead2cd7eb0455a5b00f880de93eeaf6174b838ff2cdb2fce652cc881"
+    },
+    {
+      "bytes": 92576,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f35b701eba02004bfdd0a362fa20b5e01a695448bf69cd04f2506406d2cb51a6"
+    },
+    {
+      "bytes": 19434,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3c9093520806a60b0f8b41ec8f800fa671d6995c54263ae1cee21eef2b7cf63b"
+    },
+    {
+      "bytes": 89184,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimright.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9f11995d76301281082df06a99f678716f72978917a775f9a5c0f4de2a8d1d72"
+    },
+    {
+      "bytes": 19434,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimright-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "809a4a8281ce2286721ffb7ae4c4966183087f40b2b5c3606727c11135e89795"
+    },
+    {
+      "bytes": 21968,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::grid9frameturnsbutton.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "197f24f4e95750d63654ec6281c4f9615cf4c239c94e9384bdfe597553c022a5"
+    },
+    {
+      "bytes": 173184,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ee9cfa03ab9ff46b3cab538de39090e1e800519c8a1bc54000c20f7fddf0ee42"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9a5ebb99b7a1f6ffc14267f6e601f7298411e503dc7744620d2f07365abee305"
+    },
+    {
+      "bytes": 118464,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "71c9d715a38ae81cb6a5313c43fca39299063b4bdcf3b72dc21c408cb52229dc"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bc8037b495e99ee52111d74ca0111d8db7b7f4bc1fac4e12f25c77ce58be18ec"
+    },
+    {
+      "bytes": 5248,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bar300x2.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5b5ab8588153d0c6bfbac31025dcad5a58cbf5a32559c434e2e0f4c60741bd07"
+    },
+    {
+      "bytes": 118464,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Shadow.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d27782b02c0546e74345e2159c801bee0aa43e0c2e8c44b8d54459e4125a05e6"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Shadow-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "46751b38b535ed7093f5e097ec82cc2932c531633dace13ff3445f895a4ae14e"
+    },
+    {
+      "bytes": 90112,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Base.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "8222953cd52287465155fd4a7f88a5e937c847dff9deccc978d33b0c403625ba"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Base-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "79ed2d1d410f059a6da52a8c3424d81a2867184775a69b5c8d185a8981851af0"
+    }
+  ],
+  "capture_hashes": {
+    "host\\work\\astra\\20261010-a4c\\own-p2-tree.json": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+    "host\\work\\astra\\20261010-a4c\\own-p2-providers.json": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+    "client\\out\\c3b-profile.json": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6",
+    "client\\out\\c3b-profile-original.json": "1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9",
+    "host\\work\\astra\\20261010-a4c\\own-default.png": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\ref-1.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+    "host\\work\\astra\\20261010-a4c\\ref-2.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+    "host\\work\\astra\\20261010-a4c\\ref-3.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+  },
+  "capture_tree_stability": true,
+  "comparison": {
+    "utc": "2026-10-10T16:08:11.358093+00:00",
+    "verdict": "FAIL",
+    "units": "RGB byte values 0..255; RMSE over all three channels",
+    "alignment": "none; exact same client rectangle; no resampling, registration or masks",
+    "font_aa_rim": "NOT APPLIED: own-tree has control rectangles but no glyph/layer coverage; plain numbers only",
+    "thresholds": {
+      "ordinary_channel_max": 2,
+      "font_rim_channel_max": 16,
+      "font_rim_rgb_rmse_max": 4
+    },
+    "geometry_assertions": "NOT VERIFIED: screenshot threshold bounds are not original logical/hit rectangles",
+    "source_provider_reload_assertions": "NOT VERIFIED: original-client trace must be supplied separately",
+    "declared_physical": [
+      3834,
+      2120
+    ],
+    "own_prefix": "own-p2",
+    "hashes": {
+      "ref-1.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "ref-2.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "ref-3.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "own-p2-1.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-2.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-3.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-tree.json": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93"
+    },
+    "regions": [
+      {
+        "name": "background",
+        "rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 255,
+          "rgb_rmse": 24.27444132191567,
+          "pixels_over_2": 577881,
+          "changed_pixels": 6183424,
+          "pixels": 8128080,
+          "changed_bbox": [
+            0,
+            0,
+            3834,
+            2120
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "logo",
+        "rect": [
+          2574,
+          0,
+          1260,
+          400
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 103,
+          "rgb_rmse": 7.495230670515271,
+          "pixels_over_2": 78863,
+          "changed_pixels": 464202,
+          "pixels": 504000,
+          "changed_bbox": [
+            2574,
+            0,
+            1260,
+            400
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "frame",
+        "rect": [
+          1434,
+          620,
+          968,
+          1008
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 255,
+          "rgb_rmse": 65.45503014841785,
+          "pixels_over_2": 439313,
+          "changed_pixels": 650244,
+          "pixels": 975744,
+          "changed_bbox": [
+            1434,
+            620,
+            968,
+            1008
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "SinglePlayerButton",
+        "rect": [
+          1598,
+          728,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 253,
+          "rgb_rmse": 78.85971534859297,
+          "pixels_over_2": 15186,
+          "changed_pixels": 27340,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            728,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "SinglePlayerButton.label",
+        "rect": [
+          1598,
+          728,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "SINGLE PLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 253,
+          "rgb_rmse": 78.85971534859297,
+          "pixels_over_2": 15186,
+          "changed_pixels": 27340,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            728,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "MultiplayerButton",
+        "rect": [
+          1598,
+          818,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 252,
+          "rgb_rmse": 65.25450987501,
+          "pixels_over_2": 9490,
+          "changed_pixels": 22209,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            818,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "MultiplayerButton.label",
+        "rect": [
+          1598,
+          818,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "MULTIPLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 252,
+          "rgb_rmse": 65.25450987501,
+          "pixels_over_2": 9490,
+          "changed_pixels": 22209,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            818,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ModsButton",
+        "rect": [
+          1598,
+          908,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 49.716204846162135,
+          "pixels_over_2": 6135,
+          "changed_pixels": 19293,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            908,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ModsButton.label",
+        "rect": [
+          1598,
+          908,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "MODS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 49.716204846162135,
+          "pixels_over_2": 6135,
+          "changed_pixels": 19293,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            908,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OptionsButton",
+        "rect": [
+          1598,
+          998,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 55.094607131312806,
+          "pixels_over_2": 7696,
+          "changed_pixels": 20749,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            998,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OptionsButton.label",
+        "rect": [
+          1598,
+          998,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "OPTIONS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 55.094607131312806,
+          "pixels_over_2": 7696,
+          "changed_pixels": 20749,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            998,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OtherButton",
+        "rect": [
+          1598,
+          1088,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 245,
+          "rgb_rmse": 48.31599192018602,
+          "pixels_over_2": 6605,
+          "changed_pixels": 21106,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1088,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OtherButton.label",
+        "rect": [
+          1598,
+          1088,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "OTHER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 245,
+          "rgb_rmse": 48.31599192018602,
+          "pixels_over_2": 6605,
+          "changed_pixels": 21106,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1088,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExpansionRulesSwitch",
+        "rect": [
+          1598,
+          1178,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 40.007582397660016,
+          "pixels_over_2": 4699,
+          "changed_pixels": 18097,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1178,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExpansionRulesSwitch.label",
+        "rect": [
+          1598,
+          1178,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "DLC",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 40.007582397660016,
+          "pixels_over_2": 4699,
+          "changed_pixels": 18097,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1178,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExitButton",
+        "rect": [
+          1598,
+          1418,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 248,
+          "rgb_rmse": 61.07828963942735,
+          "pixels_over_2": 11856,
+          "changed_pixels": 30689,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1418,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExitButton.label",
+        "rect": [
+          1598,
+          1418,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "EXIT",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 248,
+          "rgb_rmse": 61.07828963942735,
+          "pixels_over_2": 11856,
+          "changed_pixels": 30689,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1418,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "VersionNumber.label",
+        "rect": [
+          1854,
+          2072,
+          128,
+          24
+        ],
+        "kind": "label",
+        "text": "1.0.3.279",
+        "font": "TwCenMT16",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 2,
+          "rgb_rmse": 0.6336210969060645,
+          "pixels_over_2": 0,
+          "changed_pixels": 2026,
+          "pixels": 3072,
+          "changed_bbox": [
+            1854,
+            2072,
+            128,
+            24
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      }
+    ],
+    "label_offsets": [
+      {
+        "name": "SinglePlayerButton.label",
+        "reference": {
+          "bbox": [
+            1786,
+            784,
+            266,
+            29
+          ],
+          "pixels": 2213,
+          "search_rect": [
+            1758,
+            728,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1786,
+            760,
+            266,
+            29
+          ],
+          "pixels": 2213,
+          "search_rect": [
+            1758,
+            728,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "MultiplayerButton.label",
+        "reference": {
+          "bbox": [
+            1803,
+            875,
+            231,
+            28
+          ],
+          "pixels": 1884,
+          "search_rect": [
+            1758,
+            818,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1803,
+            851,
+            231,
+            28
+          ],
+          "pixels": 1884,
+          "search_rect": [
+            1758,
+            818,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ModsButton.label",
+        "reference": {
+          "bbox": [
+            1863,
+            964,
+            111,
+            29
+          ],
+          "pixels": 1022,
+          "search_rect": [
+            1758,
+            908,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1863,
+            940,
+            111,
+            29
+          ],
+          "pixels": 1022,
+          "search_rect": [
+            1758,
+            908,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "OptionsButton.label",
+        "reference": {
+          "bbox": [
+            1836,
+            1054,
+            164,
+            29
+          ],
+          "pixels": 1416,
+          "search_rect": [
+            1758,
+            998,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1836,
+            1030,
+            164,
+            29
+          ],
+          "pixels": 1416,
+          "search_rect": [
+            1758,
+            998,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "OtherButton.label",
+        "reference": {
+          "bbox": [
+            1860,
+            1144,
+            116,
+            29
+          ],
+          "pixels": 1074,
+          "search_rect": [
+            1758,
+            1088,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1860,
+            1120,
+            116,
+            29
+          ],
+          "pixels": 1075,
+          "search_rect": [
+            1758,
+            1088,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ExpansionRulesSwitch.label",
+        "reference": {
+          "bbox": [
+            1886,
+            1234,
+            64,
+            29
+          ],
+          "pixels": 561,
+          "search_rect": [
+            1758,
+            1178,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1886,
+            1210,
+            64,
+            29
+          ],
+          "pixels": 562,
+          "search_rect": [
+            1758,
+            1178,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ExitButton.label",
+        "reference": {
+          "bbox": [
+            1887,
+            1459,
+            64,
+            27
+          ],
+          "pixels": 614,
+          "search_rect": [
+            1758,
+            1418,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1887,
+            1451,
+            64,
+            27
+          ],
+          "pixels": 614,
+          "search_rect": [
+            1758,
+            1418,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -8,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "VersionNumber.label",
+        "reference": {
+          "bbox": [
+            1859,
+            2074,
+            121,
+            22
+          ],
+          "pixels": 580,
+          "search_rect": [
+            1854,
+            2072,
+            128,
+            24
+          ],
+          "search_basis": "full label control",
+          "border_components_rejected": false,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1859,
+            2074,
+            121,
+            22
+          ],
+          "pixels": 580,
+          "search_rect": [
+            1854,
+            2072,
+            128,
+            24
+          ],
+          "search_basis": "full label control",
+          "border_components_rejected": false,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      }
+    ],
+    "ref_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-2.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "own_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-2.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "dimensions": {
+      "ref": [
+        3834,
+        2120
+      ],
+      "own": [
+        3834,
+        2120
+      ]
+    },
+    "pixels_over_2_outside_all_text_control_rects": 516214,
+    "reason": "measured difference violates channel limit outside text, or exceeds even the font-rim limit"
+  },
+  "comparison_command": "python client/tools/a4_compare.py --dir host/work/astra/20261010-a4c --physical 3834x2120 --own-prefix own-p2",
+  "font_aa_rim": {
+    "status": "NOT APPLIED",
+    "reason": "Own tree exports control rectangles/font names/styles, not actual per-glyph/layer coverage edges. No reliable predeclared one-pixel rim is derivable from that dump. Exporting additional renderer glyph/page coverage is outside this measurement pass; screenshot threshold bounds are not coverage. All values are plain unmasked RGB metrics."
+  },
+  "label_threshold": {
+    "predicate": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80",
+    "components": "8-connected; button label components >=3 pixels; reject components touching search boundary",
+    "search": "central half of own button control rectangle, full height; version full own label rectangle",
+    "qualification": "Diagnostic threshold ink bounds, not baselines, glyph identity, shadow coverage, original logical or hit rectangles. No image shift/resampling or metric mask.",
+    "revision": "Initial full-button search included detached gold trim components in SinglePlayer/Multiplayer/Exit. Restricting only diagnostic label search to central half removes those; all full-control pixel metrics are exactly unchanged.",
+    "initial_report_sha256": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489"
+  },
+  "comparison_hashes": {
+    "host\\work\\astra\\20261010-a4c\\diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
+    "host\\work\\astra\\20261010-a4c\\comparison.json": "75bc2b72813fd4f3099b4802a57d5ddf2ecb81e16f947cde29e4eda951513d23",
+    "host\\work\\astra\\20261010-a4c\\comparison-initial-threshold.json": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489"
+  },
+  "detail_regions": [
+    {
+      "name": "topframe.dds",
+      "rect": [
+        1406,
+        422,
+        1024,
+        256
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe.dds",
+      "metrics": {
+        "max_channel_diff": 235,
+        "rgb_rmse": 68.34508168092218,
+        "pixels_over_2": 114806,
+        "changed_pixels": 241725,
+        "pixels": 262144,
+        "changed_bbox": [
+          1406,
+          422,
+          1024,
+          256
+        ]
+      }
+    },
+    {
+      "name": "bottomframe.dds",
+      "rect": [
+        1406,
+        1402,
+        1024,
+        256
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/bottomframe.dds",
+      "metrics": {
+        "max_channel_diff": 255,
+        "rgb_rmse": 67.07068370078737,
+        "pixels_over_2": 139273,
+        "changed_pixels": 221128,
+        "pixels": 262144,
+        "changed_bbox": [
+          1406,
+          1402,
+          1024,
+          256
+        ]
+      }
+    },
+    {
+      "name": "topframe_MainMenu_Detail.dds",
+      "rect": [
+        1408,
+        640,
+        928,
+        64
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe_MainMenu_Detail.dds",
+      "metrics": {
+        "max_channel_diff": 235,
+        "rgb_rmse": 96.26474690286858,
+        "pixels_over_2": 57136,
+        "changed_pixels": 59273,
+        "pixels": 59392,
+        "changed_bbox": [
+          1408,
+          640,
+          928,
+          64
+        ]
+      }
+    },
+    {
+      "name": "WindowTrimLeft.dds",
+      "rect": [
+        1470,
+        710,
+        164,
+        792
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimLeft.dds",
+      "metrics": {
+        "max_channel_diff": 255,
+        "rgb_rmse": 66.21448172514025,
+        "pixels_over_2": 99543,
+        "changed_pixels": 119400,
+        "pixels": 129888,
+        "changed_bbox": [
+          1470,
+          710,
+          164,
+          792
+        ]
+      }
+    },
+    {
+      "name": "WindowTrimRight.dds",
+      "rect": [
+        2204,
+        710,
+        164,
+        792
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimRight.dds",
+      "metrics": {
+        "max_channel_diff": 254,
+        "rgb_rmse": 66.3780830520569,
+        "pixels_over_2": 97439,
+        "changed_pixels": 112299,
+        "pixels": 129888,
+        "changed_bbox": [
+          2204,
+          710,
+          164,
+          792
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        816,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 92,
+        "rgb_rmse": 3.2415274177461466,
+        "pixels_over_2": 8,
+        "changed_pixels": 343,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          816,
+          599,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        906,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.3073181485764296,
+        "pixels_over_2": 0,
+        "changed_pixels": 321,
+        "pixels": 1200,
+        "changed_bbox": [
+          1619,
+          906,
+          599,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        996,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.2505549396395485,
+        "pixels_over_2": 0,
+        "changed_pixels": 216,
+        "pixels": 1200,
+        "changed_bbox": [
+          1619,
+          996,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1086,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.32829526005987014,
+        "pixels_over_2": 0,
+        "changed_pixels": 345,
+        "pixels": 1200,
+        "changed_bbox": [
+          1621,
+          1086,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1176,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.33374973990834644,
+        "pixels_over_2": 0,
+        "changed_pixels": 380,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1176,
+          588,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1416,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 195,
+        "rgb_rmse": 19.004056584494442,
+        "pixels_over_2": 32,
+        "changed_pixels": 376,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1416,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "background.left",
+      "rect": [
+        0,
+        0,
+        1400,
+        2120
+      ],
+      "metrics": {
+        "max_channel_diff": 3,
+        "rgb_rmse": 0.6108040081631261,
+        "pixels_over_2": 2,
+        "changed_pixels": 2119492,
+        "pixels": 2968000,
+        "changed_bbox": [
+          0,
+          0,
+          1400,
+          2120
+        ]
+      }
+    },
+    {
+      "name": "topframe.above_grid",
+      "rect": [
+        1406,
+        422,
+        1024,
+        198
+      ],
+      "metrics": {
+        "max_channel_diff": 229,
+        "rgb_rmse": 53.393586834779356,
+        "pixels_over_2": 59146,
+        "changed_pixels": 182664,
+        "pixels": 202752,
+        "changed_bbox": [
+          1406,
+          422,
+          1024,
+          198
+        ]
+      }
+    },
+    {
+      "name": "separator-1.reference-position",
+      "rect": [
+        1618,
+        840,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 170.86203661303924,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1147,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          840,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-2.reference-position",
+      "rect": [
+        1618,
+        930,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 239,
+        "rgb_rmse": 168.78852646630537,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1112,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          930,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-3.reference-position",
+      "rect": [
+        1618,
+        1020,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 168.25483978510428,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1135,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1020,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-4.reference-position",
+      "rect": [
+        1618,
+        1110,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 164.69569076194907,
+        "pixels_over_2": 1097,
+        "changed_pixels": 1118,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1110,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-5.reference-position",
+      "rect": [
+        1618,
+        1200,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 241,
+        "rgb_rmse": 166.28909147759646,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1133,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1200,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-6.reference-position",
+      "rect": [
+        1618,
+        1424,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 160.80395500249503,
+        "pixels_over_2": 1128,
+        "changed_pixels": 1162,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1424,
+          600,
+          2
+        ]
+      }
+    }
+  ],
+  "separator_measurements": [
+    {
+      "index": 1,
+      "own_rect": [
+        1618,
+        816,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        840,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "MultiplayerButton",
+      "parent_own_rect": [
+        1598,
+        818,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        784,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 840,
+          "mean_rgb_vertical_edge": 179.339
+        },
+        {
+          "y": 841,
+          "mean_rgb_vertical_edge": 179.30633333333333
+        }
+      ],
+      "reference_edge_mean": 179.339,
+      "own_edge_mean_at_reference": 0.176,
+      "own_edge_mean_at_tree": 0.16566666666666666,
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 170.86203661303924,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1147,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          840,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 2,
+      "own_rect": [
+        1618,
+        906,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        930,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "ModsButton",
+      "parent_own_rect": [
+        1598,
+        908,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        874,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 930,
+          "mean_rgb_vertical_edge": 177.169
+        },
+        {
+          "y": 931,
+          "mean_rgb_vertical_edge": 177.07333333333332
+        }
+      ],
+      "reference_edge_mean": 177.169,
+      "own_edge_mean_at_reference": 0.188,
+      "own_edge_mean_at_tree": 0.14833333333333334,
+      "metrics": {
+        "max_channel_diff": 239,
+        "rgb_rmse": 168.78852646630537,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1112,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          930,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 3,
+      "own_rect": [
+        1618,
+        996,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1020,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "OptionsButton",
+      "parent_own_rect": [
+        1598,
+        998,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        964,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1020,
+          "mean_rgb_vertical_edge": 176.66933333333333
+        },
+        {
+          "y": 1021,
+          "mean_rgb_vertical_edge": 176.60566666666668
+        }
+      ],
+      "reference_edge_mean": 176.66933333333333,
+      "own_edge_mean_at_reference": 0.19033333333333333,
+      "own_edge_mean_at_tree": 0.20266666666666666,
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 168.25483978510428,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1135,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1020,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 4,
+      "own_rect": [
+        1618,
+        1086,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1110,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "OtherButton",
+      "parent_own_rect": [
+        1598,
+        1088,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1054,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1110,
+          "mean_rgb_vertical_edge": 172.86
+        },
+        {
+          "y": 1111,
+          "mean_rgb_vertical_edge": 172.80066666666667
+        }
+      ],
+      "reference_edge_mean": 172.86,
+      "own_edge_mean_at_reference": 0.245,
+      "own_edge_mean_at_tree": 0.2956666666666667,
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 164.69569076194907,
+        "pixels_over_2": 1097,
+        "changed_pixels": 1118,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1110,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 5,
+      "own_rect": [
+        1618,
+        1176,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1200,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "ExpansionRulesSwitch",
+      "parent_own_rect": [
+        1598,
+        1178,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1144,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1201,
+          "mean_rgb_vertical_edge": 174.42366666666666
+        },
+        {
+          "y": 1200,
+          "mean_rgb_vertical_edge": 174.341
+        }
+      ],
+      "reference_edge_mean": 174.341,
+      "own_edge_mean_at_reference": 0.31366666666666665,
+      "own_edge_mean_at_tree": 0.23366666666666666,
+      "metrics": {
+        "max_channel_diff": 241,
+        "rgb_rmse": 166.28909147759646,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1133,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1200,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 6,
+      "own_rect": [
+        1618,
+        1416,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1424,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 8,
+      "parent_id": "ExitButton",
+      "parent_own_rect": [
+        1598,
+        1418,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1384,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1424,
+          "mean_rgb_vertical_edge": 167.38366666666667
+        },
+        {
+          "y": 1425,
+          "mean_rgb_vertical_edge": 167.29066666666668
+        }
+      ],
+      "reference_edge_mean": 167.38366666666667,
+      "own_edge_mean_at_reference": 0.183,
+      "own_edge_mean_at_tree": 0.225,
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 160.80395500249503,
+        "pixels_over_2": 1128,
+        "changed_pixels": 1162,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1424,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    }
+  ],
+  "diagnostic_label_regions": [
+    {
+      "name": "SinglePlayerButton.label.ink-union",
+      "rect": [
+        1786,
+        760,
+        266,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 253,
+        "rgb_rmse": 124.89792919677717,
+        "pixels_over_2": 6472,
+        "changed_pixels": 9781,
+        "pixels": 14098,
+        "changed_bbox": [
+          1786,
+          760,
+          266,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "MultiplayerButton.label.ink-union",
+      "rect": [
+        1803,
+        851,
+        231,
+        52
+      ],
+      "metrics": {
+        "max_channel_diff": 252,
+        "rgb_rmse": 126.94478871434377,
+        "pixels_over_2": 6235,
+        "changed_pixels": 8874,
+        "pixels": 12012,
+        "changed_bbox": [
+          1803,
+          851,
+          231,
+          52
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ModsButton.label.ink-union",
+      "rect": [
+        1863,
+        940,
+        111,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 126.62671744483418,
+        "pixels_over_2": 3260,
+        "changed_pixels": 4393,
+        "pixels": 5883,
+        "changed_bbox": [
+          1863,
+          940,
+          111,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "OptionsButton.label.ink-union",
+      "rect": [
+        1836,
+        1030,
+        164,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 121.06118659137154,
+        "pixels_over_2": 4757,
+        "changed_pixels": 6514,
+        "pixels": 8692,
+        "changed_bbox": [
+          1836,
+          1030,
+          164,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "OtherButton.label.ink-union",
+      "rect": [
+        1860,
+        1120,
+        116,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 245,
+        "rgb_rmse": 121.59031956610792,
+        "pixels_over_2": 3638,
+        "changed_pixels": 4715,
+        "pixels": 6148,
+        "changed_bbox": [
+          1860,
+          1120,
+          116,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ExpansionRulesSwitch.label.ink-union",
+      "rect": [
+        1886,
+        1210,
+        64,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 120.25505275149212,
+        "pixels_over_2": 1757,
+        "changed_pixels": 2418,
+        "pixels": 3392,
+        "changed_bbox": [
+          1886,
+          1210,
+          64,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ExitButton.label.ink-union",
+      "rect": [
+        1887,
+        1451,
+        64,
+        35
+      ],
+      "metrics": {
+        "max_channel_diff": 245,
+        "rgb_rmse": 123.62971607355803,
+        "pixels_over_2": 1419,
+        "changed_pixels": 1876,
+        "pixels": 2240,
+        "changed_bbox": [
+          1887,
+          1451,
+          64,
+          35
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "VersionNumber.label.ink-union",
+      "rect": [
+        1859,
+        2074,
+        121,
+        22
+      ],
+      "metrics": {
+        "max_channel_diff": 2,
+        "rgb_rmse": 0.6389165635327698,
+        "pixels_over_2": 0,
+        "changed_pixels": 1732,
+        "pixels": 2662,
+        "changed_bbox": [
+          1859,
+          2074,
+          121,
+          22
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "A4c-01",
+      "title": "Top ornament clipped/absent above grid",
+      "hypothesis_classes": [
+        "layout offset",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "topframe.dds",
+          "rect": [
+            1406,
+            422,
+            1024,
+            256
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe.dds",
+          "metrics": {
+            "max_channel_diff": 235,
+            "rgb_rmse": 68.34508168092218,
+            "pixels_over_2": 114806,
+            "changed_pixels": 241725,
+            "pixels": 262144,
+            "changed_bbox": [
+              1406,
+              422,
+              1024,
+              256
+            ]
+          }
+        },
+        {
+          "name": "topframe.above_grid",
+          "rect": [
+            1406,
+            422,
+            1024,
+            198
+          ],
+          "metrics": {
+            "max_channel_diff": 229,
+            "rgb_rmse": 53.393586834779356,
+            "pixels_over_2": 59146,
+            "changed_pixels": 182664,
+            "pixels": 202752,
+            "changed_bbox": [
+              1406,
+              422,
+              1024,
+              198
+            ]
+          }
+        }
+      ],
+      "facts": "Top image tree rect [1406,422,1024,256] extends 198 physical rows above parent grid y=620. Its resource and index were read from Expansion2UITextures.fpk.",
+      "hypothesis": "Investigate parent/child clipping and NoClip traversal for the outside-anchored ornament; resource absence alone is not supported by own read log.",
+      "basis": "C2-STYLE-07; C2-SCALE-09; C2-LAYOUT-03/04; own tree and m1-assets.json",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-02",
+      "title": "Flat pale upper detail strip differs from reference green/gold trim",
+      "hypothesis_classes": [
+        "missing texture/atlas slice",
+        "style/color"
+      ],
+      "regions": [
+        {
+          "name": "topframe_MainMenu_Detail.dds",
+          "rect": [
+            1408,
+            640,
+            928,
+            64
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe_MainMenu_Detail.dds",
+          "metrics": {
+            "max_channel_diff": 235,
+            "rgb_rmse": 96.26474690286858,
+            "pixels_over_2": 57136,
+            "changed_pixels": 59273,
+            "pixels": 59392,
+            "changed_bbox": [
+              1408,
+              640,
+              928,
+              64
+            ]
+          }
+        }
+      ],
+      "facts": "Own tree uses detail rect [1408,640,928,64]; own source dump selects its Expansion1 texture/index while top/bottom frame textures come from Expansion2.",
+      "hypothesis": "Check effective skin/source choice and detail source extent/UV against the contract; native winning sources remain unverified.",
+      "basis": "C2-LOAD; C2-TEXTURE-02/08; C2-STYLE-04/05; m1 asset set",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-03",
+      "title": "Bottom trim and lower flourishes differ",
+      "hypothesis_classes": [
+        "missing texture/atlas slice",
+        "nine-slice border"
+      ],
+      "regions": [
+        {
+          "name": "bottomframe.dds",
+          "rect": [
+            1406,
+            1402,
+            1024,
+            256
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/bottomframe.dds",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 67.07068370078737,
+            "pixels_over_2": 139273,
+            "changed_pixels": 221128,
+            "pixels": 262144,
+            "changed_bbox": [
+              1406,
+              1402,
+              1024,
+              256
+            ]
+          }
+        }
+      ],
+      "facts": "Bottom image [1406,1402,1024,256] extends 30 rows below parent grid bottom=1628; own source dump reads Expansion2 bottomframe and index.",
+      "hypothesis": "Check bottom child clipping and trim/grid composition before changing art or offsets; original sources are unknown.",
+      "basis": "C2-STYLE-07; C2-TEXTURE-04/05/08; own tree",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-04",
+      "title": "Left and right frame borders/flourishes differ",
+      "hypothesis_classes": [
+        "nine-slice border",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "WindowTrimLeft.dds",
+          "rect": [
+            1470,
+            710,
+            164,
+            792
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimLeft.dds",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 66.21448172514025,
+            "pixels_over_2": 99543,
+            "changed_pixels": 119400,
+            "pixels": 129888,
+            "changed_bbox": [
+              1470,
+              710,
+              164,
+              792
+            ]
+          }
+        },
+        {
+          "name": "WindowTrimRight.dds",
+          "rect": [
+            2204,
+            710,
+            164,
+            792
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimRight.dds",
+          "metrics": {
+            "max_channel_diff": 254,
+            "rgb_rmse": 66.3780830520569,
+            "pixels_over_2": 97439,
+            "changed_pixels": 112299,
+            "pixels": 129888,
+            "changed_bbox": [
+              2204,
+              710,
+              164,
+              792
+            ]
+          }
+        },
+        {
+          "name": "frame",
+          "rect": [
+            1434,
+            620,
+            968,
+            1008
+          ],
+          "kind": "image",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 65.45503014841785,
+            "pixels_over_2": 439313,
+            "changed_pixels": 650244,
+            "pixels": 975744,
+            "changed_bbox": [
+              1434,
+              620,
+              968,
+              1008
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Own side rectangles are [1470,710,164,792] and [2204,710,164,792], inside grid [1434,620,968,1008]. Own sources read Expansion1 Grid9Detail162 but Expansion2 side trims.",
+      "hypothesis": "Check independent nine-slice border extents and skin selection; do not infer native geometry or package choice from a whole-frame score.",
+      "basis": "C2-TEXTURE-04/05; C2-STYLE-05; own tree and source dump",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-05",
+      "title": "Six thin separators missing from own pixels",
+      "hypothesis_classes": [
+        "missing control",
+        "layout offset"
+      ],
+      "regions": [
+        {
+          "name": "separator-1.reference-position",
+          "rect": [
+            1618,
+            840,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 240,
+            "rgb_rmse": 170.86203661303924,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1147,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              840,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-2.reference-position",
+          "rect": [
+            1618,
+            930,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 239,
+            "rgb_rmse": 168.78852646630537,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1112,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              930,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-3.reference-position",
+          "rect": [
+            1618,
+            1020,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 238,
+            "rgb_rmse": 168.25483978510428,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1135,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1020,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-4.reference-position",
+          "rect": [
+            1618,
+            1110,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 240,
+            "rgb_rmse": 164.69569076194907,
+            "pixels_over_2": 1097,
+            "changed_pixels": 1118,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1110,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-5.reference-position",
+          "rect": [
+            1618,
+            1200,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 241,
+            "rgb_rmse": 166.28909147759646,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1133,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1200,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-6.reference-position",
+          "rect": [
+            1618,
+            1424,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 238,
+            "rgb_rmse": 160.80395500249503,
+            "pixels_over_2": 1128,
+            "changed_pixels": 1162,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1424,
+              600,
+              2
+            ]
+          }
+        }
+      ],
+      "facts": "All six bar300x2 controls exist and are marked visible. Each [600,2] rect lies exactly two pixels above its parent button top. Reference lines occur 24 px below own tree positions for the first five, 8 px for Exit.",
+      "hypothesis": "Investigate child clipping outside parent and button/stack anchors; existence and texture read rule out assuming the controls were never constructed.",
+      "basis": "C2-LAYOUT-03/04/06; C2-STYLE-07; C2-SCALE-09; own tree parent-child relationships",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-06",
+      "title": "First six labels are 24 physical pixels too high",
+      "hypothesis_classes": [
+        "layout offset",
+        "text metric"
+      ],
+      "regions": [
+        {
+          "name": "SinglePlayerButton",
+          "rect": [
+            1598,
+            728,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 253,
+            "rgb_rmse": 78.85971534859297,
+            "pixels_over_2": 15186,
+            "changed_pixels": 27340,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              728,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "MultiplayerButton",
+          "rect": [
+            1598,
+            818,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 252,
+            "rgb_rmse": 65.25450987501,
+            "pixels_over_2": 9490,
+            "changed_pixels": 22209,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              818,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "ModsButton",
+          "rect": [
+            1598,
+            908,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 49.716204846162135,
+            "pixels_over_2": 6135,
+            "changed_pixels": 19293,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              908,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "OptionsButton",
+          "rect": [
+            1598,
+            998,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 55.094607131312806,
+            "pixels_over_2": 7696,
+            "changed_pixels": 20749,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              998,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "OtherButton",
+          "rect": [
+            1598,
+            1088,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 245,
+            "rgb_rmse": 48.31599192018602,
+            "pixels_over_2": 6605,
+            "changed_pixels": 21106,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1088,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "ExpansionRulesSwitch",
+          "rect": [
+            1598,
+            1178,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 40.007582397660016,
+            "pixels_over_2": 4699,
+            "changed_pixels": 18097,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1178,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "All six threshold bboxes have own-reference [0,-24,0,0]. Their measured x/width/height agree; native baseline and hit boxes are unverified.",
+      "hypothesis": "Check MainStack/ancestor vertical anchoring and text baseline placement; a common stack offset is a candidate, not a proven renderer defect.",
+      "basis": "C2-LAYOUT-04/07; C2-STACK; C2-TEXT; own tree and label offsets",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-07",
+      "title": "Exit label is 8 physical pixels too high",
+      "hypothesis_classes": [
+        "layout offset",
+        "text metric"
+      ],
+      "regions": [
+        {
+          "name": "ExitButton",
+          "rect": [
+            1598,
+            1418,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 248,
+            "rgb_rmse": 61.07828963942735,
+            "pixels_over_2": 11856,
+            "changed_pixels": 30689,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1418,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Exit threshold bbox has own-reference [0,-8,0,0], unlike the six-button stack.",
+      "hypothesis": "Check Exit bottom anchoring independently of MainStack. Do not apply one global menu translation.",
+      "basis": "C2-LAYOUT-04/07; own Exit rect and label offsets",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-08",
+      "title": "Logo pixel mismatch despite same comparison rectangle",
+      "hypothesis_classes": [
+        "style/color",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "logo",
+          "rect": [
+            2574,
+            0,
+            1260,
+            400
+          ],
+          "kind": "image",
+          "metrics": {
+            "max_channel_diff": 103,
+            "rgb_rmse": 7.495230670515271,
+            "pixels_over_2": 78863,
+            "changed_pixels": 464202,
+            "pixels": 504000,
+            "changed_bbox": [
+              2574,
+              0,
+              1260,
+              400
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Logo rect is [2574,0,1260,400]; own dump reads Expansion2 logo and index. Placement equality is not independently established by rect equality.",
+      "hypothesis": "Check smoothing, alpha/color and atlas sampling; native texture/source selection remains unverified.",
+      "basis": "C2-SCALE-07/08; C2-TEXTURE-02/08; C2-STYLE-09; own source dump",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-09",
+      "title": "Small non-text background error exceeds strict channel tolerance",
+      "hypothesis_classes": [
+        "style/color"
+      ],
+      "regions": [
+        {
+          "name": "background.left",
+          "rect": [
+            0,
+            0,
+            1400,
+            2120
+          ],
+          "metrics": {
+            "max_channel_diff": 3,
+            "rgb_rmse": 0.6108040081631261,
+            "pixels_over_2": 2,
+            "changed_pixels": 2119492,
+            "pixels": 2968000,
+            "changed_bbox": [
+              0,
+              0,
+              1400,
+              2120
+            ]
+          }
+        }
+      ],
+      "facts": "Left background rectangle avoids all menu/logo controls: 2 of 2968000 pixels exceed 2; maximum=3. Full background tree rect also includes overlaid UI and is not an isolated background layer.",
+      "hypothesis": "Candidate rounding/sampling/color difference; the contract has no small-pixel-count exemption.",
+      "basis": "C2-SCALE-07/08; C2-STYLE-09; own background tree rect",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    }
+  ],
+  "non_discrepancy_version": "Displayed 1.0.3.279; threshold bbox [1859,2074,121,22] in both; plain control metrics max=2, RMSE=0.6336210969060645, pixels>2=0. This regional result does not establish M1 PASS.",
+  "memory_gate": {
+    "threshold_mb": 6144,
+    "probe": "(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })",
+    "checks": 49,
+    "minimum_free_commit_mb": 7776.9140625,
+    "waits": [],
+    "wait_seconds": 0,
+    "all_compiler_linker_checks_passed": true,
+    "log_sha256": "619e4e3b389bdfb3b76ed34a79c782c1edb3f03169f0328e2a3095fc808c53b7",
+    "qualification": "Build gate before each compiler/link invocation, plus existing runtime D3DCompile gates. No separate screenshot gate. Failed overlap attempt stopped copying own Lua DLL, before link; successful retry followed baseline completion."
+  },
+  "previews": {
+    "side_by_side": {
+      "path": "host\\work\\astra\\20261010-a4c\\preview.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "e3d7836757809a9fc9e918328992a4bf81751fd4d359a1ce6c4cc8c3e8ad1afa",
+      "detail_crop": [
+        1406,
+        422,
+        1024,
+        300
+      ]
+    },
+    "difference": {
+      "path": "host\\work\\astra\\20261010-a4c\\diff-preview.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "9e9f724974a3cdfae86cce04dbda1918294a2355d7928bf43e00d5d3735e1bee",
+      "display_amplification": 4
+    },
+    "qualification": "Only previews are downscaled with Pillow LANCZOS. Raw inputs and diff.png never resampled, aligned or masked."
+  },
+  "artifact_hashes": {
+    "host\\work\\astra\\20261010-a4c\\baseline-build.json": {
+      "sha256": "e9b7b5152dbb2040ba5ffdc4e5ec6fa2b762522485fa0b41270ecab87fee7a0f",
+      "bytes": 15566
+    },
+    "host\\work\\astra\\20261010-a4c\\baseline-vectors.json": {
+      "sha256": "d05c4ed3cd559f99633678131f56b84bf7918239a31d26ee7ae2793e5ec125c4",
+      "bytes": 49456
+    },
+    "host\\work\\astra\\20261010-a4c\\baseline-vectors.log": {
+      "sha256": "fa0777287bdf73ff364db76e2979e625b785bca1f608db5cbb2ce1c4baadc93b",
+      "bytes": 20508
+    },
+    "host\\work\\astra\\20261010-a4c\\build-overlap-failed.json": {
+      "sha256": "23f7dd915fe281c15f4ea332a35cab908828f6d9f451f22fa6d6bcf34041fa25",
+      "bytes": 13182
+    },
+    "host\\work\\astra\\20261010-a4c\\capture-own.py": {
+      "sha256": "6ffbf9f79e326f255658536b18d681ba47cfcd096a27839ffc6bb1af24a81e00",
+      "bytes": 2876
+    },
+    "host\\work\\astra\\20261010-a4c\\captures.json": {
+      "sha256": "63af72aff3604614acb9f399bcbcd8f807b86e12f48c25b0ab09d3ffd78afe7a",
+      "bytes": 7359
+    },
+    "host\\work\\astra\\20261010-a4c\\comparison-initial-threshold.json": {
+      "sha256": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489",
+      "bytes": 21903
+    },
+    "host\\work\\astra\\20261010-a4c\\comparison.json": {
+      "sha256": "75bc2b72813fd4f3099b4802a57d5ddf2ecb81e16f947cde29e4eda951513d23",
+      "bytes": 24429
+    },
+    "host\\work\\astra\\20261010-a4c\\detail-regions.json": {
+      "sha256": "b560f643d9120922944ef1ab1d8e80aa9996fa6a7098f5629bc52c3e69cca3b0",
+      "bytes": 5546
+    },
+    "host\\work\\astra\\20261010-a4c\\diff-preview.png": {
+      "sha256": "9e9f724974a3cdfae86cce04dbda1918294a2355d7928bf43e00d5d3735e1bee",
+      "bytes": 843762
+    },
+    "host\\work\\astra\\20261010-a4c\\diff.png": {
+      "sha256": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
+      "bytes": 3676304
+    },
+    "host\\work\\astra\\20261010-a4c\\discrepancies.py": {
+      "sha256": "906c9e25957df0be425a3d0b2f0486d9a0704b909a67b9ce5a16268f313906ad",
+      "bytes": 10531
+    },
+    "host\\work\\astra\\20261010-a4c\\final-checks.py": {
+      "sha256": "4a26d5f4cac30cea108b1bb0ccf6f7b4ec16a89040583fde9e083d1b7387d6b1",
+      "bytes": 5805
+    },
+    "host\\work\\astra\\20261010-a4c\\measure-details.py": {
+      "sha256": "4fbb202363a8b2db4d5b28dec37450d04c0e45dfb5315a2ff7e1bfc95bc392ea",
+      "bytes": 1048
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-calls.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-profile.json": {
+      "sha256": "f759d98f13a3cee77964255d4d19346d211e0974e4470b9308ea4866c7fe4f53",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\own-default-providers.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\own-default-tree.json": {
+      "sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "bytes": 1292510
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default-providers.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default-tree.json": {
+      "sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "bytes": 1292510
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.png": {
+      "sha256": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+      "bytes": 33182358
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.stdout.log": {
+      "sha256": "3daf21aa88f918cd7f3a3c422d166ac7187d41264d4d5d5321b9830a268ceeaf",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-calls.json": {
+      "sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\own-p2-providers.json": {
+      "sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.stdout.log": {
+      "sha256": "88d1322aeffe838f157e07df58513e5039fcb16b2b0c01bdbfcbe7eeadcb8e4a",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-calls.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.stdout.log": {
+      "sha256": "6e8941d75cfcfe920bf702e82e6b62c24d05829e5ee1c69df8f427956923aca8",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-calls.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.stdout.log": {
+      "sha256": "dd9c44155dac988dd5cbc5d43d3bb5ccda2023a9b22c986c0b6722d035f4fa04",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\physical-checks.json": {
+      "sha256": "2af5e8c9a31e28c34d4ed297c16f7a03277f08ea554ef0b96ba9bc2e86763bba",
+      "bytes": 758
+    },
+    "host\\work\\astra\\20261010-a4c\\prepare.py": {
+      "sha256": "adbfa518a03af17f832f2141c4d08f3f73661fb5e5a199c09223d62190f574df",
+      "bytes": 1986
+    },
+    "host\\work\\astra\\20261010-a4c\\preview.png": {
+      "sha256": "e3d7836757809a9fc9e918328992a4bf81751fd4d359a1ce6c4cc8c3e8ad1afa",
+      "bytes": 733162
+    },
+    "host\\work\\astra\\20261010-a4c\\preview.py": {
+      "sha256": "0bc3164f64e6e722621a8526928cc68ace479a73632dc6fa8da24dc8da66c128",
+      "bytes": 1996
+    },
+    "host\\work\\astra\\20261010-a4c\\profile-relocation.json": {
+      "sha256": "09d556bebe6012e525301cb35bcd64f4af5caed50011b90ee8286c2a0dc0bd66",
+      "bytes": 3313
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-1.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-2.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-3.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\vectors.json": {
+      "sha256": "fd7a3171f6029abaf60e246b747edebf7712207651a8e454f8b35b07d4f77cd6",
+      "bytes": 49456
+    },
+    "host\\work\\astra\\20261010-a4c\\vectors.log": {
+      "sha256": "5d78dbe3c6d791bc991c1fba1b66b9e495676aefcaf538ab64f51627e23a8665",
+      "bytes": 20508
+    }
+  },
+  "output_hashes": {
+    "client\\out\\client.exe": "7108b03f8cf7038acb2e2112aae01f9fe9978500d87674bd8366a77f268277cb",
+    "client\\out\\build.json": "dc5d911ef8d8a49a12d6f9299330363c42a9aa10f3337af375cf8dfd5de62c2d",
+    "client\\out\\memory-gates.jsonl": "619e4e3b389bdfb3b76ed34a79c782c1edb3f03169f0328e2a3095fc808c53b7",
+    "client\\out\\c3b-profile.json": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6"
+  },
+  "source_and_tool_hashes": {
+    "client\\src\\main.cpp": "8756443ad5ed14e151aede20d9d9e42f330a57de4e343feec53bf525d30e880a",
+    "client\\tools\\run_vectors.py": "8533513a1934d52692117f432ba068f431bf652fb74953036bbdc694c8dfa425",
+    "client\\tools\\a4_compare.py": "758b182ab603b3e6197d6d996a8514fa41d7bcaf1d65c49b6a4992941d725f85",
+    "client\\spec\\m1-main-menu-contract.md": "4cdb718723604bb5e2a69fa798fa4f40aa0102c157b27f65ac907bcf4fbf1dce",
+    "client\\spec\\a4c-c3d-discrepancies.md": "2ae90eacc4a73d226526be385272aa7bce30de3fcb08da23946e2c99e93ccf52"
+  },
+  "commits_before_documentation": [
+    "3fc0cef5ae015a364ee3bf3737a03417d10b7320 A4c: accept physical client dimensions with unchanged default vectors",
+    "8cf54ba92d9120b6d582047ce18e7f217aab71cf A4c: record three stable captures in measured P2 profile",
+    "c585c3b2c3c59718d4b43fc50292a37bfc91a31e A4c: measure P2 reference differences and label offsets without alignment",
+    "e27af3926137c019e9e814f13267de0c61d1e06b A4c: quantify frame, separator and text discrepancies for C3d"
+  ]
+}

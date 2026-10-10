@@ -23,14 +23,16 @@ activation/reload and pixel-comparison gates remain in force.
 
 | Input | Required M1 profile | Evidence |
 |---|---|---|
-| Physical client viewport | 3840×2160; windowed; verify client pixels, not outer window bounds | DATA: `user:GraphicsSettingsDX11.ini`, FullScreen=0, WindowResX=3840, WindowResY=2160 |
-| Launcher scale / smoothing | 2 / 1; logical screen 1920×1080 | DATA: `game:civ5_uiscale.ini`; CORPUS: `repo:uiscale/civ5_uiscale.pyw:523-549` |
+| Physical client viewport | P2: 3834x2120 measured client pixels; windowed. Default/vector profile remains 3840x2160 | Decision 41; A4b measured client; DATA: `user:GraphicsSettingsDX11.ini`, FullScreen=0, WindowResX=3840, WindowResY=2160 |
+| Launcher scale / smoothing | 2 / 1; P2 logical screen 1917x1060; default 1920x1080 | Decision 41; C2-SCALE-02; DATA: `game:civ5_uiscale.ini`; CORPUS: `repo:uiscale/civ5_uiscale.pyw:523-549` |
 | Text language | en_US / English | DATA: `user:config.ini`, Language and SteamLanguage; cached Localization-Merged.db |
 | Input state | Mouse, no hover over a menu control, no pressed button, no tooltip | Acceptance fixture; touch-enabled branch must be recorded separately |
 | Menu state | Ordinary main menu; no invitation, popup, overlay, dedicated-server entry or transient content-switch screen | Acceptance fixture; log actual provider results before comparison |
 | Own-client network provider | No Steam user/utilities interface, no lobby/launch/reconnect cache; initialized ordinary network mode | BINARY: C2-NET-menu-01–06; do not equate absent-interface nil with an online session |
 | Date | Capture timestamp and UTC date; the 2013 promotions are expired at the C2 date | CORPUS: `game-ui:FrontEnd/MainMenu.lua:165-250` |
 | Fonts | Existing UI_4K/Fonts pages matching x2, original ggxml metrics; TwCenMT22 Shadow and TwCenMT16 version text | DATA: C1 active-font hashes and C2 texture metrics |
+
+**P2 (owner decision 41, A4b measurement):** physical client 3834x2120 at Windows DPI 144 (150%), launcher scale 2 / smoothing 1, logical 1917x1060, en_US, displayed version 1.0.3.279. The configured outer window is 3840x2160. C2-SCALE-02 uses `ceil(W/S), ceil(H/S)` for odd dimensions and projects at exactly S; P2 divides evenly. P2 supersedes only the comparison viewport gate, not any source, provider, geometry, stability or pixel tolerance. The default build/vector profile remains 3840x2160.
 
 The installed source candidates below are not interchangeable. Before M1
 comparison, a later Astra/owner session must record the selected full path and
@@ -382,7 +384,8 @@ launch in C2. A later Astra/owner session must have its own runtime permission.
 1. Use the owner's ordinary DX11 window and existing launcher configuration.
    Record exe/assets/font hashes, configuration, GPU/driver, Windows DPI,
    physical client bounds and screen language. If the actual client area is
-   not 3840×2160, stop comparison and establish a separately labelled profile;
+   neither the default 3840x2160 nor the explicitly selected P2 3834x2120,
+   stop comparison and establish a separately labelled profile;
    do not resize either screenshot to conceal the mismatch.
 2. Reach the steady MainMenu after DLC/UI replacement and queued restore work.
    Record selected sources, context/reload sequence, visibility, active popup,

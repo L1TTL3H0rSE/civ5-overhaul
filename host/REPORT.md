@@ -1,3 +1,122 @@
+# A4c - P2 pixel comparison: measured FAIL
+
+**STATUS: PARTIAL; verdict: FAIL.** The requested P2 comparison is complete: three own frames and all three A4b references are stable at 3834x2120. Full composed viewport: max RGB channel difference **255**, RGB RMSE **24.274441**, **577881 / 8128080 pixels >2/255**. The all-390-PASS requirement remains unmet: launch main and A4c both return **291 PASS / 99 FAIL**, with identical per-vector results/errors; none skipped. C3c work was not read or changed.
+
+## Physical size and verification
+
+`client.exe --physical 3834x2120` sets physical client/backbuffer dimensions, UI screen size and draw/input bounds. Omission preserves 3840x2160; the default PNG is byte-identical to A4b own-1.png. C2-SCALE-02 applies ceil(W/S), ceil(H/S), retaining projection scale S=2; P2 is exactly 1917x1060. Odd-size 3839x2159 -> 1920x1080 is self-checked. Corpus vectors retain their own declared input sizes.
+
+Offline `python client/build.py` completed; client.exe SHA256 `7108b03f8cf7038acb2e2112aae01f9fe9978500d87674bd8366a77f268277cb`. Native self-test and invalid-size CLI checks PASS; runner unit tests 2 PASS; comparison self-test PASS. Independent Pillow verification matches diff.png bytes and all 45 regional metric calculations. Two 1280x720 labelled previews were visually inspected.
+
+Memory gate: **49 checks, minimum 7776.914062 MB free commit; 0 waits**. Every compiler/linker and existing runtime shader-compiler gate met 6144 MB. No separate screenshot gate. An early changed build overlapped our baseline vector run and stopped copying locked r1_lua.dll (WinError 32), before linking; the retained failure record is followed by a successful sequential retry. No process was killed.
+
+## Comparison parameters and regional metrics
+
+Reference ref-1.png versus own-p2-1.png; common rectangle [0,0,3834,2120]. No shift, resampling, blur or mask. Scale 2, smoothing 1, en_US, displayed version 1.0.3.279. Reference Windows DPI144/150% and parked cursor [120,2040] come from A4b; own screenshot mode ignores input and excludes the OS cursor. Exactly six profile output paths were relocated; all four copied stores and donor inputs retain their hashes.
+
+**Font-AA rim NOT APPLIED.** The own tree does not export actual glyph/layer coverage edges. Numbers use unmasked RGB bytes (0..255), RMSE across all three channels. Button labels share their control rectangle because the tree has no separate glyph rectangle; diagnostic ink-union metrics are additionally preserved in evidence. The background tree rectangle is the whole composed viewport, so foreground regions overlap it.
+
+| Region | Physical x,y,w,h | Max channel | RGB RMSE | Pixels >2 / total |
+|---|---|---:|---:|---:|
+| background | [0, 0, 3834, 2120] | 255 | 24.274441 | 577881 / 8128080 |
+| logo | [2574, 0, 1260, 400] | 103 | 7.495231 | 78863 / 504000 |
+| frame | [1434, 620, 968, 1008] | 255 | 65.455030 | 439313 / 975744 |
+| SinglePlayerButton | [1598, 728, 640, 90] | 253 | 78.859715 | 15186 / 57600 |
+| SinglePlayerButton.label | [1598, 728, 640, 90] | 253 | 78.859715 | 15186 / 57600 |
+| MultiplayerButton | [1598, 818, 640, 90] | 252 | 65.254510 | 9490 / 57600 |
+| MultiplayerButton.label | [1598, 818, 640, 90] | 252 | 65.254510 | 9490 / 57600 |
+| ModsButton | [1598, 908, 640, 90] | 251 | 49.716205 | 6135 / 57600 |
+| ModsButton.label | [1598, 908, 640, 90] | 251 | 49.716205 | 6135 / 57600 |
+| OptionsButton | [1598, 998, 640, 90] | 251 | 55.094607 | 7696 / 57600 |
+| OptionsButton.label | [1598, 998, 640, 90] | 251 | 55.094607 | 7696 / 57600 |
+| OtherButton | [1598, 1088, 640, 90] | 245 | 48.315992 | 6605 / 57600 |
+| OtherButton.label | [1598, 1088, 640, 90] | 245 | 48.315992 | 6605 / 57600 |
+| ExpansionRulesSwitch | [1598, 1178, 640, 90] | 251 | 40.007582 | 4699 / 57600 |
+| ExpansionRulesSwitch.label | [1598, 1178, 640, 90] | 251 | 40.007582 | 4699 / 57600 |
+| ExitButton | [1598, 1418, 640, 90] | 248 | 61.078290 | 11856 / 57600 |
+| ExitButton.label | [1598, 1418, 640, 90] | 248 | 61.078290 | 11856 / 57600 |
+| VersionNumber.label | [1854, 2072, 128, 24] | 2 | 0.633621 | 0 / 3072 |
+
+There are **516214 pixels >2 outside every text control rectangle**. The measured violations establish FAIL despite other acceptance gates remaining unverified; neither AA allowance nor a global bad-pixel percentage was used.
+
+## Label offsets
+
+Threshold bounds are diagnostic ink boxes, not verified native baselines, shadow layers or hit rectangles. Own minus reference uses physical pixels. The search is the central half of each own button control, full height; version uses its full own rect. Predicate: min(R,G,B)>=145 and channel spread<=80; 8-connected button components of at least 3 pixels, excluding components touching the search edge. Initial full-button searches picked up detached gold trim; this diagnostic refinement changed no regional pixel metric, and the initial report is retained.
+
+| Label | Reference x,y,w,h | Own x,y,w,h | Delta x,y,w,h |
+|---|---|---|---|
+| SinglePlayerButton.label | [1786, 784, 266, 29] | [1786, 760, 266, 29] | [0, -24, 0, 0] |
+| MultiplayerButton.label | [1803, 875, 231, 28] | [1803, 851, 231, 28] | [0, -24, 0, 0] |
+| ModsButton.label | [1863, 964, 111, 29] | [1863, 940, 111, 29] | [0, -24, 0, 0] |
+| OptionsButton.label | [1836, 1054, 164, 29] | [1836, 1030, 164, 29] | [0, -24, 0, 0] |
+| OtherButton.label | [1860, 1144, 116, 29] | [1860, 1120, 116, 29] | [0, -24, 0, 0] |
+| ExpansionRulesSwitch.label | [1886, 1234, 64, 29] | [1886, 1210, 64, 29] | [0, -24, 0, 0] |
+| ExitButton.label | [1887, 1459, 64, 27] | [1887, 1451, 64, 27] | [0, -8, 0, 0] |
+| VersionNumber.label | [1859, 2074, 121, 22] | [1859, 2074, 121, 22] | [0, 0, 0, 0] |
+
+## Discrepancies for C3d
+
+All causes below are hypotheses from client/spec and our own tree/provider/source dumps. Native causality is NOT VERIFIED. Full rectangles, metrics, source identities and rationale are in [the C3d handoff](../client/spec/a4c-c3d-discrepancies.md).
+
+- **A4c-01 Top ornament clipped/absent above grid** (layout offset, missing texture/atlas slice). topframe.dds: max 235, RMSE 68.345082, >2 114806; topframe.above_grid: max 229, RMSE 53.393587, >2 59146. Investigate parent/child clipping and NoClip traversal for the outside-anchored ornament; resource absence alone is not supported by own read log.
+- **A4c-02 Flat pale upper detail strip differs from reference green/gold trim** (missing texture/atlas slice, style/color). topframe_MainMenu_Detail.dds: max 235, RMSE 96.264747, >2 57136. Check effective skin/source choice and detail source extent/UV against the contract; native winning sources remain unverified.
+- **A4c-03 Bottom trim and lower flourishes differ** (missing texture/atlas slice, nine-slice border). bottomframe.dds: max 255, RMSE 67.070684, >2 139273. Check bottom child clipping and trim/grid composition before changing art or offsets; original sources are unknown.
+- **A4c-04 Left and right frame borders/flourishes differ** (nine-slice border, missing texture/atlas slice). WindowTrimLeft.dds: max 255, RMSE 66.214482, >2 99543; WindowTrimRight.dds: max 254, RMSE 66.378083, >2 97439; frame: max 255, RMSE 65.455030, >2 439313. Check independent nine-slice border extents and skin selection; do not infer native geometry or package choice from a whole-frame score.
+- **A4c-05 Six thin separators missing from own pixels** (missing control, layout offset). separator-1.reference-position: max 240, RMSE 170.862037, >2 1100; separator-2.reference-position: max 239, RMSE 168.788526, >2 1100; separator-3.reference-position: max 238, RMSE 168.254840, >2 1100; separator-4.reference-position: max 240, RMSE 164.695691, >2 1097; separator-5.reference-position: max 241, RMSE 166.289091, >2 1100; separator-6.reference-position: max 238, RMSE 160.803955, >2 1128. Investigate child clipping outside parent and button/stack anchors; existence and texture read rule out assuming the controls were never constructed.
+- **A4c-06 First six labels are 24 physical pixels too high** (layout offset, text metric). SinglePlayerButton: max 253, RMSE 78.859715, >2 15186; MultiplayerButton: max 252, RMSE 65.254510, >2 9490; ModsButton: max 251, RMSE 49.716205, >2 6135; OptionsButton: max 251, RMSE 55.094607, >2 7696; OtherButton: max 245, RMSE 48.315992, >2 6605; ExpansionRulesSwitch: max 251, RMSE 40.007582, >2 4699. Check MainStack/ancestor vertical anchoring and text baseline placement; a common stack offset is a candidate, not a proven renderer defect.
+- **A4c-07 Exit label is 8 physical pixels too high** (layout offset, text metric). ExitButton: max 248, RMSE 61.078290, >2 11856. Check Exit bottom anchoring independently of MainStack. Do not apply one global menu translation.
+- **A4c-08 Logo pixel mismatch despite same comparison rectangle** (style/color, missing texture/atlas slice). logo: max 103, RMSE 7.495231, >2 78863. Check smoothing, alpha/color and atlas sampling; native texture/source selection remains unverified.
+- **A4c-09 Small non-text background error exceeds strict channel tolerance** (style/color). background.left: max 3, RMSE 0.610804, >2 2. Candidate rounding/sampling/color difference; the contract has no small-pixel-count exemption.
+
+Separator detail: reference lines at y=840,930,1020,1110,1200,1424 have two-pixel height; our visible tree controls are at y=816,906,996,1086,1176,1416, exactly two rows above their parent buttons. Their reference mean vertical edge strength is 167.384..179.339 RGB units, versus 0.176..0.314 at the same own-image rows. All six were measured individually; this locates missing rendered lines without shifting either image.
+
+## Stability, artifacts and hashes
+
+Three own frames are byte-identical (and RGB pairwise STABLE); all three references are byte-identical/STABLE. Own tree dumps also match across all three runs. Each own run exits 2 with 202 diagnostics. Captures are separated by more than 500 ms; exact start/end times, commands and runtime probes are in evidence. The raw diff is exact |reference-own|; only the previews are resized. The difference preview amplifies RGB by 4 for display.
+
+| Artifact | SHA256 |
+|---|---|
+| diff-preview.png | `9e9f724974a3cdfae86cce04dbda1918294a2355d7928bf43e00d5d3735e1bee` |
+| diff.png | `a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93` |
+| own-default.png | `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d` |
+| own-p2-1.png | `fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7` |
+| own-p2-2.png | `fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7` |
+| own-p2-3.png | `fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7` |
+| preview.png | `e3d7836757809a9fc9e918328992a4bf81751fd4d359a1ce6c4cc8c3e8ad1afa` |
+| ref-1.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| ref-2.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| ref-3.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| client/out/client.exe | `7108b03f8cf7038acb2e2112aae01f9fe9978500d87674bd8366a77f268277cb` |
+| client/out/c3b-profile.json | `f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6` |
+| client/out/memory-gates.jsonl | `619e4e3b389bdfb3b76ed34a79c782c1edb3f03169f0328e2a3095fc808c53b7` |
+| C3b original profile | `1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9` |
+
+All PNGs and raw dumps remain ignored under `host/work/astra/20261010-a4c/`; every PNG hash, complete numeric values and comparison parameters are in [evidence](../stand/evidence/a4c-m1-comparison.json), below 1 MiB. The labelled [side-by-side preview](work/astra/20261010-a4c/preview.png) and [difference preview](work/astra/20261010-a4c/diff-preview.png) are illustrative, not comparison inputs.
+
+## Boundary, commits and limits
+
+COMPLIED: IMPLEMENTER 14a. No host/work/analysis, Firaxis EXE/DLL, .env, game launch, Computer Use or engine. Game DATA consumed through own loaders only. C3c processes/outputs untouched; no protected input changes, downloads, push or merge. Only authorized owner impl-status.md outside this worktree.
+
+Local commits before documentation:
+
+- `3fc0cef5ae015a364ee3bf3737a03417d10b7320` A4c: accept physical client dimensions with unchanged default vectors
+- `8cf54ba92d9120b6d582047ce18e7f217aab71cf` A4c: record three stable captures in measured P2 profile
+- `c585c3b2c3c59718d4b43fc50292a37bfc91a31e` A4c: measure P2 reference differences and label offsets without alignment
+- `e27af3926137c019e9e814f13267de0c61d1e06b` A4c: quantify frame, separator and text discrepancies for C3d
+
+The final documentation/evidence commit ID is recorded in the owner pipeline status after commit, avoiding a self-referential hash.
+
+- All 390 PASS requirement remains unmet: 291 PASS / 99 FAIL, exactly identical result/error rows on launch main and after A4c. All 25 families and all vectors executed; no skip. C3c implementation work is concurrent and was neither read nor changed.
+- M1 client still returns PARTIAL exit 2 with 202 diagnostics and unresolved eager contexts. No engine/game/Computer Use run in A4c. Interaction/hover/click behavior NOT RUN.
+- P2 viewport/scale match is established. Native source/package/reload and provider state, logical/hit rectangles, baseline/shadow geometry and actual glyph/layer coverage remain NOT VERIFIED; A4b measurement metadata was reused read-only.
+- AA rim NOT APPLIED. Plain numbers only; label threshold bounds are diagnostics, not native geometry or glyph identity assertions. Source/root-cause hypotheses are not findings of native causality.
+- Background region from tree is the entire composed viewport, overlapping foreground regions. Additional left-background rectangle avoids menu/logo but is a bounded sample, not a masked whole-layer measurement.
+- No raster, layout, texture or text mismatch was fixed here. Nine measured discrepancy entries and six individually measured separators are handed to C3d.
+- Only local codex/A4c commits, no push/merge. No installed game/mod/save/launcher, fixture, pin, reference bundle, vp-src, main or other worktree changes; sole authorized outside-tree output is owner A4c impl-status.md. No downloads or process kills.
+- Self-review plus an independent calculation using Pillow, not an independent human/agent acceptance.
+
+Combined A4c/Ponytail self-review completed; not independent acceptance.
+
 # A4b — stable real-menu reference captured; viewport gate blocks M1 comparison
 
 **STATUS: PARTIAL; verdict: NOT VERIFIED.** Computer Use worked and the authorized game route completed. Three lossless reference frames are identical, but the actual client area is **3834×2120**, not the contract's **3840×2160**. The unchanged C3b profile produced three identical 3840×2160 own-client frames. Per A4 step 5 and the contract, cross-client pixel comparison stops at the viewport gate. No resampling, registration shift, crop, diff.png, regional pixel scores or label offsets are substituted for a valid comparison.
