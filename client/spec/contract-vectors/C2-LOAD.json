@@ -1147,6 +1147,110 @@
         ]
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.tooltip-library-next-native-captures",
+      "rules": [
+        "C2-LOAD-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOAD-UI-CAPTURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "Game": null,
+          "Players": null,
+          "Teams": null
+        },
+        "operations": [
+          {
+            "call": "type",
+            "args": [
+              "UI.GetHeadSelectedCity"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "UI.GetNumCurrentDeals"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "UI.LoadCurrentDeal"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "function"
+          ],
+          [
+            "function"
+          ],
+          [
+            "function"
+          ]
+        ],
+        "gameplay_invocations": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.failed-include-keeps-earlier-assignment",
+      "rules": [
+        "C2-LOAD-04",
+        "C2-LOAD-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE",
+        "game-dlc:UI_bc1/Core/EUI_tooltip_library.lua:17-18,49"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "fixture_chunk.lua"
+        ],
+        "fixture_chunks": {
+          "fixture_chunk.lua": "fixture_sentinel = 7; error(\"fixture failure\")"
+        },
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "fixture_chunk"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "include_completed": false,
+        "global_fields": {
+          "fixture_sentinel": 7
+        },
+        "failure": "fixture failure"
+      },
+      "confidence": "high"
     }
   ]
 }

@@ -163,3 +163,51 @@ The GAMECORE-exposure appendix reviews the three C3c color failures and
 retains their expectations. C2d provenance and remaining measurements are
 in `../c2d-provenance.md` and `../c2d-unresolved.md`. Native area names are
 evidence identifiers only; no private analysis artifact is an input.
+
+
+C2d vectors add the following isolated-driver conventions. All 390 older
+expected objects and inputs remain unchanged. The three reviewed GAMECORE
+vectors have added evidence/rule references only; no expectation was relaxed.
+
+- `language_tables`, selected language types and resource/database hashes
+  are explicit fixture inputs. Dense JSON arrays map to one-based Lua arrays;
+  object keys describe returned fields, not a new JSON API. New language data
+  use the separately identified C2d snapshot; earlier snapshots are preserved.
+- `persisted_volumes` supplies only the four whitelisted User Settings fields
+  in an isolated in-memory provider fixture. An omitted field takes the
+  contracted default. `settled_knob_gains` overrides initialized local gains
+  to distinguish a knob value from parent-multiplied mixer gain. No vector
+  authorizes writing a real INI or playing sound.
+- `fixture.basic_controls` names already constructed isolated controls;
+  register them before consumer XML when `basic_controls_registered` is true.
+  Parse a supplied ToolTipType XML declaration after that bootstrap and before
+  observations. `initialize fixture` observes this completed initialization;
+  it does not parse a second copy. `cold_target:null` means no hovered tooltip
+  target. New callback labels denote actual retained Lua functions, not strings.
+- `fixture.output_tables` creates the named caller-owned Lua tables. Resolve
+  these names and control/parent names in operation arguments to their objects.
+  `out.Name` names the handle in output table out. `output_keys` asserts the
+  exact key set (order irrelevant); `output_has_controls` asserts a subset of
+  keys with control handles. Listed state/value objects assert only their
+  named fields. Tooltip state observations do not prescribe native layouts.
+- `existing_direct_children` supplies ordered isolated children before the
+  instance operation. A `hidden:` label denotes a hidden existing child;
+  `anonymous:` denotes a child without an XML ID, still identified by the
+  driver's observation label. `new_root_label(s)` labels fresh root identities
+  in creation order. `direct_child_order` includes all direct children and
+  asserts exact order. A foreign context/template tests receiving-context
+  ownership without changing the original template source.
+- `fixture_chunks` contains synthetic Lua test chunks for include failure
+  observation. Their names belong only to the fixture include list. They are
+  not installed files or replacements for original EUI. Lua statements here
+  are authored stimuli, not native pseudocode. Failure preserves earlier Lua
+  side effects. The real EUI chains still require separate closure execution.
+
+`additional_controls_created` counts creations during the stated calls,
+excluding fixture setup; `type_roots_created` counts declared type roots at
+the stated initialization stage. Native control identity assertions do not
+assert Lua wrapper rawequal. For the C2d EUI Color vector, the native globals
+come from normal provider bootstrap, not an injected boolean; the existing
+C2c database/slot fixture is retained and only the actual Color call is added.
+The test does not load a game. All fixture operations are own-client tests
+for C3e; C2d validates their schema/references only.

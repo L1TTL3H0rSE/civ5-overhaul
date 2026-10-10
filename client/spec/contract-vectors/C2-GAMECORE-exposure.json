@@ -485,11 +485,13 @@
     {
       "id": "C2-GAMECORE-exposure.missing-civilization-color-fallback",
       "rules": [
-        "C2-GAMECORE-exposure-07"
+        "C2-GAMECORE-exposure-07",
+        "C2-GAMECORE-exposure-14"
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556"
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556",
+        "C2d review 2026-10-10: expected values retained; EUI_core_library.lua:2,333-345 and C2-ENV-11 establish the Civ5 component-table branch. No expected-value correction."
       ],
       "assets": [
         "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
@@ -539,11 +541,13 @@
       "id": "C2-GAMECORE-exposure.rome-default-colors",
       "rules": [
         "C2-GAMECORE-exposure-07",
-        "C2-GAMECORE-exposure-10"
+        "C2-GAMECORE-exposure-10",
+        "C2-GAMECORE-exposure-14"
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors"
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors",
+        "C2d review 2026-10-10: expected values retained; EUI_core_library.lua:2,333-345 and C2-ENV-11 establish the Civ5 component-table branch. No expected-value correction."
       ],
       "assets": [
         "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
@@ -599,11 +603,13 @@
       "id": "C2-GAMECORE-exposure.minor-colors-swap",
       "rules": [
         "C2-GAMECORE-exposure-07",
-        "C2-GAMECORE-exposure-10"
+        "C2-GAMECORE-exposure-10",
+        "C2-GAMECORE-exposure-14"
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors"
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors",
+        "C2d review 2026-10-10: expected values retained; EUI_core_library.lua:2,333-345 and C2-ENV-11 establish the Civ5 component-table branch. No expected-value correction."
       ],
       "assets": [
         "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"

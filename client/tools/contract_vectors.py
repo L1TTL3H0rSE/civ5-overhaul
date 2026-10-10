@@ -14,10 +14,10 @@ FAMILIES = {"C2-" + x for x in (
     "LOAD", "ENV", "LIFETIME", "LAYOUT", "DEFAULTS", "STACK", "TEXT", "LOCALE",
     "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME",
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
-    "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB")}
+    "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
-    "PREGAME-menu", "GAMECORE-exposure", "DB")}
+    "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
 RULE_ROW = r"^\| (C2-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 

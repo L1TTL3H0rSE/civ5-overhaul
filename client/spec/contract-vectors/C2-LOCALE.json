@@ -620,6 +620,1494 @@
         "return_type": "boolean"
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.lower-ascii",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToLower",
+            "args": [
+              "ROMAN EMPIRE"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "roman empire"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.lower-mixed",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToLower",
+            "args": [
+              "AbC 012_-."
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "abc 012_-."
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.lower-empty",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToLower",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.lower-literal-key",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToLower",
+            "args": [
+              "TXT_KEY_OPTIONS"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "txt_key_options"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.upper-ascii",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToUpper",
+            "args": [
+              "roman empire"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "ROMAN EMPIRE"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.upper-mixed",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToUpper",
+            "args": [
+              "aBc 012_-."
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "ABC 012_-."
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.upper-empty",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToUpper",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.case-preserve-digits",
+      "rules": [
+        "C2-LOCALE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToLower",
+            "args": [
+              "123-45.6"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "123-45.6"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-identical",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "Rome",
+              "Rome"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-empty",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "",
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-ascending",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "Athens",
+              "Rome"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-descending",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "Rome",
+              "Athens"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-case-tertiary",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "a",
+              "A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-letter-before-case",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "A",
+              "b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-nonnumeric",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "10",
+              "2"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-english-ae",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "ae",
+              "æ"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.compare-empty-before-letter",
+      "rules": [
+        "C2-LOCALE-09",
+        "C2-LOCALE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-COLLATION",
+        "game:Locale/icudt44l.dat coll/en and coll/root"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.Compare",
+            "args": [
+              "",
+              "a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.percent-zero",
+      "rules": [
+        "C2-LOCALE-12",
+        "C2-LOCALE-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Locale/icudt44l.dat en NumberPatterns/NumberElements",
+        "UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToPercent",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "0%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-LOCALE.percent-music",
+      "rules": [
+        "C2-LOCALE-12",
+        "C2-LOCALE-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Locale/icudt44l.dat en NumberPatterns/NumberElements",
+        "UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToPercent",
+            "args": [
+              0.44
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "44%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-LOCALE.percent-ambience",
+      "rules": [
+        "C2-LOCALE-12",
+        "C2-LOCALE-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Locale/icudt44l.dat en NumberPatterns/NumberElements",
+        "UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToPercent",
+            "args": [
+              0.45
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "45%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-LOCALE.percent-full",
+      "rules": [
+        "C2-LOCALE-12",
+        "C2-LOCALE-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Locale/icudt44l.dat en NumberPatterns/NumberElements",
+        "UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToPercent",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "100%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-LOCALE.percent-grouping",
+      "rules": [
+        "C2-LOCALE-12",
+        "C2-LOCALE-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Locale/icudt44l.dat en NumberPatterns/NumberElements",
+        "UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Locale.ToPercent",
+            "args": [
+              12.34
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "1,234%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-LOCALE.supported-language-records",
+      "rules": [
+        "C2-LOCALE-14",
+        "C2-LOCALE-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-LANGUAGES",
+        "user:cache/Localization-Merged.db Languages"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          },
+          "language_tables": {
+            "Languages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "Name": "English",
+                "TableName": "Language_en_US"
+              }
+            ],
+            "SpokenLanguages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "DisplayName": "English",
+                "Path": "English"
+              }
+            ]
+          },
+          "settings": {
+            "Language": "en_US",
+            "AudioLanguage": "en_US"
+          },
+          "localization_snapshot_sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        },
+        "operations": [
+          {
+            "call": "Locale.GetSupportedLanguages",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              {
+                "Type": "en_US",
+                "DisplayName": "English"
+              }
+            ]
+          ]
+        ],
+        "record_fields_exact": [
+          "Type",
+          "DisplayName"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.supported-spoken-records",
+      "rules": [
+        "C2-LOCALE-15",
+        "C2-LOCALE-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-SPOKEN",
+        "user:cache/Localization-Merged.db SpokenLanguages"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          },
+          "language_tables": {
+            "Languages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "Name": "English",
+                "TableName": "Language_en_US"
+              }
+            ],
+            "SpokenLanguages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "DisplayName": "English",
+                "Path": "English"
+              }
+            ]
+          },
+          "settings": {
+            "Language": "en_US",
+            "AudioLanguage": "en_US"
+          },
+          "localization_snapshot_sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        },
+        "operations": [
+          {
+            "call": "Locale.GetSupportedSpokenLanguages",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              {
+                "Type": "en_US",
+                "DisplayName": "English",
+                "Path": "English"
+              }
+            ]
+          ]
+        ],
+        "record_fields_exact": [
+          "Type",
+          "DisplayName",
+          "Path"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.current-language-records",
+      "rules": [
+        "C2-LOCALE-14",
+        "C2-LOCALE-15",
+        "C2-LOCALE-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-LANGUAGES",
+        "UI-C2D-LOCALE-SPOKEN",
+        "user:config.ini Language/AudioLanguage"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          },
+          "language_tables": {
+            "Languages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "Name": "English",
+                "TableName": "Language_en_US"
+              }
+            ],
+            "SpokenLanguages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "DisplayName": "English",
+                "Path": "English"
+              }
+            ]
+          },
+          "settings": {
+            "Language": "en_US",
+            "AudioLanguage": "en_US"
+          },
+          "localization_snapshot_sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        },
+        "operations": [
+          {
+            "call": "Locale.GetCurrentLanguage",
+            "args": []
+          },
+          {
+            "call": "Locale.GetCurrentSpokenLanguage",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "Type": "en_US",
+              "DisplayName": "English"
+            }
+          ],
+          [
+            {
+              "Type": "en_US",
+              "DisplayName": "English",
+              "Path": "English"
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.missing-current-spoken-no-results",
+      "rules": [
+        "C2-LOCALE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-SPOKEN"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          },
+          "language_tables": {
+            "Languages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "Name": "English",
+                "TableName": "Language_en_US"
+              }
+            ],
+            "SpokenLanguages": [
+              {
+                "ID": 0,
+                "Type": "en_US",
+                "DisplayName": "English",
+                "Path": "English"
+              }
+            ]
+          },
+          "settings": {
+            "Language": "en_US",
+            "AudioLanguage": "absent_fixture_language"
+          },
+          "localization_snapshot_sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        },
+        "operations": [
+          {
+            "call": "Locale.GetCurrentSpokenLanguage",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-nil",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": [
+              null
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-omitted",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-empty",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-installed-set",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": [
+              " \t\r\n ᠎ 　"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-visible",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": [
+              " a "
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.whitespace-zero-width-space",
+      "rules": [
+        "C2-LOCALE-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-LOCALE-WHITESPACE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.IsNilOrWhitespace",
+            "args": [
+              "​"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ]
+        ]
+      },
+      "confidence": "high"
     }
   ]
 }
