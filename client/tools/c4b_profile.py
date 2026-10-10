@@ -7,7 +7,7 @@ import shutil
 import sqlite3
 from contextlib import closing
 
-from asset_inventory import Corpus, GAME, MODS, parse_xml
+from asset_inventory import Corpus, GAME, MODS, parse_xml, tree_files
 from m1_profile import DATA, destination
 
 REPO = Path(__file__).resolve().parents[2]
@@ -69,6 +69,23 @@ def freeze():
     contexts = json.loads((spec / 'm2-contexts.json').read_text())
     profile = copy.deepcopy(json.loads((OUT / 'c3c-profile.json').read_text()))
     corpus = Corpus({'game': GAME, 'mods': MODS, 'user': MODS.parent})
+    # M1 activates Skin only; C4's declared GameplaySkin roots join the same eligible mount.
+    profile['m2_gameplay_skins'] = []
+    for skin in source['skins']:
+        if skin['group'] != 'GameplaySkin':
+            continue
+        descriptor = next(row for row in source['descriptors'] if row['path'] == skin['path'])
+        data = corpus.read(GAME / skin['path'].removeprefix('game/'))
+        assert hashlib.sha256(data).hexdigest() == descriptor['sha256'], skin['path']
+        mounts = [m for m in profile['mounts_in_registration_order'] if m['name'] == skin['path']
+                  and m.get('skin', {}).get('set') == skin['set']
+                  and m['skin'].get('platform') == skin['platform']]
+        assert len(mounts) == 1, 'GameplaySkin must extend its declared eligible mount'
+        for root in skin['roots']:
+            paths = tree_files(GAME / root.removeprefix('game/'))
+            mounts[0]['entries'].extend(corpus.key(p) for p in paths if p.suffix.lower() in DATA)
+        mounts[0]['entries'] = list(dict.fromkeys(mounts[0]['entries']))
+        profile['m2_gameplay_skins'].append(skin)
     imports, hashes, missing = [], {}, []
     mods = []
     for mod in source['mods']:
