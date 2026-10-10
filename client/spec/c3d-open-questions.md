@@ -47,3 +47,23 @@ Validation: the A4c-06 rebuild, all 390 vectors, three stable frames and fixed
 45-region comparison are retained in `a4c-06/`; numeric before/after results
 are published in the C3d evidence and progress report. This is an investigation
 commit, not a closed pixel discrepancy.
+
+## A4c-07: Exit label, -8 physical pixels
+
+**Disposition: OPEN; bottom anchoring matches the supplied rule.**
+
+Exit is a direct grid child, outside MainStack. Its anchor is `C,B`, inside,
+offset `(0,60)`, size 320x45. C2-LAYOUT-04 gives
+`y = 310 + 504 - 45 - 60 = 709`; the default-profile landmark is 719.
+The draw observation has text origin `(942,724)`, size 35x15, baseline 15,
+TextOffset `(0,0)` and the same TwCenMT22 Shadow as the six stack labels.
+The measured ink bbox is `[1887,1451,64,27]`, versus reference
+`[1887,1459,64,27]`. A separate +4 logical adjustment would be pixel tuning.
+
+**Analyst request:** provide Exit's native final parent/rect and caption
+anchor/metrics alongside A4c-06. Is a final source/layout difference affecting
+the whole button, its caption, or its ancestor? Its separator is also eight
+physical pixels high relative to the reference, so a text-only baseline
+change is not established. Keep the independent bottom-anchor case in the
+revised geometry vectors. No global menu translation or per-control offset
+was introduced. Rebuild, 390 vectors and three-frame comparison: `a4c-07/`.
