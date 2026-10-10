@@ -1007,6 +1007,301 @@
         "configuration_writes": 0
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-OPTIONS-menu.c2f-smtp-empty-roundtrip",
+      "rules": [
+        "C2-OPTIONS-menu-15",
+        "C2-OPTIONS-menu-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-OPTIONS-CACHE",
+        "CORPUS: OptionsMenu.lua:849-855,1390-1397"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "smtp_cache_present": false,
+          "committed_options_marker": "unchanged",
+          "initial_value_is_opaque": true
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.SetTurnNotifySmtpPassword_Cached",
+            "args": [
+              ""
+            ]
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ],
+          [],
+          [
+            ""
+          ]
+        ],
+        "smtp_cache_present": false,
+        "committed_options_marker": "unchanged",
+        "credential_store_accesses": 0,
+        "persistent_writes": 0,
+        "events": []
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.c2f-smtp-clear-presence",
+      "rules": [
+        "C2-OPTIONS-menu-15",
+        "C2-OPTIONS-menu-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-OPTIONS-CACHE",
+        "CORPUS: OptionsMenu.lua:849-855,1390-1397"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "smtp_cache_present": true,
+          "committed_options_marker": "unchanged",
+          "initial_value_is_opaque": true
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.SetTurnNotifySmtpPassword_Cached",
+            "args": [
+              ""
+            ]
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "*****"
+          ],
+          [],
+          [
+            ""
+          ]
+        ],
+        "smtp_cache_present": false,
+        "committed_options_marker": "unchanged",
+        "credential_store_accesses": 0,
+        "persistent_writes": 0,
+        "events": []
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.c2f-smtp-public-mask-roundtrip",
+      "rules": [
+        "C2-OPTIONS-menu-15",
+        "C2-OPTIONS-menu-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-OPTIONS-CACHE",
+        "CORPUS: OptionsMenu.lua:849-855,1390-1397"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "smtp_cache_present": true,
+          "committed_options_marker": "unchanged",
+          "initial_value_is_opaque": true
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.SetTurnNotifySmtpPassword_Cached",
+            "args": [
+              "*****"
+            ]
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "*****"
+          ],
+          [],
+          [
+            "*****"
+          ]
+        ],
+        "smtp_cache_present": true,
+        "committed_options_marker": "unchanged",
+        "credential_store_accesses": 0,
+        "persistent_writes": 0,
+        "events": []
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.c2f-smtp-equal-empty-label",
+      "rules": [
+        "C2-OPTIONS-menu-15",
+        "C2-OPTIONS-menu-16",
+        "C2-OPTIONS-menu-17",
+        "C2-OPTIONS-menu-18"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-OPTIONS-CACHE",
+        "UI-C2F-TEXT-NAMED-COLOR",
+        "CORPUS: OptionsMenu.lua:1390-1404",
+        "DATA: game/Assets/UI/ColorAtlas.xml:39-40"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "execute_corpus_function": "ValidateSmtpPassword",
+        "editbox_public_values": [
+          "",
+          ""
+        ],
+        "label_initialized": true,
+        "font_style_named_override": false
+      },
+      "expected": {
+        "cache_setter_calls": 1,
+        "label_color_name": "Green_Chat",
+        "palette_rgba_bytes": [
+          [
+            80,
+            200,
+            80,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            200
+          ]
+        ],
+        "set_color_return_arity": 0,
+        "persistent_writes": 0,
+        "credential_store_accesses": 0,
+        "events": []
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.c2f-smtp-mismatch-label",
+      "rules": [
+        "C2-OPTIONS-menu-15",
+        "C2-OPTIONS-menu-16",
+        "C2-OPTIONS-menu-17",
+        "C2-OPTIONS-menu-18"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-OPTIONS-CACHE",
+        "UI-C2F-TEXT-NAMED-COLOR",
+        "CORPUS: OptionsMenu.lua:1390-1404",
+        "DATA: game/Assets/UI/ColorAtlas.xml:39-40"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "execute_corpus_function": "ValidateSmtpPassword",
+        "editbox_public_values": [
+          "",
+          "*****"
+        ],
+        "label_initialized": true,
+        "font_style_named_override": false
+      },
+      "expected": {
+        "cache_setter_calls": 0,
+        "label_color_name": "Magenta_Chat",
+        "palette_rgba_bytes": [
+          [
+            200,
+            80,
+            200,
+            255
+          ],
+          [
+            0,
+            0,
+            0,
+            200
+          ]
+        ],
+        "set_color_return_arity": 0,
+        "persistent_writes": 0,
+        "credential_store_accesses": 0,
+        "events": []
+      }
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10: append 5 independently specified frontier vectors; preserve every pre-existing input/expected object. See family addendum and c2f-provenance.md. These are contract fixtures, not native runtime captures."
   ]
 }

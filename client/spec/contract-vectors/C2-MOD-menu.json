@@ -723,6 +723,5197 @@
         "reload_order_asserted": false
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.c2f-owner-batch-v22",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "exact retained C3e enabled pairs; DLC deliberately empty because duplicate check dominates",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              151
+            ],
+            [
+              "8411a7a8-dad3-4622-a18e-fcc18324c799",
+              17
+            ],
+            [
+              "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+              1
+            ],
+            [
+              "6521c02b-1c78-4826-a5b0-faed86235e98",
+              1
+            ],
+            [
+              "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+              1
+            ],
+            [
+              "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+              1
+            ],
+            [
+              "36e88483-48fe-4545-b85f-bafc50dde315",
+              25
+            ],
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ],
+            [
+              "170c8ed1-b516-4fe2-b571-befeac39d220",
+              39
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "17498aae-f116-4961-83cf-2fc270dc56dc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "e5cc542a-1580-4ca1-b44f-c29c985cf990",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "6521c02b-1c78-4826-a5b0-faed86235e98",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 1,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "c70dee73-8179-4a19-a3e5-1d931908ff43",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "4d02cc9f-0805-4988-ae84-1dc28d49e1f0",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  22,
+                  "<enable-button>"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              2
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            151
+          ],
+          [
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            17
+          ],
+          [
+            "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+            1
+          ],
+          [
+            "6521c02b-1c78-4826-a5b0-faed86235e98",
+            1
+          ],
+          [
+            "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+            1
+          ],
+          [
+            "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+            1
+          ],
+          [
+            "36e88483-48fe-4545-b85f-bafc50dde315",
+            25
+          ],
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ],
+          [
+            "170c8ed1-b516-4fe2-b571-befeac39d220",
+            39
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-current-batch-v22",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "current C2f enabled pairs; Activated differs but is not a decision input",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              151
+            ],
+            [
+              "8411a7a8-dad3-4622-a18e-fcc18324c799",
+              17
+            ],
+            [
+              "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+              1
+            ],
+            [
+              "6521c02b-1c78-4826-a5b0-faed86235e98",
+              1
+            ],
+            [
+              "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+              1
+            ],
+            [
+              "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+              1
+            ],
+            [
+              "36e88483-48fe-4545-b85f-bafc50dde315",
+              25
+            ],
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ],
+            [
+              "170c8ed1-b516-4fe2-b571-befeac39d220",
+              39
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "17498aae-f116-4961-83cf-2fc270dc56dc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "e5cc542a-1580-4ca1-b44f-c29c985cf990",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "6521c02b-1c78-4826-a5b0-faed86235e98",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 1,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "c70dee73-8179-4a19-a3e5-1d931908ff43",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "4d02cc9f-0805-4988-ae84-1dc28d49e1f0",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  22
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              2
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            151
+          ],
+          [
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            17
+          ],
+          [
+            "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+            1
+          ],
+          [
+            "6521c02b-1c78-4826-a5b0-faed86235e98",
+            1
+          ],
+          [
+            "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+            1
+          ],
+          [
+            "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+            1
+          ],
+          [
+            "36e88483-48fe-4545-b85f-bafc50dde315",
+            25
+          ],
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ],
+          [
+            "170c8ed1-b516-4fe2-b571-befeac39d220",
+            39
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-already-enabled-same-version",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              151
+            ],
+            [
+              "8411a7a8-dad3-4622-a18e-fcc18324c799",
+              17
+            ],
+            [
+              "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+              1
+            ],
+            [
+              "6521c02b-1c78-4826-a5b0-faed86235e98",
+              1
+            ],
+            [
+              "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+              1
+            ],
+            [
+              "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+              1
+            ],
+            [
+              "36e88483-48fe-4545-b85f-bafc50dde315",
+              25
+            ],
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ],
+            [
+              "170c8ed1-b516-4fe2-b571-befeac39d220",
+              39
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "17498aae-f116-4961-83cf-2fc270dc56dc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "e5cc542a-1580-4ca1-b44f-c29c985cf990",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "6521c02b-1c78-4826-a5b0-faed86235e98",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 1,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "c70dee73-8179-4a19-a3e5-1d931908ff43",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "4d02cc9f-0805-4988-ae84-1dc28d49e1f0",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              "36e88483-48fe-4545-b85f-bafc50dde315",
+              25
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            2
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            151
+          ],
+          [
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            17
+          ],
+          [
+            "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+            1
+          ],
+          [
+            "6521c02b-1c78-4826-a5b0-faed86235e98",
+            1
+          ],
+          [
+            "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+            1
+          ],
+          [
+            "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+            1
+          ],
+          [
+            "36e88483-48fe-4545-b85f-bafc50dde315",
+            25
+          ],
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ],
+          [
+            "170c8ed1-b516-4fe2-b571-befeac39d220",
+            39
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-owner-v22-with-v25-removed",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              151
+            ],
+            [
+              "8411a7a8-dad3-4622-a18e-fcc18324c799",
+              17
+            ],
+            [
+              "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+              1
+            ],
+            [
+              "6521c02b-1c78-4826-a5b0-faed86235e98",
+              1
+            ],
+            [
+              "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+              1
+            ],
+            [
+              "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+              1
+            ],
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ],
+            [
+              "170c8ed1-b516-4fe2-b571-befeac39d220",
+              39
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "17498aae-f116-4961-83cf-2fc270dc56dc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "e5cc542a-1580-4ca1-b44f-c29c985cf990",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "6521c02b-1c78-4826-a5b0-faed86235e98",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": 1,
+                "RelModId": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "MinVersion": 17,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "24923240-e4fb-4bf6-link-6e5b6cf4d3c2",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+                "Version": 1,
+                "Type": -1,
+                "RelModId": "c70dee73-8179-4a19-a3e5-1d931908ff43",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  22
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            151
+          ],
+          [
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            17
+          ],
+          [
+            "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+            1
+          ],
+          [
+            "6521c02b-1c78-4826-a5b0-faed86235e98",
+            1
+          ],
+          [
+            "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+            1
+          ],
+          [
+            "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+            1
+          ],
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ],
+          [
+            "170c8ed1-b516-4fe2-b571-befeac39d220",
+            39
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-optional-references-absent",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "4d02cc9f-0805-4988-ae84-1dc28d49e1f0",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [],
+            "GameVersionRelationships": [],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  25
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-vp-dependency-missing",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                  17
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-vp-dependency-installed-disabled",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "CP151 remains installed in the DATA snapshot but enabled_pairs is empty",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                  17
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-vp-dependency-lower-bound",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              151
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                  17
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            151
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-vp-dependency-version-too-low",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "synthetic version-150 enabled pair; VP17 required range is actual DATA",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+              150
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                  17
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            150
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-cp-game-minimum",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.124",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-cp-game-below-minimum",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.123",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              5
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-cp-game-above-maximum",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.4.0",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              5
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-cp-required-dlc-absent",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-actual-block-relation-synthetic-target",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "actual CP151 block row; blocked target enabled pair is synthetic and not installed owner state",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+              1
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+            1
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-two-installed-firaxis-scenarios",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+              1
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [],
+            "DlcRelationships": [
+              {
+                "ModID": "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+                "Version": 1,
+                "Type": 2,
+                "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              },
+              {
+                "ModID": "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+                "Version": 1,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              },
+              {
+                "ModID": "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+                "Version": 1,
+                "Type": -1,
+                "PackageId": "*",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              },
+              {
+                "ModID": "02453135-2694-47f8-9690-29cca6cce199",
+                "Version": 1,
+                "Type": 2,
+                "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              },
+              {
+                "ModID": "02453135-2694-47f8-9690-29cca6cce199",
+                "Version": 1,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              },
+              {
+                "ModID": "02453135-2694-47f8-9690-29cca6cce199",
+                "Version": 1,
+                "Type": -1,
+                "PackageId": "*",
+                "MinVersion": 0,
+                "MaxVersion": 9999
+              }
+            ],
+            "GameVersionRelationships": [],
+            "ModProperties": [
+              {
+                "ModID": "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+                "Version": 1,
+                "Name": "FiraxisScenario",
+                "Value": "1"
+              },
+              {
+                "ModID": "02453135-2694-47f8-9690-29cca6cce199",
+                "Version": 1,
+                "Name": "FiraxisScenario",
+                "Value": "1"
+              }
+            ]
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "02453135-2694-47f8-9690-29cca6cce199",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              4
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "d565342c-f7b5-495e-9c1d-c05c2d55c8a3",
+            1
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-batch-independent",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "projection of owner DATA into isolated enabled-set fixture; eligible DLC explicitly supplied",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "a4a8d2bb-cffd-4d8e-8893-d773f25b6fe1",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "275db698-0c69-401e-89a8-7eab501b6bcf",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "781d81cf-49e1-4acb-ae5f-b9e3713f98d3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "857405dd-7394-471e-8910-a875db36374f",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": -1,
+                "RelModId": "59c70c09-d8ec-4856-b012-33b43b4f98fc",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": 2,
+                "RelModId": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "MinVersion": 151,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "eead0050-1e3f-4178-a91f-26cf1881ac39",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "c7bf7064-d1b1-4708-9e93-7a1560868582",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "828b5b4b-7c62-4afb-a43f-034b596ef5e4",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "0f1eab20-b84e-4277-a3cc-f772b952be54",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "ba4d7977-e47e-4145-8577-bd562b0173a3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "f30c5651-8fce-44c8-abe6-4bc9bd582098",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "10732c4a-9be6-4d41-8ca0-9ffea0dcb19c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "5e4c5a89-f4e0-44f1-9590-da744d7950d5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "675ba5ec-dc5a-400f-9864-8170568d04e5",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "RelModId": "259c3593-34dd-4fdd-bd7d-8ed67cc0797c",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                "Version": 17,
+                "Type": -1,
+                "PackageId": "3F49DF54-68B6-44d1-A930-A168628FAA59",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "GameVersionRelationships": [
+              {
+                "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                "Version": 151,
+                "Type": 2,
+                "MinVersion": "1.0.3.124",
+                "MaxVersion": "1.0.3.999"
+              }
+            ],
+            "ModProperties": []
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                  151
+                ],
+                [
+                  "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                  17
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-exclusive-root-unrelated",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "synthetic Exclusivity=1 on installed YnAEMP identity; owner has no such property",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "be2d13ee-d18d-410e-8f04-7cd19cd99a98",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              },
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "4d02cc9f-0805-4988-ae84-1dc28d49e1f0",
+                "MinVersion": 0,
+                "MaxVersion": 999
+              }
+            ],
+            "DlcRelationships": [],
+            "GameVersionRelationships": [],
+            "ModProperties": [
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Name": "Exclusivity",
+                "Value": "1"
+              }
+            ]
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  25
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              4
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
+    },
+    {
+      "id": "C2-MOD-menu.c2f-exclusive-root-referenced",
+      "rules": [
+        "C2-MOD-menu-22",
+        "C2-MOD-menu-23",
+        "C2-MOD-menu-24",
+        "C2-MOD-menu-25",
+        "C2-MOD-menu-26",
+        "C2-MOD-menu-27",
+        "C2-MOD-menu-28"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MOD-CANENABLE",
+        "UI-C2F-MOD-DUPLICATE",
+        "UI-C2F-MOD-DEPENDENCIES",
+        "UI-C2F-MOD-BLOCKS",
+        "UI-C2F-MOD-EXCLUSIVITY",
+        "DATA: Civ5ModsDatabase named relationship/property tables"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "role": "synthetic acyclic Exclusivity=1 plus matching optional reference",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5ModsDatabase.db",
+            "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+          },
+          "enabled_pairs": [
+            [
+              "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+              22
+            ]
+          ],
+          "game_version": "1.0.3.279",
+          "eligible_packages": [
+            {
+              "PackageId": "0E3751A1-F840-4e1b-9706-519BF484E59D",
+              "Version": 1
+            },
+            {
+              "PackageId": "112C22B2-5308-42b6-B734-171CCAB3037B",
+              "Version": 1
+            },
+            {
+              "PackageId": "293C1EE3-1176-44f6-AC1F-59663826DE74",
+              "Version": 1
+            },
+            {
+              "PackageId": "6DA07636-4123-4018-B643-6575B4EC336B",
+              "Version": 1
+            },
+            {
+              "PackageId": "7459BA32-5764-44ae-8E95-01AD0E0EFD48",
+              "Version": 1
+            },
+            {
+              "PackageId": "8871E748-29A4-4910-8C57-8C99E32D0167",
+              "Version": 1
+            },
+            {
+              "PackageId": "B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB",
+              "Version": 1
+            },
+            {
+              "PackageId": "B685D5DE-7CCA-4e75-81B4-2F60754E6330",
+              "Version": 1
+            },
+            {
+              "PackageId": "BBB0D085-A0B1-4475-B007-3E549CF3ADC3",
+              "Version": 1
+            },
+            {
+              "PackageId": "EA67AED5-5859-4875-BF3A-360FE9E55D1B",
+              "Version": 1
+            },
+            {
+              "PackageId": "ECF7C605-BA11-4CAC-8D80-D71306AAC471",
+              "Version": 1
+            }
+          ],
+          "relationship_tables": {
+            "ModRelationships": [
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Type": 1,
+                "RelModId": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+                "MinVersion": 22,
+                "MaxVersion": 22
+              }
+            ],
+            "DlcRelationships": [],
+            "GameVersionRelationships": [],
+            "ModProperties": [
+              {
+                "ModID": "36e88483-48fe-4545-b85f-bafc50dde315",
+                "Version": 25,
+                "Name": "Exclusivity",
+                "Value": "1"
+              }
+            ]
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  25
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "enabled_pairs_after": [
+          [
+            "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+            22
+          ]
+        ],
+        "database_writes": 0,
+        "events": [],
+        "downloads_started": 0
+      }
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10: append 18 independently specified frontier vectors; preserve every pre-existing input/expected object. See family addendum and c2f-provenance.md. These are contract fixtures, not native runtime captures."
   ]
 }

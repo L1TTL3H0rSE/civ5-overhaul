@@ -1097,6 +1097,427 @@
         ]
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.c2f-load-l1-gametypes",
+      "rules": [
+        "C2-ENV-19",
+        "C2-ENV-20"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-ENV-ENUMS",
+        "UI-C2F-ENV-CONTEXT",
+        "CORPUS: LoadMenu.lua:21,691-701"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "profile": "cold hidden FrontEnd; gamecore merge absent",
+        "parent_context_id": "SinglePlayerScreen",
+        "operations": [
+          {
+            "call": "initialize_context",
+            "args": []
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameTypes"
+            ]
+          },
+          {
+            "call": "execute_corpus_lines",
+            "args": [
+              "LoadMenu.lua",
+              691,
+              701
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "GameTypes": {
+          "GAME_TYPE_NONE": -1,
+          "GAME_SINGLE_PLAYER": 0,
+          "GAME_NETWORK_MULTIPLAYER": 1,
+          "GAME_HOTSEAT_MULTIPLAYER": 2,
+          "GAME_EMAIL_MULTIPLAYER": 3
+        },
+        "GameTypes_lua_type": "table",
+        "member_lua_type": "number",
+        "g_GameType": 0,
+        "gamecore_globals_absent": [
+          "Game",
+          "Map",
+          "Players",
+          "Teams"
+        ],
+        "cloud_or_save_calls": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-load-l2-gametypes",
+      "rules": [
+        "C2-ENV-19",
+        "C2-ENV-20"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-ENV-ENUMS",
+        "UI-C2F-ENV-CONTEXT",
+        "CORPUS: LoadMenu.lua:21,691-701"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "profile": "cold hidden FrontEnd; gamecore merge absent",
+        "parent_context_id": "ModdingSinglePlayer",
+        "operations": [
+          {
+            "call": "initialize_context",
+            "args": []
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameTypes"
+            ]
+          },
+          {
+            "call": "execute_corpus_lines",
+            "args": [
+              "LoadMenu.lua",
+              691,
+              701
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "GameTypes": {
+          "GAME_TYPE_NONE": -1,
+          "GAME_SINGLE_PLAYER": 0,
+          "GAME_NETWORK_MULTIPLAYER": 1,
+          "GAME_HOTSEAT_MULTIPLAYER": 2,
+          "GAME_EMAIL_MULTIPLAYER": 3
+        },
+        "GameTypes_lua_type": "table",
+        "member_lua_type": "number",
+        "g_GameType": 0,
+        "gamecore_globals_absent": [
+          "Game",
+          "Map",
+          "Players",
+          "Teams"
+        ],
+        "cloud_or_save_calls": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-adjacent-enum-tables",
+      "rules": [
+        "C2-ENV-21",
+        "C2-ENV-22"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-ENV-ENUMS",
+        "CORPUS: remaining seven entry-context enum references"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "profile": "cold hidden FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "ContentType"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "SystemUpdateUIType"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameStateTypes"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "global_tables": {
+          "ContentType": {
+            "COMMON": 0,
+            "GAMEPLAY": 1,
+            "UISKIN": 2
+          },
+          "SystemUpdateUIType": {
+            "ScreenResize": 0,
+            "ReloadUI": 1,
+            "ReprocessAnchoring": 2,
+            "BulkHideUI": 3,
+            "BulkShowUI": 4,
+            "UnloadUI": 5,
+            "RestoreUI": 6
+          },
+          "GameStateTypes": {
+            "CIV5_GS_UNKNOWN": -1,
+            "CIV5_GS_EXIT": 0,
+            "CIV5_GS_OPENING_MOVIE": 1,
+            "CIV5_GS_LOAD_GAME": 2,
+            "CIV5_GS_MAIN_MENU": 3,
+            "CIV5_GS_MULTIPLAYER_MENU": 4,
+            "CIV5_GS_LANLOBBY": 5,
+            "CIV5_GS_INETLOBBY": 6,
+            "CIV5_GS_STAGING": 7,
+            "CIV5_GS_SCENARIOSETUP": 8,
+            "CIV5_GS_MAINGAMEVIEW": 9,
+            "CIV5_GS_UI_VIEWER": 10,
+            "CIV5_GS_LEADER_HEAD_BENCHMARK": 11,
+            "CIV5_GS_LEADER_HEAD_VIEW": 12,
+            "CIV5_GS_NEXUS": 13,
+            "CIV5_GS_WORLD_BUILDER_LOAD": 14,
+            "CIV5_GS_CREDITS": 15
+          }
+        },
+        "member_lua_type": "number",
+        "callbacks_executed": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-menu-input-priority-enums",
+      "rules": [
+        "C2-ENV-21",
+        "C2-ENV-22"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-ENV-ENUMS",
+        "C2-INPUT-01",
+        "C2-POPUP-01"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "profile": "cold hidden FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "Mouse"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "KeyEvents"
+            ]
+          },
+          {
+            "call": "read_global_member",
+            "args": [
+              "Keys",
+              "VK_ESCAPE"
+            ]
+          },
+          {
+            "call": "read_global_member",
+            "args": [
+              "PopupPriority",
+              "OptionsMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "Mouse": {
+          "eLClick": 0,
+          "eLDblClick": 1,
+          "eRClick": 2,
+          "eMClick": 3,
+          "eWheel": 4,
+          "eMouseEnter": 5,
+          "eMouseExit": 6
+        },
+        "KeyEvents": {
+          "WM_KEYDOWN": 256,
+          "KeyDown": 256,
+          "WM_KEYUP": 257,
+          "KeyUp": 257
+        },
+        "VK_ESCAPE": 27,
+        "OptionsMenu_priority": 55,
+        "callbacks_executed": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-control-id-l1",
+      "rules": [
+        "C2-ENV-24"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-CONTROL-ID",
+        "CORPUS: LoadMenu.lua:691-701,729"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "control_fixture": {
+          "valid_handle": true,
+          "registered_id": "SinglePlayerScreen",
+          "relation": "parent of LoadGameScreen"
+        },
+        "operations": [
+          {
+            "call": "Control.GetID",
+            "args": [],
+            "target": "control_fixture"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "SinglePlayerScreen"
+          ]
+        ],
+        "return_lua_type": "string",
+        "events": [],
+        "game_queries": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-control-id-l2",
+      "rules": [
+        "C2-ENV-24"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-CONTROL-ID",
+        "CORPUS: LoadMenu.lua:691-701,729"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "control_fixture": {
+          "valid_handle": true,
+          "registered_id": "ModdingSinglePlayer",
+          "relation": "parent of LoadGameScreen"
+        },
+        "operations": [
+          {
+            "call": "Control.GetID",
+            "args": [],
+            "target": "control_fixture"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "ModdingSinglePlayer"
+          ]
+        ],
+        "return_lua_type": "string",
+        "events": [],
+        "game_queries": []
+      }
+    },
+    {
+      "id": "C2-ENV.c2f-control-id-unnamed",
+      "rules": [
+        "C2-ENV-24"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-CONTROL-ID",
+        "CORPUS: LoadMenu.lua:691-701,729"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "control_fixture": {
+          "valid_handle": true,
+          "registered_id": "",
+          "relation": "valid unnamed control"
+        },
+        "operations": [
+          {
+            "call": "Control.GetID",
+            "args": [],
+            "target": "control_fixture"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ],
+        "return_lua_type": "string",
+        "events": [],
+        "game_queries": []
+      }
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10: append 7 independently specified frontier vectors; preserve every pre-existing input/expected object. See family addendum and c2f-provenance.md. These are contract fixtures, not native runtime captures."
   ]
 }

@@ -923,6 +923,186 @@
         "database_writes": 0
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-DB.c2f-real-query-binary64",
+      "rules": [
+        "C2-DB-15",
+        "C2-DB-17"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-DB-REAL"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "unchanged pinned C2c last-game fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "DB.Query",
+            "args": [
+              "SELECT 0.941 AS Red, 0.78 AS Green, 0.275 AS Blue, 0.9 AS Minor"
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "<iterator>"
+          ],
+          [
+            {
+              "Red": 0.941,
+              "Green": 0.78,
+              "Blue": 0.275,
+              "Minor": 0.9
+            }
+          ],
+          [
+            null
+          ]
+        ],
+        "row_lua_types": {
+          "Red": "number",
+          "Green": "number",
+          "Blue": "number",
+          "Minor": "number"
+        }
+      }
+    },
+    {
+      "id": "C2-DB.c2f-real-gameinfo-index",
+      "rules": [
+        "C2-DB-15",
+        "C2-DB-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-DB-REAL",
+        "UI-C2F-GAMEINFO-ROW",
+        "DATA: pinned Colors row COLOR_PLAYER_ROME_ICON"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "unchanged pinned C2c last-game fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "GameInfo.Colors.index",
+            "args": [
+              "COLOR_PLAYER_ROME_ICON"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "row_subset": {
+          "ID": 145,
+          "Type": "COLOR_PLAYER_ROME_ICON",
+          "Red": 0.941,
+          "Green": 0.78,
+          "Blue": 0.0,
+          "Alpha": 1.0
+        },
+        "component_lua_type": "number"
+      }
+    },
+    {
+      "id": "C2-DB.c2f-real-gameinfo-iterator",
+      "rules": [
+        "C2-DB-15",
+        "C2-DB-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-DB-REAL",
+        "UI-C2F-GAMEINFO-ROW",
+        "DATA: pinned Colors row COLOR_PLAYER_ROME_BACKGROUND"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "unchanged pinned C2c last-game fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "GameInfo.Colors",
+            "args": [
+              {
+                "Type": "COLOR_PLAYER_ROME_BACKGROUND"
+              }
+            ]
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          },
+          {
+            "call": "iterator_next",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "row_subset": {
+          "ID": 164,
+          "Type": "COLOR_PLAYER_ROME_BACKGROUND",
+          "Red": 0.275,
+          "Green": 0.0,
+          "Blue": 0.463,
+          "Alpha": 1.0
+        },
+        "component_lua_type": "number",
+        "exhausted_returns": [
+          null
+        ]
+      }
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10: C2-DB-15 supersedes only C2-DB-05 real narrowing. UI-C2F-DB-REAL and UI-C2F-GAMEINFO-ROW establish binary64 delivery; append three numerical vectors. No existing input/expected object changed; numeric tolerance stays 1e-9, schema stays 1.",
+    "C2f 2026-10-10: append 3 independently specified frontier vectors; preserve every pre-existing input/expected object. See family addendum and c2f-provenance.md. These are contract fixtures, not native runtime captures."
   ]
 }
