@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "family": "C2-STYLE",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-STYLE.beige",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Beige\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          1.0,
+          1.0,
+          0.7843137254901961,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.black-alpha",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Black,200\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.7843137254901961
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.dot-alpha",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Black.200\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.7843137254901961
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.white",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"White\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.gray",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Gray\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.6431372549019608,
+          0.6431372549019608,
+          0.6431372549019608,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.numeric",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"10,20,30,40\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0392156862745098,
+          0.0784313725490196,
+          0.11764705882352941,
+          0.1568627450980392
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.missing-alpha",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"10,20,30\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0392156862745098,
+          0.0784313725490196,
+          0.11764705882352941,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.clamp-low-high",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"-5,300,7,999\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0,
+          1.0,
+          0.027450980392156862,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.named-clamp-high",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Black,999\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.named-clamp-low",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"Black,-1\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.numeric-dot",
+      "rules": [
+        "C2-STYLE-01",
+        "C2-STYLE-02",
+        "C2-STYLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Color=\"10.20.30.40\" Size=\"20,20\"/>"
+      },
+      "expected": {
+        "rgba": [
+          0.0392156862745098,
+          0.0784313725490196,
+          0.11764705882352941,
+          0.1568627450980392
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.branch-product",
+      "rules": [
+        "C2-STYLE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-ALPHA"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Grid BranchAlpha=\"0.5\"><Box ID=\"B\" BranchAlpha=\"0.5\" Color=\"255,255,255,128\" Size=\"20,20\"/></Grid>"
+      },
+      "expected": {
+        "effective_alpha_before_blend": 0.12549019607843137
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.set-alpha-preserves-color",
+      "rules": [
+        "C2-STYLE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-ALPHA"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/ColorAtlas.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box ID=\"B\" Color=\"255,0,0,128\" Size=\"20,20\"/>",
+        "operations": [
+          {
+            "call": "SetAlpha",
+            "args": [
+              0.5
+            ],
+            "target": "B"
+          }
+        ]
+      },
+      "expected": {
+        "rgba": [
+          1,
+          0,
+          0,
+          0.5019607843137255
+        ],
+        "branch_alpha": 0.5,
+        "effective_alpha_before_blend": 0.25098039215686274
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.context-palette",
+      "rules": [
+        "C2-STYLE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-PALETTE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/UI/ColorAtlas.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Context Font=\"TwCenMT22\" ColorSet=\"Beige_Black_Alpha\"><Label ID=\"T\" String=\"TXT_KEY_MODS\"/></Context>"
+      },
+      "expected": {
+        "label_palette": {
+          "Color0": [
+            1,
+            1,
+            0.7843137254901961,
+            1
+          ],
+          "Color1": [
+            0,
+            0,
+            0,
+            0.7843137254901961
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.button-state-constants",
+      "rules": [
+        "C2-STYLE-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "ButtonStates",
+              [
+                "eNormal",
+                "eMouseOver",
+                "eMouseDown",
+                "eDisabled"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "values": {
+          "eNormal": 0,
+          "eMouseOver": 1,
+          "eMouseDown": 2,
+          "eDisabled": 3
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.first-color-in-registry",
+      "rules": [
+        "C2-STYLE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-REGISTRY"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "empty_registry": true,
+        "xml": "<ColorAtlas><Color Name=\"Beige\" Color=\"255,255,200,255\"/><Color Name=\"Beige\" Color=\"0,0,0,255\"/></ColorAtlas>",
+        "operations": [
+          {
+            "call": "read_named_color",
+            "args": [
+              "Beige"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "rgba": [
+          1,
+          1,
+          0.7843137254901961,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STYLE.first-palette-in-registry",
+      "rules": [
+        "C2-STYLE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STYLE-REGISTRY"
+      ],
+      "assets": [
+        "game/Assets/UI/ColorAtlas.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "empty_registry": true,
+        "xml": "<ColorAtlas><ColorSet Name=\"Beige_Black_Alpha\" Color0=\"255,255,200,255\" Color1=\"0,0,0,200\"/><ColorSet Name=\"Beige_Black_Alpha\" Color0=\"0,0,0,255\"/></ColorAtlas>",
+        "operations": [
+          {
+            "call": "read_palette",
+            "args": [
+              "Beige_Black_Alpha"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "palette": {
+          "Color0": [
+            1,
+            1,
+            0.7843137254901961,
+            1
+          ],
+          "Color1": [
+            0,
+            0,
+            0,
+            0.7843137254901961
+          ]
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}

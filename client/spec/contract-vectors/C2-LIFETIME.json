@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "family": "C2-LIFETIME",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-LIFETIME.registration-no-call",
+      "rules": [
+        "C2-LIFETIME-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-SHOWHIDE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "operations": [
+          {
+            "call": "SetShowHideHandler",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LIFETIME.initial-hidden",
+      "rules": [
+        "C2-LIFETIME-01",
+        "C2-LIFETIME-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-INIT; UI-LIFETIME-SHOWHIDE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "initial_hidden": true,
+        "paired_lua_actions": [
+          {
+            "call": "SetShowHideHandler",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          }
+        ],
+        "operations": [
+          {
+            "call": "initialize",
+            "args": [],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "H",
+            "args": [
+              true,
+              true
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LIFETIME.show-synchronous",
+      "rules": [
+        "C2-LIFETIME-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-SHOWHIDE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "initial_hidden": true,
+        "operations": [
+          {
+            "call": "SetShowHideHandler",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "SetHide",
+            "args": [
+              false
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "mark",
+            "args": [
+              "returned"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "hidden": false,
+        "trace": [
+          {
+            "callback": "H",
+            "args": [
+              false
+            ]
+          },
+          {
+            "mark": "returned"
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LIFETIME.repeat-hide",
+      "rules": [
+        "C2-LIFETIME-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-SHOWHIDE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "initial_hidden": false,
+        "operations": [
+          {
+            "call": "SetShowHideHandler",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "SetHide",
+            "args": [
+              true
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "SetHide",
+            "args": [
+              true
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "hidden": true,
+        "trace": [
+          {
+            "callback": "H",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "H",
+            "args": [
+              true
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LIFETIME.parent-hide",
+      "rules": [
+        "C2-LIFETIME-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-VISIBILITY"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "MainMenu"
+          ]
+        },
+        "hidden": {
+          "FrontEnd": false,
+          "MainMenu": false
+        },
+        "handlers": {
+          "FrontEnd": "P",
+          "MainMenu": "C"
+        },
+        "operations": [
+          {
+            "call": "SetHide",
+            "args": [
+              true
+            ],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "hidden": {
+          "FrontEnd": true,
+          "MainMenu": false
+        },
+        "effectively_visible": {
+          "MainMenu": false
+        },
+        "trace": [
+          {
+            "callback": "P",
+            "args": [
+              true
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LIFETIME.shutdown-parent-first",
+      "rules": [
+        "C2-LIFETIME-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LIFETIME-CLEANUP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "MainMenu"
+          ]
+        },
+        "shutdown_handlers": {
+          "FrontEnd": "P",
+          "MainMenu": "C"
+        },
+        "operations": [
+          {
+            "call": "destroy",
+            "args": [],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "P",
+            "args": []
+          },
+          {
+            "callback": "C",
+            "args": []
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

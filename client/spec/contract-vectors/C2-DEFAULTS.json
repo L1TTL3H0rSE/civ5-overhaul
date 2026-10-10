@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "family": "C2-DEFAULTS",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-DEFAULTS.box",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box/>"
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "disabled": false,
+        "branch_alpha": 1,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.image",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image/>"
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "texture": null,
+        "texture_offset": [
+          0,
+          0
+        ],
+        "branch_alpha": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.grid",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Grid/>"
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "auto_size": false,
+        "no_state_change": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.stack",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack/>"
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "growth": "Bottom",
+        "padding": 0,
+        "wrap_width": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.button",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Button/>"
+      },
+      "expected": {
+        "void1": 0,
+        "void2": 0,
+        "needs_mouse_over": true,
+        "no_state_change": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.grid-button",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<GridButton/>"
+      },
+      "expected": {
+        "size": [
+          256,
+          38
+        ],
+        "void1": 0,
+        "void2": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.label",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Context Font=\"TwCenMT22\" FontStyle=\"Shadow\"><Label ID=\"T\"/></Context>"
+      },
+      "expected": {
+        "label_font": "TwCenMT22",
+        "label_font_style": "Shadow",
+        "wrap_width": -1,
+        "truncate_width": -1,
+        "leading_offset": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.context",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Context/>"
+      },
+      "expected": {
+        "size": [
+          1920,
+          1080
+        ],
+        "defer_load": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.alpha",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<AlphaAnim/>"
+      },
+      "expected": {
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "speed": 1,
+        "pause": 0,
+        "end_pause": 0,
+        "stopped": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.hidden-true",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Hidden=\"true\"/>"
+      },
+      "expected": {
+        "hidden": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.hidden-false",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Hidden=\"0\"/>"
+      },
+      "expected": {
+        "hidden": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.attribute-case",
+      "rules": [
+        "C2-DEFAULTS-01",
+        "C2-DEFAULTS-02",
+        "C2-DEFAULTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-COMMON; UI-DEFAULTS-TYPES; UI-DEFAULTS-PARSER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box hidden=\"1\"/>"
+      },
+      "expected": {
+        "hidden": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.duplicate-first",
+      "rules": [
+        "C2-DEFAULTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-XML-DUPLICATES"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box ID=\"B\" Size=\"20,10\" Offset=\"38,54\" Offset=\"14,0\"/>"
+      },
+      "expected": {
+        "offset": [
+          38,
+          54
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-DEFAULTS.mouseover-group",
+      "rules": [
+        "C2-DEFAULTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DEFAULTS-MOUSEOVER"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowglowleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<GridButton ID=\"B\" Size=\"320,45\"><ShowOnMouseOver><Image ID=\"I\" Size=\"42,45\" Texture=\"WindowGlowLeft.dds\"/></ShowOnMouseOver></GridButton>",
+        "pointer_inside": false
+      },
+      "expected": {
+        "drawn_ids": [
+          "B"
+        ],
+        "control_ids": [
+          "B",
+          "I"
+        ],
+        "extra_group_rectangle": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

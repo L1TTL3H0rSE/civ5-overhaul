@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "family": "C2-SCALE",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-SCALE.owner",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "physical_viewport": [
+          3840,
+          2160
+        ],
+        "requested_scale": 2
+      },
+      "expected": {
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "projection_diagonal": [
+          0.0010416666666666667,
+          -0.001851851851851852
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.odd",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3839,
+          2159
+        ],
+        "scale": 2,
+        "physical_viewport": [
+          3839,
+          2159
+        ],
+        "requested_scale": 2
+      },
+      "expected": {
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "projection_diagonal": [
+          0.001041938004688721,
+          -0.0018527095877721167
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.one",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "physical_viewport": [
+          1920,
+          1080
+        ],
+        "requested_scale": 1
+      },
+      "expected": {
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "projection_diagonal": [
+          0.0010416666666666667,
+          -0.001851851851851852
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.one-quarter",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1.25,
+        "physical_viewport": [
+          1920,
+          1080
+        ],
+        "requested_scale": 1.25
+      },
+      "expected": {
+        "logical_screen": [
+          1536,
+          864
+        ],
+        "projection_diagonal": [
+          0.0013020833333333333,
+          -0.0023148148148148147
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.one-half",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1.5,
+        "physical_viewport": [
+          1920,
+          1080
+        ],
+        "requested_scale": 1.5
+      },
+      "expected": {
+        "logical_screen": [
+          1280,
+          720
+        ],
+        "projection_diagonal": [
+          0.0015625,
+          -0.002777777777777778
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.fractional-odd",
+      "rules": [
+        "C2-SCALE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          1919,
+          1079
+        ],
+        "scale": 1.5,
+        "physical_viewport": [
+          1919,
+          1079
+        ],
+        "requested_scale": 1.5
+      },
+      "expected": {
+        "logical_screen": [
+          1280,
+          720
+        ],
+        "projection_diagonal": [
+          0.001563314226159458,
+          -0.0027803521779425394
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.mouse-even",
+      "rules": [
+        "C2-SCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:414-445"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "message": "MouseEvents.MouseMove",
+        "physical_point": [
+          1600,
+          748
+        ]
+      },
+      "expected": {
+        "logical_point": [
+          800,
+          374
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.mouse-odd",
+      "rules": [
+        "C2-SCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:414-445"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "message": "MouseEvents.MouseMove",
+        "physical_point": [
+          1601,
+          749
+        ]
+      },
+      "expected": {
+        "logical_point": [
+          800,
+          374
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.mouse-negative",
+      "rules": [
+        "C2-SCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:414-445"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "message": "MouseEvents.MouseMove",
+        "physical_point": [
+          -1,
+          -3
+        ]
+      },
+      "expected": {
+        "logical_point": [
+          -1,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.mouse-fractional",
+      "rules": [
+        "C2-SCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:414-445"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 1.5,
+        "message": "MouseEvents.MouseMove",
+        "physical_point": [
+          1919,
+          1079
+        ]
+      },
+      "expected": {
+        "logical_point": [
+          1279,
+          719
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.rect-project",
+      "rules": [
+        "C2-SCALE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "rect": [
+          718,
+          320,
+          484,
+          504
+        ]
+      },
+      "expected": {
+        "rect_physical": [
+          1436,
+          640,
+          968,
+          1008
+        ]
+      }
+    },
+    {
+      "id": "C2-SCALE.font-tier",
+      "rules": [
+        "C2-SCALE-05",
+        "C2-SCALE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "game:Assets/DLC/UI_4K/Fonts/TwCenMT22Base.dds + index DDS logical dimensions",
+        "game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml:glyph A"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "font": "TwCenMT22",
+        "requested_scale": 2
+      },
+      "expected": {
+        "tier": "x2",
+        "metric_extent": [
+          512,
+          512
+        ],
+        "logical_page_extent": [
+          1024,
+          1024
+        ],
+        "a_advance_logical": 13,
+        "a_advance_physical": 26
+      }
+    },
+    {
+      "id": "C2-SCALE.clip-equality",
+      "rules": [
+        "C2-SCALE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:173-215",
+        "repo:uiscale/civ5_uismooth.py:144-150"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "logical_clip_min_max": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "physical_sample_position": [
+          20,
+          40
+        ]
+      },
+      "expected": {
+        "survives_shader_clip": true
+      }
+    },
+    {
+      "id": "C2-SCALE.clip-outside",
+      "rules": [
+        "C2-SCALE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:173-215",
+        "repo:uiscale/civ5_uismooth.py:144-150"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "logical_clip_min_max": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "physical_sample_position": [
+          19.5,
+          40
+        ]
+      },
+      "expected": {
+        "survives_shader_clip": false
+      }
+    },
+    {
+      "id": "C2-SCALE.clip-max",
+      "rules": [
+        "C2-SCALE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:173-215",
+        "repo:uiscale/civ5_uismooth.py:144-150"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "logical_clip_min_max": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "physical_sample_position": [
+          60,
+          80
+        ]
+      },
+      "expected": {
+        "survives_shader_clip": true
+      }
+    },
+    {
+      "id": "C2-SCALE.clip-past-max",
+      "rules": [
+        "C2-SCALE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:173-215",
+        "repo:uiscale/civ5_uismooth.py:144-150"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "logical_clip_min_max": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "physical_sample_position": [
+          60.5,
+          80
+        ]
+      },
+      "expected": {
+        "survives_shader_clip": false
+      }
+    }
+  ]
+}

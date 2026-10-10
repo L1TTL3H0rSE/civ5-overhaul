@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "family": "C2-ENV",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-ENV.separate-controls",
+      "rules": [
+        "C2-ENV-01",
+        "C2-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-ENV-CREATION; UI-ENV-CONTROLS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "FrontEnd",
+          "MainMenu"
+        ],
+        "operations": [
+          {
+            "call": "initialize",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "same_controls_table": false,
+        "same_context_ptr": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.ordinary-global-isolation",
+      "rules": [
+        "C2-ENV-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-ENV-CREATION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "FrontEnd",
+          "MainMenu"
+        ],
+        "operations": [
+          {
+            "call": "assign_global",
+            "args": [
+              "C2Sentinel",
+              17
+            ],
+            "target": "FrontEnd"
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "C2Sentinel"
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "return": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.library-proxy",
+      "rules": [
+        "C2-ENV-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-ENV-LIBRARIES"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "operations": [
+          {
+            "call": "getmetatable",
+            "args": [
+              "math"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "os.date"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "os.execute"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "returns": [
+          false,
+          "function",
+          "nil"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.handler-retains-upvalue",
+      "rules": [
+        "C2-ENV-04",
+        "C2-ENV-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-ENV-LIFETIME"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "callback_fixture": {
+          "name": "H",
+          "upvalue": 17
+        },
+        "operations": [
+          {
+            "call": "SetShowHideHandler",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "release_local_reference",
+            "args": [
+              "H"
+            ]
+          },
+          {
+            "call": "collectgarbage",
+            "args": [
+              "collect"
+            ]
+          },
+          {
+            "call": "SetHide",
+            "args": [
+              false
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "H",
+            "captured_value": 17,
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "family": "C2-LOCALE",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-LOCALE.txt_key_modding_single_player",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_MODDING_SINGLE_PLAYER,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_MODDING_SINGLE_PLAYER"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "SINGLE PLAYER"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_multiplayer",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_MULTIPLAYER,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_MULTIPLAYER"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "MULTIPLAYER"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_mods",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_MODS,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_MODS"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "MODS"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_options",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_OPTIONS,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_OPTIONS"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "OPTIONS"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_other",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_OTHER,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_OTHER"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "OTHER"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_load_menu_dlc",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_LOAD_MENU_DLC,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_LOAD_MENU_DLC"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "DLC"
+      }
+    },
+    {
+      "id": "C2-LOCALE.txt_key_exit_button",
+      "rules": [
+        "C2-LOCALE-01",
+        "C2-LOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:cache/Localization-Merged.db:LocalizedText.Tag=TXT_KEY_EXIT_BUTTON,Text"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "TXT_KEY_EXIT_BUTTON"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "EXIT"
+      }
+    },
+    {
+      "id": "C2-LOCALE.repeat",
+      "rules": [
+        "C2-LOCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:985-1047,1111-1116,1252-1256"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Name}/{1_Name}",
+              "Rome"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "Rome/Rome"
+      }
+    },
+    {
+      "id": "C2-LOCALE.empty",
+      "rules": [
+        "C2-LOCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:985-1047,1111-1116,1252-1256"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Name}/{1_Name}",
+              ""
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "/"
+      }
+    },
+    {
+      "id": "C2-LOCALE.reorder",
+      "rules": [
+        "C2-LOCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:985-1047,1111-1116,1252-1256"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{2_Name}:{1_Name}",
+              "Rome",
+              "second"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "second:Rome"
+      }
+    },
+    {
+      "id": "C2-LOCALE.@-literal",
+      "rules": [
+        "C2-LOCALE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:985-1047,1111-1116,1252-1256"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{@1_CityName} is founded.",
+              "rome"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "rome is founded."
+      }
+    },
+    {
+      "id": "C2-LOCALE.number-1",
+      "rules": [
+        "C2-LOCALE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:1168-1192"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+              1
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "1 / one"
+      }
+    },
+    {
+      "id": "C2-LOCALE.number-2",
+      "rules": [
+        "C2-LOCALE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:1168-1192"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+              2
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "2 / many"
+      }
+    },
+    {
+      "id": "C2-LOCALE.number-1000",
+      "rules": [
+        "C2-LOCALE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:1168-1192"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+              1000
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "1,000 / many"
+      }
+    },
+    {
+      "id": "C2-LOCALE.number--3",
+      "rules": [
+        "C2-LOCALE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:stand/evidence/r2-localization-arguments.json:1168-1192"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Num:number} / {1_Num: plural 1?one; other?many;}",
+              -3
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "-3 / many"
+      }
+    },
+    {
+      "id": "C2-LOCALE.lookup-shares-conversion",
+      "rules": [
+        "C2-LOCALE-02",
+        "C2-LOCALE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-CALLS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.Lookup",
+            "args": [
+              "TXT_KEY_MODS"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return": "MODS",
+        "return_type": "string"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.table-argument-error",
+      "rules": [
+        "C2-LOCALE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-CALLS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.ConvertTextKey",
+            "args": [
+              "{1_Name}",
+              {
+                "unsupported": "table"
+              }
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "error_class": "Lua argument error"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOCALE.has-key-return-type",
+      "rules": [
+        "C2-LOCALE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOCALE-CALLS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Locale.HasTextKey",
+            "args": [
+              "TXT_KEY_MODS"
+            ]
+          }
+        ],
+        "language": "en_US"
+      },
+      "expected": {
+        "return_type": "boolean"
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "family": "C2-INPUT",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-INPUT.constants-mouse",
+      "rules": [
+        "C2-INPUT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "Mouse",
+              [
+                "eLClick",
+                "eLDblClick",
+                "eRClick",
+                "eMouseEnter",
+                "eMouseExit"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "eLClick": 0,
+          "eLDblClick": 1,
+          "eRClick": 2,
+          "eMouseEnter": 5,
+          "eMouseExit": 6
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.constants-keyevents",
+      "rules": [
+        "C2-INPUT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "KeyEvents",
+              [
+                "KeyDown",
+                "KeyUp"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "KeyDown": 256,
+          "KeyUp": 257
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.constants-mouseevents",
+      "rules": [
+        "C2-INPUT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "MouseEvents",
+              [
+                "MouseMove",
+                "LButtonDown",
+                "LButtonUp",
+                "LButtonDoubleClick"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "MouseMove": 512,
+          "LButtonDown": 513,
+          "LButtonUp": 514,
+          "LButtonDoubleClick": 515
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.constants-keys",
+      "rules": [
+        "C2-INPUT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "Keys",
+              [
+                "VK_ESCAPE",
+                "VK_RETURN",
+                "VK_TAB",
+                "VK_SPACE"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "VK_ESCAPE": 27,
+          "VK_RETURN": 13,
+          "VK_TAB": 9,
+          "VK_SPACE": 32
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.children-last-first",
+      "rules": [
+        "C2-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-ROUTE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "LegalScreen",
+            "MainMenu"
+          ]
+        },
+        "all_visible": true,
+        "input_handlers": {
+          "FrontEnd": {
+            "name": "P",
+            "return": false
+          },
+          "LegalScreen": {
+            "name": "L",
+            "return": false
+          },
+          "MainMenu": {
+            "name": "M",
+            "return": true
+          }
+        },
+        "operations": [
+          {
+            "call": "message",
+            "args": [
+              256,
+              27,
+              0
+            ],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "M",
+            "args": [
+              256,
+              27,
+              0
+            ]
+          }
+        ],
+        "consumed": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.bubble-to-parent",
+      "rules": [
+        "C2-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-ROUTE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "MainMenu"
+          ]
+        },
+        "all_visible": true,
+        "input_handlers": {
+          "FrontEnd": {
+            "name": "P",
+            "return": true
+          },
+          "MainMenu": {
+            "name": "M",
+            "return": false
+          }
+        },
+        "operations": [
+          {
+            "call": "message",
+            "args": [
+              256,
+              27,
+              0
+            ],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "M",
+            "args": [
+              256,
+              27,
+              0
+            ]
+          },
+          {
+            "callback": "P",
+            "args": [
+              256,
+              27,
+              0
+            ]
+          }
+        ],
+        "consumed": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.hit-last-pixel",
+      "rules": [
+        "C2-INPUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-HIT"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "rect": [
+          800,
+          374,
+          320,
+          45
+        ],
+        "logical_point": [
+          1119,
+          418
+        ],
+        "clip_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "hit": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.hit-right-edge",
+      "rules": [
+        "C2-INPUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-HIT"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "rect": [
+          800,
+          374,
+          320,
+          45
+        ],
+        "logical_point": [
+          1120,
+          418
+        ],
+        "clip_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "hit": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.hit-bottom-edge",
+      "rules": [
+        "C2-INPUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-HIT"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "rect": [
+          800,
+          374,
+          320,
+          45
+        ],
+        "logical_point": [
+          1119,
+          419
+        ],
+        "clip_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "hit": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INPUT.callback-replacement",
+      "rules": [
+        "C2-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INPUT-HANDLERS; UI-INPUT-BUTTON"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "control": "SinglePlayerButton",
+        "rect": [
+          800,
+          374,
+          320,
+          45
+        ],
+        "void1": 7,
+        "void2": 9,
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              0,
+              "old"
+            ],
+            "target": "SinglePlayerButton"
+          },
+          {
+            "call": "RegisterCallback",
+            "args": [
+              0,
+              "new"
+            ],
+            "target": "SinglePlayerButton"
+          },
+          {
+            "call": "mouse_move",
+            "args": [
+              810,
+              384
+            ]
+          },
+          {
+            "call": "left_down",
+            "args": [
+              810,
+              384
+            ]
+          },
+          {
+            "call": "left_up",
+            "args": [
+              810,
+              384
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "new",
+            "args": [
+              7,
+              9,
+              {
+                "control": "SinglePlayerButton"
+              },
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

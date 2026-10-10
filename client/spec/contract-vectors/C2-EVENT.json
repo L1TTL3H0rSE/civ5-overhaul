@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "family": "C2-EVENT",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-EVENT.post-is-queued",
+      "rules": [
+        "C2-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SYSTEM-CALL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "H"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "returned"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "mark": "returned"
+          }
+        ],
+        "pending_event_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.explicit-dispatch",
+      "rules": [
+        "C2-EVENT-02",
+        "C2-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SYSTEM-CALL; UI-EVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "B"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "returned"
+            ]
+          },
+          {
+            "call": "dispatch_pending_event",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "mark": "returned"
+          },
+          {
+            "callback": "A",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "callback": "B",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.immediate",
+      "rules": [
+        "C2-EVENT-02",
+        "C2-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SYSTEM-CALL; UI-EVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "B"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.CallImmediate",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "returned"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "A",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "callback": "B",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "mark": "returned"
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.duplicate-add",
+      "rules": [
+        "C2-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "H"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "H"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.CallImmediate",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "H",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "callback": "H",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.remove-unique",
+      "rules": [
+        "C2-EVENT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "B"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.Remove",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.CallImmediate",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "B",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.append-during-dispatch",
+      "rules": [
+        "C2-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "handler_actions": {
+          "A": [
+            {
+              "call": "Events.SystemUpdateUI.Add",
+              "args": [
+                "B"
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI.CallImmediate",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "A",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.system-update-constants",
+      "rules": [
+        "C2-EVENT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EVENT-CONSTANTS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "SystemUpdateUIType",
+              [
+                "ScreenResize",
+                "ReloadUI",
+                "ReprocessAnchoring",
+                "BulkHideUI",
+                "BulkShowUI",
+                "UnloadUI",
+                "RestoreUI"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "ScreenResize": 0,
+          "ReloadUI": 1,
+          "ReprocessAnchoring": 2,
+          "BulkHideUI": 3,
+          "BulkShowUI": 4,
+          "UnloadUI": 5,
+          "RestoreUI": 6
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,1045 @@
+{
+  "schema": 1,
+  "family": "C2-TEXT",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-TEXT.single-player",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "SINGLE PLAYER"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "SINGLE PLAYER",
+        "size": [
+          135,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.multiplayer",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "MULTIPLAYER"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "MULTIPLAYER",
+        "size": [
+          117,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.mods",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "MODS"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "MODS",
+        "size": [
+          57,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.options",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "OPTIONS"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "OPTIONS",
+        "size": [
+          84,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.other",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "OTHER"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "OTHER",
+        "size": [
+          60,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.dlc",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "DLC"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "DLC",
+        "size": [
+          34,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.exit",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "EXIT"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "EXIT",
+        "size": [
+          35,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.a",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "A",
+        "size": [
+          13,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.av-no-kerning",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "AV",
+        "size": [
+          26,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.space",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              " "
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": " ",
+        "size": [
+          6,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.periods",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "..."
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "...",
+        "size": [
+          15,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.empty",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-LABEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" FontStyle=\"Shadow\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              ""
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "text": "",
+        "size": [
+          0,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.newline",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-MARKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" LeadingOffset=\"0\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A[NEWLINE]AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          26,
+          45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.three-lines",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-MARKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" LeadingOffset=\"0\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A[NEWLINE]A[NEWLINE]A"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          13,
+          75
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.leading",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-METRICS; UI-TEXT-MARKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" LeadingOffset=\"2\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A[NEWLINE]A"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          13,
+          47
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.missing-glyph-space",
+      "rules": [
+        "C2-TEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A☃V"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          32,
+          15
+        ],
+        "glyph_codepoints": [
+          65,
+          32,
+          86
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.glyph-a-padding",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-GLYPH"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "font": "TwCenMT22",
+        "codepoint": 65,
+        "pen": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "advance": 13,
+        "baseline": 15,
+        "ink_rect": [
+          0,
+          0,
+          13,
+          15
+        ],
+        "draw_rect": [
+          -6,
+          -6,
+          25,
+          27
+        ],
+        "uv_rect": [
+          0.19921875,
+          0.1328125,
+          0.048828125,
+          0.052734375
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.wrap-unbroken-26",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WRAP"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"26\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          26,
+          15
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.wrap-unbroken-25",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WRAP"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" WrapWidth=\"25\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          13,
+          45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-av-26",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"26\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          26,
+          15
+        ],
+        "text": "AV"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-av-25",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"25\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AV"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          15,
+          15
+        ],
+        "text": "AV"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-aaa-28",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"28\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AAA"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          28,
+          15
+        ],
+        "text": "AAA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-aaa-27",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"27\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AAA"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          15,
+          15
+        ],
+        "text": "AAA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-aaa-39",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"39\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AAA"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          39,
+          15
+        ],
+        "text": "AAA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.truncate-aaa-10",
+      "rules": [
+        "C2-TEXT-02",
+        "C2-TEXT-06",
+        "C2-TEXT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label ID=\"T\" Font=\"TwCenMT22\" TruncateWidth=\"10\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AAA"
+            ],
+            "target": "T"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          15,
+          15
+        ],
+        "text": "AAA"
+      },
+      "confidence": "high"
+    }
+  ]
+}

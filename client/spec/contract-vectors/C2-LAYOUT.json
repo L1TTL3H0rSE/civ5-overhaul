@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "family": "C2-LAYOUT",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-LAYOUT.menu-grid",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Grid Size=\"484,504\" Anchor=\"C,C\" Offset=\"0.32\"/>",
+        "parent_size": [
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "rect": [
+          718,
+          320,
+          484,
+          504
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.dot-size",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"360.394\" Anchor=\"C,T\" Offset=\"0.47\"/>",
+        "parent_size": [
+          484,
+          504
+        ]
+      },
+      "expected": {
+        "rect": [
+          62,
+          47,
+          360,
+          394
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.top-outside",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"512,128\" Anchor=\"C,T\" AnchorSide=\"O.O\" Offset=\"0,-29\"/>",
+        "parent_size": [
+          484,
+          504
+        ]
+      },
+      "expected": {
+        "rect": [
+          -14,
+          -99,
+          512,
+          128
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.bottom-outside",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"512,128\" Anchor=\"C,B\" AnchorSide=\"O.O\" Offset=\"0,-113\"/>",
+        "parent_size": [
+          484,
+          504
+        ]
+      },
+      "expected": {
+        "rect": [
+          -14,
+          391,
+          512,
+          128
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.left-top",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20,10\" Offset=\"3,4\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          3,
+          4,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.right-bottom",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20,10\" Anchor=\"R,B\" Offset=\"3,4\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          78,
+          67,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.outside-left-top",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20,10\" Anchor=\"L,T\" AnchorSide=\"O,O\" Offset=\"3,4\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          -23,
+          -14,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.outside-right-bottom",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20,10\" Anchor=\"R,B\" AnchorSide=\"O,O\" Offset=\"3,4\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          104,
+          85,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.positive-center-tie",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20,10\" Anchor=\"C,C\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          41,
+          36,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.negative-center-tie",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"104,84\" Anchor=\"C,C\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          -2,
+          -2,
+          104,
+          84
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.nested-full",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"Full,Full\"/>",
+        "parent_size": [
+          100,
+          80
+        ]
+      },
+      "expected": {
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.lowercase-values",
+      "rules": [
+        "C2-LAYOUT-02",
+        "C2-LAYOUT-03",
+        "C2-LAYOUT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR; UI-LAYOUT-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20x10\" Anchor=\"r,b\" Offset=\"3|4\"/>",
+        "parent_size": [
+          101,
+          81
+        ]
+      },
+      "expected": {
+        "rect": [
+          78,
+          67,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.api-offset-floor",
+      "rules": [
+        "C2-LAYOUT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-SETTERS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box ID=\"B\" Size=\"20,10\"/>",
+        "parent_size": [
+          100,
+          80
+        ],
+        "operations": [
+          {
+            "call": "SetOffsetVal",
+            "args": [
+              1.9,
+              -1.1
+            ],
+            "target": "B"
+          }
+        ]
+      },
+      "expected": {
+        "rect": [
+          1,
+          -2,
+          20,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.api-fractional-size",
+      "rules": [
+        "C2-LAYOUT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-SETTERS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box ID=\"B\"/>",
+        "parent_size": [
+          100,
+          80
+        ],
+        "operations": [
+          {
+            "call": "SetSizeVal",
+            "args": [
+              20.5,
+              10.25
+            ],
+            "target": "B"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          20.5,
+          10.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.percent-small-parent",
+      "rules": [
+        "C2-LAYOUT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"50%,25%\"/>",
+        "parent_size": [
+          100,
+          80
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.percent-large-parent",
+      "rules": [
+        "C2-LAYOUT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"50%,25%\"/>",
+        "parent_size": [
+          800,
+          600
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.auto-token",
+      "rules": [
+        "C2-LAYOUT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"Auto,Auto\"/>",
+        "parent_size": [
+          800,
+          600
+        ]
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LAYOUT.dot-is-delimiter",
+      "rules": [
+        "C2-LAYOUT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LAYOUT-PAIR"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Box Size=\"20.5,10.25\"/>",
+        "parent_size": [
+          100,
+          80
+        ]
+      },
+      "expected": {
+        "size": [
+          20,
+          5
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}
