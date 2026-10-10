@@ -3344,6 +3344,7 @@
           "index_bytes": 26616,
           "render_target_requested_bytes": 97536960,
           "texture_bytes": 3604640,
+          "transient_screenshot_staging_bytes": 32512320,
           "vertex_bytes": 240328
         },
         "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
@@ -3351,10 +3352,10 @@
       "captures": [
         {
           "frame": 0,
-          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-0.png",
+          "png": "client\\s1\\out\\final-scene\\small-p2\\frame-0.png",
           "png_sha256": "fa4c43d1369619e3882d7ac95c25faaa5674c03f566716591219142a18bfb218",
           "rgba_sha256": "3b5552802bd98630b713f7f05e99cbbe6bcf0c13535279155dcc8b3dfda2c577",
-          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-0.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-p2\\frame-0.audit.json",
           "audit_sha256": "4dcaa6a9e7b460c5ce48e193bfa4339af839dd58bb43400bc9ef2921624e8a82",
           "gpu_skin_check": {
             "frame": 0,
@@ -3368,10 +3369,10 @@
         },
         {
           "frame": 90,
-          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-90.png",
+          "png": "client\\s1\\out\\final-scene\\small-p2\\frame-90.png",
           "png_sha256": "c222b85f8030744ce79c462f91682b3ee2dc7a6cb6d2717a77184c389eeac9cd",
           "rgba_sha256": "796d7fff1125e693b5ab273dc3d8632f84c9e1b118740f4e427ee258ab72a252",
-          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-90.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-p2\\frame-90.audit.json",
           "audit_sha256": "e374bb0e2f2112e7a58569d80a36440cb628c5b7dc09e78ccb1b34b2edb97738",
           "gpu_skin_check": {
             "frame": 90,
@@ -3385,10 +3386,10 @@
         },
         {
           "frame": 180,
-          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-180.png",
+          "png": "client\\s1\\out\\final-scene\\small-p2\\frame-180.png",
           "png_sha256": "1092f3e845f2ce51b725687e9d670dab60afe7867b2878c0cf68c99023ab3559",
           "rgba_sha256": "5c59a6a03ea6c47201d69b870f292141d8baa7d259952c0350358849ce910573",
-          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-180.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-p2\\frame-180.audit.json",
           "audit_sha256": "5ee688cb719642f599c2350947a99fbc03dbd154c9374f81d8c20c981130acf7",
           "gpu_skin_check": {
             "frame": 180,
@@ -3401,8 +3402,8 @@
           }
         }
       ],
-      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
-      "run_sha256": "308bab94efc2feb50c60401d473c585009a9b663096e504a6bb734fa2cd516ef"
+      "executable_sha256": "abb701b6c347e9943404abcd08f7a625caadb81e0c031b0cc2dbca42c6bedb01",
+      "run_sha256": "fb347e3951653850e187c75e1740d717b394abe1d9b0d509bbda5d15009a492f"
     },
     {
       "cell": "small-1080",
@@ -3888,6 +3889,7 @@
           "index_bytes": 26616,
           "render_target_requested_bytes": 24883200,
           "texture_bytes": 3604640,
+          "transient_screenshot_staging_bytes": 8294400,
           "vertex_bytes": 240328
         },
         "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
@@ -3895,10 +3897,10 @@
       "captures": [
         {
           "frame": 0,
-          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-0.png",
+          "png": "client\\s1\\out\\final-scene\\small-1080\\frame-0.png",
           "png_sha256": "0df25683b0e3a89e4538d06e776b61cb5aeb02b38f400d5becd3cf7e05c3a846",
           "rgba_sha256": "3f2ab20574796af2eac64e5ab41b52128a56ff6f0c37eebf7420e1b7d54684b9",
-          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-0.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-1080\\frame-0.audit.json",
           "audit_sha256": "95f1dce2b3d2cb37a4e63cd74f0516a9dca24f4119858c6ed78caf4c90de7877",
           "gpu_skin_check": {
             "frame": 0,
@@ -3912,10 +3914,10 @@
         },
         {
           "frame": 90,
-          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-90.png",
+          "png": "client\\s1\\out\\final-scene\\small-1080\\frame-90.png",
           "png_sha256": "3116004c310b033e1593ab9177d20c672adb5e14eedcebb22390a9a46e8fa78f",
           "rgba_sha256": "22efddd6017e6db8fcf27f1048358bde4fb9d974d021b8568a6dbc229ca153ad",
-          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-90.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-1080\\frame-90.audit.json",
           "audit_sha256": "029e61a82f7916257effe9c6216f535960ff7c2d8cc96a55be5dc61aa5eb2ef6",
           "gpu_skin_check": {
             "frame": 90,
@@ -3929,10 +3931,10 @@
         },
         {
           "frame": 180,
-          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-180.png",
+          "png": "client\\s1\\out\\final-scene\\small-1080\\frame-180.png",
           "png_sha256": "d7cd817df34523985cddecba8e3989401bb569cf8e135e034de0913f345b69d8",
           "rgba_sha256": "9207800b1a3174e9a7f4634706934ad9f37feb370efd97a4cbc71f8dae236d4d",
-          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-180.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\small-1080\\frame-180.audit.json",
           "audit_sha256": "da8fe3b73d9605797e2b679c3fdfbf15a89e9072da5f01b66cb0a27d746bf4ad",
           "gpu_skin_check": {
             "frame": 180,
@@ -3945,8 +3947,8 @@
           }
         }
       ],
-      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
-      "run_sha256": "fd467c6a736d0a1b08ce9c4b49466454812f303def822be87e91e72922bf4352"
+      "executable_sha256": "abb701b6c347e9943404abcd08f7a625caadb81e0c031b0cc2dbca42c6bedb01",
+      "run_sha256": "ae55ee5c764c7f6d757b0a3978e8a12011479358009200744fa41c9e9abb311d"
     },
     {
       "cell": "heavy-p2",
@@ -4244,6 +4246,7 @@
           "index_bytes": 26616,
           "render_target_requested_bytes": 97536960,
           "texture_bytes": 3604640,
+          "transient_screenshot_staging_bytes": 32512320,
           "vertex_bytes": 240328
         },
         "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
@@ -4251,10 +4254,10 @@
       "captures": [
         {
           "frame": 0,
-          "png": "client\\s1\\out\\acceptance\\heavy-p2\\frame-0.png",
+          "png": "client\\s1\\out\\final-scene\\heavy-p2\\frame-0.png",
           "png_sha256": "7ffa55407d99872843a92baa03f85cd77e5221e0e31728566e18139224a441b6",
           "rgba_sha256": "dba3ec57954974149f65ed6d813aa5faa76a7c6817429d057b504b211758e688",
-          "audit": "client\\s1\\out\\acceptance\\heavy-p2\\frame-0.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\heavy-p2\\frame-0.audit.json",
           "audit_sha256": "93c58c7002153213c0fee6d609a0f25c2e1d414cf7ce91e49af18f05ee618e9a",
           "gpu_skin_check": {
             "frame": 0,
@@ -4267,8 +4270,8 @@
           }
         }
       ],
-      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
-      "run_sha256": "e98ad4eafa5a7a9df08d9e3fef5d372d5be531f8b03a30fb1dd87d613e21d3ab"
+      "executable_sha256": "abb701b6c347e9943404abcd08f7a625caadb81e0c031b0cc2dbca42c6bedb01",
+      "run_sha256": "e6a5fcbba5ef551377a1beca83c649790354b6ba11d099d010cf89141e647ad9"
     },
     {
       "cell": "heavy-1080",
@@ -4566,6 +4569,7 @@
           "index_bytes": 26616,
           "render_target_requested_bytes": 24883200,
           "texture_bytes": 3604640,
+          "transient_screenshot_staging_bytes": 8294400,
           "vertex_bytes": 240328
         },
         "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
@@ -4573,10 +4577,10 @@
       "captures": [
         {
           "frame": 0,
-          "png": "client\\s1\\out\\acceptance\\heavy-1080\\frame-0.png",
+          "png": "client\\s1\\out\\final-scene\\heavy-1080\\frame-0.png",
           "png_sha256": "1d0447e84f1623feff43dd298dcaf88c4f41057eacf4333133ea944d204981e2",
           "rgba_sha256": "d3913836db0196eaa990ca95a8fd559ad7b908d65cab8296a52bdd50afb2bf9d",
-          "audit": "client\\s1\\out\\acceptance\\heavy-1080\\frame-0.audit.json",
+          "audit": "client\\s1\\out\\final-scene\\heavy-1080\\frame-0.audit.json",
           "audit_sha256": "5a0a616e950285da32bf8a137682a2cf44ee6ce68e005e264d7e118da90cf4e4",
           "gpu_skin_check": {
             "frame": 0,
@@ -4589,8 +4593,8 @@
           }
         }
       ],
-      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
-      "run_sha256": "1647f6dae1d9ceafc4f0d75384079ee5de6190f7af6556f18d1bb791b563f4f2"
+      "executable_sha256": "abb701b6c347e9943404abcd08f7a625caadb81e0c031b0cc2dbca42c6bedb01",
+      "run_sha256": "046a58070c49e6cd158a808a69360cfd40cfdceca87763db837651f4aedbd5dd"
     }
   ],
   "visual_review": {
@@ -4603,5 +4607,153 @@
   "m2": "NOT VERIFIED - absent",
   "campaign": "NOT RUN - separate paired S1d",
   "timing_status": "NOT VALID - interference; acceptance instrumentation only",
-  "boundaries": "14a complied; no analyst artifacts, Firaxis EXE/DLL, third-party Granny code, game/engine/Computer Use, downloads, protected edits, push or merge"
+  "boundaries": "14a complied; no analyst artifacts, Firaxis EXE/DLL, third-party Granny code, game/engine/Computer Use, downloads, protected edits, push or merge",
+  "final_native_build": {
+    "started": 1791676095.9462745,
+    "completed": true,
+    "jobs": 1,
+    "commands": [
+      {
+        "name": "render",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Gy",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\render.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\render.obj"
+        ],
+        "exit": 0,
+        "seconds": 2.2556383999999525
+      },
+      {
+        "name": "link",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OPT:REF",
+          "/OPT:ICF",
+          "/INCREMENTAL:NO",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\s1.manifest",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\s1.exe",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "user32.lib",
+          "gdi32.lib",
+          "advapi32.lib",
+          "ole32.lib",
+          "d3d11.lib",
+          "dxgi.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\animation.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\data.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\geometry.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\granny.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\main.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\material.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\render.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\scene.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\self_test.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\terrain.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\reuse-common.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\build\\reuse-assets.obj"
+        ],
+        "exit": 0,
+        "seconds": 0.3160385999999562
+      }
+    ],
+    "inputs": {
+      "client\\s1\\animation.cpp": "fc05faf0d189dda416079d12fadcfdb6391b059869f8154a49143e6e4405caed",
+      "client\\s1\\data.cpp": "d6c0e9917a4acfe7b54d473811096effc410b1b68048f4eb4e405bf63bdab444",
+      "client\\s1\\geometry.cpp": "c4d45b9eb9326721a5bd60c9dee5a61abb7f884b3a54aed384592b31f906b79b",
+      "client\\s1\\granny.cpp": "ef8efebd8f8f16fe1cf2df01baf40a9c7d625050d3ca7eca826cb542c0f5d729",
+      "client\\s1\\main.cpp": "6c97a97374fe277bfdbe9a3feda4daa751a6bdbd1717011af614835a61d5e3a1",
+      "client\\s1\\material.cpp": "ab70ea50dfd6df079e48a6538c9d64d79c0f790e2248e57553e8024b1a64435a",
+      "client\\s1\\render.cpp": "82f595bad8d779ea0337e04ea533f9f736a30876027afbb71cf0d9c73f6f7763",
+      "client\\s1\\scene.cpp": "2865e175b492c7349d6b28ae658152380dfa307858c1575e8914f38c188b95e7",
+      "client\\s1\\self_test.cpp": "44a7e3fe02e1aabed1cce476c02cdd1214ee300c062c6d69e9709f7e49397e93",
+      "client\\s1\\terrain.cpp": "50ce102c64dd313ffae0a075262eb980eb1ed63e387e4dc7f9bfb8a0808c84ce",
+      "client\\src\\common.cpp": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b",
+      "client\\src\\assets.cpp": "236bc7a79b507f04250d8b7285e3164d1898cc843ac5096fb34229b5c6db9385",
+      "client\\s1\\animation.h": "b56be3198d78cc0989b3a382874019ad5936160a57e73849572e2f465439a31e",
+      "client\\s1\\data.h": "9da3ee1e5d1544dee95f592e636b20af8c2ebbec674d5e58b681d15cf123eca6",
+      "client\\s1\\models.h": "ee3679e2527d4501528122a9ee62f78d4466eb9089f71e7e3ef8dbc6e9718857",
+      "client\\s1\\render.h": "191a188d6f77be5c16da178f90f700ba148d68d902db6d6a505621078e6732ff",
+      "client\\s1\\scene.h": "50d6204da06dd60712b0445b38a4abe7a9239a8803d533f15be774234d04e01f",
+      "client\\s1\\scene_data.h": "b99f98580bdab6daafff3dd3ac07c09eebc29f64bb5e5dbf60b4161caf585f97",
+      "client\\src\\common.h": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5",
+      "client\\src\\assets.h": "46cbc408ca59248e7077070832036c7fa0b53cf03520df695e14611b741ecfae"
+    },
+    "memory_gates": [
+      {
+        "command": "render",
+        "time": 1791676096.5141428,
+        "free_commit_mb": 23638.32421875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "link",
+        "time": 1791676099.326505,
+        "free_commit_mb": 23618.37109375,
+        "wait_seconds": 0
+      }
+    ],
+    "compiler": "clang version 19.1.7\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\n",
+    "executable_sha256": "abb701b6c347e9943404abcd08f7a625caadb81e0c031b0cc2dbca42c6bedb01",
+    "executable_bytes": 1306624,
+    "configuration": {
+      "flags": [
+        "-m64",
+        "/c",
+        "/MD",
+        "/EHsc",
+        "/O2",
+        "/Gy",
+        "/Zc:wchar_t",
+        "/Zc:sizedDealloc-",
+        "/Zc:threadSafeInit-",
+        "/D_SECURE_SCL=0",
+        "/D_HAS_ITERATOR_DEBUGGING=0",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/DNOMINMAX",
+        "/DWINVER=0x0601",
+        "/D_WIN32_WINNT=0x0601",
+        "-Wno-deprecated-declarations"
+      ],
+      "libs": [
+        "msvcrt",
+        "msvcprt",
+        "kernel32",
+        "user32",
+        "gdi32",
+        "advapi32",
+        "ole32",
+        "d3d11",
+        "dxgi"
+      ],
+      "toolchain": "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain",
+      "build_script": "b30fa7a7002009039e6ae2877c50f9afd4cf5dcc8191e1071c37ae2c1bdaa5fa"
+    },
+    "elapsed_seconds": 3.7134548000003633
+  },
+  "capture_repeatability": "PASS: all eight PNGs identical before/after bounded readback cleanup and across repeated launches"
 }

@@ -234,6 +234,7 @@ Renderer::Renderer(Scene &s, unsigned w, unsigned h)
     report["resources"]["constant_bytes"] = (unsigned)(64 + sizeof(ObjectConstants) + 20 * 64);
     report["resources"]["acceptance_skin_readback_bytes"] = unit.vertexCount * captureStride * 2;
     report["resources"]["render_target_requested_bytes"] = double(w) * h * (4 * 2 + 4);
+    report["resources"]["transient_screenshot_staging_bytes"] = double(w) * h * 4;
     report["resources"]["gpu_residency"] = "NOT AVAILABLE; resource sizes are requested bytes only";
     report["states"] = J::object(); J &state = report["states"];
     state["output"] = "RGBA8_UNORM"; state["samples"] = 1; state["depth"] = "D32_FLOAT, LESS, write ALL, clear 1";
@@ -317,10 +318,10 @@ void Renderer::frame(unsigned frameNumber, const std::string &capturePath) {
     BOOL ready = FALSE;
     while (context->GetData(complete, &ready, sizeof(ready), 0) == S_FALSE) { require(seconds() - submitted < 30, "GPU completion timeout"); Sleep(0); }
     require(ready, "GPU completion query failed");
-    D3D11_QUERY_DATA_TIMESTAMP_DISJOINT timing; UINT64 begin = 0, end = 0;
-    hr(context->GetData(disjoint, &timing, sizeof(timing), 0), "GPU disjoint read");
-    hr(context->GetData(beginStamp, &begin, sizeof(begin), 0), "GPU begin read");
-    hr(context->GetData(endStamp, &end, sizeof(end), 0), "GPU end read");
+    D3D11_QUERY_DATA_TIMESTAMP_DISJOINT timing = {}; UINT64 begin = 0, end = 0;
+    require(context->GetData(disjoint, &timing, sizeof(timing), 0) == S_OK &&
+            context->GetData(beginStamp, &begin, sizeof(begin), 0) == S_OK &&
+            context->GetData(endStamp, &end, sizeof(end), 0) == S_OK, "GPU timestamps unavailable after completion");
     J row = J::object(); row["frame"] = frameNumber; row["draws"] = draws; row["triangles"] = triangles; row["vertices"] = vertices;
     row["palettes_evaluated"] = (unsigned)palettes.size(); row["palettes_uploaded"] = paletteUploads;
     row["palette_bytes"] = (unsigned)paletteBytes.size(); row["uploaded_palette_sha256"] = hash(paletteBytes);
@@ -375,10 +376,11 @@ J Renderer::verifySkin(unsigned frameNumber) {
     return out;
 }
 void Renderer::capture(const std::string &path) {
+    Resources temporary;
     D3D11_TEXTURE2D_DESC desc; back->GetDesc(&desc); desc.Usage = D3D11_USAGE_STAGING;
     desc.BindFlags = 0; desc.CPUAccessFlags = D3D11_CPU_ACCESS_READ; desc.MiscFlags = 0;
     ID3D11Texture2D *copy = NULL; hr(device->CreateTexture2D(&desc, NULL, &copy), "capture texture");
-    resources.keep(copy); context->CopyResource(copy, back); D3D11_MAPPED_SUBRESOURCE mapped;
+    temporary.keep(copy); context->CopyResource(copy, back); D3D11_MAPPED_SUBRESOURCE mapped;
     hr(context->Map(copy, 0, D3D11_MAP_READ, 0, &mapped), "capture map");
     Bytes rgba(size_t(width) * height * 4);
     for (unsigned y = 0; y < height; ++y) memcpy(&rgba[size_t(y) * width * 4], (Byte *)mapped.pData + size_t(y) * mapped.RowPitch, width * 4);
