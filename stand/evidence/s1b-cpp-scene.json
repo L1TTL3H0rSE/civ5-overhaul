@@ -1,6 +1,6 @@
 {
   "task": "S1b",
-  "status": "IN PROGRESS; steps 1-3 complete",
+  "status": "IN PROGRESS; steps 1-4 complete",
   "profile": {
     "profile": "S1-3D-v1",
     "profile_commit": "c6afea28ee8a86a26c857d3f87449d87f7fbbf91",
@@ -4603,7 +4603,1103 @@
     "scope": "P2 small 0/90/180 and heavy 0 inspected; both 1080p workloads inspected; complete patch, relief, forest groups and changing Warrior; all eight final PNG hashes repeat"
   },
   "scene_audit": "PASS",
-  "m1": "NOT RUN",
+  "m1": {
+    "build": {
+      "started": 1791675893.8561044,
+      "completed": true,
+      "commands": [
+        {
+          "name": "assets",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\assets.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\assets.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "audio_menu",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\audio_menu.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\audio_menu.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "common",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\common.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\common.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "composite",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\composite.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\composite.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "database",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\database.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\database.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "environment",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\environment.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\environment.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "loader_tests",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\loader_tests.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\loader_tests.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "locale",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\locale.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\locale.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "locale_menu",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\locale_menu.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\locale_menu.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "lua_database",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\lua_database.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\lua_database.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "lua_host",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\lua_host.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\lua_host.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "main",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\main.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\main.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "map_preview",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\map_preview.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\map_preview.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "menu",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\menu.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\menu.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "mod_enable",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\mod_enable.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\mod_enable.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "options",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\options.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\options.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "pregame",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\pregame.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\pregame.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "render",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\render.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\render.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "tooltip",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\tooltip.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\tooltip.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "ui",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\ui.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\ui.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors_c2b",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors_c2b.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2b.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors_c2c",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors_c2c.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2c.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors_c2d",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors_c2d.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2d.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors_c2e",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors_c2e.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2e.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "vectors_c2f",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+            "-m64",
+            "/c",
+            "/MD",
+            "/EHsc",
+            "/O2",
+            "/Zc:wchar_t",
+            "/Zc:sizedDealloc-",
+            "/Zc:threadSafeInit-",
+            "/D_SECURE_SCL=0",
+            "/D_HAS_ITERATOR_DEBUGGING=0",
+            "/D_CRT_SECURE_NO_WARNINGS",
+            "/DNOMINMAX",
+            "/DWINVER=0x0601",
+            "/D_WIN32_WINNT=0x0601",
+            "-Wno-deprecated-declarations",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\src\\vectors_c2f.cpp",
+            "/FoC:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2f.obj"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "link",
+          "argv": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+            "/MACHINE:x64",
+            "/SUBSYSTEM:CONSOLE",
+            "/OPT:REF",
+            "/OPT:ICF",
+            "/INCREMENTAL:NO",
+            "/NODEFAULTLIB:libcmt.lib",
+            "/NODEFAULTLIB:libcpmt.lib",
+            "/MANIFEST:EMBED",
+            "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\client.manifest",
+            "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\client.exe",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+            "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+            "msvcrt.lib",
+            "msvcprt.lib",
+            "kernel32.lib",
+            "user32.lib",
+            "gdi32.lib",
+            "advapi32.lib",
+            "ole32.lib",
+            "d3d11.lib",
+            "dxgi.lib",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\assets.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\audio_menu.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\common.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\composite.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\database.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\environment.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\loader_tests.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\locale.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\locale_menu.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\lua_database.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\lua_host.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\main.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\map_preview.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\menu.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\mod_enable.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\options.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\pregame.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\render.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\tooltip.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\ui.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2b.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2c.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2d.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2e.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\vectors_c2f.obj",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib"
+          ],
+          "exit": 0
+        }
+      ],
+      "inputs": {
+        "src\\assets.cpp": "236bc7a79b507f04250d8b7285e3164d1898cc843ac5096fb34229b5c6db9385",
+        "src\\audio_menu.cpp": "ab8588e5fc0a5a1cb805a035da9f5ea5e023fdeaae3450fad08142237b545ae2",
+        "src\\common.cpp": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b",
+        "src\\composite.cpp": "fe58d3aefaf7f1cfa5b0ac8500792e3b69e295ba8998ca6072637f6ae2cd7f91",
+        "src\\database.cpp": "00d1599144577bfccfe717c7469492806286962ab43975d0311954f9f11e168b",
+        "src\\environment.cpp": "e58198e4399a66b115ac52044097cbeb14d9e3b9c5230584b17e558db66cd5a3",
+        "src\\loader_tests.cpp": "b69ce166de8772f20879322d96372c4bbb4124a4571a5ad40c94722adb826e05",
+        "src\\locale.cpp": "0fca3bc748ffbabc8ae817aff2711868e523d2d25fdb88e8e8b5e03332c8f460",
+        "src\\locale_menu.cpp": "9124b12052e5746608bdd2fa78f8e3b887ce710a41f9cbc190d6e0d68d02850a",
+        "src\\lua_database.cpp": "56ed4fa4c85c909ee962a579cf9ca836df55fd7f052a0c3dfdf591f901a612fd",
+        "src\\lua_host.cpp": "a7bcf1fdead0525d3436b1bf100fe034398c8d70cd9dded3c923ffe9ad0b46d4",
+        "src\\main.cpp": "8aa8eda6b67d0e8cd27677f3f51b0b6f0cb7da4e67b31dfccfe7287dc7b36f6b",
+        "src\\map_preview.cpp": "3a1715bd437076e0e5c833517b6ae8bb1a1ba568e90db055f305777fb1e76180",
+        "src\\menu.cpp": "9c2446b6fcc78e6506a5c25c4e6e899a27eaf0c95e6cc5880398a70e121a677f",
+        "src\\mod_enable.cpp": "11531dc7a985decc8e56a024235efc93b20ee775998af9de9c45e709249d0ec1",
+        "src\\options.cpp": "6a99a536b80456ca548585a150833739490300c10751e8da098b7aecd08e1842",
+        "src\\pregame.cpp": "e0c21baa3872375c920cd028efd9df16b5518ea5050c023505bebca770870b5b",
+        "src\\render.cpp": "5119d170aa0e327802ecdf4bd1a432ecf6ddb08a7eb01d30f3bcf15ce947c02b",
+        "src\\tooltip.cpp": "1c934a02b521f3dcc068b8be9bf1a44ddf4d990724f1ff2b27639986c22f4fca",
+        "src\\ui.cpp": "70e0976c4673d4f578f62a8a38129435c8b53ae43696e1430713eb10e143bc46",
+        "src\\vectors.cpp": "2eb256fccc7b931eab9740d907bb2613beabbb432a210c3bc2c8dab60b67dcfb",
+        "src\\vectors_c2b.cpp": "c52bef983848905b0050d1437a7c14b13baa541b7d3a39dc89bbab4fe5d4243d",
+        "src\\vectors_c2c.cpp": "db001fe8acf578a04232d55c39bc5cbfc4d66ed5b7e13473e119e50d3f569397",
+        "src\\vectors_c2d.cpp": "41ece5c1d7cea4368e2ea9983b4e30f7081418ac01872851db2666e6a3a8269e",
+        "src\\vectors_c2e.cpp": "699b844d0626bc499e48df44f54e729f25cd8eb1806e2014ac44c1e56dbfaa58",
+        "src\\vectors_c2f.cpp": "386e042df0168eb882a5332fdeecb2d3445a065ec34a4ded613b53f7efc81dac",
+        "r1_lua.dll": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+        "src\\assets.h": "46cbc408ca59248e7077070832036c7fa0b53cf03520df695e14611b741ecfae",
+        "src\\common.h": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5",
+        "src\\database.h": "4fa60e743619c222b3b4d575e733f88f0e7dd518fd33be6e7a9c965f5a929a05",
+        "src\\lua_host.h": "a29bea344220b6d491c3a11f339d9978f541e6e837b35b84599783862993a94f",
+        "src\\render.h": "e6317539d06f8338531ece04e11fb7e2f1ef21d01ba5b6ffee122fe32091b857",
+        "src\\tests.h": "c2c168587f889dd22f42581754a9ba88e7cfebaf5e1b63f0c099fa3868b20114",
+        "src\\ui.h": "3023dc5fbf208cde593c6e68ee6cd50d3b1180c88d0bde14da1c3fb787d44075",
+        "src\\vector_probe.h": "ec5bba35e155a62342510dd90d2a04effaf7acea1243d2bbf7a1351be3e6a0d1"
+      },
+      "memory_gates": [
+        {
+          "command": "assets",
+          "time": 1791675894.412004,
+          "free_commit_mb": 23841.9296875,
+          "wait_seconds": 0
+        },
+        {
+          "command": "audio_menu",
+          "time": 1791675897.1970875,
+          "free_commit_mb": 23674.37890625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "common",
+          "time": 1791675898.9323845,
+          "free_commit_mb": 23681.890625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "composite",
+          "time": 1791675900.9512947,
+          "free_commit_mb": 23482.828125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "database",
+          "time": 1791675902.9083881,
+          "free_commit_mb": 23433.546875,
+          "wait_seconds": 0
+        },
+        {
+          "command": "environment",
+          "time": 1791675904.6411464,
+          "free_commit_mb": 23364.3515625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "loader_tests",
+          "time": 1791675906.7649071,
+          "free_commit_mb": 23208.98046875,
+          "wait_seconds": 0
+        },
+        {
+          "command": "locale",
+          "time": 1791675909.5371282,
+          "free_commit_mb": 23276.25,
+          "wait_seconds": 0
+        },
+        {
+          "command": "locale_menu",
+          "time": 1791675911.5605254,
+          "free_commit_mb": 23364.4921875,
+          "wait_seconds": 0
+        },
+        {
+          "command": "lua_database",
+          "time": 1791675913.4919398,
+          "free_commit_mb": 23397.359375,
+          "wait_seconds": 0
+        },
+        {
+          "command": "lua_host",
+          "time": 1791675915.359066,
+          "free_commit_mb": 23511.5546875,
+          "wait_seconds": 0
+        },
+        {
+          "command": "main",
+          "time": 1791675918.643334,
+          "free_commit_mb": 23038.86328125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "map_preview",
+          "time": 1791675920.862312,
+          "free_commit_mb": 22915.16015625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "menu",
+          "time": 1791675922.9969652,
+          "free_commit_mb": 23411.64453125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "mod_enable",
+          "time": 1791675924.9299269,
+          "free_commit_mb": 23423.4375,
+          "wait_seconds": 0
+        },
+        {
+          "command": "options",
+          "time": 1791675927.417824,
+          "free_commit_mb": 23246.515625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "pregame",
+          "time": 1791675929.2442172,
+          "free_commit_mb": 23045.4375,
+          "wait_seconds": 0
+        },
+        {
+          "command": "render",
+          "time": 1791675931.5597203,
+          "free_commit_mb": 22661.28125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "tooltip",
+          "time": 1791675933.5806153,
+          "free_commit_mb": 22438.5078125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "ui",
+          "time": 1791675935.5493686,
+          "free_commit_mb": 22355.30078125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors",
+          "time": 1791675938.9897437,
+          "free_commit_mb": 22430.0859375,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors_c2b",
+          "time": 1791675941.9082117,
+          "free_commit_mb": 23216.265625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors_c2c",
+          "time": 1791675945.444441,
+          "free_commit_mb": 23208.140625,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors_c2d",
+          "time": 1791675948.4843805,
+          "free_commit_mb": 23086.51953125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors_c2e",
+          "time": 1791675951.2947152,
+          "free_commit_mb": 23090.77734375,
+          "wait_seconds": 0
+        },
+        {
+          "command": "vectors_c2f",
+          "time": 1791675953.5352008,
+          "free_commit_mb": 23104.92578125,
+          "wait_seconds": 0
+        },
+        {
+          "command": "link",
+          "time": 1791675955.869735,
+          "free_commit_mb": 23061.6875,
+          "wait_seconds": 0
+        }
+      ],
+      "executable_sha256": "3d7d81f24fef6faf0c101a2b8e5b7c5b40e6812c9b588533843c1b638560d796",
+      "elapsed_seconds": 62.45177698135376
+    },
+    "profile_sha256": "a3238ba1d8a496ea152b7ee73541621915d263e21237adaf9b5b7cddd61a45fb",
+    "commands": [
+      {
+        "name": "vectors",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "client/tools/run_vectors.py"
+        ],
+        "exit": 1,
+        "seconds": 3.2277071475982666
+      },
+      {
+        "name": "vectors-retained",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "client/tools/run_vectors.py"
+        ],
+        "exit": 0,
+        "log_sha256": "2cff76ac8311e0dce680a4eaeb42872b2acdeb44d7fdf535d0ce2a725a3e4922"
+      },
+      {
+        "name": "self-test",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\client.exe",
+          "--self-test",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\c3c-profile.json"
+        ],
+        "exit": 0,
+        "seconds": 0.15557384490966797
+      },
+      {
+        "name": "capture",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\client.exe",
+          "--install",
+          "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\m1-regression\\menu.png"
+        ],
+        "exit": 2,
+        "seconds": 13.550190687179565
+      }
+    ],
+    "vectors": {
+      "PASS": 707,
+      "FAIL": 0,
+      "total": 707,
+      "families": {
+        "C2-AUDIO-menu": {
+          "PASS": 9,
+          "FAIL": 0
+        },
+        "C2-DB": {
+          "PASS": 19,
+          "FAIL": 0
+        },
+        "C2-DEFAULTS": {
+          "PASS": 14,
+          "FAIL": 0
+        },
+        "C2-EDIT": {
+          "PASS": 23,
+          "FAIL": 0
+        },
+        "C2-ENV": {
+          "PASS": 34,
+          "FAIL": 0
+        },
+        "C2-EVENT": {
+          "PASS": 14,
+          "FAIL": 0
+        },
+        "C2-GAME-menu": {
+          "PASS": 32,
+          "FAIL": 0
+        },
+        "C2-GAMECORE-exposure": {
+          "PASS": 12,
+          "FAIL": 0
+        },
+        "C2-INPUT": {
+          "PASS": 10,
+          "FAIL": 0
+        },
+        "C2-INSTANCE": {
+          "PASS": 24,
+          "FAIL": 0
+        },
+        "C2-LAYOUT": {
+          "PASS": 91,
+          "FAIL": 0
+        },
+        "C2-LIFETIME": {
+          "PASS": 6,
+          "FAIL": 0
+        },
+        "C2-LOAD": {
+          "PASS": 44,
+          "FAIL": 0
+        },
+        "C2-LOCALE": {
+          "PASS": 50,
+          "FAIL": 0
+        },
+        "C2-MOD-menu": {
+          "PASS": 28,
+          "FAIL": 0
+        },
+        "C2-NET-menu": {
+          "PASS": 7,
+          "FAIL": 0
+        },
+        "C2-OPTIONS-menu": {
+          "PASS": 17,
+          "FAIL": 0
+        },
+        "C2-POPUP": {
+          "PASS": 12,
+          "FAIL": 0
+        },
+        "C2-PREGAME-menu": {
+          "PASS": 18,
+          "FAIL": 0
+        },
+        "C2-SCALE": {
+          "PASS": 38,
+          "FAIL": 0
+        },
+        "C2-SCROLL": {
+          "PASS": 15,
+          "FAIL": 0
+        },
+        "C2-STACK": {
+          "PASS": 14,
+          "FAIL": 0
+        },
+        "C2-STYLE": {
+          "PASS": 27,
+          "FAIL": 0
+        },
+        "C2-TEXT": {
+          "PASS": 84,
+          "FAIL": 0
+        },
+        "C2-TEXTURE": {
+          "PASS": 43,
+          "FAIL": 0
+        },
+        "C2-TIME": {
+          "PASS": 6,
+          "FAIL": 0
+        },
+        "C2-TOOLTIP": {
+          "PASS": 16,
+          "FAIL": 0
+        }
+      },
+      "summary_sha256": "f0ede504e5315c7e65ebd75dde6fa7c303c57d13c30ea4e7df935ce5cf5097d5"
+    },
+    "retained_vector_snapshots": [
+      {
+        "name": "Civ5CoreDatabase-8ccd10bbd095.db",
+        "sha256": "8ccd10bbd095806692079e00c4ef60f67b4afe30ce3abdbba53f5ed9c3620117"
+      },
+      {
+        "name": "Civ5DebugDatabase-d8a50c5a386b.db",
+        "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd"
+      },
+      {
+        "name": "Civ5UserHistoryDatabase-d9391c435f12.db",
+        "sha256": "d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f"
+      }
+    ],
+    "status": "PASS",
+    "frames": [
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\m1-regression\\menu.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 59850190145,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\m1-regression\\menu-2.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 59863512487,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-s1b\\client\\s1\\out\\m1-regression\\menu-3.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 59873890407,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      }
+    ],
+    "executable_sha256": "3d7d81f24fef6faf0c101a2b8e5b7c5b40e6812c9b588533843c1b638560d796",
+    "m2": "NOT VERIFIED - absent",
+    "normal_source_unchanged": true,
+    "capture_diagnostics": "Exit 2 retains inherited menu text/EULA diagnostics; no diagnostic-free acceptance claimed",
+    "baseline": "launch C3g: 707/707; unchanged source/spec; three exact frame hashes"
+  },
   "m2": "NOT VERIFIED - absent",
   "campaign": "NOT RUN - separate paired S1d",
   "timing_status": "NOT VALID - interference; acceptance instrumentation only",
@@ -4755,5 +5851,6 @@
     },
     "elapsed_seconds": 3.7134548000003633
   },
-  "capture_repeatability": "PASS: all eight PNGs identical before/after bounded readback cleanup and across repeated launches"
+  "capture_repeatability": "PASS: all eight PNGs identical before/after bounded readback cleanup and across repeated launches",
+  "m1_report_sha256": "539386a67faed48b27db1b4220914a49ef5fad95bc734d1f0649b71a3eaeb6a7"
 }
