@@ -1,5 +1,14 @@
 #include "tests.h"
 using namespace c3;
+static Vec physicalSize(const std::string &value) {
+    unsigned w = 0, h = 0;
+    char extra;
+    require(value.size() <= 11 && value.find_first_not_of("0123456789x") == std::string::npos &&
+            sscanf(value.c_str(), "%ux%u%c", &w, &h, &extra) == 2 &&
+            w > 0 && h > 0 && w <= 16384 && h <= 16384,
+            "--physical requires WxH integers in 1..16384 (for example 3834x2120)");
+    return Vec(w, h);
+}
 int main(int argc, char **argv) {
     try {
         std::map<std::string, std::string> args;
@@ -8,11 +17,21 @@ int main(int argc, char **argv) {
             require(k.substr(0, 2) == "--", "expected option");
             args[k] = (i + 1 < argc && std::string(argv[i + 1]).substr(0, 2) != "--") ? argv[++i] : "1";
         }
+        Vec physical = physicalSize(args.count("--physical") ? args["--physical"] : "3840x2160");
         J profile = args.count("--profile") ? jsonFile(args["--profile"]) : J();
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
             Vfs v("", "", "client/spec");
+            require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
+            const char *badSizes[] = {"1", "0x2", "-1x2", "2x0", "2x3tail", "2x3x4", "16385x2", "4294967297x1"};
+            for (unsigned i = 0; i < sizeof(badSizes) / sizeof(*badSizes); ++i) {
+                bool rejected = false;
+                try { physicalSize(badSizes[i]); } catch (...) { rejected = true; }
+                require(rejected, "invalid physical size rejected");
+            }
+            UI odd(v, 3839, 2159, 2, false);
+            require(odd.screen.json().dump() == "[1920,1080]" && odd.scale == 2, "C2-SCALE odd size ceiling");
             UI ui(v, 3840, 2160, 2, false);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
             Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
@@ -62,13 +81,13 @@ int main(int argc, char **argv) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             require(profile.type == J::Object, "M1 requires explicit --profile (client/tools/m1_profile.py)");
-            UI ui(v);
+            UI ui(v, physical.x, physical.y);
             ui.loadContext("FrontEnd", NULL);
             LuaHost lua(ui);
             ui.initialize(ui.root);
             lua.pump();
             ui.layout(ui.root);
-            Renderer render(3840, 2160, 2, true);
+            Renderer render((unsigned)physical.x, (unsigned)physical.y, 2, true);
             bool capture = args.count("--screenshot") != 0;
             bool running = true;
             LARGE_INTEGER frequency, previous;
@@ -89,7 +108,7 @@ int main(int argc, char **argv) {
                             Vec point =
                                 mousePoint(Vec((short)LOWORD(msg.lParam), (short)HIWORD(msg.lParam)), 2);
                             Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-                            ui.mouse(receiver, msg.message, point, Rect(0, 0, 1920, 1080));
+                            ui.mouse(receiver, msg.message, point, Rect(0, 0, ui.screen.x, ui.screen.y));
                         } else if (msg.message == WM_KEYDOWN || msg.message == WM_KEYUP)
                             ui.input(ui.popups.empty() ? ui.root : ui.popups[0].first, msg.message,
                                      (int)msg.wParam, (int)msg.lParam);
@@ -104,7 +123,7 @@ int main(int argc, char **argv) {
                 ui.tick(ui.root, double(now.QuadPart - previous.QuadPart) / frequency.QuadPart);
                 previous = now;
                 render.begin();
-                ui.draw(render, ui.root, Rect(0, 0, 1920, 1080));
+                ui.draw(render, ui.root, Rect(0, 0, ui.screen.x, ui.screen.y));
                 // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
                 if (capture)
                     render.screenshot(args["--screenshot"]);
@@ -156,7 +175,7 @@ int main(int argc, char **argv) {
         }
         if (args.count("--xml-tree") || args.count("--lua-init")) {
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
-            UI ui(v);
+            UI ui(v, physical.x, physical.y);
             ui.loadContext("FrontEnd", NULL);
             ui.layout(ui.root);
             if (args.count("--lua-init")) {
@@ -173,9 +192,9 @@ int main(int argc, char **argv) {
             printf("XML tree built; %u issues\n", (unsigned)ui.missing.a.size());
             return 0;
         }
-        Renderer render(3840, 2160, 2, args.count("--visible") != 0);
+        Renderer render((unsigned)physical.x, (unsigned)physical.y, 2, args.count("--visible") != 0);
         render.begin();
-        render.box(Rect(20, 20, 120, 80), Color(0.2, 0.4, 0.6), Rect(0, 0, 1920, 1080));
+        render.box(Rect(20, 20, 120, 80), Color(0.2, 0.4, 0.6), Rect(0, 0, ceil(physical.x / 2), ceil(physical.y / 2)));
         if (args.count("--screenshot"))
             render.screenshot(args["--screenshot"]);
         render.present();
