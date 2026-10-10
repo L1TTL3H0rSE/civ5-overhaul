@@ -49,8 +49,8 @@ def main():
     write(directory / 'm1.json', m1)
     if args.no_core:
         return
-    core_out = directory / 'core'
-    core_out.mkdir()
+    core_out = OUT / 'core/runs' / args.step
+    core_out.mkdir(parents=True)
     profile = json.loads((OUT / 'm2-profile.json').read_text())
     before = identity(Path(profile['core']['save']['path']))
     for name in ('m2-profile.json', 'm2-source-freeze.json', 'm2-deployment.json'):
@@ -66,6 +66,7 @@ def main():
     finally:
         after = identity(Path(before['path']))
         write(directory / 'save-identity.json', dict(before=before, after=after, unchanged=before == after))
+        write(directory / 'core-artifacts.json', [identity(p) for p in core_out.iterdir() if p.is_file()])
         for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png'):
             for path in OUT.glob(pattern):
                 if path.stat().st_mtime >= core_started:

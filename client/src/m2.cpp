@@ -62,6 +62,16 @@ class Core {
             require(digest == file["sha256"].str(), "M2 DATA identity changed: " + std::string(data[i]));
             report["data_before"][data[i]] = digest;
         }
+        std::string database = output + "/modded.db", localization = output + "/localization.db";
+        const std::string working[] = {database, localization};
+        report["working_data"] = J::object();
+        for (int i = 0; i < 2; ++i) {
+            require(CopyFileW(wide(config[data[i]]["path"].str()).c_str(), wide(working[i]).c_str(), TRUE) != 0,
+                    "M2 core needs fresh writable DATA copies: " + working[i]);
+            require(hash(readFile(working[i])) == report["data_before"][data[i]].str(), "M2 DATA copy mismatch");
+            report["working_data"][data[i]]["path"] = working[i];
+            report["working_data"][data[i]]["before"] = report["data_before"][data[i]];
+        }
         char loadedLua[MAX_PATH] = {0};
         require(GetModuleFileNameA(GetModuleHandleA("r1_lua.dll"), loadedLua, MAX_PATH) != 0, "client Lua module absent");
         report["lua_module"] = loadedLua;
@@ -91,8 +101,7 @@ class Core {
         memoryGate("M2 core open");
         report["memory_before_open"] = processMemory();
         double start = seconds();
-        handle = open(bundle.c_str(), config["database"]["path"].str().c_str(),
-                      config["localization"]["path"].str().c_str(), &options);
+        handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
         if (!handle) throw std::runtime_error(error());
         report["open_seconds"] = seconds() - start;
         memoryGate("M2 core save load");
@@ -106,7 +115,11 @@ class Core {
         report["load_success"] = true;
         report["save_after"] = hash(readFile(save));
         report["data_after"] = J::object();
-        for (int i = 0; i < 3; ++i) report["data_after"][data[i]] = hash(readFile(config[data[i]]["path"].str()));
+        for (int i = 0; i < 3; ++i) {
+            report["data_after"][data[i]] = hash(readFile(config[data[i]]["path"].str()));
+            require(report["data_after"][data[i]].str() == report["data_before"][data[i]].str(), "core modified frozen DATA input");
+            if (i < 2) report["working_data"][data[i]]["after"] = hash(readFile(working[i]));
+        }
         require(report["save_before"].str() == report["save_after"].str(), "core modified input save copy");
         report["loaded_modules"] = J::array();
         const char *modules[] = {"civ5core64.dll", "CvGameCore_Expansion2.dll", "r1_lua.dll", "r1_sqlite.dll", "zlib1.dll", "msvcr90.dll", "msvcp90.dll"};
