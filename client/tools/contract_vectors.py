@@ -1,4 +1,4 @@
-"""Validate C2 vector documents, not UI behavior. Stdlib only; no game access.
+"""Validate C2/C4 vector documents, not UI behavior. Stdlib only; no game access.
 
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
@@ -15,10 +15,12 @@ FAMILIES = {"C2-" + x for x in (
     "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME",
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
+FAMILIES |= {"C4-" + x for x in ("LOAD", "EVENT", "STATE", "MINIMAP", "PROGRESS", "CORE", "TEXTBUTTON")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
-RULE_ROW = r"^\| (C2-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
+COMPUTATION |= {"C4-PROGRESS", "C4-TEXTBUTTON"}
+RULE_ROW = r"^\| (C[24]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -85,7 +87,7 @@ def validate_document(doc, known_rules, known_assets):
             require("confidence" not in vector, ident + ": confidence only applies to BINARY")
         strings(vector["evidence"], ident + " evidence")
         strings(vector["assets"], ident + " assets")
-        require(set(vector["assets"]) <= known_assets, ident + ": asset outside M1 candidates")
+        require(set(vector["assets"]) <= known_assets, ident + ": asset outside family profile candidates")
         inp = vector["input"]
         require(isinstance(inp, dict), ident + ": input must be an object")
         viewport = inp.get("viewport")
@@ -198,17 +200,19 @@ def main():
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     rules = {}
-    for path in (spec / "contracts").glob("C2-*.md"):
+    for path in (spec / "contracts").glob("C[24]-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
     manifest = json.loads((spec / "m1-main-menu-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
-    paths = sorted((spec / "contract-vectors").glob("C2-*.json"))
+    m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    m2_assets = {row["path"] for row in m2_manifest["files"]}
+    paths = sorted((spec / "contract-vectors").glob("C[24]-*.json"))
     require({p.stem for p in paths} == FAMILIES, "missing/unexpected family file")
     total = 0
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-        count = validate_document(doc, rules, assets)
+        count = validate_document(doc, rules, m2_assets if path.stem.startswith("C4-") else assets)
         require(doc["family"] == path.stem, "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")

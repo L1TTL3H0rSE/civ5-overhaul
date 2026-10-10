@@ -1,0 +1,33 @@
+{
+  "schema": "C4-M2-regions-1",
+  "status": "MEMBERSHIP_DECLARED; PHYSICAL_GEOMETRY_AWAITS_NATIVE_STATE",
+  "profile": {"viewport": [3834,2120], "logical_viewport": [1917,1060], "scale": 2, "dpi": 144, "language": "en_US"},
+  "declarations": "m2-hud-controls.json",
+  "selectors_are": "Source/context/control identities; not screen-coordinate guesses or literal LookUpControl paths",
+  "regions": [
+    {"id":"HUD-TOP", "context":"InGame TopPanel", "members":"All actually visible screen-hud drawing controls and their declared instances, including clock, labels, progress bars, adornments and shadows"},
+    {"id":"HUD-NOTIFICATIONS", "context":"InGame WorldView ActionInfoPanel NotificationPanel", "members":"Notification stacks, civ ribbon and any baseline-visible alerts/chat treatments; instances keyed by native notification/player identity"},
+    {"id":"HUD-ENDTURN", "context":"InGame WorldView ActionInfoPanel", "members":"EndTurnButton subtree and its active treatment; NotificationPanel belongs to HUD-NOTIFICATIONS"},
+    {"id":"HUD-UNIT", "context":"InGame WorldView UnitPanel", "members":"City/unit ribbons and all other baseline-visible screen-hud draw controls; selected-unit Panel and Actions must have the captured no-selection visibility"},
+    {"id":"HUD-INFO", "context":"InGame WorldView InfoCorner", "members":"Pulldown/selector and baseline-visible child panel controls; each visible child is included, never dropped after diff"},
+    {"id":"HUD-TECH", "context":"InGame WorldView InfoCorner TechPanel", "members":"Entire drawing subtree if captured state shows it; hidden baseline requires exact hidden-state agreement"},
+    {"id":"HUD-DIPLO", "context":"InGame WorldView DiploCorner", "members":"Baseline-visible screen controls, buttons, labels and adornments"},
+    {"id":"HUD-MINIMAP-FRAME", "context":"InGame WorldView MiniMapPanel", "members":"Drawing controls around Minimap, including frame, trim and baseline-visible buttons/options", "excluded_draw_control":"Minimap texture content only; exclusion follows draw ownership, not a rectangular cut through overlapping frame pixels"},
+    {"id":"HUD-IGE-BUTTON", "context":"IGE_Loader Window", "members":"MainButton and its drawing adornments if visible under captured IGE options; Container/editor remains hidden"},
+    {"id":"HUD-TRANSIENT-GUARD", "context":"NewTurn, TurnProcessing, MPTurnPanel, EnemyUnitPanel and all popup/modal contexts", "members":"State assertions for expected settled visibility. Unexpected visible controls fail the state gate; a deliberately present transient needs a newly declared baseline before image comparison"}
+  ],
+  "geometry_rules": [
+    "Resolve expected source winners, state, visibility and instance keys first; unknown membership means NOT READY.",
+    "For every included draw command take its complete raster support after C2 layout, text, scale, animation and clipping. Include shadows and outside-anchor adornments.",
+    "Do not turn transparent Full containers, input catchers or WorldView into full-screen regions.",
+    "Regions may overlap. Compare their union once and also report each region independently.",
+    "Export both logical and physical geometry and the control/instance provenance before reference/test diff; seal the geometry JSON with SHA256.",
+    "Fix expected geometry from the declared control tree and native state, not the tested renderer's missing controls.",
+    "If world content and frame share screen coordinates, compare the frame's composited pixels using the independent world plate/layer gate; do not remove frame support.",
+    "Derive glyph AA rims from glyph geometry before diff, never from measured error."
+  ],
+  "outside_scope": ["3D world draws", "minimap terrain/overlay image", "city banners", "unit flags", "resource/yield world icons", "plot/path tooltips", "WorldAnchor descendants", "world-anchored popups"],
+  "scope_exclusion_is_not": "Permission to skip the corresponding context Lua, event subscriptions, core reads or provider diagnostics",
+  "tolerances": {"geometry":"exact", "nontext_and_glyph_interior_max_channel_error":2, "glyph_edge_rim_physical_pixels":1, "glyph_edge_max_channel_error":16, "glyph_edge_per_label_rmse_max":4, "channel_scale":255},
+  "blocked_inputs": ["MEASURE-C4A-FRAME", "MEASURE-C4A-REGIONS", "MEASURE-C4A-COMPOSITE", "MEASURE-C4A-TIME"]
+}

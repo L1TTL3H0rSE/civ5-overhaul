@@ -1,0 +1,72 @@
+{
+  "schema": "C4-M2-evidence-inputs-1",
+  "provenance": "DATA",
+  "base_commit": "51eda9f8abe0a4571da5c4890596b8d4ce416cd5",
+  "files": [
+    {
+      "path": "repo/civ5-plan.md",
+      "bytes": 301746,
+      "sha256": "764d1a9fe96592950bf3f732591eeb5a409a1a8ece3c435c59f23da971fed4a0"
+    },
+    {
+      "path": "repo/HANDOFF.md",
+      "bytes": 77593,
+      "sha256": "47457a5a439b263422eaa862ebdd0fd687075608ca6c2fa77e449663ae32509d"
+    },
+    {
+      "path": "repo/client/spec/ui-api-catalog.md",
+      "bytes": 5259,
+      "sha256": "ffc8e7eb2b38f9628269eed3f3865d9cd375a1a3ea734ac09785188bd9723b23"
+    },
+    {
+      "path": "repo/client/spec/ui-asset-closure.md",
+      "bytes": 2395,
+      "sha256": "a877f4354216bfe0dcfefa7d4f341a8ec0c30469eef83d96732dd04dd2ea6a3d"
+    },
+    {
+      "path": "repo/client/spec/m1-main-menu-contract.md",
+      "bytes": 66950,
+      "sha256": "afd98ae46fc96227e235e5628dff026e3f3e8c64c2a35e79cd57869e35f0f71e"
+    },
+    {
+      "path": "repo/client/spec/contracts/README.md",
+      "bytes": 18629,
+      "sha256": "9e2b7f7ced54bcc9b4962fbe150a74eaed680764d517e0a0a5982d30f90b5fd6"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-client-session.json",
+      "bytes": 107044,
+      "sha256": "052ac99cc1f486dee7b7aaf28041d91628f259cde1488b0b4279787b03a4c1a0"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-entries-cpp.json",
+      "bytes": 246945,
+      "sha256": "04accb052087a9d095e4ab0edec84ce64a32a2de8ce23e414dc43f337fedab0d"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-entries-cpp_helper.json",
+      "bytes": 92862,
+      "sha256": "c4e5d062cb114b6fff9b3ae7ef241c02802898859ef21bcbe447c249ab308128"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-entries-export.json",
+      "bytes": 590,
+      "sha256": "c768f1c910d3aa9a51319e0dd8ca59821819972dfb87850b81b81d5b47caf15e"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-entries-lua.json",
+      "bytes": 618418,
+      "sha256": "2ab3b33bc6b9f3f9fd80344e1a8242da47c36b73ed180a570ccc177a353d74da"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-memory.json",
+      "bytes": 309342,
+      "sha256": "f87656100e09dc8cd3376f391aa4f0f6a22d29fa9a8389187e0886411d496b24"
+    },
+    {
+      "path": "repo/stand/evidence/cl1-surface.json",
+      "bytes": 344521,
+      "sha256": "63ca25ffd52d03559c4008bf297b724d398bce8115ef31067b7eadb029040444"
+    }
+  ]
+}

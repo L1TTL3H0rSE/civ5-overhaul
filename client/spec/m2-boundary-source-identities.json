@@ -1,0 +1,59 @@
+{
+  "schema": "C4-M2-boundary-sources-1",
+  "sources": [
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/ICvDLLUserInterface.h",
+      "bytes": 21501,
+      "sha256": "408deadf65c2dcc93b01b6b8f2f3cbf295d2145da46aaf9269c641a611856c58",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllContext.cpp",
+      "bytes": 46700,
+      "sha256": "9e2b21b41b6d5f1091662727ddb566f4e428f25c59d20988152df7a2ba3597a1",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllGame.cpp",
+      "bytes": 24986,
+      "sha256": "3f50d4d19c1bd636d0ba314f11d2d94078aa8bb81f48ed859f1c08e12cfbb0ee",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllPlayer.cpp",
+      "bytes": 16422,
+      "sha256": "fd741783265955cad535ab9d0afe2e806b0df15f06b99a447d793e5200780e04",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllUnit.cpp",
+      "bytes": 11694,
+      "sha256": "070f61b910eae7958b56e43cbb676bea4c14325c8a12ece2de1159fba26e9d4a",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllScriptSystemUtility.cpp",
+      "bytes": 11379,
+      "sha256": "bd8340f0923393f8967ef33e28c62eab1a3b1a68c9c3feb27132fbcdeae5e003",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvNotifications.cpp",
+      "bytes": 66173,
+      "sha256": "4a0d13c2a1ec523115864a58a33e4970da137ccb61b168608fd60677e6dc13aa",
+      "provenance": "CORPUS"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp",
+      "bytes": 15867,
+      "sha256": "a5f07adf4937f0638090d765b61982eafc587bcb366558d2e9b2c2bb6079258f",
+      "provenance": "CORPUS"
+    }
+  ]
+}

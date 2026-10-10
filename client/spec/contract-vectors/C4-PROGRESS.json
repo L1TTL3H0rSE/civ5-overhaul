@@ -1,0 +1,741 @@
+{
+  "schema": 1,
+  "family": "C4-PROGRESS",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-PROGRESS.bar-up-4x30-0",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "percent": 0
+      },
+      "expected": {
+        "filled_extent": 0,
+        "remaining_extent": 30
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-up-4x30-1",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "percent": 1
+      },
+      "expected": {
+        "filled_extent": 30,
+        "remaining_extent": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-up-4x30-0.25",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "percent": 0.25
+      },
+      "expected": {
+        "filled_extent": 7,
+        "remaining_extent": 23
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-up-4x30-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 15,
+        "remaining_extent": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-up-4x5-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Up",
+        "size": [
+          4,
+          5
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 2,
+        "remaining_extent": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-down-4x5-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Down",
+        "size": [
+          4,
+          5
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 3,
+        "remaining_extent": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-left-5x4-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "direction": "Left",
+        "size": [
+          5,
+          4
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 2,
+        "remaining_extent": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.texturebar-up-4x5-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-TEXTUREBAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "direction": "Up",
+        "size": [
+          4,
+          5
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 3,
+        "remaining_extent": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.texturebar-down-4x5-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-TEXTUREBAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "direction": "Down",
+        "size": [
+          4,
+          5
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 3,
+        "remaining_extent": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.texturebar-left-5x4-0.5",
+      "rules": [
+        "C4-PROGRESS-03",
+        "C4-PROGRESS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-TEXTUREBAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "direction": "Left",
+        "size": [
+          5,
+          4
+        ],
+        "percent": 0.5
+      },
+      "expected": {
+        "filled_extent": 3,
+        "remaining_extent": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-clamp-below",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "percent": -0.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.bar-clamp-above",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "percent": 1.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.texturebar-clamp-below",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-TEXTUREBAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "percent": -0.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.texturebar-clamp-above",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-TEXTUREBAR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "percent": 1.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-clamp-below",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "percent": -0.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-clamp-above",
+      "rules": [
+        "C4-PROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "percent": 1.25
+      },
+      "expected": {
+        "stored_or_effective_percent": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-pair-independent",
+      "rules": [
+        "C4-PROGRESS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "operations": [
+          {
+            "call": "SetPercents",
+            "args": [
+              0.75,
+              0.25
+            ],
+            "target": "meter"
+          }
+        ]
+      },
+      "expected": {
+        "percents": [
+          0.75,
+          0.25
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-pair-bounds",
+      "rules": [
+        "C4-PROGRESS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "operations": [
+          {
+            "call": "SetPercents",
+            "args": [
+              -0.25,
+              1.25
+            ],
+            "target": "meter"
+          }
+        ]
+      },
+      "expected": {
+        "percents": [
+          0,
+          1
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-pair-no-research",
+      "rules": [
+        "C4-PROGRESS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "operations": [
+          {
+            "call": "SetPercents",
+            "args": [
+              1,
+              0
+            ],
+            "target": "meter"
+          }
+        ]
+      },
+      "expected": {
+        "percents": [
+          1,
+          0
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.meter-retains-second",
+      "rules": [
+        "C4-PROGRESS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-METER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Meter",
+        "initial_percents": [
+          0.25,
+          0.75
+        ],
+        "operations": [
+          {
+            "call": "SetPercent",
+            "args": [
+              0.5
+            ],
+            "target": "meter"
+          }
+        ]
+      },
+      "expected": {
+        "percents": [
+          0.5,
+          0.75
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.direction-first-character",
+      "rules": [
+        "C4-PROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "initial_direction": "Down",
+        "xml": "<Bar Direction=\"under\"/>"
+      },
+      "expected": {
+        "direction": "Up"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.direction-unrecognized-retains",
+      "rules": [
+        "C4-PROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextureBar",
+        "initial_direction": "Left",
+        "xml": "<TextureBar Direction=\"?\"/>"
+      },
+      "expected": {
+        "direction": "Left"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROGRESS.wrong-arity-no-store",
+      "rules": [
+        "C4-PROGRESS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-PROGRESS-BINDINGS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Bar",
+        "initial_percent": 0.5,
+        "operations": [
+          {
+            "call": "SetPercent",
+            "args": [],
+            "target": "bar"
+          }
+        ]
+      },
+      "expected": {
+        "setter_calls": 0,
+        "result_count": 0,
+        "diagnostic_count": 1
+      },
+      "confidence": "high"
+    }
+  ]
+}

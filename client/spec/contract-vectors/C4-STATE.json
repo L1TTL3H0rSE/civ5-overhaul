@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "family": "C4-STATE",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-STATE.no-unit",
+      "rules": [
+        "C4-STATE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_state": {
+          "selected_unit": null
+        },
+        "operations": [
+          {
+            "call": "UI.GetHeadSelectedUnit",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.valid-unit",
+      "rules": [
+        "C4-STATE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_state": {
+          "selected_unit": {
+            "id": 17,
+            "delayed_death": false
+          }
+        },
+        "operations": [
+          {
+            "call": "UI.GetHeadSelectedUnit",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          "core-unit:17"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.delayed-unit",
+      "rules": [
+        "C4-STATE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_state": {
+          "selected_unit": {
+            "id": 17,
+            "delayed_death": true
+          }
+        },
+        "operations": [
+          {
+            "call": "UI.GetHeadSelectedUnit",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.id-none",
+      "rules": [
+        "C4-STATE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_state": {
+          "selected_unit": null
+        },
+        "operations": [
+          {
+            "call": "UI.GetSelectedUnitID",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.id-delayed",
+      "rules": [
+        "C4-STATE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_state": {
+          "selected_unit": {
+            "id": 17,
+            "delayed_death": true
+          }
+        },
+        "operations": [
+          {
+            "call": "UI.GetSelectedUnitID",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          17
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.city-null",
+      "rules": [
+        "C4-STATE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SELECTION",
+        "CvDllScriptSystemUtility.cpp:67-78"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_city": null,
+        "operations": [
+          {
+            "call": "UI.GetHeadSelectedCity",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.scratch-null",
+      "rules": [
+        "C4-STATE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-SCRATCH-DEAL",
+        "CvDllScriptSystemUtility.cpp:87-99"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scratch_deal": null,
+        "operations": [
+          {
+            "call": "UI.GetScratchDeal",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.view-absent",
+      "rules": [
+        "C4-STATE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-VIEW"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "game_view_present": false,
+        "render_mode": 0,
+        "operations": [
+          {
+            "call": "InStrategicView",
+            "args": []
+          },
+          {
+            "call": "GetGameViewRenderType",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "results_by_call": [
+          [
+            false
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.view-world",
+      "rules": [
+        "C4-STATE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-VIEW"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "game_view_present": true,
+        "render_mode": 1,
+        "operations": [
+          {
+            "call": "InStrategicView",
+            "args": []
+          },
+          {
+            "call": "GetGameViewRenderType",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "results_by_call": [
+          [
+            false
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.view-strategic",
+      "rules": [
+        "C4-STATE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-VIEW"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "game_view_present": true,
+        "render_mode": 2,
+        "operations": [
+          {
+            "call": "InStrategicView",
+            "args": []
+          },
+          {
+            "call": "GetGameViewRenderType",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "results_by_call": [
+          [
+            true
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.view-invalid-arity",
+      "rules": [
+        "C4-STATE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-VIEW"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "InStrategicView",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "GetGameViewRenderType",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_counts": [
+          0,
+          0
+        ],
+        "diagnostic_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.no-app-state",
+      "rules": [
+        "C4-STATE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-GAME-STATE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current_application_state": null,
+        "operations": [
+          {
+            "call": "UI.GetCurrentGameState",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.loaded-flag",
+      "rules": [
+        "C4-STATE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-GAME-STATE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_loaded_game": true,
+        "operations": [
+          {
+            "call": "UI.IsLoadedGame",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.portrait-data-fallback",
+      "rules": [
+        "C4-STATE-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-UNIT-ICONS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "unit_type": 7,
+        "owner_override": null,
+        "Units": [
+          {
+            "ID": 7,
+            "IconAtlas": "FIXTURE_ATLAS",
+            "PortraitIndex": 11
+          }
+        ],
+        "operations": [
+          {
+            "call": "UI.GetUnitPortraitIcon",
+            "args": [
+              7
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 2,
+        "results": [
+          11,
+          "FIXTURE_ATLAS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.flag-data-fallback",
+      "rules": [
+        "C4-STATE-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-UNIT-ICONS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "unit_type": 7,
+        "owner_override": null,
+        "Units": [
+          {
+            "ID": 7,
+            "UnitFlagAtlas": "FIXTURE_FLAGS",
+            "UnitFlagIconOffset": 5
+          }
+        ],
+        "operations": [
+          {
+            "call": "UI.GetUnitFlagIcon",
+            "args": [
+              7
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 2,
+        "results": [
+          5,
+          "FIXTURE_FLAGS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STATE.icon-missing",
+      "rules": [
+        "C4-STATE-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-UNIT-ICONS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Units": [],
+        "operations": [
+          {
+            "call": "UI.GetUnitPortraitIcon",
+            "args": [
+              -1
+            ]
+          },
+          {
+            "call": "UI.GetUnitFlagIcon",
+            "args": [
+              -1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results_by_call": [
+          [
+            -1,
+            ""
+          ],
+          [
+            -1,
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}
