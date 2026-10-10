@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "r10_player_v2_citizen_needs",
+  "observation_version": 2,
+  "profile": {
+    "db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+      "size": 7582720
+    },
+    "dll": {
+      "path": "D:\\civ5-r10\\out\\r10-display\\CvGameCore_Expansion2.dll",
+      "sha256": "5ff6c070f7c6fd015606a0ef9c09a3649b56bdfe78f58fe0c0269d4650d95e34",
+      "size": 17257984
+    },
+    "host": {
+      "path": "D:\\civ5-r10\\out\\r10-display\\civ5host64.exe",
+      "sha256": "bd124c8b7ad862c0943b3b2cd98ede6f80a41f4d545f56d4bab9be206b115990",
+      "size": 976384
+    },
+    "r1_lua.dll": {
+      "path": "D:\\civ5-r10\\out\\r10-display\\r1_lua.dll",
+      "sha256": "b8ff79a2c98d5a48122e7b50c1dff3d5c23c88a6ed78f86eef4c5d08b6422c77",
+      "size": 126464
+    },
+    "r1_sqlite.dll": {
+      "path": "D:\\civ5-r10\\out\\r10-display\\r1_sqlite.dll",
+      "sha256": "cd75655e526df7ac4f08f28d8f05f0cd0bc19bab037c65284f45913f24f988f0",
+      "size": 477184
+    },
+    "runtime": {
+      "path": "D:\\civ5-r10\\work\\rust-r10-display\\debug\\civ5-runtime.exe",
+      "sha256": "c5393ab083569a69f1d0f28e912ae4e62ba4505b8244930ba1287a19dcd3f398",
+      "size": 27764447
+    },
+    "text": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+      "size": 53306368
+    },
+    "zlib1.dll": {
+      "path": "D:\\civ5-r10\\out\\r10-display\\zlib1.dll",
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+      "size": 120814
+    }
+  },
+  "fixture_sha256": "e4ad13d1fe9de6eef37ef5779b09b805f60ac9ec09f5c7baa51449a9f74d6f79",
+  "hashes": {
+    "observation.json": "144b6e7efba228622289f0f47f8f94198256c88404166a49bcacb241ac885349",
+    "rendered.txt": "496dd0d86cfd342c00c15353a4d5889fc6972bb3f10990366e94b8e404253687",
+    "state.c5rt": "a0de006744eb643cc20140cf4fd48788b2cbdcc7366d94aea9e0f98d79c03631"
+  },
+  "native_proof": "host/work/r10/display-states/regeneration.json",
+  "legacy_profiles": "unchanged"
+}

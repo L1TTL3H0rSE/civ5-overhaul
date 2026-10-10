@@ -936,3 +936,37 @@ profile without changing historical pins. Two fresh native fixture runs check
 all three edge directions and unexplored omission; the copied owner turn-47 save
 provides 549 fogged plots with no current river data. The ordinary Rust human
 client also loads the new observation and renders the visible edges.
+
+## R10 native citizen needs
+
+`details.economy.citizen_needs` adds `happiness`, `unhappiness`,
+`raw_ratio_percent`, and a `cities` array ordered exactly like `details.cities`.
+These use `GetHappinessFromCitizenNeeds`, `GetUnhappinessFromCitizenNeeds`, and
+`GetHappinessRatioRawPercent`. Each city supplies `total` from
+`GetUnhappinessAggregated`, `local_happiness` from `GetLocalHappiness`, and the
+native occupation, empire, distress, poverty, illiteracy, boredom, isolation,
+religious unrest, pillaged tiles, famine, buildings and specialists getters.
+Lua registrations for occupation and empire are the only new VP API surface.
+
+The existing `happiness`, `unhappiness` and `excess_happiness` retain their getters
+and meaning. In particular, `GetUnhappiness()` is the global cached counter; it
+does not include the separate citizen needs total. `GetExcessHappiness()` is VP's
+cached percentage: normally `min(200, happy*100/max(1,unhappy))/2`, with 100 for
+zero unhappiness and special no-city/minor/barbarian/no-happiness handling.
+The raw ratio is uncapped `happy*100/max(1,unhappy)/2` using integer division;
+it must not be substituted for excess happiness in those special cases.
+
+City total applies VP's population cap and specialist rules; razing/resistance
+and puppet rules can also affect it. Components describe native inputs and need
+not sum to the capped total. The observation validates city membership, ordered
+IDs and aggregate totals, rather than inventing an additive reconciliation.
+Legacy observations without this optional block remain accepted; malformed or
+partial blocks are rejected by both clients. The view labels these as needs and
+shows the native city components.
+
+Measured S6 (four x64 processes, two builds and two fresh loads): old fields are
+happiness 7, unhappiness 0, excess happiness 15; citizen needs are happiness 9,
+unhappiness 29, raw ratio 15. City 1007 has total 29, local happiness 9, famine 29,
+and all other components 0. Saves, observations and rendered bytes agree between
+regenerations. `r10_player_v2_citizen_needs.profile.json` records this new profile;
+the historical B4 observations and pins are unchanged by this addition.

@@ -94,7 +94,16 @@ struct Yield { #[serde(rename = "type")] kind: String, rate100: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct DisplayEconomy { treasury100: i64, gross_income100: i64, expenses: i64, net_income100: i64,
-    happiness: i64, unhappiness: i64, excess_happiness: i64 }
+    happiness: i64, unhappiness: i64, excess_happiness: i64,
+    #[serde(default)] citizen_needs: Option<CitizenNeeds> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CitizenNeeds { happiness: i64, unhappiness: i64, raw_ratio_percent: i64, cities: Vec<CityNeeds> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CityNeeds { city: i64, total: i64, local_happiness: i64, occupation: i64, empire: i64,
+    distress: i64, poverty: i64, illiteracy: i64, boredom: i64, isolation: i64,
+    religious_unrest: i64, pillaged_tiles: i64, famine: i64, buildings: i64, specialists: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct OwnUnit {
@@ -342,6 +351,15 @@ impl Observation {
                 || d.units.len() != unit_ids.len() || d.units.iter().map(|u| u.id).collect::<BTreeSet<_>>() != unit_ids
                 || d.cities.len() != city_ids.len() || d.cities.iter().map(|c| c.id).collect::<BTreeSet<_>>() != city_ids {
                 return Err("own display details version/identity/roster mismatch".into());
+            }
+            if let Some(n) = &d.economy.citizen_needs {
+                if n.cities.iter().map(|c| c.city).collect::<Vec<_>>() != d.cities.iter().map(|c| c.id).collect::<Vec<_>>()
+                    || n.cities.iter().any(|c| c.total < 0 || c.local_happiness < 0)
+                    || n.cities.iter().map(|c| c.total as i128).sum::<i128>() != n.unhappiness as i128
+                    || n.cities.iter().map(|c| c.local_happiness as i128).sum::<i128>() != n.happiness as i128
+                    || n.raw_ratio_percent as i128 != n.happiness as i128 * 100 / n.unhappiness.max(1) as i128 / 2 {
+                    return Err("citizen needs roster or native totals disagree".into());
+                }
             }
             for u in &d.units {
                 if u.activity < -1 || u.mission.as_ref().is_some_and(|m| m.kind < 0 || m.push_turn < 0 || m.push_turn > self.turn) {

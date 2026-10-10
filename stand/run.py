@@ -26,7 +26,7 @@ from contextlib import closing
 import snapdiff
 import decision_trace
 import pins
-from bench.agent import DETAILS, PLOT_SYMBOLS, RIVER_EDGES, check_shape
+from bench.agent import DETAILS, PLOT_SYMBOLS, RIVER_EDGES, check_shape, details_shape, validate_citizen_needs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -642,7 +642,8 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
 
 def validate_own_details(details, snapshot, viewer):
     try:
-        check_shape(details, DETAILS, 'own details')
+        check_shape(details, details_shape(details), 'own details')
+        validate_citizen_needs(details)
     except ValueError as error:
         raise Refused(str(error)) from error
     if details['version'] != 1 or details['player'] != viewer:

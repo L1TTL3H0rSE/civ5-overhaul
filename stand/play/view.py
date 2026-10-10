@@ -157,11 +157,20 @@ def render(obs, selection, names):
         display_economy = (f"gold={e['treasury100']/100:g} gross income={e['gross_income100']/100:g} expenses={e['expenses']} "
                            f"net={e['net_income100']/100:g} global happiness={e['happiness']} global unhappiness={e['unhappiness']} "
                            f"VP happiness ratio={e['excess_happiness']}% (unhappy below 50%)")
+        if 'citizen_needs' in e:
+            needs = e['citizen_needs']
+            display_economy += (f"; citizen needs happiness={needs['happiness']} unhappiness={needs['unhappiness']} "
+                                f"raw ratio={needs['raw_ratio_percent']}%")
     lines += [f"Economy: culture={policies['culture100']/100:g} next policy={policies['next_cost']} free={policies['free']}; " + display_economy,
               'Research: ' + progress(economy['research']),
               'Known techs: ' + ', '.join(names(t) for t in economy['known_techs']),
               'Owned policies: ' + ', '.join(names(t) for t in policies['owned']),
               'Mandatory: ' + ('; '.join(agent.mandatory(obs)) or 'none')]
+    if details and 'citizen_needs' in details['economy']:
+        for city in details['economy']['citizen_needs']['cities']:
+            lines.append(f"City {city['city']} native unhappiness: "
+                         + ', '.join(f'{key}={value}' for key, value in city.items() if key != 'city')
+                         + ' (components before population cap; total uses VP rules)')
 
     def choices(label, values):
         lines.append(label + ': ' + ('; '.join(f'{i}={names(s)} [{s}]' for i, s in enumerate(values, 1)) or '(none)'))
