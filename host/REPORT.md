@@ -1,3 +1,135 @@
+# A4 — M1 reference capture blocked before game launch
+
+**STATUS: BLOCKED; verdict: NOT VERIFIED.** Computer Use returned the same native-pipe error on initial list_windows, its retry, and retry after resetting the JS session:
+`Computer Use native pipe is unavailable: failed to connect native pipe: Не удается найти указанный файл. (os error 2)`.
+No physical Escape was reported. No game or owner launcher was started; no app input was issued.
+Retry and JS reset did not restore access; this was a connection error, not a timeout. The screenshot utility is read-only capture, not a replacement input driver.
+The [Computer Use SKILL.md](C:/Users/Maks/.codex/plugins/cache/openai-bundled/computer-use/26.1002.52244/skills/computer-use/SKILL.md) says: "Do not spawn `codex-computer-use.exe`, search for the helper executable, or build a custom helper protocol client." No undocumented helper workaround was attempted; the blocker is the unavailable supported connection, not missing launch permission.
+
+Worktree `C:\Dev\_Personal\_Mods\civ5-a4`, branch `codex/A4`, started at main `53f10e484e8537af7588089a4e91b915d24563af`.
+A4 started 2026-10-10 14:24:16 UTC; report at 2026-10-10T14:36:32.387405+00:00. Within the 60-minute budget.
+Tools commit `170a46f114d07e694ee4dad2f7b55be09cf73d0f`. Evidence/report commit is the commit containing this section; full final IDs are in the owner pipeline status.
+
+## Measured profile and build
+
+- Original game physical client rectangle and displayed version: **NOT MEASURED**. Required 3840×2160 is configuration only, not an observation of that game window.
+- Own client: **3840×2160**, logical 1920×1080, scale **2**, hardware D3D11, displayed version **1.0.3.279**, no hover/click stimulus.
+- Windows system/main-display DPI **144 / 150%**; desktop **3840×2160**, virtual desktop **[-1920,0,5760,2160]**. Secondary observed window DPI 96.
+- OS GPU **NVIDIA GeForce RTX 3060 Ti**, driver **32.0.16.1692**, driver date 2026-09-04, desktop refresh reported 159 Hz. Own probe reports hardware, not an independent adapter-name query.
+- Unchanged settings: FullScreen=0, WindowResX=3840, WindowResY=2160; launcher scale=2/smooth=1; Language=en_US, SteamLanguage=english.
+- Steam was running (PID 19396); no authentication/update/agreement action was taken.
+- `python client/build.py` succeeded offline. SHA256 **`17a79136312b1d2cd98d20eca43c0f8d7f3776bd9c51f0944d3aab0c69b26696`**; fallback executable was not used.
+- Build memory gates: **14**, minimum **12972.06 MiB**. Own runs also gated above 6144 MiB; exact samples below. Initial commit free: 13266.01 MiB.
+
+The C3b profile was copied byte-for-byte to `client/out/c3b-profile-original.json`; a used copy changes only six absolute paths under C3b output to A4 output.
+The mod database and three named user stores were copied locally and stayed byte-identical to C3b. All three M1 runs report zero store writes and zero create attempts.
+The copied profile remains a **declared synthetic provider profile**. Original source winners, package/skin registration order, active mods and reload/provider state are NOT VERIFIED.
+
+| Own run | Start UTC | End UTC | Free commit MiB | Exit |
+|---:|---|---|---:|---:|
+| 1 | 2026-10-10T14:27:46.9985059Z | 2026-10-10T14:27:50.2874495Z | 13176.68 | 2 |
+| 2 | 2026-10-10T14:27:51.2208659Z | 2026-10-10T14:27:54.3615174Z | 12783.27 | 2 |
+| 3 | 2026-10-10T14:27:55.2805937Z | 2026-10-10T14:27:58.4415538Z | 12784.09 | 2 |
+
+## Capture and stability
+
+`a4_capture.py` uses ctypes, GetClientRect/ClientToScreen, per-thread physical DPI context, process/handle verification, and lossless zlib PNG.
+It never launches or sends input. The pre-game test on Steam measured **3840×2159** client pixels at DPI 144; this is a capture test, **not an M1 reference profile**.
+BitBlt returned an all-black image (retained). PrintWindow with PW_CLIENTONLY | PW_RENDERFULLCONTENT returned the Steam client image, inspected visually.
+The tool now rejects all-black captures after preserving PNG/metadata. Actual DX11 capture remains untested.
+
+There are **zero reference frames**; no original-menu version, mouse position (120,2040), two-second settle or reference animation region was observed.
+Three own snapshots were separate normal screenshot-mode processes, with at least 600 ms after each completion and before the next start.
+All three PNGs have SHA256 **`7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d`** (8,294,400 RGB pixels each).
+
+| Pair | Max channel diff | RGB RMSE | Pixels >2/255 | Result |
+|---|---:|---:|---:|---|
+| own-1.png vs own-2.png | 0 | 0 | 0 | STABLE |
+| own-1.png vs own-3.png | 0 | 0 | 0 | STABLE |
+| own-2.png vs own-3.png | 0 | 0 | 0 | STABLE |
+| ref-1/2/3 | — | — | — | NOT VERIFIED: missing |
+
+## Regions: reference versus own
+
+All rectangles come from own-tree physical rects. Regions overlap; button labels use the parent control rectangle because the tree does not expose a separate glyph-coverage rectangle.
+**No comparison was performed and no diff.png was fabricated.** Missing measurements are null, never zero.
+
+| Region | Own physical x,y,w,h | Max channel diff | RGB RMSE | Pixels >2/255 | Result |
+|---|---|---:|---:|---:|---|
+| background | 0, 0, 3840, 2160 | — | — | — | NOT VERIFIED |
+| logo | 2580, 0, 1260, 400 | — | — | — | NOT VERIFIED |
+| frame | 1436, 640, 968, 1008 | — | — | — | NOT VERIFIED |
+| SinglePlayerButton | 1600, 748, 640, 90 | — | — | — | NOT VERIFIED |
+| SinglePlayerButton.label | 1600, 748, 640, 90 | — | — | — | NOT VERIFIED |
+| MultiplayerButton | 1600, 838, 640, 90 | — | — | — | NOT VERIFIED |
+| MultiplayerButton.label | 1600, 838, 640, 90 | — | — | — | NOT VERIFIED |
+| ModsButton | 1600, 928, 640, 90 | — | — | — | NOT VERIFIED |
+| ModsButton.label | 1600, 928, 640, 90 | — | — | — | NOT VERIFIED |
+| OptionsButton | 1600, 1018, 640, 90 | — | — | — | NOT VERIFIED |
+| OptionsButton.label | 1600, 1018, 640, 90 | — | — | — | NOT VERIFIED |
+| OtherButton | 1600, 1108, 640, 90 | — | — | — | NOT VERIFIED |
+| OtherButton.label | 1600, 1108, 640, 90 | — | — | — | NOT VERIFIED |
+| ExpansionRulesSwitch | 1600, 1198, 640, 90 | — | — | — | NOT VERIFIED |
+| ExpansionRulesSwitch.label | 1600, 1198, 640, 90 | — | — | — | NOT VERIFIED |
+| ExitButton | 1600, 1438, 640, 90 | — | — | — | NOT VERIFIED |
+| ExitButton.label | 1600, 1438, 640, 90 | — | — | — | NOT VERIFIED |
+| VersionNumber.label | 1856, 2112, 128, 24 | — | — | — | NOT VERIFIED |
+
+## Label offsets
+
+Offsets require a reference and are unavailable. Own bounds below are diagnostic threshold candidates (RGB minimum 145, channel spread ≤80; button components touching the rectangle edge rejected).
+SinglePlayer and Exit still include decorative pixels; these are **not verified glyph boxes**. They do not establish baselines, shadows, advances or original logical/hit rectangles.
+
+| Label | Own threshold candidate x,y,w,h | Reference bbox | Own-minus-reference offset | Result |
+|---|---|---|---|---|
+| SinglePlayerButton.label | [1624, 780, 430, 50] | — | — | NOT VERIFIED |
+| MultiplayerButton.label | [1805, 871, 231, 28] | — | — | NOT VERIFIED |
+| ModsButton.label | [1865, 960, 111, 29] | — | — | NOT VERIFIED |
+| OptionsButton.label | [1838, 1050, 164, 29] | — | — | NOT VERIFIED |
+| OtherButton.label | [1862, 1140, 116, 29] | — | — | NOT VERIFIED |
+| ExpansionRulesSwitch.label | [1888, 1230, 64, 29] | — | — | NOT VERIFIED |
+| ExitButton.label | [1615, 1471, 609, 45] | — | — | NOT VERIFIED |
+| VersionNumber.label | [1861, 2114, 121, 22] | — | — | NOT VERIFIED |
+
+Font-AA rim: **NOT APPLIED**. Actual glyph/layer coverage was not derived from ggxml/page geometry. No broad masks, alignment shifts, resampling or relaxed tolerance are used in comparisons.
+The tool reports plain regional metrics, rejects dimension/stability gates, and never emits M1 PASS. Differences >16 anywhere or >2 outside every text-control rectangle establish FAIL;
+other cases retain NOT VERIFIED until AA coverage and semantic/source/provider assertions are supplied. A text-control rectangle is not treated as an allowed AA mask.
+
+## Visual result and checks
+
+The own image shows the industrial background, BNW logo at upper right, ornate central frame, seven labels (SINGLE PLAYER, MULTIPLAYER, MODS, OPTIONS, OTHER, DLC, EXIT), and bottom version 1.0.3.279.
+**Visual differences from the real game cannot be described without a reference.** The 1280×720 `preview.png` labels the missing reference on the left and shows the own image downscaled 6× on the right; it is explicitly not comparison input.
+
+Both tools' synthetic self-tests PASS (PNG CRC/filter/RGB, geometry bounds, thresholds and stability); client --self-test PASS.
+All **291 contract vectors across 21 families PASS / 0 FAIL** on this new build. These do not replace reference acceptance.
+Each M1 run retains **202 diagnostics**, **115 Lua attempts**, **26 failed eager contexts**. MainMenu shown callback still stops at PreGame.LoadPreGameSettings before RestoreUI.
+Original version provider result, IsHotLoad, touch, dedicated server, invitation/overlay state, source/include/activation order and original control assertions remain unavailable; no logging instrumentation or game files were changed.
+
+## Preservation, exit and artifacts
+
+The Win32_Process query at 2026-10-10T14:34:37.1945763Z returned no CivilizationV*, civ5host*, civ5-runtime or civ5_uiscale pythonw process.
+Game exit code is not applicable: no launcher/game started. `stand/playlog.py` was not run because there was no A4 original-game session; using old logs would misattribute A3 to A4.
+
+Protected input hashes matched before/after:
+
+| Input | SHA256 |
+|---|---|
+| CvGameCore_Expansion2.dll | `4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37` |
+| civ5_uiscale.pyw | `60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1` |
+| civ5_uiscale.ini | `951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51` |
+| GraphicsSettingsDX11.ini | `fa4b10732dc318152b15c43f8a47362897d04b22a96147d4cc836c41dd53d7f9` |
+| config.ini | `22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d` |
+| CivilizationV_DX11.exe | `5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf` |
+
+Every generated PNG/log and captured JSON is hashed in `stand/evidence/a4-m1-reference.json`, together with build/profile/store identities, own source/font/asset hashes, UTC times and metrics.
+PNG, logs and raw dumps remain under ignored `host/work/astra/20261010-a4/` / `client/out/`. Only the two stdlib tools, evidence JSON, HANDOFF paragraph and REPORT section enter git; each new tracked file is below 1 MiB.
+Owner pipeline status is the only authorized write under the otherwise read-only `civ5` tree. No .env/private analyst artifacts, x86 host engines, downloads, exe patches, CEG work, game/mod/option/save changes, process kills, push or merge.
+
+Remaining action: resume in a session with working Computer Use; repeat process/memory/profile gates, run the already authorized launcher route, capture three exact original-client frames, exit normally, then run the comparison.
+Combined A4/Ponytail self-review, not independent review. Full M1 acceptance remains blocked.
+
+---
+
 # C3b — first visible unchanged MainMenu frame; M1 PARTIAL (10 October 2026)
 
 The ordered implementer handoff is delivered in C++/Win32/D3D11 on `codex/C3b`.
