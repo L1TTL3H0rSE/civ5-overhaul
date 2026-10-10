@@ -91,3 +91,21 @@ an embedded C2 sampling/clipping shader and ggxml glyph layers.
 Default backend selection is recorded from RenderAdapterInfo, not assumed.
 The owner profile is 3840×2160 physical / 1920×1080 logical / scale 2. Window
 input is forwarded to our tree; capture mode sends no hover/click stimulus.
+
+## Comparable external measurements
+
+`python client-bevy/measure.py --exe <spike.exe> --label <name> -- <M1 arguments>`
+records Windows process creation to first DXGI PresentStop, then 300 PresentStop
+intervals after 30 warmup frames. It uses built-in logman/tracerpt, filters the
+launched PID, verifies a single swap chain and retains ETL/XML in ignored out.
+Tasklist and PrivateUsage are sampled once per second. The menu memory number
+is the median after warmup; it excludes pre-window samples. The internal Bevy
+clock is supplementary: render-schedule completion can precede actual present.
+
+For C3, omit `--screenshot` to keep the existing binary alive for measurement.
+After the requested duration the script sends WM_CLOSE only to that spike's
+window. It never kills a process. C3 runs with this workspace as cwd so even its
+hard-coded `client/out` exports cannot modify the C3 worktree. Its binary hash
+is retained. C3 uses Present(1) plus Sleep(16); BV1 uses AutoVsync/Continuous.
+These are observed application cadences, not comparable GPU throughput tests.
+No original-client capture, acceptance diff or engine run is performed.
