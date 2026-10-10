@@ -60,6 +60,7 @@ class LuaHost : public Hooks {
     J executed;
     J lastFailure;
     J providerState, effects;
+    std::set<std::string> coreGlobals;
     J pregame;
     std::vector<Database *> stores;
     std::vector<J> iterators;

@@ -1,0 +1,137 @@
+#include "m2.h"
+#include "../../host/core/civ5core64.h"
+#include <psapi.h>
+namespace c3 {
+static double seconds() {
+    LARGE_INTEGER now, frequency;
+    QueryPerformanceCounter(&now); QueryPerformanceFrequency(&frequency);
+    return double(now.QuadPart) / frequency.QuadPart;
+}
+static J processMemory() {
+    PROCESS_MEMORY_COUNTERS_EX counters = {sizeof(counters)};
+    HMODULE psapi = LoadLibraryW(L"psapi.dll");
+    require(psapi != NULL, "load system psapi");
+    typedef BOOL (WINAPI *ReadMemory)(HANDLE, PPROCESS_MEMORY_COUNTERS, DWORD);
+    ReadMemory read = (ReadMemory)GetProcAddress(psapi, "GetProcessMemoryInfo");
+    BOOL ok = read && read(GetCurrentProcess(), (PROCESS_MEMORY_COUNTERS *)&counters, sizeof(counters));
+    FreeLibrary(psapi); require(ok != 0, "process memory measurement");
+    J row = J::object(); row["private_bytes"] = (double)counters.PrivateUsage;
+    row["working_set_bytes"] = (double)counters.WorkingSetSize;
+    return row;
+}
+class Core {
+    HMODULE library;
+    decltype(&civ5core_close) close;
+    decltype(&civ5core_last_error) error;
+    Core(const Core &);
+    Core &operator=(const Core &);
+  public:
+    civ5core_handle handle;
+    decltype(&civ5core_lua_attach) attach;
+    J report;
+    Core() : library(NULL), close(NULL), error(NULL), handle(0), attach(NULL), report(J::object()) {}
+    ~Core() {
+        if (handle && close) {
+            int ok = close(handle);
+            report["close_success"] = ok != 0;
+            if (!ok) report["close_error"] = std::string(error());
+            writeText("client/out/m2-core.json", report.dump() + "\n");
+            if (!ok) return; // Keep native finalizers' code loaded after a refused close.
+        }
+        if (library) FreeLibrary(library);
+    }
+    void load(const J &profile, const std::string &save, const std::string &output) {
+        const J &config = profile["core"];
+        std::string bundle = config["bundle"].str();
+        requireOutputPath(bundle + "/civ5core64.dll"); requireOutputPath(save); requireOutputPath(output + "/.path-check");
+        const J &files = config["bundle_files"];
+        require(files.has("civ5core64.dll") && files.has("r1_lua.dll"), "frozen bundle identities required");
+        for (auto it = files.o.begin(); it != files.o.end(); ++it)
+            require(hash(readFile(bundle + "/" + it->first)) == it->second["sha256"].str(), "M2 bundle identity changed: " + it->first);
+        require(save == config["save"]["path"].str(), "M2 requires the frozen save copy path");
+        require(hash(readFile(save)) == config["save"]["sha256"].str(), "M2 save identity changed");
+        char loadedLua[MAX_PATH] = {0};
+        require(GetModuleFileNameA(GetModuleHandleA("r1_lua.dll"), loadedLua, MAX_PATH) != 0, "client Lua module absent");
+        report["lua_module"] = loadedLua;
+        report["lua_sha256"] = hash(readFile(loadedLua));
+        require(report["lua_sha256"].str() == hash(readFile(bundle + "/r1_lua.dll")), "client/core Lua DLL identity mismatch");
+        report["core_sha256"] = hash(readFile(bundle + "/civ5core64.dll"));
+        report["gamecore_sha256"] = hash(readFile(bundle + "/CvGameCore_Expansion2.dll"));
+        report["save_before"] = hash(readFile(save));
+        report["pid"] = (double)GetCurrentProcessId(); report["thread"] = (double)GetCurrentThreadId();
+        memoryGate("M2 core library load");
+        library = LoadLibraryExW(wide(bundle + "/civ5core64.dll").c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
+        require(library != NULL, "M2 core library load failed " + J((double)GetLastError()).dump());
+        auto open = (decltype(&civ5core_open))GetProcAddress(library, "civ5core_open");
+        auto loadSave = (decltype(&civ5core_load_save))GetProcAddress(library, "civ5core_load_save");
+        close = (decltype(close))GetProcAddress(library, "civ5core_close");
+        error = (decltype(error))GetProcAddress(library, "civ5core_last_error");
+        attach = (decltype(attach))GetProcAddress(library, "civ5core_lua_attach");
+        require(open && loadSave && close && error && attach, "CL2 public ABI export missing");
+        std::string registry = config["registry"].str();
+        civ5core_options options = {sizeof(options), output.c_str(), registry.c_str()};
+        memoryGate("M2 core open");
+        report["memory_before_open"] = processMemory();
+        double start = seconds();
+        handle = open(bundle.c_str(), config["database"]["path"].str().c_str(),
+                      config["localization"]["path"].str().c_str(), &options);
+        if (!handle) throw std::runtime_error(error());
+        report["open_seconds"] = seconds() - start;
+        memoryGate("M2 core save load");
+        report["memory_before_load"] = processMemory();
+        start = seconds();
+        report["load_started"] = true;
+        writeText("client/out/m2-core.json", report.dump() + "\n");
+        if (!loadSave(handle, save.c_str())) throw std::runtime_error(error());
+        report["load_seconds"] = seconds() - start;
+        report["memory_after_load"] = processMemory();
+        report["load_success"] = true;
+        report["save_after"] = hash(readFile(save));
+        require(report["save_before"].str() == report["save_after"].str(), "core modified input save copy");
+        writeText("client/out/m2-core.json", report.dump() + "\n");
+    }
+    void bind(LuaHost &lua) {
+        require(lua.contexts.empty(), "core must attach before any context environment");
+        std::set<std::string> existing;
+        lua_pushnil(lua.state);
+        while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
+            if (lua_type(lua.state, -2) == LUA_TSTRING) existing.insert(lua_tostring(lua.state, -2));
+            lua_pop(lua.state, 1);
+        }
+        if (!attach(handle, lua.state)) throw std::runtime_error(error());
+        lua_pushnil(lua.state);
+        while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
+            if (lua_type(lua.state, -2) == LUA_TSTRING && !existing.count(lua_tostring(lua.state, -2)))
+                lua.coreGlobals.insert(lua_tostring(lua.state, -2));
+            lua_pop(lua.state, 1);
+        }
+        require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&
+                lua.coreGlobals.count("Map") && lua.coreGlobals.count("Teams"), "core namespaces absent after attachment");
+        report["attached"] = true; report["root_before_contexts"] = true;
+        report["core_namespaces"] = J::array();
+        for (auto it = lua.coreGlobals.begin(); it != lua.coreGlobals.end(); ++it) report["core_namespaces"].add(*it);
+        writeText("client/out/m2-core.json", report.dump() + "\n");
+    }
+};
+int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
+    require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
+    require(args.count("--save") && args.count("--core-output"), "M2 requires --save and fresh --core-output");
+    const char *vars[] = {"CIV5_R1_JOURNAL_SUMMARY", "CIV5_R1_JOURNAL_PERSISTENT", "CIV5_R7_PERF"};
+    const char *values[] = {"2", "1", "0"};
+    for (int i = 0; i < 3; ++i) require(getenv(vars[i]) && std::string(getenv(vars[i])) == values[i], std::string("M2 environment: ") + vars[i]);
+    Core core;
+    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
+    require(args.count("--install") && args.count("--mods"), "M2 requires --install and --mods");
+    Vfs v(args.find("--install")->second, args.find("--mods")->second, "client/spec", profile);
+    UI ui(v, physical.x, physical.y);
+    LuaHost lua(ui);
+    core.bind(lua);
+    // Probe the real root without constructing or caching a context environment.
+    const char *probe = "return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize())}";
+    require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
+    if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
+    core.report["state"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
+    writeText("client/out/m2-core.json", core.report.dump() + "\n");
+    return 0;
+}
+}

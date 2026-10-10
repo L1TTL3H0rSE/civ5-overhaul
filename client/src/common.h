@@ -23,6 +23,7 @@ std::string basename(const std::string &path);
 Bytes readFile(const std::string &path);
 void writeFile(const std::string &path, const Bytes &data);
 void writeText(const std::string &path, const std::string &data);
+void memoryGate(const char *command);
 std::string hash(const Bytes &data);
 unsigned u32(const Bytes &b, size_t at);
 unsigned u16(const Bytes &b, size_t at);

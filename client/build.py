@@ -66,6 +66,7 @@ def main():
         lua_sources = any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
         if lua_sources:
             objects.append(args.lua_dir / 'r1_lua.lib')
+            report['inputs']['r1_lua.lib'] = sha(args.lua_dir / 'r1_lua.lib')
             shutil.copy2(args.lua_dir / 'r1_lua.dll', out / 'r1_lua.dll')
             report['inputs']['r1_lua.dll'] = sha(out / 'r1_lua.dll')
         call('link', [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/SUBSYSTEM:CONSOLE',

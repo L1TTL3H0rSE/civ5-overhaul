@@ -87,7 +87,9 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         return J(std::string(s, n));
     }
     if (t == LUA_TUSERDATA) {
-        lua_getmetatable(L, i);
+        if (!lua_getmetatable(L, i)) {
+            J out = J::object(); out["opaque_userdata"] = true; return out;
+        }
         lua_getfield(L, -1, "__info_table");
         if (lua_isstring(L, -1)) {
             J out = J::object(); out["gameinfo_table"] = lua_tostring(L, -1); lua_pop(L, 2); return out;
@@ -99,9 +101,8 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         if (store) {
             J out = J::object(); out["store"] = *(int *)lua_touserdata(L, i); return out;
         }
-        Node **n = (Node **)lua_touserdata(L, i);
         J out = J::object();
-        out["control"] = (*n)->id;
+        out["opaque_userdata"] = true;
         return out;
     }
     if (t == LUA_TTABLE && depth < 8) {
@@ -304,6 +305,7 @@ void LuaHost::environment(Node *n) {
                                "GameDefines"};
     for (size_t i = 0; i < sizeof(providers) / sizeof(*providers); ++i) {
         std::string service = providers[i];
+        if (coreGlobals.count(service)) continue;
         if (providerState["cold_frontend"].boolean() && (service == "Game" || service == "Map" || service == "Players" || service == "Teams"))
             continue;
         if (services.count(service)) {
@@ -347,6 +349,9 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "print");
     closure(L, n, "InStrategicView");
     lua_setfield(L, -2, "InStrategicView");
+    for (std::set<std::string>::const_iterator i = coreGlobals.begin(); i != coreGlobals.end(); ++i) {
+        lua_getglobal(state, i->c_str()); lua_xmove(state, L, 1); lua_setfield(L, -2, i->c_str());
+    }
     const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
     for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
     lua_pushvalue(L, -1);
