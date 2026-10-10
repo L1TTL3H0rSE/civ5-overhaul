@@ -1,5 +1,14 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C3e provider pass
+
+C3e starts at `ede2caa` on `codex/C3e` and follows the eight C2d handoff
+steps. Runs explicitly select the `C3c-cold-menu-profile-1` profile. Frozen,
+hash-named vector DATA copies are preserved separately from regenerated live
+DATA snapshots; drift is a diagnostic, never permission to repin a vector.
+Owner profile and M1 pixel acceptance remain **NOT VERIFIED**. This pass
+changes providers, environment and context closure only.
+
 ## C3d P2 measurements
 
 **PARTIAL / FAIL; 0 of 9 pixel discrepancies closed.** All nine gated rebuilds
