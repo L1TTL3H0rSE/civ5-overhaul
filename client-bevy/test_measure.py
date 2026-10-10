@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from measure import presents, PROVIDER
+from build import OUT
 
 
 class TraceTests(unittest.TestCase):
@@ -18,7 +19,8 @@ class TraceTests(unittest.TestCase):
         rows += event(PROVIDER, 43, 99, '45.674350100')
         rows += event('another-provider', 43, 42, '46.674350100')
         rows += event(PROVIDER, 44, 42, '47.674350100')
-        with tempfile.TemporaryDirectory() as directory:
+        OUT.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=OUT) as directory:
             path = Path(directory) / 'trace.xml'
             path.write_text('<Events>' + rows + '</Events>')
             result = presents(path, 42)
