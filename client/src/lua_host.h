@@ -55,6 +55,7 @@ class LuaHost : public Hooks {
     J calls;
     J executed;
     J providerState, effects;
+    J pregame;
     std::vector<Database *> stores;
     std::vector<J> iterators;
     std::vector<size_t> iteratorPositions;
@@ -70,6 +71,17 @@ class LuaHost : public Hooks {
     J get(lua_State *L, int index, int depth = 0);
     J typed(lua_State *L, int index);
     static bool menuProvider(const std::string &name);
+    static bool pregameProvider(const std::string &name);
+    int preGame(lua_State *L, Node *node, const std::string &name);
+    void bootstrap();
+    void loadPreGameSettings(const std::string &phase);
+    void resetSlots();
+    void setMapScript(const std::string &path);
+    void setWorldSize(int world);
+    void setGameSpeed(int speed);
+    J &slot(int id);
+    J dataRow(const std::string &table, const J &key);
+    int define(const std::string &name);
     int menu(lua_State *L, Node *node, const std::string &name);
     int database(lua_State *L, Node *node, const std::string &name);
     Database &dataView();

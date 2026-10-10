@@ -110,7 +110,7 @@ def freeze(game, mods, inputs):
     if bounds['MAX_PLAYERS'] <= bounds['MAX_CIV_PLAYERS']:
         raise ValueError('profile slots cannot satisfy inclusive EUI bound')
     handicap = int(defines['STANDARD_HANDICAP'])
-    initial = dict(game_type=0, internet_game=False, private_game=False, game_started=False,
+    initial = dict(game_type=0, internet=False, private_game=False, game_started=False,
         map_script='', random_map_script=False, random_world_size=False, world_size=2,
         game_speed=int(defines['STANDARD_GAMESPEED']), era=int(defines['STANDARD_ERA']),
         num_minor_civs=-1, max_turns=0, active_player=-1, load_wb_scenario=False,

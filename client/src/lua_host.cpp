@@ -18,11 +18,13 @@ LuaHost::LuaHost(UI &u)
     ui.hooks = this;
     const J &profile = ui.vfs.profile;
     providerState = profile["provider_state"];
+    pregame = profile["initial_pregame"];
     if (providerState.type == J::Null) providerState = J::object();
     effects = J::object();
     const char *empty[] = {"events", "state_changes", "activation_requests", "store_writes", "backend_calls", "downloads_started", "resolution_changes"};
     for (size_t i = 0; i < sizeof(empty) / sizeof(*empty); ++i) effects[empty[i]] = J::array();
     effects["create_attempts"] = 0;
+    effects["pregame_loads"] = J::array();
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
@@ -205,7 +207,7 @@ int LuaHost::providerIndex(lua_State *L) {
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name);
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -535,6 +537,8 @@ static Node *argumentControl(lua_State *L, int at) {
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     int dbResult = database(L, n, name);
     if (dbResult >= 0) return dbResult;
+    int pregameResult = preGame(L, n, name);
+    if (pregameResult >= 0) return pregameResult;
     int provided = menu(L, n, name);
     if (provided >= 0) return provided;
     if (name == "print") return 0; // Lua console messages are retained in calls, never mixed into vector JSON.

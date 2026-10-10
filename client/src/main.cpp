@@ -55,6 +55,16 @@ int main(int argc, char **argv) {
                     "assert(type(t)=='userdata' and row==t.CIVILIZATION_ROME and row==t({ID=14})()); "
                     "local it=t({ID=-1}); return it()==nil and it()==nil and GameInfo.AbsentTable==nil").boolean(),
                     "C2-DB retained cursors, row rules, cache identity, exhaustion and read-only boundary");
+                lua.bootstrap();
+                require(lua.effects["pregame_loads"].a.size() == 1 && lua.pregame["slots"].o.size() == 64,
+                        "pregame bootstrap before any FrontEnd construction");
+                require(lua.evaluate(a, "local civ=PreGame.GetCivilization(0); assert(civ==14); "
+                    "assert(PreGame.GetLeaderName(0)==''); PreGame.SetCivilization(0,999); "
+                    "assert(PreGame.GetCivilization(0)==-1); "
+                    "assert(select('#',PreGame.LoadPreGameSettings())==0); "
+                    "return PreGame.GetCivilization(0)==civ and not pcall(PreGame.GetCivilization,64)").boolean(),
+                    "pregame repeated load, advanced civilization, empty overrides and slot bounds");
+                require(lua.pending.empty(), "settings provider must not post RestoreUI");
             }
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
@@ -75,8 +85,9 @@ int main(int argc, char **argv) {
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             require(profile.type == J::Object, "M1 requires explicit --profile (client/tools/m1_profile.py)");
             UI ui(v);
-            ui.loadContext("FrontEnd", NULL);
             LuaHost lua(ui);
+            lua.bootstrap();
+            ui.loadContext("FrontEnd", NULL);
             ui.initialize(ui.root);
             lua.pump();
             ui.layout(ui.root);
@@ -133,6 +144,7 @@ int main(int argc, char **argv) {
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
             writeText(args.count("--dump-providers") ? args["--dump-providers"] : "client/out/m1-providers.json", lua.calls.dump() + "\n");
             writeText("client/out/m1-provider-state.json", lua.providerState.dump() + "\n");
+            writeText("client/out/m1-pregame.json", lua.pregame.dump() + "\n");
             writeText("client/out/m1-provider-effects.json", lua.effects.dump() + "\n");
             writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
             writeText("client/out/m1-assets.json", v.reads.dump() + "\n");
