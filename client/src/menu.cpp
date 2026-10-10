@@ -274,16 +274,17 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
         push(L, providerState["current_install_task"]); return 1;
     }
     if (name == "Modding.CanEnableMod") {
-        require(lua_istable(L, 1), "Lua argument error: mod batch must be table");
+        if (lua_type(L, 1) == LUA_TSTRING) {
+            J pair = J::array(); pair.add(stringArg(L, 1)); pair.add(numberArg(L, 2, true));
+            lua_pushinteger(L, canEnableMod(pair)); return 1;
+        }
+        require(lua_istable(L, 1), "Lua argument error: mod pair or batch required");
         J batch = get(L, 1), results = J::array();
         for (size_t i = 0; i < batch.a.size(); ++i) {
-            const J &statuses = providerState["can_enable_mod_statuses"];
             require(batch[i].a.size() >= 2 && batch[i][0].type == J::String && batch[i][1].type == J::Number,
                     "UNKNOWN malformed CanEnableMod input pair");
             J pair = J::array(); pair.add(batch[i][0]); pair.add(batch[i][1]);
-            std::string key = pair.dump();
-            require(statuses[key].type == J::Number, "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod " + key);
-            results.add(statuses[key]);
+            results.add(canEnableMod(pair));
         }
         push(L, results); return 1;
     }

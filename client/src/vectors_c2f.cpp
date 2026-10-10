@@ -86,9 +86,24 @@ static J mapVector(Vfs &v, const J &in) {
     out["events"] = p.lua.effects["events"]; out["game_started"] = p.lua.pregame["game_started"];
     require(ui.missing.a.empty(), "map vector diagnostics"); return out;
 }
+static J modVector(Vfs &v, const J &in) {
+    UI ui(v); MenuProbe p(ui);
+    p.context = ui.create(parseXml("<Context ID='ModProbe'/>"), NULL, NULL, "C2f-mod"); p.start();
+    for (std::map<std::string,J>::const_iterator i = in["provider_state"].o.begin(); i != in["provider_state"].o.end(); ++i)
+        p.lua.providerState[i->first] = i->second;
+    J before = p.lua.enabledModPairs(), out = J::object(), results = J::array();
+    for (size_t i = 0; i < in["operations"].a.size(); ++i)
+        results.add(rawResults(p.call(in["operations"][i]["call"].str(), in["operations"][i]["args"])));
+    out["call_results"] = results; out["enabled_pairs_after"] = p.lua.enabledModPairs();
+    require(before.dump() == out["enabled_pairs_after"].dump(), "CanEnableMod changed enabled set");
+    out["database_writes"] = (int)p.lua.effects["store_writes"].a.size(); out["events"] = p.lua.effects["events"];
+    out["downloads_started"] = (int)p.lua.effects["downloads_started"].a.size();
+    require(ui.missing.a.empty(), "mod vector diagnostics"); return out;
+}
 J c2fVector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C2-OPTIONS-menu") return smtpVector(v, in);
     if (family == "C2-GAME-menu") return mapVector(v, in);
+    if (family == "C2-MOD-menu") return modVector(v, in);
     throw std::runtime_error("C2f vector stimulus not implemented for " + family);
 }
 }
