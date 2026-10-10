@@ -1,0 +1,17 @@
+[package]
+name = "civ5-client-bevy"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bevy = { version = "=0.20.0", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_asset", "bevy_log", "bevy_winit", "bevy_window", "bevy_render", "bevy_core_pipeline", "bevy_sprite", "bevy_sprite_render", "png", "mouse", "keyboard"] }
+libloading = "0.8"
+mlua = { version = "=0.12.2", features = ["lua51"] }
+quick-xml = "0.38"
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+debug = false
+strip = "debuginfo"
