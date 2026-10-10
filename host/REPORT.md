@@ -1,3 +1,168 @@
+# CL1 — PARTIAL: client session measured; x64 continuation blocked (2026-10-10)
+
+CL1 analyzes the completed CL0 Europe Giant / Rome / 20-major session and runs only
+copied x64 headless binaries. No game launch, installation, client implementation,
+binary analysis, VP/fixture/pin/policy changes, downloads, push or merge.
+[Session manifest](../stand/evidence/cl1-client-session.json),
+[surface tables and top 50](../stand/evidence/cl1-surface.md),
+[memory timeline](../stand/evidence/cl1-memory.md),
+[draft mandate §8l](work/pipeline/CL1/plan-8l.md).
+The historical CL0 preparation section below describes the pre-session state; CL1
+and the updated real-game evidence supersede its `NOT RUN` client placeholders.
+
+## Session and counting boundary
+
+Input: `AutoSave_Post_0128 BC-0800.Civ5Save`, SHA256
+`613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`.
+Its header is T128; after the automatic remainder of the AI round the client is T129.
+Report 1 covers load/resume. Reports 2–11 are the ten manual rounds to T139, and
+report 12 is shutdown at T139. The manual window is **895.938 s**, whole DLL session
+**1,522.156 s**; the **433.906 s** tail includes T139 UI/idle/save/teardown, not a new turn.
+All 12 JSON/text pairs have one build/PID, consecutive markers and monotonic counters.
+`unknown_origin_count` is **0**, retained separately from external calls.
+
+The preserved input copy is intact. The finish receipt records a changed original
+autosave (consistent with a permitted automatic save, cause not traced), so the old
+procedure's source-unchanged condition did not pass. The finish brief superseded the
+old save name: `astra-cl0-20261010`, SHA256 `020749c8…`, was saved at T139. Exit was
+`0x0`; no new crash. Fable's restoration receipt records V3 `4e861bb0…` restored.
+CL1 checks receipts and preserved bytes, not a fresh installation census. The duplicate
+launcher start/early-exit lines are retained; PID 3156 plus process creation time and
+the shutdown report identify this session, rather than the playlog headline.
+
+| Family | Catalog | Called entries, all origins | Calls, all origins | External entries | External calls |
+|---|---:|---:|---:|---:|---:|
+| C++ interfaces | 1,104 | 470 | 137,748,662 | 463 | 137,378,416 |
+| C++ helpers | 406 | 202 | 270,220,199 | no origin instrumentation | 0 recorded |
+| Lua bindings | 3,471 | 626 | 31,228,669 | no origin instrumentation | 0 recorded |
+| Export | 1 | 1 | 22,299,983 | 1 | 22,299,983 |
+
+External means return address outside this gamecore, including client support DLLs;
+it is the measured exe→DLL approximation, not an exe-only caller-module trace.
+The headless sets have 180 C++ entries, 51 Lua bindings and one export. Their actual
+intersection with this session is **123 / 35 / 1**: the observed difference is
+**340 C++ definitions across 35 classes, 591 Lua bindings, zero new exports**.
+Of the additional native definitions, 217 occur during the manual-turn window;
+the rest require load or the T139/shutdown tail. Helpers are fully tabulated but
+cannot be classified client-only from the headless boundary list.
+
+During the ten rounds, additional C++ entries account for **30,140,824 calls**
+(**3,014,082.4/round, 33,641.640/s**); additional Lua bindings account for
+**20,751,473 calls** (**2,075,147.3/round, 23,161.729/s**). The entire native boundary,
+including shared entries/export, has **99,069,611 calls** in that window.
+These are wall-clock rates, including UI dwell time and measurement overhead.
+Lua/native counters describe different layers and must not be added as an RPC packet count.
+
+Largest additional class groups by calls include GameContext, Player and PreGame;
+by entry count: PreGame 65, GameContext 42, Game 39, Player 24, Unit 23, Plot 20,
+City 14. Source headers bind the actual most-derived bases, including ICvUnit2
+(extends ICvUnit1), ICvPlot1, ICvCity1, ICvPlayer3 and ICvGameContext3.
+All 4,982 entries, including zeros, have session totals and three-counter interval
+deltas in four JSON tables under `stand/evidence/cl1-entries-*`; each is below 1 MiB.
+
+The notes cover main menu/Mods/load, map and unit orders, Library/Forge production,
+France/Venice/Spain/Carthage diplomacy, Military Strategy discovery and the full tech
+tree (Iron Working). IGE was enabled but not opened. At the last memory point an
+event choice was pending; the finish operator first observed Save Game already open.
+Lua.log records `CITY_EVENT_NOMADS_CHOICE_1`, but the actor/time of that choice was not
+observed. Saving and exit menus belong to the shutdown tail. **Counts depend on these
+screens, their dwell time and frame rate.** Separate per-screen rates and a UI-only
+Lua list are **NOT RUN: the instrumentation has no screen/context identity**.
+The 626-name list is observed client-session Lua, including gameplay/map scripts.
+
+## Memory and x64 load result
+
+Sizes below are MiB (2²⁰ bytes). PrivateUsage, committed PRIVATE and IMAGE are separate
+accounting views; do not sum them. Each point in the full 83-sample timeline has its
+own UTC time, source path and SHA256. Only the five named points have verified turn tags.
+
+| Point | T | PRIVATE committed | PrivateUsage | IMAGE | Largest free | Largest free below 2 GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Menu | — | 1,079.484 | 1,225.168 | 440.660 | 2,008.949 | 113.312 |
+| Loaded | 129 | 2,411.223 | 2,571.645 | 455.930 | 759.438 | 0.543 |
+| Manual round 1 | 130 | 2,406.566 | 2,567.031 | 455.930 | 727.812 | 0.543 |
+| Manual round 5 | 134 | 2,451.238 | 2,611.820 | 455.930 | 596.938 | 1.000 |
+| Manual round 10 | 139 | 2,459.668 | 2,620.281 | 455.930 | 596.938 | 0.543 |
+
+Loaded IMAGE is **101.098 exe + 20.211 gamecore + 204.137 D3D/driver + 93.762 system
+plus 36.723 other MiB**, unresolved IMAGE zero. MAPPED is 84.957 MiB at the named loaded
+points. These are mapped module/file extents, not assets/UI/core heap sizes. Unpacked
+assets and imported-library allocations may be private. The 20-second series finds
+the 596.938 MiB free-block floor already at 23:20:57 UTC; its sampled post-load
+PrivateUsage maximum is 2629.867 MiB at 23:30:08 UTC. No exact turn is invented for those samples.
+
+The gamecore allocation counters are unusable for live ownership: global `live_bytes`
+is negative in every report (shutdown **−4,282,082,246**). Only consecutive allocated/
+requested deltas are used. Across ten manual rounds, global new/delete allocates and
+requests **3,473,557,503 bytes**, **331.264 MiB/round / 3.697 MiB/s**; wrapper heap
+**209,639,252 bytes**, **19.993 MiB/round / 0.223 MiB/s**; direct malloc **0** in the
+window (20,992 bytes at load). This is allocation traffic, **not live gamecore heap**.
+
+The exact copied input was attempted on the retained B4 **43-civ / O1** profile
+(executable `5d636887…`, DLL `64094383…`, matching the B4 owner_2 receipts).
+It fails before readiness: **exit 78**, `FDataStream::Read.string_length
+[5648,1868963955,50291095]`. A descending scan checks all copied pre/post T90–128
+inputs and archived T47; the final CL0 T139 and post-session T128 copies also fail.
+**43 failed loads** retain their exact reasons. The newest loadable copy in this
+bounded corpus is **T42**, SHA256 `1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5`.
+Its idle x64 process has **175.086 MiB committed PRIVATE,
+177.527 MiB PrivateUsage, 46.031 MiB IMAGE**,
+of which gamecore IMAGE is **17.125 MiB**. This is the whole
+headless process (core plus adapters/Lua/databases/diagnostics/allocator slack), not
+a module-owned heap. The snapshot has **10 live majors, 3 live city-states and
+barbarians**, map **166×118**: it differs in population as well as turn from CL0.
+
+**After two turns: NOT RUN.** Two guarded interactive attempts stop at T42 with
+`rejection: snapshot changed at players[0].units[3].moves`: Worker 1541 executes a
+saved route during a rejected end-turn request, moving (65,33)→(64,33), 120→60 moves.
+An explicit Worker skip is also rejected as not applicable. The existing batch
+`--turns 2` path likewise fails, exit 2, `the human cannot end the turn: 1 skips,
+1000 presses`; teardown passes and the game remains T42. All guards are unchanged.
+The prior idle load sample and batch validation sample are retained separately;
+neither substitutes for T44. **47 x64 host processes total; no x86 host or game
+launch by CL1.** Exact commands, hashes, samples and failure receipts are in
+`cl1-memory.json#x64`. The requested same-state memory comparison remains **NOT RUN**.
+
+Additional points: owner V3 at approximately T100 (00:38:25 MSK) has PRIVATE committed
+**2525.863**, PrivateUsage **2689.121**, IMAGE **451.531**, largest free **521.0625 MiB**.
+A3's 00:10:20 launcher line reports private **2349**, address use **3044/4096** and
+largest free **1004 MiB**, truncated by `>>20`; the A3 session ends at T6 but the line
+itself has no turn tag. These are different states/processes, not matched controls.
+
+## Client decision table — measurements, not a recommendation
+
+| Measured quantity | Fork A: x86 proxy DLL in original client → x64 server | Fork B: own client, UI framework 1:1 under decision 21 |
+|---|---|---|
+| **340 additional external C++ entries**, 35 classes; **3.014 million/round, 33.642 thousand/s** in the manual window. Whole observed native surface: 463 C++ entries plus export. | This is additional observed forwarding coverage; shared entries/export still matter. Millions of getter/identity/lifetime calls make an unmeasured one-call/one-RPC assumption unsafe. **NOT RUN:** payloads, batching/caching semantics, throughput/latency, callbacks, reentrancy and pointer/string ownership. | This is the observed native API consumed by the original client in this workload. **NOT RUN:** all-screen/late-game/multiplayer coverage, framework semantics and own-client call pattern. Counts do not price implementation effort. |
+| **626 Lua bindings observed; 591 additional**, 20,751,473 additional calls/10 rounds; UI-only attribution unavailable. | Preserving the original Lua/UI still requires correct bindings and object lifetimes across the boundary. **NOT RUN:** context attribution, cross-process userdata/closure/state handling and synchronous/reentrant behavior. | Decision 21 requires existing XML contexts, Lua screens, atlases, fonts and shaders unchanged on a 1:1 UI framework. This list is a workload inventory; **NOT RUN:** UI-framework API/layout/rendering/input/lifecycle parity and unchanged-screen acceptance. |
+| DLL→exe **static** current surface: **432 = 110 implemented + 47 policy noops + 275 unsupported**; deprecated UI adds **148**. | A return/callback path is part of the boundary. Static declarations give no callback rate. **NOT RUN:** dynamic use, payloads, order, thread affinity and nested calls. | Current host implementation is a bounded base; noops are not implemented UI behavior. **NOT RUN:** required reverse operations and their original-client semantics. Identity/destructors and imported libraries remain separate CL0 inventory items. |
+| Client PrivateUsage **2571.645→2620.281 MiB** at T129→139; gamecore IMAGE **20.211 MiB**. **x64 fallback T42: **177.527 MiB PrivateUsage**; after two turns **NOT RUN**.** | The amount removable from the x86 process is **NOT MEASURABLE from CL0 allocation counters**. Requested T129 x64 comparison is **NOT RUN** after the load refusal; fallback state differs. Original renderer/UI address pressure remains to be measured after an actual offload. | The x64 core process measurement covers only headless runtime. **NOT RUN:** own renderer/UI/assets private bytes, total own-client footprint and same-state decomposition. No subtraction of the fallback from T129 client bytes is valid. |
+| Largest free block **759.438→596.938 MiB** after load; below 2 GiB **0.543–1.000 MiB** at named loaded points. | The original x86 address-space/fragmentation limit remains relevant even with an x64 server. **NOT RUN:** whether the removable core volume creates sufficient contiguous space for this renderer/UI. | A 64-bit process removes the original x86 address-range limit, but **NOT RUN:** actual own-client allocation pattern, memory growth and long-game stability. |
+| Existing text evidence: `lua51_Win32.dll` file offsets **0x2f05** (7 Oct, official DLL) and **0x2ef7** (10 Oct, V3), classified by the prior reviewer as **luaL_unref**. At 01:41:16: AV read 0x60 during InGame teardown, no gamecore frame in the recorded stack; low-2GiB largest block **1152 KiB**. | The original exe-owned Lua teardown path remains. Moving the core alone does not remove that code path. **NOT RUN:** whether memory relief changes the failure and its actual root cause. Fragmentation is context, not established cause. | The original exe teardown path is absent, but a 1:1 framework must still handle Lua/context lifetime correctly. **NOT RUN:** lifecycle compatibility, regression reproduction and stability. No binary analysis was performed by CL1. |
+
+The text crash log also contains a second 10 Oct occurrence at 02:09:36 at 0x2ef7,
+before CL0 PID 3156 began; it is retained separately. Sources are the existing
+[owner playlog](../stand/playlogs/2026-10-10-001748.md) and the hashed text-only
+`host/work/cl1/client-crashes.log`. CL0 itself exited normally despite very small
+low-2GiB blocks, so these measurements do not establish a deterministic crash threshold.
+
+## Reproduction and verification
+
+```powershell
+python -m host.cl1_surface --session host/work/cl1/session --interfaces host/work/cl1/interface-classes.json --out stand/evidence
+python -m host.cl1_memory --session host/work/cl1/session --x64 host/work/cl1/x64-measurement.json --out stand/evidence
+python -m unittest host.test_cl1_surface host.test_cl1_memory host.test_client_memmap host.test_cl0_probe -v
+```
+
+Ten pure tests pass, including a tiny synthetic snapshot pair, shutdown separation,
+set intersection rather than cardinality subtraction, unknown-origin isolation,
+counter/catalog rejection, negative allocation-live drift and memory accounting.
+All per-entry initial + ten deltas + shutdown totals reconcile to the raw reports;
+session-copy and generated-artifact hashes are retained. New git files are ≤1 MiB.
+Raw snapshots, databases, save copies, binaries and x64 journals stay in ignored
+`host/work/cl1/`. Exact x64 commands/outcomes are in its receipts.
+Combined CL1/Ponytail self-review only; independent review and architecture selection
+remain with Fable/the owner. The absence of a measurement is not converted into PASS.
 # V3 unit-name lifetime — DONE: verified x86 V1+V2+V3 candidate (2026-10-09)
 
 Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll` (I386, LLVM19 Release, 43 civs, 16,983,552 bytes).

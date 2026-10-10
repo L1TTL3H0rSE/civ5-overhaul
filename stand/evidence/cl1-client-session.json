@@ -1,0 +1,1819 @@
+{
+  "version": 1,
+  "task": "CL1",
+  "date": "2026-10-10",
+  "status": "PARTIAL",
+  "completion": "Offline analysis complete; x64 requested-state load and fallback after-two-turn memory blocked by measured engine/continuation failures.",
+  "branch": "codex/CL1",
+  "base": "362bd5a",
+  "scope": "Analysis only plus copied x64 headless execution; no client code/game launch/install/binary analysis.",
+  "source_session": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session",
+  "copied_session": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session",
+  "inputs": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\astra-cl0-20261010.Civ5Save",
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+      "bytes": 1983032,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\astra-cl0-20261010.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "bytes": 1842543,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\AutoSave_Post_0128 BC-0800.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0000 BC-4000.Civ5Save",
+      "sha256": "74ec68af1aa90e6c4ff3323141cf9af7b7614fe929ff7b81a64663756a9c7f5b",
+      "bytes": 656696,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0000 BC-4000.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0090 BC-1750.Civ5Save",
+      "sha256": "4a07d4eb2475e412bb1ea8b336eac89bd53cdd1a15c7471f6808b1457e2b39cf",
+      "bytes": 1393697,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0090 BC-1750.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0092 BC-1700.Civ5Save",
+      "sha256": "75a9e39fe83fcd8bf28833fffc96873b14c3fba500908c9e4b65cb65fee8e07c",
+      "bytes": 1430119,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0092 BC-1700.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0094 BC-1650.Civ5Save",
+      "sha256": "d67f787d0743cca482d38febb8e96837ea9d281a3b9a153ec8eba04717f3dd27",
+      "bytes": 1453510,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0094 BC-1650.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0096 BC-1600.Civ5Save",
+      "sha256": "ad0b7a3848bf879bfdf63f610d4280327b606526cde42ed142e1bdf0a8ff6437",
+      "bytes": 1471496,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0096 BC-1600.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0098 BC-1550.Civ5Save",
+      "sha256": "954120a149c8e4f5c9cef1125e4bfe0e006726f15bb2f5d373ffa059e81b38ff",
+      "bytes": 1494002,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0098 BC-1550.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0100 BC-1500.Civ5Save",
+      "sha256": "c16957262dc9ad3d0665a1c47d37424f9f4f9705707a4601e767396c5f95d3e1",
+      "bytes": 1515779,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0100 BC-1500.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0102 BC-1450.Civ5Save",
+      "sha256": "bdacc0f737f09055010256b4d2e6fc3132113218dffbb4c9154b0c55521f25d4",
+      "bytes": 1532985,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0102 BC-1450.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0104 BC-1400.Civ5Save",
+      "sha256": "f892b0ab3c58569932932057e0af170248e160da43b4f7ca2c4aca972cc52b5c",
+      "bytes": 1551163,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0104 BC-1400.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0106 BC-1350.Civ5Save",
+      "sha256": "b542c4aa97dfc64292fe94bd5b44ccaed0e98af1c021bdd0c9a08d4261cb0825",
+      "bytes": 1566368,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0106 BC-1350.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0108 BC-1300.Civ5Save",
+      "sha256": "5a59444710d2dc5ef9bde01ecff018f9e843f333a3349d63338400abc5b0d163",
+      "bytes": 1596775,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0108 BC-1300.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0110 BC-1250.Civ5Save",
+      "sha256": "4ca3281c8133574fbef53e9aa64d556e9e588a6ae679222f58084c65787c15e5",
+      "bytes": 1625995,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0110 BC-1250.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0112 BC-1200.Civ5Save",
+      "sha256": "a233bf84455d3b74248bbb49ee586e24bcd2bab4dfa3f603f5d9dce28f6ec2b8",
+      "bytes": 1644765,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0112 BC-1200.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0114 BC-1150.Civ5Save",
+      "sha256": "099d646bbb618c8f735430361d54b61b1f22d68bb337d5c9f3342baf098a34bd",
+      "bytes": 1678724,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0114 BC-1150.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0116 BC-1100.Civ5Save",
+      "sha256": "a3c4876e5a5d9a52c3634a6797c890a7b546adbcecf95e0df0c76e42b88556c5",
+      "bytes": 1702353,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0116 BC-1100.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0118 BC-1050.Civ5Save",
+      "sha256": "49072714a12e1f9016489694a12129770240aec2920586f9c605569e4f6ae48e",
+      "bytes": 1723473,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0118 BC-1050.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0120 BC-1000.Civ5Save",
+      "sha256": "25b137b79f4f5c208aea3a22649e6fed0c3ac2213aaeb0e51c19e6b3594fb1a4",
+      "bytes": 1750779,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0120 BC-1000.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0122 BC-0950.Civ5Save",
+      "sha256": "5a4f5491f47ecd67af695e9d41a8e7e142d9f7f7b7a93f0282de006933aca5e8",
+      "bytes": 1779417,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0122 BC-0950.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0124 BC-0900.Civ5Save",
+      "sha256": "54720126b8a308b8fbd44c60a4ddc41b45485e632ceaa0fb69b3cbd8b74df360",
+      "bytes": 1799313,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0124 BC-0900.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0126 BC-0850.Civ5Save",
+      "sha256": "afa384f82b6f610bca11d9ccca27dc8b720d5ced5972a94d6d5fa7b9114b74ed",
+      "bytes": 1824575,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0126 BC-0850.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_0128 BC-0800.Civ5Save",
+      "sha256": "d5bcc6b853d6526f64735f263e1ecc5fd7253d5d94ca04b621ce7fec8f06b3ba",
+      "bytes": 1852796,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0128 BC-0800.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Initial_0000 BC-4000.Civ5Save",
+      "sha256": "ba48ce8cec9f411d34874f18e13c36e53834bfd9ed110056b45408aa1fd31887",
+      "bytes": 516296,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Initial_0000 BC-4000.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0000 BC-4000.Civ5Save",
+      "sha256": "0eb8b6e0d0b59aa33899ebf5b36cae4198ba349b3a6acf24913922781e149f83",
+      "bytes": 518406,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0000 BC-4000.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0090 BC-1750.Civ5Save",
+      "sha256": "25dda15b9446aab6fd3372e739287fab919d19c9bf7ca1839436ba758e3b891a",
+      "bytes": 1387419,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0090 BC-1750.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0092 BC-1700.Civ5Save",
+      "sha256": "5300e10a0f4051a7153ea475b48ce69e066b9ad9413c51ab1cc65ad5816bbb33",
+      "bytes": 1410385,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0092 BC-1700.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0094 BC-1650.Civ5Save",
+      "sha256": "43f696829725da1d0c0e0f4294a5e2571ef9bf54d7be81fbaa1032f56633e54c",
+      "bytes": 1445946,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0094 BC-1650.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0096 BC-1600.Civ5Save",
+      "sha256": "f40ec820abdc8cd5d77c4808aaa5b09676094d326459c68704b53c6c5206703b",
+      "bytes": 1464692,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0096 BC-1600.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0098 BC-1550.Civ5Save",
+      "sha256": "615653ee49f94f36de4ed49de7bd71e136e40ea51e63f7194b92ef1b9a9cb94a",
+      "bytes": 1484435,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0098 BC-1550.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0100 BC-1500.Civ5Save",
+      "sha256": "2f04ddd6fd0f6b5b74dd20166ae985c33dae2e18afdd6fff63e396afa8094c98",
+      "bytes": 1506190,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0100 BC-1500.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0102 BC-1450.Civ5Save",
+      "sha256": "ada4867aa7c5953973f4abadfda8bb035943ce5eeeeeb90d2ef12d5798d7cc9d",
+      "bytes": 1526436,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0102 BC-1450.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0104 BC-1400.Civ5Save",
+      "sha256": "a0168a9310c4cb0bde50992ef158f03bc57398513b1cffd34a2b6223c5741dfd",
+      "bytes": 1542715,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0104 BC-1400.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0106 BC-1350.Civ5Save",
+      "sha256": "2aa6956526dd0890b8fc0ccc5953432dc5b9af9f1d069c25f1d4ab2f9c113a78",
+      "bytes": 1558337,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0106 BC-1350.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0108 BC-1300.Civ5Save",
+      "sha256": "0961319dc576e7b23de3e40a0aff08c76d533edfad5516f9d22162a8918067cc",
+      "bytes": 1584845,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0108 BC-1300.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0110 BC-1250.Civ5Save",
+      "sha256": "d5d01b3d5ae0e22512e2af8e7b6ef985237de798208c07a761ab295f648fab2d",
+      "bytes": 1616257,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0110 BC-1250.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0112 BC-1200.Civ5Save",
+      "sha256": "e774de6e3c87276293d7fe3cda60bbf58e464c629ff000ea606e7f3e9cc6de53",
+      "bytes": 1634360,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0112 BC-1200.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0114 BC-1150.Civ5Save",
+      "sha256": "17baab671a18b33ff8da52c571ebd6ab49b36c1c7f208a9bd0352f77a8c16616",
+      "bytes": 1666232,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0114 BC-1150.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0116 BC-1100.Civ5Save",
+      "sha256": "86611f14e5533d861a053472561ed893a3b1152e128c73f1653af8cc0dd045c1",
+      "bytes": 1690716,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0116 BC-1100.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0118 BC-1050.Civ5Save",
+      "sha256": "3fe000cc47fe7ac1652978b4d0efb55a193889c2b35c8b14a01fbe9f46d469b1",
+      "bytes": 1717338,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0118 BC-1050.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0120 BC-1000.Civ5Save",
+      "sha256": "a81ed127dee1c5497848c3503312d92b3809c0f8940b69cdb02fe4fbabcc1da6",
+      "bytes": 1738304,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0120 BC-1000.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0122 BC-0950.Civ5Save",
+      "sha256": "3ce78cb18526a1ef62bc8338ae47959b5d4fb35b2da009c092b48eb2f198dad7",
+      "bytes": 1763458,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0122 BC-0950.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0124 BC-0900.Civ5Save",
+      "sha256": "d9d2cb0df7dc981c9dc702adfbfe143cb33bd4cd5dbdf17aba24fbccc6db893e",
+      "bytes": 1788672,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0124 BC-0900.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0126 BC-0850.Civ5Save",
+      "sha256": "35af34111fb7651f1fffecd2a6824e7a1ebef60989be2906f54c018230418dfd",
+      "bytes": 1813715,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0126 BC-0850.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "bytes": 1842543,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0128 BC-0800.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\autosaves-before.json",
+      "sha256": "50d90ffd6a382192427545425b5b29360080bc8d941d4caa27848660c9ab3a80",
+      "bytes": 17256,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\civ5_uiscale.log",
+      "sha256": "3e88755518f6874a54ee0924eb5a44b0eb3715eb566da6c7aae50fa3cc98af04",
+      "bytes": 31702,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\civ5_uiscale.log"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\client-surface.json",
+      "sha256": "327a601b39aba7015eba0385c38923348b88d8d3c9d43ae54799fb35c1638dc8",
+      "bytes": 348540,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\client-surface.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\crashes-before.json",
+      "sha256": "922c47e0f5330e8f7e6fa636d57f12b43024bf81950b4a534496d02036d00742",
+      "bytes": 1815,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\crashes-before.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\CustomMods.log",
+      "sha256": "6aed336c6aa88a8490ae99b7a386faeba84db27b8ed58bc22be5d784ac5b9116",
+      "bytes": 43359,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\CustomMods.log"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\finish-memory-check.json",
+      "sha256": "b28ff6e2af7fe840983936b4cf3870bb1b4ea161ba5135558f4de854c5702bc7",
+      "bytes": 2212,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\finish-memory-check.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\finish-protected-check.json",
+      "sha256": "25c257bb4dbacb2776c5a8a0402303648d5d06d6f3b874635a6405d51bf9a004",
+      "bytes": 5204,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\finish-protected-check.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\finish-report-manifest.json",
+      "sha256": "db0f81d883ed57a85c74f27675c29445098ee94d643250e8e6fe19e8be1dde11",
+      "bytes": 5549,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\finish-report-manifest.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\finish-verification.json",
+      "sha256": "11eeda8a6732380b682ea98ec2edb5ec1c3b3338512f47a266fa7160d7ee9e92",
+      "bytes": 4868,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\finish-verification.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\input-autosave-after.Civ5Save",
+      "sha256": "678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9",
+      "bytes": 1843328,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\input-autosave-after.Civ5Save"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\input-save.json",
+      "sha256": "a1638f9e43b68c0d1ba8c1d2c1e05401a87ad750e40dea0da1083ef3447cfe06",
+      "bytes": 532,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\input-save.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\install-receipt.json",
+      "sha256": "39f2e7bac8803ff99ac470a1ccdef7382e6102a13ff734adb188b0f27badff13",
+      "bytes": 1238,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\install-receipt.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\launcher-memory-lines.txt",
+      "sha256": "f916151befc1a9090b0089cd60cad420b9951b4d9580f92c95da7fb66b53c1bc",
+      "bytes": 18105,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\launcher-memory-lines.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\Lua.log",
+      "sha256": "a7fe03b15c0a38b9a4a81477249275f5c92e29031c5892a511cc76cb3d4c8446",
+      "bytes": 54316,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\Lua.log"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-001-021329.json",
+      "sha256": "30d0342ced536d688656f556ca830f0960676071e9dc39b328d161e8cfe50bf5",
+      "bytes": 291529,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-001-021329.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-001-021329.txt",
+      "sha256": "392fc765dc5fa7e4ae929754a79faae0239be8204e30bc65bfd387332fc54849",
+      "bytes": 746,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-001-021329.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-002-021349.json",
+      "sha256": "c51b8c66d1484d0d3419a261d0c435719badc302c1fd5854d1532fd359d1462c",
+      "bytes": 636580,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-002-021349.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-002-021349.txt",
+      "sha256": "9d16513c2bd79b3e908b2b87c753aa0e0eeadeb1dac2e3fb217143c249f2839a",
+      "bytes": 746,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-002-021349.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-003-021410.json",
+      "sha256": "d7a1895b709546223ed40be7f737e48471e3dc8dd29252506767354b9d6c9b8b",
+      "bytes": 901438,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-003-021410.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-003-021410.txt",
+      "sha256": "217d02d13fcb9297841108839d8862c252a833d94e2d0545286f678ad6b60a57",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-003-021410.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-004-021430.json",
+      "sha256": "2f084deca93949179b6f4445dd65c64d5d34647159707f5b0317b9c5b7291701",
+      "bytes": 914977,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-004-021430.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-004-021430.txt",
+      "sha256": "a699f30489f38ca5b24fee7cf224e2611f5febfc88bd1cf758af919400bae778",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-004-021430.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-005-021450.json",
+      "sha256": "1cd722faa2c050dc2fd68c1235e1a6c0a06c92c9700bdc1b9144d37722498c75",
+      "bytes": 1247400,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-005-021450.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-005-021450.txt",
+      "sha256": "11994cd17f2e3391a4fe9119c52100ad283e82b50c11a02a323bc38da7a0c9e0",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-005-021450.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-006-021510.json",
+      "sha256": "98dcd98657ae611d575c930648c92800c754210340de34bd3a6f9687259f2402",
+      "bytes": 1250533,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-006-021510.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-006-021510.txt",
+      "sha256": "02872446cc758b873347fe51bf2b5a9840750433f5f2b17d00dd109c65647fc6",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-006-021510.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-007-021531.json",
+      "sha256": "edb9a7d72d919d7de2f4f69704941e8fec5aa6631fafdd90c0da9f548a884f6b",
+      "bytes": 1248468,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-007-021531.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-007-021531.txt",
+      "sha256": "12268fc7d0d490c0cacd94813b6ef9cb2fb3e80fbc20fad3991394c0a35b57ba",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-007-021531.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-008-021551.json",
+      "sha256": "7c261d77548a33b54c4d3383f712a9bd06c772660c91e77c2472a3642dd57370",
+      "bytes": 1345207,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-008-021551.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-008-021551.txt",
+      "sha256": "269b54fdcca04e09689dd59e2a55a67d9f1b883fe5c0021d907d020fabe7ff0b",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-008-021551.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-009-021611.json",
+      "sha256": "2379ca44683a0796d9a1f49cc0355df72530a9088e87eb0bc391d4624410cc69",
+      "bytes": 1580244,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-009-021611.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-009-021611.txt",
+      "sha256": "ef0f4e81de8ba8369e37a81aa3381ebc789cca885c75f789416259e495a6adf1",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-009-021611.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-010-021632.json",
+      "sha256": "b4e244ea42118e3431a9606ce76152f18130140932508aa36c3968bf0b65e058",
+      "bytes": 1783199,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-010-021632.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-010-021632.txt",
+      "sha256": "cd50f18be6687048e96c0e073a7b3fdfda3a4ff2838d140dc6aa5f378f752eb2",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-010-021632.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-011-021652.json",
+      "sha256": "2c3a2a07b81e73c340d67f7b4a6b6a164df73521ee83883ecda10be711020b2e",
+      "bytes": 1783545,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-011-021652.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-011-021652.txt",
+      "sha256": "8bb3c81dc9b8dfc9c82af884f473ef372687746baa4fba1b5ee6689c03ebc10a",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-011-021652.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-012-021712.json",
+      "sha256": "559a2763ee5409b5eb5ed45328a43f415b969c7bc6815c51edfdcf94d81b1d8f",
+      "bytes": 1763265,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-012-021712.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-012-021712.txt",
+      "sha256": "91c5aedb1a7e4df09df497fc8352196c2622af31cabd7b69bea8e27e7bf59276",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-012-021712.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-013-021733.json",
+      "sha256": "f01c35e0502f2a50386919f9d983e8aeb76211577b274edd976553bb66b7df61",
+      "bytes": 1771803,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-013-021733.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-013-021733.txt",
+      "sha256": "b36bb5ae987509f328bd1be0a6a4e04076594d70176c565bb84f547ef3b03d19",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-013-021733.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-014-021753.json",
+      "sha256": "312968ac2f4279ac0f5f3e06a65b166b0c739253a1c64519d922480dca386898",
+      "bytes": 1811773,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-014-021753.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-014-021753.txt",
+      "sha256": "1ff4a5f956af82264fea2fa86d104eeaff56babeb02e89e8448fe7ea7bcf2ac6",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-014-021753.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-015-021814.json",
+      "sha256": "77d576da9052effe4bf89cd449ef4e123adb554382b574a431506fa1c06e2b0f",
+      "bytes": 1813821,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-015-021814.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-015-021814.txt",
+      "sha256": "14814217acd0e0037b4ae6a0e7b06c4a7238dbbc006f228895b12f02a19c8d00",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-015-021814.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-016-021834.json",
+      "sha256": "0be234b301a0f36bb4d5c015d75eeb681283e56fe5ddaeb05810368907d2148e",
+      "bytes": 1801857,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-016-021834.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-016-021834.txt",
+      "sha256": "81ad577956e5cea00277800b6834619be01da5774ee580286acd0945163ff2e4",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-016-021834.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-017-021854.json",
+      "sha256": "e1b3ddde6835489ec6b74b68b95e976c20967e9711b567ee8a1c250302fe6446",
+      "bytes": 1806490,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-017-021854.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-017-021854.txt",
+      "sha256": "5ef3cc645c0563fe7fc68d67a630c0285f5174774c93fc6f50d2e944e511b1cb",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-017-021854.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-018-021915.json",
+      "sha256": "fe1d28cd26b9e86fedacb8a72e2ee5e8a94ffe30274749273207a4c0575aca1f",
+      "bytes": 1810301,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-018-021915.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-018-021915.txt",
+      "sha256": "e9617fa389217cb7f60c3ae5322646e4dd1425c5c78e8a538842b7980cb43270",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-018-021915.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-019-021935.json",
+      "sha256": "8a86185bd3edb9d8e1f03c60deeb782539084d1b31e8e66edecb11127c9061d2",
+      "bytes": 1820090,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-019-021935.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-019-021935.txt",
+      "sha256": "55d0fc0f5fad40d2121f1860534f1f9e24744d05a0f7c40c66f4b75bea8f4586",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-019-021935.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-020-021956.json",
+      "sha256": "285f664ebdcfd1e4a71102d726529c81136837198d6f5c6c47d7b625569c370a",
+      "bytes": 1825628,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-020-021956.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-020-021956.txt",
+      "sha256": "66e13cc7d9a3dd4588a0fae25552cc2571ba13dc52c9b2ad1267a787fedfeb78",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-020-021956.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-021-022016.json",
+      "sha256": "294a71f7ed483b5696f779ae2f87092c839000afb2afcac3b10c686ef874c086",
+      "bytes": 1828211,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-021-022016.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-021-022016.txt",
+      "sha256": "d11d47f50d5795c6f17ca8f8b16ef9f3d8b893575c91f7b459cc07a23d8f8b9a",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-021-022016.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-022-022037.json",
+      "sha256": "e6ae946a220851b99a917bb05ef52630ea3c4db7e69aede417d2aa9e32359d81",
+      "bytes": 1826632,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-022-022037.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-022-022037.txt",
+      "sha256": "a5db7b37f4c2876e9efba5f8cde1b7187c0d386090458e07c7b11380f155f8cc",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-022-022037.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-023-022057.json",
+      "sha256": "42640e732a12d8ceb15b2ea38f90784cb0adf5c34505bfb3a47cab8bed05b7e4",
+      "bytes": 1825306,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-023-022057.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-023-022057.txt",
+      "sha256": "ae8861c9e42d6a3fe0657bbbf08ef2667553112a76b0154dd0ab681e6073328c",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-023-022057.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-024-022118.json",
+      "sha256": "5bb031c0cbfd05da231d6b2a625cc9cc54224fb71e87cd03dc1243bc493eeb4a",
+      "bytes": 1834385,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-024-022118.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-024-022118.txt",
+      "sha256": "f5158776057edfc4e5b1f8e0ae95dc25980426e983249097e1162475fe86165e",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-024-022118.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-025-022138.json",
+      "sha256": "04572acab8265953c5e54022fed8cb85546cd44854c27fb6cbed2f2fe3570a62",
+      "bytes": 1832961,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-025-022138.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-025-022138.txt",
+      "sha256": "0561cb53ab8906fd9d46820cac28bd2d2961f747ce7c4a0ee5f83f250438e523",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-025-022138.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-026-022158.json",
+      "sha256": "7f91782cd4277595073ede48e1464c29872fd07c7c66f8796e3953be00cfd46b",
+      "bytes": 1805329,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-026-022158.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-026-022158.txt",
+      "sha256": "9c88a7edf4655d29cd0185557ef193c3456eaf8e1bf03bff7e9aacea2e66ea71",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-026-022158.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-027-022219.json",
+      "sha256": "823ead4f961e113f38a034c0d87a98141a853f126bdffffa2fb5701409842ce7",
+      "bytes": 1805329,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-027-022219.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-027-022219.txt",
+      "sha256": "be039af9d3478f7eb2bdce9ac51e388210aaa4a8b4b87a99f41a9df98b3546eb",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-027-022219.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-028-022239.json",
+      "sha256": "04014b57ff321a3847b7e0dc39a7e9e4ecedc667af449e126550b80f67584cff",
+      "bytes": 1804285,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-028-022239.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-028-022239.txt",
+      "sha256": "acc3b9bbe195a79b53980a1e416efb143abe524e04e0428e2fd5d801871636a3",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-028-022239.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-029-022259.json",
+      "sha256": "29a90e439f3943c4a07478cbf7cbbd033504bb3d02338bc20644d851378b1567",
+      "bytes": 1844717,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-029-022259.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-029-022259.txt",
+      "sha256": "1977cfe57596cde5dcd3a0291a1117ac50fe2067e3571090f1bdd07fc4b5da3b",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-029-022259.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-030-022320.json",
+      "sha256": "3da21afef671416f4d7748c77e31f871c4dd834b96ba8b363625be355e2286c3",
+      "bytes": 1845071,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-030-022320.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-030-022320.txt",
+      "sha256": "4121109805bd1bb3c3384fba07626924f0eabc9954fc12a0940c7e331c37b176",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-030-022320.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-031-022340.json",
+      "sha256": "48d5c018557e705e573457d1d42de7f851822039d048fa81814f785c9096d1a8",
+      "bytes": 1857408,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-031-022340.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-031-022340.txt",
+      "sha256": "ded497e10bb19bace48a2021592edf380d24b27b110472e70c2fd8d829e22529",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-031-022340.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-032-022400.json",
+      "sha256": "93b39280d61d7475a90a04bdf6d46186cdada7229ca7c25bd6c4ac74674e9538",
+      "bytes": 1847826,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-032-022400.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-032-022400.txt",
+      "sha256": "5026c7a3065fdf2a438f6c77e6ab1bbb1b6a36af34b0877fb37b50945cc661d7",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-032-022400.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-033-022421.json",
+      "sha256": "efdf7d75b1793384406509d5a1cc98d0d158a9f282491651ad640b4ee84d773f",
+      "bytes": 1847634,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-033-022421.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-033-022421.txt",
+      "sha256": "cf1031d3893db22816394e74312cc67355af5592bc38332721803a8d76b25d0f",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-033-022421.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-034-022441.json",
+      "sha256": "972899534aceb5ade491f3c40c68607e69cd4cffd1ab11400afd067d261ba17f",
+      "bytes": 1839014,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-034-022441.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-034-022441.txt",
+      "sha256": "2dc24436f277ccfe41297dd05e884d60edf58ec0fa5f5313ae7b00d8cd443d81",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-034-022441.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-035-022502.json",
+      "sha256": "26dd1089d06c14963f4e506295ba50b495d77c2aceb5a7b100ed258c7dc91647",
+      "bytes": 1839013,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-035-022502.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-035-022502.txt",
+      "sha256": "25ba658557fdbd7b4c377b9b1491b19285323e9cd009e1e1026f42e1df9d1b3b",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-035-022502.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-036-022522.json",
+      "sha256": "85976f3f1828784e95f4e1d05140d2d0364e419cddca39c2cac9b669758be854",
+      "bytes": 1846783,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-036-022522.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-036-022522.txt",
+      "sha256": "7c186a1602d8eb69dd34ea2e1ffff26f37411506ec4109be94e4ed75e1bccbd7",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-036-022522.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-037-022543.json",
+      "sha256": "9c016c503880d80b12b236b5cbc814c237ff28b31311ecb3b079df034f36b4e4",
+      "bytes": 1846783,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-037-022543.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-037-022543.txt",
+      "sha256": "92e0ddbd7b2269314d224529cc591a0732f0a1a7f5947ed479f5ec1732b42c5d",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-037-022543.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-038-022603.json",
+      "sha256": "001bbd83d9ef42c91405612fee9e1df7ab4ccc800124ee2887381ea6b6acae89",
+      "bytes": 1851622,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-038-022603.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-038-022603.txt",
+      "sha256": "ed006f881f120527479461b8d46b23d6b8a0c36da7d5939e9694c502e55b2a83",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-038-022603.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-039-022624.json",
+      "sha256": "5bd281af456df93d8714809c69aefaedeaeba25af3a967c0f9192e4f6b58e81f",
+      "bytes": 1855422,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-039-022624.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-039-022624.txt",
+      "sha256": "c8d311b11c9940bdd3581ebfbbb0a639b78d916d51ba73774b557cae692949bb",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-039-022624.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-040-022644.json",
+      "sha256": "67df72fb131965c62c7ce51b72b847205bcf3f8fb200cd2a9b771490f32af5d2",
+      "bytes": 1857331,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-040-022644.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-040-022644.txt",
+      "sha256": "e9c3d17b768d644b16a9486a65fc7a055a351f5a5e64ac907737cc1e9eb5eb24",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-040-022644.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-041-022705.json",
+      "sha256": "c3951c54c6b4f3813726a1a71755fefa92190142620bff2aa8154a49cba51782",
+      "bytes": 1857675,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-041-022705.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-041-022705.txt",
+      "sha256": "9bf6562e384b3a390e575bf30e5c9da285c7ce4ecccefdeb0350eaa605ed9ee0",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-041-022705.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-042-022725.json",
+      "sha256": "ff4fcc8908de21669ccc460d5d48f864478e40360c87d685fe5bee904e3d7376",
+      "bytes": 1857681,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-042-022725.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-042-022725.txt",
+      "sha256": "429e989ff52cec4a8d47260326ed03e2d2d5eb2fe6bf19861f81dcaa5f5844c5",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-042-022725.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-043-022746.json",
+      "sha256": "6b1d23073d14e6ed5c642ebb98fcf380e2c2b377c9ac31970d2d56c4a6ef8ed5",
+      "bytes": 1858023,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-043-022746.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-043-022746.txt",
+      "sha256": "17adee8b4cfec593694ef4273397e56d440cd92625e4fa397bec4e46cbcaf9ce",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-043-022746.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-044-022806.json",
+      "sha256": "71d4fb56a6ca9b1510554a2f2bfbbc00fb4a2906d5a842b6c32e228ac720e435",
+      "bytes": 1858203,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-044-022806.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-044-022806.txt",
+      "sha256": "ad1c7dc04ce5492285a30662f215348e10fc260020d4e5d068c2875fcbec7c56",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-044-022806.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-045-022826.json",
+      "sha256": "40bfbfbb0c3b780f155464941570a0a82d4d63b9be612ff97605aaf630348249",
+      "bytes": 1860602,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-045-022826.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-045-022826.txt",
+      "sha256": "66f94462ef59a0db897e35c980f2de8758eafa026ce2fcd3a2da1bb7fb484e43",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-045-022826.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-046-022847.json",
+      "sha256": "60266b80b41d9993d2705b431e14ee20561fbaf9f90f89027407e7e1a372e9a9",
+      "bytes": 1879489,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-046-022847.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-046-022847.txt",
+      "sha256": "a9c737aee24c1205beddb93ff27d3f8abf5a4f2a37599e280abf37e97f6e8139",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-046-022847.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-047-022907.json",
+      "sha256": "56a44b7962ae158100b4b4af37348b6cd9602dd56baddfd2f16cb2d8bf23e317",
+      "bytes": 1869202,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-047-022907.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-047-022907.txt",
+      "sha256": "e120e71f3fcb996bbe6c960cc079a640ebfee14e59981c9eded53c190092b2a5",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-047-022907.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-048-022927.json",
+      "sha256": "7f4b493134488b7de4f72f6141d5ce021fdbde24bcf55daf8d4ab13e1817dcd9",
+      "bytes": 1891014,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-048-022927.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-048-022927.txt",
+      "sha256": "c9a37d94882c6717a3170df1b5fe8d60c32df47e49a0e7dd02a6e2378a484601",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-048-022927.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-049-022948.json",
+      "sha256": "5c62e62285779363be4dd83e1060409e8c1dbf1bde84f3362d6dacbb04cbba34",
+      "bytes": 1891381,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-049-022948.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-049-022948.txt",
+      "sha256": "facc0ac7afe58e97a0a2563b831d960bb009530b718924598f21e190b6b398e5",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-049-022948.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-050-023008.json",
+      "sha256": "597356468f7741f49a630d07e269daf7462a6b7c47e24c64d7c8053aa95695ca",
+      "bytes": 1877223,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-050-023008.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-050-023008.txt",
+      "sha256": "3d14eb8bbd34cb03ca76360ce8f6911b1791a61a7c00023ae7df394ec4370844",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-050-023008.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-051-023028.json",
+      "sha256": "f561f8166af8b37de4fbb1de361ebd5738932b2f860ab893be91894ae048c2a4",
+      "bytes": 1884834,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-051-023028.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-051-023028.txt",
+      "sha256": "d26050aa939d9985a65be688bf37cb810639e6d95942578b2eecabfa375897a6",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-051-023028.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-052-023049.json",
+      "sha256": "13ccfcadfea5138298df8816b2762037d512ec31f7e6a26f7f2c27fd97573853",
+      "bytes": 1875861,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-052-023049.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-052-023049.txt",
+      "sha256": "1a6a3d85ec2924260f8acb9a10d8414ce21c32f2b618d5e89213a6471d18d5ad",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-052-023049.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-053-023109.json",
+      "sha256": "d92eb56fb0751c22623000e8ce4831db9f29ad7ec0b69043d2c1dace8ecabd81",
+      "bytes": 1881588,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-053-023109.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-053-023109.txt",
+      "sha256": "1d0682fafc1aca20e6f41d8280daf20636d985368a0ea2a045b5433d8c9d6ce9",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-053-023109.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-054-023130.json",
+      "sha256": "fb75430d8031615ed9334d26b420d997870e695546ad78fd9fba8f31430187d4",
+      "bytes": 1879814,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-054-023130.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-054-023130.txt",
+      "sha256": "f6f67acc6c9a3a73d87f44805ab67442b7970ed415f29ef41d1334a882b2a114",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-054-023130.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-055-023150.json",
+      "sha256": "7ade6d29297bb24b70137324327856b3ab68362c8ccb3f567f1b95aaa50493d8",
+      "bytes": 1880205,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-055-023150.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-055-023150.txt",
+      "sha256": "cc05bf428fe4229334f6c4e0d0f70ac00137d21efacca6bbd6a8fe8fa18d18cf",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-055-023150.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-056-023211.json",
+      "sha256": "26f1c0d54f8432d8f25a2d8c55842a98654213d93caf5dcb44d3c073f0551020",
+      "bytes": 1879180,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-056-023211.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-056-023211.txt",
+      "sha256": "c09d9d3c403b2072ac7a6790f339e21fcb54f133af1f6e2abaa95be9e64e6ba2",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-056-023211.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-057-023231.json",
+      "sha256": "5dc8167e493a288f9dc9e0eca53426a42cc4f59a6ce8e15068ff5dd4c8db90f5",
+      "bytes": 1878625,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-057-023231.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-057-023231.txt",
+      "sha256": "eb5d9d1e2957786dccb4a66baa75d41b503dc623f7dfb0ae60b992dcbfcf9b27",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-057-023231.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-058-023251.json",
+      "sha256": "e04ecce16d809c572bef42600e768ef38b658ddfaebd53f1ba49d53a98a258fe",
+      "bytes": 1880202,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-058-023251.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-058-023251.txt",
+      "sha256": "4870890245f10c22fb460bedd0aa083f0a03368b7ebb60c3e5fa633b68b88244",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-058-023251.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-059-023312.json",
+      "sha256": "e8b5629591e302e671c494b2b0fdb08065e85060b357c3d7dc50605bf12a070a",
+      "bytes": 1879696,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-059-023312.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-059-023312.txt",
+      "sha256": "9af1f1c19c9e208e12ef10fec0b1a89af6ec59579beefebf7c00fac10d2e54f9",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-059-023312.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-060-023332.json",
+      "sha256": "512c2056faf94ccd307d51e231ae85f53831c91f996601087e8594d2beb8db09",
+      "bytes": 1878655,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-060-023332.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-060-023332.txt",
+      "sha256": "523c21746a35f714fe0d11f614be29a76715d1ee0a9181521c3d441d0eac0698",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-060-023332.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-061-023353.json",
+      "sha256": "a44e049cb1d80a2fe218198e0b8b97ae01500d8e7dc2c8381812dd17f039fbab",
+      "bytes": 1878654,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-061-023353.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-061-023353.txt",
+      "sha256": "d5c3e5272dd8f9793a44d3d789a5ab7ec6f8336b6e4a7824b93f8aee507fb7e3",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-061-023353.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-062-023413.json",
+      "sha256": "7ce978690998f7f3f969c361424f5eb35e879ebeb9dd0ad6628cba2c852cc166",
+      "bytes": 1880231,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-062-023413.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-062-023413.txt",
+      "sha256": "6b16b9c5097ace6c75ceeaec431aab5c3468338ed4dff32e6e19b10b72f16e84",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-062-023413.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-063-023434.json",
+      "sha256": "78958cde4a08c9fed3622a6efb1e770255904e8fc5f4ea8d770117876f04615c",
+      "bytes": 1879881,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-063-023434.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-063-023434.txt",
+      "sha256": "70467b254be3b482075af1baf075f740471ead758cb6c6039deb719751951c87",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-063-023434.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-064-023454.json",
+      "sha256": "82e940e0ab899d9f9f0cab902838ddcbf5f669ffdaf7eab98ef03c1995c8b317",
+      "bytes": 1879881,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-064-023454.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-064-023454.txt",
+      "sha256": "86831cede4c241e36a26dfd70293f25384983d29f1c7c452e833785e086dd67a",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-064-023454.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-065-023514.json",
+      "sha256": "dd6dc0957bff58e688a5b5e3bc5fe89d248969337aa42975fb604844ea83aa62",
+      "bytes": 1879882,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-065-023514.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-065-023514.txt",
+      "sha256": "d0c79287ca4b36ecd0857f9c3cde9192b5e38dbc4538c2b6d01dbcf4e527b7bb",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-065-023514.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-066-023535.json",
+      "sha256": "31e3110b6688a4844b2f55b5fa16c239b179cff7362107bde38f11a7b45fe750",
+      "bytes": 1879533,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-066-023535.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-066-023535.txt",
+      "sha256": "ea5df69a9add21b5c5d666a9a58a643d080a3940d8aac9db40ed939fd1d4f249",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-066-023535.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-067-023555.json",
+      "sha256": "a0f279a2de3cd13e9f4fc0b874cafd890c8b5c20485d8195a06af5c2c90ae027",
+      "bytes": 1879186,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-067-023555.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-067-023555.txt",
+      "sha256": "604e78f6b66de8a9f09d371cf2797dd09b95bf8805a694da74631f14a15245ff",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-067-023555.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-068-023616.json",
+      "sha256": "bd19f064936f8e0032ded9914592b919216c181ba246e51f07429ee6d01864c7",
+      "bytes": 1879187,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-068-023616.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-068-023616.txt",
+      "sha256": "4b6623cbe27101a62f5860c969234fb58cc454029cce1b084d5722634de66089",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-068-023616.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-069-023636.json",
+      "sha256": "cd8a166e3603833fef5a159a728a3f739cf56923221b40abc4a14e787d5dd69d",
+      "bytes": 1878837,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-069-023636.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-069-023636.txt",
+      "sha256": "ec4fbf2e31d56d9d38e944656f62d1037ea0e1753869e036b985e9c5bd833625",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-069-023636.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-070-023656.json",
+      "sha256": "99cad28ddbfe2f5336f868cdd0f3df1640ff28e07ccf2aa5bb8c1e8ca19686fe",
+      "bytes": 1879182,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-070-023656.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-070-023656.txt",
+      "sha256": "fa4966bf7d6cf8743f565a3d5cdef381466a0b4028fda42216beda6d23e4736f",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-070-023656.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-071-023717.json",
+      "sha256": "94ab670c4ac9a7235b5123516ac5730cec4573b57a789b4e201eebce96e4bfb8",
+      "bytes": 1878832,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-071-023717.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-071-023717.txt",
+      "sha256": "2ecd6fdde74ccfc46526751318c9098becfd7efcf2a636af68db08fdc7b71a0e",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-071-023717.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-072-023737.json",
+      "sha256": "3553845b58725d24ccd23da6ec6277f297f1bf6213b660fa29af590ec3423133",
+      "bytes": 1878826,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-072-023737.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-072-023737.txt",
+      "sha256": "b2626a9f7332dcf298244cec463d7e1c576e66f63b8c2e4ff0c0d26ee52d90a1",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-072-023737.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-073-023758.json",
+      "sha256": "95e7d0195a8fe0dbece941cd9ff49424ee62d3854d216291f73b72261c860893",
+      "bytes": 1878828,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-073-023758.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-073-023758.txt",
+      "sha256": "6af02e9dadec8926cc5861f0731a80a18ca56b62901ab5dff95bed2b72cfe005",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-073-023758.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-074-023818.json",
+      "sha256": "f275198b758f2971d7eae449e7f8c1303dd54d1107a147e6f430e6544e9b83ee",
+      "bytes": 1878141,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-074-023818.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-074-023818.txt",
+      "sha256": "ffec75d06bfd944739cc81b78b8e395bca006ab80e097023a0903d6ac7ba301a",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-074-023818.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-075-023839.json",
+      "sha256": "0d8efdb55f2c10c1a86130d014053b808090c225081ef57929e0a794498a9e6f",
+      "bytes": 1878834,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-075-023839.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-075-023839.txt",
+      "sha256": "52c78afe15e457746d6dd5e94f229a34209a139772a86fd15e7266ebf89ab4e7",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-075-023839.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-076-023859.json",
+      "sha256": "5fe45ac87411fe95c34597f819bc4920fb8d0469f3896f4b804d63e91424df25",
+      "bytes": 1880233,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-076-023859.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-076-023859.txt",
+      "sha256": "e1e2ce1614011856a23e0543df756273ea959c351b4084e8623990648d1393f7",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-076-023859.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-077-023920.json",
+      "sha256": "eed7653c116ad492792756a8a89a9ec8832a1ee1dbe6930b422aef1865583bd8",
+      "bytes": 1880552,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-077-023920.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-077-023920.txt",
+      "sha256": "20ec2dae2fd30cf4c75bed9077fbf296355ffc8c97044b18dbd15ea6b9ea30a5",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-077-023920.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-078-023940.json",
+      "sha256": "617f48f9580013c2e6765f771bd011777b726707a1c3c2aee428096226956ada",
+      "bytes": 1880558,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-078-023940.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-078-023940.txt",
+      "sha256": "4a72882db629f966abb3dacf0840e774be7ddd55ea38c213d8eb8dbec93dd323",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-078-023940.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-loaded.json",
+      "sha256": "97cf072947c24bcfd54f20c16d0be018bc7ca9b3482c77ac9538440b3073e04d",
+      "bytes": 1814513,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-loaded.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-loaded.txt",
+      "sha256": "6a9a82cd330d9097ba3509aa6d3088b172fa243d6ac4ce3dd2253bcf42a49aac",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-loaded.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-menu.json",
+      "sha256": "70b80d60f76efcaab94e0f5e67d34a53c1cd79053c1df51feebe2e53d32f26ad",
+      "bytes": 905058,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-menu.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-menu.txt",
+      "sha256": "763a6591e78b9bf99becff5361fc24b2942627f2806b9b7c22e183bf5f6abcab",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-menu.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-01.json",
+      "sha256": "00af83e4a79d54b734ee3260116dc17b692d52cf5048efaaad116c3a71768f00",
+      "bytes": 1830281,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-01.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-01.txt",
+      "sha256": "829186df5953e532898f1db8d89126bd42594363d59e197cdadb033f96f8c6df",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-01.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-05.json",
+      "sha256": "26bb9482ccc39b41c7723e5d59b8531636f0a0af149c5be775b0727b3523c69f",
+      "bytes": 1857857,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-05.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-05.txt",
+      "sha256": "14e30c23f51464d1dd8a9f5bd42d86abaa655d0ef566c0abb184bdd90870c387",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-05.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-10.json",
+      "sha256": "c2c6d13503d6ad785ed9a2768fd1043a122616da902dafb54ea942d4bd5aed3a",
+      "bytes": 1879347,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-10.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\memory-turn-10.txt",
+      "sha256": "487e814643b46cd1be1ec4829a4f05dbeb4d2643ecc7f10bab4daabd8290b2a9",
+      "bytes": 791,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\memory-turn-10.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\output-save.json",
+      "sha256": "fbf1979130d7244d9d67853ba50f842ab2468121f120147249090c2763484a86",
+      "bytes": 373,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\output-save.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\owner-play-v3-003824.json",
+      "sha256": "80c2684973d0ee6c317e72dddb7f48e4b5622a11d9bfe55a419dc92e6f7d5c68",
+      "bytes": 2074602,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\owner-play-v3-003824.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\protected-before.json",
+      "sha256": "6dfc32905383081d782fc242e8144dc74c167f77aa43adc8cf2cf391c42e7b48",
+      "bytes": 3329,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\protected-before.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0001-turn-129-turn_end.json",
+      "sha256": "1d4ddec0fbe87923743416a4b62e9e4380acc054bf7b2fea2e99f9dd037a3567",
+      "bytes": 1048750,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0001-turn-129-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0001-turn-129-turn_end.txt",
+      "sha256": "26affd88f66acc0ea00168b48c21efe5c3e3b333be32bd4b8cf4a359bc7fbc75",
+      "bytes": 346730,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0001-turn-129-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0002-turn-130-turn_end.json",
+      "sha256": "693cf8e21743f8f53d27153861ebf41fb0e3a624544059dca05479a232be5a7b",
+      "bytes": 1049547,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0002-turn-130-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0002-turn-130-turn_end.txt",
+      "sha256": "820b320f5e15d6a9e8ff2b87e53043a355f6488e213eeefe22b931fa23b12ddf",
+      "bytes": 347526,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0002-turn-130-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0003-turn-131-turn_end.json",
+      "sha256": "79873d6eb3f88a8954b65560116932f703c2e6ccca0e88388dd63fb74a242c1b",
+      "bytes": 1049706,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0003-turn-131-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0003-turn-131-turn_end.txt",
+      "sha256": "c6f0d85c3c3d2d5bcabb74edf8d9ced08522dfe747143dc57c9a18c5f8b51b33",
+      "bytes": 347684,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0003-turn-131-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0004-turn-132-turn_end.json",
+      "sha256": "526f353ede6dde268c6d65a4290ae0eafc783008e28349eac5c5d47d45dac66b",
+      "bytes": 1049772,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0004-turn-132-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0004-turn-132-turn_end.txt",
+      "sha256": "a8d23b33f5c252c4169cf7ae154912111c4430b6f87069267dbcfe754e7590d4",
+      "bytes": 347750,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0004-turn-132-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0005-turn-133-turn_end.json",
+      "sha256": "196f2b2e9b0387163963f6294f61a794863bcf43b931e84dede11112344a32ca",
+      "bytes": 1049880,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0005-turn-133-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0005-turn-133-turn_end.txt",
+      "sha256": "4dc5fb453fc1dddab7af2be2f9d9490e7d708cdce06b9fca31c1f2a4799f1169",
+      "bytes": 347858,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0005-turn-133-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0006-turn-134-turn_end.json",
+      "sha256": "adb55f083e58dbaf4f41a289413f9419c0d07e6d9a98a19266c9765d5ff62773",
+      "bytes": 1049985,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0006-turn-134-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0006-turn-134-turn_end.txt",
+      "sha256": "f5b99757740f542561ba033f0e8ecd13864e1dd74ab29fdbd911ac469ef64d97",
+      "bytes": 347962,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0006-turn-134-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0007-turn-135-turn_end.json",
+      "sha256": "675f19236eab8700e1f895bee209bc612c0307cedeec6996d5e85423b6368b7a",
+      "bytes": 1050103,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0007-turn-135-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0007-turn-135-turn_end.txt",
+      "sha256": "5de8757e43faf2119cbe7a545141707b05efe81cb735928e8a0f0130b06d3a05",
+      "bytes": 348080,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0007-turn-135-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0008-turn-136-turn_end.json",
+      "sha256": "acba88240c5fc8a3bc72c427e4b22f962b49b11e291c80c33e29ee14cebbb1cf",
+      "bytes": 1050173,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0008-turn-136-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0008-turn-136-turn_end.txt",
+      "sha256": "2e6bb0db8b776df0c3b73c28afea8da0a128c7d51ae57cc7b057a5e682f1fad3",
+      "bytes": 348150,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0008-turn-136-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0009-turn-137-turn_end.json",
+      "sha256": "a3da5e871bf665dda0019e3fa13752267a3b4e58ee87a034af52ae1c4ca4df2b",
+      "bytes": 1050275,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0009-turn-137-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0009-turn-137-turn_end.txt",
+      "sha256": "905c674a187b9d2a4174489bb1f2bf00aec7dc9e5c24f8cd2a5040146a21cd00",
+      "bytes": 348252,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0009-turn-137-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0010-turn-138-turn_end.json",
+      "sha256": "242c4ed3e644bb39d83b98474f51c64a75bb8ca1b093aac7f00af508dbcebdfa",
+      "bytes": 1050307,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0010-turn-138-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0010-turn-138-turn_end.txt",
+      "sha256": "a29bfe180d4f4628c2e0ec6fb14960cec8dc6cc43d76caacae40241dea28174d",
+      "bytes": 348282,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0010-turn-138-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0011-turn-139-turn_end.json",
+      "sha256": "d65b6832596478956671d69183574e096c54f1d97fe135e9f5860c721f2d76eb",
+      "bytes": 1050343,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0011-turn-139-turn_end.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0011-turn-139-turn_end.txt",
+      "sha256": "28d8b5bcbeea99fe44d91115c31fa78b72fece9ab13ad4d39b01de50a4631a10",
+      "bytes": 348318,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0011-turn-139-turn_end.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0012-turn-139-shutdown.json",
+      "sha256": "9a8f312b2c7a424cc1677e1a034dffd4e1b8d342e89337c11251d932129008a2",
+      "bytes": 1050445,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0012-turn-139-shutdown.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0012-turn-139-shutdown.txt",
+      "sha256": "f4272e4d8aa8ff772e23087f01143091995f06e79a71265e8e379bd6bff2f23f",
+      "bytes": 348420,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\reports\\cl0-fc377593-20261009-r2-pid-3156-snapshot-0012-turn-139-shutdown.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\restore-receipt.json",
+      "sha256": "bb30c0e1c93d10b26b704cfc7b6b3cd69140a5796d7a5cb37bae51377270d5d2",
+      "bytes": 327,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\restore-receipt.json"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\session-notes.txt",
+      "sha256": "994f1fe501c34d5a3b8c7a6793acedc4b58a19a0a133e82290d7e8992594675d",
+      "bytes": 2635,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\session-notes.txt"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\xml.log",
+      "sha256": "83bad0ef359bb90e480a4490819a7a14bee9f85756e9ec198eb3ee076e1a6697",
+      "bytes": 3769,
+      "original_source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\xml.log"
+    }
+  ],
+  "finish_status": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\game-status.md",
+    "sha256": "470506e1283ba80d44d88dd593b1f7772abd6a6ce39f59bf5923d218c79d5a9f",
+    "bytes": 14680
+  },
+  "input_save": {
+    "status": "COPIED INPUT SHA256 VERIFIED",
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+    "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "absolute_turn": 129,
+    "header_turn": 128,
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\input-save.json",
+      "sha256": "a1638f9e43b68c0d1ba8c1d2c1e05401a87ad750e40dea0da1083ef3447cfe06",
+      "bytes": 532
+    },
+    "source_autosave": "CHANGED DURING CL0: finish receipt source hash is 678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9; the pre-load copy remains 613bc25e...; CL1 does not read or modify the user save.",
+    "verification": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\finish-verification.json",
+      "sha256": "11eeda8a6732380b682ea98ec2edb5ec1c3b3338512f47a266fa7160d7ee9e92",
+      "bytes": 4868
+    }
+  },
+  "installed_dll": {
+    "status": "RECEIPT VERIFIED",
+    "sha256": "81e258bd9ce510a6910318b2491d92c211cf653cc93bdace71f390bed63e52dc",
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\install-receipt.json",
+      "sha256": "39f2e7bac8803ff99ac470a1ccdef7382e6102a13ff734adb188b0f27badff13",
+      "bytes": 1238
+    }
+  },
+  "output_save": {
+    "status": "COPIED SHA256 VERIFIED",
+    "required_new_name": "astra-cl0-20261010",
+    "original_procedure_name": "astra-cl0-20261009; superseded by finish brief",
+    "name_authority": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\CL0-finish-brief.txt",
+      "sha256": "594864496ccd48b03da1ad25f35acc7661a2d8956384daff3251308de337c8d1",
+      "bytes": 2785
+    },
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\astra-cl0-20261010.Civ5Save",
+    "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+  },
+  "restoration": {
+    "status": "RECEIPT VERIFIED",
+    "sha256": "4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37",
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\restore-receipt.json",
+      "sha256": "bb30c0e1c93d10b26b704cfc7b6b3cd69140a5796d7a5cb37bae51377270d5d2",
+      "bytes": 327
+    },
+    "limit": "CL1 verifies the preserved receipt, not a fresh read of the installed DLL."
+  },
+  "normal_exit": {
+    "status": "MEASURED",
+    "memory_lines": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\launcher-memory-lines.txt",
+      "sha256": "f916151befc1a9090b0089cd60cad420b9951b4d9580f92c95da7fb66b53c1bc",
+      "bytes": 18105
+    },
+    "log": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\session\\civ5_uiscale.log",
+      "sha256": "3e88755518f6874a54ee0924eb5a44b0eb3715eb566da6c7aae50fa3cc98af04",
+      "bytes": 31702
+    },
+    "normal_exit_code": "0x0",
+    "exit_line": "02:39:59 game exited, code 0x0; last memory: private 2617 MB, address space 3390 of 4096 MB, largest free block 596 MB"
+  },
+  "session_acceptance": {
+    "measurement": "11 turn_end + shutdown, 10 manual rounds, 5 named + 78 periodic memory maps",
+    "caveats": [
+      "Original autosave changed during CL0; preserved input SHA verified.",
+      "New name astra-cl0-20261010 authorized by the finish brief.",
+      "Exact UI-only Lua attribution and all-screen coverage were not instrumented."
+    ]
+  },
+  "surface": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\stand\\evidence\\cl1-surface.json",
+      "sha256": "63ca25ffd52d03559c4008bf297b724d398bce8115ef31067b7eadb029040444",
+      "bytes": 344521
+    },
+    "totals": {
+      "cpp": {
+        "catalog_entries": 1104,
+        "exercised_total": 470,
+        "entries": 463,
+        "calls": 137378416,
+        "count": 137748662,
+        "external_count": 137378416,
+        "unknown_origin_count": 0
+      },
+      "cpp_helper": {
+        "catalog_entries": 406,
+        "exercised_total": 202,
+        "entries": 0,
+        "calls": 0,
+        "count": 270220199,
+        "external_count": 0,
+        "unknown_origin_count": 0
+      },
+      "lua": {
+        "catalog_entries": 3471,
+        "exercised_total": 626,
+        "entries": 626,
+        "calls": 31228669,
+        "count": 31228669,
+        "external_count": 0,
+        "unknown_origin_count": 0
+      },
+      "export": {
+        "catalog_entries": 1,
+        "exercised_total": 1,
+        "entries": 1,
+        "calls": 22299983,
+        "count": 22299983,
+        "external_count": 22299983,
+        "unknown_origin_count": 0
+      }
+    },
+    "client_only": {
+      "cpp": {
+        "entries": 340,
+        "entries_in_turn_window": 217,
+        "calls": 48569522,
+        "ten_turn_calls": 30140824,
+        "calls_per_turn": 3014082.4,
+        "ten_turn_calls_per_second": 33641.64038136567
+      },
+      "lua": {
+        "entries": 591,
+        "entries_in_turn_window": 498,
+        "calls": 30556157,
+        "ten_turn_calls": 20751473,
+        "calls_per_turn": 2075147.3,
+        "ten_turn_calls_per_second": 23161.728824985657
+      },
+      "export": {
+        "entries": 0,
+        "entries_in_turn_window": 0,
+        "calls": 0,
+        "ten_turn_calls": 0,
+        "calls_per_turn": 0.0,
+        "ten_turn_calls_per_second": 0.0
+      }
+    },
+    "shared_entries": {
+      "cpp": 123,
+      "lua": 35,
+      "export": 1
+    },
+    "turn_window": {
+      "first_snapshot": 1,
+      "last_snapshot": 11,
+      "from_turn": 129,
+      "to_turn": 139,
+      "turns": 10,
+      "elapsed_ms": 895938
+    },
+    "source_selectors": "cl1-surface.json: reports maps snapshot sequence to raw file SHA; entry_files links all entry deltas; intervals and top tables use these sources."
+  },
+  "memory": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\stand\\evidence\\cl1-memory.json",
+      "sha256": "f87656100e09dc8cd3376f391aa4f0f6a22d29fa9a8389187e0886411d496b24",
+      "bytes": 309342
+    },
+    "source_selectors": "cl1-memory.json: every timeline/named/owner row has raw path/SHA; allocation_traffic intervals identify source snapshot pairs; x64 contains executable/save/log/sample receipts."
+  },
+  "reverse_static": {
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\cl0-before.json",
+      "sha256": "29059b2eaa1a86d5397070dc178161d4d88cbb6b587bb8ff85a059fb30f886a7",
+      "bytes": 318586
+    },
+    "selector": "reverse_direction.current_interfaces",
+    "current_declarations": 432,
+    "implemented": 110,
+    "policy_noop": 47,
+    "unsupported": 275,
+    "deprecated_ui_declarations": 148,
+    "dynamic_calls": "NOT RUN: CL0 used the authorized static inventory; no reverse counters in these snapshots."
+  },
+  "crashes": [
+    {
+      "time_msk": "2026-10-07 14:55:52",
+      "dll": "official VP Release-5.4.6-0-gdcb33a65 Clean",
+      "module": "lua51_Win32.dll",
+      "file_offset": "0x2f05",
+      "rva": "0x3b05",
+      "exception": "0xc0000005",
+      "sub2g_free_kib": 38288,
+      "sub2g_largest_free_kib": 3072,
+      "total_largest_free_kib": 639360,
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\client-crashes.log",
+        "sha256": "41cbd11dc11a4754db9ad8f8dded65901b82f06acd14f7577e062067a3dc0ab6",
+        "bytes": 8053,
+        "original_source": "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V/crashlogs/crashes.log",
+        "selector": "Time: 14:55:52 07/10/2026"
+      }
+    },
+    {
+      "time_msk": "2026-10-10 01:41:16",
+      "dll": "V3 Release-5.4.6-4-g8b854145 Clean",
+      "module": "lua51_Win32.dll",
+      "file_offset": "0x2ef7",
+      "rva": "0x3af7",
+      "exception": "0xc0000005",
+      "sub2g_free_kib": 37068,
+      "sub2g_largest_free_kib": 1152,
+      "total_largest_free_kib": 201472,
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\client-crashes.log",
+        "sha256": "41cbd11dc11a4754db9ad8f8dded65901b82f06acd14f7577e062067a3dc0ab6",
+        "bytes": 8053,
+        "original_source": "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V/crashlogs/crashes.log",
+        "selector": "Time: 01:41:16 10/10/2026"
+      }
+    },
+    {
+      "time_msk": "2026-10-10 02:09:36",
+      "dll": "V3 Release-5.4.6-4-g8b854145 Clean",
+      "module": "lua51_Win32.dll",
+      "file_offset": "0x2ef7",
+      "rva": "0x3af7",
+      "exception": "0xc0000005",
+      "sub2g_free_kib": 80664,
+      "sub2g_largest_free_kib": 22556,
+      "total_largest_free_kib": 471936,
+      "role": "Additional record at the second site in the current text log; not the CL0 process",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\client-crashes.log",
+        "sha256": "41cbd11dc11a4754db9ad8f8dded65901b82f06acd14f7577e062067a3dc0ab6",
+        "bytes": 8053,
+        "original_source": "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V/crashlogs/crashes.log",
+        "selector": "Time: 02:09:36 10/10/2026"
+      }
+    }
+  ],
+  "crash_interpretation": {
+    "source": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\stand\\playlogs\\2026-10-10-001748.md",
+      "sha256": "a096b1a55ad8a458cb137d2154a76b71076dcef8ea4d17050f8d8792b9febc10",
+      "bytes": 6672
+    },
+    "classification": "Previous review identifies both sites as luaL_unref in the exe-owned Lua runtime. At 01:41:16 it reports read 0x60 during InGame teardown, no gamecore frame in the recorded stack.",
+    "limit": "CL1 reads text evidence only. No fresh minidump, export or binary analysis. Fragmentation is context, not proven cause; CL0 exits normally despite a 0.543 MiB low-2GiB block."
+  },
+  "validation": {
+    "unit_test_modules": [
+      "host.test_cl1_surface",
+      "host.test_cl1_memory",
+      "host.test_client_memmap",
+      "host.test_cl0_probe"
+    ],
+    "scope": "Synthetic counters/allocations/memory, existing pure collectors, and raw-evidence reconciliation; no production engine changes.",
+    "review": "CL1/Ponytail self-review, not independent review"
+  },
+  "unmeasured_dependencies": [
+    "Same-state T129 x64 footprint: input save rejected.",
+    "After-two-turn x64 fallback memory: T42 continuation refused in both guarded interactive and existing batch paths; see retained failures.",
+    "Live module-owned heap and removable x86 bytes: counters cannot attribute ownership.",
+    "UI-only Lua, unvisited UI/multiplayer/late-game API coverage.",
+    "Dynamic DLL-to-exe callback counts, payload sizes, IPC latency/throughput, callback reentrancy and borrowed-pointer/string lifetimes.",
+    "1:1 UI framework, original assets/rendering/lifecycle behavior and acceptance on an own client.",
+    "Causal link between fragmentation, core memory removal and the two Lua teardown sites."
+  ],
+  "architecture_decision": "OPEN; no recommendation beyond the measured quantities.",
+  "publication_recipe": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl1\\host\\work\\cl1\\publish.py",
+    "sha256": "941a7372d1cda198aa181a5004999cf59959a6a1ebfe837584a6cbb6fe004dfa",
+    "bytes": 13136
+  }
+}
