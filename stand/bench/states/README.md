@@ -1,4 +1,39 @@
-# B4 frozen states — iteration 2
+# B4 states after R10 (10 October 2026)
+
+R10 closes the four engine requests. R-B4-04 was uninitialized
+`CvTeam::m_aiIgnoreWarningCount[64..79]`: two reset loops used 64 for arrays
+allocated and serialized at 80. Source initialization fixes S1/S6/M2 without
+normalizing bytes. Their two regenerations each passed save, observation, render
+and metadata equality; the R-B4-04 expected-failure marker is removed.
+
+| Republished state | Save bytes | SHA256 | Native repeat |
+|---|---:|---|---|
+| s1_settler | 147207 | `2916ae070507036012b7aba1200b4d7ddfa539e6e1e4afbb0bacf67472105eee` | PASS |
+| s6_unhappiness | 151898 | `a1a4456390815fa874a47fbdd53739194040347165d09062d6f4a5ad6949bfb4` | PASS |
+| m2_research | 158499 | `c695edaa0e36b917761805c19e1e625d87516c246dec5160fe43b3d5bbc38d62` | PASS |
+
+R-B4-02 adds visible-only river edges; R-B4-06 adds native citizen-needs totals
+and city components under a new observation profile. Historical fixture/pin
+inputs and the published legacy observations remain unchanged. R-B4-07 loads
+owner turn 47 after correcting three CvGame name-hash containers from x64
+`size_t` to uint32. Its original read failed after a four-byte layout shift;
+the repaired reader consumes all 39,866,910 bytes. The copied input SHA256 is
+`cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59`.
+
+A final native sweep passes both regenerations of all eight supported designed
+recipes (32 engines). S4 remains the approved skip. M1 again reaches turn 44,
+outside 20–40; its range assertion and R-B4-05 expected-failure marker remain.
+Loading owner turn 47 does not restore that recipe coverage. New profile outputs
+are retained under `host/work/r10-final-states`, not substituted for old pins.
+The `save_v1` metadata key names the runtime-save family; read the artifact's
+header version for v1 versus v2. Exact commands, profiles and limitations:
+[R10 evidence](../../evidence/r10-engine.json), [report](../../../host/REPORT.md).
+
+## Historical B4 iteration-2 record (9 October)
+
+The following measurements describe the original B4 profile. R10 supersedes
+its four engine requests and the three save identities listed above.
+
 
 **PARTIAL (9 October 2026).** Ten real x64 v1 saves are published with player_v1 v2
 observations, rendering and metadata. All ten native build/load audits and single-decision

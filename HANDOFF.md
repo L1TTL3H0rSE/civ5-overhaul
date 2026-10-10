@@ -1,12 +1,6 @@
 # Handoff, 10 октября (R1–R9, V1–V3, U1–U2, B2–B5, A1–A3 слиты; R8 слита как PARTIAL; CL0 идёт; установлена DLL V1+V2+V3 `4e861bb0…`)
 
-**R10 — IN PROGRESS, Commit 0 qualified.** Both merged x64 builds, the six historical
-fixture scenarios (48 native processes), R6/R7 controls and the two Huge43 immediate
-nine-PATH reload comparisons pass. R9 target-name truncation is zero in the new
-100-turn control. Two junction-path harness repairs preserve the historical tests.
-The additionally enabled R1 native NULL-Text expectation conflicts with the measured
-R4 contract and remains FAIL, explicitly retained. R10 reload/VP/B4 work follows;
-no category-4 acceptance or x86 run yet. [Evidence](stand/evidence/r10-engine.json).
+**R10 — engine changes measured, overall PARTIAL, `codex/R10`.** Save v2 now preserves the real missing builder assignments plus R8's proven caches/lifecycle/UI fields; two fresh Huge43 continuations pass all nine PATHS and both complete DLL writers (ordinary and expanded v2) at all 12 checkpoints. Final cache-restoration gate: PASS. Official x86 reproduces scores 2171→2161 and 1535→1525 in both reloads (clean exits); its straight run reaches 105 then retains the R4-07 teardown crash. Three separate VP patches fix espionage append (x64 + Austria x86), trait initialization and80-entry team reset; S1/S6/M2 byte repeats pass. Fixed32-bit CvGame name hashes load owner47 completely. Rivers remain visible-only; new citizen-needs/city getters preserve old economy meanings. Both final x64 builds, Python/Rust and native B3 controls pass; final six-scenario stand.test_real: PASS. B4's eight supported recipes repeat; M1 remains turn44 outside20..40 and S4 remains approved skip. The historical R1 NULL-Text assertion still fails against the R4 contract. One early x64 full-journal run was killed by the inherited600-second runner timeout: explicit constraint violation/FAIL retained, no foreign/game process killed. No installation/game/download/deletion/push/merge; old pins and protected files unchanged. [Evidence](stand/evidence/r10-engine.json), [report](host/REPORT.md), and owner `host/work/pipeline/R10/impl-status.md` contain exact commands, bytes, commits and limits. Self-review only.
 
 
 **V3 — DONE, 9 October, `codex/V3`: verified V1+V2+V3 x86 installation candidate, not installed.**
