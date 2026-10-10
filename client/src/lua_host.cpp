@@ -1,5 +1,8 @@
 #include "lua_host.h"
 namespace c3 {
+void traceCoreThread(lua_State *L);
+void stopCoreTrace(LuaHost &host);
+void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static void callsite(lua_State *L, J &record) {
     lua_Debug where;
     for (int level = 1; lua_getstack(L, level, &where); ++level)
@@ -37,6 +40,7 @@ LuaHost::LuaHost(UI &u)
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
+    if (ui.vfs.profile["m2"].boolean()) stopCoreTrace(*this);
     lua_close(state);
     for (size_t i = 0; i < queries.size(); ++i) delete queries[i].statement;
     delete data;
@@ -224,6 +228,7 @@ int LuaHost::providerIndex(lua_State *L) {
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
         callsite(L, record);
         h->calls.add(record);
+        m2Trace(*h, "member lookup", record);
         h->ui.issue(name,
                     table == "Game" || table == "Players" || table == "Map"
                         ? "ABSENT GAMECORE: M3 provider required"
@@ -236,6 +241,7 @@ int LuaHost::providerIndex(lua_State *L) {
         record["stage"] = "member capture"; record["value_type"] = "function"; record["sequence"] = h->sequence++;
         callsite(L, record);
         h->calls.add(record);
+        m2Trace(*h, "member capture", record);
     }
     h->closure(L, n, name);
     return 1;
@@ -267,6 +273,7 @@ void LuaHost::environment(Node *n) {
     c.thread = lua_newthread(state);
     c.threadRef = luaL_ref(state, LUA_REGISTRYINDEX);
     lua_State *L = c.thread;
+    traceCoreThread(L);
     lua_newtable(L);
     const char *base[] = {"assert",   "collectgarbage", "error", "getmetatable", "ipairs",   "loadstring",
                           "next",     "pairs",          "pcall", "print",        "select",   "setmetatable",
@@ -329,8 +336,13 @@ void LuaHost::environment(Node *n) {
         if (service == "UIManager") managerRef = services[service];
         lua_setfield(L, -2, providers[i]);
     }
-    // shortcut: context-local MapModData identity is a declared profile input until MEASURE-C2B-ENV.
-    lua_newtable(L);
+    // M2 shares the installed scripts' MapModData guards; M1 retains its C2 profile identity.
+    if (ui.vfs.profile["m2"].boolean() && services.count("MapModData"))
+        lua_rawgeti(L, LUA_REGISTRYINDEX, services["MapModData"]);
+    else {
+        lua_newtable(L);
+        if (ui.vfs.profile["m2"].boolean()) { lua_pushvalue(L, -1); services["MapModData"] = luaL_ref(L, LUA_REGISTRYINDEX); }
+    }
     lua_setfield(L, -2, "MapModData");
     const char *events[] = {"Events", "LuaEvents", "GameEvents"};
     for (int i = 0; i < 3; ++i) {
@@ -361,6 +373,9 @@ void LuaHost::environment(Node *n) {
 }
 bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name) {
     environment(n);
+    J entry = J::object(); entry["context"] = n->instance; entry["source"] = name;
+    entry["sequence"] = ui.vfs.profile["m2"].boolean() ? sequence++ : sequence;
+    m2Trace(*this, "chunk enter", entry);
     lua_State *L = contexts[n].thread;
     int base = lua_gettop(L);
     int rc = luaL_loadbuffer(L, bytes.data(), bytes.size(), name.c_str());
@@ -372,10 +387,12 @@ bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name
         lastFailure = J::object(); lastFailure["stage"] = stage; lastFailure["error"] = message;
         ui.issue("Lua.execute", name + ": " + message, n);
         lua_settop(L, base);
+        entry["completed"] = false; entry["failure"] = lastFailure; m2Trace(*this, "chunk exit", entry);
         return false;
     }
     lua_settop(L, base);
     lastFailure = J();
+    entry["completed"] = true; m2Trace(*this, "chunk exit", entry);
     return true;
 }
 J LuaHost::evaluate(Node *n, const std::string &source) {
@@ -402,7 +419,7 @@ void LuaHost::initialize(Node *n) {
         r["context"] = n->instance;
         r["path"] = n->luaSource;
         r["sha256"] = hash(bytes);
-        r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
+        r["xml"] = n->source; r["xml_sha256"] = n->source.empty() ? J() : J(hash(ui.vfs.read(n->source))); r["generation"] = 0;
         r["support_context"] = n == ui.tooltipContext;
         r["environment_ref"] = contexts[n].environment;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
@@ -420,6 +437,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     for (std::map<std::string, int>::const_iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
         if (i->second == ref) trace["phase"] = i->first;
     size_t index = calls.a.size(); calls.add(trace);
+    m2Trace(*this, "callback enter", trace);
     Node *owner = n->isContext() ? n : n->owner;
     if (!owner)
         owner = n;
@@ -438,6 +456,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         calls[index]["diagnostic"] = error; calls[index]["completed"] = false; calls[index]["exit_sequence"] = sequence++;
         ui.issue("Lua.callback", error, n);
         lua_settop(L, base);
+        m2Trace(*this, "callback exit", calls[index]);
         return J();
     }
     int count = lua_gettop(L) - base;
@@ -447,6 +466,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     calls[index]["result"] = count ? typed(L, base + 1) : J(); calls[index]["completed"] = true;
     calls[index]["exit_sequence"] = sequence++;
     lua_settop(L, base);
+    m2Trace(*this, "callback exit", calls[index]);
     return result;
 }
 void LuaHost::cleanup(Node *n) {
@@ -604,6 +624,7 @@ int LuaHost::call(lua_State *L) {
     }
     size_t traceIndex = h->calls.a.size();
     h->calls.add(record);
+    m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
         J values = J::array();
@@ -611,12 +632,14 @@ int LuaHost::call(lua_State *L) {
         h->calls[traceIndex]["results"] = values;
         h->calls[traceIndex]["return_arity"] = results;
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
+        m2Trace(*h, "provider exit", h->calls[traceIndex]);
         return results;
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         callsite(L, h->calls[traceIndex]);
         h->ui.issue(name, e.what(), n);
+        m2Trace(*h, "provider exit", h->calls[traceIndex]);
         lua_pushstring(L, e.what());
     }
     return lua_error(L);

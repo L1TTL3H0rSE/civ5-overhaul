@@ -396,7 +396,7 @@ J enumerateLua(const J &mounts, const J &root) {
     return out;
 }
 Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spec, const J &input)
-    : install(game), mods(mod), manifest(jsonFile(spec + "/m1-main-menu-assets.json")), reads(J::array()),
+    : install(game), mods(mod), manifest(jsonFile(spec + (input["m2"].boolean() ? "/m2-hud-assets.json" : "/m1-main-menu-assets.json"))), reads(J::array()),
       profile(input), selections(J::array()), unresolvedIncludes(J::array()) {
     size_t slash = mods.find_last_of("/\\");
     user = slash == std::string::npos ? "" : mods.substr(0, slash);
@@ -418,6 +418,7 @@ void Vfs::refreshIncludes() {
     unresolvedIncludes = J::array();
     J paths = enumerateLua(mounts, rootEntries);
     for (size_t i = 0; i < paths.a.size(); ++i) includeList.push_back(paths[i].str());
+    if (profile["m2"].boolean()) unresolvedIncludes = profile["source_conflicts"];
 }
 J Vfs::mountReport() const {
     J r = J::object();
@@ -469,6 +470,8 @@ Bytes Vfs::read(const std::string &path) {
     } else
         data = readFile(physical(path));
     std::string digest = hash(data);
+    if (profile["source_hashes"].has(path))
+        require(profile["source_hashes"][path].str() == digest, "M2 source identity changed: " + path);
     const std::vector<J> &expected = candidates[name];
     for (size_t i = 0; i < expected.size(); ++i)
         if (expected[i]["path"].str() == path)
@@ -487,6 +490,8 @@ Bytes Vfs::read(const std::string &path) {
 std::string Vfs::resolve(const std::string &request) {
     if (profile.type != J::Null) {
         std::string key = basename(request);
+        for (size_t i = 0; i < profile["source_conflicts"].a.size(); ++i)
+            require(profile["source_conflicts"][i]["key"].str() != key, "UNKNOWN M2 import winner: " + request);
         if (resolved.count(key)) return resolved[key];
         J selected = resolveMounted(mounts, rootEntries, request);
         require(selected.type != J::Null, "asset absent from eligible mounts: " + request);

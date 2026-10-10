@@ -246,7 +246,7 @@ bool Node::flow() const {
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
       tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
-      tooltipRefresh(J::array()), hooks(NULL), missing(J::array()) {
+      tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -463,6 +463,7 @@ void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
             } catch (const std::exception &e) {
                 issue("LuaContext.load", e.what(), n);
                 c = create(x, n, n->isContext() ? n : n->owner, path);
+                if (vfs.profile["m2"].boolean()) c->luaFailed = true;
             }
         } else
             c = create(x, n, n->isContext() ? n : n->owner, n->instance);
@@ -514,6 +515,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     return n;
 }
 Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *declaration) {
+    if (vfs.profile["m2"].boolean() && instance != "ToolTips") return loadM2Context(instance, parent, declaration);
     const J *record = vfs.context(instance);
     if (declaration && flag(declaration->get("DeferLoad"))) {
         Node *n = new Node("LuaContext");
@@ -661,11 +663,12 @@ J UI::inlineIcon(const std::string &name) {
     return rows[0];
 }
 void UI::initialize(Node *n) {
-    if (n->defer || n->initialized || n->luaFailed)
+    if (n->defer || n->initialized || (n->luaFailed && !vfs.profile["m2"].boolean()))
         return;
     for (size_t i = 0; i < n->children.size(); ++i)
         initialize(n->children[i]);
     for (size_t i = 0; i < n->chrome.size(); ++i) initialize(n->chrome[i]);
+    if (n->luaFailed) return;
     n->initialized = true;
     if (n->isContext() && hooks) {
         hooks->initialize(n);

@@ -2,6 +2,8 @@
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
+void startCoreTrace(LuaHost &host);
+void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static double seconds() {
     LARGE_INTEGER now, frequency;
     QueryPerformanceCounter(&now); QueryPerformanceFrequency(&frequency);
@@ -35,7 +37,8 @@ class Core {
             int ok = close(handle);
             report["close_success"] = ok != 0;
             if (!ok) report["close_error"] = std::string(error());
-            writeText("client/out/m2-core.json", report.dump() + "\n");
+            try { writeText("client/out/m2-core.json", report.dump() + "\n"); }
+            catch (const std::exception &e) { fprintf(stderr, "core close report: %s\n", e.what()); }
             if (!ok) return; // Keep native finalizers' code loaded after a refused close.
         }
         if (library) FreeLibrary(library);
@@ -113,6 +116,17 @@ class Core {
         writeText("client/out/m2-core.json", report.dump() + "\n");
     }
 };
+static void diagnostics(UI &ui, LuaHost &lua) {
+    writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
+    writeText("client/out/m2-tree.json", ui.dump(ui.root).dump() + "\n");
+    writeText("client/out/m2-lua.json", lua.executed.dump() + "\n");
+    writeText("client/out/m2-calls.json", lua.calls.dump() + "\n");
+    writeText("client/out/m2-missing.json", ui.missing.dump() + "\n");
+    writeText("client/out/m2-events.json", lua.effects["events"].dump() + "\n");
+    writeText("client/out/m2-effects.json", lua.effects.dump() + "\n");
+    writeText("client/out/m2-assets.json", ui.vfs.reads.dump() + "\n");
+    writeText("client/out/m2-mounts.json", ui.vfs.mountReport().dump() + "\n");
+}
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
     require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
     require(args.count("--save") && args.count("--core-output"), "M2 requires --save and fresh --core-output");
@@ -126,12 +140,21 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     UI ui(v, physical.x, physical.y);
     LuaHost lua(ui);
     core.bind(lua);
+    startCoreTrace(lua);
     // Probe the real root without constructing or caching a context environment.
     const char *probe = "return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize())}";
     require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
     if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
     core.report["state"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
     writeText("client/out/m2-core.json", core.report.dump() + "\n");
-    return 0;
+    if (args.count("--core-only")) return 0;
+    ui.bootstrapTooltips();
+    ui.loadContext("InGame", NULL);
+    writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
+    ui.initialize(ui.root);
+    diagnostics(ui, lua);
+    ui.destroy(ui.root);
+    if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
+    return ui.missing.a.empty() ? 0 : 2;
 }
 }

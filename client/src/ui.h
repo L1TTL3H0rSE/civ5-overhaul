@@ -114,6 +114,7 @@ class UI {
     J tooltipRefresh;
     Hooks *hooks;
     J missing;
+    J contextLoads;
     std::map<std::string, Color> colors;
     std::map<std::string, std::vector<Color>> palettes;
     std::map<std::string, Xml> styles;
@@ -127,6 +128,7 @@ class UI {
     Xml styled(const Xml &x, Node *owner) const;
     Node *create(const Xml &x, Node *parent = NULL, Node *owner = NULL, const std::string &instance = "");
     Node *loadContext(const std::string &instance, Node *parent, const Xml *declaration = NULL);
+    Node *loadM2Context(const std::string &instance, Node *parent, const Xml *declaration);
     void bootstrapTooltips();
     void declareTooltip(Node *owner, const Xml &xml);
     void tooltipChanged(Node *node);
