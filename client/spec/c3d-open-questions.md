@@ -97,3 +97,11 @@ The selected texture is Expansion1 `topframe_mainmenu_detail.dds`, SHA256 `6f43f
 The mount trace chooses Expansion1 for this basename under the declared six-mount profile, while top/bottom frames come from Expansion2. C2-LOAD-10/13-15 defines lookup given eligible mounts; the actual reference-session winner/order/override flags remain C2-LOAD-19. A higher package priority or a green-looking asset is not evidence of the native winner.
 
 **Analyst request:** identify the reference's post-activation texture/index and stylesheet winners by hash, including loose/packed override flags and active skin. If the source identity matches, specify any Image extent replacement, sampler/blend behavior and clipping that make this crop differ. Do not replace the explicit omitted-stretch rule with Fill without a revised contract/vector. Repeat region `topframe_MainMenu_Detail.dds`: `a4c-02/`.
+
+## A4c-03: bottom trim
+
+**Disposition: OPEN; outside-bottom geometry is consistent with the supplied anchor rule.**
+
+The outside-bottom Image has offset `(0,-113)`, size 512x128. C2-LAYOUT-04 gives `310 + 504 - 113 = 701`, so its rect is `[703,701,512,128]`. It samples all of the reconstructed 512x128 Expansion2 bottomframe with its matching index. The incoming grid clip ends at logical y=814; the child ends at 829. Our shader therefore clips 30 physical rows below the grid and 28 physical columns on each side. The remaining 484x113 logical intersection is drawn before subsequent detail/side/button siblings.
+
+**Analyst request:** supply the outside-bottom clipping rule together with A4c-01/05, and confirm the reference's bottomframe/index source and final geometry. Clipping explains the own truncation but does not prove the cause of every differing pixel inside the large comparison rectangle, which also contains later overlapping controls. C2-TEXTURE-04/05 is not permission to modify this Image as if it were a nine-slice Grid. C2-STYLE-07 fixes ordinary sibling order; native source/blend gates are still open. Repeat `bottomframe.dds`: `a4c-03/`.
