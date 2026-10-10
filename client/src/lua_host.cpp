@@ -834,6 +834,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 0;
         }
         if (method == "SetToolTipString" || method == "SetToolTipType" || method == "LocalizeAndSetToolTip") {
+            require(!providerState["cold_frontend"].boolean() || method == "LocalizeAndSetToolTip",
+                    "UNKNOWN C2-TOOLTIP setter contract; passive string storage alone is not provider completion");
             std::string text = luaL_checkstring(L, at);
             if (method == "LocalizeAndSetToolTip") {
                 J args = J::array(); for (int i = at + 1; i <= lua_gettop(L); ++i) args.add(get(L, i));

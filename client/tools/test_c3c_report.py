@@ -1,6 +1,11 @@
 import unittest
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 
-from c3c_report import context_table, event_observation
+from a4_capture import png_bytes
+from c3c_report import capture_observation, context_table, event_observation
 
 
 class C3cReportTests(unittest.TestCase):
@@ -27,6 +32,27 @@ class C3cReportTests(unittest.TestCase):
         self.assertFalse(event_observation([show, handler], effects)['post_within_show_dispatch_after_return'])
         handler['completed'] = False
         self.assertFalse(event_observation([show, handler], effects)['shown_and_restore_completed'])
+
+    def test_capture_spacing_and_hash_are_gates(self):
+        repo = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(dir=repo / 'client/out') as directory:
+            out = Path(directory)
+            data = png_bytes(1, 1, bytes([1, 2, 3]))
+            digest = hashlib.sha256(data).hexdigest()
+            frames = []
+            for i in range(3):
+                path = out / f'{i}.png'; path.write_bytes(data)
+                frames.append(dict(file=str(path), sha256=digest, qpc_ticks=i*600, qpc_frequency=1000))
+            baseline = dict(artifacts={'client/out/m1.png': dict(sha256=digest)})
+            profile = out / 'm1-profile.json'
+            profile.write_text(json.dumps(dict(capture_frames=frames)))
+            self.assertEqual('STABLE', capture_observation(repo, out, baseline)['status'])
+            frames[1]['qpc_ticks'] = 100
+            profile.write_text(json.dumps(dict(capture_frames=frames)))
+            self.assertEqual('NOT VERIFIED', capture_observation(repo, out, baseline)['status'])
+            (out / '0.png').write_bytes(data + b'changed')
+            with self.assertRaises(ValueError):
+                capture_observation(repo, out, baseline)
 
 
 if __name__ == '__main__':

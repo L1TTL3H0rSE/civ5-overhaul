@@ -106,14 +106,22 @@ int main(int argc, char **argv) {
             ui.initialize(ui.root);
             lua.pump();
             ui.layout(ui.root);
-            Renderer render(3840, 2160, 2, true);
             bool capture = args.count("--screenshot") != 0;
+            Renderer render(3840, 2160, 2, !capture);
+            int captured = 0;
             bool running = true;
             LARGE_INTEGER frequency, previous;
             QueryPerformanceFrequency(&frequency);
             QueryPerformanceCounter(&previous);
             render.probe["clock"] = "QPC elapsed seconds; native delta units remain MEASURE-TIME";
             render.probe["capture_input"] = "no hover/click stimulus in screenshot mode";
+            render.probe["capture_frames"] = J::array();
+            render.probe["capture_visibility"] = capture ? "hidden own window; exact D3D11 backbuffer" : "visible own window";
+            if (capture) {
+                require(args["--screenshot"].size() >= 4 && lower(args["--screenshot"]).substr(args["--screenshot"].size() - 4) == ".png", "screenshot path must end in .png");
+                render.probe["capture_settle_ms"] = 600; render.probe["capture_interval_ms"] = 600;
+                Sleep(600);
+            }
             while (running) {
                 MSG msg;
                 while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
@@ -144,13 +152,19 @@ int main(int argc, char **argv) {
                 render.begin();
                 ui.draw(render, ui.root, Rect(0, 0, 1920, 1080));
                 // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
-                if (capture)
-                    render.screenshot(args["--screenshot"]);
+                if (capture) {
+                    std::string path = args["--screenshot"];
+                    if (captured) path.insert(path.size() - 4, "-" + J(captured + 1).dump());
+                    render.screenshot(path);
+                    J frame = J::object(); frame["file"] = path; frame["sha256"] = hash(readFile(path));
+                    frame["qpc_ticks"] = (double)now.QuadPart; frame["qpc_frequency"] = (double)frequency.QuadPart;
+                    render.probe["capture_frames"].add(frame); ++captured;
+                }
                 render.present();
-                if (capture || lua.closeRequested)
+                if ((capture && captured == 3) || lua.closeRequested)
                     break;
                 lua.pump();
-                Sleep(16);
+                Sleep(capture ? 600 : 16);
             }
             std::string tree = args.count("--dump-tree") ? args["--dump-tree"] : "client/out/m1-tree.json";
             writeText(tree, ui.dump(ui.root).dump() + "\n");

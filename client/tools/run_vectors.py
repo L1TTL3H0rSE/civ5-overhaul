@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import copy
+import hashlib
 
 
 def stimulus_input(vector):
@@ -65,7 +66,7 @@ def main():
     out = here / 'out/vectors'
     out.mkdir(parents=True, exist_ok=True)
     summary = {'families': {}, 'vectors': [], 'expected_total': 390 if not args.family else None}
-    from c3c_profile import Corpus, snapshot
+    from c3c_profile import Corpus, destination, snapshot
     mods = Path(args.mods).resolve()
     corpus = Corpus({'game': Path(args.install).resolve(), 'mods': mods, 'user': mods.parent})
     snapshots = {}
@@ -83,7 +84,15 @@ def main():
                 key = declared['file']
                 if key not in snapshots:
                     root, relative = key.split(':', 1)
-                    snapshots[key] = snapshot(corpus, corpus.roots[root] / relative)
+                    frozen = destination(here / 'out/data' / f"{Path(relative).stem}-{declared['sha256'][:12]}.db")
+                    if frozen.is_file():
+                        digest = hashlib.sha256(frozen.read_bytes()).hexdigest()
+                        if digest != declared['sha256']:
+                            raise ValueError('frozen vector DATA copy changed: ' + key)
+                        snapshots[key] = dict(file=str(frozen), sha256=digest, source=key,
+                            role='frozen DATA snapshot; current owner/live FrontEnd NOT VERIFIED')
+                    else:
+                        snapshots[key] = snapshot(corpus, corpus.roots[root] / relative)
                 if snapshots[key]['sha256'] != declared['sha256']:
                     raise ValueError('vector DATA snapshot drift: ' + key)
                 row['input']['prepared_' + target] = snapshots[key]
