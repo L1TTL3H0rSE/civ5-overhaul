@@ -11,6 +11,8 @@ import hashlib
 
 def stimulus_input(vector):
     value = copy.deepcopy(vector['input'])
+    value['c2d_protocol'] = any(rule.startswith('C2-ENV-') and int(rule.rsplit('-', 1)[1]) >= 11
+                                for rule in vector.get('rules', []))
     new_families = ('C2-DB.', 'C2-PREGAME-menu.', 'C2-OPTIONS-menu.', 'C2-GAMECORE-exposure.')
     value['c3c_protocol'] = vector['id'].startswith(new_families) or any(
         rule.startswith(prefix) and int(rule.rsplit('-', 1)[1]) >= minimum

@@ -208,7 +208,7 @@ int LuaHost::providerIndex(lua_State *L) {
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name);
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -242,20 +242,6 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_pushvalue(L, -1);
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
-}
-int LuaHost::globalIndex(lua_State *L) {
-    LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
-    Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
-    const char *key = lua_tostring(L, 2);
-    if (key && (std::string(key) == "InStrategicView" || std::string(key) == "Path")) {
-        h->ui.issue(key, std::string(key) == "InStrategicView"
-            ? "UNKNOWN cold-menu global exposure; absent in declared fixture, EUI selects non-Civ5 Color representation"
-            : "UNKNOWN Path namespace/helper contract; absent in declared fixture", n);
-        J record = J::object(); record["context"] = n->instance; record["global"] = key;
-        record["value_type"] = "nil"; record["sequence"] = h->sequence++;
-        h->effects["unknown_global_reads"].add(record);
-    }
-    lua_pushnil(L); return 1;
 }
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
@@ -292,7 +278,7 @@ void LuaHost::environment(Node *n) {
         lua_setfield(L, -2, i->first.c_str());
     }
     const char *providers[] = {"UIManager",     "UI",
-                               "Locale",        "PreGame",
+                               "Locale",        "PreGame", "Path",
                                "Modding",       "ContentManager",
                                "Network",       "Matchmaking",
                                "Steam",         "OptionsManager",
@@ -343,10 +329,8 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "RefreshIncludeFileList");
     closure(L, n, "print");
     lua_setfield(L, -2, "print");
-    if (providerState["cold_frontend"].boolean()) {
-        lua_newtable(L); closure(L, n, "global.lookup", globalIndex);
-        lua_setfield(L, -2, "__index"); lua_setmetatable(L, -2);
-    }
+    closure(L, n, "InStrategicView");
+    lua_setfield(L, -2, "InStrategicView");
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -610,6 +594,8 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int environmental = environmentCall(L, name);
+    if (environmental >= 0) return environmental;
     int dbResult = database(L, n, name);
     if (dbResult >= 0) return dbResult;
     int pregameResult = preGame(L, n, name);
