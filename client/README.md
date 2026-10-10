@@ -16,6 +16,28 @@ and [remaining analyst scope](spec/c2b-unresolved.md).
 
 ## Build and prepare inputs
 
+### C3c cold profile
+
+`python client/tools/c3c_profile.py` retains the C3b mount declarations and
+freezes `client/out/c3c-profile.json` (`C3c-cold-menu-profile-1`). The separately
+named `C3c-debug-snapshot-runtime-fixture-v1` is **owner parity NOT VERIFIED**.
+`database`, `localization`, and `history` identify hash-checked immutable DATA
+copies under `client/out/data`; `data_reads` retains all original source hashes.
+`settings.UserSettings` contains the bounded INI inputs, `advanced_settings`
+the five history tables, and `file_availability` the declared map-file checks.
+`pregame_bounds` and `initial_pregame` describe the open-VP computational fixture,
+including all 64 slots; they do not identify the installed DLL's runtime state.
+
+`provider_state.committed_options` and `cached_options` are separate objects.
+Getter names without `_Cached` are their keys. INI fields retain their types and
+units; missing fields fail preparation. The fixture sets fullscreen index **2**
+in its complete ordered three-mode `mode_list`; the owner's persisted **146**
+is retained only in `provenance.persisted_FSResID`. `desktop` comes from current
+GetSystemMetrics, separately from modes/client size. AA/leader/GPU capabilities,
+cache equality and absent SMTP credential are explicitly named fixture inputs.
+Owner credential presence remains UNKNOWN; no secret is serialized. Native
+mode/cache/DLL/live-FrontEnd captures remain the C2c measurement gates.
+
 Run from the repository root in PowerShell:
 
 ```powershell
