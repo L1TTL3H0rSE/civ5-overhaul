@@ -32,3 +32,65 @@ programmatic SetCheck does not call its handler (C2-EDIT).
 Source prefixes and the exact executable identity are documented in
 [c2b-provenance.md](../c2b-provenance.md). Runtime-dependent inputs and the
 next provider frontier are listed in [c2b-unresolved.md](../c2b-unresolved.md).
+
+## C2f addendum — C3e-03 bounded map preview, 10 October 2026
+
+Rules 15-24 resolve the valid installed-map subset of rules 10/11/14. They do
+not establish active owner DLL/cache lifetime or every damaged/legacy format.
+The EXE supplies the Lua entry point and `.lua` shortcut; the preview mapping
+is delegated to a DLL map-loader interface. The examined stock Expansion2 DLL
+agrees with the cited open implementation. M1 may implement that bounded
+read-only DATA adapter without loading either DLL or exposing gameplay globals.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-GAME-menu-15 | CORPUS | `game-ui:FrontEnd/GameSetup/SelectMapType.lua:197-262,274-295,399` | S/M/X SelectMapType each traverse 29 supplied GetMapFiles rows; the first unfiltered non-Lua input is game/Assets/Maps/Americas.Civ5Map at 211. A truthy preview takes Name/Description from the preview unless explicit map-list strings override them. Lua performs Locale.Lookup and basename fallback itself. A failed preview selects the invalid-map presentation. A valid file cannot become invalid merely because its provider is unimplemented. |
+| C2-GAME-menu-16 | BINARY | UI-C2F-MAP-PREVIEW; UI-GAME-MAP-PREVIEW | A successful non-Lua read returns one table with exactly the nine fields listed below. An unreadable/missing file returns one nil. A case-insensitive .lua suffix returns zero results in the EXE, before the DLL reader. No game is started, no map is activated and no Lua event is emitted. Keep zero results, one nil and provider-unavailable diagnostics distinct. |
+| C2-GAME-menu-17 | BINARY | UI-C2F-MAP-WORLD-SIZE | MapSize first resolves the map's world-type string against Worlds.Type and returns that row's ID. If unresolved, choose the Worlds row with the smallest absolute difference between map width*height and GridWidth*GridHeight. Start with best difference 64000 and ID -1; replace only on a strictly smaller difference. A tie retains the first row in the supplied database iteration order. An exact world-type match takes priority over dimensions. No candidate below 64000 leaves -1. |
+| C2-GAME-menu-18 | BINARY | UI-C2F-MAP-PREVIEW; UI-C2F-MAP-READ | Name and Description are raw NUL-terminated map metadata strings, including localization keys. PlayerCount and CityStateCount come from the scenario game-description counts, not the early leading player marker, the number of playable players, or Worlds defaults. MaxTurns is the scenario unsigned count, with zero valid. Absent scenario data is cleared to empty speed, zero counts/MaxTurns and no players before preview mapping. |
+| C2-GAME-menu-19 | BINARY | UI-C2F-MAP-PREVIEW | DefaultSpeed is the initialized GameSpeeds numeric slot whose Type exactly matches the scenario speed string; if none matches, use initialized STANDARD_GAMESPEED. StartEra is the localized GetText value of the first recognized era belonging to a playable major-player record in file order. Skip nonplayable records and unrecognized eras; if none qualifies return the empty string. City-state records do not choose it. VictoryTypes is a one-based array of every initialized victory Type in numeric slot order, with an empty string for a missing slot. It is not filtered by the scenario's enabled-victory flags. |
+| C2-GAME-menu-20 | CORPUS | `vp-src:CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp:1845-1884,1959-2069`; `vp-src:CvGameCoreDLL_Expansion2/CvInfos.cpp:54-87`; `vp-src:CvGameCoreDLL_Expansion2/CvDllWorldBuilderMapLoader.cpp:127-130` | The open code independently specifies rules 16-19. Era GetText is initialized from its Text localization key, falling back to localized Description when Text is empty. Supply initialized era text and data slots explicitly in fixtures; do not substitute ERA_ANCIENT or TXT_KEY_ERA_0 for a localized label. This DLL service does not imply cold-menu Game/Map/Players/Teams exposure. |
+| C2-GAME-menu-21 | DATA | Installed .Civ5Map files, VersionFlags/Width/Height/metadata lengths/WorldType/game description/player records; inventory below | The independently parsed installed inputs use format versions 7, 11 and 12. The sequential field description below locates the preview's data without executing engine code. Fourteen complete files parse to their exact ends; the eleven base map-list files have zero major/minor scenario counts. The Mongol scenario's leading player marker is 1 while its scenario counts are 9 major and 11 minor; this distinguishes the fields decisively. |
+| C2-GAME-menu-22 | BINARY | UI-C2F-MAP-READ | The examined reader dispatches the version-7 and version-11/12 layouts below. Dimensions are bounded to at most 32768 plots, combined base metadata to 1..1048576 bytes, world-type payload to at most 64 bytes and combined scenario variable payload to at most 8388608 bytes. The own adapter must additionally bound every read/skip by file length and reject unsupported structures explicitly; it must never allocate from unchecked file counts. The DATA parser's truncation rejections are safety checks, not a claim of identical native diagnostics for every corrupt file. |
+| C2-GAME-menu-23 | DATA | Declared C3e Debug snapshot, Worlds.ID/Type/GridWidth/GridHeight, GameSpeeds.ID/Type, Defines.STANDARD_GAMESPEED, Eras, Victories.ID/Type | The declared fixture has world IDs 0..5 for areas 960,2016,2772,4160,6656,10240; speed IDs MARATHON=0, EPIC=1, STANDARD=2, QUICK=3 and fallback 2; victory IDs TIME=0, SPACE_RACE=1, DOMINATION=2, CULTURAL=3, DIPLOMATIC=4. Preserve numeric slot order, not a Type-index SQL ordering. This snapshot is not proof of the native active FrontEnd database. |
+| C2-GAME-menu-24 | UNKNOWN | MEASURE-C2F-MAP | Later Astra: capture arguments/arity/nine fields for the 11 installed maps and three scenario samples under an identified DLL/data/localization profile, plus a nonexistent path and a supplied .lua name. Measure warm-cache reuse separately. Other versions, non-UTF8 names, malformed-count native diagnostics, exotic paths, mounted-mod resolution and active owner DLL differences remain unestablished. Do not run or instantiate an engine to close these items in C3g. |
+
+### Sequential DATA layout for the bounded reader
+
+This describes file fields and lengths, not native object layout. Integer
+fields are little-endian; fixed strings end at their first NUL. All skip
+lengths must fit in the remaining file. Source: DATA rule 21, corroborated by
+the version-specific reader area in BINARY rule 22.
+
+1. One version/flags byte (low seven bits are version, high bit means scenario),
+   unsigned 32-bit width and height; one leading player marker; unsigned
+   32-bit map flags; seven unsigned 32-bit payload lengths for terrain types,
+   feature types, natural-wonder types, resource types, map mod-data, map name
+   and map description. Read those seven payloads in that order.
+2. Versions 11/12 then have a 32-bit world-type string length and that payload;
+   version 7 has no world-type field. Skip width*height base plot records,
+   each eight bytes. A scenario-free file supplies the cleared values in rule 18.
+3. Scenario data begins with a 64-byte speed string, unsigned 32-bit starting
+   turn, maximum turns and target score, signed 32-bit start year, one byte
+   each for major players, city states and teams, then one padding byte.
+   Next are nine unsigned section lengths in version 7, eleven in 11/12.
+4. Skip the section-length sum, five team-pair bitmaps (each rounded up to
+   whole bytes), a team*width*height bitmap rounded up to whole bytes, and,
+   in 11/12, 256 bytes per major player. Then skip 64 bytes per team.
+5. Read the major-player records before city-state records. Version 7 records
+   have: 32 policy bytes; 64-byte civilization, team-color and era strings;
+   60-byte handicap string; four 32-bit values (culture, gold, start X/Y);
+   team byte, playable byte, two padding bytes. Versions 11/12 insert 64-byte
+   leader-name and civilization-name strings after policies and use a 64-byte
+   handicap string. Their total record lengths are 304 and 436 respectively.
+6. The bounded samples end after another width*height eight-byte scenario
+   plot records. The preview does not simulate any of these plot contents.
+
+The fields returned are MapSize, Name, Description, PlayerCount,
+CityStateCount, MaxTurns, StartEra, DefaultSpeed and VictoryTypes. Neither
+the leading player marker, start year, starting turn nor target score is
+an additional returned field.
+
+Real-file inventory, hashes and declared profile identities are recorded in
+[c2f-provenance.md](../c2f-provenance.md); vectors contain the relevant decoded
+headers and identities rather than bundling map files.

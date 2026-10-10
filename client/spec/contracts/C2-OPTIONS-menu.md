@@ -99,3 +99,87 @@ SyncGraphicsOptionsCache, SyncResolutionOptionsCache, HasUserChangedResolution,
 HasUserChangedGraphicsOptions and all Set*/Commit*/Reset* references belong
 to the callback boundary in rule 11. No installed file is modified to supply
 or validate this profile.
+
+## C2f addendum — C3e-02 eager cache setter, 10 October 2026
+
+C2-OPTIONS-menu-15 supersedes the all-setters-are-callback-only clause of rule
+11 and the corresponding final paragraph above. Rule 16 narrows rule 04's
+ambiguous "stored" wording to the **in-memory cached string**. No credential
+value was inspected or recorded; this contract needs only absent/present state.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-OPTIONS-menu-15 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.lua:841-866,1390-1404,1662-1664` | OptionsMenu_FrontEnd eagerly calls UpdateOptionsDisplay, then UpdateMultiplayerOptionsDisplay, then ValidateSmtpPassword. Equal truthy edit-box strings call SetTurnNotifySmtpPassword_Cached at 1394, including two empty strings because Lua treats empty string as true. Then label SetText, SetToolTipString and SetColorByName("Green_Chat") run at 1395-1397. Unequal strings skip the setter and use the mismatch text/tooltip and "Magenta_Chat" at 1400-1402. This is ordinary top-level Lua execution, not an edit callback caused by SetText. |
+| C2-OPTIONS-menu-16 | BINARY | UI-C2F-OPTIONS-CACHE | SetTurnNotifySmtpPassword_Cached(string) replaces the in-memory cached option and returns zero Lua values. It does not persist, synchronize committed options, open a credential store, apply settings or emit a Lua event. GetTurnNotifySmtpPassword_Cached returns one empty string when that same cached string is empty, otherwise the public mask "*****". The setter is not a mask-aware no-op: the literal public mask is a nonempty input too. Keep this cache isolated; never inspect or log an owner's secret to initialize/test it. |
+| C2-OPTIONS-menu-17 | BINARY | UI-C2F-TEXT-NAMED-COLOR | SetColorByName(name) is an EXE text-control method and returns zero Lua values. On the initialized label used here it resolves a named font-style palette, with global ColorAtlas lookup, applies the text palette and rebuilds text. It is not SetText, a numeric color parser or a provider notification. The two valid global names in rule 18 must work with the existing text/shadow rendering contract. This method was not explicitly covered by the prior C2 text contracts. |
+| C2-OPTIONS-menu-18 | DATA | `game:Assets/UI/ColorAtlas.xml:39-40`, ColorSet.Name/Color0/Color1 | Green_Chat has Color0 RGBA bytes [80,200,80,255]; Magenta_Chat has [200,80,200,255]. Both have Color1 "Black,200", i.e. [0,0,0,200]. These are named palette layers, not the Colors database's floating components. |
+| C2-OPTIONS-menu-19 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.lua:698-855,1394`; inventory below | The eager cold-menu path reaches 59 distinct cached getter names across its conditional branches and exactly one cached setter name. GetSmallUIAssets_Cached is reached only when GetAutoUIAssets_Cached is false; the declared C3e profile reaches 58 getter names plus the setter. GetWindowResolution_Cached retains two results. Every other getter returns one value. No other cached setter is made eager by programmatic control updates. |
+| C2-OPTIONS-menu-20 | UNKNOWN | MEASURE-C2F-OPTIONS | Later Astra: record getter arities/types and only empty/nonempty SMTP-mask state before/after hidden initialization; verify no commit/event occurs. Never capture setter arguments or any credential value. Owner cache initialization, mask round-trip effects on later explicit commits, unknown palette names/style overrides and uninitialized text controls remain outside this bounded contract. Do not execute commits to complete the hidden context. |
+
+### Eager cached-member inventory
+
+All line numbers below refer to the installed OptionsMenu.lua named in rule 19.
+The table is CORPUS evidence for that rule; repeated calls are listed once.
+
+| Exact member | Source line(s) |
+|---|---|
+| IsNoCitizenWarning_Cached | 705 |
+| IsAutoWorkersDontReplace_Cached | 706 |
+| IsAutoWorkersDontRemoveFeatures_Cached | 707 |
+| IsNoRewardPopups_Cached | 708 |
+| IsNoBasicHelp_Cached | 709 |
+| IsNoTileRecommendations_Cached | 710 |
+| IsCivilianYields_Cached | 711 |
+| GetSinglePlayerAutoEndTurnEnabled_Cached | 712 |
+| GetMultiplayerAutoEndTurnEnabled_Cached | 713 |
+| GetQuickSelectionAdvanceEnabled_Cached | 714 |
+| GetSinglePlayerQuickCombatEnabled_Cached | 718,729 |
+| GetSinglePlayerQuickMovementEnabled_Cached | 719,730 |
+| GetMultiplayerQuickCombatEnabled_Cached | 725,731 |
+| GetMultiplayerQuickMovementEnabled_Cached | 726,732 |
+| GetTooltip1Seconds_Cached | 735,787 |
+| GetTooltip2Seconds_Cached | 736,788 |
+| GetStraightZoom_Cached | 738 |
+| GetPolicyInfo_Cached | 739 |
+| GetAutoUnitCycle_Cached | 740 |
+| GetScoreList_Cached | 741 |
+| GetMPScoreList_Cached | 742 |
+| GetTurnsBetweenAutosave_Cached | 744 |
+| GetNumAutosavesKept_Cached | 745 |
+| GetBindMouseMode_Cached | 746 |
+| GetTutorialLevel_Cached | 748 |
+| GetDragSpeed_Cached | 767,768 |
+| GetPinchSpeed_Cached | 769,770 |
+| GetAutoUIAssets_Cached | 772 |
+| GetSmallUIAssets_Cached | 781 |
+| GetEnableMapInertia_Cached | 784 |
+| GetSkipIntroVideo_Cached | 785 |
+| GetFullscreen_Cached | 800 |
+| GetResolution_Cached | 805 |
+| GetWindowResolution_Cached | 810 |
+| GetAASamples_Cached | 812 |
+| GetVSync_Cached | 815 |
+| GetHDStrategicView_Cached | 816 |
+| GetGPUTextureDecode_Cached | 817 |
+| GetMinimizeGrayTiles_Cached | 823 |
+| GetFadeShadows_Cached | 824 |
+| GetLeaderQuality_Cached | 826 |
+| GetOverlayLevel_Cached | 827 |
+| GetShadowLevel_Cached | 828 |
+| GetFOWLevel_Cached | 829 |
+| GetTerrainDetailLevel_Cached | 830 |
+| GetTerrainTessLevel_Cached | 831 |
+| GetTerrainShadowQuality_Cached | 832 |
+| GetWaterQuality_Cached | 833 |
+| GetTextureQuality_Cached | 834 |
+| GetTurnNotifySteamInvite_Cached | 842 |
+| GetTurnNotifyEmail_Cached | 843 |
+| GetTurnNotifyEmailAddress_Cached | 844 |
+| GetTurnNotifySmtpEmailAddress_Cached | 845 |
+| GetTurnNotifySmtpHost_Cached | 846 |
+| GetTurnNotifySmtpPort_Cached | 847 |
+| GetTurnNotifySmtpUsername_Cached | 848 |
+| GetTurnNotifySmtpPassword_Cached | 849,850 |
+| GetTurnNotifySmtpTLS_Cached | 851 |
+| GetLANNickName_Cached | 853 |
+| SetTurnNotifySmtpPassword_Cached | 1394 |

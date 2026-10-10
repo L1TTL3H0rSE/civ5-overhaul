@@ -67,3 +67,48 @@ they do not expose Game/Map/Players/Teams in the cold menu or implement M3.
 CORPUS consumer: `game-ui:FrontEnd/GameSetup/SelectMapType.lua:194,203,222`
 uses the filename helpers during its eager map-list construction. Path must
 be available before that Lua executes, including in all three setup routes.
+
+## C2f addendum — C3e-05 cold-menu enums, 10 October 2026
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-ENV-19 | CORPUS | `game-ui:FrontEnd/LoadMenu.lua:21,691-729` | L1 and L2 LoadGameScreen both evaluate GameTypes.GAME_SINGLE_PLAYER at top level before registering their callbacks. The parent IDs SinglePlayerScreen and ModdingSinglePlayer select the same value at 694/695. A missing GameTypes global is an environment error, not a reason to expose Game. |
+| C2-ENV-20 | BINARY | UI-C2F-ENV-ENUMS; UI-C2F-ENV-CONTEXT | GameTypes is an EXE-provided enum table copied into each cold menu Lua environment before the gamecore merge gate. It contains GAME_TYPE_NONE=-1, GAME_SINGLE_PLAYER=0, GAME_NETWORK_MULTIPLAYER=1, GAME_HOTSEAT_MULTIPLAYER=2 and GAME_EMAIL_MULTIPLAYER=3. The native registration includes two contributions to this table; retain all five members. Values are numbers, including zero, not functions or absent values. DLL enum registration later at M3 does not establish this cold-menu exposure; the EXE path does. |
+| C2-ENV-21 | BINARY | UI-C2F-ENV-ENUMS; UI-MOD-PACKAGE-QUERIES | The following enum tables/members are also EXE menu globals: ContentType COMMON=0/GAMEPLAY=1/UISKIN=2; SystemUpdateUIType ScreenResize=0, ReloadUI=1, ReprocessAnchoring=2, BulkHideUI=3, BulkShowUI=4, UnloadUI=5, RestoreUI=6; GameStateTypes values listed below. Reuse the existing C2-INPUT Mouse/KeyEvents/Keys and C2-POPUP priority contracts. No gamecore environment is required to read them. |
+| C2-ENV-22 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.lua:341,563,596-597,1056,1146-1147,1623-1624`; `game-ui:FrontEnd/GameSetup/SelectMapType.lua:20,27-28,348,377,388`; `game-ui:FrontEnd/Modding/InstalledPanel.lua:303-304`; `game-ui:FrontEnd/LoadMenu.lua:87-205,578,654-655,716` | The remaining seven entry contexts directly reference exactly GameTypes, Mouse, KeyEvents, Keys, ContentType, SystemUpdateUIType, GameStateTypes and PopupPriority as enum-like native globals. Their exact member inventory and eager/callback distinction are below. GameStateTypes and SystemUpdateUIType are inside deferred callbacks here; installing their tables does not authorize executing those callbacks. Completed includes retain their existing contracts and do not add a newly reached eager gameplay-enum requirement in this continuation. |
+| C2-ENV-23 | UNKNOWN | MEASURE-C2F-ENV | Later Astra: capture type(GameTypes) and all five members in both cold load contexts, then the listed enum tables before gamecore merge. Capture only scalar types/values. Non-menu enum families, mutation/identity across hotload and active-game replacement are not generalized. Cold hidden load construction must not invoke cloud/save/game-state callbacks merely to test enum exposure. |
+
+GameStateTypes (BINARY rule 21; every member below has the prefix `CIV5_GS_`): UNKNOWN=-1, EXIT=0, OPENING_MOVIE=1,
+LOAD_GAME=2, MAIN_MENU=3, MULTIPLAYER_MENU=4, LANLOBBY=5, INETLOBBY=6,
+STAGING=7, SCENARIOSETUP=8, MAINGAMEVIEW=9, UI_VIEWER=10,
+LEADER_HEAD_BENCHMARK=11, LEADER_HEAD_VIEW=12, NEXUS=13,
+WORLD_BUILDER_LOAD=14, CREDITS=15.
+
+| Direct enum member(s) in the four unique entry sources | Value(s) | Reach and provenance |
+|---|---|---|
+| GameTypes.GAME_SINGLE_PLAYER | 0 | Eager LoadMenu:21,694-695; rules 19/20 |
+| GameTypes.GAME_HOTSEAT_MULTIPLAYER | 2 | LoadMenu:698, alternative parent/PreGame branch; rule 20 |
+| GameTypes.GAME_NETWORK_MULTIPLAYER | 1 | LoadMenu:700, alternative parent/PreGame branch; rule 20 |
+| Mouse.eLClick/eMouseEnter/eMouseExit | 0/5/6 | Eager registration in LoadMenu, SelectMapType and InstalledPanel; C2-INPUT-01 and rule 22 |
+| KeyEvents.KeyDown; Keys.VK_ESCAPE | 256; 27 | Deferred input handlers Options:596-597, map:27-28, load:654-655; C2-INPUT |
+| ContentType.GAMEPLAY | 1 | Eager Options RefreshTutorialLevelOptions:1623-1624; also callback:1146-1147; C2-MOD-menu-11 and rule 21 |
+| SystemUpdateUIType.ReloadUI | 1 | Options language callback:563; rule 21 |
+| GameStateTypes.CIV5_GS_MAIN_MENU/CIV5_GS_MAINGAMEVIEW | 3/9 | Options OnAutoUI:1056 / LoadMenu UpdateControlStates:578, deferred; rule 21 |
+| PopupPriority.OptionsMenu | 55 | Options callback:341; C2-POPUP-01, corroborated UI-C2F-ENV-ENUMS |
+
+The complete existing Mouse values remain eLClick=0, eLDblClick=1, eRClick=2,
+eMClick=3, eWheel=4, eMouseEnter=5, eMouseExit=6. KeyEvents.KeyUp=257 and
+WM_KEYDOWN/WM_KEYUP aliases 256/257 retain C2-INPUT behavior. This inventory
+does not turn registered input/show/update handlers into eager execution.
+
+### Following load-screen parent identity
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-ENV-24 | BINARY | UI-C2F-CONTROL-ID | GetID() on a valid control/context handle returns one string containing its registered ID, or the empty string for a valid unnamed control. It takes the receiver and no explicit argument, performs no filesystem/data/game query and emits no event. Combine it with C2-LOAD-05 parent lookup; do not return the child's ID for LookUpControl(".."):GetID(). Invalid/null handles and wrong arity are outside this valid-handle rule. |
+
+The reaching CORPUS site is `game-ui:FrontEnd/LoadMenu.lua:691-701,729`:
+L1's parent is SinglePlayerScreen and L2's is ModdingSinglePlayer, selecting
+numeric GameTypes.GAME_SINGLE_PLAYER in both, with g_IsModVersion false/true
+respectively. This small adjacent getter completes the identified eager
+environment surface; it does not require a new provider family.
