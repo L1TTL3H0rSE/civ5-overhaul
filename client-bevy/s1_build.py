@@ -72,11 +72,15 @@ def main():
     else:
         command += ['--release', '--bin', args.bin, '-j', '2', *extra]
         gate('cargo '+args.label, 8192)
+    sources = {str(path.relative_to(ROOT)):sha(path) for path in
+               [HERE/'Cargo.toml', HERE/'Cargo.lock', HERE/'build.rs',
+                *sorted((HERE/'s1').glob('*.rs')), *sorted((HERE/'s1').glob('*.wgsl'))]}
     started = time.perf_counter()
     with (OUT/f'{args.label}.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(command, cwd=ROOT, env=env(args.target), stdout=log, stderr=subprocess.STDOUT)
     row = dict(label=args.label, command=command, seconds=time.perf_counter()-started, exit=result.returncode,
-               environment=env(args.target), lock_sha256=sha(HERE/'Cargo.lock'))
+               environment=env(args.target), lock_sha256=sha(HERE/'Cargo.lock'), sources=sources,
+               sources_unchanged=all(sha(ROOT/name)==digest for name,digest in sources.items()))
     # Do not export the inherited environment (it may contain owner secrets).
     row['environment'] = {k:row['environment'][k] for k in ('RUSTC','RUSTFLAGS','CARGO_HOME','CARGO_BUILD_JOBS','CARGO_TARGET_DIR','CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER')}
     binary = args.target/'release'/f'{args.bin}.exe'
