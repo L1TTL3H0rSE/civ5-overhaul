@@ -1,0 +1,15 @@
+# C2-TIME — update delivery and menu time inputs
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-TIME-01 | BINARY | UI-TIME-REGISTRATION | SetUpdate stores/replaces one callback and enables its update participation. It does not invoke the callback during registration. ClearUpdate releases the callback and disables future update calls; it does not invoke it one final time. |
+| C2-TIME-02 | BINARY | UI-TIME-TRAVERSAL | When the UI driver steps a visible context with delta d, its registered update callback receives d, then child update traversal occurs in child order. The examined path forwards the float delta; it does not synthesize a fixed 1/60 value. Hidden and mouse-over-suppressed child branches are skipped. |
+| C2-TIME-03 | CORPUS | `game-ui:FrontEnd/MainMenu.lua:165-250`; `game-dlc:UI_bc1/FrontEnd/FrontEnd.lua:6-26` | These two menu Lua files do not install an update callback. MainMenu calls os.date("!*t") at initialization for promotion visibility. Its three promotion intervals end in November 2013; for 10 October 2026 all three buttons are hidden. Preserve the supplied date input and unchanged Lua comparison. |
+| C2-TIME-04 | CORPUS | `game-dlc:Expansion/UI/FrontEnd/MainMenu.xml:27-36,40-50,55-64,69-78,84-93,98-107,115-124` | Hover branches contain AlphaAnim controls, including Bounce speed 1 with AlphaStart 1.5/AlphaEnd 1 and Once speed 1 with AlphaStart .2/AlphaEnd 0. A steady reference must keep the pointer off those buttons. Timing their visible transitions is a separate measurement, not proof from their declared Speed. |
+| C2-TIME-05 | UNKNOWN | MEASURE-TIME | Delta units at the application source, monotonicity, first/large delta, pause/focus/minimize cadence, native animation phase, os.clock semantics and turn-timer semaphore nesting/underflow are not resolved by this static pass. Later log timestamp, delta, callback index, focus/minimize state and alpha during idle/hover/resize; compare elapsed wall time and callback sum. Turn-timer measurements belong to a later loaded-game milestone, not M1's idle menu. |
+| C2-TIME-06 | CORPUS | `game-ui:FrontEnd/Modding/CustomMod.lua:59-63`; `game-ui:FrontEnd/Modding/InstalledPanel.lua:475-490`; `game-dlc:UI_4K/Fonts/OptionsMenu.lua:277-302` | Eager hidden children can install update handlers at top level: CustomMod and InstalledPanel do so. This registration is not permission to execute their updates through a hidden ancestor; apply rule 02. The two OptionsMenu countdown registrations occur inside countdown-start functions. The absence of an update handler in MainMenu itself does not imply that its entire constructed subtree has none. |
+
+The update vectors supply an explicit driver delta and test forwarding/order.
+They do not assert that 0.016 means seconds in the original application, that
+updates occur while minimized, or that every displayed frame produces one
+callback. No timing was measured by launching anything in C2.

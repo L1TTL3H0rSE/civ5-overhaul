@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "family": "C2-TEXTURE",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-TEXTURE.default-crop",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"960,540\" Texture=\"CivilzationVAtlas.dds\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          960,
+          540
+        ],
+        "destination_extent": [
+          960,
+          540
+        ],
+        "uv_rect": [
+          0,
+          0,
+          0.5,
+          0.45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.none-large",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"2000,1300\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"None\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          1920,
+          1200
+        ],
+        "destination_extent": [
+          1920,
+          1200
+        ],
+        "uv_rect": [
+          0,
+          0,
+          1.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.none-small",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"960,540\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"None\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          960,
+          540
+        ],
+        "destination_extent": [
+          960,
+          540
+        ],
+        "uv_rect": [
+          0,
+          0,
+          0.5,
+          0.45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.fill",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"960,540\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"Fill\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          1920,
+          1200
+        ],
+        "destination_extent": [
+          960,
+          540
+        ],
+        "uv_rect": [
+          0,
+          0,
+          1.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.uniform-wide",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"1920,1080\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"Uniform\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          1920,
+          1200
+        ],
+        "destination_extent": [
+          1728,
+          1080
+        ],
+        "uv_rect": [
+          0,
+          0,
+          1.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.uniform-tall",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"960,1200\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"Uniform\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          1920,
+          1200
+        ],
+        "destination_extent": [
+          960,
+          600
+        ],
+        "uv_rect": [
+          0,
+          0,
+          1.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.cover-wide",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"1920,1080\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"UniformToFill\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          1920,
+          1080
+        ],
+        "destination_extent": [
+          1920,
+          1080
+        ],
+        "uv_rect": [
+          0,
+          0,
+          1.0,
+          0.9
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.cover-tall",
+      "rules": [
+        "C2-TEXTURE-02",
+        "C2-TEXTURE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE; UI-TEXTURE-STRETCH"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "game/Assets/UI/FrontEnd/FrontEnd.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"960,1200\" Texture=\"CivilzationVAtlas.dds\" StretchMode=\"UniformToFill\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          960,
+          1200
+        ],
+        "destination_extent": [
+          960,
+          1200
+        ],
+        "uv_rect": [
+          0,
+          0,
+          0.5,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.separator-not-texturesize",
+      "rules": [
+        "C2-TEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::bar300x2.dds",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"300,2\" TextureSize=\"300.1\" Texture=\"bar300x2.dds\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::bar300x2.dds",
+        "logical_texture_size": [
+          512,
+          2
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          300,
+          2
+        ],
+        "uv_rect": [
+          0,
+          0,
+          0.5859375,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.atlas-source-offset",
+      "rules": [
+        "C2-TEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-IMAGE"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Image Size=\"100,50\" Texture=\"CivilzationVAtlas.dds\" TextureOffset=\"10,20\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "logical_texture_size": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "uv_rect": [
+          0.005208333333333333,
+          0.016666666666666666,
+          0.052083333333333336,
+          0.041666666666666664
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXTURE.menu-nine-slice",
+      "rules": [
+        "C2-TEXTURE-04",
+        "C2-TEXTURE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXTURE-NINESLICE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds",
+        "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Grid Size=\"484,504\" Style=\"Grid9Detail162\"/>",
+        "resolved_texture": "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds"
+      },
+      "expected": {
+        "destination_regions": {
+          "UL": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "UC": [
+            80,
+            0,
+            324,
+            80
+          ],
+          "UR": [
+            404,
+            0,
+            80,
+            80
+          ],
+          "L": [
+            0,
+            80,
+            80,
+            344
+          ],
+          "C": [
+            80,
+            80,
+            324,
+            344
+          ],
+          "R": [
+            404,
+            80,
+            80,
+            344
+          ],
+          "LL": [
+            0,
+            424,
+            80,
+            80
+          ],
+          "LC": [
+            80,
+            424,
+            324,
+            80
+          ],
+          "LR": [
+            404,
+            424,
+            80,
+            80
+          ]
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}

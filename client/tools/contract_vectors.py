@@ -1,0 +1,179 @@
+"""Validate C2 vector documents, not UI behavior. Stdlib only; no game access.
+
+python client/tools/contract_vectors.py --self-test
+python client/tools/contract_vectors.py
+"""
+import argparse
+import copy
+import json
+import math
+from pathlib import Path
+import re
+
+FAMILIES = {"C2-" + x for x in (
+    "LOAD", "ENV", "LIFETIME", "LAYOUT", "DEFAULTS", "STACK", "TEXT", "LOCALE",
+    "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME")}
+COMPUTATION = {"C2-" + x for x in ("LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE")}
+LIMIT = 1 << 20
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def finite_tree(value):
+    if isinstance(value, float):
+        require(math.isfinite(value), "non-finite number")
+    elif isinstance(value, list):
+        for item in value:
+            finite_tree(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            finite_tree(item)
+
+
+def strings(value, label):
+    require(isinstance(value, list) and value and
+            all(isinstance(x, str) and x.strip() for x in value), f"{label}: expected nonempty string list")
+
+
+def validate_document(doc, known_rules, known_assets):
+    require(isinstance(doc, dict), "document must be an object")
+    require(set(doc) == {"schema", "family", "profile", "vectors"}, "document fields")
+    require(type(doc["schema"]) is int and doc["schema"] == 1, "schema must be 1")
+    family = doc["family"]
+    require(isinstance(family, str) and family in FAMILIES, "unknown family")
+    require(isinstance(doc["profile"], str) and doc["profile"].strip(), "missing profile")
+    vectors = doc["vectors"]
+    require(isinstance(vectors, list) and len(vectors) >= (10 if family in COMPUTATION else 3), "too few vectors")
+    ids = set()
+    for vector in vectors:
+        require(isinstance(vector, dict), "vector must be an object")
+        required = {"id", "rules", "provenance", "evidence", "assets", "input", "expected"}
+        require(required <= set(vector) <= required | {"confidence"}, "vector fields")
+        ident = vector["id"]
+        require(isinstance(ident, str) and ident.startswith(family + ".") and
+                len(ident) > len(family) + 1 and ident not in ids, "invalid/duplicate vector id")
+        ids.add(ident)
+        strings(vector["rules"], ident + " rules")
+        for rule in vector["rules"]:
+            require(rule.startswith(family + "-") and rule in known_rules, ident + ": unknown rule")
+            require(known_rules[rule] != "UNKNOWN", ident + ": unresolved rule cannot be a passing vector")
+        provenance = vector["provenance"]
+        require(isinstance(provenance, str) and provenance in {"CORPUS", "DATA", "BINARY"}, ident + ": invalid provenance")
+        if provenance == "BINARY":
+            confidence = vector.get("confidence")
+            require(isinstance(confidence, str) and confidence in {"high", "medium"}, ident + ": binary confidence required")
+        else:
+            require("confidence" not in vector, ident + ": confidence only applies to BINARY")
+        strings(vector["evidence"], ident + " evidence")
+        strings(vector["assets"], ident + " assets")
+        require(set(vector["assets"]) <= known_assets, ident + ": asset outside M1 candidates")
+        inp = vector["input"]
+        require(isinstance(inp, dict), ident + ": input must be an object")
+        viewport = inp.get("viewport")
+        require(isinstance(viewport, list) and len(viewport) == 2 and
+                all(type(n) is int and n > 0 for n in viewport), ident + ": physical viewport required")
+        scale = inp.get("scale")
+        require(type(scale) in (int, float) and math.isfinite(scale) and scale > 0, ident + ": positive scale required")
+        require(len(inp) > 2, ident + ": missing stimulus")
+        if "xml" in inp:
+            # The native dialect permits duplicate attributes. Do not apply strict XML validation.
+            require(isinstance(inp["xml"], str) and inp["xml"].strip(), ident + ": XML must be nonempty text")
+        if "operations" in inp:
+            require(isinstance(inp["operations"], list) and inp["operations"], ident + ": operations required")
+            for operation in inp["operations"]:
+                require(isinstance(operation, dict) and set(operation) <= {"call", "target", "args"}, ident + ": operation fields")
+                require(isinstance(operation.get("call"), str) and operation["call"].strip() and
+                        isinstance(operation.get("args"), list), ident + ": operation shape")
+                if "target" in operation:
+                    require(isinstance(operation["target"], str) and operation["target"].strip(), ident + ": target name")
+        require(isinstance(vector["expected"], dict) and vector["expected"], ident + ": missing observable expectation")
+        finite_tree(vector)
+        serialized = json.dumps(vector, ensure_ascii=False)
+        require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
+                ident + ": private analysis reference/address")
+    return len(vectors)
+
+
+def self_test():
+    asset = "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+    rules = {f + "-01": "BINARY" for f in FAMILIES}
+    documents = []
+    for family in sorted(FAMILIES):
+        rows = [dict(id=f"{family}.synthetic-{i}", rules=[family + "-01"], provenance="BINARY",
+                     confidence="high", evidence=["UI-SYNTHETIC"], assets=[asset],
+                     input=dict(viewport=[100,100], scale=2, xml='<Box Size="20,10"/>'),
+                     expected=dict(size=[20,10])) for i in range(10 if family in COMPUTATION else 3)]
+        doc = dict(schema=1, family=family, profile="synthetic validator test only", vectors=rows)
+        validate_document(doc, rules, {asset})
+        documents.append(doc)
+    mutations = [
+        lambda d: d["vectors"][0].pop("confidence"),
+        lambda d: d["vectors"][0].update(confidence=["high"]),
+        lambda d: d["vectors"][0]["input"].update(scale=0),
+        lambda d: d["vectors"][0]["input"].update(viewport=[100,False]),
+        lambda d: d["vectors"][0].update(expected={}),
+        lambda d: d["vectors"][0].update(expected={"x":float("nan")}),
+        lambda d: d["vectors"][0].update(assets=["not-in-M1"]),
+        lambda d: d["vectors"][0].update(rules=["C2-TEXT-999"]),
+        lambda d: d["vectors"][0].update(provenance="UNKNOWN"),
+        lambda d: d["vectors"][0].update(evidence=["host/work/analysis/private"]),
+        lambda d: d["vectors"][0]["input"].update(xml=""),
+        lambda d: d["vectors"][0]["input"].update(operations=[{"call":"SetHide", "target":17, "args":[True]}]),
+        lambda d: d["vectors"][1].update(id=d["vectors"][0]["id"]),
+    ]
+    for mutate in mutations:
+        bad = copy.deepcopy(documents[0])
+        mutate(bad)
+        try:
+            validate_document(bad, rules, {asset})
+        except ValueError:
+            continue
+        raise AssertionError("invalid synthetic vector accepted")
+    try:
+        json.loads('{"schema":1,"schema":2}', object_pairs_hook=unique_object)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("duplicate key accepted")
+    print(f"PASS: 15 synthetic family sets; {len(mutations) + 1} rejection cases. Schema only.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    spec = Path(__file__).resolve().parents[1] / "spec"
+    rules = {}
+    for path in (spec / "contracts").glob("C2-*.md"):
+        rules.update(re.findall(r"^\| (C2-[A-Z]+-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|", path.read_text(encoding="utf-8"), re.M))
+    manifest = json.loads((spec / "m1-main-menu-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    assets = {row["path"] for row in manifest["files"]}
+    paths = sorted((spec / "contract-vectors").glob("C2-*.json"))
+    require({p.stem for p in paths} == FAMILIES, "missing/unexpected family file")
+    total = 0
+    for path in paths:
+        require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
+        doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        count = validate_document(doc, rules, assets)
+        require(doc["family"] == path.stem, "family/filename mismatch")
+        total += count
+        print(f"{path.stem}: {count} vectors")
+    print(f"PASS: {len(paths)} families, {total} vectors. Schema/references only; UI behavior NOT RUN.")
+
+
+if __name__ == "__main__":
+    main()

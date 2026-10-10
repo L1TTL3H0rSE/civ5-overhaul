@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "family": "C2-TIME",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-TIME.registration-no-tick",
+      "rules": [
+        "C2-TIME-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TIME-REGISTRATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "SetUpdate",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TIME.driver-delta",
+      "rules": [
+        "C2-TIME-01",
+        "C2-TIME-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TIME-TRAVERSAL"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "visible": true,
+        "operations": [
+          {
+            "call": "SetUpdate",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "tick",
+            "args": [
+              0.125
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "H",
+            "args": [
+              0.125
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TIME.clear-before-tick",
+      "rules": [
+        "C2-TIME-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TIME-REGISTRATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "visible": true,
+        "operations": [
+          {
+            "call": "SetUpdate",
+            "args": [
+              "H"
+            ],
+            "target": "MainMenu"
+          },
+          {
+            "call": "ClearUpdate",
+            "args": [],
+            "target": "MainMenu"
+          },
+          {
+            "call": "tick",
+            "args": [
+              0.125
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "trace": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TIME.parent-before-child",
+      "rules": [
+        "C2-TIME-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TIME-TRAVERSAL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "MainMenu"
+          ]
+        },
+        "all_visible": true,
+        "update_handlers": {
+          "FrontEnd": "P",
+          "MainMenu": "C"
+        },
+        "operations": [
+          {
+            "call": "tick",
+            "args": [
+              0.25
+            ],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "P",
+            "args": [
+              0.25
+            ]
+          },
+          {
+            "callback": "C",
+            "args": [
+              0.25
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TIME.hidden-child-skipped",
+      "rules": [
+        "C2-TIME-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TIME-TRAVERSAL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_tree": {
+          "FrontEnd": [
+            "MainMenu"
+          ]
+        },
+        "hidden": {
+          "FrontEnd": false,
+          "MainMenu": true
+        },
+        "update_handlers": {
+          "FrontEnd": "P",
+          "MainMenu": "C"
+        },
+        "operations": [
+          {
+            "call": "tick",
+            "args": [
+              0.25
+            ],
+            "target": "FrontEnd"
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "P",
+            "args": [
+              0.25
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TIME.promotions-expired",
+      "rules": [
+        "C2-TIME-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-ui:FrontEnd/MainMenu.lua:165-250"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "utc_date": {
+          "year": 2026,
+          "month": 10,
+          "day": 10,
+          "hour": 12
+        },
+        "operations": [
+          {
+            "call": "DisplayDLCButtons",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "hidden": {
+          "MapPack2PromoButton": true,
+          "MapPack3PromoButton": true,
+          "AcePatrolPromoButton": true
+        }
+      }
+    }
+  ]
+}

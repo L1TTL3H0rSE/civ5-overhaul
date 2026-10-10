@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "family": "C2-LOAD",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-LOAD.first",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "Menu",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "return": [
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.all-lua",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "%.lua$",
+              true
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "return": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.case-sensitive",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "mainmenu",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [],
+        "return": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.basename-without-extension",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "MPGameDefaults",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua"
+        ],
+        "return": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.anchored-pattern",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "MainMenu%.lua$",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "return": [
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.none",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "NeverAnM1Asset",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [],
+        "return": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.repeat-include",
+      "rules": [
+        "C2-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "MPGameDefaults"
+            ]
+          },
+          {
+            "call": "include",
+            "args": [
+              "MPGameDefaults"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_paths": [
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+          "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.lookup-missing",
+      "rules": [
+        "C2-LOAD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "initialized_context": "MainMenu",
+        "operations": [
+          {
+            "call": "LookUpControl",
+            "args": [
+              "MissingControlForTest"
+            ],
+            "target": "MainMenu"
+          }
+        ]
+      },
+      "expected": {
+        "return": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.vfs-slash",
+      "rules": [
+        "C2-LOAD-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-VFS-NAME"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "mounted_lookup_key",
+            "args": [
+              "Assets/UI/FrontEnd/MainMenu.xml"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lookup_key": "mainmenu.xml"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.vfs-case",
+      "rules": [
+        "C2-LOAD-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-VFS-NAME"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "mounted_lookup_key",
+            "args": [
+              "ASSETS/UI/FRONTEND/MAINMENU.XML"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lookup_key": "mainmenu.xml"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.vfs-backslash",
+      "rules": [
+        "C2-LOAD-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-VFS-NAME"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "mounted_lookup_key",
+            "args": [
+              "Assets\\UI\\FrontEnd\\MainMenu.xml"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lookup_key": "mainmenu.xml"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.vfs-texture",
+      "rules": [
+        "C2-LOAD-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-VFS-NAME"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "mounted_lookup_key",
+            "args": [
+              "Assets/DLC/Expansion/UI/Art/Controls/Grid9Detail162.dds"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lookup_key": "grid9detail162.dds"
+      },
+      "confidence": "high"
+    }
+  ]
+}

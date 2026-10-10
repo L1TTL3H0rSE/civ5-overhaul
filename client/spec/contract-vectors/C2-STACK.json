@@ -1,0 +1,747 @@
+{
+  "schema": 1,
+  "family": "C2-STACK",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-STACK.menu-six",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"0\"><GridButton ID=\"B0\" Size=\"320,45\"/><GridButton ID=\"B1\" Size=\"320,45\"/><GridButton ID=\"B2\" Size=\"320,45\"/><GridButton ID=\"B3\" Size=\"320,45\"/><GridButton ID=\"B4\" Size=\"320,45\"/><GridButton ID=\"B5\" Size=\"320,45\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          320,
+          270
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ],
+          "B1": [
+            0,
+            45
+          ],
+          "B2": [
+            0,
+            90
+          ],
+          "B3": [
+            0,
+            135
+          ],
+          "B4": [
+            0,
+            180
+          ],
+          "B5": [
+            0,
+            225
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.down-padding",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"3\"><GridButton ID=\"B0\" Size=\"20,10\"/><GridButton ID=\"B1\" Size=\"30,15\"/><GridButton ID=\"B2\" Size=\"10,5\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          36
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ],
+          "B1": [
+            0,
+            13
+          ],
+          "B2": [
+            0,
+            31
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.right-padding",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Right\" Padding=\"3\"><GridButton ID=\"B0\" Size=\"20,10\"/><GridButton ID=\"B1\" Size=\"30,15\"/><GridButton ID=\"B2\" Size=\"10,5\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          66,
+          15
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ],
+          "B1": [
+            23,
+            0
+          ],
+          "B2": [
+            56,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.down-single",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"7\"><GridButton ID=\"B0\" Size=\"20,10\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          20,
+          10
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.right-single",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Right\" Padding=\"7\"><GridButton ID=\"B0\" Size=\"20,10\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          20,
+          10
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.down-empty",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"7\"></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "child_positions": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.right-empty",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Right\" Padding=\"7\"></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "child_positions": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.up-zero-padding",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Top\" Padding=\"0\"><GridButton ID=\"B0\" Size=\"20,10\"/><GridButton ID=\"B1\" Size=\"30,15\"/><GridButton ID=\"B2\" Size=\"10,5\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          30
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            20
+          ],
+          "B1": [
+            0,
+            5
+          ],
+          "B2": [
+            0,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.left-zero-padding",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Left\" Padding=\"0\"><GridButton ID=\"B0\" Size=\"20,10\"/><GridButton ID=\"B1\" Size=\"30,15\"/><GridButton ID=\"B2\" Size=\"10,5\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          60,
+          15
+        ],
+        "child_positions": {
+          "B0": [
+            40,
+            0
+          ],
+          "B1": [
+            10,
+            0
+          ],
+          "B2": [
+            0,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.right-zero-padding",
+      "rules": [
+        "C2-STACK-02",
+        "C2-STACK-04",
+        "C2-STACK-05",
+        "C2-STACK-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Right\" Padding=\"0\"><GridButton ID=\"B0\" Size=\"20,10\"/><GridButton ID=\"B1\" Size=\"30,15\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          15
+        ],
+        "child_positions": {
+          "B0": [
+            0,
+            0
+          ],
+          "B1": [
+            20,
+            0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.hidden",
+      "rules": [
+        "C2-STACK-03",
+        "C2-STACK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"3\"><GridButton ID=\"A\" Size=\"20,10\"/><GridButton ID=\"B\" Size=\"100,100\" Hidden=\"1\"/><GridButton ID=\"C\" Size=\"30,15\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          28
+        ],
+        "child_positions": {
+          "A": [
+            0,
+            0
+          ],
+          "C": [
+            0,
+            13
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.zero-width",
+      "rules": [
+        "C2-STACK-03",
+        "C2-STACK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"3\"><GridButton ID=\"A\" Size=\"20,10\"/><GridButton ID=\"B\" Size=\"0,100\"/><GridButton ID=\"C\" Size=\"30,15\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          28
+        ],
+        "child_positions": {
+          "A": [
+            0,
+            0
+          ],
+          "C": [
+            0,
+            13
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.zero-height",
+      "rules": [
+        "C2-STACK-03",
+        "C2-STACK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"3\"><GridButton ID=\"A\" Size=\"20,10\"/><GridButton ID=\"B\" Size=\"100,0\"/><GridButton ID=\"C\" Size=\"30,15\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          28
+        ],
+        "child_positions": {
+          "A": [
+            0,
+            0
+          ],
+          "C": [
+            0,
+            13
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-STACK.outside",
+      "rules": [
+        "C2-STACK-03",
+        "C2-STACK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-STACK-MEASURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Stack ID=\"S\" StackGrowth=\"Bottom\" Padding=\"3\"><GridButton ID=\"A\" Size=\"20,10\"/><GridButton ID=\"B\" Size=\"100,100\" AnchorSide=\"O,I\"/><GridButton ID=\"C\" Size=\"30,15\"/></Stack>",
+        "operations": [
+          {
+            "call": "CalculateSize",
+            "args": [],
+            "target": "S"
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": [],
+            "target": "S"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          28
+        ],
+        "child_positions": {
+          "A": [
+            0,
+            0
+          ],
+          "C": [
+            0,
+            13
+          ]
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}

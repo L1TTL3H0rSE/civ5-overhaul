@@ -1,0 +1,782 @@
+{
+  "schema": 1,
+  "family": "C2-POPUP",
+  "profile": "M1 isolated UI contract fixtures; source selection supplied, not inferred",
+  "vectors": [
+    {
+      "id": "C2-POPUP.first",
+      "rules": [
+        "C2-POPUP-02",
+        "C2-POPUP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.higher",
+      "rules": [
+        "C2-POPUP-02",
+        "C2-POPUP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OptionsMenu_FrontEnd",
+              55
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "OptionsMenu_FrontEnd",
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "OptionsMenu_FrontEnd",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.lower",
+      "rules": [
+        "C2-POPUP-02",
+        "C2-POPUP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OptionsMenu_FrontEnd",
+              55
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "OptionsMenu_FrontEnd",
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "OptionsMenu_FrontEnd",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.tie-new-first",
+      "rules": [
+        "C2-POPUP-02",
+        "C2-POPUP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OtherMenu",
+              5
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "OtherMenu",
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "OtherMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.duplicate-lower",
+      "rules": [
+        "C2-POPUP-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.duplicate-equal",
+      "rules": [
+        "C2-POPUP-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              5
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.remove-active",
+      "rules": [
+        "C2-POPUP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OtherMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.DequeuePopup",
+            "args": [
+              "OtherMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "OtherMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "OtherMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.remove-inactive",
+      "rules": [
+        "C2-POPUP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OtherMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          },
+          {
+            "call": "UIManager.DequeuePopup",
+            "args": [
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "OtherMenu"
+        ],
+        "trace": [
+          {
+            "callback": "OtherMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.missing-remove",
+      "rules": [
+        "C2-POPUP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              0
+            ]
+          },
+          {
+            "call": "UIManager.DequeuePopup",
+            "args": [
+              "OtherMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.default-priority",
+      "rules": [
+        "C2-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              10000
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.current-priority",
+      "rules": [
+        "C2-POPUP-01",
+        "C2-POPUP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-QUEUE; UI-POPUP-DEQUEUE; UI-POPUP-DUPLICATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "contexts": [
+          "MainMenu",
+          "OptionsMenu_FrontEnd",
+          "OtherMenu"
+        ],
+        "all_initialized_hidden": true,
+        "trace_show_hide": true,
+        "operations": [
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "MainMenu",
+              5
+            ]
+          },
+          {
+            "call": "UIManager.QueuePopup",
+            "args": [
+              "OtherMenu",
+              9999
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "queue": [
+          "OtherMenu",
+          "MainMenu"
+        ],
+        "trace": [
+          {
+            "callback": "MainMenu",
+            "args": [
+              false
+            ]
+          },
+          {
+            "callback": "MainMenu",
+            "args": [
+              true
+            ]
+          },
+          {
+            "callback": "OtherMenu",
+            "args": [
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-POPUP.constants",
+      "rules": [
+        "C2-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-POPUP-PRIORITIES"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "read_constants",
+            "args": [
+              "PopupPriority",
+              [
+                "MainMenu",
+                "LegalScreen",
+                "SinglePlayerScreen",
+                "MultiplayerSelectScreen",
+                "ModsEULAScreen",
+                "OtherMenu",
+                "OptionsMenu",
+                "Current",
+                "Default"
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "constants": {
+          "MainMenu": 0,
+          "LegalScreen": 1,
+          "SinglePlayerScreen": 2,
+          "MultiplayerSelectScreen": 3,
+          "ModsEULAScreen": 4,
+          "OtherMenu": 5,
+          "OptionsMenu": 55,
+          "Current": 9999,
+          "Default": 10000
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}
