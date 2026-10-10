@@ -144,7 +144,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
             CvInterfacePtr<ICvPlot1> from(map->GetPlot(unit->GetX(), unit->GetY()));
             for (int direction = 0; direction < NUM_DIRECTION_TYPES; ++direction) {
                 CvInterfacePtr<ICvPlot1> to(from->GetNeighboringPlot((DirectionTypes)direction));
-                // shortcut: omit fog destinations to avoid revealing hidden blockers; revisit with a fog-safe movement preview.
+                // shortcut: visible targets still inherit invisible-blocker effects; revisit with a fog-safe movement preview.
                 if (to && to->IsVisible(player->GetTeam(), false)) {
                     int x, y; to->GetPosition(x, y); commands.add("move", units[i], x, y);
                 }

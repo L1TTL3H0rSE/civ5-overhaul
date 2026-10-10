@@ -1,4 +1,4 @@
-# CL2 in-process gamecore integration
+# CL3 in-process gamecore integration
 
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
@@ -20,7 +20,7 @@ exist and should be a fresh private run directory: it receives logs, journals,
 and the engine's saved-game database. `mods_registry` is an optional path to a
 private JSON registry; supply the matching saved mod/DLC registry for R11 command
 and turn work. Paths use Windows ANSI encoding. Database files must be writable
-copies, and saves must be copies under this worktree's ignored `host/work/cl2/`.
+copies, and saves must be copies under this worktree's ignored `host/work/`.
 Hash save inputs before and after execution. The ABI does not create or identify
 safe copies for the caller.
 
@@ -103,19 +103,123 @@ an injected allocation failure inside VP's `FLua::Details::CCallWithErrorHandlin
 registration path was measured to terminate with 78. That deeper error path
 remains unsupported and is retained as failed evidence.
 
-This is a binding and lifecycle integration, not acceptance of the unchanged
-VP/EUI HUD. Engine callbacks/GameEvents still use the internal script state;
-forwarding them into the client's Lua event/context system is not implemented.
-The ABI does not supply the executable's UI framework or prove all HUD bindings
-work. Final comparison, lifetime, timing and memory results belong in
-`stand/evidence/cl2-core-in-process.json`; no preliminary timing is promised here.
+CL3 extends these five functions without changing their meaning. The additional
+functions below return borrowed JSON strings unless stated otherwise. Copy a
+string before the next JSON-returning call. `NULL` means an ABI/engine error;
+copy `last_error` immediately. A normal command refusal is a JSON reply with
+`status:"rejected"`, a reason, and a snapshot name. An error after mutation
+poisons the core: drain remaining events, close Lua, then close the core.
 
-M3 additionally needs the existing `player_v1` command validation and turn
-lifecycle, native callbacks/events delivered to the client, and the observation
-and rejected-command guards. This ABI does not expose commands, advance a turn,
-or provide the runtime save-v2 write/reload integration.
+| Function | Contract |
+|---|---|
+| `civ5core_observe(handle)` | Existing fog-filtered player observation v2 for the loaded active human. Private full snapshots and observation audits stay on disk. |
+| `civ5core_legal_commands(handle)` | Current accepted command candidates, exact wire requests, next sequence number, unit `needs_order`/`can_continue_mission`, and explicit coverage limits. |
+| `civ5core_submit(handle, request)` | Existing `player_v1` wire command, shared host parser, native preflight, execution, journals and snapshot/audit. |
+| `civ5core_end_turn(handle, timeout_ms, progress, user)` | Submits the next `end_turn` command and runs the shared host turn loop; synchronous progress on the caller's thread. Timeout is 1–90000 ms. |
+| `civ5core_drain_events(handle)` | Pulls up to 4096 ordered copied records; repeat until `[]`. Safe inside a progress callback. |
+| `civ5core_save(handle, new_path)` | Returns 1/0. Writes runtime save v2 at a healthy human checkpoint; refuses an existing output path. |
 
-Run from the CL2 worktree. The measured owner-save recipe requires all three
+The command wire is `1 ID TURN human_active PLAYER UNIT TYPE X Y SYMBOL`.
+IDs start at 1 and advance for every accepted envelope, including a refused
+command. Use the returned request verbatim; query again after each command.
+The shared boundary validates ownership, turn, phase, readiness and native
+applicability. The core additionally checks that a refusal leaves the player
+observation and the existing semantic snapshot fields unchanged. This embeds
+the host boundary, not the separate Rust process supervisor or every Rust
+cross-step guard. `core_requests.jsonl` records requests and replies alongside
+the ordinary host command/event/observation audit artifacts.
+
+Route player actions through `submit`/`end_turn`. The attached native Lua
+libraries retain their CL2 meaning and are not a security sandbox; directly
+calling mutating bindings bypasses this command audit and its guards.
+
+Legal candidates cover research, city production/train/project/process,
+policy/branch, promotion, player event choice, Congress proposals, movement,
+skip, found, Farm build, attack/ranged attack, saved MOVE_TO continuation and
+end turn. The list uses the host's native preflight for every candidate. It is
+bounded by the host command vocabulary: no fortify command, only Farm builds,
+visible adjacent movement destinations and visible non-city combat targets.
+Target enumeration filters visibility, but the inherited native movement check
+can be affected by invisible blockers. Candidate omissions are not a proven
+fog-safe preview of the map; hidden-unit identifiers are not listed.
+
+Turn progress reports the actual start/current turn, active players, frame
+count and elapsed milliseconds. The bound is cooperative between native
+updates; a single `Update` and the caller's callback are not preempted. The
+timeout covers the shared turn loop; validation and snapshot/audit I/O around
+that loop add to the full ABI call's elapsed time. The
+inherited 100000-frame guard also remains. No worker thread touches VP. The
+client must return promptly from progress callbacks. `completed` reports the
+engine phase; the final command reply is authoritative if that callback itself
+overruns the deadline. An incomplete turn is a
+failure, never a successful timeout or a rollback. A direct `submit` of
+`end_turn` uses the host's normal 90-second bound without progress callbacks.
+
+An AI diplomacy interruption produces a progress message with
+`status:"pending"`, the normal reply fields, and a `legal` command list.
+While handling that message the caller may observe, query, drain events and
+submit an offered `diplomacy_choice` with the next request ID. Ordinary commands,
+save, close and nested turns remain unavailable. Obtain the player's explicit
+choice and submit it before returning from the callback; no answer is selected
+by the library. The shared host supports friendship accept/decline, Back,
+Sorry, and refusing an AI trade offer. Unsupported buttons stay unsupported.
+A rejected choice can be corrected inside that callback. Returning without an
+accepted choice fails the turn and closes further command access. The outer
+turn retains its native stack and finally replies with the latest ID, including
+the nested choices. The core deadline is checked again after callbacks return;
+it includes response time and cannot interrupt caller code.
+
+Save v2 retains the existing serializer and identity checks. Close the caller
+Lua state and core, make fresh copies of the original databases, reopen with
+the same DLL bundle and mods registry, then load the v2 file. The host identity
+is `civ5core64.dll`; a standalone EXE save has a different host identity and is
+not an interchangeable checkpoint. The DLL never overwrites an owner save.
+
+Native events are captured at the engine callback or internal script dispatch,
+before returning to VP. Each record has a monotonic `seq`, `kind`, exact `name`
+and copied `payload`. Kinds are `ui`, `engine`, `GameEvents`, `LuaEvents`.
+UI/engine arguments retain names and types; transient unit/city pointers are
+copied as identities, plots as coordinates, and known value objects as fields.
+Unknown objects are explicitly opaque. Combat damage getters that fire another
+GameEvent are not reread for serialization. Lua scalar arguments preserve
+nil/boolean/number/string values; nonscalar values are typed opaque records.
+The queue preserves production order across pulls, has no silent dropping,
+and is discarded on close. Drain during long turns to bound retained memory.
+This is the native engine notification stream, including full-world callbacks;
+it is not fog-filtered `player_v1` input. The client must respect the player's
+observation and visibility when presenting these notifications.
+
+GameEvents retain their original listeners and Call/TestAll/TestAny/Accumulate
+return semantics in the internal Lua state. The pull stream is a notification
+copy; it cannot provide a synchronous test/accumulator result back to VP.
+LuaEvents are captured when actually fired in that state. This host does not
+load the gameplay mod Lua context stack, so a zero LuaEvents count is valid.
+Client-originated events in the separate caller state remain the client's job.
+No callback executes caller Lua automatically.
+
+The client must consume native `ui.setDirty`, popup, gameplay and publish
+callbacks and implement its own UI contexts, subscriptions and timing. Open
+VP/EUI sources identify dependencies on `Events.SerialEventGameDataDirty`,
+`SerialEventCityInfoDirty`, `SerialEventUnitInfoDirty`,
+`SerialEventGameMessagePopup`, popup shown/processed notifications,
+`GameplaySetActivePlayer`, and `SequenceGameInitComplete`; UI load/show/input
+and animation-complete events also need client implementation. Exact original
+executable mapping, coalescing and timing are unknown. Open TechTree Lua itself
+emits popup shown/processed notifications, and LoadScreen Lua explicitly fires
+`LoadScreenClose`; these are UI-side responsibilities, not all literal exe
+emissions. These are known integration gaps, not
+fabricated native events or acceptance of the unchanged VP/EUI HUD. No original
+executable was inspected.
+
+The CL3 probe owns its own Lua state and compares the DLL and standalone host
+with identical requests. The owner's **Post T128** copy has zero movement for
+all four human units and is already ending its turn. Its honest script resumes
+T128→T129 first, then exercises legal movement/production and resolves unit
+orders at T129. It does not reset movement or invent a T128 unit command.
+Final results and limits are in `stand/evidence/cl3-turn-in-process.json`;
+earlier CL2 evidence remains `stand/evidence/cl2-core-in-process.json`.
+
+Run from this worktree. The measured owner-save recipe requires all three
 environment variables below. Before **each compiler/linker invocation and each
 core load**, require at least **6144 MB free system commit** using the exact
 PowerShell query. If lower, wait 60 seconds, record the wait, and recheck; never
@@ -136,9 +240,20 @@ private source tree with that x64 sequence already applied. Use two build jobs;
 the existing `civ5host64.exe` is built alongside the added DLL.
 
 ```powershell
-python host/check_v3_patches.py --out host/work/cl2/patch-check-new
+python host/check_v3_patches.py --out host/work/cl3/patch-check-new
 python host/build_x64.py --vp "<private applied full VP tree>" --major-civs 43 --jobs 2 --core
-python host/cl2_probe/build.py --bundle host/out/x64-43
-python host/cl2_probe/run.py --out host/work/cl2/probe-new
-python -m unittest stand.test_cl2_compare
+python host/cl3_probe/run.py --out host/work/cl3/probe-new
+python host/cl3_probe/regression.py --out host/work/cl3/regression-new
+python host/cl3_probe/timeout.py --out host/work/cl3/timeout-new
+python host/cl3_probe/run.py --out host/work/cl3/full-turn-new --finish-edited-turn
+python host/cl3_probe/callback_timeout.py --out host/work/cl3/callback-timeout-new --timeout-ms 59000
+python -m unittest host.test_core_events host.cl3_probe.test_run host.cl3_probe.test_timeout host.cl3_probe.test_callback_timeout host.test_cl3_regression host.test_memory_gate stand.test_cl2_compare
 ```
+
+The Python probe requires 64-bit Python and creates Lua through the bundled
+`r1_lua.dll`. Its copied inputs live directly under `host/work/cl3/`; `--out`
+must name a fresh child directory. The regression helper uses a private
+`host/work/cl3/cl2-baseline/` bundle whose hashes must match the tracked CL2
+evidence. It runs the unchanged CL2 caller beside copies of the new DLLs, then
+compares both T128/T139 host load cases byte-for-byte. No original game process
+is needed by either probe.

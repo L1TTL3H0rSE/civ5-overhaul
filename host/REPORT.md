@@ -1,3 +1,111 @@
+# CL3
+
+**STATUS: DONE for the requested engine deliverables.** The resumed build,
+T128→T129 probe, complete T129→T130 human round, both save-v2 reloads, standalone
+host comparisons, CL2 compatibility and timeout controls all **PASS**.
+Full client M3/UI acceptance remains **NOT RUN**. Measured artifacts, hashes,
+commands and retained failures are in
+[cl3-turn-in-process.json](../stand/evidence/cl3-turn-in-process.json).
+
+The original five CL2 entry points retain their meaning. Six additive functions
+provide player observation v2, legal command candidates, shared `player_v1`
+submission, bounded turn progress, ordered event draining and save v2. Commands
+reuse the host parser, native preflight/effects, journals and observation audit.
+Refusals also check unchanged player observation and semantic snapshot fields.
+The separate Rust process supervisor and its cross-step guards are not embedded.
+[ABI, ownership and event contract](core/README.md).
+
+The owner's copied **Post T128** is already ending its turn; all four human units
+have zero moves. The primary probe honestly resumes to T129, explicitly selects
+Back for player9's state12 dialog and Refuse for player16's state4 trade offer,
+sets Rome1174 to Forge, moves Warrior1002 (68,32)→(69,32), and skips units
+1002/1003/1758. Worker1628 keeps its saved road mission. No research choice was
+required. A second fresh probe repeats these actions and ends the human round,
+returning control at T130. No turn flag or movement budget is rewritten.
+
+Both scripts replay through the ordinary `civ5host64.exe`: **10 and 11 boundary
+comparisons PASS**, respectively, with zero tolerance on the existing nine PATHS
+and player observations. The 8/9 completed-boundary observation files are
+byte-identical; both pending-dialog observations match field for field. Combat,
+city-damage and diplomacy journals also match byte for byte. Additional caller
+HUD/legal queries change callback/database journals; those are not claimed equal.
+There are zero unsupported entries in all 15 completed native load journals.
+
+One intentionally wrong city target, `production 66 33 BUILDING_FORGE` for
+Rome1174 at (65,33), returns structured `rejected` with
+`production city missing, foreign, or coordinates mismatch`. All seven rejection
+guard roots and the player observation remain unchanged. Later legal commands
+succeed. Wrong-thread use, nested turns, invalid timeouts, stale handles and
+save overwrite also refuse as documented.
+
+| Probe | Engine callbacks | UI callbacks | GameEvents | LuaEvents | Total |
+|---|---:|---:|---:|---:|---:|
+| T129 checkpoint | 2714 | 3478 | 37662 | 0 | 43854 |
+| Completed human round, T130 | 5257 | 7127 | 67184 | 0 | 79568 |
+
+These ordered records cover load, queries and scripted actions through the
+pre-save drain. Callbacks and pulls stay on the caller thread. Unknown objects
+and nonscalar Lua values are explicitly opaque. A separate eight-dispatch Lua
+self-check passes listener return values, Test/Accumulate semantics, nested
+ordering, embedded NUL/nil and LuaEvents Add/Remove/Call; its test events are not
+counted above. The host does not load the gameplay mod Lua context stack.
+
+Client work remains: dirty-event subscriptions/mapping/coalescing, popup dispatch
+and shown/processed notifications, GameplaySetActivePlayer,
+SequenceGameInitComplete, load/show/input and animation completion. Some of
+these are emitted by open UI Lua itself. Exact original-executable emission and
+timing are unknown; it was never opened or inspected. The native stream includes
+full-world callbacks, so presentation must honor player visibility. Pull
+notifications cannot supply synchronous GameEvents test/accumulator results.
+
+Save v2 at T129 (4158246 bytes) and T130 (4170156 bytes) reloads in a fresh core
+and fresh caller Lua state in the same process. Nine PATHS, player observation
+bytes and all 21 read HUD values agree. Existing output files are preserved on
+refusal. DLL/EXE save identities remain distinct. Full serialized-byte comparison
+beyond this declared projection was not performed.
+
+The unchanged CL2 caller passes both T128/T139 lifecycle cycles and **42/42 HUD
+values**. All **8** fresh initial/final snapshot and observation files from the
+ordinary host are byte-identical to the hash-verified CL2 baseline. Caller closed
+handles stay 130→130; retained private growth is 15.796875 MiB against its existing
+16 MiB bound. This two-cycle check is not an unlimited leak-free claim.
+
+The 1 ms control returns a structured deadline error after one native frame,
+blocks observe/query/submit/save, drains events, closes, and recovers the original
+observation in a fresh core. The completion-callback control reaches T129 at
+51000 ms, returns from the deliberate wait at about 59075 ms against a 59000 ms
+bound, and correctly reports an error plus incomplete progress. The bound is
+cooperative; native calls/callbacks cannot be preempted. Validation and snapshot
+I/O add to the complete ABI call time (the 1 ms control took 11.626 s including its
+audit snapshot). An incomplete generation is never treated as a successful turn.
+
+Primary probe: load 19.544 s, save 33.053 s, reload 25.311 s, complete comparison
+run 510.640 s. Full-round probe: load 15.232 s, save 22.159 s, reload 16.472 s,
+run 428.625 s. Python probe private memory after initial load is about204.5 MiB;
+after actions it is 410.23/428.19 MiB. These include validation data and are
+samples, not peaks or isolated DLL allocations. Timings reflect concurrent work.
+
+The resumed five-command incremental build includes the progress-deadline,
+locale-independent number and save-trace lifetime fixes; all exit 0. Its source
+hashes match the tested bundle. The original full 173-TU build used two jobs;
+incremental commands ran sequentially. **29 pure tests PASS**, plus the Lua
+self-check. The unchanged patch order passes: 17 x64 and 11 x86 source-only.
+No VP patch was added. Resumed admission: 35 recorded checks, 0 waits,
+minimum 22163.1875 MB. Across both launches: 427 checks and 95 scheduled 60-second
+waits (5700 scheduled seconds; overlapping/interrupted waits are not wall time).
+The three reboot-interrupted native steps remain **NOT RUN** in historical
+receipts; their fresh replacements pass. Earlier failed probes remain recorded.
+
+Final core SHA256 `f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e`;
+host SHA256 `1803782d832eea133a8dbbee71fb5cb9bb04aebfafa71803c319e6b6cd076350`.
+All copied inputs and baseline binaries are preserved. No client, installed
+file, fixture, pin, reference bundle, protected VP source or other worktree was
+edited; the sole external write is the requested owner status. No original-game
+or x86-engine run, binary-analysis artifact read, download, kill, push or merge.
+Interrupted edits were reviewed and completed. Combined engine/Ponytail
+self-review only; full client acceptance, long soaks and exact exe event parity
+remain **NOT RUN**.
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.
