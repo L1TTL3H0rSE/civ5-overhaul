@@ -1,3 +1,159 @@
+# CL2
+
+**STATUS: DONE for the requested CL2 engine deliverables.** Native caller-state
+probe and two-cycle lifetime: **PASS**. R11 available-value comparison: **34/34
+PASS**; fresh host comparison: **42/42 PASS**. R11 reference coverage is **PARTIAL**
+because four requested values per save were not recorded historically. Unchanged
+VP/EUI HUD acceptance and M3 through the client are **NOT RUN**. Deep registration
+allocation failure remains **FAIL**, exit 78; this is not a fully recoverable engine.
+
+## Library and client contract
+
+`host/core/civ5core64.h` exposes `civ5core_open`, `civ5core_load_save`,
+`civ5core_lua_attach`, `civ5core_last_error`, `civ5core_close`. A successful open
+returns a nonzero numeric generation; other operations return 1/0. The game
+directory is the private x64 DLL bundle. Gameplay/text databases and saves are
+copies. One core and one caller Lua state may be live; all use belongs to the
+opening OS thread. The caller uses the shared `r1_lua.dll`, attaches to its root
+before creating in-game context environments, and closes Lua before the core.
+Close refuses a live attached state. Closed handles, including a previous
+generation while a replacement core is open, are refused. Repeat attachment to
+the same live state is idempotent; an independent second state is refused.
+
+The DLL compiles the existing host adapters and the same VP objects. Native
+`RegisterScriptLibraries` produces `Game`, `Players`, `Teams`, `Map`, enums and
+other gamecore libraries. Registration replaces caller fixture proxies and
+preserves caller `UI`/`Locale`/`Events`. This does not implement the executable UI
+framework. Client files were read only. Integration and the M3 boundary are in
+[`core/README.md`](core/README.md).
+
+No VP patch was added. All **17 x64 patches pass in their original order**, with
+unchanged hashes. The checker also applies 11 x86 source patches, without any
+x86 execution. Common host fixes close the zlib module reference, release
+validation interface wrappers/locks, reset the persistent journal after all
+destructors, and centralize log ownership until after VP detach. The normal EXE
+still builds; its whole initial/final snapshot files are **byte-identical** to
+the archived pre-library host on both owner saves (four comparisons). Fresh
+normal/reference-host snapshots and observations also match byte for byte.
+
+## Owner save values
+
+The probe owns its Lua state, loads only copies under `host/work/cl2/`, and runs
+`host/cl2_probe/hud.lua`. A separate reference executable uses the normal host
+load path plus read-only Lua readback for fields missing from its usual JSON.
+R11 raw snapshot/observation artifacts were followed from the recorded evidence
+and hash-verified. No missing reference was filled with an expectation.
+
+| Value | T128 | T139 | Fresh host | R11 |
+|---|---|---|---|---|
+| `turn` | 128 | 139 | PASS/PASS | PASS/PASS |
+| `active_player` | 0 | 0 | PASS/PASS | PASS/PASS |
+| `player_name` | Augustus Caesar | Augustus Caesar | PASS/PASS | NOT RECORDED/NOT RECORDED |
+| `civilization_short` | Rome | Rome | PASS/PASS | NOT RECORDED/NOT RECORDED |
+| `civilization_type` | CIVILIZATION_ROME | CIVILIZATION_ROME | PASS/PASS | PASS/PASS |
+| `gold` | 62 | 232 | PASS/PASS | PASS/PASS |
+| `gold_times100` | 6290 | 23230 | PASS/PASS | PASS/PASS |
+| `num_cities` | 3 | 3 | PASS/PASS | PASS/PASS |
+| `science` | 16 | 21 | PASS/PASS | NOT RECORDED/NOT RECORDED |
+| `happiness` | 26 | 26 | PASS/PASS | PASS/PASS |
+| `excess_happiness` | 96 | 84 | PASS/PASS | PASS/PASS |
+| `team` | 0 | 0 | PASS/PASS | PASS/PASS |
+| `tech_count` | 13 | 14 | PASS/PASS | PASS/PASS |
+| `city_id` | 1174 | 1174 | PASS/PASS | PASS/PASS |
+| `city_name` | Rome | Rome | PASS/PASS | NOT RECORDED/NOT RECORDED |
+| `city_name_key` | TXT_KEY_CITY_NAME_ROME | TXT_KEY_CITY_NAME_ROME | PASS/PASS | PASS/PASS |
+| `city_population` | 6 | 7 | PASS/PASS | PASS/PASS |
+| `unit_id` | 1002 | 1002 | PASS/PASS | PASS/PASS |
+| `unit_type` | UNIT_WARRIOR | UNIT_WARRIOR | PASS/PASS | PASS/PASS |
+| `unit_x` | 68 | 68 | PASS/PASS | PASS/PASS |
+| `unit_y` | 32 | 32 | PASS/PASS | PASS/PASS |
+
+T128 copy SHA256: `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`.
+T139 copy SHA256: `020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e`.
+Both save hashes and both base database hashes match before/after. Gold is
+reported both as the HUD integer and treasury hundredths. Team technology count
+uses `GetTeamTechs():GetNumTechsKnown()`. City/unit selection is minimum native ID.
+
+## Lifetime and cost
+
+Final `probe-6`, PID 18472, performed **open/load/attach/close twice in one process**
+(T128 then T139), with successful close/reopen and zero unsupported calls during
+the normal run. Both native loaded-lock-depth samples are zero. The negative
+controls cover attach before load, second core/state, wrong-thread close,
+initial attachment allocation failure, close while Lua is live, stale generations,
+and duplicate close. Caller-proxy replacement and retained UI are also asserted.
+
+| Cycle | Open s | Load s | Close s | Private loaded bytes | Private closed bytes | Closed handles |
+|---|---:|---:|---:|---:|---:|---:|
+| T128 | 0.02333 | 19.986145 | 0.066242 | 195366912 | 26275840 | 131 |
+| T139 | 0.028091 | 16.243553 | 0.080285 | 207290368 | 34213888 | 131 |
+
+The second closed cycle retains **7,938,048 bytes (7.57 MiB)** above the first,
+below the **16 MiB bound declared before measurement**. Closed handles remain
+**131 → 131**. Initial private bytes were 1,069,056; final private bytes 34,283,520.
+Initial handles were 63; final 132 includes the open result JSON. First-cycle
+runtime retention is recorded, not claimed to be zero. These are private-commit
+samples after attach/close, **not peaks**. Concurrent host validation can affect
+timings. This two-cycle result does not prove unlimited leak-free use.
+
+Earlier `probe-3` **FAIL** exposed three leaked FireWorks log handles; fixed and
+retested. `probe-5` injected the 50th attachment allocation failure and terminated
+with **78**, `FLua::Details::CCallWithErrorHandling.error ["not enough memory"]`.
+That inherited deeper refusal remains **FAIL** and is preserved with its source,
+binary hash and journal. The first allocation failure returns through `last_error`
+in the final probe. Unsupported operations/assertions can still terminate the
+client process. No success stub or guessed error result was added.
+
+## Build, admission and evidence
+
+Build used `--jobs 2`, 43 major civs, the full 173-TU private patched VP tree,
+then common/core rebuilds reusing those VP objects. All compiler/linker runs and
+all core loads used the 6144 MB free-commit gate: **448 real checks, 0 waits,
+minimum 10640.890625 MB**. The exact PowerShell query and logs are in the evidence
+and README. The unit test simulates a 60-second wait using mocked sleep; it is
+excluded from real wait totals. No process was killed. Environment:
+`CIV5_R1_JOURNAL_SUMMARY=2 CIV5_R1_JOURNAL_PERSISTENT=1 CIV5_R7_PERF=0`.
+
+| Binary | SHA256 |
+|---|---|
+| `civ5core64.dll` | `476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd` |
+| `CvGameCore_Expansion2.dll` | `9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f` |
+| `r1_lua.dll` | `f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00` |
+| `r1_sqlite.dll` | `9cc534e18cb3bff76546aa8de370373b4cf5b82d6e188d845c6a4f5101818886` |
+| `zlib1.dll` | `cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443` |
+| `cl2_probe.exe` | `fa980b2fe63ec623268de450515815d68884f4d6a3382e684afe006b5b6758c2` |
+| `civ5host64.exe` | `78a32b34ca96447163d3e7cd5e461a32fcf87048f22729a6b5ad3e3b233bdb23` |
+| `cl2_reference.exe` | `3d784569281070a5c6eb03867391e7d0f13094d57e16101e02b3822e8b7b2067` |
+
+Machine-readable evidence: [`../stand/evidence/cl2-core-in-process.json`](../stand/evidence/cl2-core-in-process.json)
+and [`../stand/evidence/cl2-lifetime.json`](../stand/evidence/cl2-lifetime.json).
+The former is 93993 bytes. All private runtime binaries,
+inputs, before/after identities, per-value comparisons, source patch order,
+raw artifact hashes, timings, memory and failed attempts are recorded. System
+DLL/WinSxS binary hashes are outside this bundle inventory. Seven pure tests pass:
+`python -m unittest host.test_memory_gate stand.test_cl2_compare`.
+
+Initial compilation attempts found a missing ignored version header, a missing
+core link dependency and a VC90 terminate bridge; each was corrected and its
+failed log retained. One reference relink failed because our own reference EXE
+was still running; it was allowed to exit and the build retried. No downloads.
+One scope deviation: the first six pure comparator tests used OS temporary
+files; the test now creates them under this worktree and was rerun. No installed
+game/mod/save, fixture, pin, reference bundle, `vp-src` or client file was changed.
+The original game executable was never opened, inspected, patched or launched.
+The only intentional write in the main worktree is the requested CL2 status.
+
+M3 still needs `player_v1` commands, turn advancement, callback/event forwarding
+from the internal script state to client contexts, observation/rejection guards,
+and client save-v2 integration. Full HUD execution, cross-thread reopening,
+core-DLL unload/reload, and long soaks are **NOT RUN**. This is bounded host/core
+evidence, not original-client causality or full-game compatibility.
+
+Final Ponytail self-review: the engine adapters are reused rather than forked;
+new native logic is exercised by the probe, comparison/gate logic by seven tests.
+The independent scoped review identified coroutine error protection and teardown
+issues, which were corrected; the remaining FLua failure is explicitly retained.
+
 # C3e
 
 **STATUS: PARTIAL. Declared-profile checkpoint: PARTIAL. Owner M1 acceptance:
