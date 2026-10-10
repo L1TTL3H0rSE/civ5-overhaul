@@ -591,9 +591,9 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
         if not isinstance(dialogs,list) or len(dialogs)>1: raise Refused('invalid diplomacy dialog list')
         for dialog in dialogs:
             exact_keys(dialog,'from state message options','diplomacy')
-            if type(dialog['from']) is not int or dialog['from']<0 or type(dialog['state']) is not int or dialog['state'] not in (4,12,28) or type(dialog['message']) is not str or not dialog['message']:
+            if type(dialog['from']) is not int or dialog['from']<0 or type(dialog['state']) is not int or dialog['state'] not in (4,12,13,28) or type(dialog['message']) is not str or not dialog['message']:
                 raise Refused('invalid pending diplomacy identity')
-            if [o.get('id') for o in dialog['options']] != ([1,2] if dialog['state']==28 else [0]): raise Refused('invalid native diplomacy buttons')
+            if [o.get('id') for o in dialog['options']] != ([1,2] if dialog['state']==28 else [1] if dialog['state']==13 else [0]): raise Refused('invalid native diplomacy buttons')
             for option in dialog['options']:
                 exact_keys(option,'id text_key text','diplomacy option')
                 if type(option['id']) is not int or type(option['text_key']) is not str or not option['text_key'].startswith('TXT_KEY_') or type(option['text']) is not str or not option['text']:

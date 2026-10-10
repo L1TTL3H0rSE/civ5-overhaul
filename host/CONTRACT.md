@@ -1,5 +1,13 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+State13 (`BLANK_DISCUSSION_MEAN_HUMAN`) supports explicit button1, Sorry.
+The native UI's `OnButton1` calls `OnBack(true)` and sends no diplomatic event;
+the host completes the active request and requires friendship and the speaker's
+`GetRecentAssistValue(human)` to remain unchanged. **R11-09:** the original
+button2 (`TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL`) is unsupported here and the dialog
+states that limit. It calls `FROM_UI_DIPLO_EVENT_MEAN_RESPONSE`, which subtracts
+300 recent assistance and can declare war; it cannot be treated as another Back.
+
 `diagnostics.production_refunds` records engine-owned lost-wonder culture refunds.
 `AddDeferredWonderCommand(WONDER_REMOVED)` captures the native production bank,
 maxed class/count, consolation rule and culture. `AddNotification(WONDER_BEATEN)`
@@ -73,6 +81,13 @@ combat, economy and existing completion proofs retain their checks. T42 arrival
 is measured natively; exhaustion/cancellation guards have synthetic checks and
 are not claimed as separately qualified native cases. Other saved mission types
 retain their existing engine-owned turn behavior; no general mission API is claimed.
+
+The owner T128 also supplies Worker1628's saved BUILD_ROAD (mission33/build0,
+push turn127) at (68,35). Through T131 it remains queued with `needs_order=false`;
+at T132 the visible route changes -1→0, the queue empties and `needs_order=true`.
+B1 issued no replacement order to that worker before completion. This is the
+measured engine-owned BUILD continuation represented by the existing mission,
+route and readiness observation, separate from the explicit MOVE_TO command.
 
 The explicit `owner-game` host profile requires a loaded stdio session with v2
 player observations. It permits R7 sparse raw serialization while retaining every

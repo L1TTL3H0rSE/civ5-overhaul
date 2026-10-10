@@ -4142,6 +4142,71 @@
         "Only culture consolation is qualified. Other yield kinds retain the strict guard.",
         "Refund events describe current-process commands, are outside nine PATHS and are not persisted in v2."
       ]
+    },
+    {
+      "id": "R11-08",
+      "category": 1,
+      "status": "FIXED_T133_T134",
+      "before": "stand/runs/r11-t128-c",
+      "failed_audit_probe": "stand/runs/r11-t128-d",
+      "after": "stand/runs/r11-t128-e",
+      "call": "engine.GameplayDiplomacyAILeaderMessage",
+      "state": 13,
+      "speaker": 14,
+      "animation": 41,
+      "data": -1,
+      "message": "Warning about friendship with Venice",
+      "cause": "Blank mean-human discussion was unsupported; the first adapter probe also exposed a missed Python-audit allowlist update. Both explicit failures are retained.",
+      "legal_supported": [
+        {
+          "id": 1,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY",
+          "native_effect": "OnBack(true), no diplomatic event"
+        }
+      ],
+      "measurement": {
+        "turn": 133,
+        "choice": 1,
+        "friendship_before": [
+          0,
+          0
+        ],
+        "friendship_after": [
+          0,
+          0
+        ],
+        "recent_assist_before": 0,
+        "recent_assist_after": 0
+      },
+      "tests": [
+        "All three validators require state13 button1; buttons0/2 refused",
+        "13 protocol suites / 100 tests PASS",
+        "Native pending dialog completed, enclosing turn and guards continued to T134"
+      ]
+    },
+    {
+      "id": "R11-09",
+      "category": 1,
+      "status": "UNSUPPORTED",
+      "consumer": "Human choosing a hostile response to the measured state13 warning",
+      "state": 13,
+      "legal_original_options": [
+        {
+          "id": 1,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY"
+        },
+        {
+          "id": 2,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL"
+        }
+      ],
+      "supported_options": [
+        1
+      ],
+      "source": "(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua OnButton1 / OnButton2; CvDiplomacyAI.cpp FROM_UI_DIPLO_EVENT_MEAN_RESPONSE",
+      "engine_effect_from_source": "Button2 reduces recent assistance by300 and may declare war; cannot be mapped to Back.",
+      "native_button2": "NOT RUN",
+      "limit": "Dialog explicitly reports unsupported hostile response; button2 is never advertised as executable."
     }
   ]
 }
