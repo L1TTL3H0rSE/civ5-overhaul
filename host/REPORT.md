@@ -1,3 +1,97 @@
+# A4b — stable real-menu reference captured; viewport gate blocks M1 comparison
+
+**STATUS: PARTIAL; verdict: NOT VERIFIED.** Computer Use worked and the authorized game route completed. Three lossless reference frames are identical, but the actual client area is **3834×2120**, not the contract's **3840×2160**. The unchanged C3b profile produced three identical 3840×2160 own-client frames. Per A4 step 5 and the contract, cross-client pixel comparison stops at the viewport gate. No resampling, registration shift, crop, diff.png, regional pixel scores or label offsets are substituted for a valid comparison.
+
+Worktree `C:\Dev\_Personal\_Mods\civ5-a4b`, branch `codex/A4b`; supplied base `ed4c1999c3fb44ee8733116bb9a31ba9943cc419`. Main had advanced to `1d34752c7a825ae8b1f456a4f00d7a9f771a146e` by preflight (decision-40 documentation only); no merge/rebase. Started 2026-10-10 15:34:58 UTC; recorded 2026-10-10T15:57:14.136733+00:00. The owner was away; standing launch/exit authorization used. Tool fix commit `499a5c4b53efe49a016c46bac530c33b4f386b4f`; evidence/report commit is the local commit containing this section, with its final full ID in the owner pipeline status.
+
+## Measured profile and route
+
+Original client rect `[0,0,3834,2120]`, screen origin `[3,37]`, windowed, Windows DPI **144 / 150%**, desktop **3840×2160**. GPU **NVIDIA GeForce RTX 3060 Ti**, driver **32.0.16.1692**. Unchanged launcher scale/smoothing **2/1**; launcher measured logical **1917×1060**. INI still says FullScreen=0, WindowResX=3840, WindowResY=2160. Language **en_US / English**. Real displayed version: **1.0.3.279**. Full native UI.GetVersionInfo return was not instrumented.
+
+Launched `C:\Python313\pythonw.exe civ5_uiscale.pyw` from the game folder at **15:38:03 UTC** (launcher PID 22636, game PID 4036). Ordinary MainMenu → Mods → Next → configuration wait → Mods menu → Back → configuration wait → Mods list → Back → ordinary MainMenu. No promotion, invitation, overlay or blocking agreement at reference capture. No checkbox changed. Enabled as observed: Community Patch v151, Vox Populi v17, EUI compatibility v1, 43 Civs v1, Squads v1, Modpack Maker v1, Gedemon YnAEMP v25, InfoAddict v22, **IGE v39**. YnAEMP v22 disabled. IGE differs from the old A2 observation and was left as found.
+
+Pointer verified at client **(120,2040)** / screen (123,2077), outside controls. Capture omits the cursor, title bar and taskbar. PrintWindow Steam pre-test produced a non-black PNG and was visually checked. Reference capture starts: 2026-10-10T15:49:35.843348+00:00, 2026-10-10T15:49:37.305149+00:00, 2026-10-10T15:49:38.734419+00:00; intervals **1.461801 / 1.429270 s**, after settling. Each actual lossless PNG is 3834×2120. No recapture needed.
+
+## Build, own captures and stability
+
+`python client/build.py` succeeded in **28.672 s**, own client SHA256 `7178b09a0a1fc29e6637c87618da7a0c8592782d266a367868f9c2f94f928f94`. No fallback executable used. C3b donor profile SHA256 `1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9`; original copy identical; relocated profile `6f5340c9f7dc02b01b2103cb5f4aeea307d66d00fcfb58e65acb5ad4cd87c782`. Exactly six output-path values changed; four database/store files copied beneath this worktree's client/out and unchanged after execution; donor files unchanged.
+
+Three sequential screenshot-mode runs each exited **2**, retained **202 diagnostics**, and produced the same own PNG `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d`. Own profile: physical 3840×2160, logical 1920×1080, scale 2, hardware D3D11. 32/115 Lua/include attempts complete; 83 fail. No store writes, resolution changes or download starts in own provider effects. This is the C3b implementation, not concurrent C3c output.
+
+For **all three pairwise comparisons within each group**, max channel difference **0**, RGB RMSE **0**, changed pixels **0**, pixels over 2 **0**. Reference: 8,128,080 pixels/frame; own: 8,294,400. Both groups **STABLE**; six files retained. Stability was checked before considering cross-client comparison.
+
+## Per-region comparison
+
+Every numerical cross-client result below is **NOT VERIFIED**, not zero or PASS. The contract's profile gate prohibits comparing these two viewports. The rects come from own-tree.json and do not assert native hit/logical geometry.
+
+| Region | Own physical rect x,y,w,h | Max RGB diff | RGB RMSE | Pixels >2 | Result |
+|---|---|---|---|---|---|
+| background | 0,0,3840,2160 | N/A | N/A | N/A | viewport gate |
+| logo | 2580,0,1260,400 | N/A | N/A | N/A | viewport gate |
+| frame | 1436,640,968,1008 | N/A | N/A | N/A | viewport gate |
+| SinglePlayerButton | 1600,748,640,90 | N/A | N/A | N/A | viewport gate |
+| SinglePlayerButton.label | 1600,748,640,90 | N/A | N/A | N/A | viewport gate |
+| MultiplayerButton | 1600,838,640,90 | N/A | N/A | N/A | viewport gate |
+| MultiplayerButton.label | 1600,838,640,90 | N/A | N/A | N/A | viewport gate |
+| ModsButton | 1600,928,640,90 | N/A | N/A | N/A | viewport gate |
+| ModsButton.label | 1600,928,640,90 | N/A | N/A | N/A | viewport gate |
+| OptionsButton | 1600,1018,640,90 | N/A | N/A | N/A | viewport gate |
+| OptionsButton.label | 1600,1018,640,90 | N/A | N/A | N/A | viewport gate |
+| OtherButton | 1600,1108,640,90 | N/A | N/A | N/A | viewport gate |
+| OtherButton.label | 1600,1108,640,90 | N/A | N/A | N/A | viewport gate |
+| ExpansionRulesSwitch | 1600,1198,640,90 | N/A | N/A | N/A | viewport gate |
+| ExpansionRulesSwitch.label | 1600,1198,640,90 | N/A | N/A | N/A | viewport gate |
+| ExitButton | 1600,1438,640,90 | N/A | N/A | N/A | viewport gate |
+| ExitButton.label | 1600,1438,640,90 | N/A | N/A | N/A | viewport gate |
+| VersionNumber.label | 1856,2112,128,24 | N/A | N/A | N/A | viewport gate |
+
+## Label offsets
+
+Offsets were **not measured** across the incompatible profiles. Own threshold boxes below are the existing tool's diagnostics, not glyph coverage or native geometry; bright frame fragments can enter the threshold. In particular the version rect reaches y=2136, beyond the reference height 2120. Font AA rim **NOT APPLIED**. Limits remain 2/255 ordinary RGB; predeclared one-pixel glyph rim 16/255 and RMSE ≤4/255 if derivable. No mask or tolerance change.
+
+| Label | Own threshold bbox x,y,w,h (diagnostic only) | Reference bbox | Own minus reference x,y,w,h |
+|---|---|---|---|
+| SinglePlayerButton.label | 1624,780,430,50 | NOT MEASURED | NOT MEASURED: viewport gate |
+| MultiplayerButton.label | 1805,871,231,28 | NOT MEASURED | NOT MEASURED: viewport gate |
+| ModsButton.label | 1865,960,111,29 | NOT MEASURED | NOT MEASURED: viewport gate |
+| OptionsButton.label | 1838,1050,164,29 | NOT MEASURED | NOT MEASURED: viewport gate |
+| OtherButton.label | 1862,1140,116,29 | NOT MEASURED | NOT MEASURED: viewport gate |
+| ExpansionRulesSwitch.label | 1888,1230,64,29 | NOT MEASURED | NOT MEASURED: viewport gate |
+| ExitButton.label | 1615,1471,609,45 | NOT MEASURED | NOT MEASURED: viewport gate |
+| VersionNumber.label | 1861,2114,121,22 | NOT MEASURED | NOT MEASURED: viewport gate |
+
+## Visual observations
+
+Both images have the industrial background, Brave New World logo, seven English entries and version 1.0.3.279. The own menu lacks the full winged gold top ornament: it is clipped/absent above a flat pale/blue strip. Original has a rounded green/gold header. Bottom trim and side flourishes differ, and the original thin button separators are absent in own output. The different viewport/aspect also changes framing and placement. These are visual observations, not same-profile per-pixel measurements or a replacement acceptance verdict.
+
+The **1280×720 side-by-side preview** is `host/work/astra/20261010-a4b/preview.png`, prominently labelled PREVIEW ONLY / different viewports. Only this preview is downscaled; it is not comparison input.
+
+## Checks, memory and exit
+
+Both existing tools' self-tests PASS. Real A4b input exposed one report defect: label offsets said reference unavailable although captures existed and the viewport gate failed. The two-line status correction plus synthetic regression preserves all numeric tolerances/gates; real rerun remains NOT VERIFIED. `git diff --check` PASS. No renderer/client behavior change. 390 current vectors **NOT RUN** in A4b; old A4 291-vector results are not claimed as fresh results.
+
+Build/compiler/link memory gates passed (minimum **9206.12 MB**); launch **7649.46 MB**; own runs minimum **8850.67 MB**; comparison **9439.96 MB**. An extra screenshot gate was initially applied, causing about nine minutes of waiting at **5314.78–5627.29 MB**. It did **not** pass before reference capture. After inspection of the bounded, sequential single-frame capture code, screenshots were treated as lightweight; no claim is made that every operation ran above 6144 MB. The failed probes are retained in evidence. No process was killed or other session adjusted.
+
+**Ordinary exit: MainMenu Exit → Yes.** Launcher recorded **18:50:05 MSK / 15:50:05 UTC, exit 0x0**. Win32_Process at **15:50:24 UTC** returned **no CivilizationV process and no civ5_uiscale pythonw**; checked again during report preparation. `python stand/playlog.py` ran; raw copies stay ignored under `host/work/playlogs/2026-10-10-183803/`. Its new generated Markdown was moved within this worktree to ignored `host/work/astra/20261010-a4b/playlog.md`; game logs/screenshots are not committed. Existing game logs contain native Lua errors; full copied logs are preserved with hashes, without promoting them to a successful provider/source trace.
+
+All **6/6 selected protected hashes** match preflight: installed DLL `4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37`, launcher, launcher INI, GraphicsSettingsDX11.ini, config.ini and DX11 exe. All 173 live loose candidate XML/Lua/font files match their specification hashes; this does not establish source winners. No save/load/new game, checkbox edits, manual game/mod/options/launcher edits, x86 stand/host engines, downloads, Steam setting/login/update/agreement action, exe-file patch/CEG handling, kill, push or merge. C3c outputs/processes were not used or modified; donor C3b profile/stores were read-only. No .env/private analysis read.
+
+## Hashes and remaining acceptance limits
+
+| Artifact | SHA256 |
+|---|---|
+| ref-1.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| ref-2.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| ref-3.png | `a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a` |
+| own-1.png | `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d` |
+| own-2.png | `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d` |
+| own-3.png | `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d` |
+| preview.png | `0ebc53869bb888a46dfcd3440f54b01650bbe737668aea38e9cd79061866fc2d` |
+
+[Evidence](../stand/evidence/a4b-m1-reference.json) contains complete PNG/log artifact SHA256, exact capture metadata, profile relocation, own source identities and numbers. All PNGs stay in this worktree's ignored `host/work/astra/20261010-a4b/`.
+
+Still NOT VERIFIED: same-profile reference comparison, native source/package order and reload/context trace, native provider state, exact logical/hit rectangles, glyph/layer coverage and current vector completion. No broad masks, adjusted tolerance, window resize or INI edit used to conceal these gaps. Final combined A4b/Ponytail self-review; not independent acceptance.
+
 # A4 — M1 reference capture blocked before game launch
 
 **STATUS: BLOCKED; verdict: NOT VERIFIED.** Computer Use returned the same native-pipe error on initial list_windows, its retry, and retry after resetting the JS session:
