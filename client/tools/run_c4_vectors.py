@@ -5,6 +5,7 @@ import subprocess
 import copy
 import hashlib
 import sqlite3
+import time
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -59,7 +60,9 @@ def outcome(response, expected):
 def main():
     out = OUT / 'c4-vectors'
     out.mkdir(exist_ok=True)
-    summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[])
+    executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
+    summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
+                   started=time.time(), executable_sha256=executable, inputs={})
     for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
         doc = json.loads(path.read_text(encoding='utf-8'))
         target = out / path.name
@@ -67,6 +70,8 @@ def main():
         for serial, row in enumerate(inputs['vectors']):
             prepare(row['input'], out, path.stem + '-' + str(serial))
         target.write_text(json.dumps(inputs), encoding='utf-8')
+        summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            stimulus_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
         command = [str(OUT / 'client.exe'), '--c4-vectors', str(target), '--install', str(GAME),
                    '--mods', str(MODS), '--profile', str(OUT / 'c3c-profile.json')]
         result = subprocess.run(command, cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -93,6 +98,8 @@ def main():
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
     assert len(summary['vectors']) == 84 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 84
+    assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
+    summary['completed'] = time.time()
     (OUT / 'm2-c4-vectors.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     return int(summary['FAIL'] != 0)
 
