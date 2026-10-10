@@ -62,6 +62,7 @@ int main(int argc, char **argv) {
                     "assert(not pcall(DB.Query,'DELETE FROM Civilizations')); "
                     "local t=GameInfo.Civilizations; local row=t[14]; "
                     "assert(type(t)=='userdata' and row==t.CIVILIZATION_ROME and row==t({ID=14})()); "
+                    "assert(not pcall(t,{Playable=true})); assert(not pcall(DB.Query,'SELECT ?',{})); "
                     "local it=t({ID=-1}); return it()==nil and it()==nil and GameInfo.AbsentTable==nil").boolean(),
                     "C2-DB retained cursors, row rules, cache identity, exhaustion and read-only boundary");
                 lua.bootstrap();

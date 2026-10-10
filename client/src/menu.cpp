@@ -47,27 +47,29 @@ static Node *visibleContext(Node *n, const std::string &name) {
     }
     return NULL;
 }
+std::string LuaHost::versionInfo() {
+    if (providerState["cached_version"].type == J::Null) {
+        const J fixed = providerState.has("fixed_version") ? providerState["fixed_version"] : parseJson("[1,0,3,279]");
+        require(fixed.a.size() == 4, "version needs four unsigned components");
+        std::string value;
+        for (size_t i = 0; i < 4; ++i) {
+            require(fixed[i].type == J::Number && fixed[i].n >= 0 && fixed[i].n <= 65535 && floor(fixed[i].n) == fixed[i].n,
+                    "invalid version component");
+            value += (i ? "." : "") + fixed[i].dump();
+        }
+        std::string resource = providerState["file_version"].str("1, 0, 3, 279, (403694) (11/19/2014)");
+        for (size_t p = resource.find('('); p != std::string::npos; p = resource.find('(', p + 1)) {
+            size_t end = resource.find(')', p + 1);
+            if (end != std::string::npos && end > p + 1) { value += " " + resource.substr(p, end - p + 1); break; }
+        }
+        providerState["cached_version"] = value;
+    }
+    require(providerState["cached_version"].type == J::String, "profile error: version string required");
+    return providerState["cached_version"].str();
+}
 int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
     int at = (name.substr(0, 10) == "UIManager." || name.substr(0, 3) == "UI.") && lua_istable(L, 1) ? 2 : 1;
-    if (name == "UI.GetVersionInfo") {
-        if (!providerState.has("cached_version")) {
-            const J fixed = providerState.has("fixed_version") ? providerState["fixed_version"] : parseJson("[1,0,3,279]");
-            require(fixed.a.size() == 4, "version needs four unsigned components");
-            std::string value;
-            for (size_t i = 0; i < 4; ++i) {
-                require(fixed[i].type == J::Number && fixed[i].n >= 0 && fixed[i].n <= 65535 && floor(fixed[i].n) == fixed[i].n,
-                        "invalid version component");
-                value += (i ? "." : "") + fixed[i].dump();
-            }
-            std::string resource = providerState["file_version"].str("1, 0, 3, 279, (403694) (11/19/2014)");
-            for (size_t p = resource.find('('); p != std::string::npos; p = resource.find('(', p + 1)) {
-                size_t end = resource.find(')', p + 1);
-                if (end != std::string::npos && end > p + 1) { value += " " + resource.substr(p, end - p + 1); break; }
-            }
-            providerState["cached_version"] = value;
-        }
-        push(L, providerState["cached_version"]); return 1;
-    }
+    if (name == "UI.GetVersionInfo") { push(L, versionInfo()); return 1; }
     if (name == "UI.CheckForCommandLineInvitation") {
         require(providerState["pending_invitation_tokens"].a.empty(), "UNKNOWN positive invitation navigation");
         lua_pushboolean(L, 0); return 1;

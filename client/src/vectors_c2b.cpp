@@ -1,4 +1,4 @@
-#include "tests.h"
+#include "vector_probe.h"
 namespace c3 {
 static const Xml *findXml(const Xml &x, const std::string &field, const std::string &value) {
     if (x.get(field) == value) return &x;
@@ -12,54 +12,6 @@ static void names(Node *n, J &out) {
     for (size_t i = 0; i < n->children.size(); ++i) names(n->children[i], out);
 }
 static std::string pairText(const J &pair) { return pair[0].dump() + "," + pair[1].dump(); }
-struct MenuProbe {
-    UI &ui;
-    LuaHost lua;
-    Node *context, *subject;
-    J results, arities;
-    std::vector<Node *> returned;
-    int serial;
-    MenuProbe(UI &u) : ui(u), lua(u), context(NULL), subject(NULL), results(J::array()), arities(J::array()), serial(0) {}
-    void start() {
-        lua.environment(context);
-        lua.evaluate(context, "__handler_calls=0; return nil");
-    }
-    void global(const std::string &name, const J &value) {
-        lua.environment(context); lua_State *L = lua.contexts[context].thread;
-        lua.push(L, value); lua_setglobal(L, name.c_str());
-    }
-    J run(const std::string &source) {
-        lua_State *L = lua.contexts[context].thread;
-        int base = lua_gettop(L);
-        std::string code = "return " + source;
-        int rc = luaL_loadbuffer(L, code.data(), code.size(), "C2b vector stimulus");
-        if (!rc) rc = lua_pcall(L, 0, LUA_MULTRET, 0);
-        if (rc) {
-            std::string error = lua_tostring(L, -1); lua_settop(L, base); throw std::runtime_error(error);
-        }
-        int count = lua_gettop(L) - base;
-        J values = J::array();
-        for (int i = base + 1; i <= lua_gettop(L); ++i) {
-            J value = lua.typed(L, i);
-            if (value["type"].str() == "table" && value["value"].type == J::Object && value["value"].o.empty())
-                value["value"] = J::array();
-            values.add(value);
-        }
-        returned.push_back(count ? luaControl(L, base + 1) : NULL);
-        if (count) {
-            lua_pushvalue(L, base + 1); lua_setglobal(L, "__last");
-            if (lua_type(L, base + 1) == LUA_TUSERDATA) { lua_pushvalue(L, base + 1); lua_setglobal(L, "__store"); }
-            if (lua_type(L, base + 1) == LUA_TFUNCTION) { lua_pushvalue(L, base + 1); lua_setglobal(L, "__iterator"); }
-        } else { lua_pushnil(L); lua_setglobal(L, "__last"); }
-        lua_settop(L, base); results.add(values); arities.add(count); return values;
-    }
-    J call(const std::string &callee, const J &args) {
-        global("__args", args); std::string source = callee + "(";
-        for (size_t i = 0; i < args.a.size(); ++i) source += (i ? "," : "") + std::string("__args[") + J((int)i + 1).dump() + "]";
-        return run(source + ")");
-    }
-    double handlers() { return lua.evaluate(context, "return __handler_calls").num(); }
-};
 static void createSubject(MenuProbe &p, Vfs &v, const std::string &family, const J &in) {
     Xml root; root.tag = "Context"; root.attr["ID"] = "Fixture";
     const J &fixture = in["fixture"];
@@ -356,7 +308,10 @@ static J loadVector(const J &in) {
     return out;
 }
 static J environmentVector(Vfs &v, const J &in) {
-    UI ui(v); MenuProbe p(ui); createSubject(p, v, "C2-ENV", in);
+    UI ui(v); MenuProbe p(ui);
+    // This earlier vector explicitly supplies Game/Map; it is not the cold-menu exposure profile.
+    if (in.has("core_fixture")) p.lua.providerState["cold_frontend"] = false;
+    createSubject(p, v, "C2-ENV", in);
     p.context->id = in["parent_context_id"].str("FrontEnd");
     J out = J::object();
     if (in.has("provider_state")) {

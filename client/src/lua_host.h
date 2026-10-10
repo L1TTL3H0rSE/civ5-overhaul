@@ -36,6 +36,7 @@ class LuaHost : public Hooks {
     static int call(lua_State *L);
     static int controlIndex(lua_State *L);
     static int providerIndex(lua_State *L);
+    static int globalIndex(lua_State *L);
     static int eventIndex(lua_State *L);
     static int readOnly(lua_State *L);
     static int rowIndex(lua_State *L);
@@ -54,6 +55,7 @@ class LuaHost : public Hooks {
     std::vector<PendingEvent> pending;
     J calls;
     J executed;
+    J lastFailure;
     J providerState, effects;
     J pregame;
     std::vector<Database *> stores;
@@ -86,6 +88,7 @@ class LuaHost : public Hooks {
     J dataRow(const std::string &table, const J &key);
     int define(const std::string &name);
     int menu(lua_State *L, Node *node, const std::string &name);
+    std::string versionInfo();
     int database(lua_State *L, Node *node, const std::string &name);
     Database &dataView();
     void row(lua_State *L, Node *node, const J &value, const J &columns, int table = -1);

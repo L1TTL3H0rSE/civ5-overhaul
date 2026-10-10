@@ -25,6 +25,7 @@ LuaHost::LuaHost(UI &u)
     for (size_t i = 0; i < sizeof(empty) / sizeof(*empty); ++i) effects[empty[i]] = J::array();
     effects["create_attempts"] = 0;
     effects["pregame_loads"] = J::array();
+    effects["unknown_global_reads"] = J::array();
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
@@ -242,6 +243,20 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
 }
+int LuaHost::globalIndex(lua_State *L) {
+    LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
+    Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
+    const char *key = lua_tostring(L, 2);
+    if (key && (std::string(key) == "InStrategicView" || std::string(key) == "Path")) {
+        h->ui.issue(key, std::string(key) == "InStrategicView"
+            ? "UNKNOWN cold-menu global exposure; absent in declared fixture, EUI selects non-Civ5 Color representation"
+            : "UNKNOWN Path namespace/helper contract; absent in declared fixture", n);
+        J record = J::object(); record["context"] = n->instance; record["global"] = key;
+        record["value_type"] = "nil"; record["sequence"] = h->sequence++;
+        h->effects["unknown_global_reads"].add(record);
+    }
+    lua_pushnil(L); return 1;
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;
@@ -328,6 +343,10 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "RefreshIncludeFileList");
     closure(L, n, "print");
     lua_setfield(L, -2, "print");
+    if (providerState["cold_frontend"].boolean()) {
+        lua_newtable(L); closure(L, n, "global.lookup", globalIndex);
+        lua_setfield(L, -2, "__index"); lua_setmetatable(L, -2);
+    }
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -338,15 +357,18 @@ bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name
     lua_State *L = contexts[n].thread;
     int base = lua_gettop(L);
     int rc = luaL_loadbuffer(L, bytes.data(), bytes.size(), name.c_str());
+    std::string stage = rc ? "Lua compile" : "Lua top-level execution";
     if (!rc)
         rc = lua_pcall(L, 0, 0, 0);
     if (rc) {
         std::string message = lua_tostring(L, -1) ? lua_tostring(L, -1) : "nonstring Lua error";
+        lastFailure = J::object(); lastFailure["stage"] = stage; lastFailure["error"] = message;
         ui.issue("Lua.execute", name + ": " + message, n);
         lua_settop(L, base);
         return false;
     }
     lua_settop(L, base);
+    lastFailure = J();
     return true;
 }
 J LuaHost::evaluate(Node *n, const std::string &source) {
@@ -373,9 +395,12 @@ void LuaHost::initialize(Node *n) {
         r["context"] = n->instance;
         r["path"] = n->luaSource;
         r["sha256"] = hash(bytes);
+        r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
         n->luaFailed = !completed;
         r["completed"] = completed;
+        r["failure"] = completed ? J() : lastFailure;
+        r["failure_stage"] = completed ? J() : lastFailure["stage"];
         executed.add(r);
     }
 }
@@ -399,15 +424,18 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         else
             push(L, args[i]);
     }
-    if (lua_pcall(L, (int)args.a.size(), 1, 0)) {
+    if (lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0)) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
         calls[index]["diagnostic"] = error; calls[index]["completed"] = false; calls[index]["exit_sequence"] = sequence++;
         ui.issue("Lua.callback", error, n);
         lua_settop(L, base);
         return J();
     }
-    J result = get(L, -1);
-    calls[index]["result"] = typed(L, -1); calls[index]["completed"] = true;
+    int count = lua_gettop(L) - base;
+    J result = count ? get(L, base + 1) : J(), results = J::array();
+    for (int i = base + 1; i <= lua_gettop(L); ++i) results.add(typed(L, i));
+    calls[index]["results"] = results; calls[index]["return_arity"] = count;
+    calls[index]["result"] = count ? typed(L, base + 1) : J(); calls[index]["completed"] = true;
     calls[index]["exit_sequence"] = sequence++;
     lua_settop(L, base);
     return result;
@@ -483,6 +511,9 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
             row["include"] = true;
             bool ok = execute(n, std::string(bytes.begin(), bytes.end()), "@" + path);
             row["completed"] = ok;
+            row["failure"] = ok ? J() : lastFailure;
+            row["failure_stage"] = ok ? J() : lastFailure["stage"];
+            row["generation"] = 0;
             executed.add(row);
             require(ok, "include execution failed " + path);
         }

@@ -168,7 +168,7 @@ void LuaHost::loadPreGameSettings(const std::string &phase) {
             "profile error: committed single-player quick options required");
     pregame["quick_combat"] = options["GetSinglePlayerQuickCombatEnabled"];
     pregame["quick_movement"] = options["GetSinglePlayerQuickMovementEnabled"];
-    pregame["version"] = providerState["cached_version"].str("1.0.3.279 (403694)");
+    pregame["version"] = versionInfo();
     trace["after"] = pregame; trace["return_arity"] = 0; effects["pregame_loads"].add(trace);
 }
 void LuaHost::bootstrap() {

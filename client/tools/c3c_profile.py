@@ -1,7 +1,7 @@
 """Freeze C3c DATA through our loaders, with a separately named runtime fixture.
 
 No game binaries are opened. Owner databases are immutable inputs; all copies
-and generated profiles stay in client/out. No credential contents are loaded.
+and generated profiles stay in client/out. No credential value is exported.
 """
 import argparse
 import configparser
@@ -76,6 +76,22 @@ def options_from_ini(user, graphics):
     return result
 
 
+def desktop_metrics():
+    user32 = ctypes.WinDLL('user32', use_last_error=True)
+    context = user32.SetThreadDpiAwarenessContext
+    context.argtypes, context.restype = [ctypes.c_void_p], ctypes.c_void_p
+    previous = context(ctypes.c_void_p(-2))  # Match client.exe's system-DPI-aware manifest.
+    if not previous:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        result = [user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)]
+        if min(result) <= 0:
+            raise ValueError('invalid primary desktop metrics')
+        return result
+    finally:
+        context(previous)
+
+
 def freeze(game, mods, inputs):
     profile = prepare(game, mods, inputs)
     corpus = Corpus({'game': game, 'mods': mods, 'user': mods.parent})
@@ -104,7 +120,7 @@ def freeze(game, mods, inputs):
     modes = [[1280, 720, 60, 0, 0, 0], [1920, 1080, 60, 0, 0, 0], [3840, 2160, 60, 0, 0, 0]]
     options['GetResolution'] = 2
     options['GetTurnNotifySmtpPassword'] = ''
-    desktop = [ctypes.windll.user32.GetSystemMetrics(0), ctypes.windll.user32.GetSystemMetrics(1)]
+    desktop = desktop_metrics()
     defines = {r['Name']: r['Value'] for r in rows(db, 'SELECT Name, Value FROM Defines')}
     bounds = {k: int(defines[k]) for k in ('MAX_PLAYERS', 'MAX_CIV_PLAYERS', 'MAX_MAJOR_CIVS')}
     if bounds['MAX_PLAYERS'] <= bounds['MAX_CIV_PLAYERS']:
@@ -138,10 +154,10 @@ def freeze(game, mods, inputs):
         launcher_settings=launcher,
         provenance=dict(database='owner last-game Debug DATA; live FrontEnd not captured',
             pregame='open VP computational fixture; installed DLL defaults/bounds NOT VERIFIED',
-            display='primary desktop measured by GetSystemMetrics; ordered modes are named fixture',
+            display='primary desktop measured by GetSystemMetrics in system-DPI-aware context; ordered modes are named fixture',
             persisted_FSResID=persisted_mode, mode_index='fixture index 2, not owner FSResID',
             options='whitelisted INI DATA; committed/cache equality is a fixture choice',
-            credential='fixture absent; owner presence UNKNOWN, no secret read',
+            credential='fixture absent; owner presence UNKNOWN, no credential provider read or value exported',
             capabilities='fixture AA 0/1/2/4/8, medium leader and GPU decode true; owner UNKNOWN'))
     state = profile['provider_state']
     state.update(cold_frontend=True, mode_list=modes, desktop=desktop,
