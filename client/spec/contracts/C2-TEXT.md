@@ -22,3 +22,23 @@ For TwCenMT22, two explicit `[NEWLINE]`-separated lines have height 45 and three
 The padded glyph drawing can extend outside the measured label rectangle:
 measurement is not an alpha-bounds crop. This distinction is required for
 centering text and for fair AA tolerance in M1 comparison.
+
+## C2b addendum to C2-TEXT-09 — plain word wrapping
+
+Rules 01–11 remain unchanged. This extension concerns ordinary bitmap text
+and the native initialized ASCII-space break set, after localization. It
+does not claim a general Unicode line-breaking or rich-text implementation.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-TEXT-12 | BINARY | UI-TEXT-WORD-BOUNDARY | In the examined initialized path the word-break set contains ASCII space. Start of text and the position following a space are word starts. Punctuation inside a word is not itself a break. For positive WrapWidth W, look ahead at such a start to measure the next word; if its width is strictly less than W but current advance plus that width is at least W, break before the word. Equality in this lookahead test wraps. A word whose own width is at least W instead follows the per-glyph rule 05, where equality fits. |
+| C2-TEXT-13 | BINARY | UI-TEXT-WORD-SPACES | An automatic wrap suppresses spaces at the start of the new line until its first non-space glyph. Spaces already advanced on the previous line remain in that line's measured width; wrapping does not trim that trailing width. An explicit [NEWLINE] is a separate operation and does not itself enable this automatic leading-space suppression. Stored GetText remains the assigned full string. |
+| C2-TEXT-14 | DATA | `game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml`, A/V/space/period advances and ascent/descent/ascadj fields | Applying rules 12–13: `A A` with W=33 is 32×15; W=32,26,19 is 19×45; W=18 or 13 is 13×45. `A AA` with W=45 is 26×45, whereas W=46 is 45×15. These are calculated expectations with LeadingOffset=0 and no truncation. The equality difference between glyph and word tests is intentional. |
+| C2-TEXT-15 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.xml:92-105`; `game-ui:FrontEnd/LoadTutorial.lua:186-207` | Localized XML String values and subsequent SetText calls reach the same label measurement after text resolution. Wrapping follows explicit WrapWidth; the source key's spelling is not measured in place of resolved text. Hidden eager contexts can trigger measurement before MainMenu becomes visible. |
+| C2-TEXT-16 | UNKNOWN | MEASURE-C2B-TEXT | Non-ASCII break-set changes, rich-text color/icon wrapping, ReduceOnTruncate and missing localization-argument behavior are not established here. Later record resolved text, GetText, line advances and rectangle around exact wrap boundaries using real Options/LoadTutorial strings; separately probe an unresolved format argument and ContentSwitch's color/icon string. Capture glyph layers at scale 2. Keep missing-argument results separate from wrap results. |
+
+The C3 label `Locale/XML.String` contains 52 diagnostics: 30 explicitly reject
+word wrapping and 22 reject missing localization arguments. C2b resolves a
+plain-space wrap subset, not all 52 diagnoses. ContentSwitch's inline markup
+and the missing-argument path remain measurement items, with no passing
+vector manufactured for an UNKNOWN rule.

@@ -1,0 +1,1301 @@
+{
+  "schema": 1,
+  "family": "C2-SCROLL",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-SCROLL.empty",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": []
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": true,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.fits",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                60
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": true,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.exact",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                100
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": true,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.overflow-start",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          200
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 0.5,
+        "track_length": 64,
+        "shuttle_extent": 32.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.overflow-half",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.5
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          200
+        ],
+        "normalized_value": 0.5,
+        "content_translation": [
+          0,
+          -50
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 0.5,
+        "track_length": 64,
+        "shuttle_extent": 32.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.overflow-end",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          200
+        ],
+        "normalized_value": 1,
+        "content_translation": [
+          0,
+          -100
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 0.5,
+        "track_length": 64,
+        "shuttle_extent": 32.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.floor-negative",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                201
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.25
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          201
+        ],
+        "normalized_value": 0.25,
+        "content_translation": [
+          0,
+          -26
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.hidden-excluded",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                500
+              ],
+              "hidden": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": true,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.outside-excluded",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                500
+              ],
+              "anchor_side": "I,O"
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": true,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.offset-extent",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                100
+              ],
+              "offset": [
+                0,
+                20
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.5
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          120
+        ],
+        "normalized_value": 0.5,
+        "content_translation": [
+          0,
+          -10
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.fixed-chrome-fit",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": false,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                100
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          100
+        ],
+        "normalized_value": 0,
+        "content_translation": [
+          0,
+          0
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "chrome_disabled": true,
+        "visible_ratio": 1,
+        "track_length": 64,
+        "shuttle_extent": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.fixed-chrome-overflow",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": false,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.5
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          200
+        ],
+        "normalized_value": 0.5,
+        "content_translation": [
+          0,
+          -50
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "chrome_disabled": false,
+        "visible_ratio": 0.5,
+        "track_length": 64,
+        "shuttle_extent": 32.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.small-shuttle",
+      "rules": [
+        "C2-SCROLL-02",
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-06",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-CHROME; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            200,
+            100
+          ],
+          "vertical": true,
+          "auto_scrollbar": true,
+          "hide_scrollbar": false,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "scrollbar_style": "VertSlider",
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                400
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.5
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          400
+        ],
+        "normalized_value": 0.5,
+        "content_translation": [
+          0,
+          -150
+        ],
+        "chrome_hidden": false,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ],
+        "scroll_callback_calls": 0,
+        "visible_ratio": 0.25,
+        "track_length": 64,
+        "shuttle_extent": 16.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.horizontal-half",
+      "rules": [
+        "C2-SCROLL-04",
+        "C2-SCROLL-05",
+        "C2-SCROLL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-EXTENT; UI-SCROLL-VALUE; UI-SCROLL-TRACK"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "viewport_size": [
+            100,
+            200
+          ],
+          "vertical": false,
+          "auto_scrollbar": true,
+          "up_button_size": [
+            18,
+            18
+          ],
+          "down_button_size": [
+            18,
+            18
+          ],
+          "gutter": 0,
+          "children": [
+            {
+              "size": [
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "operations": [
+          {
+            "call": "CalculateInternalSize",
+            "args": []
+          },
+          {
+            "call": "SetScrollValue",
+            "args": [
+              0.5
+            ]
+          },
+          {
+            "call": "GetScrollValue",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "internal_size": [
+          200,
+          200
+        ],
+        "content_translation": [
+          -50,
+          0
+        ],
+        "normalized_value": 0.5,
+        "track_length": 64,
+        "shuttle_extent": 32,
+        "shuttle_axis_offset": 16,
+        "call_return_arities": [
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-SCROLL.advisor-scrollanim-hidden",
+      "rules": [
+        "C2-SCROLL-09",
+        "C2-SCROLL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SCROLL-ANIM-XML; game-dlc:UI_4K/Fonts/OptionsMenu.xml ScrollAnim attributes"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<ScrollAnim Size=\"32,32\" Speed=\"0.2\" Pause=\"0.5\" Texture=\"AdvisorShine.dds\" MaskTexture=\"AdvisorMaskScience.dds\"/>",
+        "ancestor_hidden": true,
+        "operations": [
+          {
+            "call": "initialize fixture",
+            "args": []
+          },
+          {
+            "call": "update hidden tree",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "logical_size": [
+          32,
+          32
+        ],
+        "scroll_chrome_count": 0,
+        "visible": false,
+        "animation_update_calls": 0,
+        "animated_pixels_asserted": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

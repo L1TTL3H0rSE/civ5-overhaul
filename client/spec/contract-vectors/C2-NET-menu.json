@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "family": "C2-NET-menu",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-NET-menu.steam-absent",
+      "rules": [
+        "C2-NET-menu-01",
+        "C2-NET-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-STEAM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "steam_user_interface": false
+        },
+        "operations": [
+          {
+            "call": "Network.IsConnectedToSteam",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "internet_disabled": true,
+        "steam_not_connected_tooltip": true,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.steam-offline",
+      "rules": [
+        "C2-NET-menu-01",
+        "C2-NET-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-STEAM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "steam_user_interface": true,
+          "connected": false,
+          "logged_on": false
+        },
+        "operations": [
+          {
+            "call": "Network.IsConnectedToSteam",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "internet_disabled": true,
+        "steam_not_connected_tooltip": true,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.steam-online",
+      "rules": [
+        "C2-NET-menu-01",
+        "C2-NET-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-STEAM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "steam_user_interface": true,
+          "connected": true,
+          "logged_on": true
+        },
+        "operations": [
+          {
+            "call": "Network.IsConnectedToSteam",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        ],
+        "internet_disabled": false,
+        "steam_not_connected_tooltip": false,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.no-launch-no-lobby",
+      "rules": [
+        "C2-NET-menu-02",
+        "C2-NET-menu-04",
+        "C2-NET-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-LAUNCH-STATE; UI-NET-RECONNECT-HOST"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+        "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "matchmaking_manager": false,
+          "lobby": false,
+          "context_hidden": true
+        },
+        "operations": [
+          {
+            "call": "Matchmaking.IsLaunchingGame",
+            "args": []
+          },
+          {
+            "call": "Matchmaking.IsHost",
+            "args": []
+          },
+          {
+            "call": "Network.HasReconnectCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "queued_screens": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.ordinary-client",
+      "rules": [
+        "C2-NET-menu-03",
+        "C2-NET-menu-07",
+        "C2-NET-menu-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-DEDICATED-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "network_initialized": true,
+          "dedicated": false
+        },
+        "operations": [
+          {
+            "call": "Network.IsDedicatedServer",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "dedicated_screen_queued": false,
+        "main_multiplayer_disabled": false,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.overlay-absent",
+      "rules": [
+        "C2-NET-menu-05",
+        "C2-NET-menu-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-OVERLAY-POSITION; UI-NET-OVERLAY-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "steam_utilities": false
+        },
+        "operations": [
+          {
+            "call": "Steam.SetOverlayNotificationPosition",
+            "args": [
+              "bottom_left"
+            ]
+          },
+          {
+            "call": "Steam.IsOverlayEnabled",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "backend_calls": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-NET-menu.overlay-default",
+      "rules": [
+        "C2-NET-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-NET-OVERLAY-POSITION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "steam_utilities": false
+        },
+        "operations": [
+          {
+            "call": "Steam.SetOverlayNotificationPosition",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "validated_position": "bottom_right",
+        "backend_calls": [],
+        "events": []
+      },
+      "confidence": "high"
+    }
+  ]
+}

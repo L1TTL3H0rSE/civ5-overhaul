@@ -15,3 +15,34 @@ setmetatable, tonumber, tostring, type, unpack, `_VERSION`, where and xpcall.
 The debug library depends on EnableLuaDebugLibrary. **BINARY
 UI-ENV-LIBRARIES**, part of rule 03. This list is not proof of the absence of
 later gamecore additions, nor does it assert the exact `_VERSION` string.
+
+## C2b addendum — MapModData and EUI initialization
+
+Rules 01–06 remain unchanged. The table's creation and EUI's ownership can be
+resolved without asserting its still-unmeasured cross-context identity.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-ENV-07 | BINARY | UI-ENV-MAPMODDATA | UI setup creates a Lua table and exposes it as MapModData. It does not initialize a native UI_bc1 member in that setup. A missing table field is an ordinary nil read, not a call to a missing-provider exception. This establishes a mutable table interface, not a fabricated EUI object or proof of all cross-context identities. |
+| C2-ENV-08 | CORPUS | `game-dlc:UI_bc1/Core/EUI_utilities.lua:7-15`; `game-dlc:UI_bc1/Core/EUI_core_library.lua:1`; `game-dlc:UI_bc1/Core/EUI_context.lua:20-24` | EUI_utilities reuses local EUI or MapModData.UI_bc1 when present. EUI_core_library creates EUI in its executing environment. EUI_context assigns that Lua-created EUI to MapModData.UI_bc1 and clears it on shutdown. UI_bc1 is EUI-owned Lua state; it is not a separately implemented exe provider API. |
+| C2-ENV-09 | CORPUS | `game-dlc:UI_bc1/Core/EUI_utilities.lua:7-15`; `game-dlc:UI_bc1/Core/EUI_core_library.lua:23-39,519-572` | For declared FrontEnd parents, an absent EUI/UI_bc1 takes the core-library include branch, not LoadNewContext(EUI_context). The core library captures providers and runs ResetCache during include. Missing ContentManager/GameInfo/PreGame can then fail that include. Do not repair this cascade by prepopulating UI_bc1 or making the include an empty success. |
+| C2-ENV-10 | UNKNOWN | MEASURE-C2B-ENV | MapModData table identity across actual FrontEnd/InGame contexts, later gamecore additions and Game/PreGame exposure at EUI include time remain rule 06's measurement boundary. Later record type/rawequal and a disposable sentinel before/after the real include and EUI-context shutdown. Keep native table creation, Lua field assignment and provider exceptions as separate trace events. |
+
+The six C3 `Lua.callback` failures have distinct causes. This is diagnostic
+classification, not six newly specified Lua callback semantics:
+
+| Callback site | Root cause | Contract / remaining boundary |
+|---|---|---|
+| SinglePlayer.lua:94 | Missing Modding.GetInstalledFiraxisScenarios iterator | C2-MOD-menu-06/08 |
+| MultiplayerSelect.lua:154 | Missing Network.IsConnectedToSteam | C2-NET-menu-01/07 |
+| ModsMultiplayer.lua:87 | Missing Network.IsConnectedToSteam | C2-NET-menu-01/07 |
+| DedicatedServer.lua:5 | Missing Matchmaking.IsLaunchingGame | C2-NET-menu-02/07 |
+| FrontEnd/ContentSwitch | Label's inline font-color/icon text unsupported | C2-TEXT-09/16, UNKNOWN |
+| EUI FrontEnd.lua:10 | Missing UI:CheckForCommandLineInvitation | C2-GAME-menu-04 |
+
+The 20 `MapModData.UI_bc1` diagnostics are the stub's rejection of a field
+read that should yield nil in the ordinary menu state. Later EUI include
+failures may have other provider causes. Their count is not evidence that
+EUI_context must have run first or that all 65 Lua.execute failures share one
+root cause. Input hashes and the full 27-label accounting are in
+[c2b-provenance.md](../c2b-provenance.md).

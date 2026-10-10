@@ -1,16 +1,20 @@
 # M1 — owner's unchanged main menu
 
-ANALYST handoff under mandate 14a, 10 October 2026. C3 receives `client/spec`
+ANALYST handoff under mandate 14a, C2 + C2b, 10 October 2026. C3b receives `client/spec`
 only. The objective is the owner's real menu, real XML/Lua and real assets,
 rendered at the owner's scale. No recreated logo, substitute font, host-widget
 menu or edited game script satisfies this acceptance contract.
 
-**Current state: conditional contract, not M1 PASS.** Static rules and vectors
-are available. A reference screenshot and actual startup/source-selection
-trace were not captured because C2 prohibits running the game. The exact
-unconditional load sequence on this install remains UNKNOWN until the
-selection/reload gate below is measured. The conditional sequence is explicit;
-it must not be presented as an observed trace.
+**Current state: C3 startup blocked; C2b contracts delivered; not M1 PASS.**
+C3 attempted 45 eager contexts and 95 paired/include chunks: 30 completed,
+65 failed, with 575 diagnostics under 27 labels. Unchanged MainMenu.lua
+stopped at UI.GetVersionInfo; the EUI FrontEnd callback stopped at the
+invitation check, leaving MainMenu hidden. C2b specifies these providers and
+the scoped P1 controls without executing the original client or gamecore.
+The source-selection and activation/reload gates below remain conditional.
+A first visible frame and a reference comparison have not been demonstrated
+by this analyst pass. All 27 labels, including cascades and remaining UNKNOWN
+items, are accounted for in [c2b-provenance.md](c2b-provenance.md).
 
 ## Profile and source-selection gate
 
@@ -21,6 +25,7 @@ it must not be presented as an observed trace.
 | Text language | en_US / English | DATA: `user:config.ini`, Language and SteamLanguage; cached Localization-Merged.db |
 | Input state | Mouse, no hover over a menu control, no pressed button, no tooltip | Acceptance fixture; touch-enabled branch must be recorded separately |
 | Menu state | Ordinary main menu; no invitation, popup, overlay, dedicated-server entry or transient content-switch screen | Acceptance fixture; log actual provider results before comparison |
+| Own-client network provider | No Steam user/utilities interface, no lobby/launch/reconnect cache; initialized ordinary network mode | BINARY: C2-NET-menu-01–06; do not equate absent-interface nil with an online session |
 | Date | Capture timestamp and UTC date; the 2013 promotions are expired at the C2 date | CORPUS: `game-ui:FrontEnd/MainMenu.lua:165-250` |
 | Fonts | Existing UI_4K/Fonts pages matching x2, original ggxml metrics; TwCenMT22 Shadow and TwCenMT16 version text | DATA: C1 active-font hashes and C2 texture metrics |
 
@@ -33,7 +38,7 @@ reference capture, without modifying existing fixtures/pins/reference bundles.
 | Role | Candidate source | Selection qualification |
 |---|---|---|
 | FrontEnd XML | `game/Assets/UI/FrontEnd/FrontEnd.xml` | Unique matching menu XML in the scoped data |
-| FrontEnd Lua | `game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua` or `game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua` | These two have identical SHA256 `55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f`; native victory over base FrontEnd.lua remains unmeasured |
+| FrontEnd Lua | `game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua` or `game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua` | These two have identical SHA256 `55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f`; an eligible overriding DLC hit precedes Assets, but their equal-priority registration tie and actual eligibility require the source gate |
 | MainMenu XML | `game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml` | C1-ranked candidate; no Expansion2 MainMenu XML in this inventory |
 | MainMenu Lua | `game/Assets/UI/FrontEnd/MainMenu.lua` | Candidate paired independently from XML |
 | MainMenu include | `game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua` | Synchronous include at MainMenu.lua line 4; actual IncludeFileList ordering must be logged |
@@ -46,11 +51,44 @@ Do not choose a package merely because that field is larger. Mounted UI lookup
 uses a lowercased basename, so a directory-qualified request is not itself a
 physical-source pin (BINARY UI-LOAD-VFS-NAME).
 
+C2b now supplies the conditional native precedence in C2-LOAD-12–19:
+eligible UI-skin mounts order by package priority and submount, searched in
+reverse; later registration wins equal ranks; the append-last active mod
+import path overrides earlier mounts. Import selection requires Activated
+and ImportIntoVFS, not Enabled alone. Include enumeration retains reverse
+mount traversal and each mount's index order, without a global filename sort
+or cross-mount deduplication. This resolves the rule, but does not identify
+every actual owner-session mount/flag/hash-chain order. The 37 C3 failed
+includes are not evidence that 37 source winners were wrong.
+
+## Provider prerequisites before any eager Lua
+
+The following state must exist before loading FrontEnd. Values marked UNKNOWN
+are provider inputs to obtain/measure, not invitations to choose convenient
+defaults. Return arity is part of the contract even where Lua assignment
+collapses zero results and one nil. Full rules are linked below.
+
+| Prerequisite | Ordinary M1 observation / initialization obligation | Contract |
+|---|---|---|
+| Version resource | GetVersionInfo returns one string `1.0.3.279 (403694)` for the examined resource; Lua displays its `1.0.3.279` prefix. Cache the initialized provider value. | [C2-GAME-menu](contracts/C2-GAME-menu.md), 02–03 |
+| Invitation, network and Steam | Invitation=false, launching=false, dedicated=false; absent Steam-user query returns zero values (nil in assignment). Overlay-position call validates `bottom_left` and returns zero values without a backend call. Internet buttons in both selection contexts are disabled; MainMenu Multiplayer/LAN/hotseat are not disabled by this check. | [C2-NET-menu](contracts/C2-NET-menu.md); C2-GAME-menu-04 |
+| Graphics and cursor | DX11 desktop IsDX9=false and touch=false; cursor state initially 0 and supports 0→1→0. Mode count/tuples and medium-leader capability must come from a coherent backend/profile; the owner's precise values are UNKNOWN. | C2-GAME-menu-05–08/13 |
+| Persistent user data | Options opens scale and EUI stores; tutorial opens its versioned store. Existing SQLite values retain their types: Scale=number 2, absent Wanted/tutorial-completion keys=nil. Bound store methods use dot calls. Provide an isolated own-client persistence backend; no analyst permission to write My Games is implied. | [C2-MOD-menu](contracts/C2-MOD-menu.md), 01–05/13–14 |
+| Content and local mods | Package GUIDs come from descriptors. ContentType is COMMON=0, GAMEPLAY=1, UISKIN=2. Installed scenario query is an iterator; installed mods remain available without Steam. Supply package registry/active flags, local listings, idle-workshop state and map data coherently; eligible list/order, nonempty CanEnableMod statuses and activation reload order retain UNKNOWN portions. | C2-MOD-menu-06–21 |
+| EUI environment | MapModData is a Lua table; absent UI_bc1 reads nil. EUI's own include creates EUI. Do not fabricate native UI_bc1 state or eagerly load EUI_context in FrontEnd. Game/PreGame/Map exposure is an explicit unresolved input; if Game and PreGame exist, core include calls GetScratchDeal. | [C2-ENV](contracts/C2-ENV.md), 07–10; C2-GAME-menu-09/12/14 |
+| P1 composites and instances | Construct the CheckBox/EditBox/PullDown/Slider/ScrollPanel composites, local templates and output-table handles before Lua setters. *Data sections are structure, not generic controls. Programmatic check/slider setters do not invoke their registered handlers. | [C2-INSTANCE](contracts/C2-INSTANCE.md), [C2-EDIT](contracts/C2-EDIT.md), [C2-SCROLL](contracts/C2-SCROLL.md) |
+| Text and data services | Plain-space word wrap is specified. Missing localization arguments and ContentSwitch color/icon markup remain UNKNOWN. OptionsManager, PreGame, DB/GameInfo and their enum/data dependencies form the next provider frontier; C2b does not supply arbitrary no-ops for them. | [C2-TEXT](contracts/C2-TEXT.md), 12–16; [c2b-unresolved.md](c2b-unresolved.md) |
+
+An own-client backend may supply a declared test profile while its
+owner-specific capture is pending. Such a run must retain its supplied values
+and UNKNOWN differences; it cannot be labelled owner-profile conformance.
+
 ## Conditional context/XML/Lua sequence
 
 Precondition: UI manager, active skin registries and localization are available;
 the source gate selects the candidates above; the root FrontEnd is initialized
-visible. No additional native boot sequence is invented here.
+visible; the provider prerequisites above are ready. No additional native boot
+sequence is invented here.
 
 1. Resolve FrontEnd.xml; create its Controls and ordinary background controls.
    Register each child LuaContext in declaration order: LegalScreen, MainMenu,
@@ -60,7 +98,17 @@ visible. No additional native boot sequence is invented here.
 3. Initialize MainMenu's XML and descendants before its own Lua. The table
    below gives its direct child initialization order. Each eager subtree is
    visited depth first; deferred child handles exist but their XML/Lua is not
-   initialized by this pass.
+   initialized by this pass. Hidden OptionsMenu opens both option stores,
+   builds entries and queries graphics/options/content state. LoadTutorial
+   creates its five LoadButton instances before its hidden show/hide handler
+   reads completion values. SinglePlayer's hidden notification still queries
+   scenarios. MultiplayerSelect and ModsMultiplayer still query Steam;
+   DedicatedServer still queries launch state. PremiumContentMenu's top-level
+   RefreshDLC builds package rows. InstalledPanel's top-level RefreshMods calls
+   local listings/download/install queries and batched CanEnableMod for a
+   nonempty list. SelectMapType's top-level Refresh calls GetMapFiles and
+   GetMapPreview for unfiltered records. Hiding these contexts does not skip
+   any of this initialization.
 4. Run MainMenu.lua. At line 4 execute MPGameDefaults in the same environment,
    then return to MainMenu.lua. Set VersionNumber to the prefix of the actual
    UI.GetVersionInfo string before its first space (lines 14–16). Install
@@ -85,13 +133,23 @@ visible. No additional native boot sequence is invented here.
    The relative position of this dispatch versus update/draw is UNKNOWN.
    ActivateDLC can replace UI contexts (the game's own comment at lines 34–35
    explicitly anticipates this). Capture every resulting reload; do not assume
-   the first construction pass is the final displayed tree.
+   the first construction pass is the final displayed tree. Its requested
+   active-mod set is empty (C2-MOD-menu-12). A no-change activation needs an
+   already equivalent provider state, not an unconditional no-op.
+10. After the resulting queue/activation work, record the first frame whose
+    live MainMenu is shown and whose unchanged Lua completed. Its logo,
+    version and menu buttons must come from the real controls/assets below.
+    This is a C3b execution checkpoint, not evidence that the unresolved
+    reference/source/reload/pixel gates have passed.
 
 Evidence: CORPUS `game-ui:FrontEnd/FrontEnd.xml:9-14`,
 `game-dlc:Expansion/UI/FrontEnd/MainMenu.xml:193-206`,
 `game-ui:FrontEnd/MainMenu.lua:4-41,49-124,165-309`,
 `game-dlc:UI_bc1/FrontEnd/FrontEnd.lua:6-26`; BINARY UI-LOAD-CONTEXT,
 UI-LIFETIME-INIT, UI-LIFETIME-SHOWHIDE, UI-POPUP-QUEUE, UI-EVENT-SYSTEM-CALL.
+The added eager-provider obligations are CORPUS at the sites cited in
+C2-GAME-menu-09, C2-NET-menu-07 and C2-MOD-menu-01/08/15; their returned
+values/types/effects use those families' individual provenance-labelled rules.
 
 | MainMenu order | Declared FileName suffix | ID | Initial handling |
 |---|---|---|---|
@@ -130,6 +188,45 @@ actual provider boundary; C2 does not authorize arbitrary no-op replacements.
 CustomMod and InstalledPanel register update handlers during this eager
 construction. Their hidden ancestors prevent update traversal in the steady
 menu; registration itself is not execution (C2-TIME-02/06).
+
+## Ordered C3b implementation and execution handoff
+
+1. Prepare read-only install/data inputs and the own-client provider state.
+   Implement C2-LOAD precedence with explicit eligible mounts, activation
+   state and include order. Record every selected companion/hash and every
+   assumption still awaiting MEASURE-C2B-LOAD. Preserve original asset bytes.
+2. Establish the Lua environment and table ownership. Make missing UI_bc1 a
+   nil field read and run the real EUI fallback includes. Preserve per-context
+   environments, shared services and the Game/PreGame exposure boundary.
+3. Implement GAME/NET/MOD menu providers with correct arity/types and effects,
+   including the eager local mod/scenario/tutorial/map queries. Expose the
+   version and invitation providers before MainMenu/FrontEnd Lua starts.
+   Supply declared values for external profile inputs; report unresolved
+   dependencies instead of returning empty arrays or false indiscriminately.
+4. Implement local Instance/InstanceData factories and ownership, then
+   CheckBox/EditBox/Slider/PullDown and their scroll chrome/geometry. Run the
+   real InstanceManager pooling code. Verify that initialization and SetCheck/
+   SetValue do not trigger persistence or input handlers. EditBox's
+   RegisterCallback(fn) overload must not require Button's numeric event ID;
+   this is the separate SetCivNames failure inside C3's Lua.execute label.
+5. Implement the plain-space wrap addendum and retain explicit diagnostics for
+   unresolved argument/markup cases. Run all 291 public vectors, preserving
+   expected values separately from implementation inputs. The validator's
+   schema PASS is not a behavioral result. Re-run the old failing promotions
+   vector after MainMenu.lua can complete.
+6. Run unchanged FrontEnd/MainMenu through the sequence above in the own
+   client. Retain tree, provider calls/results, include/source/exception trace,
+   show/hide/events and the first visible frame. Compare all 27 original labels
+   individually; also report newly reached providers and errors. Do not hide
+   failed eager contexts because their screens are initially hidden.
+7. Resolve the applicable UNKNOWN measurements in a separately authorized
+   Astra session, then perform the reference comparison below. A visible own
+   menu with declared synthetic provider inputs is an implementation result;
+   it does not replace this reference acceptance.
+
+The implementer receives these specifications and vectors only. Private
+analysis material is neither an implementation input nor a required build
+dependency. C2b made no client runtime/renderer/loader implementation changes.
 
 ## Asset set and visible landmarks
 

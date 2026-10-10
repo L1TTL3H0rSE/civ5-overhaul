@@ -1,0 +1,728 @@
+{
+  "schema": 1,
+  "family": "C2-MOD-menu",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-MOD-menu.owner-scale-store",
+      "rules": [
+        "C2-MOD-menu-01",
+        "C2-MOD-menu-02",
+        "C2-MOD-menu-03",
+        "C2-MOD-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-USERDATA-OPEN; UI-MOD-USERDATA-VALUE; user:ModUserData/civ5_uiscale-1.db SimpleValues"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "store_name": "civ5_uiscale",
+          "version": 1,
+          "rows": {
+            "Scale": 2
+          }
+        },
+        "operations": [
+          {
+            "call": "Modding.OpenUserData",
+            "args": [
+              "civ5_uiscale",
+              1
+            ]
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Scale"
+            ],
+            "target": "returned store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Wanted"
+            ],
+            "target": "returned store"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "userdata",
+              "methods": [
+                "GetValue",
+                "SetValue"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 2
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ]
+        ],
+        "store_writes": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.isolated-store-write",
+      "rules": [
+        "C2-MOD-menu-03",
+        "C2-MOD-menu-04",
+        "C2-MOD-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-USERDATA-VALUE; UI-MOD-USERDATA-WRITE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "backend": "disposable own-client test store",
+          "name": "civ5_uiscale",
+          "version": 1,
+          "rows": {}
+        },
+        "operations": [
+          {
+            "call": "SetValue",
+            "args": [
+              "Scale",
+              2
+            ],
+            "target": "store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Scale"
+            ],
+            "target": "store"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              "Wanted",
+              null
+            ],
+            "target": "store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Wanted"
+            ],
+            "target": "store"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 2
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ]
+        ],
+        "persisted_values": {
+          "Scale": 2,
+          "Wanted": null
+        },
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.nocreate-failed-open",
+      "rules": [
+        "C2-MOD-menu-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-USERDATA-OPEN"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "existing_store": false,
+          "open_success": false
+        },
+        "operations": [
+          {
+            "call": "Modding.OpenUserData",
+            "args": [
+              "civ5_uiscale",
+              1,
+              true
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "create_attempts": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.scenario-iterator",
+      "rules": [
+        "C2-MOD-menu-06",
+        "C2-MOD-menu-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-SCENARIOS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/SinglePlayer.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "qualifying_rows": [
+            {
+              "ModID": "df3333a4-44be-4fc3-9143-21706ff451d5",
+              "Version": 1,
+              "Name": "supplied test row",
+              "Description": "isolated iterator fixture, not a real scenario registration",
+              "File": "LoadTutorial.xml"
+            }
+          ],
+          "synthetic_iterator_fixture": true
+        },
+        "operations": [
+          {
+            "call": "Modding.GetInstalledFiraxisScenarios",
+            "args": []
+          },
+          {
+            "call": "iterator",
+            "args": []
+          },
+          {
+            "call": "iterator",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "function"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "value": {
+                "ModID": "df3333a4-44be-4fc3-9143-21706ff451d5",
+                "Version": 1,
+                "Name": "supplied test row",
+                "Description": "isolated iterator fixture, not a real scenario registration",
+                "File": "LoadTutorial.xml"
+              }
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ]
+        ],
+        "scenarios_button_hidden": false,
+        "activations": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.empty-scenario-iterator",
+      "rules": [
+        "C2-MOD-menu-06",
+        "C2-MOD-menu-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-SCENARIOS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/SinglePlayer.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "qualifying_rows": []
+        },
+        "operations": [
+          {
+            "call": "Modding.GetInstalledFiraxisScenarios",
+            "args": []
+          },
+          {
+            "call": "iterator",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "function"
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ]
+        ],
+        "scenarios_button_hidden": true,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.package-order-duplicates",
+      "rules": [
+        "C2-MOD-menu-09",
+        "C2-MOD-menu-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-PACKAGE-LIST"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "eligible_registered_package_ids": [
+            "570F793E-FC33-417F-AE19-7CECCCDD5F85",
+            "0E3751A1-F840-4E1B-9706-519BF484E59D",
+            "570F793E-FC33-417F-AE19-7CECCCDD5F85"
+          ]
+        },
+        "operations": [
+          {
+            "call": "ContentManager.GetAllPackageIDs",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "table",
+              "value": [
+                "570F793E-FC33-417F-AE19-7CECCCDD5F85",
+                "0E3751A1-F840-4E1B-9706-519BF484E59D",
+                "570F793E-FC33-417F-AE19-7CECCCDD5F85"
+              ]
+            }
+          ]
+        ],
+        "activations": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.package-queries",
+      "rules": [
+        "C2-MOD-menu-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-PACKAGE-QUERIES"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "packages": [
+            {
+              "id": "0E3751A1-F840-4E1B-9706-519BF484E59D",
+              "upgrade": false,
+              "active_gameplay": true
+            }
+          ],
+          "content_type_gameplay": 1
+        },
+        "operations": [
+          {
+            "call": "ContentManager.GetPackageDescription",
+            "args": [
+              "0E3751A1-F840-4E1B-9706-519BF484E59D"
+            ]
+          },
+          {
+            "call": "ContentManager.IsUpgrade",
+            "args": [
+              "0E3751A1-F840-4E1B-9706-519BF484E59D"
+            ]
+          },
+          {
+            "call": "ContentManager.IsActive",
+            "args": [
+              "0E3751A1-F840-4E1B-9706-519BF484E59D",
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "string",
+              "value": "TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_DESCRIPTION"
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        ],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.tutorial-empty-store",
+      "rules": [
+        "C2-MOD-menu-13",
+        "C2-MOD-menu-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-TUTORIAL-VERSION; user:cache/Civ5ModsDatabase.db Mods; user:ModUserData tutorial SimpleValues"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "tutorial_versions": [
+            "1"
+          ],
+          "completed_keys": {}
+        },
+        "operations": [
+          {
+            "call": "Modding.GetLatestInstalledModVersion",
+            "args": [
+              "df3333a4-44be-4fc3-9143-21706ff451d5"
+            ]
+          },
+          {
+            "call": "Modding.OpenUserData",
+            "args": [
+              "df3333a4-44be-4fc3-9143-21706ff451d5",
+              1
+            ]
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Tutorial1Completed"
+            ],
+            "target": "returned store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Tutorial2Completed"
+            ],
+            "target": "returned store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Tutorial3Completed"
+            ],
+            "target": "returned store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Tutorial4Completed"
+            ],
+            "target": "returned store"
+          },
+          {
+            "call": "GetValue",
+            "args": [
+              "Tutorial5Completed"
+            ],
+            "target": "returned store"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "number",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "userdata"
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ],
+          [
+            {
+              "type": "nil",
+              "value": null
+            }
+          ]
+        ],
+        "completed_icons_hidden": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "not_completed_icons_hidden": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "store_writes": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.idle-workshop",
+      "rules": [
+        "C2-MOD-menu-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-IDLE-WORKSHOP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "download_records": [],
+          "current_install_task": null
+        },
+        "operations": [
+          {
+            "call": "Modding.GetModBrowserDownloadingListings",
+            "args": []
+          },
+          {
+            "call": "Modding.GetInstallProgress",
+            "args": []
+          },
+          {
+            "call": "Modding.CanEnableMod",
+            "args": [
+              []
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "table",
+              "value": []
+            }
+          ],
+          [],
+          [
+            {
+              "type": "table",
+              "value": []
+            }
+          ]
+        ],
+        "downloads_started": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-MOD-menu.activate-dlc-request",
+      "rules": [
+        "C2-MOD-menu-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-MOD-ACTIVATE-DLC"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "active_mods": [
+            {
+              "id": "df3333a4-44be-4fc3-9143-21706ff451d5",
+              "version": 1
+            }
+          ],
+          "activation_backend": "recording own-client test backend"
+        },
+        "operations": [
+          {
+            "call": "Modding.ActivateDLC",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "activation_requests": [
+          {
+            "kind": "DLC",
+            "active_mods": []
+          }
+        ],
+        "reload_order_asserted": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -470,6 +470,683 @@
         "lookup_key": "grid9detail162.dds"
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-assets-only",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "Assets"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-dlc-over-assets",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": true,
+            "override": true
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "EUI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-inactive-dlc",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": false,
+            "override": true
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "Assets"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-priority-ui4k-over-eui",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "UI_4K",
+            "active": true,
+            "override": true,
+            "ui_priority": 251,
+            "submount": 0
+          },
+          {
+            "name": "EUI",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "UI_4K"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-equal-priority-last-vp",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          },
+          {
+            "name": "VPUI",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "VPUI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-equal-priority-last-eui",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "VPUI",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          },
+          {
+            "name": "EUI",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "EUI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-fallback-only-loses-root",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": true,
+            "override": false
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "Assets"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-fallback-only-without-root",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": true,
+            "override": false
+          }
+        ],
+        "root_candidate_present": false
+      },
+      "expected": {
+        "winner_mount": "EUI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-strong-before-fallback",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "active": true,
+            "override": true
+          },
+          {
+            "name": "VPUI",
+            "active": true,
+            "override": false
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "EUI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-submount-one-before-zero",
+      "rules": [
+        "C2-LOAD-14",
+        "C2-LOAD-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOUNT-ORDER; UI-LOAD-VFS-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "payload_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mounted_collision_only": true,
+          "not_installed_package_contents": true
+        },
+        "mounts_in_registration_order": [
+          {
+            "name": "common-1",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 1
+          },
+          {
+            "name": "common-0",
+            "active": true,
+            "override": true,
+            "ui_priority": 250,
+            "submount": 0
+          }
+        ],
+        "root_candidate_present": true
+      },
+      "expected": {
+        "winner_mount": "common-1"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-mod-enabled-inactive",
+      "rules": [
+        "C2-LOAD-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOD-IMPORT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "content_bytes_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mod_record": {
+            "enabled": true,
+            "activated": false,
+            "import_into_vfs": true
+          },
+          "import_mount_appended_after_dlc": true,
+          "override": true
+        },
+        "root_candidate": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "expected": {
+        "selected_mount": "Assets",
+        "original_fixture_source": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-mod-active-not-imported",
+      "rules": [
+        "C2-LOAD-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOD-IMPORT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "content_bytes_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mod_record": {
+            "enabled": true,
+            "activated": true,
+            "import_into_vfs": false
+          },
+          "import_mount_appended_after_dlc": true,
+          "override": true
+        },
+        "root_candidate": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "expected": {
+        "selected_mount": "Assets",
+        "original_fixture_source": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-mod-active-imported",
+      "rules": [
+        "C2-LOAD-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-MOD-IMPORT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "MainMenu.lua",
+        "fixture": {
+          "content_bytes_source": "game/Assets/UI/FrontEnd/MainMenu.lua",
+          "mod_record": {
+            "enabled": true,
+            "activated": true,
+            "import_into_vfs": true
+          },
+          "import_mount_appended_after_dlc": true,
+          "override": true
+        },
+        "root_candidate": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "expected": {
+        "selected_mount": "Modding",
+        "original_fixture_source": "game/Assets/UI/FrontEnd/MainMenu.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-include-first",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE; UI-LOAD-INCLUDE-ENUMERATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "FrontEnd.lua",
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_sources": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua"
+        ],
+        "returned_paths": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-include-all",
+      "rules": [
+        "C2-LOAD-03",
+        "C2-LOAD-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE; UI-LOAD-INCLUDE-ENUMERATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "include_file_list": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ],
+        "operations": [
+          {
+            "call": "include",
+            "args": [
+              "FrontEnd.lua",
+              true
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "executed_sources": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua"
+        ],
+        "returned_paths": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-LOAD.c2b-include-no-global-sort",
+      "rules": [
+        "C2-LOAD-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LOAD-INCLUDE-ENUMERATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "mounts_in_registration_order": [
+          {
+            "name": "EUI",
+            "enumerated_lua": [
+              "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua"
+            ]
+          },
+          {
+            "name": "VPUI",
+            "enumerated_lua": [
+              "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua"
+            ]
+          }
+        ],
+        "root_enumerated_lua": [
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ]
+      },
+      "expected": {
+        "include_file_list": [
+          "game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+          "game/Assets/UI/FrontEnd/MainMenu.lua"
+        ]
+      },
+      "confidence": "high"
     }
   ]
 }
