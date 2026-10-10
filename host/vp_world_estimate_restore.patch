@@ -1,0 +1,82 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvInfos.cpp b/CvGameCoreDLL_Expansion2/CvInfos.cpp
+index 995e31a..72e3914 100644
+--- a/CvGameCoreDLL_Expansion2/CvInfos.cpp
++++ b/CvGameCoreDLL_Expansion2/CvInfos.cpp
+@@ -8275,6 +8275,20 @@ void CvWorldInfo::readFrom(FDataStream& loadFrom)
+ 	CvBaseInfo::readFrom(loadFrom);
+ 	CvStreamLoadVisitor serialVisitor(loadFrom);
+ 	Serialize(*this, serialVisitor);
++	RestoreEstimatedNumCities();
++}
++
++void CvWorldInfo::RestoreEstimatedNumCities()
++{
++	// This rule is absent from the save stream; do not retain a previous world's value.
++	Database::SingleResult kResult;
++	const bool bFound = GC.GetGameDatabase()->SelectAt(kResult, "Worlds", GetID());
++	ASSERT(bFound, "Saved world has no Worlds rule row");
++	if (bFound)
++	{
++		m_iEstimatedNumCities = kResult.GetInt("EstimatedNumCities");
++		ASSERT(m_iEstimatedNumCities > 0, "Worlds.EstimatedNumCities must be positive");
++	}
+ }
+ 
+ // A special reader for version 0 (pre-versioning)
+@@ -8296,6 +8310,7 @@ void CvWorldInfo::readFromVersion0(FDataStream& loadFrom)
+ 	loadFrom >> m_iResearchPercent;
+ 	loadFrom >> m_iNumCitiesUnhappinessPercent;
+ 	loadFrom >> m_iNumCitiesPolicyCostMod;
++	RestoreEstimatedNumCities();
+ }
+ 
+ void CvWorldInfo::writeTo(FDataStream& saveTo) const
+diff --git a/CvGameCoreDLL_Expansion2/CvInfos.h b/CvGameCoreDLL_Expansion2/CvInfos.h
+index 443c579..95215ea 100644
+--- a/CvGameCoreDLL_Expansion2/CvInfos.h
++++ b/CvGameCoreDLL_Expansion2/CvInfos.h
+@@ -2389,6 +2389,7 @@ public:
+ 
+ 
+ protected:
++	void RestoreEstimatedNumCities();
+ 	int m_iDefaultPlayers;
+ 	int m_iDefaultMinorCivs;
+ 	int m_iFogTilesPerBarbarianCamp;
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.cpp
+index 6f9aff7..154184b 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.cpp
+@@ -62,6 +62,7 @@ void CvLuaMap::RegisterMembers(lua_State* L)
+ 	Method(GetRandomResourceQuantity);
+ 	Method(GetSeaLevel);
+ 	Method(GetWorldSize);
++	Method(GetEstimatedNumCities);
+ 	Method(IsPlot);
+ 	Method(IsWrapX);
+ 	Method(IsWrapY);
+@@ -329,6 +330,12 @@ int CvLuaMap::lGetWorldSize(lua_State* L)
+ 	lua_pushinteger(L, GC.getMap().getWorldSize());
+ 	return 1;
+ }
++// Read the active world's loaded estimate, including custom dimensions.
++int CvLuaMap::lGetEstimatedNumCities(lua_State* L)
++{
++	lua_pushinteger(L, GC.getMap().getWorldInfo().GetEstimatedNumCities());
++	return 1;
++}
+ //------------------------------------------------------------------------------
+ int CvLuaMap::lIsPlot(lua_State* L)
+ {
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.h
+index b96bd86..a11530a 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaMap.h
+@@ -86,6 +86,7 @@ protected:
+ 
+ 	//! (Lua) CvMap::GetWorldSize.
+ 	static int lGetWorldSize(lua_State* L);
++	static int lGetEstimatedNumCities(lua_State* L);
+ 
+ 	static int lIsPlot(lua_State* L);
+ 

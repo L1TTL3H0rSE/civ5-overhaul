@@ -1,6 +1,6 @@
 // Isolated projection scenario, included only in check_r6_details.py's generated host.
 static bool r6DetailsScenario(ICvGameContext1* ctx, Engine& engine, std::string& err) {
-    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+    ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
     int it = 0; ICvCity1* city = player->FirstCity(&it);
     if (!city) { player->Destroy(); err = "R6 details scenario requires a founded city"; return false; }
     std::string lc = "Players[0]:GetCityByID(" + num(city->GetID()) + ")";

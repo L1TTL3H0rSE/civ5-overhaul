@@ -20,6 +20,7 @@ COMMANDS = [
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
     {"type": "skip", "unit": "own_unit_id", "params": {}},
+    {"type": "continue_mission", "unit": "own_unit_id", "params": {}},
     {"type": "research", "unit": -1, "params": {"tech": "TECH_*"}},
     {"type": "production", "unit": -1,
      "params": {"x": "integer", "y": "integer", "building": "BUILDING_*"}},
@@ -81,8 +82,11 @@ CITIZEN_NEEDS = dict(happiness=int, unhappiness=int, raw_ratio_percent=int, citi
 
 
 def details_shape(details):
-    return (dict(DETAILS, economy=dict(DETAILS['economy'], citizen_needs=CITIZEN_NEEDS))
-            if 'citizen_needs' in details.get('economy', {}) else DETAILS)
+    shape = (dict(DETAILS, economy=dict(DETAILS['economy'], citizen_needs=CITIZEN_NEEDS))
+             if 'citizen_needs' in details.get('economy', {}) else DETAILS)
+    if any('needs_order' in unit for unit in details['units']):
+        shape = dict(shape, units=[dict(DETAILS['units'][0], needs_order=bool, can_continue_mission=bool)])
+    return shape
 
 
 def validate_citizen_needs(details):
@@ -152,6 +156,9 @@ def validate_observation(obs):
     check_shape(obs, shape)
     if 'details' in obs.get('own', {}):
         validate_citizen_needs(obs['own']['details'])
+        for order in obs['own']['details']['units']:
+            if order.get('can_continue_mission') and order['mission'] is None:
+                raise ValueError('native mission readiness requires a saved mission')
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -195,7 +202,7 @@ def validate_observation(obs):
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     dialogs = obs.get('choices',{}).get('diplomacy',[])
-    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state']!=28 or not d['message'] or [o['id'] for o in d['options']]!=[1,2] or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (4,12,13,28) or not d['message'] or [o['id'] for o in d['options']]!=([1,2] if d['state']==28 else [1] if d['state']==13 else [0]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
         raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:
@@ -248,6 +255,9 @@ def decide(obs):
 
     if obs['version'] == 2 and obs['terminal']['state'] != 'alive':
         return dict(command=None, reason='terminal: ' + obs['terminal']['state'])
+    dialogs = obs.get('choices', {}).get('diplomacy', [])
+    if dialogs:
+        return command('diplomacy_choice', from_player=dialogs[0]['from'], choice=min(o['id'] for o in dialogs[0]['options']))
     if not obs['viewer']['can_issue_commands']:
         return dict(command=None, reason='R-B1-03: inactive or defeated; player_v1 has no terminal status')
     units = sorted(obs['own']['units'], key=lambda u: u['id'])
@@ -293,7 +303,13 @@ def decide(obs):
     occupied = {(u['x'], u['y']) for u in units + obs['visible_units']} | {
         (c['x'], c['y']) for c in obs['visible_cities']}
     revealed = {(p['x'], p['y']) for p in obs['plots']}
+    orders = {u['id']: u for u in obs['own'].get('details', {}).get('units', [])}
     for unit in units:
+        order = orders.get(unit['id'], {})
+        if order.get('can_continue_mission'):
+            return command('continue_mission', unit['id'])
+        if order.get('needs_order') is False:
+            continue
         if unit['moves'] <= 0:
             continue
         candidates = [p for p in plots if adjacent(unit, p) and (p['x'], p['y']) not in occupied]

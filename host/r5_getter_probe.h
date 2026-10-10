@@ -1,6 +1,6 @@
 // Test-only: included by check_r5_native.py's generated host, never by the shipped host.
 static bool r5ReadGetters(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, const char* checkpoint) {
-    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+    ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
     std::string out = "["; bool first = true, valid = true;
     struct Row {
         static void add(std::string& out, bool& first, const std::string& path, const std::string& getter, const std::string& value) {
@@ -82,7 +82,7 @@ static bool r5ReadGetters(ICvGameContext1* ctx, lua_State* L, Database::Connecti
 }
 
 static bool r5AutomateWorker(ICvGameContext1* ctx, Engine& engine, std::string& err) {
-    ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+    ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
     int it = 0, id = -1;
     for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) {
         if (u->GetUnitType() == infoType(ctx, "UNIT_WORKER")) id = u->GetID();
@@ -108,7 +108,7 @@ static bool r5AutomateWorker(ICvGameContext1* ctx, Engine& engine, std::string& 
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "flagged mission preflight unavailable"; return false; }
         if (!allowed) continue;
         ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)0, id, (MissionTypes)mission, x, y, flags, false);
-        ICvPlayer1* owner = ctx->GetGame()->GetPlayer((PlayerTypes)0);
+        ICvPlayer1* owner = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)0);
         ICvUnit1* worker = owner->GetUnit(id); ICvMissionData1* head = worker->GetHeadMissionData();
         bool queued = head && (head->GetFlags() & flags) == flags;
         if (head) head->Destroy(); worker->Destroy(); owner->Destroy();

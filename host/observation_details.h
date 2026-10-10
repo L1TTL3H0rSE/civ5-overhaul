@@ -1,6 +1,14 @@
 // R5 own-side display data; no gameplay setters or foreign economy queries.
 #pragma once
 
+static bool canContinueMission(ICvGameContext1* ctx, ICvUnit1* unit) {
+    if (!unit || unit->IsBusy() || unit->MovesLeft() <= 0) return false;
+    ICvMissionData1* mission = unit->GetHeadMissionData();
+    bool ready = mission && mission->GetMissionType() == infoType(ctx, "MISSION_MOVE_TO");
+    if (mission) mission->Destroy();
+    return ready;
+}
+
 static std::string observationRiverEdges(lua_State* L, const std::string& plot, DiagnosticCoverage& coverage) {
     return "{\"east\":" + diagnosticLua(L, plot + ":IsWOfRiver()", "plots.river_edges.east", coverage)
         + ",\"southeast\":" + diagnosticLua(L, plot + ":IsNWOfRiver()", "plots.river_edges.southeast", coverage)
@@ -53,6 +61,8 @@ static std::string observationDetails(ICvGameContext1* ctx, lua_State* L, Databa
     for (std::map<int, ICvUnit1*>::iterator i = units.begin(); i != units.end(); ++i) {
         std::string lu = lp + ":GetUnitByID(" + num(i->first) + ")";
         out += std::string(i == units.begin() ? "" : ",") + "{\"id\":" + num(i->first)
+            + ",\"needs_order\":" + (i->second->ReadyToSelect() && !i->second->IsBusy() && i->second->MovesLeft() > 0 ? "true" : "false")
+            + ",\"can_continue_mission\":" + (canContinueMission(ctx, i->second) ? "true" : "false")
             + ",\"activity\":" + diagnosticLua(L, lu + ":GetActivityType()", "own.details.activity", coverage)
             + ",\"automated\":" + diagnosticLua(L, lu + ":IsAutomated()", "own.details.automated", coverage) + ",\"mission\":";
         ICvMissionData1* mission = i->second->GetHeadMissionData();

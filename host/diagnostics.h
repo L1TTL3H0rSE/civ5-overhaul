@@ -311,7 +311,7 @@ static std::string diagnosticWork(ICvGameContext1* ctx, lua_State* L, Diagnostic
     std::vector<int> humans; std::map<int, bool> occupied;
     ICvMap1* map = ctx->GetMap();
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         if (player->IsAlive() && player->IsHuman()) {
             humans.push_back(p); int it = 0;
@@ -368,7 +368,7 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Database
     }
     out += ",\"units\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         int it = 0; std::vector<ICvUnit1*> units;
         if (player->IsAlive()) for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units.push_back(u);
@@ -395,7 +395,7 @@ static std::string diagnosticCombat(ICvGameContext1* ctx, lua_State* L, Database
 static std::string diagnosticCityHealth(ICvGameContext1* ctx, lua_State* L, DiagnosticCoverage& coverage) {
     std::string out = "{\"version\":1,\"cities\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         std::map<int, ICvCity1*> cities; int it = 0;
         if (player->IsAlive()) for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
@@ -433,7 +433,7 @@ static std::string diagnosticProductionDecay(ICvGameContext1* ctx, lua_State* L,
     }
     out += "],\"cities\":["; bool first = true;
     for (int p = 0; p < MAX_PLAYERS; ++p) {
-        ICvPlayer1* player = ctx->GetGame()->GetPlayer((PlayerTypes)p);
+        ICvPlayer1* player = CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)p);
         if (!player) continue;
         if (player->IsAlive() && player->IsHuman()) {
             int it = 0;
@@ -539,6 +539,12 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
     out += ", \"combat\": " + diagnosticCombat(ctx, L, db, coverage);
     out += ", \"city_health\": " + diagnosticCityHealth(ctx, L, coverage);
+    if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        out += ",\"world_estimated_cities\":"+diagnosticLua(L,"Map.GetEstimatedNumCities()","diagnostics.world_estimated_cities",coverage);
+        std::string refunds="[";
+        for (size_t i=0;i<g.productionRefunds.size();++i) refunds += std::string(i?",":"")+g.productionRefunds[i];
+        out += ",\"production_refunds\":"+coverage.seen("diagnostics.production_refunds",refunds+"]");
+    }
     if (!strcmp(g.arg("observation-version", "1"), "2")) out += ", \"production_decay\": " + diagnosticProductionDecay(ctx, L, db, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");

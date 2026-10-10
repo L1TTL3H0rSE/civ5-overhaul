@@ -1,3 +1,127 @@
+# R11 owner-game callbacks and mandatory diplomacy
+
+`ICvGameContext1::GetGame` returns a newly allocated reference-counted wrapper,
+not a borrowed global interface. Host chains now use the existing
+`CvInterfacePtr<ICvGame1>` to call `Destroy()` at expression end; direct chained
+player operations similarly own their `ICvPlayer1` wrapper. The underlying game
+and players remain owned by the DLL. No pointer is cached across create/load.
+This covers connected host callbacks, diagnostics, actions and save/load paths;
+the before/after owner-game checks record semantic/gameplay-journal equality and
+whole-host PrivateUsage. calls.jsonl changes because the wrapper destructor now
+calls ReleaseGameCoreLock; its extra calls are measured explicitly. Same-build
+repeats still require exact native journals. Other interface types are not claimed
+to be leak-free.
+
+The active WorldInfo's nonserialized `EstimatedNumCities` rule is restored from
+its current Worlds row after reading. The owner's copied T128 has WorldSize5,
+custom grid166×118 and database estimate132. A fresh old reader leaves estimate0;
+its T136 end_turn then divides by zero in religious belief scoring. The new
+reader restores132 without changing the scoring formula or saved grid/stream.
+`diagnostics.world_estimated_cities` uses the read-only native Lua getter and is
+outside the nine PATHS. This is a category2 cache dependency, not an original
+client conformance claim. The rules database must be attached before reading.
+
+State13 (`BLANK_DISCUSSION_MEAN_HUMAN`) supports explicit button1, Sorry.
+The native UI's `OnButton1` calls `OnBack(true)` and sends no diplomatic event;
+the host completes the active request and requires friendship and the speaker's
+`GetRecentAssistValue(human)` to remain unchanged. **R11-09:** the original
+button2 (`TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL`) is unsupported here and the dialog
+states that limit. It calls `FROM_UI_DIPLO_EVENT_MEAN_RESPONSE`, which subtracts
+300 recent assistance and can declare war; it cannot be treated as another Back.
+
+`diagnostics.production_refunds` records engine-owned lost-wonder culture refunds.
+`AddDeferredWonderCommand(WONDER_REMOVED)` captures the native production bank,
+maxed class/count, consolation rule and culture. `AddNotification(WONDER_BEATEN)`
+must then show the exact culture delta before the engine clears the bank.
+The end-turn guard accepts that reset only with a new matching event, native
+coverage, unchanged city/building identity, a zero resulting bank and exact
+integer rounding. All previous progress/decay checks remain. T128→T129 Rome
+loses Great Library production 29633/100 and receives 97 culture (100% then
+33%, each native integer division); ordinary turn culture arrives separately.
+Other consolation yields are not qualified and retain the strict refusal.
+These proofs are command audit history for the current process, outside the
+nine semantic PATHS; they are not persisted in v2. The engine's resulting bank,
+culture and wonder state are saved normally. Old notifications replayed on load
+cannot create new refund proofs without their matching before callback.
+
+The human client extracts activated mods/DLC from a copied CIV5 v8 header into a
+private registry file and passes it through the existing `--mods` loader input.
+An explicitly supplied registry must equal that header. The same registry stays
+attached to the client's subsequent v2 reloads; starting a v2 save in a new client
+requires its matching `--mods` file. No registry is inferred from installed files
+or gameplay rows. Both owner inputs have 3 mods and 13 DLC; the T146 queried Korea
+scenario GUID is absent and the existing registry correctly answers false.
+
+State4 trade offers retain a deep native scratch-deal copy until an explicit
+answer. Offered item tuples (type, duration, final turn, data1/2/3, flag, giving
+player) are recorded in `trade_offers.jsonl` and shown in the dialog. Button0
+Refuse clears the native scratch items, calls the AI's `DoTradeScreenClosed(true)`
+and completes the request. Native UI concession/demand flags retain their real
+setter/getter values. The scratch allocation is released after refusal.
+**R11-04: Accept and counteroffers are not implemented**: these are legal in the
+original trade UI but are not advertised as executable commands by this boundary.
+The displayed dialog states that limit. Do not interpret its button list as the
+complete trade UI. Other trade states (demand, request, gift) still refuse.
+
+Golden-age start/end callbacks journal the turn and native golden-age duration of
+every alive player, including turn-active flags. The callback has no player
+argument, so the host does not invent one. The original unsupported call is
+retained in the failed T139 control; measured start is player2, 15 turns.
+
+Diplomacy state12 (`BLANK_DISCUSSION`) exposes only button0, the localized Back
+button from `DiscussionDialog.lua/xml`. `diplomacy_choice FROM 0` completes the
+active native request using `ActiveDiplomacyRequestComplete`, after the callback
+frame has returned. It sends no friendship event and verifies both friendship
+bits unchanged. State28 retains its real Yes/No event and effect checks. Other
+states/buttons still refuse. B1 selects the lowest observed button ID before its
+inactive-player check. The enclosing end-turn and all completion guards remain
+pending until the human answer finishes; a dialog is not a completed turn.
+
+# R11 saved human movement missions
+
+`player_v1` v2 own unit details add `needs_order` (native ReadyToSelect, not busy,
+positive movement) and `can_continue_mission` (not busy, positive movement, queued
+MOVE_TO). Both fields are present together; old observation shapes remain valid.
+The human client and deterministic B1 agent preserve sleeping and queued orders.
+`continue_mission UNIT` calls the native `ResponseAutoMission` for that exact owned
+unit; it does not replace the saved destination, flags or push turn.
+
+An executable queued MOVE_TO makes `end_turn` refuse **before any update or
+CONTROL_ENDTURN**. Refusal still requires identical snapshots and observations.
+On the copied owner T42, the old end-turn path moved Worker1541 from (65,33)/120
+to (64,33)/60 and then cancelled the turn. The new explicit action performs that
+movement, exposes the remaining order, and permits skip followed by T43. Both
+the illegal initial skip and premature end-turn pass the unchanged Rust rejection
+guard; legal continuation passes its effect checks and the ordinary turn guards.
+
+The new action checks the saved target and movement budget. It accepts arrival
+with an empty queue, exhaustion while retaining exactly the same mission, or
+native cancellation with unchanged coordinates/movement. The private diagnostic
+empty queue is `[]`; unavailable/null data is not accepted. Other own units,
+combat, economy and existing completion proofs retain their checks. T42 arrival
+is measured natively; exhaustion/cancellation guards have synthetic checks and
+are not claimed as separately qualified native cases. Other saved mission types
+retain their existing engine-owned turn behavior; no general mission API is claimed.
+
+The owner T128 also supplies Worker1628's saved BUILD_ROAD (mission33/build0,
+push turn127) at (68,35). Through T131 it remains queued with `needs_order=false`;
+at T132 the visible route changes -1→0, the queue empties and `needs_order=true`.
+B1 issued no replacement order to that worker before completion. This is the
+measured engine-owned BUILD continuation represented by the existing mission,
+route and readiness observation, separate from the explicit MOVE_TO command.
+
+The explicit `owner-game` host profile requires a loaded stdio session with v2
+player observations. It permits R7 sparse raw serialization while retaining every
+semantic snapshot, player audit and Rust guard. The measurement driver uses interval10,
+summary journal2, persistent IO and perf0; initial/final snapshots always serialize.
+The original profiles and their sparse/session refusal are unchanged.
+For `owner-game`, a Rust guard failure remains FAIL, closes the native command
+pipe and waits for the host's EOF teardown. It does not terminate the child.
+Other profiles retain their historical containment behavior. A native T139
+control with a non-owned unit fails at the Rust boundary and the host exits2
+itself on `EOF before close`; the first pre-fix T42 control's child termination
+is retained as a failed control, not claimed compliant.
+
 # R8 native save qualification boundary
 
 Native v1 carries exact validated host combat/city-damage history with explicit

@@ -93,9 +93,17 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, Databa
     out += ",\"congress\":" + observationCongress(db, L, viewer, audit, coverage);
     out += ",\"diplomacy\":[";
     if (g.diplomacyFrom >= 0 && g.diplomacyTo == viewer) {
-        out += "{\"from\":" + num(g.diplomacyFrom) + ",\"state\":28,\"message\":" + jstr(g.diplomacyMessage) + ",\"options\":[";
+        out += "{\"from\":" + num(g.diplomacyFrom) + ",\"state\":" + num(g.diplomacyState) + ",\"message\":" + jstr(g.diplomacyMessage) + ",\"options\":[";
         const char* keys[] = {"TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER", "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"};
-        for (int i=0;i<2;++i) out += std::string(i ? "," : "") + "{\"id\":" + num(i+1) + ",\"text_key\":" + jstr(keys[i]) + ",\"text\":" + eventLocalized(L,viewer,keys[i],coverage) + "}";
+        if (g.diplomacyState == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) {
+            const char* key="TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY";
+            out += "{\"id\":1,\"text_key\":"+jstr(key)+",\"text\":"+eventLocalized(L,viewer,key,coverage)+"}";
+        }
+        else if (g.diplomacyState != DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) {
+            const char* key=g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER ? "TXT_KEY_DIPLO_REFUSE" : "TXT_KEY_BACK_BUTTON";
+            out += "{\"id\":0,\"text_key\":"+jstr(key)+",\"text\":" + eventLocalized(L,viewer,key,coverage) + "}";
+        }
+        else for (int i=0;i<2;++i) out += std::string(i ? "," : "") + "{\"id\":" + num(i+1) + ",\"text_key\":" + jstr(keys[i]) + ",\"text\":" + eventLocalized(L,viewer,keys[i],coverage) + "}";
         out += "]}";
     }
     out += "]";

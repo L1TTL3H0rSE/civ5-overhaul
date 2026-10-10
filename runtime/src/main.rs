@@ -154,6 +154,7 @@ fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTr
         "league_repeal" if action.unit == -1 && action.x >= 0 && action.y == -1 && fields[8] == "-" => (),
         "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
         "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+        "continue_mission" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "research" if action.unit == -1 && action.x == -1 && action.y == -1
             && valid_symbol(fields[8], "TECH_") => (),
@@ -563,6 +564,48 @@ fn check_suspended_production(before: &State, after: &State, player: i64, city: 
 #[cfg(test)]
 mod replacement_tests {
     use super::*;
+
+    #[test]
+    fn lost_wonder_requires_a_new_native_refund_with_exact_rounding() {
+        let symbol="BUILDING_GREAT_LIBRARY";
+        let state=|turn,amount,selected,culture,events| State {turn,player:0,phase:"human_active".into(),refusal:None,
+            data:json!({"players":[{"id":0,"cities":[{"id":1174,"x":65,"y":33}]}],"diagnostics":{"coverage":{"observed":["diagnostics.production_refunds"],"missing":{}},"production_refunds":events,"economy":{"version":1,"players":[{"id":0,"blocking_type":-1,"policies":{"culture100":culture},
+                "cities":[{"id":1174,"owner":0,"x":65,"y":33,"production":{"type":selected},"built_buildings":[],
+                    "production_bank":[{"id":62,"type":symbol,"progress100":amount}]}]}]}}})};
+        let proof=json!({"seq":1,"turn":128,"player":0,"city":1174,"x":65,"y":33,"building":62,"type":symbol,
+            "class_id":62,"global_limit":1,"created":1,"production100":29633,"production_percent":100,"culture_percent":33,
+            "culture_before100":48160,"culture_after100":57860,"refund":97});
+        let old=state(128,29633,json!(symbol),48160,json!([]));
+        let next=state(129,0,json!(null),59060,json!([proof.clone()]));
+        assert!(native_wonder_refund(&old,&next,0,1174,(65,33),symbol).unwrap());
+        for (field,bad) in [("refund",98),("created",0),("production100",29600),("culture_after100",57859),("seq",2),("turn",130),("city",1175)] {
+            let mut changed=proof.clone();changed[field]=json!(bad);
+            let after=state(129,0,json!(null),59060,json!([changed]));
+            assert!(!native_wonder_refund(&old,&after,0,1174,(65,33),symbol).unwrap_or(false),"{field}");
+        }
+        let missing=state(129,0,json!(null),59060,json!([]));
+        assert!(!native_wonder_refund(&old,&missing,0,1174,(65,33),symbol).unwrap());
+        let mut undeclared=state(129,0,json!(null),59060,json!([proof]));
+        undeclared.data["diagnostics"]["coverage"]["observed"]=json!([]);
+        assert!(native_wonder_refund(&old,&undeclared,0,1174,(65,33),symbol).is_err());
+        assert!(check_progress(Some((62,29633)),Some((62,0)),true).is_err());
+    }
+
+    #[test]
+    fn saved_move_requires_its_real_target_or_exhaustion_on_the_same_mission() {
+        let before = json!({"x":65,"y":33,"moves":120});
+        let mission = json!({"type":0,"data1":64,"data2":33,"flags":16777216,"push_turn":41});
+        assert!(check_saved_move(&before, &mission, &json!({"x":64,"y":33,"moves":60}), &json!([])).is_ok());
+        assert!(check_saved_move(&before, &mission, &json!({"x":65,"y":34,"moves":0}), &mission).is_ok());
+        assert!(check_saved_move(&before, &mission, &before, &json!([])).is_ok());
+        for (after, remaining) in [
+            (json!({"x":64,"y":33,"moves":120}), json!([])),
+            (json!({"x":64,"y":34,"moves":60}), json!([])),
+            (json!({"x":64,"y":33,"moves":60}), Value::Null),
+            (json!({"x":65,"y":34,"moves":60}), mission.clone()),
+            (before.clone(), mission.clone()),
+        ] { assert!(check_saved_move(&before, &mission, &after, &remaining).is_err()); }
+    }
 
     #[test]
     fn retained_progress_keeps_exact_hundredths_and_identity() {
@@ -1221,6 +1264,72 @@ fn build_mission(state: &State, player_id: i64, unit_id: i64, build_id: i64) -> 
     Ok(mission.clone())
 }
 
+fn queued_mission(state: &State, player_id: i64, unit_id: i64) -> Result<&Value> {
+    let rows = state.data["diagnostics"]["ai"]["players"].as_array().ok_or("missing mission players")?;
+    let mut owners = rows.iter().filter(|p| p["id"].as_i64() == Some(player_id));
+    let owner = owners.next().ok_or("missing mission owner")?;
+    if owners.next().is_some() { return Err("duplicate mission owner".into()); }
+    let mut units = owner["units"].as_array().ok_or("missing mission units")?.iter()
+        .filter(|u| u["id"].as_i64() == Some(unit_id));
+    let unit = units.next().ok_or("missing mission unit")?;
+    if units.next().is_some() { return Err("duplicate mission unit".into()); }
+    unit.get("mission").ok_or("missing saved mission field".into())
+}
+
+fn check_saved_move(before: &Value, mission: &Value, after: &Value, remaining: &Value) -> Result<()> {
+    let prior_moves = integer(before, "moves")?;
+    let moves = integer(after, "moves")?;
+    let target = (integer(mission, "data1")?, integer(mission, "data2")?);
+    let previous = (integer(before, "x")?, integer(before, "y")?);
+    let position = (integer(after, "x")?, integer(after, "y")?);
+    if prior_moves <= 0 || moves < 0 || moves > prior_moves { return Err("saved mission movement budget is invalid".into()); }
+    let empty = remaining.as_array().is_some_and(|queue| queue.is_empty());
+    let reached = position == target && empty && (moves < prior_moves || previous == target);
+    let progressed = remaining == mission && moves == 0 && moves < prior_moves && position != previous;
+    let cancelled = empty && position == previous && moves == prior_moves;
+    if !reached && !progressed && !cancelled {
+        return Err("saved mission neither reached its target, spent its movement on the same route, nor cancelled unchanged".into());
+    }
+    Ok(())
+}
+
+fn native_wonder_refund(before: &State, after: &State, player: i64, city: i64, xy: (i64,i64), symbol: &str) -> Result<bool> {
+    let (Some(old_events),Some(events))=(before.data["diagnostics"].get("production_refunds"),after.data["diagnostics"].get("production_refunds")) else { return Ok(false); };
+    let old_events=old_events.as_array().ok_or("invalid prior wonder refunds")?;
+    let events=events.as_array().ok_or("invalid native wonder refunds")?;
+    if events.len()<old_events.len() || events[..old_events.len()]!=old_events[..] { return Err("wonder refund history changed".into()); }
+    let mut matches=events[old_events.len()..].iter().enumerate().filter(|(_,e)| e["player"]==player && e["city"]==city && e["type"]==symbol);
+    let Some((offset,event))=matches.next() else { return Ok(false); };
+    if matches.next().is_some() { return Err("duplicate native wonder refund".into()); }
+    let coverage=&after.data["diagnostics"]["coverage"];
+    if !coverage["observed"].as_array().ok_or("missing refund coverage")?.iter().any(|p|p=="diagnostics.production_refunds")
+        || coverage["missing"].as_object().ok_or("missing refund coverage gaps")?.keys().any(|p|p.starts_with("diagnostics.production_refunds")) {
+        return Err("wonder refund has no native coverage".into());
+    }
+    let old_city=economy_city(before,player,city,xy)?;
+    let next_city=economy_city(after,player,city,xy)?;
+    let old=stored_progress(&old_city["production_bank"],symbol)?;
+    let next=stored_progress(&next_city["production_bank"],symbol)?;
+    let (percent,culture_percent)=(integer(event,"production_percent")?,integer(event,"culture_percent")?);
+    let expected=(old.1/100).checked_mul(percent).map(|v|v/100).and_then(|v|v.checked_mul(culture_percent)).map(|v|v/100)
+        .ok_or("native wonder refund overflow")?;
+    let refund100=expected.checked_mul(100).ok_or("native wonder culture overflow")?;
+    let (culture_before,culture_after)=(integer(event,"culture_before100")?,integer(event,"culture_after100")?);
+    if after.turn!=before.turn+1 || !(before.turn..=after.turn).contains(&integer(event,"turn")?)
+        || integer(event,"seq")?!=(old_events.len()+offset+1) as i64 || old.0!=next.0 || old.1<100 || next.1!=0
+        || next_city["production"]["type"]==symbol || contains_symbol(next_city,"built_buildings",symbol)?
+        || integer(event,"building")?!=old.0 || integer(event,"production100")?!=old.1
+        || (integer(event,"x")?,integer(event,"y")?)!=xy || integer(event,"class_id")?<0
+        || integer(event,"global_limit")?<=0 || integer(event,"created")?<integer(event,"global_limit")?
+        || percent<0 || culture_percent<0 || expected<=0 || integer(event,"refund")?!=expected
+        || culture_after.checked_sub(culture_before)!=Some(refund100)
+        || culture_before<integer(&economy(before,player)?["policies"],"culture100")?
+        || culture_after>integer(&economy(after,player)?["policies"],"culture100")? {
+        return Err("lost wonder lacks its exact native limit, reset and culture refund proof".into());
+    }
+    Ok(true)
+}
+
 struct Building {
     unit: i64, xy: (i64, i64), build_id: i64, improvement_id: i64,
     plot: WorkPlot, completed: bool, moves: i64, mission: Option<Value>, first_boundary: bool,
@@ -1519,7 +1628,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 }
             }
         }
-        let before = if ["move", "skip", "found", "build"].contains(&action.kind.as_str()) {
+        let before = if ["move", "skip", "found", "build", "continue_mission"].contains(&action.kind.as_str()) {
             Some(unit(&state, action.player, action.unit)?.clone())
         } else { None };
         let before_cities = if action.kind == "found" {
@@ -1712,6 +1821,16 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             moved.remove(&(action.player, action.unit));
         } else if let Some(before) = before {
             let after = unit(&next, action.player, action.unit)?;
+            if action.kind == "continue_mission" {
+                check_saved_move(&before, queued_mission(&state, action.player, action.unit)?,
+                                 after, queued_mission(&next, action.player, action.unit)?)?;
+                for other in player(&state, action.player)?["units"].as_array().ok_or("missing own units")? {
+                    let id = integer(other, "id")?;
+                    if id != action.unit && unit(&next, action.player, id)? != other {
+                        return Err("saved mission changed a different own unit".into());
+                    }
+                }
+            }
             if action.kind == "move" && (integer(after, "x")? != action.x || integer(after, "y")? != action.y
                 || integer(after, "moves")? >= integer(&before, "moves")?) {
                 return Err(format!("action {} move lacks target coordinates or movement spend", action.id));
@@ -1736,6 +1855,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
         }
         for (key, xy) in &production {
             let city = economy_city(&state, action.player, key.0, *xy)?;
+            if action.kind=="end_turn" && native_wonder_refund(&state,&next,action.player,key.0,*xy,&key.1)? { continue; }
             if before_production[key].is_some() && city.get("production_bank").is_some() && city["production"]["type"].as_str() != Some(&key.1) {
                 check_suspended_production(&state, &next, action.player, key.0, *xy, &key.1, action.kind == "end_turn")?;
             } else {
@@ -1865,6 +1985,7 @@ fn session(args: &[String]) -> Result<i32> {
         args.remove(args[..split].iter().position(|a| a == "--interactive").unwrap());
         options(&args, &["--host", "--out", "--timeout-ms"])?
     } else { options(&args, &["--host", "--actions", "--out", "--timeout-ms"])? };
+    let owner_game = host_args.windows(2).any(|w| w[0]=="--profile" && w[1]=="owner-game");
     let out = PathBuf::from(&opts["--out"]);
     fs::create_dir_all(&out).map_err(|e| format!("run directory: {e}"))?;
     let out = out.canonicalize().map_err(|e| e.to_string())?;
@@ -1927,7 +2048,8 @@ fn session(args: &[String]) -> Result<i32> {
         drive(&mut owned.0, &actions, &out, deadline, &mut log_file, &observers, interactive, observation_version)
     })();
     if let Some(owned) = child.as_mut() {
-        if outcome.is_err() { let _ = owned.0.kill(); }
+        // R11's no-kill profile closes the command pipe and waits for native EOF teardown.
+        if outcome.is_err() && !owner_game { let _ = owned.0.kill(); }
         match owned.0.wait() {
             Ok(exit) => record["host_exit_code"] = json!(exit.code()),
             Err(e) => record["reap_error"] = json!(e.to_string()),

@@ -1,0 +1,5818 @@
+{
+  "task": "R11",
+  "status": "PARTIAL",
+  "branch": "codex/R11",
+  "base": "d579aa4a44ad5db56736dd9a55385db813c40afd",
+  "started_utc": "2026-10-10T07:55:21Z",
+  "deadline_utc": "2026-10-10T12:55:21Z",
+  "build": {
+    "status": "PASS",
+    "major_civs": 43,
+    "translation_units": 173,
+    "vp_commit": "9e8ef4dcc79f7418128e2aec92fe903130a8b095",
+    "manifest": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\final3-bin\\build.json",
+      "sha256": "699f24c5b9fa17dcba85717b5252e4af7e560a7f968df1b2fd6d3a5d7f8c5561",
+      "size": 486894,
+      "mtime_utc": "2026-10-10T11:13:03.686132+00:00"
+    },
+    "binaries": {
+      "civ5host64.exe": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\civ5host64.exe",
+        "bytes": 1044992,
+        "sha256": "1a94c91609f4f689d281aade8ad37a5dd92ab4d556e806196fbb8ba2ba33d6cc"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\CvGameCore_Expansion2.dll",
+        "bytes": 17268736,
+        "sha256": "7b2ebfc050c6e7f6d4f5b0e21e919faab4abea6053a78e9401cd621ec6067b4a"
+      },
+      "r1_lua.dll": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "77a0253e800aa7e9643ac0f48e917e58ab5c09b49ee51bde279a14990c93c35c"
+      },
+      "r1_sqlite.dll": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "17e48b18bd5f17e09c2cc46092e5ec859edf6eeb4751382c92a6ff089315705e"
+      },
+      "zlib1.dll": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\zlib1.dll",
+        "bytes": 120814,
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "civ5-runtime.exe": {
+        "path": "D:\\civ5-r11\\work\\final3-bin\\civ5-runtime.exe",
+        "bytes": 27872539,
+        "sha256": "39cd954d2f649d99452c4ccb343e3941ded9346ad50a0ad925a1e00e7c723fc9"
+      }
+    },
+    "profile": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\scenarios\\r11_owner_game.profile.json",
+      "sha256": "b960b04c82255e698f147fd38ded11dce3592140df050eaa8257f1b7c2594111",
+      "size": 3741,
+      "mtime_utc": "2026-10-10T11:13:04.188679+00:00"
+    },
+    "patch_apply": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\patch-check-world-2\\apply-check.json",
+      "sha256": "af0690664f4a0adff578c30388fd6cc93273a62a20c4570a0ae06a33b2da48a9",
+      "size": 12921,
+      "mtime_utc": "2026-10-10T10:04:56.709307+00:00"
+    },
+    "optimization": "O1"
+  },
+  "items": {
+    "1": {
+      "status": "PASS",
+      "count": 42,
+      "unique_inputs": 41,
+      "runs": [
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+            "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+            "bytes": 1842543
+          },
+          "turn": 128,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.02601010003127,
+          "engine_elapsed_ms": 20985,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-00-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-00-load-1\\result.json",
+            "sha256": "8b2b617f9b325c2ea17e05d6911bbd09a6d38cbc6d97700a68dc764f1ecf7405",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T11:50:49.921646+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-00-load-1\\snap_final.json",
+            "sha256": "90b45d36673a107ceeb44cc1c7f79501cd6ec9a680ef0571c5980d1b6d691d7c",
+            "size": 6861772,
+            "mtime_utc": "2026-10-10T11:50:49.859145+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\astra-cl0-20261010.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\astra-cl0-20261010.Civ5Save",
+            "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+            "bytes": 1983032
+          },
+          "turn": 139,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.04932499997085,
+          "engine_elapsed_ms": 20000,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-01-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-01-load-1\\result.json",
+            "sha256": "29cd97a5b239c197cb48fe0d4312a3b360a4a4c0fdd157e9818ff3bd23a8413b",
+            "size": 1128,
+            "mtime_utc": "2026-10-10T11:51:11.813437+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-01-load-1\\snap_final.json",
+            "sha256": "53433873db2b5d7126dc3568b1b54d78a54880d0da213a2976f6ca49ff48042b",
+            "size": 6904914,
+            "mtime_utc": "2026-10-10T11:51:11.760252+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0090 BC-1750.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0090 BC-1750.Civ5Save",
+            "sha256": "4a07d4eb2475e412bb1ea8b336eac89bd53cdd1a15c7471f6808b1457e2b39cf",
+            "bytes": 1393697
+          },
+          "turn": 90,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.154841399984434,
+          "engine_elapsed_ms": 19109,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-03-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-03-load-1\\result.json",
+            "sha256": "aa6c5ac79a1fa967c600a165bdba069aa94a94eb790febbbdc290270fd4b031b",
+            "size": 1130,
+            "mtime_utc": "2026-10-10T11:51:32.651687+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-03-load-1\\snap_final.json",
+            "sha256": "7f726ad03b09b1756b7a3e1408cca855bca6fff94065341763daddc3676e392f",
+            "size": 6783255,
+            "mtime_utc": "2026-10-10T11:51:32.596458+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0092 BC-1700.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0092 BC-1700.Civ5Save",
+            "sha256": "75a9e39fe83fcd8bf28833fffc96873b14c3fba500908c9e4b65cb65fee8e07c",
+            "bytes": 1430119
+          },
+          "turn": 92,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.18067830003565,
+          "engine_elapsed_ms": 19141,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-04-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-04-load-1\\result.json",
+            "sha256": "ab5753d281a04f434f39c55f30a54c7a3acbd965bc2b26204cfec4b38222a2e1",
+            "size": 1130,
+            "mtime_utc": "2026-10-10T11:51:53.460269+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-04-load-1\\snap_final.json",
+            "sha256": "5d57f68b5a7bbf1a827b1cb4bb902dcad764be16263f833a8371fc6f41b7c8b5",
+            "size": 6783717,
+            "mtime_utc": "2026-10-10T11:51:53.405200+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0094 BC-1650.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0094 BC-1650.Civ5Save",
+            "sha256": "d67f787d0743cca482d38febb8e96837ea9d281a3b9a153ec8eba04717f3dd27",
+            "bytes": 1453510
+          },
+          "turn": 94,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.329845100000966,
+          "engine_elapsed_ms": 18296,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-05-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-05-load-1\\result.json",
+            "sha256": "7a83461a8b7bb7fb4a9d25c0cfd5c68beb21c7ac7e9a5a088b03c88cfae2b3cf",
+            "size": 1130,
+            "mtime_utc": "2026-10-10T11:52:13.258019+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-05-load-1\\snap_final.json",
+            "sha256": "05bdc8200528479b349f81b8b585bdae81ab47c790c2d18100cd8923e37c1008",
+            "size": 6791091,
+            "mtime_utc": "2026-10-10T11:52:13.198223+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0096 BC-1600.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0096 BC-1600.Civ5Save",
+            "sha256": "ad0b7a3848bf879bfdf63f610d4280327b606526cde42ed142e1bdf0a8ff6437",
+            "bytes": 1471496
+          },
+          "turn": 96,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.097861499991268,
+          "engine_elapsed_ms": 21047,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-06-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-06-load-1\\result.json",
+            "sha256": "863d68ddf2f8599191ff6f5ed95768cb4163e13b653060b86e084350bacf9dc0",
+            "size": 1130,
+            "mtime_utc": "2026-10-10T11:52:36.033585+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-06-load-1\\snap_final.json",
+            "sha256": "bfb98cb2d29e19beff640bd5f3589f90047e18908f43eef0a4b904f2b171b9bf",
+            "size": 6794428,
+            "mtime_utc": "2026-10-10T11:52:35.958698+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0098 BC-1550.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0098 BC-1550.Civ5Save",
+            "sha256": "954120a149c8e4f5c9cef1125e4bfe0e006726f15bb2f5d373ffa059e81b38ff",
+            "bytes": 1494002
+          },
+          "turn": 98,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.70794890000252,
+          "engine_elapsed_ms": 18657,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-07-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-07-load-1\\result.json",
+            "sha256": "b90bf03c6145bfda1f8bacf2f65f3ffad9b2dad6691c3659cf192779ee71a71e",
+            "size": 1130,
+            "mtime_utc": "2026-10-10T11:52:56.668656+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-07-load-1\\snap_final.json",
+            "sha256": "804683586d2c3007800b4044aa7bc7aeeebcb6bd33cc84ddd1bdd6d72819f476",
+            "size": 6792394,
+            "mtime_utc": "2026-10-10T11:52:56.608123+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0100 BC-1500.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0100 BC-1500.Civ5Save",
+            "sha256": "c16957262dc9ad3d0665a1c47d37424f9f4f9705707a4601e767396c5f95d3e1",
+            "bytes": 1515779
+          },
+          "turn": 100,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.636168299999554,
+          "engine_elapsed_ms": 18593,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-08-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-08-load-1\\result.json",
+            "sha256": "a27dd1e0c7244cd1bf8bdc413acb83cb741e8342a86b41a7a4997c91189ea9ec",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:53:17.011870+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-08-load-1\\snap_final.json",
+            "sha256": "eca8c6e3ad2ae33546a4dda1e57d14608c446d2ce316aa35d1c6e8be347acb88",
+            "size": 6790493,
+            "mtime_utc": "2026-10-10T11:53:16.944599+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0102 BC-1450.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0102 BC-1450.Civ5Save",
+            "sha256": "bdacc0f737f09055010256b4d2e6fc3132113218dffbb4c9154b0c55521f25d4",
+            "bytes": 1532985
+          },
+          "turn": 102,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 25.509796499973163,
+          "engine_elapsed_ms": 25453,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-09-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-09-load-1\\result.json",
+            "sha256": "79ac0e93052fd39af71ba17a5c06dec7e052e36793769adf5a938d96cf76fb56",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:53:44.123107+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-09-load-1\\snap_final.json",
+            "sha256": "8d08b5ff9a201cec10e76b6b0dc3d550ecb6b367bb8b11d2e01c9fb697723c4d",
+            "size": 6794280,
+            "mtime_utc": "2026-10-10T11:53:44.032998+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0104 BC-1400.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0104 BC-1400.Civ5Save",
+            "sha256": "f892b0ab3c58569932932057e0af170248e160da43b4f7ca2c4aca972cc52b5c",
+            "bytes": 1551163
+          },
+          "turn": 104,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.495007700053975,
+          "engine_elapsed_ms": 20437,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-10-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-10-load-1\\result.json",
+            "sha256": "a5b6c853596017491a7a72a3f9b0108aefdaed13cf1bfc21479ec0a0b176c05a",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:54:06.808939+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-10-load-1\\snap_final.json",
+            "sha256": "7b380f6a9898057f96a2b955e3adb1021fc1b54e73ae5a349ab28d3654261892",
+            "size": 6799354,
+            "mtime_utc": "2026-10-10T11:54:06.744142+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0106 BC-1350.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0106 BC-1350.Civ5Save",
+            "sha256": "b542c4aa97dfc64292fe94bd5b44ccaed0e98af1c021bdd0c9a08d4261cb0825",
+            "bytes": 1566368
+          },
+          "turn": 106,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.940522699966095,
+          "engine_elapsed_ms": 18890,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-11-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-11-load-1\\result.json",
+            "sha256": "cc3a9b44685090288dab0e5ec904e503769aa4a4c5b0a2497faf3bed871c645f",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:54:27.440625+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-11-load-1\\snap_final.json",
+            "sha256": "e82d71500455e251169129e9ed66fbf79d9bda251eb248727c21d49a603aa98e",
+            "size": 6801791,
+            "mtime_utc": "2026-10-10T11:54:27.380864+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0108 BC-1300.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0108 BC-1300.Civ5Save",
+            "sha256": "5a59444710d2dc5ef9bde01ecff018f9e843f333a3349d63338400abc5b0d163",
+            "bytes": 1596775
+          },
+          "turn": 108,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.213908299978357,
+          "engine_elapsed_ms": 19141,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-12-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-12-load-1\\result.json",
+            "sha256": "2f14f59ad75f5ea2458884ac6660bed076078d835fd5a7eead3761812e16db7e",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:54:48.200119+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-12-load-1\\snap_final.json",
+            "sha256": "ec21a7e41a22798eb2f1865f31a9cf2bbaf4c4bd22700c82d8ccde2b228a0e3e",
+            "size": 6811697,
+            "mtime_utc": "2026-10-10T11:54:48.149080+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0110 BC-1250.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0110 BC-1250.Civ5Save",
+            "sha256": "4ca3281c8133574fbef53e9aa64d556e9e588a6ae679222f58084c65787c15e5",
+            "bytes": 1625995
+          },
+          "turn": 110,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.415425600018352,
+          "engine_elapsed_ms": 19359,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-13-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-13-load-1\\result.json",
+            "sha256": "cf6536ebcaad6481630d57f180d20afbfb448b6f778ab682ac556f49c85389df",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:55:09.413539+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-13-load-1\\snap_final.json",
+            "sha256": "94dc0eba3dadbf03a0f2c1a7728474eff04334dc2259e2dd63ca3511350d1fb2",
+            "size": 6817274,
+            "mtime_utc": "2026-10-10T11:55:09.355317+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0112 BC-1200.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0112 BC-1200.Civ5Save",
+            "sha256": "a233bf84455d3b74248bbb49ee586e24bcd2bab4dfa3f603f5d9dce28f6ec2b8",
+            "bytes": 1644765
+          },
+          "turn": 112,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.621955499984324,
+          "engine_elapsed_ms": 18578,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-14-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-14-load-1\\result.json",
+            "sha256": "9f7f48a476f07e31527c1f7e3c894d2ef8470e4d93e9e77522e40b654da41e54",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:55:29.679349+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-14-load-1\\snap_final.json",
+            "sha256": "bd1af63a9a6d634e45a96a7ca77dd962550a8e9617cf5d0942e263a1c4c932a5",
+            "size": 6817238,
+            "mtime_utc": "2026-10-10T11:55:29.610584+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0114 BC-1150.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0114 BC-1150.Civ5Save",
+            "sha256": "099d646bbb618c8f735430361d54b61b1f22d68bb337d5c9f3342baf098a34bd",
+            "bytes": 1678724
+          },
+          "turn": 114,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.44084669998847,
+          "engine_elapsed_ms": 18391,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-15-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-15-load-1\\result.json",
+            "sha256": "f9150309a0b91a3646d83f89b6419b793c1df72d9d5a3ec0c89bf89156a85dc3",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:55:49.784461+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-15-load-1\\snap_final.json",
+            "sha256": "08a44061b3715deac677442841a20977a3db462b9d79f0b363b30a8046ac167b",
+            "size": 6822905,
+            "mtime_utc": "2026-10-10T11:55:49.722159+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0116 BC-1100.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0116 BC-1100.Civ5Save",
+            "sha256": "a3c4876e5a5d9a52c3634a6797c890a7b546adbcecf95e0df0c76e42b88556c5",
+            "bytes": 1702353
+          },
+          "turn": 116,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.430102499958593,
+          "engine_elapsed_ms": 19391,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-16-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-16-load-1\\result.json",
+            "sha256": "dba0db69bb9c38de7c60c44be6d9bae37f193f1a9b1f921a2234d90b32cf5442",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:56:11.000208+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-16-load-1\\snap_final.json",
+            "sha256": "433116c34d2f4bd685a9a05ec83801de6739181fc4279815e12e8c874ef17d2e",
+            "size": 6829105,
+            "mtime_utc": "2026-10-10T11:56:10.939526+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0118 BC-1050.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0118 BC-1050.Civ5Save",
+            "sha256": "49072714a12e1f9016489694a12129770240aec2920586f9c605569e4f6ae48e",
+            "bytes": 1723473
+          },
+          "turn": 118,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.151210200041533,
+          "engine_elapsed_ms": 19110,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-17-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-17-load-1\\result.json",
+            "sha256": "990a0b56f089c913907dfcf759598d1a8866345b07b4ca76d783a0bf3c9ca183",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:56:31.744413+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-17-load-1\\snap_final.json",
+            "sha256": "4defd8b853b20097a1e7ff2a35784bf7c56ac169d3333c24b2cc85c090d7d275",
+            "size": 6836351,
+            "mtime_utc": "2026-10-10T11:56:31.679268+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0120 BC-1000.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0120 BC-1000.Civ5Save",
+            "sha256": "25b137b79f4f5c208aea3a22649e6fed0c3ac2213aaeb0e51c19e6b3594fb1a4",
+            "bytes": 1750779
+          },
+          "turn": 120,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.756034600024577,
+          "engine_elapsed_ms": 19703,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-18-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-18-load-1\\result.json",
+            "sha256": "e825efbde9187f3d776e0c3e63b9d9bf80e3078d1f39fa0ef5b4325725c9db04",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:56:53.295467+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-18-load-1\\snap_final.json",
+            "sha256": "ff24697bed400e24adf6e19620a2f7fd747fb4c4bb37b4e0b49024e453b888da",
+            "size": 6843347,
+            "mtime_utc": "2026-10-10T11:56:53.226485+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0122 BC-0950.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0122 BC-0950.Civ5Save",
+            "sha256": "5a4f5491f47ecd67af695e9d41a8e7e142d9f7f7b7a93f0282de006933aca5e8",
+            "bytes": 1779417
+          },
+          "turn": 122,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 22.864174699992873,
+          "engine_elapsed_ms": 22797,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-19-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-19-load-1\\result.json",
+            "sha256": "98a8ff3cc6b5dda57ef02dfb71f9169e81e97429b86132c841f6ad94529e803d",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:57:17.791214+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-19-load-1\\snap_final.json",
+            "sha256": "b234ca7922677fd2c026a195b18bf98e3423e9ede7753cb7259601fd869eb8b7",
+            "size": 6853146,
+            "mtime_utc": "2026-10-10T11:57:17.721776+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0124 BC-0900.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0124 BC-0900.Civ5Save",
+            "sha256": "54720126b8a308b8fbd44c60a4ddc41b45485e632ceaa0fb69b3cbd8b74df360",
+            "bytes": 1799313
+          },
+          "turn": 124,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 22.096228300011717,
+          "engine_elapsed_ms": 22031,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-20-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-20-load-1\\result.json",
+            "sha256": "a43ee820611c6003ad66c3b8a95bc4cf03a91c72f217794382cbd7bb51656714",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:57:41.490458+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-20-load-1\\snap_final.json",
+            "sha256": "08dbf730109e02f4ba5301fac83b11fc7b326a984f7ab55e03da3ed75888d125",
+            "size": 6856916,
+            "mtime_utc": "2026-10-10T11:57:41.415321+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0126 BC-0850.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0126 BC-0850.Civ5Save",
+            "sha256": "afa384f82b6f610bca11d9ccca27dc8b720d5ced5972a94d6d5fa7b9114b74ed",
+            "bytes": 1824575
+          },
+          "turn": 126,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.81453259999398,
+          "engine_elapsed_ms": 21766,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-21-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-21-load-1\\result.json",
+            "sha256": "36005679f795bfa0eed9df24da6925517eb1a1c28d157060b204dbb77d6577d7",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:58:05.117776+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-21-load-1\\snap_final.json",
+            "sha256": "496c8da8ede596dc6c06ee093b781962d58c1f8caceb4830e5ae666476486eff",
+            "size": 6857168,
+            "mtime_utc": "2026-10-10T11:58:05.035990+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_0128 BC-0800.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_0128 BC-0800.Civ5Save",
+            "sha256": "d5bcc6b853d6526f64735f263e1ecc5fd7253d5d94ca04b621ce7fec8f06b3ba",
+            "bytes": 1852796
+          },
+          "turn": 128,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 23.592891800042707,
+          "engine_elapsed_ms": 23531,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-22-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-22-load-1\\result.json",
+            "sha256": "e224e0ccf4fccb35628390cd664d00690cf52379f9e1eea608df26b6a0cf3f76",
+            "size": 1131,
+            "mtime_utc": "2026-10-10T11:58:30.388931+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-22-load-1\\snap_final.json",
+            "sha256": "1465b381cd8d69a4d3b132dc0b8d8f35e7136431992bfc02e53ba1cfd2ed519e",
+            "size": 6862078,
+            "mtime_utc": "2026-10-10T11:58:30.311730+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0090 BC-1750.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0090 BC-1750.Civ5Save",
+            "sha256": "25dda15b9446aab6fd3372e739287fab919d19c9bf7ca1839436ba758e3b891a",
+            "bytes": 1387419
+          },
+          "turn": 90,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.833186400006525,
+          "engine_elapsed_ms": 20750,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-25-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-25-load-1\\result.json",
+            "sha256": "e5ea28aa742abd94e40ebda29ee97293c7da5a99dced15659e28f1d3b6e3634e",
+            "size": 1053,
+            "mtime_utc": "2026-10-10T11:58:53.002115+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-25-load-1\\snap_final.json",
+            "sha256": "74fcc2ba4980b71cb66db8cdda1beadcf639a5329b8a72ad1102b80c10d46075",
+            "size": 6774404,
+            "mtime_utc": "2026-10-10T11:58:52.922306+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0092 BC-1700.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0092 BC-1700.Civ5Save",
+            "sha256": "5300e10a0f4051a7153ea475b48ce69e066b9ad9413c51ab1cc65ad5816bbb33",
+            "bytes": 1410385
+          },
+          "turn": 92,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.87682930001756,
+          "engine_elapsed_ms": 20828,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-26-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-26-load-1\\result.json",
+            "sha256": "9eb935d343c99d49f7cd0c0ff8faeef36551388a145554d7bd84e709ce60b404",
+            "size": 1135,
+            "mtime_utc": "2026-10-10T11:59:15.667567+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-26-load-1\\snap_final.json",
+            "sha256": "c478e385c57044caad6605f760b5dc921388e0f3e3a974188a1f42c6b7929145",
+            "size": 6782794,
+            "mtime_utc": "2026-10-10T11:59:15.612071+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0094 BC-1650.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0094 BC-1650.Civ5Save",
+            "sha256": "43f696829725da1d0c0e0f4294a5e2571ef9bf54d7be81fbaa1032f56633e54c",
+            "bytes": 1445946
+          },
+          "turn": 94,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 22.379340199986473,
+          "engine_elapsed_ms": 22266,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-27-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-27-load-1\\result.json",
+            "sha256": "ec70cbab0115ca33cbc4bd065d3830abb16a9c03763764b344ca81efe4509ab7",
+            "size": 1135,
+            "mtime_utc": "2026-10-10T11:59:40.002259+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-27-load-1\\snap_final.json",
+            "sha256": "a95fbe633d637cce378940f0b9b71807ebfa6fb8fcc861d815295e9919ac7241",
+            "size": 6786948,
+            "mtime_utc": "2026-10-10T11:59:39.933537+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0096 BC-1600.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0096 BC-1600.Civ5Save",
+            "sha256": "f40ec820abdc8cd5d77c4808aaa5b09676094d326459c68704b53c6c5206703b",
+            "bytes": 1464692
+          },
+          "turn": 96,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.87423289997969,
+          "engine_elapsed_ms": 20813,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-28-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-28-load-1\\result.json",
+            "sha256": "2006951dfb5aa456e5612b982430f0394ca8933dcfd550edb143191e876d648e",
+            "size": 1135,
+            "mtime_utc": "2026-10-10T12:00:02.957447+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-28-load-1\\snap_final.json",
+            "sha256": "094fc5ac19aa1668215b2ef196110be44f72df41fc33c16ce55a1a48cf64fd49",
+            "size": 6789815,
+            "mtime_utc": "2026-10-10T12:00:02.882438+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0098 BC-1550.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0098 BC-1550.Civ5Save",
+            "sha256": "615653ee49f94f36de4ed49de7bd71e136e40ea51e63f7194b92ef1b9a9cb94a",
+            "bytes": 1484435
+          },
+          "turn": 98,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.211459700018167,
+          "engine_elapsed_ms": 21156,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-29-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-29-load-1\\result.json",
+            "sha256": "38ddc3c5134a54082d7788951ef97dc9319f7c2119820bfd7439ca2b77e106e7",
+            "size": 1135,
+            "mtime_utc": "2026-10-10T12:00:25.998181+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-29-load-1\\snap_final.json",
+            "sha256": "f78dcd38858aa3f253fbf5d6affd3345ecdca9b92862bb46b24cea0668d8fcb8",
+            "size": 6794401,
+            "mtime_utc": "2026-10-10T12:00:25.932738+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0100 BC-1500.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0100 BC-1500.Civ5Save",
+            "sha256": "2f04ddd6fd0f6b5b74dd20166ae985c33dae2e18afdd6fff63e396afa8094c98",
+            "bytes": 1506190
+          },
+          "turn": 100,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.5007648000028,
+          "engine_elapsed_ms": 21453,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-30-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-30-load-1\\result.json",
+            "sha256": "397e1b302664e18fcfc5b6a03445516b18a5afceff416d148db718a7027e083f",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:00:49.272405+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-30-load-1\\snap_final.json",
+            "sha256": "79e0cd46b40439966b58415d2882c24fcfb7f7663e6f48c018d4a1d806cf0a03",
+            "size": 6789591,
+            "mtime_utc": "2026-10-10T12:00:49.217196+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0102 BC-1450.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0102 BC-1450.Civ5Save",
+            "sha256": "ada4867aa7c5953973f4abadfda8bb035943ce5eeeeeb90d2ef12d5798d7cc9d",
+            "bytes": 1526436
+          },
+          "turn": 102,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.29695270000957,
+          "engine_elapsed_ms": 21234,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-31-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-31-load-1\\result.json",
+            "sha256": "b3d6978a78cd09dd7446e1b01516c2498758388c1666da72ed78e4b12a400611",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:01:12.405378+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-31-load-1\\snap_final.json",
+            "sha256": "445d8c7e637f6562bf32430986a02265db94656dc597bb7a6ce63a7c2854e470",
+            "size": 6794073,
+            "mtime_utc": "2026-10-10T12:01:12.332167+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0104 BC-1400.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0104 BC-1400.Civ5Save",
+            "sha256": "a0168a9310c4cb0bde50992ef158f03bc57398513b1cffd34a2b6223c5741dfd",
+            "bytes": 1542715
+          },
+          "turn": 104,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 22.08962290000636,
+          "engine_elapsed_ms": 22032,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-32-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-32-load-1\\result.json",
+            "sha256": "4cf15e8d47da5824a1696f74bb8b991676fbc8e99652c5f0158da1ca3f19782d",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:01:36.546626+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-32-load-1\\snap_final.json",
+            "sha256": "e42ae9bf2b91606c559f803bbca80dcbfdba17afecb2a518dbd34fb1185b9a04",
+            "size": 6794880,
+            "mtime_utc": "2026-10-10T12:01:36.483880+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0106 BC-1350.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0106 BC-1350.Civ5Save",
+            "sha256": "2aa6956526dd0890b8fc0ccc5953432dc5b9af9f1d069c25f1d4ab2f9c113a78",
+            "bytes": 1558337
+          },
+          "turn": 106,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 20.93712560000131,
+          "engine_elapsed_ms": 20875,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-33-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-33-load-1\\result.json",
+            "sha256": "11cead84722a9c0d9e0752b8192cfee953afdbc590c6822ae39c08739e62b5d0",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:01:59.222614+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-33-load-1\\snap_final.json",
+            "sha256": "0435505a992c63fd3c5dcb43d0a0c824dbbe0ed087f43c513893fddb132a4d74",
+            "size": 6802918,
+            "mtime_utc": "2026-10-10T12:01:59.156082+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0108 BC-1300.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0108 BC-1300.Civ5Save",
+            "sha256": "0961319dc576e7b23de3e40a0aff08c76d533edfad5516f9d22162a8918067cc",
+            "bytes": 1584845
+          },
+          "turn": 108,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.72114129998954,
+          "engine_elapsed_ms": 21657,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-34-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-34-load-1\\result.json",
+            "sha256": "26d1639e3bd399ab7de8de419fd2604ab94c105e3891909dca6bcc773107369b",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:02:22.597737+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-34-load-1\\snap_final.json",
+            "sha256": "afade12be6c32b6e78f8239fcc3a49e03a04054b6fbb3246684a4d190e46e4b9",
+            "size": 6804986,
+            "mtime_utc": "2026-10-10T12:02:22.521788+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0110 BC-1250.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0110 BC-1250.Civ5Save",
+            "sha256": "d5d01b3d5ae0e22512e2af8e7b6ef985237de798208c07a761ab295f648fab2d",
+            "bytes": 1616257
+          },
+          "turn": 110,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 22.513178399996832,
+          "engine_elapsed_ms": 22469,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-35-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-35-load-1\\result.json",
+            "sha256": "7d6bb365c4b282bf010d6abb7c730050afbb9f2ae7c911a3f68da6764d9a712f",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:02:47.087708+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-35-load-1\\snap_final.json",
+            "sha256": "a8d1862fe04e39401ce0f45505603c3d29755abe9d7540b12f49f6b6a8ab806f",
+            "size": 6811962,
+            "mtime_utc": "2026-10-10T12:02:47.017724+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0112 BC-1200.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0112 BC-1200.Civ5Save",
+            "sha256": "e774de6e3c87276293d7fe3cda60bbf58e464c629ff000ea606e7f3e9cc6de53",
+            "bytes": 1634360
+          },
+          "turn": 112,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.270358700014185,
+          "engine_elapsed_ms": 21203,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-36-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-36-load-1\\result.json",
+            "sha256": "e2454ab6571f87b39111d198a89ad43a8a544f2831c4f2c248df080e9e42bcb7",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:03:10.049554+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-36-load-1\\snap_final.json",
+            "sha256": "091cacd52d6d8b34320b65ba4f4c151f051517cde4c3395e9fb9ca741ea2be42",
+            "size": 6818181,
+            "mtime_utc": "2026-10-10T12:03:09.986495+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0114 BC-1150.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0114 BC-1150.Civ5Save",
+            "sha256": "17baab671a18b33ff8da52c571ebd6ab49b36c1c7f208a9bd0352f77a8c16616",
+            "bytes": 1666232
+          },
+          "turn": 114,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.398589099990204,
+          "engine_elapsed_ms": 21359,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-37-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-37-load-1\\result.json",
+            "sha256": "0c4a7ab265124c18dd39c02cacc1487329b65b2fe77db2a661bb7dfd2783a27a",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:03:33.307768+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-37-load-1\\snap_final.json",
+            "sha256": "97b884096fc7c4322026665145fea9ae42e61e040eb4cea0f66e93d601839ff7",
+            "size": 6819718,
+            "mtime_utc": "2026-10-10T12:03:33.248610+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0116 BC-1100.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0116 BC-1100.Civ5Save",
+            "sha256": "86611f14e5533d861a053472561ed893a3b1152e128c73f1653af8cc0dd045c1",
+            "bytes": 1690716
+          },
+          "turn": 116,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 21.455995300028007,
+          "engine_elapsed_ms": 21406,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-38-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-38-load-1\\result.json",
+            "sha256": "ba44d3b2782828aa9e0ca2f250b19f4f05774a01874ded66bdfc51f0a544ce27",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:03:56.575051+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-38-load-1\\snap_final.json",
+            "sha256": "a99fe0fcf6a0bc9b1fc6a0b874bd3019511246372785fae7f26660eec284c78d",
+            "size": 6827031,
+            "mtime_utc": "2026-10-10T12:03:56.513879+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0118 BC-1050.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0118 BC-1050.Civ5Save",
+            "sha256": "3fe000cc47fe7ac1652978b4d0efb55a193889c2b35c8b14a01fbe9f46d469b1",
+            "bytes": 1717338
+          },
+          "turn": 118,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.285402400011662,
+          "engine_elapsed_ms": 19234,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-39-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-39-load-1\\result.json",
+            "sha256": "7b3ba75ac7803ba00d2ee79bb51093700adbc098b3799a748c48d35a6e5a12c5",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:04:17.534154+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-39-load-1\\snap_final.json",
+            "sha256": "3cedb107cafbc15828cc7d98743eb55221a005fe9e06db1f7fe6e36185980063",
+            "size": 6834469,
+            "mtime_utc": "2026-10-10T12:04:17.479485+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0120 BC-1000.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0120 BC-1000.Civ5Save",
+            "sha256": "a81ed127dee1c5497848c3503312d92b3809c0f8940b69cdb02fe4fbabcc1da6",
+            "bytes": 1738304
+          },
+          "turn": 120,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.588209700013977,
+          "engine_elapsed_ms": 18532,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-40-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-40-load-1\\result.json",
+            "sha256": "50744a5773ac73969fae4d5dbcc815f38fa667e10650f5bead46c678dbf3c426",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:04:37.800394+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-40-load-1\\snap_final.json",
+            "sha256": "e568dc13331406dfadae41cd6ea3fc50023bff3dc81853924b4ac1f53905a7fd",
+            "size": 6831734,
+            "mtime_utc": "2026-10-10T12:04:37.743381+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0122 BC-0950.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0122 BC-0950.Civ5Save",
+            "sha256": "3ce78cb18526a1ef62bc8338ae47959b5d4fb35b2da009c092b48eb2f198dad7",
+            "bytes": 1763458
+          },
+          "turn": 122,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.75397510000039,
+          "engine_elapsed_ms": 18703,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-41-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-41-load-1\\result.json",
+            "sha256": "b945883f48e76626e3fbffbe3fa845b8450fb3dd60ec3db2d2e94e1588d7badc",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:04:58.155662+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-41-load-1\\snap_final.json",
+            "sha256": "d8c81e4b74ab0fa9d38117c0853a53710dff7ca2193e1d65757ce0a90342e67d",
+            "size": 6850193,
+            "mtime_utc": "2026-10-10T12:04:58.093374+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0124 BC-0900.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0124 BC-0900.Civ5Save",
+            "sha256": "d9d2cb0df7dc981c9dc702adfbfe143cb33bd4cd5dbdf17aba24fbccc6db893e",
+            "bytes": 1788672
+          },
+          "turn": 124,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.563633600017056,
+          "engine_elapsed_ms": 18500,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-42-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-42-load-1\\result.json",
+            "sha256": "90845f6f0553d2f0153d1411b696b079a057fc4e53b14b5a88c898d2782ec4a4",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:05:18.379751+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-42-load-1\\snap_final.json",
+            "sha256": "b896943250d92067cc522d759b8c398b02d41326b6186c16ec5ddeb4b0d4cd17",
+            "size": 6853264,
+            "mtime_utc": "2026-10-10T12:05:18.337205+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0126 BC-0850.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0126 BC-0850.Civ5Save",
+            "sha256": "35af34111fb7651f1fffecd2a6824e7a1ebef60989be2906f54c018230418dfd",
+            "bytes": 1813715
+          },
+          "turn": 126,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 19.05227659997763,
+          "engine_elapsed_ms": 18985,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-43-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-43-load-1\\result.json",
+            "sha256": "58825e9fe3880fdac71354318bd4f8757a02de47f302af3e509e48c54e1e8c21",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:05:39.113405+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-43-load-1\\snap_final.json",
+            "sha256": "17edb49c27ba52d7468f384e507f9cbc8d233283408cfcf1408bc4c6bd4ecab0",
+            "size": 6854894,
+            "mtime_utc": "2026-10-10T12:05:39.050571+00:00"
+          }
+        },
+        {
+          "input": {
+            "source": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\autosaves-before\\AutoSave_Post_0128 BC-0800.Civ5Save",
+            "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\autosaves-before\\AutoSave_Post_0128 BC-0800.Civ5Save",
+            "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+            "bytes": 1842543
+          },
+          "turn": 128,
+          "players_alive": 20,
+          "all_alive_players": 41,
+          "alive_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "status": "PASS",
+          "stages": {
+            "init": "pass",
+            "create": "skipped",
+            "load": "pass",
+            "validate": "pass",
+            "command": "skipped",
+            "turn": "skipped",
+            "snapshot": "pass",
+            "teardown": "pass"
+          },
+          "unsupported": [],
+          "seconds": 18.970621500047855,
+          "engine_elapsed_ms": 18921,
+          "run_dir": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-44-load-1",
+          "result": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-44-load-1\\result.json",
+            "sha256": "b585341bda0db29bbd7f8cfa372eb4901d6fdd6cee5d1aa0fd296750cbfea738",
+            "size": 1136,
+            "mtime_utc": "2026-10-10T12:05:59.892088+00:00"
+          },
+          "snapshot": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-load-final3-44-load-1\\snap_final.json",
+            "sha256": "90b45d36673a107ceeb44cc1c7f79501cd6ec9a680ef0571c5980d1b6d691d7c",
+            "size": 6861772,
+            "mtime_utc": "2026-10-10T12:05:59.823801+00:00"
+          }
+        }
+      ],
+      "source_manifest": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\manifest.json",
+        "sha256": "f720300359633da636fe463addc56eaae945caa9ebf00ee18d6644c86bedbf9c",
+        "size": 17440,
+        "mtime_utc": "2026-10-10T07:57:20.643919+00:00"
+      },
+      "raw": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\load-sweep-final3.json",
+        "sha256": "a2cdd63bac3f6dd1e10972f05afb4a2eed540db1052ef2b9666194308a3a3a1c",
+        "size": 95965,
+        "mtime_utc": "2026-10-10T12:05:59.941159+00:00"
+      },
+      "baseline": {
+        "raw": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\load-sweep.json",
+          "sha256": "f73614d54e46b245f842acc5337b78bf9b2b0104dc91ef71ed0141863baee8ac",
+          "size": 94782,
+          "mtime_utc": "2026-10-10T08:14:25.254124+00:00"
+        },
+        "seconds": {
+          "min": 17.22120900003938,
+          "median": 17.8091420000128,
+          "max": 21.391357800050173,
+          "total": 758.1054300002288
+        }
+      },
+      "seconds": {
+        "min": 18.329845100000966,
+        "mean": 20.45471934524193,
+        "median": 20.66409705003025,
+        "max": 25.509796499973163,
+        "total": 859.098212500161
+      },
+      "timing_scope": "fresh process startup, native load, final snapshot and teardown; summary=2, persistent=1, perf=0",
+      "coverage": "All 42 copied inputs in range: even T90..T128 pre/post, the separate CL0 input T128, and T139. No copies for every intervening turn were supplied. Three T0 inputs copied but outside requested sweep."
+    },
+    "2": {
+      "status": "PASS",
+      "comparisons": {
+        "compare-t128-final3": {
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-t128-final3.json",
+            "sha256": "5973b8b81a1b6238c0c6f71ad29fd234db1bbae066a2ca91a471a0c754271d66",
+            "size": 32891,
+            "mtime_utc": "2026-10-10T11:34:57.311227+00:00"
+          },
+          "turns": [
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "pids": [
+            11184,
+            8356
+          ],
+          "journal_files": 13,
+          "limits": [
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical"
+          ]
+        },
+        "compare-t139-final3": {
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-t139-final3.json",
+            "sha256": "5c3af26428ca8ef96cd2c7e8a8a6c3d01eac81ceba2c7103af2dba1580500040",
+            "size": 39525,
+            "mtime_utc": "2026-10-10T11:43:39.964622+00:00"
+          },
+          "turns": [
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152
+          ],
+          "pids": [
+            39708,
+            30288
+          ],
+          "journal_files": 14,
+          "limits": [
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical"
+          ]
+        },
+        "compare-reload-final3-d": {
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-reload-final3-d.json",
+            "sha256": "7cfeff5f928667242dd0379654cba96b5d9402f1767d220c995bd0ce3d36a787",
+            "size": 4313,
+            "mtime_utc": "2026-10-10T11:48:46.393670+00:00"
+          },
+          "turns": [
+            149,
+            150,
+            151,
+            152
+          ],
+          "pids": [
+            39708,
+            9244
+          ],
+          "journal_files": 0,
+          "limits": [
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical",
+            "Reload checks exact nine PATHS; initialization and command sequence differ across a load."
+          ]
+        },
+        "compare-reload-final3-e": {
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-reload-final3-e.json",
+            "sha256": "b8048e4d0539236b8bfb2c3fd783b6a98f1f73ed2cb832a94db4c7eac257b7db",
+            "size": 4314,
+            "mtime_utc": "2026-10-10T11:50:26.560102+00:00"
+          },
+          "turns": [
+            149,
+            150,
+            151,
+            152
+          ],
+          "pids": [
+            39708,
+            28472
+          ],
+          "journal_files": 0,
+          "limits": [
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical",
+            "Reload checks exact nine PATHS; initialization and command sequence differ across a load."
+          ]
+        },
+        "compare-reload-repeat-final3": {
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-reload-repeat-final3.json",
+            "sha256": "fff8dbe21260efbde2a71ef6c6d4bffdd2aea9a37aadf7fa9cd35d858e76061f",
+            "size": 8881,
+            "mtime_utc": "2026-10-10T11:50:27.139740+00:00"
+          },
+          "turns": [
+            149,
+            150,
+            151,
+            152
+          ],
+          "pids": [
+            9244,
+            28472
+          ],
+          "journal_files": 8,
+          "limits": [
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical"
+          ]
+        }
+      },
+      "runs": {
+        "r11-t128-h": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-h\\measurement.json",
+            "sha256": "45ba995a684c3d2e1c451239f07e5c0f9a7e477bb66424a17e782d26640a91e1",
+            "size": 451993,
+            "mtime_utc": "2026-10-10T11:23:41.084293+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "d7835274d2b11677ce9536abeb367c57456c1a30abdde14709dfa7c6bda02021",
+            "size": 8374,
+            "mtime_utc": "2026-10-10T11:13:06.466007+00:00"
+          },
+          "turns": [
+            128,
+            138
+          ],
+          "commands": 112,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 128,
+              "to_turn": 129,
+              "seconds": 18.135577799985185
+            },
+            {
+              "from_turn": 129,
+              "to_turn": 130,
+              "seconds": 54.76208590000169
+            },
+            {
+              "from_turn": 130,
+              "to_turn": 131,
+              "seconds": 102.17395020002732
+            },
+            {
+              "from_turn": 131,
+              "to_turn": 132,
+              "seconds": 46.09075309999753
+            },
+            {
+              "from_turn": 132,
+              "to_turn": 133,
+              "seconds": 57.21160169999348
+            },
+            {
+              "from_turn": 133,
+              "to_turn": 134,
+              "seconds": 65.73408540000673
+            },
+            {
+              "from_turn": 134,
+              "to_turn": 135,
+              "seconds": 60.613435600011144
+            },
+            {
+              "from_turn": 135,
+              "to_turn": 136,
+              "seconds": 54.48709629999939
+            },
+            {
+              "from_turn": 136,
+              "to_turn": 137,
+              "seconds": 64.95118189998902
+            },
+            {
+              "from_turn": 137,
+              "to_turn": 138,
+              "seconds": 58.657560200023
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 18.135577799985185,
+            "mean": 58.28173281000345,
+            "median": 57.93458095000824,
+            "max": 102.17395020002732,
+            "total": 582.8173281000345
+          },
+          "memory": [
+            {
+              "turn": 128,
+              "private_bytes": 207028224,
+              "private_MiB": 197.4375,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-h\\memory-t128.json",
+                "sha256": "84a23e402268f256a37b8afc5987ffe435150b431449e66ec4e321d434086458",
+                "size": 352571,
+                "mtime_utc": "2026-10-10T11:13:33.109561+00:00"
+              }
+            },
+            {
+              "turn": 138,
+              "private_bytes": 472952832,
+              "private_MiB": 451.04296875,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-h\\memory-t138.json",
+                "sha256": "4c071f4a3b88f1a8488debc84f177a77071bc0e04ef510182e0dd28a44fc3a81",
+                "size": 989238,
+                "mtime_utc": "2026-10-10T11:23:15.937416+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "5583ab8e1d33af441bc0368f669be74815aa31b22f866d1f0304ed279f62448d",
+            "size": 4293581,
+            "mtime_utc": "2026-10-10T11:23:39.259710+00:00"
+          }
+        },
+        "r11-t128-i": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-i\\measurement.json",
+            "sha256": "c095f828861f93e907f7a560bff703444189ec98f90e15599acdbf95baf7b26f",
+            "size": 451996,
+            "mtime_utc": "2026-10-10T11:34:56.020357+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t128-i\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "2eae89b7a9ce54408f4f4904fb436000f2daa1cb32167444419295280d90fe5d",
+            "size": 8374,
+            "mtime_utc": "2026-10-10T11:23:43.330298+00:00"
+          },
+          "turns": [
+            128,
+            138
+          ],
+          "commands": 112,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 128,
+              "to_turn": 129,
+              "seconds": 17.540275800041854
+            },
+            {
+              "from_turn": 129,
+              "to_turn": 130,
+              "seconds": 67.65509289997863
+            },
+            {
+              "from_turn": 130,
+              "to_turn": 131,
+              "seconds": 125.72212360001868
+            },
+            {
+              "from_turn": 131,
+              "to_turn": 132,
+              "seconds": 48.734452400007285
+            },
+            {
+              "from_turn": 132,
+              "to_turn": 133,
+              "seconds": 59.23632829997223
+            },
+            {
+              "from_turn": 133,
+              "to_turn": 134,
+              "seconds": 70.49811839999165
+            },
+            {
+              "from_turn": 134,
+              "to_turn": 135,
+              "seconds": 62.86430289997952
+            },
+            {
+              "from_turn": 135,
+              "to_turn": 136,
+              "seconds": 51.410002700053155
+            },
+            {
+              "from_turn": 136,
+              "to_turn": 137,
+              "seconds": 59.94397869997192
+            },
+            {
+              "from_turn": 137,
+              "to_turn": 138,
+              "seconds": 52.85054100002162
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 17.540275800041854,
+            "mean": 61.64552167000365,
+            "median": 59.590153499972075,
+            "max": 125.72212360001868,
+            "total": 616.4552167000365
+          },
+          "memory": [
+            {
+              "turn": 128,
+              "private_bytes": 207044608,
+              "private_MiB": 197.453125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-i\\memory-t128.json",
+                "sha256": "8dee9b1c879d9b0602086b8c0418c8f08481f46a2b232e3487998a75746888b1",
+                "size": 351719,
+                "mtime_utc": "2026-10-10T11:24:12.017433+00:00"
+              }
+            },
+            {
+              "turn": 138,
+              "private_bytes": 475635712,
+              "private_MiB": 453.6015625,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-i\\memory-t138.json",
+                "sha256": "f19d36ac23742e13e329300f8e2d4c26e225054500982ace375fe27bf93fc1f4",
+                "size": 991148,
+                "mtime_utc": "2026-10-10T11:34:28.517032+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t128-i\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "95c538bbee408612ebf1f9ed8298ee2696ca241f3bbd88480b5051de5a9b6dfe",
+            "size": 4293581,
+            "mtime_utc": "2026-10-10T11:34:54.111640+00:00"
+          }
+        },
+        "r11-t139-j": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-j\\measurement.json",
+            "sha256": "8e72b1e28989ffa3e49b54becb103ac66fd20c7c9275d077e3bdaeeeb1436696",
+            "size": 178871,
+            "mtime_utc": "2026-10-10T11:39:19.422751+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "5d85d123d08043ceca86cdd5fd9dcc64ccd383f2c39e3d1bad8afa01c05fea52",
+            "size": 8350,
+            "mtime_utc": "2026-10-10T11:34:59.380066+00:00"
+          },
+          "turns": [
+            139,
+            152
+          ],
+          "commands": 29,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 139,
+              "to_turn": 140,
+              "seconds": 23.023696799995378
+            },
+            {
+              "from_turn": 140,
+              "to_turn": 141,
+              "seconds": 8.77232059999369
+            },
+            {
+              "from_turn": 141,
+              "to_turn": 142,
+              "seconds": 9.869212699995842
+            },
+            {
+              "from_turn": 142,
+              "to_turn": 143,
+              "seconds": 14.422838500002399
+            },
+            {
+              "from_turn": 143,
+              "to_turn": 144,
+              "seconds": 32.95441229996504
+            },
+            {
+              "from_turn": 144,
+              "to_turn": 145,
+              "seconds": 23.332780800003093
+            },
+            {
+              "from_turn": 145,
+              "to_turn": 146,
+              "seconds": 17.932871700031683
+            },
+            {
+              "from_turn": 146,
+              "to_turn": 147,
+              "seconds": 13.456841000006534
+            },
+            {
+              "from_turn": 147,
+              "to_turn": 148,
+              "seconds": 12.880213500000536
+            },
+            {
+              "from_turn": 148,
+              "to_turn": 149,
+              "seconds": 9.990294299961533
+            },
+            {
+              "from_turn": 149,
+              "to_turn": 150,
+              "seconds": 16.25055070000235
+            },
+            {
+              "from_turn": 150,
+              "to_turn": 151,
+              "seconds": 10.154664300032891
+            },
+            {
+              "from_turn": 151,
+              "to_turn": 152,
+              "seconds": 17.015192199964076
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 8.77232059999369,
+            "mean": 16.663548219995572,
+            "median": 13.939839750004467,
+            "max": 32.95441229996504,
+            "total": 166.63548219995573
+          },
+          "memory": [
+            {
+              "turn": 139,
+              "private_bytes": 210182144,
+              "private_MiB": 200.4453125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-j\\memory-t139.json",
+                "sha256": "0ab31c6ea941e9c3d2988a17f64091d692d0d926c01fb5be570399a0081e65a0",
+                "size": 352218,
+                "mtime_utc": "2026-10-10T11:35:27.665142+00:00"
+              }
+            },
+            {
+              "turn": 149,
+              "private_bytes": 433623040,
+              "private_MiB": 413.53515625,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-j\\memory-t149.json",
+                "sha256": "e687ced2ac241889518e88687ffc41a0ae1a6abf4840fca72383f8db03a663d0",
+                "size": 703328,
+                "mtime_utc": "2026-10-10T11:38:14.312629+00:00"
+              }
+            },
+            {
+              "turn": 152,
+              "private_bytes": 418095104,
+              "private_MiB": 398.7265625,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-j\\memory-t152.json",
+                "sha256": "f656e5a30450df369c50dcd816fb77b31d9d491e05ffa0f459026a77e9a65d9f",
+                "size": 756872,
+                "mtime_utc": "2026-10-10T11:38:57.737726+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "75ea830b639536b0a2eba74ea73948d16bd996fb6fa02d021da6c6cc962c2475",
+            "size": 4477256,
+            "mtime_utc": "2026-10-10T11:39:17.820871+00:00"
+          }
+        },
+        "r11-t139-k": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-k\\measurement.json",
+            "sha256": "43f65ec237261016a969769481f6c58a5a99b59265216667902a0eb284655195",
+            "size": 178871,
+            "mtime_utc": "2026-10-10T11:43:38.578136+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t139-k\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "2ba56e7108f88fa6db8836086a4e0892164c8c4b118d720a12d5da635a1f98fb",
+            "size": 8350,
+            "mtime_utc": "2026-10-10T11:39:21.216583+00:00"
+          },
+          "turns": [
+            139,
+            152
+          ],
+          "commands": 29,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 139,
+              "to_turn": 140,
+              "seconds": 19.1890340000391
+            },
+            {
+              "from_turn": 140,
+              "to_turn": 141,
+              "seconds": 8.536570800002664
+            },
+            {
+              "from_turn": 141,
+              "to_turn": 142,
+              "seconds": 9.26183969998965
+            },
+            {
+              "from_turn": 142,
+              "to_turn": 143,
+              "seconds": 12.166625200014096
+            },
+            {
+              "from_turn": 143,
+              "to_turn": 144,
+              "seconds": 28.01380849996349
+            },
+            {
+              "from_turn": 144,
+              "to_turn": 145,
+              "seconds": 22.13273210002808
+            },
+            {
+              "from_turn": 145,
+              "to_turn": 146,
+              "seconds": 18.883848499972373
+            },
+            {
+              "from_turn": 146,
+              "to_turn": 147,
+              "seconds": 15.135112899995875
+            },
+            {
+              "from_turn": 147,
+              "to_turn": 148,
+              "seconds": 14.563174900016747
+            },
+            {
+              "from_turn": 148,
+              "to_turn": 149,
+              "seconds": 11.248380800010636
+            },
+            {
+              "from_turn": 149,
+              "to_turn": 150,
+              "seconds": 19.55632620002143
+            },
+            {
+              "from_turn": 150,
+              "to_turn": 151,
+              "seconds": 12.023245499993209
+            },
+            {
+              "from_turn": 151,
+              "to_turn": 152,
+              "seconds": 18.315869399986695
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 8.536570800002664,
+            "mean": 15.913112740003271,
+            "median": 14.849143900006311,
+            "max": 28.01380849996349,
+            "total": 159.1311274000327
+          },
+          "memory": [
+            {
+              "turn": 139,
+              "private_bytes": 210194432,
+              "private_MiB": 200.45703125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-k\\memory-t139.json",
+                "sha256": "4861d9b6a1a0480c4208e74dcdf3793079b40ad9cf30b0824051ac7b90a48b4f",
+                "size": 352892,
+                "mtime_utc": "2026-10-10T11:39:46.256620+00:00"
+              }
+            },
+            {
+              "turn": 149,
+              "private_bytes": 433635328,
+              "private_MiB": 413.546875,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-k\\memory-t149.json",
+                "sha256": "8d7ccb9651ed7588b04fe333107c096a6c569676394d6b62c151da4cb6779402",
+                "size": 704325,
+                "mtime_utc": "2026-10-10T11:42:25.409508+00:00"
+              }
+            },
+            {
+              "turn": 152,
+              "private_bytes": 418107392,
+              "private_MiB": 398.73828125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-k\\memory-t152.json",
+                "sha256": "96fc8d49bb66785a32c472eb6d4c3b3ffc71800354c115e4269ffc7a8c6609a9",
+                "size": 757870,
+                "mtime_utc": "2026-10-10T11:43:15.304761+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t139-k\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "85c02c995861441c33f78846eb1ef6e7294969c9e908fdd92d75302188e9d2ea",
+            "size": 4477256,
+            "mtime_utc": "2026-10-10T11:43:36.916884+00:00"
+          }
+        },
+        "r11-t149-seed-c": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t149-seed-c\\measurement.json",
+            "sha256": "faf6a82792a09cac197d24d245e258a2d51f2dbee1e8e444a35d6c5123822d10",
+            "size": 146352,
+            "mtime_utc": "2026-10-10T11:47:10.240487+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "83ec6a27de07ccca985293b6270908c78b9197a46b1e591bfbeea24c858559ef",
+            "size": 8410,
+            "mtime_utc": "2026-10-10T11:43:42.027426+00:00"
+          },
+          "turns": [
+            139,
+            149
+          ],
+          "commands": 24,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 139,
+              "to_turn": 140,
+              "seconds": 20.472556099994108
+            },
+            {
+              "from_turn": 140,
+              "to_turn": 141,
+              "seconds": 9.192096800019499
+            },
+            {
+              "from_turn": 141,
+              "to_turn": 142,
+              "seconds": 10.106477900000755
+            },
+            {
+              "from_turn": 142,
+              "to_turn": 143,
+              "seconds": 13.051081900019199
+            },
+            {
+              "from_turn": 143,
+              "to_turn": 144,
+              "seconds": 28.229581899999175
+            },
+            {
+              "from_turn": 144,
+              "to_turn": 145,
+              "seconds": 20.75921940000262
+            },
+            {
+              "from_turn": 145,
+              "to_turn": 146,
+              "seconds": 17.584465999971144
+            },
+            {
+              "from_turn": 146,
+              "to_turn": 147,
+              "seconds": 14.283354800019879
+            },
+            {
+              "from_turn": 147,
+              "to_turn": 148,
+              "seconds": 13.532631199981552
+            },
+            {
+              "from_turn": 148,
+              "to_turn": 149,
+              "seconds": 10.327749499992933
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 9.192096800019499,
+            "mean": 15.753921550000086,
+            "median": 13.907993000000715,
+            "max": 28.229581899999175,
+            "total": 157.53921550000086
+          },
+          "memory": [
+            {
+              "turn": 139,
+              "private_bytes": 209149952,
+              "private_MiB": 199.4609375,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\memory-t139.json",
+                "sha256": "43dfcc33fe7e2060919d3e084dbcf10998f29f38323a2ddc4d15df97712310c3",
+                "size": 351493,
+                "mtime_utc": "2026-10-10T11:44:10.064444+00:00"
+              }
+            },
+            {
+              "turn": 149,
+              "private_bytes": 431132672,
+              "private_MiB": 411.16015625,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\memory-t149.json",
+                "sha256": "1494abbc1323fba2e80ae2f97000a8b72d173700c5fded86de761d973ea1b0f7",
+                "size": 720985,
+                "mtime_utc": "2026-10-10T11:46:47.613115+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "985d9326f2e4fa3fbb78fd70f275bb53b4cc34a027ac5c62a19ac39ac964de1b",
+            "size": 4437304,
+            "mtime_utc": "2026-10-10T11:47:08.671009+00:00"
+          }
+        },
+        "r11-t149-reload-d": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t149-reload-d\\measurement.json",
+            "sha256": "e34a69a2107dbc9657482caff733fb8650bbd93c4218f791d0ab447af7fdb455",
+            "size": 40016,
+            "mtime_utc": "2026-10-10T11:48:45.690411+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-reload-d\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "cbb6cf76c219bbfdfaecf429c91d3d29dd2a13361f0b0aececb5976124af6d2d",
+            "size": 8440,
+            "mtime_utc": "2026-10-10T11:47:12.171609+00:00"
+          },
+          "turns": [
+            149,
+            152
+          ],
+          "commands": 5,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 149,
+              "to_turn": 150,
+              "seconds": 16.237300899985712
+            },
+            {
+              "from_turn": 150,
+              "to_turn": 151,
+              "seconds": 9.976624300004914
+            },
+            {
+              "from_turn": 151,
+              "to_turn": 152,
+              "seconds": 17.427538999996614
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 9.976624300004914,
+            "mean": 14.54715473332908,
+            "median": 16.237300899985712,
+            "max": 17.427538999996614,
+            "total": 43.64146419998724
+          },
+          "memory": [
+            {
+              "turn": 149,
+              "private_bytes": 351129600,
+              "private_MiB": 334.86328125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-reload-d\\memory-t149.json",
+                "sha256": "0982de55f89f2242af3701bc92613588318af89bfa7742203d6980c4dd4c5fbd",
+                "size": 401803,
+                "mtime_utc": "2026-10-10T11:47:40.040202+00:00"
+              }
+            },
+            {
+              "turn": 152,
+              "private_bytes": 408207360,
+              "private_MiB": 389.296875,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-reload-d\\memory-t152.json",
+                "sha256": "90dfe58a9e94e5dfd2fd7b083f8b1325e26ecf6d20c63d04237e27c0639023c1",
+                "size": 493391,
+                "mtime_utc": "2026-10-10T11:48:23.681561+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-reload-d\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "c815882aa0551cd3ff0420cdb3b7b62a511658948d23b6084b0b9e2901c0b420",
+            "size": 4477263,
+            "mtime_utc": "2026-10-10T11:48:44.101842+00:00"
+          }
+        },
+        "r11-t149-reload-e": {
+          "status": "PASS",
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t149-reload-e\\measurement.json",
+            "sha256": "62a74e5429b40ef9c9ab570820de89d3846aa3936eb396b802abfa5676394fba",
+            "size": 40017,
+            "mtime_utc": "2026-10-10T11:50:25.761571+00:00"
+          },
+          "manifest": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-reload-e\\sessions\\episode-interactive-1\\manifest.json",
+            "sha256": "01d58b72d71f0fb7f622ecc1ec904659b028ec4317075c222d9efd58053863b0",
+            "size": 8440,
+            "mtime_utc": "2026-10-10T11:48:48.287701+00:00"
+          },
+          "turns": [
+            149,
+            152
+          ],
+          "commands": 5,
+          "loaded_world_estimate": 132,
+          "seconds_per_turn": [
+            {
+              "from_turn": 149,
+              "to_turn": 150,
+              "seconds": 16.745774500013795
+            },
+            {
+              "from_turn": 150,
+              "to_turn": 151,
+              "seconds": 10.450584599981084
+            },
+            {
+              "from_turn": 151,
+              "to_turn": 152,
+              "seconds": 18.519417400006205
+            }
+          ],
+          "first_ten_seconds": {
+            "min": 10.450584599981084,
+            "mean": 15.238592166667027,
+            "median": 16.745774500013795,
+            "max": 18.519417400006205,
+            "total": 45.715776500001084
+          },
+          "memory": [
+            {
+              "turn": 149,
+              "private_bytes": 351162368,
+              "private_MiB": 334.89453125,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-reload-e\\memory-t149.json",
+                "sha256": "4197157a50ffff220b7917dedbaa47c2c4ed9c0696cf4b20e6a31969dbcdf461",
+                "size": 401764,
+                "mtime_utc": "2026-10-10T11:49:16.284705+00:00"
+              }
+            },
+            {
+              "turn": 152,
+              "private_bytes": 408227840,
+              "private_MiB": 389.31640625,
+              "status": "PASS",
+              "artifact": {
+                "path": "D:\\civ5-r11\\runs\\r11-t149-reload-e\\memory-t152.json",
+                "sha256": "ac5a31b051a624e6782ca41add78ceeff29af5eff03a4a5526752481de7fd022",
+                "size": 493528,
+                "mtime_utc": "2026-10-10T11:50:02.005547+00:00"
+              }
+            }
+          ],
+          "save": {
+            "path": "D:\\civ5-r11\\runs\\r11-t149-reload-e\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+            "sha256": "54d51863f54a787f851f22be32c38bb4456b12dbccc18d3c395e9459709e8bf3",
+            "size": 4477263,
+            "mtime_utc": "2026-10-10T11:50:23.981567+00:00"
+          }
+        }
+      },
+      "t149_save": {
+        "artifact": {
+          "path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\sessions\\episode-interactive-1\\checkpoint.c5rt",
+          "sha256": "985d9326f2e4fa3fbb78fd70f275bb53b4cc34a027ac5c62a19ac39ac964de1b",
+          "size": 4437304,
+          "mtime_utc": "2026-10-10T11:47:08.671009+00:00"
+        },
+        "version": 2,
+        "numbers": [
+          149,
+          0,
+          15394,
+          74780577,
+          4435987
+        ],
+        "fields": {
+          "checkpoint": "final",
+          "commands_path": "D:\\civ5-r11\\runs\\r11-t149-seed-c\\sessions\\episode-interactive-1\\commands.jsonl",
+          "commands_sha256": "180c3a2077dcbdc28271f0dd2d39112dab7a99ecb1f753e01ac78b869859d638",
+          "db_sha256": "3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6",
+          "diagnostic_history": "host-events-v2",
+          "dll_sha256": "7b2ebfc050c6e7f6d4f5b0e21e919faab4abea6053a78e9401cd621ec6067b4a",
+          "fixture_sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+          "host_sha256": "1a94c91609f4f689d281aade8ad37a5dd92ab4d556e806196fbb8ba2ba33d6cc",
+          "mods": "modded.db-sha256=3e643873f3b66e69a270de3dea673ffbc67bba7271effd7b151d1615f78728b6;gameplay-lua=unsupported;activated-registry-sha256=681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577",
+          "native_state": "vp-r10-v2",
+          "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "rules": "VP-5.4.6-43;dll-sha256=7b2ebfc050c6e7f6d4f5b0e21e919faab4abea6053a78e9401cd621ec6067b4a",
+          "runtime_sha256": "5af0444badb6009c6637bcd134cb981f1700d0e6552d3c107ba2fae285636258",
+          "runtime_version": "civ5-x64-save-v1",
+          "text_sha256": "8a6fbbae489f37ff76fdc7e22102ecfb6754493d50392287f64d30d8ee7c1cd6"
+        }
+      },
+      "timing_scope": "Wall time between first audited snapshots at successive turns, including B1 decisions, command/observation audits, journal hashing and memory sampling. Summary2/persistent1/perf0/raw interval10. Native turn log resets at diplomacy, so it is only a tail, not a full engine-turn timing.",
+      "memory_scope": "Idle native host PrivateUsage from host/client_memmap.py: gamecore plus host, Lua, database and diagnostic allocations. Not isolated DLL heap, original client memory or predicted client savings.",
+      "prior_profile_checks": {
+        "t139_repeat": "host/work/r11/compare-t139.json",
+        "v2_reload": "host/work/r11/compare-reload-a.json",
+        "note": "Earlier candidate checks are retained as historical controls; final acceptance uses the final3 profile and comparisons above.",
+        "before_ownership": {
+          "profile": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\final2-bin\\owner-profile.json",
+            "sha256": "1efca1c0362d47a62db704d428eb068ca9349a9ffad0f20b7704cd75ecd2da1b",
+            "size": 3613,
+            "mtime_utc": "2026-10-10T11:13:03.764659+00:00"
+          },
+          "t128_repeat": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-t128-final.json",
+            "sha256": "26d33e8437692736dcf60fdd84de8d00a3cea734c215151199c63cf03a41da87",
+            "size": 32891,
+            "mtime_utc": "2026-10-10T10:26:57.384960+00:00"
+          },
+          "t139_repeat": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-t139-final.json",
+            "sha256": "269d040e342f8ffb4fc3fbaafef8323e8dd8c0882eac0f826026532f59c8baea",
+            "size": 39525,
+            "mtime_utc": "2026-10-10T10:34:55.412497+00:00"
+          },
+          "reload_repeat": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\compare-reload-repeat-final.json",
+            "sha256": "beb742ac23c8ae501dec35fbd755d8068ee2f42b2daf759f2262e2e186bcc885",
+            "size": 8882,
+            "mtime_utc": "2026-10-10T10:41:21.092949+00:00"
+          },
+          "sweep": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\load-sweep-final.json",
+            "sha256": "68d79902ab6ade566e9029ab6c3e590f76924b0b51c2ec902f88f0bc447e83b6",
+            "size": 95800,
+            "mtime_utc": "2026-10-10T10:55:10.641406+00:00"
+          }
+        }
+      }
+    },
+    "3": {
+      "status": "PASS",
+      "category": 1,
+      "legacy_dependency_category": 2,
+      "request": "R-CL1-02",
+      "before": {
+        "run": "stand/runs/r11-t42-before",
+        "worker": 1541,
+        "before": [
+          65,
+          33,
+          120
+        ],
+        "after": [
+          64,
+          33,
+          60
+        ],
+        "refusal": "explicit end_turn was cancelled by the engine",
+        "native_sendTurnUnready": 1
+      },
+      "after": {
+        "native": "stand/runs/r11-t42-mission",
+        "guarded": "stand/runs/r11-t42-guarded-2",
+        "turn": 43,
+        "unchanged_refusals": [
+          "unit missing or command not applicable",
+          "end_turn requires continue_mission for unit 1541: saved MOVE_TO can execute and return control"
+        ]
+      },
+      "failed_control": {
+        "path": "stand/runs/r11-t42-guarded",
+        "reason": "New R11 checker confused private diagnostic [] with player-side null; corrected to require the existing [] schema. Runtime contained its own host after the guard failure; retained as FAIL."
+      },
+      "checks": [
+        "Final x64 native guarded six-command control PASS; expected skip/end_turn refusals preserve state; explicit MOVE_TO reaches T43.",
+        "Six Rust unit tests and all 100 protocol tests PASS; selected Python checks: 75 PASS, 1 NOT RUN, 1 historical expected failure."
+      ],
+      "limits": [
+        "Native arrival measured on T42; exhaustion/cancellation only synthetic",
+        "No general implementation of arbitrary mission types"
+      ],
+      "input_copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\inputs\\t42.Civ5Save",
+        "sha256": "1d33803576936e363dc3ea2118cce03c2570bb7ce474ec6806c6306de8ec8ab5",
+        "size": 723986,
+        "mtime_utc": "2026-10-09T23:47:19.902335+00:00"
+      },
+      "input_scope": "CL1 T42 fallback: ten majors and three city-states, not the owner twenty-major game; copied input only.",
+      "final_control": {
+        "status": "PASS",
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-final3\\checks.json",
+          "sha256": "76308548b9d4a6123b2d152229c85f19d355c592689fe8a1599b2537666e21ef",
+          "size": 2867,
+          "mtime_utc": "2026-10-10T12:06:58.949318+00:00"
+        },
+        "turn": 43,
+        "steps": 6
+      },
+      "other_saved_orders": [
+        {
+          "run": "stand/runs/r11-t139-before",
+          "unit": 1002,
+          "type": "UNIT_WARRIOR",
+          "xy": [
+            68,
+            32
+          ],
+          "moves": 120,
+          "activity": 2,
+          "mission": [],
+          "refusal": "unit missing or command not applicable",
+          "cause": "Old B1 inferred readiness from movement alone and tried to move a sleeping unit. Final native needs_order=false preserves its saved sleep."
+        },
+        {
+          "run": "stand/runs/r11-t128-h",
+          "unit": 1628,
+          "xy": [
+            68,
+            35
+          ],
+          "mission": {
+            "type": 33,
+            "data1": 0,
+            "data2": -1,
+            "flags": 0,
+            "push_turn": 127
+          },
+          "before": "Through T131 the saved BUILD_ROAD remains queued and needs_order=false.",
+          "after": "At T132 visible route -1 -> 0, queue becomes empty and needs_order=true; B1 issued no earlier replacement."
+        }
+      ]
+    },
+    "4": {
+      "status": "MEASURED_WITH_NAMED_GAPS",
+      "inventory": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\evidence\\r11-blockers.json",
+        "sha256": "3a00b91f2376cc673e33d3956287d59705864e14b4f3bd6a1a288e1fcb220c2f",
+        "size": 156330,
+        "mtime_utc": "2026-10-10T12:07:13.452722+00:00"
+      },
+      "coverage": {
+        "events": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "diplomacy": {
+          "status": "OBSERVED",
+          "boundaries": 14,
+          "intro_greeting_closes": 1
+        },
+        "congress": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "promotions": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "policies": {
+          "status": "OBSERVED",
+          "boundaries": 1
+        },
+        "production": {
+          "status": "OBSERVED",
+          "boundaries": 8
+        },
+        "research": {
+          "status": "OBSERVED",
+          "boundaries": 2
+        },
+        "unit_orders": {
+          "status": "OBSERVED",
+          "boundaries": 93
+        }
+      },
+      "refusals": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\evidence\\r11-refusals.json",
+        "sha256": "be16278b7c6df34296abe47aa16b708543ddd7b3e0f34100c1cd5886e88ce9ab",
+        "size": 44266,
+        "mtime_utc": "2026-10-10T12:07:51.028011+00:00"
+      },
+      "refusal_runs": 18,
+      "unsupported_findings": [
+        "R11-04",
+        "R11-09"
+      ]
+    },
+    "5": {
+      "status": "PASS",
+      "documents": {
+        "host/REPORT.md": {
+          "path": "host\\REPORT.md",
+          "sha256": "cff20d4080e3f58ee4acb1e728c799bbbaf0c5b66fc3f715e0eceaa17cca99f8",
+          "size": 265202,
+          "mtime_utc": "2026-10-10T12:25:59.320311+00:00"
+        },
+        "HANDOFF.md": {
+          "path": "HANDOFF.md",
+          "sha256": "7b87e708af462c7223d34894ef86466f212edba2aa11ca55d5b8dd4d39aa4ea4",
+          "size": 64761,
+          "mtime_utc": "2026-10-10T12:25:59.321362+00:00"
+        },
+        "host/CONTRACT.md": {
+          "path": "host\\CONTRACT.md",
+          "sha256": "6a76e6103fbc943bc96d8ef47cea6bfc6b8210baed3a9edc70472314c2e9dac9",
+          "size": 88581,
+          "mtime_utc": "2026-10-10T11:35:30.241570+00:00"
+        },
+        "stand/play/README.md": {
+          "path": "stand\\play\\README.md",
+          "sha256": "e51b35723a1b3707889298ad25a0ab96ed5da2f1d2aebdd2d10fe48f58c3db57",
+          "size": 13745,
+          "mtime_utc": "2026-10-10T10:28:11.213265+00:00"
+        }
+      },
+      "owner_status": "C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R11/impl-status.md",
+      "note": "The owner status is written after this final documentation commit so it can contain every actual root and VP commit."
+    }
+  },
+  "tests": {
+    "load_verdict": "PASS; missing stage, nonzero exit and unsupported journal cannot pass",
+    "patch_order": "PASS: unchanged original 15 x64 prefix plus 2 R11 defect patches; 17 x64 / 11 x86 source apply checks, no x86 execution",
+    "python": {
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\python-final.log",
+        "sha256": "f4e4998836e4525cdabd8da7d1dc855ca483110d65091713e11fe6eb4cfc2f3f",
+        "size": 11627,
+        "mtime_utc": "2026-10-10T10:20:59.348942+00:00"
+      },
+      "passed": 75,
+      "not_run": 1,
+      "expected_failure": 1,
+      "not_run_reason": "R6 Sonnet80 native opt-in was not executed in this Python invocation",
+      "expected_failure_reason": "Historical R-B4-05 M1 recipe turn44 outside20..40"
+    },
+    "rust": {
+      "unit_tests": 6,
+      "protocol_tests": 100,
+      "protocol_suites": 13,
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\rust-protocol-final-2\\results.json",
+        "sha256": "77e6fc208d0feec5568a0712cc7e9664a4a0322cf88b039278f20a07fcf079cb",
+        "size": 1385,
+        "mtime_utc": "2026-10-10T09:37:53.071065+00:00"
+      }
+    },
+    "historical": {
+      "status": "PASS_SEMANTIC_PAYLOAD",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\historical-final3\\results.json",
+        "sha256": "0bd9ba0aa15269da599fa5c611a48660a34d5afa81422819b2605fb138f422e1",
+        "size": 17535,
+        "mtime_utc": "2026-10-10T12:20:35.598295+00:00"
+      },
+      "native_processes": 18,
+      "limit": "Original action/pin payloads unchanged. Exact old binary pin identity differs by design and is recorded, not called PASS."
+    },
+    "world_rule": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\world-restore-check.json",
+      "sha256": "c7e4c28a40b2ecce85c20558c37f1162c2d1672b352c66239db64bd0e35a4944",
+      "size": 1955,
+      "mtime_utc": "2026-10-10T10:20:25.560399+00:00"
+    },
+    "world_pre_defect_paths": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\world-prefix-comparison.json",
+      "sha256": "a5d1402806f38933b543ab5e5826e2487f3166f4108590cc4003cd9d740272ab",
+      "size": 771,
+      "mtime_utc": "2026-10-10T10:31:27.854708+00:00"
+    },
+    "ownership": {
+      "ownership-t128-state-control": {
+        "status": "PASS",
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t128-state-control.json",
+          "sha256": "b9c7e3c0d3a83c3408bbf3fbdc1a1325e7398ceb96def597f567a2aa4c3305b4",
+          "size": 14305,
+          "mtime_utc": "2026-10-10T11:34:48.882983+00:00"
+        },
+        "turns": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138
+        ],
+        "gameplay_journals": 12,
+        "call_trace": {
+          "byte_equal": false,
+          "added_library_calls": {
+            "engine.ReleaseGameCoreLock": 32763
+          },
+          "removed_library_calls": {},
+          "nonsummary_ordered_sha256": "0d8efddfa567e50d67bfcb06c92902587a1405c9a4cf16fa141c14127f3461d9",
+          "artifacts": [
+            {
+              "path": "D:\\civ5-r11\\runs\\r11-t128-f\\sessions\\episode-interactive-1\\calls.jsonl",
+              "sha256": "6cf1ab246043944b8cc56bcdc6c2a13e28856ee868aa259ed3732e3ab30a6566",
+              "size": 117748998,
+              "mtime_utc": "2026-10-10T10:17:45.559119+00:00"
+            },
+            {
+              "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\calls.jsonl",
+              "sha256": "75c4f25bef0a19a441f23d352e5a09a1cda80bd00f4f9651d4ca061fd16f9d13",
+              "size": 117772571,
+              "mtime_utc": "2026-10-10T11:23:39.484860+00:00"
+            }
+          ],
+          "source": "CvDllGame.cpp:29 destructor calls ReleaseGameCoreLock; temporary wrapper destruction now executes."
+        },
+        "limits": [
+          "Across builds calls.jsonl is explicitly different: added destructor releases alter summary counts, grouping and ordered hashes.",
+          "The summary stream does not expose a recoverable full library-call sequence; matching aggregate counts is not a proof of that order.",
+          "Same-build two-process acceptance still requires byte-identical complete native journals and every turn prefix.",
+          "protocol.jsonl contains process PIDs and is not claimed byte-identical."
+        ]
+      },
+      "ownership-t139-state-control": {
+        "status": "PASS",
+        "artifact": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t139-state-control.json",
+          "sha256": "25fa52efb4abba4ee36df7df1e9da6f9acf845844e8e2985555f0d4c805324c4",
+          "size": 17360,
+          "mtime_utc": "2026-10-10T11:43:56.598445+00:00"
+        },
+        "turns": [
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "gameplay_journals": 13,
+        "call_trace": {
+          "byte_equal": false,
+          "added_library_calls": {
+            "engine.ReleaseGameCoreLock": 10758
+          },
+          "removed_library_calls": {},
+          "nonsummary_ordered_sha256": "60ecdd3ee26cb154e509a86d30bd2baa9147318910099eeb9d949dba4875368f",
+          "artifacts": [
+            {
+              "path": "D:\\civ5-r11\\runs\\r11-t139-h\\sessions\\episode-interactive-1\\calls.jsonl",
+              "sha256": "d69b05e17cef7fe37cc814066c3e0008b41b015da607acd0fed0f73e86c0fa80",
+              "size": 121049533,
+              "mtime_utc": "2026-10-10T10:30:55.433095+00:00"
+            },
+            {
+              "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\calls.jsonl",
+              "sha256": "76194d09e1ff0e7d7b3b090c04f71a6f6361a1560efb0b760432ae39f57265e8",
+              "size": 121058495,
+              "mtime_utc": "2026-10-10T11:39:17.962425+00:00"
+            }
+          ],
+          "source": "CvDllGame.cpp:29 destructor calls ReleaseGameCoreLock; temporary wrapper destruction now executes."
+        },
+        "limits": [
+          "Across builds calls.jsonl is explicitly different: added destructor releases alter summary counts, grouping and ordered hashes.",
+          "The summary stream does not expose a recoverable full library-call sequence; matching aggregate counts is not a proof of that order.",
+          "Same-build two-process acceptance still requires byte-identical complete native journals and every turn prefix.",
+          "protocol.jsonl contains process PIDs and is not claimed byte-identical."
+        ]
+      }
+    },
+    "strict_cross_build_journals": {
+      "status": "FAIL_RETAINED_EXPECTED_CODE_CHANGE",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t128-commit-control.json",
+        "sha256": "ad5601ee4cfc8fb96f2f413f321dccd7daffc6b09aa042751553f33fc7c0b718",
+        "size": 167,
+        "mtime_utc": "2026-10-10T11:33:07.769421+00:00"
+      },
+      "reason": "Destroy adds ReleaseGameCoreLock; no same-build equality requirement was changed.",
+      "queue_tail": {
+        "path": "host\\work\\r11\\ownership-t128-comparison.json",
+        "sha256": "ad5601ee4cfc8fb96f2f413f321dccd7daffc6b09aa042751553f33fc7c0b718",
+        "size": 167,
+        "mtime_utc": "2026-10-10T12:22:11.947391+00:00"
+      }
+    },
+    "sparse_full": {
+      "status": "PASS",
+      "artifact": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\sparse-full-final3.json",
+        "sha256": "14c8d825f52d0593eab0a53db5ba2bf8604357293cfa60152fd35f96c9e52d78",
+        "size": 5578,
+        "mtime_utc": "2026-10-10T12:22:27.320702+00:00"
+      },
+      "scope": [
+        "One native turn including its mandatory pending diplomacy boundary; not a full thirteen-turn full-hash run."
+      ]
+    },
+    "ownership_comparator": {
+      "path": "host\\work\\r11\\check_ownership.py",
+      "sha256": "2a4cb3219cbe400e92143602fb0666ce03530280479535da2ad207cf126f8daa",
+      "size": 3011,
+      "mtime_utc": "2026-10-10T11:43:46.716065+00:00"
+    },
+    "final_audit": {
+      "path": "host\\work\\r11\\final-audit.json",
+      "sha256": "9d323db1669c7694a023f71e3f86eb012cfbe1984c655e1f7b1ff676ff3f0c12",
+      "size": 1592,
+      "mtime_utc": "2026-10-10T12:26:00.104563+00:00"
+    }
+  },
+  "constraints": {
+    "downloads": [],
+    "game_launches": 0,
+    "x86_engine_processes": 0,
+    "deletions": {
+      "retained_runs_inputs_sources": "none",
+      "unit_test_temporary_cleanup": "Existing unit suites create and clean TemporaryDirectory fixtures. No claim of zero temporary-file deletion."
+    },
+    "push": false,
+    "merge": false,
+    "reference_bundle": "untouched",
+    "source_inputs": "copies with SHA256; main .env not read",
+    "vp_tree": "host/work/r11/vp-x64 (independent local clone on codex/R11)",
+    "cleanup": "host/work/r11/cleanup.json",
+    "native_child_terminations": [
+      {
+        "run": "stand/runs/r11-t42-guarded",
+        "cause": "Pre-existing Rust containment killed its own child after the new checker used null instead of the native empty [] mission schema.",
+        "status": "CONSTRAINT_DEVIATION_RETAINED"
+      }
+    ],
+    "owner_error_cleanup": {
+      "status": "PASS",
+      "run": "stand/runs/r11-native-eof",
+      "runtime_error": "observed own unit is missing",
+      "native_exit_code": 2,
+      "native_reason": "EOF before close",
+      "behavior": "Guard remains FAIL; close pipe and wait for native exit, no terminate call."
+    },
+    "input_integrity": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\input-integrity-final.json",
+      "sha256": "4ee659bf09edec3815ec4f5a479933c58e1b1b9f1277054dfd5e7cc8c760b7d1",
+      "size": 16915,
+      "mtime_utc": "2026-10-10T10:29:43.080979+00:00"
+    },
+    "final_audit": "host/work/r11/final-audit.json",
+    "cleanup_manifest": {
+      "path": "host\\work\\r11\\cleanup.json",
+      "sha256": "a45b62cf91b7f770398a7b1a77ca4d7e3223b123f9e419eaf6747b1bf27f2ba4",
+      "size": 11657,
+      "mtime_utc": "2026-10-10T12:26:00.050187+00:00"
+    }
+  },
+  "limits": [
+    "Named R11-04/R11-09 alternative human diplomacy choices remain unsupported.",
+    "This is native execution and repeatability of the measured owner game, not original-client conformance, arbitrary-human-play completeness or full-state byte equality.",
+    "Events, Congress and promotions were not reached as mandatory human choices in these ten-turn windows.",
+    "The initial T42 failed probe terminated its own native child through inherited containment; retained constraint deviation. Later owner-game failures use EOF and no kill.",
+    "T42 fallback is a different 10-major/3-city-state game; memory and game state are not subtracted from the 20-major owner session.",
+    "Native MOVE_TO exhaustion/cancellation, other consolation yield kinds and pre-versioning WorldInfo reader remain unqualified."
+  ],
+  "findings": [
+    {
+      "id": "R11-01",
+      "category": 1,
+      "status": "FIXED",
+      "call": "engine.GameplayGoldenAgeStarted",
+      "before": "stand/runs/r11-t139-a",
+      "after": "stand/runs/r11-t139-b",
+      "cause": "Unimplemented native notification exited 78 during the first AI turn.",
+      "measurement": "T139 player 2 entered a 15-turn golden age; callback now persists every alive player native golden-age counter and turn-active bit.",
+      "limits": [],
+      "end_native": {
+        "run": "stand/runs/r11-t128-h",
+        "turns": [
+          130,
+          132,
+          134,
+          134
+        ],
+        "journal": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\golden_age.jsonl",
+          "sha256": "efbc5255704827467f0417ac07b5d346786f67eb8ed18129787d9f6481edbea8",
+          "size": 7340,
+          "mtime_utc": "2026-10-10T11:20:10.135788+00:00"
+        }
+      }
+    },
+    {
+      "id": "R11-02",
+      "category": 1,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-b",
+      "after": "stand/runs/r11-t139-c",
+      "call": "engine.GameplayDiplomacyAILeaderMessage",
+      "state": 12,
+      "speaker": 7,
+      "animation": 30,
+      "data": -1,
+      "cause": "BLANK_DISCUSSION about shared friendship had no boundary response and exited 78.",
+      "legal_options": [
+        {
+          "id": 0,
+          "text_key": "TXT_KEY_BACK_BUTTON"
+        }
+      ],
+      "measurement": "Native T139 dialog received explicit Back, both friendship bits stayed 0, enclosing turn completed to T140 with every Rust guard active.",
+      "source": "(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua:783 OnBack -> UI.RequestLeaveLeader; XML BackButton TXT_KEY_BACK_BUTTON",
+      "tests": [
+        "6 Python boundary/client tests PASS",
+        "3 Rust observation/pending controls PASS",
+        "Native guarded T139->T140 PASS"
+      ]
+    },
+    {
+      "id": "R11-03",
+      "category": 1,
+      "status": "FIXED_FOR_EXPLICIT_REFUSAL",
+      "before": "stand/runs/r11-t139-c",
+      "after": "stand/runs/r11-t139-d",
+      "call": "ui.SetScratchDeal",
+      "cause": "Human trade offer required native scratch storage and a real explicit response.",
+      "observed_offers": [
+        {
+          "turn": 142,
+          "from": 8,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 3,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 9,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 9
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            }
+          ]
+        },
+        {
+          "turn": 144,
+          "from": 2,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            }
+          ]
+        },
+        {
+          "turn": 145,
+          "from": 7,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 2,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            }
+          ]
+        }
+      ],
+      "measurement": "All recorded offers were explicitly refused through the guarded pending-turn boundary; T142->T143 and later turns completed. Friendship bits remained unchanged."
+    },
+    {
+      "id": "R11-04",
+      "category": 1,
+      "status": "UNSUPPORTED",
+      "consumer": "human choosing Accept or editing an AI trade offer",
+      "observed_offers": [
+        {
+          "turn": 142,
+          "from": 8,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 8
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 3,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 3
+            }
+          ]
+        },
+        {
+          "turn": 143,
+          "from": 9,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 9
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            }
+          ]
+        },
+        {
+          "turn": 144,
+          "from": 2,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 1,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 2
+            }
+          ]
+        },
+        {
+          "turn": 145,
+          "from": 7,
+          "to": 0,
+          "state": 4,
+          "items": [
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            },
+            {
+              "type": 5,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 0,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 0
+            },
+            {
+              "type": 1,
+              "duration": 70,
+              "final_turn": -1,
+              "data1": 2,
+              "data2": 0,
+              "data3": 0,
+              "flag": false,
+              "from": 7
+            }
+          ]
+        }
+      ],
+      "legal_original_options": [
+        "Accept / propose current native deal",
+        "Refuse",
+        "Edit offer / seek an agreeable deal"
+      ],
+      "supported_options": [
+        "Refuse (button 0)"
+      ],
+      "limit": "No accept or counteroffer command; dialog declares the limitation. No game engine refusal is invented for unimplemented client commands."
+    },
+    {
+      "id": "R11-05",
+      "category": 1,
+      "dependency_category": 2,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-d",
+      "after": "stand/runs/r11-t139-e",
+      "call": "engine.IsModActivated",
+      "query": "2968ab37-29a3-4de7-8b84-ece688231e40",
+      "cause": "Interactive save client omitted the explicit activated-mod loader input.",
+      "measurement": "Both copied owner headers agree: 3 mods, 13 DLC. The queried Korea scenario mod is absent; native registry returned false at T146 and T147 was reached.",
+      "registry": "stand/scenarios/r11_owner_mods.json",
+      "registry_sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577",
+      "tests": "19 parser/measurement/client tests PASS; native T146->T147 PASS"
+    },
+    {
+      "id": "R11-06",
+      "category": 3,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-e",
+      "after": "stand/runs/r11-t139-f",
+      "call": "Localization::String::toUTF8.argument",
+      "argument": "4_Num",
+      "cause": "CvUnit::trade supplied 3 values for the 4-argument Great Diplomat notification.",
+      "consumer": "Any observer of the native diplomatic mission notification, including this T149 AI mission.",
+      "patch": "host/vp_great_diplomat_notification.patch",
+      "vp_commit": "f9a1bb5",
+      "measurement": {
+        "turn": 149,
+        "influence": 115,
+        "city_state": "Genoa",
+        "resting_point_change": 0,
+        "native_database_resting_point_change": 0,
+        "resolved_trace": [
+          {
+            "event": "call",
+            "symbol": "Localization::String::toUTF8.composed",
+            "args": [
+              "Your {1_UnitType} increased your [ICON_INFLUENCE] Influence in {3_CivShortDesc} by [COLOR_POSITIVE_TEXT]{2_Num}[ENDCOLOR], and reduced the Influence of all Major Civilizations known to the City-State by the same amount! Your minimum [ICON_INFLUENCE] Influence with the City-State has also increased by [COLOR_POSITIVE_TEXT]{4_Num}[ENDCOLOR]!",
+              "Your Great Diplomat increased your [ICON_INFLUENCE] Influence in Genoa by [COLOR_POSITIVE_TEXT]115[ENDCOLOR], and reduced the Influence of all Major Civilizations known to the City-State by the same amount! Your minimum [ICON_INFLUENCE] Influence with the City-State has also increased by [COLOR_POSITIVE_TEXT]0[ENDCOLOR]!"
+            ]
+          }
+        ],
+        "pre_defect_nine_paths_equal": [
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "completed_turn": 152
+      },
+      "effect": "Notification gets the existing resting-point delta; no gameplay or localization fallback change.",
+      "checks": [
+        "Full x64 173-TU build PASS",
+        "Native guarded T139->T152 and clean v2 save PASS",
+        "Original 15 x64 patches then R11 patch all apply; x86 source-only 10 apply PASS"
+      ]
+    },
+    {
+      "id": "R11-07",
+      "category": 1,
+      "status": "FIXED_TRANSITION_T128_T129",
+      "consumer": "R10 progress guards on the owner T128 input",
+      "before": "stand/runs/r11-t128-a",
+      "failed_probe": "stand/runs/r11-t128-b",
+      "after": "stand/runs/r11-t128-c",
+      "reason": "research/production lost completion, changed identity or failed to advance",
+      "cause": "A different civilization completes Great Library; CvCity::doCheckProduction clears Rome building62 progress29633 and refunds97 culture. The generic advance guard had no proof for this legal engine-owned loss.",
+      "measurement": {
+        "turn": 129,
+        "player": 0,
+        "city": 1174,
+        "building": 62,
+        "class_id": 56,
+        "global_limit": 1,
+        "created": 1,
+        "production100": 29633,
+        "production_percent": 100,
+        "culture_percent": 33,
+        "culture_before100": 48160,
+        "culture_after100": 57860,
+        "refund": 97
+      },
+      "proof": "diagnostics.production_refunds + production_refunds.jsonl, bracketed native UI callbacks and public native getters",
+      "guard": "Requires new native coverage/event, exact identity, zero bank, global limit, integer formula and exact culture delta; ordinary progress and decay rejection unchanged.",
+      "failed_probe_reason": "Used nonexistent GetBuildingProductionTimes100 Lua name; native refused before-state unavailable. Correct public binding is GetOrderProductionTimes100(ORDER_CONSTRUCT,building).",
+      "tests": [
+        "six Rust unit tests PASS, including missing/bad proof refusals",
+        "Both final T128->T138 continuations and every native guard PASS."
+      ],
+      "limits": [
+        "Only culture consolation is qualified. Other yield kinds retain the strict guard.",
+        "Refund events describe current-process commands, are outside nine PATHS and are not persisted in v2."
+      ]
+    },
+    {
+      "id": "R11-08",
+      "category": 1,
+      "status": "FIXED_T133_T134",
+      "before": "stand/runs/r11-t128-c",
+      "failed_audit_probe": "stand/runs/r11-t128-d",
+      "after": "stand/runs/r11-t128-e",
+      "call": "engine.GameplayDiplomacyAILeaderMessage",
+      "state": 13,
+      "speaker": 14,
+      "animation": 41,
+      "data": -1,
+      "message": "Warning about friendship with Venice",
+      "cause": "Blank mean-human discussion was unsupported; the first adapter probe also exposed a missed Python-audit allowlist update. Both explicit failures are retained.",
+      "legal_supported": [
+        {
+          "id": 1,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY",
+          "native_effect": "OnBack(true), no diplomatic event"
+        }
+      ],
+      "measurement": {
+        "turn": 133,
+        "choice": 1,
+        "friendship_before": [
+          0,
+          0
+        ],
+        "friendship_after": [
+          0,
+          0
+        ],
+        "recent_assist_before": 0,
+        "recent_assist_after": 0
+      },
+      "tests": [
+        "All three validators require state13 button1; buttons0/2 refused",
+        "13 protocol suites / 100 tests PASS",
+        "Native pending dialog completed, enclosing turn and guards continued to T134"
+      ]
+    },
+    {
+      "id": "R11-09",
+      "category": 1,
+      "status": "UNSUPPORTED",
+      "consumer": "Human choosing a hostile response to the measured state13 warning",
+      "state": 13,
+      "legal_original_options": [
+        {
+          "id": 1,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY"
+        },
+        {
+          "id": 2,
+          "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL"
+        }
+      ],
+      "supported_options": [
+        1
+      ],
+      "source": "(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua OnButton1 / OnButton2; CvDiplomacyAI.cpp FROM_UI_DIPLO_EVENT_MEAN_RESPONSE",
+      "engine_effect_from_source": "Button2 reduces recent assistance by300 and may declare war; cannot be mapped to Back.",
+      "native_button2": "NOT RUN",
+      "limit": "Dialog explicitly reports unsupported hostile response; button2 is never advertised as executable."
+    },
+    {
+      "id": "R11-10",
+      "category": 2,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t128-e",
+      "zero_probe": "stand/runs/r11-world-before",
+      "after_probe": "stand/runs/r11-world-after",
+      "continuation": {
+        "status": "PASS",
+        "run": "stand/runs/r11-t128-f",
+        "turns": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138
+        ],
+        "commands": 112,
+        "native_exit": 0,
+        "repeat": "PASS: compare-t128-final3.json"
+      },
+      "engine_reason": "0xc0000094 integer divide by zero in CvReligionAI::ScoreBeliefForPlayer",
+      "turn": 136,
+      "command": 100,
+      "source": "CvReligionClasses.cpp:10086, iSpreadTemp /= GC.getMap().getWorldInfo().GetEstimatedNumCities()",
+      "symbol_lookup": "host/work/analysis/r11/divzero-symbol.txt",
+      "cause": "CvWorldInfo constructor initializes EstimatedNumCities to0; the stream omits this rule and the fresh reader never restores it. The selected Worlds row5 has132. Custom grid166x118 retains the Huge template.",
+      "measurement": {
+        "world_size": 5,
+        "grid": [
+          166,
+          118
+        ],
+        "native_before": 0,
+        "database": 132,
+        "native_after": 132,
+        "nine_PATHS_at_T128": "PASS unchanged"
+      },
+      "patch": "host/vp_world_estimate_restore.patch",
+      "vp_commit": "9e8ef4d",
+      "check": "host/work/r11/world-restore-check.json",
+      "fix": "Restore only the nonserialized rule from the selected Worlds row; preserve saved grid/stream and belief formula. No divisor clamp/default.",
+      "limits": [
+        "Original-client lifecycle/cause NOT RUN",
+        "Pre-versioning WorldInfo reader NOT RUN",
+        "Belief/player identity was not captured; named cause is the measured zero rule and exact crash source line."
+      ],
+      "native_rule_regression": "host/work/r11/world-restore-check.json",
+      "pre_defect_nine_paths": "PASS T128..T136: host/work/r11/world-prefix-comparison.json",
+      "reload": "PASS: final T149 v2 reloads agree with straight T150..T152"
+    },
+    {
+      "id": "R11-11",
+      "category": 1,
+      "status": "FIXED",
+      "cause": "GetGame allocates a reference-counted CvDllGame wrapper. Chained host calls omitted Destroy; direct GetPlayer chains also omitted the player-wrapper release.",
+      "source_contract": "CvDllContext.cpp GetGame returns new CvDllGame; construction acquires the gamecore lock and destruction releases it. Existing CvInterfacePtr owns Destroy at expression end.",
+      "change": "Use the existing CvInterfacePtr for temporary game and chained player wrappers in the host, load/save paths and connected probes; no cached borrowed pointer or gameplay rule change.",
+      "controls": {
+        "ownership-t128-state-control": {
+          "status": "PASS",
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t128-state-control.json",
+            "sha256": "b9c7e3c0d3a83c3408bbf3fbdc1a1325e7398ceb96def597f567a2aa4c3305b4",
+            "size": 14305,
+            "mtime_utc": "2026-10-10T11:34:48.882983+00:00"
+          },
+          "turns": [
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "gameplay_journals": 12,
+          "call_trace": {
+            "byte_equal": false,
+            "added_library_calls": {
+              "engine.ReleaseGameCoreLock": 32763
+            },
+            "removed_library_calls": {},
+            "nonsummary_ordered_sha256": "0d8efddfa567e50d67bfcb06c92902587a1405c9a4cf16fa141c14127f3461d9",
+            "artifacts": [
+              {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-f\\sessions\\episode-interactive-1\\calls.jsonl",
+                "sha256": "6cf1ab246043944b8cc56bcdc6c2a13e28856ee868aa259ed3732e3ab30a6566",
+                "size": 117748998,
+                "mtime_utc": "2026-10-10T10:17:45.559119+00:00"
+              },
+              {
+                "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\calls.jsonl",
+                "sha256": "75c4f25bef0a19a441f23d352e5a09a1cda80bd00f4f9651d4ca061fd16f9d13",
+                "size": 117772571,
+                "mtime_utc": "2026-10-10T11:23:39.484860+00:00"
+              }
+            ],
+            "source": "CvDllGame.cpp:29 destructor calls ReleaseGameCoreLock; temporary wrapper destruction now executes."
+          },
+          "limits": [
+            "Across builds calls.jsonl is explicitly different: added destructor releases alter summary counts, grouping and ordered hashes.",
+            "The summary stream does not expose a recoverable full library-call sequence; matching aggregate counts is not a proof of that order.",
+            "Same-build two-process acceptance still requires byte-identical complete native journals and every turn prefix.",
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical."
+          ]
+        },
+        "ownership-t139-state-control": {
+          "status": "PASS",
+          "artifact": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t139-state-control.json",
+            "sha256": "25fa52efb4abba4ee36df7df1e9da6f9acf845844e8e2985555f0d4c805324c4",
+            "size": 17360,
+            "mtime_utc": "2026-10-10T11:43:56.598445+00:00"
+          },
+          "turns": [
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152
+          ],
+          "gameplay_journals": 13,
+          "call_trace": {
+            "byte_equal": false,
+            "added_library_calls": {
+              "engine.ReleaseGameCoreLock": 10758
+            },
+            "removed_library_calls": {},
+            "nonsummary_ordered_sha256": "60ecdd3ee26cb154e509a86d30bd2baa9147318910099eeb9d949dba4875368f",
+            "artifacts": [
+              {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-h\\sessions\\episode-interactive-1\\calls.jsonl",
+                "sha256": "d69b05e17cef7fe37cc814066c3e0008b41b015da607acd0fed0f73e86c0fa80",
+                "size": 121049533,
+                "mtime_utc": "2026-10-10T10:30:55.433095+00:00"
+              },
+              {
+                "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\calls.jsonl",
+                "sha256": "76194d09e1ff0e7d7b3b090c04f71a6f6361a1560efb0b760432ae39f57265e8",
+                "size": 121058495,
+                "mtime_utc": "2026-10-10T11:39:17.962425+00:00"
+              }
+            ],
+            "source": "CvDllGame.cpp:29 destructor calls ReleaseGameCoreLock; temporary wrapper destruction now executes."
+          },
+          "limits": [
+            "Across builds calls.jsonl is explicitly different: added destructor releases alter summary counts, grouping and ordered hashes.",
+            "The summary stream does not expose a recoverable full library-call sequence; matching aggregate counts is not a proof of that order.",
+            "Same-build two-process acceptance still requires byte-identical complete native journals and every turn prefix.",
+            "protocol.jsonl contains process PIDs and is not claimed byte-identical."
+          ]
+        }
+      },
+      "memory": [
+        {
+          "run": "r11-t139-h",
+          "profile": "before",
+          "private_t139": 209387520,
+          "private_t149": 433270784,
+          "growth": 223883264,
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-h\\measurement.json",
+            "sha256": "75a92855c2b9b75bc111627ec64984e15dad94b7916b18458b65a2bce539c999",
+            "size": 178868,
+            "mtime_utc": "2026-10-10T10:30:56.893164+00:00"
+          }
+        },
+        {
+          "run": "r11-t139-i",
+          "profile": "before",
+          "private_t139": 209358848,
+          "private_t149": 433999872,
+          "growth": 224641024,
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-i\\measurement.json",
+            "sha256": "45dc91f5802a8ae02c9f708f6513f91b600ad8935180ff2ddcc2d87632bfe14b",
+            "size": 178864,
+            "mtime_utc": "2026-10-10T10:34:54.145856+00:00"
+          }
+        },
+        {
+          "run": "r11-t139-j",
+          "profile": "after",
+          "private_t139": 210182144,
+          "private_t149": 433623040,
+          "growth": 223440896,
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-j\\measurement.json",
+            "sha256": "8e72b1e28989ffa3e49b54becb103ac66fd20c7c9275d077e3bdaeeeb1436696",
+            "size": 178871,
+            "mtime_utc": "2026-10-10T11:39:19.422751+00:00"
+          }
+        },
+        {
+          "run": "r11-t139-k",
+          "profile": "after",
+          "private_t139": 210194432,
+          "private_t149": 433635328,
+          "growth": 223440896,
+          "measurement": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-k\\measurement.json",
+            "sha256": "43f65ec237261016a969769481f6c58a5a99b59265216667902a0eb284655195",
+            "size": 178871,
+            "mtime_utc": "2026-10-10T11:43:38.578136+00:00"
+          }
+        }
+      ],
+      "strict_cross_build_control": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\ownership-t128-commit-control.json",
+        "sha256": "ad5601ee4cfc8fb96f2f413f321dccd7daffc6b09aa042751553f33fc7c0b718",
+        "size": 167,
+        "mtime_utc": "2026-10-10T11:33:07.769421+00:00"
+      },
+      "prior_profile": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\final2-bin\\owner-profile.json",
+        "sha256": "1efca1c0362d47a62db704d428eb068ca9349a9ffad0f20b7704cd75ecd2da1b",
+        "size": 3613,
+        "mtime_utc": "2026-10-10T11:13:03.764659+00:00"
+      },
+      "limits": [
+        "Source proves wrapper ownership; process PrivateUsage is a whole-host A/B measurement, not an allocation trace or a partition of the entire heap.",
+        "calls.jsonl is intentionally different across builds because Destroy adds ReleaseGameCoreLock; the separate controls measure this delta and exact other gameplay journals. Same-build journal equality is unchanged.",
+        "No general leak-free claim for every other interface type or the original client."
+      ]
+    }
+  ],
+  "baseline_build": {
+    "status": "PASS",
+    "major_civs": 43,
+    "translation_units": 173,
+    "vp_commit": "cf9a87b20ae4f062074aa5d5587e34b0767a9407",
+    "manifest": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\build.json",
+      "sha256": "cf517fe35db113369a6f08e75e6830a4939da12e8ab096a6c996a43097967f37",
+      "size": 486894,
+      "mtime_utc": "2026-10-10T08:00:28.565747+00:00"
+    },
+    "binaries": {
+      "civ5host64.exe": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\civ5host64.exe",
+        "sha256": "3e297c86ba3bc2737ecb0a9ac9d514600a0e2e5825a3755aae88d9c153540922",
+        "size": 979456,
+        "mtime_utc": "2026-10-10T08:00:28.517791+00:00"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\CvGameCore_Expansion2.dll",
+        "sha256": "2044a7df2f9492a9a8ca35bc677ca8cb7b2d9251a7d23f798a98f649faf635a2",
+        "size": 17267712,
+        "mtime_utc": "2026-10-10T08:00:27.382807+00:00"
+      },
+      "r1_lua.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\r1_lua.dll",
+        "sha256": "306f292be0b7c955b6dd5d17feb170b920c3949036c9f69026460b6cf56ca8c0",
+        "size": 126464,
+        "mtime_utc": "2026-10-10T08:00:25.976278+00:00"
+      },
+      "r1_sqlite.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\r1_sqlite.dll",
+        "sha256": "06f42081b4afc847b9e78c4488ac4be8114d0f53057b71b85d4044d72a823066",
+        "size": 477184,
+        "mtime_utc": "2026-10-10T08:00:25.666929+00:00"
+      },
+      "zlib1.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\work\\r11\\baseline-bin\\zlib1.dll",
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+        "size": 120814,
+        "mtime_utc": "2026-10-09T21:40:03.842630+00:00"
+      }
+    }
+  },
+  "updated_utc": "2026-10-10T12:23:06.755330+00:00"
+}

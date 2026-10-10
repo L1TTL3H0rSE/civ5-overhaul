@@ -83,6 +83,167 @@ Ponytail self-review, not independent acceptance. Further M1 execution requires
 public provider/Instance/bridge contracts; the question has been sent to the owner.
 
 ---
+# R11 — owner game runs on x64; qualified paths PASS, overall PARTIAL (2026-10-10)
+
+The owner's copied Europe Giant / Rome / 20-major game now completes deterministic
+continuations from T128 and T139 on this branch's fresh **AMD64 / 43-civ / O1**
+build. Two fresh processes per input have identical nine PATHS and native journals
+at every completed turn. A v2 save at T149 reloads in two fresh processes and agrees
+with uninterrupted play at T149–T152. R-CL1-02's saved Worker MOVE_TO is an explicit
+legal action; the unchanged rejected-command guard passes its negative controls.
+The PID-bearing `protocol.jsonl` transport trace is excluded from byte identity.
+
+Overall **PARTIAL**: alternative trade Accept/counteroffer (R11-04) and hostile
+warning response (R11-09) remain unsupported. The measured B1 paths have zero
+command refusals and zero unsupported native calls. This is execution and
+repeatability of these paths, not original-client conformance or arbitrary human
+play completeness. An early inherited own-child termination is retained below.
+
+[Main evidence](../stand/evidence/r11-owner-game.json),
+[observed mandatory choices](../stand/evidence/r11-blockers.json),
+[every refused/failed native control](../stand/evidence/r11-refusals.json),
+[new profile](../stand/scenarios/r11_owner_game.profile.json),
+[boundary contract](CONTRACT.md), [human client](../stand/play/README.md).
+Raw runs stay under the D: junction; `host/work/r11/cleanup.json` lists disposable
+runs, with deletion disabled.
+
+| Requested item | Result and exact scope |
+|---|---|
+| Load sweep | PASS, 42 files / 41 unique SHA256, all required load stages and clean teardown, no unsupported calls, on both initial and final builds |
+| T128 continuation | PASS, two fresh processes, T128→138, 112 commands each, 11 checkpoints × nine PATHS; 13 complete journals and every turn prefix byte-identical |
+| T139 continuation | PASS, two fresh processes, T139→152, 29 commands each (first ten turns: 24); 14 checkpoints × nine PATHS; 14 journals and prefixes byte-identical |
+| T149 v2 save/reload | PASS, separate ten-turn seed writes T149; two fresh reloads agree with the straight run at T149,150,151,152 and with each other, including reload-pair journals |
+| R-CL1-02 | PASS, final six-command native/Rust control reaches T43; skip and premature end_turn remain honest unchanged-state refusals |
+| Human decisions | Measured with named gaps. Exact legal options and all native reasons are preserved; unobserved types are NOT REACHED |
+
+The sweep contains pre/post autosaves for even T90…T128, the separate CL0 T128
+copy and T139. No odd-turn or T130…T138 copies were supplied. Three copied T0
+files are outside the sweep. Every loaded input has 20 living majors and 41
+living players in total, with the native 166×118 grid. Per-file bytes, full SHA256,
+turn, alive IDs, stages and times are in item1 of the evidence. All 45 source
+pipeline copies and private inputs were rehashed unchanged.
+Owner T128: `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`,
+1,842,543 bytes. Owner T139:
+`020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e`, 1,983,032 bytes.
+Final load timing: median **20.664s**, range **18.330–25.510s**.
+This includes fresh process initialization, load, snapshot and teardown; it is
+not an isolated DLL read timer. Inapplicable create/command/turn stages remain
+SKIPPED and are not counted as PASS.
+
+Measured seconds per completed turn, summary2 / persistent1 / perf0 / raw interval10:
+
+| T128 destination | Run h | Run i | T139 destination | Run j | Run k |
+|---:|---:|---:|---:|---:|---:|
+| 129 | 18.136 | 17.540 | 140 | 23.024 | 19.189 |
+| 130 | 54.762 | 67.655 | 141 | 8.772 | 8.537 |
+| 131 | 102.174 | 125.722 | 142 | 9.869 | 9.262 |
+| 132 | 46.091 | 48.734 | 143 | 14.423 | 12.167 |
+| 133 | 57.212 | 59.236 | 144 | 32.954 | 28.014 |
+| 134 | 65.734 | 70.498 | 145 | 23.333 | 22.133 |
+| 135 | 60.613 | 62.864 | 146 | 17.933 | 18.884 |
+| 136 | 54.487 | 51.410 | 147 | 13.457 | 15.135 |
+| 137 | 64.951 | 59.944 | 148 | 12.880 | 14.563 |
+| 138 | 58.658 | 52.851 | 149 | 9.990 | 11.248 |
+| — | — | — | 150 | 16.251 | 19.556 |
+| — | — | — | 151 | 10.155 | 12.023 |
+| — | — | — | 152 | 17.015 | 18.316 |
+
+First-ten means: T128 **58.282 / 61.646s**;
+T139 **16.664 / 15.913s**.
+These are wall intervals between first audited turn observations: B1 decisions,
+native commands, full semantic/fog/guard checks, journal hashing and memory
+sampling are included; these shared-desktop wall measurements are not CPU-isolated
+benchmarks. At T130 each unit command also serializes raw state because the turn
+is divisible by ten; the T130→131 intervals were 102.174 / 125.722s.
+The native `turn: ... ms` clock restarts at diplomacy and reports only its tail;
+it must not be described as total engine time. No speedup over the CL0 human
+session, which includes different decisions and thinking, is claimed.
+
+Idle native host memory from `host/client_memmap.py`, Windows `PrivateUsage`:
+
+| Process | T139 bytes (MiB) | T149 bytes (MiB) |
+|---|---:|---:|
+| r11-t139-j | 210,182,144 (200.445 MiB) | 433,623,040 (413.535 MiB) |
+| r11-t139-k | 210,194,432 (200.457 MiB) | 433,635,328 (413.547 MiB) |
+| r11-t149-seed-c | 209,149,952 (199.461 MiB) | 431,132,672 (411.160 MiB) |
+
+This is the footprint CL1 could not measure for the actual owner game: the
+headless host including gamecore, Lua, DB and diagnostic allocations. It is not
+an isolated gamecore heap or memory predicted removable from the original UI.
+The CL1 T42 fallback has ten majors/three city-states and is a different game;
+neither it nor these host samples may be subtracted from CL1 client memory.
+The retained pre-ownership profile grew **213.873 MiB** on average
+between T139 and T149 (two processes); the final profile grows **213.090 MiB**.
+Its nine PATHS and gameplay journals also agree with the earlier profile.
+`calls.jsonl` changes: wrapper destruction adds ReleaseGameCoreLock, changing
+summary grouping/hashes. Separate controls record the exact count delta; the
+strict cross-build byte comparison remains FAIL. Same-build repeats remain strict.
+R11-11 fixes actual unowned temporary interface wrappers; this
+whole-host comparison is not an allocation trace or a complete heap partition.
+
+| Finding | Measured reason and final behavior |
+|---|---|
+| R-CL1-02, category1 / dependency2 | T42 Worker1541's saved MOVE_TO moved (65,33)/120→(64,33)/60 inside an end_turn then cancelled. `continue_mission` calls its real ResponseAutoMission; end_turn now refuses before updates until that explicit action. No rejection guard relaxation. |
+| R11-01, category1 | Golden-age start callback exited78 at T139. Start/end now journal native durations/active bits; both directions executed (ends at130,132,134,134). |
+| R11-02, category1 | State12 shared-friendship discussion had no response. Explicit Back0 completes the native request with friendship unchanged. |
+| R11-03, category1 | State4 offer required ui.SetScratchDeal. Deep native deal storage preserves exact items; explicit Refuse0 clears them and invokes native DoTradeScreenClosed(true). |
+| R11-04, category1, OPEN | Accept and editing/counteroffer remain unimplemented. The original legal alternatives and measured offer tuples are recorded; the displayed dialog states the limit. |
+| R11-05, category1 / dependency2 | T146 IsModActivated lacked loader input. CIV5 v8 headers provide the exact three-mod/thirteen-DLC registry; absent Korea GUID correctly returns false. Fresh v2 clients require the matching registry. |
+| R11-06, category3 | T149 Great Diplomat text supplies three values to a four-argument string. One VP line supplies the real resting-point delta; Genoa influence115/delta0 formats correctly. Strict localization stays active. |
+| R11-07, category1 | Rome loses Great Library to another civilization: production29633→0 and native culture refund97. The guard requires new native before/after proof, exact cap, bank, integer rounding and culture delta. Other resets still refuse. |
+| R11-08, category1 | T133 state13 warning (speaker14, Venice) was unsupported. Sorry1 follows native OnBack without a diplomatic event; friendship and recent assistance remain unchanged. All three validators agree. |
+| R11-09, category1, OPEN | Original hostile button2 is unsupported; its source calls MEAN_RESPONSE, reduces assistance and may declare war. Native button2 NOT RUN; it is never treated as Back. |
+| R11-10, category2 | T136→137 crashed with0xc0000094 in CvReligionAI::ScoreBeliefForPlayer. Loaded WorldInfo retained estimate0; selected Worlds/5 says132. Restore that one nonserialized rule after reading, preserving custom grid/save format/formula. Nine PATHS remain identical before the defect at128…136; both final ten-turn runs pass. |
+| R11-11, category1 | GetGame returns a new reference-counted wrapper; chained calls never released it, including frequent callbacks and new trade paths. Existing CvInterfacePtr now releases temporary game/player wrappers in the connected host/load/save paths. Before/after controls measure memory and preserve gameplay journals; added lock releases explicitly change calls.jsonl. No general leak-free claim for unrelated interface types. |
+
+The saved T128 BUILD_ROAD of Worker1628 is also measured: queued/needs_order=false
+through T131, then route -1→0, empty mission and needs_order=true at T132. B1
+preserves it. Sleeping Warrior1002 at T139 has moves120 but activity2: the old
+movement-only heuristic refused; native readiness now keeps its saved sleep.
+
+Mandatory choices observed: production, research, policy and diplomacy states
+4/12/13/28; all exact lists and selected commands are in the inventory. The
+existing declared `--intro-greeting close` policy closes one state0/INTRO greeting
+from player19 at T145 and journals that real acknowledgement. Player-event,
+Congress and promotion decisions were NOT REACHED in these windows. They are
+not inferred from an empty list or the greeting event journal.
+
+Validation: full173-TU x64 build PASS; unchanged original15 patch prefix plus
+two R11 defect patches apply (17 x64 / 11 x86 **source-only**, no x86 execution).
+Sparse interval10 versus full interval1 also agrees at three native boundaries
+(initial, pending diplomacy, T140), including the exact public observation. This
+is a one-turn profile control, not a thirteen-turn full-hash run.
+Six historical tiny-map action/pin payloads × three native processes pass and
+repeat. Their original binary identity intentionally differs from this new
+profile and is recorded, not called a full old-pin PASS. Six Rust unit and100
+protocol tests pass. Selected Python checks:75 PASS, one R6 native opt-in NOT RUN,
+one unchanged expected R-B4-05 failure (M1 turn44 outside20…40).
+
+Failed experiments remain FAIL in the refusal ledger: the first MOVE_TO guard
+mistook private empty `[]` for null; a probe used a nonexistent production getter;
+the first state13 probe missed the Python allowlist. EOF is retained as secondary
+transport evidence, alongside the actual unsupported callback, guard or crash.
+The first MOVE_TO guard failure let inherited containment terminate its own host:
+**constraint deviation**, not erased by later PASS. The final owner-game profile
+keeps guard failure and closes the pipe, waits for native EOF teardown, never
+kills; an actual invalid-unit control verifies this. No foreign/game process killed.
+
+No game or x86 launch, installation, downloads, push/merge, old-pin recapture,
+protected fixture/policy/fake-host change, or preserved run/input deletion.
+Existing unit suites create/clean their own TemporaryDirectory fixtures, so
+zero temporary-file deletion is not claimed. Only this worktree/private VP tree
+were edited, plus the explicitly requested final main-tree status file; `.env`
+was not read. Analysis used this branch's own DLL/PDB symbolization and native
+rule getters, with artifacts under `host/work/analysis/r11`; no closed-client
+disassembly/decompilation. Native MOVE_TO exhaustion/cancellation, non-culture
+consolation and pre-versioning WorldInfo reads are not qualified.
+
+Two local VP commits: `f9a1bb5456aaea8ef7ac08f6ea35363f1b4928cf` (notification),
+`9e8ef4dcc79f7418128e2aec92fe903130a8b095` (world rule). Patches and unsent upstream
+drafts are under `host/vp_*` and `mods/upstream/r11-*`. Exact root/VP commit lists,
+commands and final status are in the owner-requested
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R11/impl-status.md`.
+Combined R11/Ponytail self-review only; no independent acceptance.
 
 # CL1 — PARTIAL: client session measured; x64 continuation blocked (2026-10-10)
 

@@ -1,0 +1,5861 @@
+{
+  "task": "R11",
+  "status": "MEASURED_WITH_NAMED_GAPS",
+  "runs": [
+    {
+      "name": "r11-t128-h",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-h\\measurement.json",
+        "sha256": "45ba995a684c3d2e1c451239f07e5c0f9a7e477bb66424a17e782d26640a91e1",
+        "size": 451993,
+        "mtime_utc": "2026-10-10T11:23:41.084293+00:00"
+      },
+      "window": [
+        128,
+        138
+      ],
+      "extra_turns": []
+    },
+    {
+      "name": "r11-t139-j",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-j\\measurement.json",
+        "sha256": "8e72b1e28989ffa3e49b54becb103ac66fd20c7c9275d077e3bdaeeeb1436696",
+        "size": 178871,
+        "mtime_utc": "2026-10-10T11:39:19.422751+00:00"
+      },
+      "window": [
+        139,
+        149
+      ],
+      "extra_turns": [
+        150,
+        151,
+        152
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "run": "r11-t128-h",
+      "turn": 128,
+      "step": 1,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_1_p0.json",
+        "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c",
+        "size": 399363,
+        "mtime_utc": "2026-10-10T11:13:36.141648+00:00"
+      },
+      "next_command": {
+        "id": 2,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 128,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 9,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 2,
+        "status": "pending"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 9,
+          "message": "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+          "options": [
+            {
+              "id": 0,
+              "text": "Back",
+              "text_key": "TXT_KEY_BACK_BUTTON"
+            }
+          ],
+          "state": 12
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 128,
+      "step": 2,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_2_p0.json",
+        "sha256": "c5ba7f837e6af242f13a4f8edf6b887f7104dedfa6727392e8d0cfd4ac79a462",
+        "size": 399689,
+        "mtime_utc": "2026-10-10T11:13:41.440009+00:00"
+      },
+      "next_command": {
+        "id": 3,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 128,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 16,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 3,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 16,
+          "message": "Come, let us open our borders as a sign of goodwill and faith.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":16},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":16}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 3,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_3_p0.json",
+        "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6",
+        "size": 399155,
+        "mtime_utc": "2026-10-10T11:13:47.539113+00:00"
+      },
+      "next_command": {
+        "id": 4,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_FORGE",
+        "turn": 129,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 65,
+        "y": 33
+      },
+      "result": {
+        "error": null,
+        "id": 4,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_FORGE",
+            "BUILDING_WALLS",
+            "BUILDING_GRANARY",
+            "BUILDING_MARKET",
+            "BUILDING_LIBRARY",
+            "BUILDING_SMOKEHOUSE"
+          ],
+          "city": 1174,
+          "processes": [
+            "PROCESS_FOOD"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 14,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_14_p0.json",
+        "sha256": "368038261fb9e485e79330646faf1e50f30dec4f7a5ae2a813e819684b3f699a",
+        "size": 406235,
+        "mtime_utc": "2026-10-10T11:14:42.729892+00:00"
+      },
+      "next_command": {
+        "id": 15,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_FORGE",
+        "turn": 130,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 70,
+        "y": 34
+      },
+      "result": {
+        "error": null,
+        "id": 15,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_FORGE",
+            "BUILDING_WALLS",
+            "BUILDING_MARKET",
+            "BUILDING_LIBRARY",
+            "BUILDING_SHRINE",
+            "BUILDING_HERBALIST",
+            "BUILDING_SMOKEHOUSE"
+          ],
+          "city": 2655,
+          "processes": [
+            "PROCESS_FOOD"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 34,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_34_p0.json",
+        "sha256": "ecbbf37236690254350e1c214453d62cd1005f746154a7ecee74b85ca0e0bbdd",
+        "size": 410585,
+        "mtime_utc": "2026-10-10T11:17:05.457722+00:00"
+      },
+      "next_command": {
+        "id": 35,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 16,
+        "y": 1
+      },
+      "result": {
+        "error": null,
+        "id": 35,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 16,
+          "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+          "options": [
+            {
+              "id": 1,
+              "text": "Yes, let us work together.",
+              "text_key": "TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER"
+            },
+            {
+              "id": 2,
+              "text": "Sorry, we prefer to go it alone.",
+              "text_key": "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"
+            }
+          ],
+          "state": 28
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 60,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_60_p0.json",
+        "sha256": "7b1f4b57c1d8d60bee5f78e2e77e66fcb68a663dce10b500ef39e8f4d4128baf",
+        "size": 411809,
+        "mtime_utc": "2026-10-10T11:19:02.513902+00:00"
+      },
+      "next_command": {
+        "id": 61,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 14,
+        "y": 1
+      },
+      "result": {
+        "error": null,
+        "id": 61,
+        "status": "pending"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 14,
+          "message": "I recommend that you not get too close with TXT_KEY_CIV_VENICE_SHORT_DESC. If so... we might have problems getting along.\nThis boundary supports Sorry. The hostile response is not implemented (R11-09).",
+          "options": [
+            {
+              "id": 1,
+              "text": "We're sorry this has caused a divide between us.",
+              "text_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY"
+            }
+          ],
+          "state": 13
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 61,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_61_p0.json",
+        "sha256": "bd917f654d122c82f49794d48312c897776c36ba14fb4dafdb17abf31dee9229",
+        "size": 412072,
+        "mtime_utc": "2026-10-10T11:19:07.990048+00:00"
+      },
+      "next_command": {
+        "id": 62,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 18,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 62,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 18,
+          "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 62,
+      "endpoint": false,
+      "blocking_type": 1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_62_p0.json",
+        "sha256": "cefad08b8668f27c2d4e0f99178a248109913f3a35fb5a0b1490c476b1d7c019",
+        "size": 412546,
+        "mtime_utc": "2026-10-10T11:19:13.614250+00:00"
+      },
+      "next_command": {
+        "id": 63,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "TECH_CONSTRUCTION",
+        "turn": 134,
+        "type": "research",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "result": {
+        "error": null,
+        "id": 63,
+        "status": "ok"
+      },
+      "kind": "research",
+      "legal_boundary_options": [
+        "TECH_OPTICS",
+        "TECH_CONSTRUCTION",
+        "TECH_IRON_WORKING"
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 75,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_75_p0.json",
+        "sha256": "7c3041a56a60be171e4b2c131b8061ff78906d2312a0ffc3e2c7215b49de2c3d",
+        "size": 410536,
+        "mtime_utc": "2026-10-10T11:20:14.308800+00:00"
+      },
+      "next_command": {
+        "id": 76,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_BARRACKS",
+        "turn": 135,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 65,
+        "y": 33
+      },
+      "result": {
+        "error": null,
+        "id": 76,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_GRANARY",
+            "BUILDING_MARKET",
+            "BUILDING_LIBRARY",
+            "BUILDING_SMOKEHOUSE"
+          ],
+          "city": 1174,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 86,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_86_p0.json",
+        "sha256": "4738f420b2cf369ef747466c7b6a338666232da1c4fe95a29755e16db38f2278",
+        "size": 410843,
+        "mtime_utc": "2026-10-10T11:21:08.711752+00:00"
+      },
+      "next_command": {
+        "id": 87,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_BARRACKS",
+        "turn": 136,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 65,
+        "y": 40
+      },
+      "result": {
+        "error": null,
+        "id": 87,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_FORGE",
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_MARKET",
+            "BUILDING_LIBRARY"
+          ],
+          "city": 1967,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 139,
+      "step": 1,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_1_p0.json",
+        "sha256": "349c998260673ca64b2430604deb49dba13486f093baa77ada3ba836d99a2edc",
+        "size": 400628,
+        "mtime_utc": "2026-10-10T11:35:30.201871+00:00"
+      },
+      "next_command": {
+        "id": 2,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 139,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 7,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 2,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 7,
+          "message": "Your friendship with TXT_KEY_CIV_VENICE_SHORT_DESC is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+          "options": [
+            {
+              "id": 0,
+              "text": "Back",
+              "text_key": "TXT_KEY_BACK_BUTTON"
+            }
+          ],
+          "state": 12
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 142,
+      "step": 5,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_5_p0.json",
+        "sha256": "f3a437c241905a3cf51fada9493611789cc024a6e9602e18a9e5a3d0f168d98c",
+        "size": 394110,
+        "mtime_utc": "2026-10-10T11:36:11.708882+00:00"
+      },
+      "next_command": {
+        "id": 6,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 142,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 8,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 6,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 8,
+          "message": "Opening our borders to one another can only serve to solidify our friendship.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":8},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":8}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 6,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_6_p0.json",
+        "sha256": "69e5a75a89545d8466e7d07b86fcd4b0f102503c0083834b84a571ea74e089db",
+        "size": 393706,
+        "mtime_utc": "2026-10-10T11:36:20.116247+00:00"
+      },
+      "next_command": {
+        "id": 7,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "TECH_CONSTRUCTION",
+        "turn": 143,
+        "type": "research",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "result": {
+        "error": null,
+        "id": 7,
+        "status": "ok"
+      },
+      "kind": "research",
+      "legal_boundary_options": [
+        "TECH_OPTICS",
+        "TECH_CONSTRUCTION"
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 6,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_6_p0.json",
+        "sha256": "69e5a75a89545d8466e7d07b86fcd4b0f102503c0083834b84a571ea74e089db",
+        "size": 393706,
+        "mtime_utc": "2026-10-10T11:36:20.116247+00:00"
+      },
+      "next_command": {
+        "id": 7,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "TECH_CONSTRUCTION",
+        "turn": 143,
+        "type": "research",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "result": {
+        "error": null,
+        "id": 7,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_FORGE",
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_MARKET",
+            "BUILDING_COLOSSUS",
+            "BUILDING_SHRINE",
+            "BUILDING_HERBALIST",
+            "BUILDING_SMOKEHOUSE",
+            "BUILDING_SCRIVENERS_OFFICE"
+          ],
+          "city": 2655,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 7,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_7_p0.json",
+        "sha256": "cdf3b4b455cbf4855fb7bdfb21f4f014f27b1e438793ef8f31dc061b6088833e",
+        "size": 393719,
+        "mtime_utc": "2026-10-10T11:36:24.326741+00:00"
+      },
+      "next_command": {
+        "id": 8,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_BARRACKS",
+        "turn": 143,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 70,
+        "y": 34
+      },
+      "result": {
+        "error": null,
+        "id": 8,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_FORGE",
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_MARKET",
+            "BUILDING_COLOSSUS",
+            "BUILDING_SHRINE",
+            "BUILDING_HERBALIST",
+            "BUILDING_SMOKEHOUSE",
+            "BUILDING_SCRIVENERS_OFFICE"
+          ],
+          "city": 2655,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 8,
+      "endpoint": false,
+      "blocking_type": 0,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_8_p0.json",
+        "sha256": "8157d87546d0c0be5e9dbf77818223f6b0c9988591b5bcebb48279d60929283c",
+        "size": 393729,
+        "mtime_utc": "2026-10-10T11:36:28.256206+00:00"
+      },
+      "next_command": {
+        "id": 9,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "POLICY_BRANCH_HONOR",
+        "turn": 143,
+        "type": "policy_branch",
+        "unit": -1,
+        "version": 1,
+        "x": -1,
+        "y": -1
+      },
+      "result": {
+        "error": null,
+        "id": 9,
+        "status": "ok"
+      },
+      "kind": "policies",
+      "legal_boundary_options": {
+        "branches": [
+          "POLICY_BRANCH_TRADITION",
+          "POLICY_BRANCH_LIBERTY",
+          "POLICY_BRANCH_HONOR"
+        ],
+        "policies": [
+          "POLICY_REPRESENTATION",
+          "POLICY_MERITOCRACY"
+        ]
+      }
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 10,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_10_p0.json",
+        "sha256": "c085480f979bec0e05aae8278bf0bd071d575d75b9fa9d6038dd55d489c16a82",
+        "size": 394254,
+        "mtime_utc": "2026-10-10T11:36:37.072758+00:00"
+      },
+      "next_command": {
+        "id": 11,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 143,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 3,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 11,
+        "status": "pending"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 3,
+          "message": "Let us open our borders to one another. We have nothing to fear from each other, right?\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":3},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":3}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 143,
+      "step": 11,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_11_p0.json",
+        "sha256": "4bcb1812e36a607f08fded5f14be1357482b1a453a67e88091a545702243b88d",
+        "size": 394148,
+        "mtime_utc": "2026-10-10T11:36:43.338767+00:00"
+      },
+      "next_command": {
+        "id": 12,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 143,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 9,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 12,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 9,
+          "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":9},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 144,
+      "step": 12,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_12_p0.json",
+        "sha256": "b628665b78cd302a970baed2f6df07ea1c3bb3fbd784466120516bd76a518d1d",
+        "size": 393557,
+        "mtime_utc": "2026-10-10T11:36:52.613352+00:00"
+      },
+      "next_command": {
+        "id": 13,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_BARRACKS",
+        "turn": 144,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 65,
+        "y": 40
+      },
+      "result": {
+        "error": null,
+        "id": 13,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_MARKET",
+            "BUILDING_LIBRARY",
+            "BUILDING_COLOSSUS",
+            "BUILDING_SCRIVENERS_OFFICE"
+          ],
+          "city": 1967,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 144,
+      "step": 14,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_14_p0.json",
+        "sha256": "c22edf3b3739e3536a6127f9b769216b2e37facbdb1f7224ff398f8c0b690822",
+        "size": 394181,
+        "mtime_utc": "2026-10-10T11:37:02.173437+00:00"
+      },
+      "next_command": {
+        "id": 15,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 144,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 2,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 15,
+        "status": "pending"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 2,
+          "message": "Even great empires like mine must open their borders to empires like yours.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":2},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":2}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 144,
+      "step": 15,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_15_p0.json",
+        "sha256": "66646845c0e57c6c3f51f6f3a73b92cbfe02a640bc0e745737a968e461be464f",
+        "size": 393837,
+        "mtime_utc": "2026-10-10T11:37:07.302299+00:00"
+      },
+      "next_command": {
+        "id": 16,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 144,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 4,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 16,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 4,
+          "message": "Your declaration of friendship with TXT_KEY_CIV_FRANCE_SHORT_DESC inspired me to do the same. I hope such fair and honest actions will persist well into the future.",
+          "options": [
+            {
+              "id": 0,
+              "text": "Back",
+              "text_key": "TXT_KEY_BACK_BUTTON"
+            }
+          ],
+          "state": 12
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 145,
+      "step": 16,
+      "endpoint": false,
+      "blocking_type": 2,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_16_p0.json",
+        "sha256": "b2c0e2e047ae9b72c7c9e32f8ced025a00045838cf6c9dce5b1d0b4002651835",
+        "size": 393558,
+        "mtime_utc": "2026-10-10T11:37:16.750096+00:00"
+      },
+      "next_command": {
+        "id": 17,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "BUILDING_BARRACKS",
+        "turn": 145,
+        "type": "production",
+        "unit": -1,
+        "version": 1,
+        "x": 65,
+        "y": 33
+      },
+      "result": {
+        "error": null,
+        "id": 17,
+        "status": "ok"
+      },
+      "kind": "production",
+      "legal_boundary_options": [
+        {
+          "buildings": [
+            "BUILDING_BARRACKS",
+            "BUILDING_WALLS",
+            "BUILDING_GRANARY",
+            "BUILDING_MARKET",
+            "BUILDING_COLOSSUS",
+            "BUILDING_SMOKEHOUSE",
+            "BUILDING_SCRIVENERS_OFFICE"
+          ],
+          "city": 1174,
+          "processes": [
+            "PROCESS_FOOD",
+            "PROCESS_DEFENSE"
+          ],
+          "projects": [],
+          "units": [
+            "UNIT_SETTLER",
+            "UNIT_WORKER",
+            "UNIT_WORKBOAT",
+            "UNIT_HORSEMAN",
+            "UNIT_SPEARMAN",
+            "UNIT_ARCHER",
+            "UNIT_MONGOLIAN_KESHIK",
+            "UNIT_CARAVAN",
+            "UNIT_SHOSHONE_PATHFINDER",
+            "UNIT_VP_GALLEY",
+            "UNIT_EMISSARY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 145,
+      "step": 18,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_18_p0.json",
+        "sha256": "4ae05a8d48774e09b9bd516006e9e317027d100673d4d9bf597f54505a95eebf",
+        "size": 394169,
+        "mtime_utc": "2026-10-10T11:37:26.410494+00:00"
+      },
+      "next_command": {
+        "id": 19,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 145,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 7,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 19,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 7,
+          "message": "Come, let us open our borders as a sign of goodwill and faith.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":7},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":2,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":7}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 146,
+      "step": 20,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_20_p0.json",
+        "sha256": "2bef6e0a5cfa6322cd7be78c7fb45fe63967c03b9ec1c6add4c4ac9b6a02cf9f",
+        "size": 394260,
+        "mtime_utc": "2026-10-10T11:37:43.093640+00:00"
+      },
+      "next_command": {
+        "id": 21,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 146,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 19,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 21,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 19,
+          "message": "The relationship between our empires can only get better with time. Shall we exchange embassies to accelerate this process?\nOffered items: [{\"type\":11,\"duration\":0,\"final_turn\":0,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":19},{\"type\":11,\"duration\":0,\"final_turn\":0,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    },
+    {
+      "run": "r11-t139-j",
+      "turn": 147,
+      "step": 22,
+      "endpoint": false,
+      "blocking_type": -1,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\obs_step_22_p0.json",
+        "sha256": "4f66545fb7c5e04a397e89e3de4c87362b0591481cb6579652f8e8aed69e7827",
+        "size": 394168,
+        "mtime_utc": "2026-10-10T11:37:54.826489+00:00"
+      },
+      "next_command": {
+        "id": 23,
+        "op": "action",
+        "phase": "diplomacy",
+        "player": 0,
+        "symbol": "-",
+        "turn": 147,
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "version": 1,
+        "x": 12,
+        "y": 0
+      },
+      "result": {
+        "error": null,
+        "id": 23,
+        "status": "ok"
+      },
+      "kind": "diplomacy",
+      "legal_boundary_options": [
+        {
+          "from": 12,
+          "message": "The relationship between our empires can only get better with time. Shall we exchange embassies to accelerate this process?\nOffered items: [{\"type\":11,\"duration\":0,\"final_turn\":0,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":12},{\"type\":11,\"duration\":0,\"final_turn\":0,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0}]\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).",
+          "options": [
+            {
+              "id": 0,
+              "text": "REFUSE",
+              "text_key": "TXT_KEY_DIPLO_REFUSE"
+            }
+          ],
+          "state": 4
+        }
+      ]
+    }
+  ],
+  "unit_order_boundaries": [
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 4,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_4_p0.json",
+        "sha256": "51877961056411e98b7aef7282986ba71b540fa1133d17c30a2088e83256452e",
+        "size": 399163,
+        "mtime_utc": "2026-10-10T11:13:51.866594+00:00"
+      },
+      "next_command": {
+        "id": 5,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 5,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 5,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_5_p0.json",
+        "sha256": "f7039e41c2ed530a033cc55e2e82ac948e358f12a1776d63c47d25027893ec4c",
+        "size": 399945,
+        "mtime_utc": "2026-10-10T11:13:55.998367+00:00"
+      },
+      "next_command": {
+        "id": 6,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 69,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 6,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 6,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_6_p0.json",
+        "sha256": "29c4ac26e7197a18f2004b6882c9787c8a8c86547f468a563fffdb6a3b3c81ff",
+        "size": 400734,
+        "mtime_utc": "2026-10-10T11:14:00.233884+00:00"
+      },
+      "next_command": {
+        "id": 7,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 27,
+        "y": 33
+      },
+      "result": {
+        "error": null,
+        "id": 7,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 7,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_7_p0.json",
+        "sha256": "998953c9bba2b7d29ba39799dc830ecf7bb853eb301ea1565a90b32531a49d7f",
+        "size": 402294,
+        "mtime_utc": "2026-10-10T11:14:04.404732+00:00"
+      },
+      "next_command": {
+        "id": 8,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 27,
+        "y": 32
+      },
+      "result": {
+        "error": null,
+        "id": 8,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 8,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_8_p0.json",
+        "sha256": "c51d79281e72eb524007bde6f1c81b4bcb089d272b2b163ae1759c2963d5da94",
+        "size": 402559,
+        "mtime_utc": "2026-10-10T11:14:08.305724+00:00"
+      },
+      "next_command": {
+        "id": 9,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 26,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 9,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 9,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_9_p0.json",
+        "sha256": "d0d55781298e06a816f07de039d8acde8e5e937a5959f5a129165f0a6923f2fd",
+        "size": 406502,
+        "mtime_utc": "2026-10-10T11:14:12.278351+00:00"
+      },
+      "next_command": {
+        "id": 10,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 26,
+        "y": 30
+      },
+      "result": {
+        "error": null,
+        "id": 10,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 10,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_10_p0.json",
+        "sha256": "eb1f5ec2e63d0cc869218c205f96d6523616f4fc87b9c1bbb817bb641b50d6d8",
+        "size": 410694,
+        "mtime_utc": "2026-10-10T11:14:16.387428+00:00"
+      },
+      "next_command": {
+        "id": 11,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 25,
+        "y": 29
+      },
+      "result": {
+        "error": null,
+        "id": 11,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 11,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_11_p0.json",
+        "sha256": "31bdb721b1c41ac798b4cd64dff3a10f0b5989ab9196490a335a2071f5d1e649",
+        "size": 413524,
+        "mtime_utc": "2026-10-10T11:14:20.280299+00:00"
+      },
+      "next_command": {
+        "id": 12,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 12,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 129,
+      "step": 12,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_12_p0.json",
+        "sha256": "9845988a4a7fa123f8bfb66804c1e6c647ac7ca7b48804d18ce2efb00d6a29e0",
+        "size": 413523,
+        "mtime_utc": "2026-10-10T11:14:24.282395+00:00"
+      },
+      "next_command": {
+        "id": 13,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 129,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 13,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 15,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_15_p0.json",
+        "sha256": "322557f2354a6a6f44122bb9e1ef14dda96ce713d3d05b9e377bf102d9bd108b",
+        "size": 406243,
+        "mtime_utc": "2026-10-10T11:14:52.949958+00:00"
+      },
+      "next_command": {
+        "id": 16,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 70,
+        "y": 30
+      },
+      "result": {
+        "error": null,
+        "id": 16,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 16,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_16_p0.json",
+        "sha256": "21b5fda3e4543ffc5b6042d9bab8d3226975c3db41da878cd2e6600128798329",
+        "size": 407258,
+        "mtime_utc": "2026-10-10T11:15:02.887968+00:00"
+      },
+      "next_command": {
+        "id": 17,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 25,
+        "y": 28
+      },
+      "result": {
+        "error": null,
+        "id": 17,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 17,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_17_p0.json",
+        "sha256": "d57e9079db6bdb2d74616ccb38f5a61d5d14afbf9cb69c99eb5a746a30ef349c",
+        "size": 409811,
+        "mtime_utc": "2026-10-10T11:15:12.908268+00:00"
+      },
+      "next_command": {
+        "id": 18,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 24,
+        "y": 28
+      },
+      "result": {
+        "error": null,
+        "id": 18,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 18,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_18_p0.json",
+        "sha256": "9bf77021482187d3377fd0dc39e47392b36e470ec9455a71e197d34bdf981ea8",
+        "size": 410834,
+        "mtime_utc": "2026-10-10T11:15:22.906733+00:00"
+      },
+      "next_command": {
+        "id": 19,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 23,
+        "y": 28
+      },
+      "result": {
+        "error": null,
+        "id": 19,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 19,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_19_p0.json",
+        "sha256": "cdff867cc3f70abbbb4a192dff7a4653aa29624c78984aa8511ffbeea5fd765e",
+        "size": 410834,
+        "mtime_utc": "2026-10-10T11:15:33.116066+00:00"
+      },
+      "next_command": {
+        "id": 20,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 22,
+        "y": 27
+      },
+      "result": {
+        "error": null,
+        "id": 20,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 20,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_20_p0.json",
+        "sha256": "815931970b2a9e5f325e6ed400bb9ed4faaa9bd8cadcb17e90fef55f43df9227",
+        "size": 413638,
+        "mtime_utc": "2026-10-10T11:15:43.159355+00:00"
+      },
+      "next_command": {
+        "id": 21,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 21,
+        "y": 27
+      },
+      "result": {
+        "error": null,
+        "id": 21,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 21,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_21_p0.json",
+        "sha256": "c3c4533304053e8b9028d02f5cfc01634aae128886716b622db9873d6ba93ea1",
+        "size": 420244,
+        "mtime_utc": "2026-10-10T11:15:54.299117+00:00"
+      },
+      "next_command": {
+        "id": 22,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 22,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 130,
+      "step": 22,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_22_p0.json",
+        "sha256": "c856c5cf0110597f76ccc5f8b29671437d54524fb268dbd4157bf0910bee6e0d",
+        "size": 420243,
+        "mtime_utc": "2026-10-10T11:16:04.680543+00:00"
+      },
+      "next_command": {
+        "id": 23,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 130,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 23,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 24,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_24_p0.json",
+        "sha256": "ef0ee21135f4d6f9444fbbac55385fb61e5176f79c20642b1b03ecb84b069de5",
+        "size": 411538,
+        "mtime_utc": "2026-10-10T11:16:24.754580+00:00"
+      },
+      "next_command": {
+        "id": 25,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 70,
+        "y": 29
+      },
+      "result": {
+        "error": null,
+        "id": 25,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 25,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_25_p0.json",
+        "sha256": "740b3cf4cad9479e8195bb6a417bc2e1a8f7f9c6ac99ee8de090d17dbf2d219d",
+        "size": 413063,
+        "mtime_utc": "2026-10-10T11:16:28.675640+00:00"
+      },
+      "next_command": {
+        "id": 26,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 71,
+        "y": 29
+      },
+      "result": {
+        "error": null,
+        "id": 26,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 26,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_26_p0.json",
+        "sha256": "2fa4e5b721c998f59c95f2cc563e8cb3bbff127ef10fb787cbf32fbaa52f59e2",
+        "size": 414092,
+        "mtime_utc": "2026-10-10T11:16:32.193739+00:00"
+      },
+      "next_command": {
+        "id": 27,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 21,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 27,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 27,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_27_p0.json",
+        "sha256": "c5ab538d07d5e0e0a99a3aae9dce90a416271b27e2bef914cfd738275f69e094",
+        "size": 416389,
+        "mtime_utc": "2026-10-10T11:16:35.787100+00:00"
+      },
+      "next_command": {
+        "id": 28,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 28,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 28,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_28_p0.json",
+        "sha256": "716f71bb086d39eb141ffc4f04314368c3436b66f1f830a7c096e59822722ea0",
+        "size": 418711,
+        "mtime_utc": "2026-10-10T11:16:39.584705+00:00"
+      },
+      "next_command": {
+        "id": 29,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 29,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 29,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_29_p0.json",
+        "sha256": "ebb3b28d05b3ca49e275e9fcacbc9377c8a1ca3e2eb89510dd663366b2db48ea",
+        "size": 420765,
+        "mtime_utc": "2026-10-10T11:16:43.382072+00:00"
+      },
+      "next_command": {
+        "id": 30,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 30,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 30,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_30_p0.json",
+        "sha256": "059f806e9d34bf9f47a164120ae2a0f8253b7983e1341da27a0d7e0d32eafae5",
+        "size": 420764,
+        "mtime_utc": "2026-10-10T11:16:47.199861+00:00"
+      },
+      "next_command": {
+        "id": 31,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 31,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 31,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_31_p0.json",
+        "sha256": "14a277b170111d2091f00db5ee6bb86c834cff8585c15d59bd913d4bfadfc41a",
+        "size": 420764,
+        "mtime_utc": "2026-10-10T11:16:50.796966+00:00"
+      },
+      "next_command": {
+        "id": 32,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 32,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 131,
+      "step": 32,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_32_p0.json",
+        "sha256": "fa148ba30ac1df327c4a3330c5e2ed742652e6afd9154a991675555d3bacf5fc",
+        "size": 420763,
+        "mtime_utc": "2026-10-10T11:16:54.553816+00:00"
+      },
+      "next_command": {
+        "id": 33,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 131,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 33,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 35,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_35_p0.json",
+        "sha256": "f7eeeb7011f7078ce61c2957ef55822216af71afb0cfeeffffb0ddf2adbf7e8f",
+        "size": 410294,
+        "mtime_utc": "2026-10-10T11:17:10.913501+00:00"
+      },
+      "next_command": {
+        "id": 36,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 72,
+        "y": 28
+      },
+      "result": {
+        "error": null,
+        "id": 36,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 36,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_36_p0.json",
+        "sha256": "be0f5a5bdd689bf22792141c68a5d09d47fbd4a79d70ec019504a5190e0ff7c5",
+        "size": 411332,
+        "mtime_utc": "2026-10-10T11:17:14.905062+00:00"
+      },
+      "next_command": {
+        "id": 37,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 72,
+        "y": 27
+      },
+      "result": {
+        "error": null,
+        "id": 37,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 37,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_37_p0.json",
+        "sha256": "3663625f46bed8d953a0dcc5cf7a1294dd57af4d32cd1f3b8ba1d7e9d7520de8",
+        "size": 412372,
+        "mtime_utc": "2026-10-10T11:17:18.783492+00:00"
+      },
+      "next_command": {
+        "id": 38,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 38,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 38,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_38_p0.json",
+        "sha256": "6d6659192bbfb739d2c67934ab3689050b44d021328342a5e34bcb3c6a698066",
+        "size": 415473,
+        "mtime_utc": "2026-10-10T11:17:22.688920+00:00"
+      },
+      "next_command": {
+        "id": 39,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 39,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 39,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_39_p0.json",
+        "sha256": "b77374b64d16d31331bfa616f2adad96fae286f6cd5763cf1ace8f7d8c399d8a",
+        "size": 415473,
+        "mtime_utc": "2026-10-10T11:17:26.675687+00:00"
+      },
+      "next_command": {
+        "id": 40,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 40,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 40,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_40_p0.json",
+        "sha256": "1dc423e0e2656f7ec993bf9e0c04ddbb34403b3b62b93a1fc8291d425cf410a5",
+        "size": 415473,
+        "mtime_utc": "2026-10-10T11:17:31.102529+00:00"
+      },
+      "next_command": {
+        "id": 41,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 41,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 41,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_41_p0.json",
+        "sha256": "bc75328bd0214a1e6135ce48e5cadf1ae8c33afaf9af5c912de94eff8d90657d",
+        "size": 415472,
+        "mtime_utc": "2026-10-10T11:17:35.389651+00:00"
+      },
+      "next_command": {
+        "id": 42,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 42,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 42,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_42_p0.json",
+        "sha256": "fbdefd27ea7ed96dad4ef84a5f82d8dfa89df8ed7d4850d7ea15445e1448e927",
+        "size": 415472,
+        "mtime_utc": "2026-10-10T11:17:39.303313+00:00"
+      },
+      "next_command": {
+        "id": 43,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 69,
+        "y": 34
+      },
+      "result": {
+        "error": null,
+        "id": 43,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 43,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_43_p0.json",
+        "sha256": "824eb1f54a6865b8cd424b58082041e47e5be72880fa426e7db14a09dc423c1e",
+        "size": 415472,
+        "mtime_utc": "2026-10-10T11:17:43.476945+00:00"
+      },
+      "next_command": {
+        "id": 44,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 70,
+        "y": 34
+      },
+      "result": {
+        "error": null,
+        "id": 44,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 44,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_44_p0.json",
+        "sha256": "8be630aa35b6fa89550b7ccbbf7dad51d17cf05111b9cf6a378f5ad6f68611cb",
+        "size": 415471,
+        "mtime_utc": "2026-10-10T11:17:47.913961+00:00"
+      },
+      "next_command": {
+        "id": 45,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 70,
+        "y": 33
+      },
+      "result": {
+        "error": null,
+        "id": 45,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 45,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_45_p0.json",
+        "sha256": "eb1d4d6695194673d39bca7a14ce37cd5769b09d2c860232638a72ade4af868b",
+        "size": 415989,
+        "mtime_utc": "2026-10-10T11:17:51.846586+00:00"
+      },
+      "next_command": {
+        "id": 46,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 46,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 132,
+      "step": 46,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_46_p0.json",
+        "sha256": "008328c4f35925b4763e0d244f629ab772272e1efa6f0ff1a8d6cdd41611a0f6",
+        "size": 415988,
+        "mtime_utc": "2026-10-10T11:17:56.253795+00:00"
+      },
+      "next_command": {
+        "id": 47,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 132,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 47,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 48,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_48_p0.json",
+        "sha256": "1710ee7c0e0a949d1366dc263ba67a545ceb033289e06cfe26eb968da5cf53da",
+        "size": 412117,
+        "mtime_utc": "2026-10-10T11:18:08.490900+00:00"
+      },
+      "next_command": {
+        "id": 49,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 73,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 49,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 49,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_49_p0.json",
+        "sha256": "5d6c1dd2aa2eb69e6e7218a6fee58534d35c647964fe5489d1230e3b028dfb0f",
+        "size": 413395,
+        "mtime_utc": "2026-10-10T11:18:12.064920+00:00"
+      },
+      "next_command": {
+        "id": 50,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 73,
+        "y": 25
+      },
+      "result": {
+        "error": null,
+        "id": 50,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 50,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_50_p0.json",
+        "sha256": "9b7ff890ab4e8211e04f4c75e80f76e63b05a34bae28c6e87d9bd68897f51381",
+        "size": 414424,
+        "mtime_utc": "2026-10-10T11:18:16.212697+00:00"
+      },
+      "next_command": {
+        "id": 51,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 51,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 51,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_51_p0.json",
+        "sha256": "d11984afcf018dd7ddc51cbf5ef59bc7de9ae38cae1af385cf64c11061847023",
+        "size": 416736,
+        "mtime_utc": "2026-10-10T11:18:20.217452+00:00"
+      },
+      "next_command": {
+        "id": 52,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 52,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 52,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_52_p0.json",
+        "sha256": "37bac2ba4cb3975866cb2d6a2112eb6a333b2f82902c1b5dba380c7cfb78ea27",
+        "size": 416736,
+        "mtime_utc": "2026-10-10T11:18:23.824455+00:00"
+      },
+      "next_command": {
+        "id": 53,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 53,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 53,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_53_p0.json",
+        "sha256": "9aeb6c0736877e3c56e5f7c6efed98970d32e79780b3b8d384170ecb1e7e4cbf",
+        "size": 416736,
+        "mtime_utc": "2026-10-10T11:18:27.729918+00:00"
+      },
+      "next_command": {
+        "id": 54,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 54,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 54,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_54_p0.json",
+        "sha256": "06bd2b58ae62b1beffd4bed9f02c1a0dde14bea98d90e3fbf15864e05f9143dc",
+        "size": 416735,
+        "mtime_utc": "2026-10-10T11:18:31.569661+00:00"
+      },
+      "next_command": {
+        "id": 55,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 55,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 55,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_55_p0.json",
+        "sha256": "3d25b60219e274ceb459514eda711a170b19bcabaf1cd48d774457b7f6b5b6e4",
+        "size": 416735,
+        "mtime_utc": "2026-10-10T11:18:36.288449+00:00"
+      },
+      "next_command": {
+        "id": 56,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 70,
+        "y": 32
+      },
+      "result": {
+        "error": null,
+        "id": 56,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 56,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_56_p0.json",
+        "sha256": "2f2a3d67fdaedad949d31fdc5eb68d10bd7a24f2ed3125601ea16963ff1fa7eb",
+        "size": 417264,
+        "mtime_utc": "2026-10-10T11:18:41.242446+00:00"
+      },
+      "next_command": {
+        "id": 57,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 69,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 57,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 57,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_57_p0.json",
+        "sha256": "221d04418db1085b1ba23c3da5121e374f2e8cfe219eea90b6ddcbbb3fb90162",
+        "size": 417782,
+        "mtime_utc": "2026-10-10T11:18:45.841031+00:00"
+      },
+      "next_command": {
+        "id": 58,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 58,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 133,
+      "step": 58,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_58_p0.json",
+        "sha256": "64b2ce717c21c52482d0567a7d230463b2857d20a7e2c128a3b8b15bd269290d",
+        "size": 417781,
+        "mtime_utc": "2026-10-10T11:18:50.437577+00:00"
+      },
+      "next_command": {
+        "id": 59,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 133,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 59,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 63,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_63_p0.json",
+        "sha256": "49a2eb5c4f44f87eb4f0b57f356b74171d25ffeb06072434d4ce06584743b5f3",
+        "size": 412560,
+        "mtime_utc": "2026-10-10T11:19:17.859150+00:00"
+      },
+      "next_command": {
+        "id": 64,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 74,
+        "y": 24
+      },
+      "result": {
+        "error": null,
+        "id": 64,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 64,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_64_p0.json",
+        "sha256": "cf6626e21caa59214a11fac02de465b1c0ae196e17a28833bc8941a4ba9e4f32",
+        "size": 413911,
+        "mtime_utc": "2026-10-10T11:19:21.738456+00:00"
+      },
+      "next_command": {
+        "id": 65,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1002,
+        "version": 1,
+        "x": 73,
+        "y": 23
+      },
+      "result": {
+        "error": null,
+        "id": 65,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1002,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 65,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_65_p0.json",
+        "sha256": "168dcdbc798dfefe773e8c213ecd3695554e587dade74726dd5e7d20f2f0ecea",
+        "size": 414684,
+        "mtime_utc": "2026-10-10T11:19:25.627323+00:00"
+      },
+      "next_command": {
+        "id": 66,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 66,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 66,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_66_p0.json",
+        "sha256": "071cf72d3f613a541dc9792a4ee3580bcbe0b4cf77b85f1d5c6678589d9bb3a0",
+        "size": 417785,
+        "mtime_utc": "2026-10-10T11:19:29.421366+00:00"
+      },
+      "next_command": {
+        "id": 67,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 67,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 67,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_67_p0.json",
+        "sha256": "865bf374df246aadc1f830cddbbe73dea9059c68de729a48b2740e2c6a5df7d8",
+        "size": 417785,
+        "mtime_utc": "2026-10-10T11:19:34.140385+00:00"
+      },
+      "next_command": {
+        "id": 68,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 68,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 68,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_68_p0.json",
+        "sha256": "a27d26ce6e0993814c225346bcf54c34032e16b07193f5fdba9d4d39d110dfbb",
+        "size": 417785,
+        "mtime_utc": "2026-10-10T11:19:38.589596+00:00"
+      },
+      "next_command": {
+        "id": 69,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 69,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 69,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_69_p0.json",
+        "sha256": "38eff77d5ad80aeb4feb9aecc2cd4ad7b49501a63313ecedd00dc3a011e18378",
+        "size": 417784,
+        "mtime_utc": "2026-10-10T11:19:42.931319+00:00"
+      },
+      "next_command": {
+        "id": 70,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 70,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 70,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_70_p0.json",
+        "sha256": "fa4262f959bfbffc4c01a7378570d5960545c62c6c5d41dbfe807e8a2031307b",
+        "size": 417784,
+        "mtime_utc": "2026-10-10T11:19:47.124371+00:00"
+      },
+      "next_command": {
+        "id": 71,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 70,
+        "y": 30
+      },
+      "result": {
+        "error": null,
+        "id": 71,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 71,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_71_p0.json",
+        "sha256": "3674646f4cc216e5c6fb357c159cfae2b5da8fb7d3850c76c767dde58550c300",
+        "size": 418799,
+        "mtime_utc": "2026-10-10T11:19:51.878191+00:00"
+      },
+      "next_command": {
+        "id": 72,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 70,
+        "y": 29
+      },
+      "result": {
+        "error": null,
+        "id": 72,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 72,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_72_p0.json",
+        "sha256": "377ecd58285a4ef21379c34453d879f00187c6d021df82ab5150bf8284db1a39",
+        "size": 420071,
+        "mtime_utc": "2026-10-10T11:19:55.910134+00:00"
+      },
+      "next_command": {
+        "id": 73,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 73,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 134,
+      "step": 73,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_73_p0.json",
+        "sha256": "d301630753e5bda8d7139b0063e000a0335aabb8048c52a21401b658e63f3995",
+        "size": 420070,
+        "mtime_utc": "2026-10-10T11:20:00.256273+00:00"
+      },
+      "next_command": {
+        "id": 74,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 134,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 74,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 76,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_76_p0.json",
+        "sha256": "98e6863f836bd59a05014548d57ec20a2a05bba0f396ddc105236322399a758e",
+        "size": 410546,
+        "mtime_utc": "2026-10-10T11:20:18.420710+00:00"
+      },
+      "next_command": {
+        "id": 77,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 77,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 77,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_77_p0.json",
+        "sha256": "05b1957c4000d19f9584993ac3fcac200e6fd77d5ee6a436f0c51f5e0c1892ed",
+        "size": 412858,
+        "mtime_utc": "2026-10-10T11:20:22.445910+00:00"
+      },
+      "next_command": {
+        "id": 78,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 78,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 78,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_78_p0.json",
+        "sha256": "66a099c1a8d427595435baaf6e39963e8e763947dccf158db24b719a7672d943",
+        "size": 412858,
+        "mtime_utc": "2026-10-10T11:20:26.421247+00:00"
+      },
+      "next_command": {
+        "id": 79,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 79,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 79,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_79_p0.json",
+        "sha256": "c36941bfa1ea54d2958db4ac17eeffa453fb1433eeb1f1a31414f00997dd5817",
+        "size": 412858,
+        "mtime_utc": "2026-10-10T11:20:30.483373+00:00"
+      },
+      "next_command": {
+        "id": 80,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 80,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 80,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_80_p0.json",
+        "sha256": "9530a2b091d6d2d1b209c11c04a1ba38275f29c01a877852ebb79bca0f07b240",
+        "size": 412857,
+        "mtime_utc": "2026-10-10T11:20:34.982094+00:00"
+      },
+      "next_command": {
+        "id": 81,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 81,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 81,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_81_p0.json",
+        "sha256": "7178916b74c174267200ca15ed0cdab9223a984ddca99d611d0581aea0ead3d0",
+        "size": 412857,
+        "mtime_utc": "2026-10-10T11:20:39.873670+00:00"
+      },
+      "next_command": {
+        "id": 82,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 71,
+        "y": 29
+      },
+      "result": {
+        "error": null,
+        "id": 82,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 82,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_82_p0.json",
+        "sha256": "5bc995895cb604f6d74d85eb219a80ab458b71e3640db0756aea02d2dd0ec153",
+        "size": 414152,
+        "mtime_utc": "2026-10-10T11:20:44.536581+00:00"
+      },
+      "next_command": {
+        "id": 83,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 72,
+        "y": 28
+      },
+      "result": {
+        "error": null,
+        "id": 83,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 83,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_83_p0.json",
+        "sha256": "af6460705952b4927198d78f5415913c2ae41b5fd373c48f5970b7cafb36cd93",
+        "size": 415191,
+        "mtime_utc": "2026-10-10T11:20:49.952677+00:00"
+      },
+      "next_command": {
+        "id": 84,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 84,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 135,
+      "step": 84,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_84_p0.json",
+        "sha256": "dc8b68228be31d132d6f375c3874088794c3f331ac1fcf1d1c129edd687748bc",
+        "size": 415190,
+        "mtime_utc": "2026-10-10T11:20:54.045276+00:00"
+      },
+      "next_command": {
+        "id": 85,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 135,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 85,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 87,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_87_p0.json",
+        "sha256": "9532a133b64ccca1b537584f15b4443a555c2749da7efc25940b083809b6a707",
+        "size": 410854,
+        "mtime_utc": "2026-10-10T11:21:12.856664+00:00"
+      },
+      "next_command": {
+        "id": 88,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 88,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 88,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_88_p0.json",
+        "sha256": "09beaf5f8a506d5ef88ea911817bce47f05adc268bfb7e53ab985f3615a8cbdc",
+        "size": 413955,
+        "mtime_utc": "2026-10-10T11:21:16.863838+00:00"
+      },
+      "next_command": {
+        "id": 89,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 89,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 89,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_89_p0.json",
+        "sha256": "d34dbc15c62be470fab494cddd68fa6b6ee6fdbde5eceb79711cbbfe2bcc1f67",
+        "size": 413955,
+        "mtime_utc": "2026-10-10T11:21:20.828317+00:00"
+      },
+      "next_command": {
+        "id": 90,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 90,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 90,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_90_p0.json",
+        "sha256": "32aab3ecea819a79048c9b53c7c018007f6a528698020285b6ebe338e1866b94",
+        "size": 413955,
+        "mtime_utc": "2026-10-10T11:21:25.651058+00:00"
+      },
+      "next_command": {
+        "id": 91,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 91,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 91,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_91_p0.json",
+        "sha256": "7afc39eb3b14a365f866dd075490c7e1ab9e74b729f6123d8b84f5bf9eeaab9e",
+        "size": 413954,
+        "mtime_utc": "2026-10-10T11:21:29.774215+00:00"
+      },
+      "next_command": {
+        "id": 92,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 92,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 92,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_92_p0.json",
+        "sha256": "20536250b0ef1c0db761779b1e480c3f050bc913c19b2066a33a8d9bbaa742eb",
+        "size": 413954,
+        "mtime_utc": "2026-10-10T11:21:34.039648+00:00"
+      },
+      "next_command": {
+        "id": 93,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 72,
+        "y": 27
+      },
+      "result": {
+        "error": null,
+        "id": 93,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 93,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_93_p0.json",
+        "sha256": "cc53eda11ee8532023a7d03ebc4b56ff34ad2ae3c1c434d078469c7a2eb571e9",
+        "size": 414994,
+        "mtime_utc": "2026-10-10T11:21:38.395191+00:00"
+      },
+      "next_command": {
+        "id": 94,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 73,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 94,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 94,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_94_p0.json",
+        "sha256": "be0754c558b3d71384d889c10143391d672d9b6e3a8485f8ee94a654845472ef",
+        "size": 416272,
+        "mtime_utc": "2026-10-10T11:21:42.580364+00:00"
+      },
+      "next_command": {
+        "id": 95,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 73,
+        "y": 25
+      },
+      "result": {
+        "error": null,
+        "id": 95,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 95,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_95_p0.json",
+        "sha256": "88cbcfc7e6d22e9d0e392e34d327064bd7ffd9b17327453fdc27be8bb8fc6979",
+        "size": 417301,
+        "mtime_utc": "2026-10-10T11:21:46.777857+00:00"
+      },
+      "next_command": {
+        "id": 96,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 96,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 96,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_96_p0.json",
+        "sha256": "5e923daa35a5dddcdd660d772d3174e1a0de869bf2d5d6d6d9b2289f30cabf01",
+        "size": 417819,
+        "mtime_utc": "2026-10-10T11:21:50.748613+00:00"
+      },
+      "next_command": {
+        "id": 97,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 97,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 97,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_97_p0.json",
+        "sha256": "2108ac8cc0688f9dbfff3a96a8a45f3c3b91fdaf0c43e5320b9d394403c77778",
+        "size": 417819,
+        "mtime_utc": "2026-10-10T11:21:55.163199+00:00"
+      },
+      "next_command": {
+        "id": 98,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 3531,
+        "version": 1,
+        "x": 64,
+        "y": 39
+      },
+      "result": {
+        "error": null,
+        "id": 98,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 136,
+      "step": 98,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_98_p0.json",
+        "sha256": "83a082b59f6b8b1c3b2701439c51da5810e61bfc6171b2219e52ab3d693df327",
+        "size": 418345,
+        "mtime_utc": "2026-10-10T11:21:59.545461+00:00"
+      },
+      "next_command": {
+        "id": 99,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 136,
+        "type": "move",
+        "unit": 3531,
+        "version": 1,
+        "x": 64,
+        "y": 38
+      },
+      "result": {
+        "error": null,
+        "id": 99,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 100,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_100_p0.json",
+        "sha256": "bd3ae11877162c0e22dbf626db4c06024e9273b605211f12cd1c1f26e3410a71",
+        "size": 412186,
+        "mtime_utc": "2026-10-10T11:22:13.818665+00:00"
+      },
+      "next_command": {
+        "id": 101,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 101,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 101,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_101_p0.json",
+        "sha256": "6db6bb14ae0ad4a544779c504607b7334a184a8fc8c956c1669c4f3f0486a535",
+        "size": 414498,
+        "mtime_utc": "2026-10-10T11:22:17.841166+00:00"
+      },
+      "next_command": {
+        "id": 102,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 102,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 102,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_102_p0.json",
+        "sha256": "c1959ece8363d1761b0994879ca89e476704d1162771c91113d5d1365eeefb55",
+        "size": 414498,
+        "mtime_utc": "2026-10-10T11:22:21.925162+00:00"
+      },
+      "next_command": {
+        "id": 103,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 103,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 103,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_103_p0.json",
+        "sha256": "be3badd6f4fba43f051fabbd29824d52edf206c5b8742a12bad5c34523528e01",
+        "size": 414498,
+        "mtime_utc": "2026-10-10T11:22:25.837650+00:00"
+      },
+      "next_command": {
+        "id": 104,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 20,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 104,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 104,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_104_p0.json",
+        "sha256": "db22e8315a779b3323006734a4d409223479d5264b58337f78be950ffc50037e",
+        "size": 414497,
+        "mtime_utc": "2026-10-10T11:22:29.671197+00:00"
+      },
+      "next_command": {
+        "id": 105,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1003,
+        "version": 1,
+        "x": 19,
+        "y": 26
+      },
+      "result": {
+        "error": null,
+        "id": 105,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 105,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_105_p0.json",
+        "sha256": "5f082f2384adac378139501e4f99fbc38bacef3a45a7dca7f35bbd9f700f05b2",
+        "size": 414497,
+        "mtime_utc": "2026-10-10T11:22:34.039527+00:00"
+      },
+      "next_command": {
+        "id": 106,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 74,
+        "y": 24
+      },
+      "result": {
+        "error": null,
+        "id": 106,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 106,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_106_p0.json",
+        "sha256": "b44e91dc60ff9ec55a73d0d6912a39cdb27c305ac06b9e716971f4d7dcaa8b9f",
+        "size": 415766,
+        "mtime_utc": "2026-10-10T11:22:38.209893+00:00"
+      },
+      "next_command": {
+        "id": 107,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 73,
+        "y": 23
+      },
+      "result": {
+        "error": null,
+        "id": 107,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 107,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_107_p0.json",
+        "sha256": "ec6c5d6f73df8be200ccdde00fe6e9fa3b14df9f1a4d2049a72e3488d69158a1",
+        "size": 416538,
+        "mtime_utc": "2026-10-10T11:22:42.650741+00:00"
+      },
+      "next_command": {
+        "id": 108,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1628,
+        "version": 1,
+        "x": 73,
+        "y": 22
+      },
+      "result": {
+        "error": null,
+        "id": 108,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 108,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_108_p0.json",
+        "sha256": "7ad721d7f1530d7548720fb3cfeae23e017fb2d5d9ff1ceee2a97e96c6dd9dd9",
+        "size": 418146,
+        "mtime_utc": "2026-10-10T11:22:46.980150+00:00"
+      },
+      "next_command": {
+        "id": 109,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 68,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 109,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 109,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_109_p0.json",
+        "sha256": "ea069029cbda844889c7bcfc837075f5165e74161b03b9477d5f8da1f372f3f7",
+        "size": 418928,
+        "mtime_utc": "2026-10-10T11:22:51.767828+00:00"
+      },
+      "next_command": {
+        "id": 110,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 1758,
+        "version": 1,
+        "x": 67,
+        "y": 31
+      },
+      "result": {
+        "error": null,
+        "id": 110,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 137,
+      "step": 110,
+      "endpoint": false,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_110_p0.json",
+        "sha256": "978ca1162a87626d86be97b995da8fec550756025fe4ddccb41a31de582cab64",
+        "size": 418928,
+        "mtime_utc": "2026-10-10T11:22:55.977854+00:00"
+      },
+      "next_command": {
+        "id": 111,
+        "op": "action",
+        "phase": "human_active",
+        "player": 0,
+        "symbol": "-",
+        "turn": 137,
+        "type": "move",
+        "unit": 3531,
+        "version": 1,
+        "x": 63,
+        "y": 37
+      },
+      "result": {
+        "error": null,
+        "id": 111,
+        "status": "ok"
+      },
+      "ready": [
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    },
+    {
+      "run": "r11-t128-h",
+      "turn": 138,
+      "step": 112,
+      "endpoint": true,
+      "blocking_type": 3,
+      "observation": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-h\\sessions\\episode-interactive-1\\obs_step_112_p0.json",
+        "sha256": "665caf4e4a009ada352ac30c5437137ba2a45ddf245a07b4357cddba16772c28",
+        "size": 413518,
+        "mtime_utc": "2026-10-10T11:23:11.234848+00:00"
+      },
+      "next_command": null,
+      "result": "OPEN_AT_ENDPOINT",
+      "ready": [
+        {
+          "unit": 1003,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1628,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 1758,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        },
+        {
+          "unit": 3531,
+          "needs_order": true,
+          "can_continue_mission": false,
+          "mission": null
+        }
+      ]
+    }
+  ],
+  "engine_acknowledgments": [
+    {
+      "run": "r11-t139-j",
+      "event": {
+        "seq": 1,
+        "turn": 145,
+        "phase": "engine_callback",
+        "type": "intro_greeting",
+        "from": 19,
+        "state": 0,
+        "animation": 1,
+        "data": -1,
+        "action": "close"
+      },
+      "journal": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-j\\sessions\\episode-interactive-1\\events.jsonl",
+        "sha256": "ff6fa45d5c1a5e267b63a51da98e1e7c72051a48ac774a4bcf0140b8148f7106",
+        "size": 133,
+        "mtime_utc": "2026-10-10T11:37:32.939956+00:00"
+      },
+      "legal_option": "Return / close",
+      "policy": "Existing explicit --intro-greeting close: DEFAULT_ROOT + INTRO + data=-1 only; complete the active request after the callback frame returns. No trade or diplomatic response selected."
+    }
+  ],
+  "coverage": {
+    "events": {
+      "status": "NOT REACHED",
+      "boundaries": 0
+    },
+    "diplomacy": {
+      "status": "OBSERVED",
+      "boundaries": 14,
+      "intro_greeting_closes": 1
+    },
+    "congress": {
+      "status": "NOT REACHED",
+      "boundaries": 0
+    },
+    "promotions": {
+      "status": "NOT REACHED",
+      "boundaries": 0
+    },
+    "policies": {
+      "status": "OBSERVED",
+      "boundaries": 1
+    },
+    "production": {
+      "status": "OBSERVED",
+      "boundaries": 8
+    },
+    "research": {
+      "status": "OBSERVED",
+      "boundaries": 2
+    },
+    "unit_orders": {
+      "status": "OBSERVED",
+      "boundaries": 93
+    }
+  },
+  "named_gaps": [
+    {
+      "id": "R11-04",
+      "state": 4,
+      "supported": [
+        "Refuse"
+      ],
+      "not_supported": [
+        "Accept current offer",
+        "Edit / counteroffer"
+      ],
+      "measured": "Full original offer item tuples remain in the observed dialog and native trade_offers.jsonl."
+    },
+    {
+      "id": "R11-09",
+      "state": 13,
+      "supported": [
+        1
+      ],
+      "not_supported": [
+        2
+      ],
+      "measured": "Speaker14 warning at T133; Sorry leaves both friendship bits and recent assistance unchanged. Hostile response native NOT RUN."
+    }
+  ],
+  "limits": [
+    "Coverage is these deterministic ten-turn paths and their endpoint observations, not every alternative human choice.",
+    "Empty event/Congress/promotion legal sets are NOT REACHED, not native acceptance of those paths.",
+    "Unit-order records identify observed readiness and the actual legal command used; arbitrary alternative moves are not exhaustively enumerated.",
+    "A legal diplomatic Refuse choice is successful gameplay, not a boundary refusal."
+  ]
+}

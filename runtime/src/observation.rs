@@ -80,6 +80,8 @@ struct OwnDetails { version: i64, player: i64, units: Vec<UnitOrders>, cities: V
 #[serde(deny_unknown_fields)]
 struct UnitOrders {
     id: i64, activity: i64, automated: bool,
+    #[serde(default)] needs_order: Option<bool>,
+    #[serde(default)] can_continue_mission: Option<bool>,
     #[serde(deserialize_with = "nullable")] mission: Option<Mission>,
 }
 #[derive(Deserialize, PartialEq, Eq)]
@@ -365,6 +367,10 @@ impl Observation {
                 if u.activity < -1 || u.mission.as_ref().is_some_and(|m| m.kind < 0 || m.push_turn < 0 || m.push_turn > self.turn) {
                     return Err("invalid own unit orders".into());
                 }
+                if u.needs_order.is_some() != u.can_continue_mission.is_some()
+                    || u.can_continue_mission == Some(true) && u.mission.is_none() {
+                    return Err("invalid native mission readiness".into());
+                }
             }
             for c in &d.cities {
                 if c.food100 < 0 || c.growth_threshold <= 0 || c.yields.is_empty()
@@ -389,8 +395,8 @@ impl Observation {
             }
             let choices = self.choices.as_ref().ok_or("v2 observation requires choices")?;
             if let Some(dialogs) = &choices.diplomacy {
-                if dialogs.len()>1 || dialogs.iter().any(|d| d.state!=28 || !contacts.contains(&d.from) || d.message.is_empty()
-                    || d.options.iter().map(|o| o.id).collect::<Vec<_>>() != vec![1,2]
+                if dialogs.len()>1 || dialogs.iter().any(|d| ![4,12,13,28].contains(&d.state) || !contacts.contains(&d.from) || d.message.is_empty()
+                    || d.options.iter().map(|o| o.id).collect::<Vec<_>>() != if d.state==28 { vec![1,2] } else if d.state==13 { vec![1] } else { vec![0] }
                     || d.options.iter().any(|o| !o.text_key.starts_with("TXT_KEY_") || o.text.is_empty())) {
                     return Err("invalid mandatory diplomacy dialog".into());
                 }
@@ -524,12 +530,19 @@ impl Observation {
             }
             return Ok(Some(city.id));
         }
-        if matches!(action.kind.as_str(), "move" | "skip" | "found" | "build" | "attack" | "ranged_attack" | "promote" | "promotion") {
+        if matches!(action.kind.as_str(), "move" | "skip" | "found" | "build" | "continue_mission" | "attack" | "ranged_attack" | "promote" | "promotion") {
             let unit = self.own.units.iter().find(|u| u.id == action.unit).ok_or("observed own unit is missing")?;
             if matches!(action.kind.as_str(), "move" | "found" | "build" | "attack" | "ranged_attack") && unit.moves <= 0 {
                 return Err("observed unit has no movement".into());
             }
             match action.kind.as_str() {
+                "continue_mission" => {
+                    let order = self.own.details.as_ref().and_then(|d| d.units.iter().find(|u| u.id == action.unit))
+                        .ok_or("saved mission observation missing")?;
+                    if order.can_continue_mission != Some(true) || order.mission.is_none() || unit.moves <= 0 {
+                        return Err("saved movement mission is not executable".into());
+                    }
+                }
                 "move" if (unit.x, unit.y) == (action.x, action.y) => return Err("observed move has no position effect".into()),
                 "found" if unit.kind != "UNIT_SETTLER" => return Err("observed founding unit is not a Settler".into()),
                 "build" => {

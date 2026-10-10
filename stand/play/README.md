@@ -1,4 +1,30 @@
-# R6 loaded terminal play (partial acceptance)
+# R11 owner-game continuation
+
+The R11 x64/43-civ profile loads the copied Europe Giant owner game. Its measured
+continuations, exact binary hashes, timings and remaining gaps are in
+[R11 evidence](../evidence/r11-owner-game.json) and [REPORT](../../host/REPORT.md).
+Use a new output directory under `stand/runs` (the D: junction).
+
+For a copied CIV5 v8 input, the client reads its activated-mod/DLC header and
+passes that explicit registry to the host. A new client loading a runtime v2 save
+also needs its matching `--mods` registry; the owner's is
+`stand/scenarios/r11_owner_mods.json`. Saves still require the same binary/data
+profile. R11 adds no save migration.
+
+The selected unit shows native `needs_order` and `continue_mission=available`.
+Use `continue_mission` to execute its saved MOVE_TO before ending the turn.
+Sleeping units and queued construction retain their engine-owned orders.
+Pending diplomacy displays the real supported buttons: state12 Back0, state13
+Sorry1, state4 Refuse0, and state28 Yes1/No2. Accept/counteroffer (R11-04) and the
+hostile state13 response (R11-09) remain unsupported and are stated in the dialog.
+
+The deterministic measurement runner is `stand/owner_game.py`. Its explicit
+`owner-game` profile uses summary journals, persistent IO, raw hashes every ten
+turns and EOF cleanup on guard failure. The terminal client's ordinary profile
+retains its existing hashing/containment settings; the measured sparse timings
+must not be attributed to those defaults.
+
+# R6 loaded terminal play (historical partial acceptance)
 
 R5 supports audited `--load <private .Civ5Save or matching-profile v1 save>` and `reload`
 (save/close, then load in a fresh engine segment without exiting the client). The x64 host and
