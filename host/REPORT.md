@@ -1,3 +1,195 @@
+# C3f
+
+**STATUS: PARTIAL. P2: FAIL.** 648 PASS / 2 FAIL / 0 NOT RUN of 650; max 103, RGB RMSE 3.312341, 261563 pixels >2/255. All seven menu-label diagnostic offsets are zero; VersionNumber remains zero.
+
+Step 1 re-executed all 45 eager routes: **38 complete, 37 diagnostic-free, seven incomplete; 96/96 includes and 40/40 invoked callbacks in 35 contexts**. No previously complete route regressed. Final counts are unchanged. ToolTips is a separate completed support context. Provider code paths and the two GAMECORE float32 color expectations/tolerance are unchanged; their disposition belongs to C2f.
+
+| Handoff step | Contract implementation and limit |
+|---|---|
+| 1 | C2-LOAD-25–27: filter BaseGame plus one declared set/platform before existing priority/submount/import resolution. Expansion2/PC selects BaseGame MainMenu XML 24182a32…; record new eligible roots and closure separately. Common-art rank remains a declared fixture assumption. |
+| 2 | C2-LAYOUT-10–14 and C2-STYLE-12: ordinary traversal has no parent-rectangle child clip; caller-owned NoClip, specialized Stack/ScrollPanel dispatch and scrolling origins; grid, creation-order children, then GridButton caption. Hidden/mouse-over suppression retained. |
+| 3 | C2-LAYOUT-15, C2-TEXT-27–29, C2-SCALE-02/10: source-derived Grid/Stack/Exit geometry; GridButton caption uses its measured label and floored TextOffset. Exit remains directly anchored to Grid. Screen transform, anchor rounding and other button behavior retained; no per-label corrections. |
+| 4 | C2-STYLE-13 and C2-TEXTURE-09–12: actual selected styles retain distinct 70/80 borders; verify existing omitted/explicit stretch and ignored TextureSize behavior. Texture/index identity and existing supported logical-edge clamp retained; source-absent detail stays absent. |
+| 5 | C2-TEXTURE-13/14 and C2-SCALE-07/11–13: isolated BC1 reference decoder, smooth lookup and sample-center arithmetic. Runtime BC1 decode, shader, alpha/gamma/blend/output rounding unchanged. Reference arithmetic is not native GPU output; PIPELINE/BC1 remain open. |
+| 6 | Full 650-vector audit, self-test, stable own P2 triplet, unchanged 45 A4c regions, hashes and labelled side-by-side/diff preview. Source/GPU UNKNOWNs and measured residuals prevent PASS. |
+
+## Executed cycles
+
+Every successful build ran all 650 vectors, client self-test and three own P2 frames, then c3d_measure on all 45 fixed A4c regions. Final step 6 repeats checks without rebuilding. All self-tests and triplet stability checks pass. Python tools: 49 tests PASS; contract schema: 650 vectors/27 families PASS; comparator/fixed-region self-tests PASS.
+
+| Cycle | PASS / FAIL / NOT RUN | Full-frame max / RMSE / px>2 | Own frame SHA256 |
+|---|---|---|---|
+| baseline | 479 / 171 / 0 | 255 / 24.274441 / 577881 | `fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7` |
+| step1 | 492 / 158 / 0 | 241 / 11.786584 / 287346 | `6e706d261c0a21bf01af34bec04ecae0f3d98e417b1c4b7494085b713f4479bb` |
+| step1b | 493 / 157 / 0 | 241 / 11.786584 / 287346 | `6e706d261c0a21bf01af34bec04ecae0f3d98e417b1c4b7494085b713f4479bb` |
+| step2 | 560 / 90 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+| step3 | 594 / 56 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+| step3b | 594 / 56 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+| step4 | 610 / 40 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+| step5 | 648 / 2 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+| step6 | 648 / 2 / 0 | 103 / 3.312341 / 261563 | `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d` |
+
+## Fixed-region before/after
+
+| Region | Fixed physical rectangle | Before max / RMSE / px>2 | After max / RMSE / px>2 |
+|---|---|---|---|
+| background | [0, 0, 3834, 2120] | 255 / 24.274441 / 577881 | 103 / 3.312341 / 261563 |
+| logo | [2574, 0, 1260, 400] | 103 / 7.495231 / 78863 | 103 / 7.495231 / 78863 |
+| frame | [1434, 620, 968, 1008] | 255 / 65.455030 / 439313 | 103 / 7.058521 / 140394 |
+| SinglePlayerButton | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 76 / 5.475479 / 7010 |
+| SinglePlayerButton.label | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 76 / 5.475479 / 7010 |
+| MultiplayerButton | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 85 / 3.366843 / 1230 |
+| MultiplayerButton.label | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 85 / 3.366843 / 1230 |
+| ModsButton | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 60 / 2.848900 / 669 |
+| ModsButton.label | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 60 / 2.848900 / 669 |
+| OptionsButton | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 60 / 2.773909 / 665 |
+| OptionsButton.label | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 60 / 2.773909 / 665 |
+| OtherButton | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 60 / 2.739030 / 662 |
+| OtherButton.label | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 60 / 2.739030 / 662 |
+| ExpansionRulesSwitch | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 60 / 2.813848 / 664 |
+| ExpansionRulesSwitch.label | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 60 / 2.813848 / 664 |
+| ExitButton | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 89 / 5.439660 / 4509 |
+| ExitButton.label | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 89 / 5.439660 / 4509 |
+| VersionNumber.label | [1854, 2072, 128, 24] | 2 / 0.633621 / 0 | 2 / 0.633621 / 0 |
+| topframe.dds | [1406, 422, 1024, 256] | 235 / 68.345082 / 114806 | 101 / 8.043278 / 71674 |
+| bottomframe.dds | [1406, 1402, 1024, 256] | 255 / 67.070684 / 139273 | 103 / 9.039337 / 54381 |
+| topframe_MainMenu_Detail.dds | [1408, 640, 928, 64] | 235 / 96.264747 / 57136 | 89 / 8.387704 / 17056 |
+| WindowTrimLeft.dds | [1470, 710, 164, 792] | 255 / 66.214482 / 99543 | 83 / 9.428105 / 31179 |
+| WindowTrimRight.dds | [2204, 710, 164, 792] | 254 / 66.378083 / 97439 | 89 / 9.628570 / 31265 |
+| bar300x2.dds | [1618, 816, 600, 2] | 92 / 3.241527 / 8 | 1 / 0.317980 / 0 |
+| bar300x2.dds | [1618, 906, 600, 2] | 1 / 0.307318 / 0 | 1 / 0.307318 / 0 |
+| bar300x2.dds | [1618, 996, 600, 2] | 1 / 0.250555 / 0 | 1 / 0.250555 / 0 |
+| bar300x2.dds | [1618, 1086, 600, 2] | 1 / 0.328295 / 0 | 1 / 0.328295 / 0 |
+| bar300x2.dds | [1618, 1176, 600, 2] | 1 / 0.333750 / 0 | 1 / 0.333750 / 0 |
+| bar300x2.dds | [1618, 1416, 600, 2] | 195 / 19.004057 / 32 | 1 / 0.322318 / 0 |
+| background.left | [0, 0, 1400, 2120] | 3 / 0.610804 / 2 | 3 / 0.610804 / 2 |
+| topframe.above_grid | [1406, 422, 1024, 198] | 229 / 53.393587 / 59146 | 87 / 6.884755 / 42062 |
+| separator-1.reference-position | [1618, 840, 600, 2] | 240 / 170.862037 / 1100 | 7 / 3.510342 / 488 |
+| separator-2.reference-position | [1618, 930, 600, 2] | 239 / 168.788526 / 1100 | 7 / 3.509432 / 489 |
+| separator-3.reference-position | [1618, 1020, 600, 2] | 238 / 168.254840 / 1100 | 7 / 3.509748 / 485 |
+| separator-4.reference-position | [1618, 1110, 600, 2] | 240 / 164.695691 / 1097 | 7 / 3.505987 / 482 |
+| separator-5.reference-position | [1618, 1200, 600, 2] | 241 / 166.289091 / 1100 | 7 / 3.503015 / 484 |
+| separator-6.reference-position | [1618, 1424, 600, 2] | 238 / 160.803955 / 1128 | 7 / 3.503015 / 483 |
+| SinglePlayerButton.label.ink-union | [1786, 760, 266, 53] | 253 / 124.897929 / 6472 | 1 / 0.307955 / 0 |
+| MultiplayerButton.label.ink-union | [1803, 851, 231, 52] | 252 / 126.944789 / 6235 | 1 / 0.319389 / 0 |
+| ModsButton.label.ink-union | [1863, 940, 111, 53] | 251 / 126.626717 / 3260 | 1 / 0.321038 / 0 |
+| OptionsButton.label.ink-union | [1836, 1030, 164, 53] | 251 / 121.061187 / 4757 | 1 / 0.339414 / 0 |
+| OtherButton.label.ink-union | [1860, 1120, 116, 53] | 245 / 121.590320 / 3638 | 1 / 0.340548 / 0 |
+| ExpansionRulesSwitch.label.ink-union | [1886, 1210, 64, 53] | 251 / 120.255053 / 1757 | 1 / 0.331461 / 0 |
+| ExitButton.label.ink-union | [1887, 1451, 64, 35] | 245 / 123.629716 / 1419 | 1 / 0.437798 / 0 |
+| VersionNumber.label.ink-union | [1859, 2074, 121, 22] | 2 / 0.638917 / 0 | 2 / 0.638917 / 0 |
+
+| Label | Before x,y,w,h | After x,y,w,h |
+|---|---|---|
+| SinglePlayerButton.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| MultiplayerButton.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| ModsButton.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| OptionsButton.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| OtherButton.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| ExpansionRulesSwitch.label | [0, -24, 0, 0] | [0, 0, 0, 0] |
+| ExitButton.label | [0, -8, 0, 0] | [0, 0, 0, 0] |
+| VersionNumber.label | [0, 0, 0, 0] | [0, 0, 0, 0] |
+
+## Nine discrepancy groups
+
+| Discrepancy / region | Fixed physical x,y,w,h | Before max / RMSE / px>2 | After max / RMSE / px>2 |
+|---|---|---|---|
+| A4c-01 topframe.dds | [1406, 422, 1024, 256] | 235 / 68.345082 / 114806 | 101 / 8.043278 / 71674 |
+| A4c-01 topframe.above_grid | [1406, 422, 1024, 198] | 229 / 53.393587 / 59146 | 87 / 6.884755 / 42062 |
+| A4c-02 topframe_MainMenu_Detail.dds | [1408, 640, 928, 64] | 235 / 96.264747 / 57136 | 89 / 8.387704 / 17056 |
+| A4c-03 bottomframe.dds | [1406, 1402, 1024, 256] | 255 / 67.070684 / 139273 | 103 / 9.039337 / 54381 |
+| A4c-04 WindowTrimLeft.dds | [1470, 710, 164, 792] | 255 / 66.214482 / 99543 | 83 / 9.428105 / 31179 |
+| A4c-04 WindowTrimRight.dds | [2204, 710, 164, 792] | 254 / 66.378083 / 97439 | 89 / 9.628570 / 31265 |
+| A4c-04 frame | [1434, 620, 968, 1008] | 255 / 65.455030 / 439313 | 103 / 7.058521 / 140394 |
+| A4c-05 separator-1.reference-position | [1618, 840, 600, 2] | 240 / 170.862037 / 1100 | 7 / 3.510342 / 488 |
+| A4c-05 separator-2.reference-position | [1618, 930, 600, 2] | 239 / 168.788526 / 1100 | 7 / 3.509432 / 489 |
+| A4c-05 separator-3.reference-position | [1618, 1020, 600, 2] | 238 / 168.254840 / 1100 | 7 / 3.509748 / 485 |
+| A4c-05 separator-4.reference-position | [1618, 1110, 600, 2] | 240 / 164.695691 / 1097 | 7 / 3.505987 / 482 |
+| A4c-05 separator-5.reference-position | [1618, 1200, 600, 2] | 241 / 166.289091 / 1100 | 7 / 3.503015 / 484 |
+| A4c-05 separator-6.reference-position | [1618, 1424, 600, 2] | 238 / 160.803955 / 1128 | 7 / 3.503015 / 483 |
+| A4c-06 SinglePlayerButton | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 76 / 5.475479 / 7010 |
+| A4c-06 MultiplayerButton | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 85 / 3.366843 / 1230 |
+| A4c-06 ModsButton | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 60 / 2.848900 / 669 |
+| A4c-06 OptionsButton | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 60 / 2.773909 / 665 |
+| A4c-06 OtherButton | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 60 / 2.739030 / 662 |
+| A4c-06 ExpansionRulesSwitch | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 60 / 2.813848 / 664 |
+| A4c-07 ExitButton | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 89 / 5.439660 / 4509 |
+| A4c-08 logo | [2574, 0, 1260, 400] | 103 / 7.495231 / 78863 | 103 / 7.495231 / 78863 |
+| A4c-09 background.left | [0, 0, 1400, 2120] | 3 / 0.610804 / 2 | 3 / 0.610804 / 2 |
+
+## Vector families
+
+| Family | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|
+| C2-AUDIO-menu | 9 | 0 | 0 |
+| C2-DB | 16 | 0 | 0 |
+| C2-DEFAULTS | 14 | 0 | 0 |
+| C2-EDIT | 23 | 0 | 0 |
+| C2-ENV | 27 | 0 | 0 |
+| C2-EVENT | 14 | 0 | 0 |
+| C2-GAME-menu | 8 | 0 | 0 |
+| C2-GAMECORE-exposure | 10 | 2 | 0 |
+| C2-INPUT | 10 | 0 | 0 |
+| C2-INSTANCE | 24 | 0 | 0 |
+| C2-LAYOUT | 91 | 0 | 0 |
+| C2-LIFETIME | 6 | 0 | 0 |
+| C2-LOAD | 44 | 0 | 0 |
+| C2-LOCALE | 50 | 0 | 0 |
+| C2-MOD-menu | 10 | 0 | 0 |
+| C2-NET-menu | 7 | 0 | 0 |
+| C2-OPTIONS-menu | 12 | 0 | 0 |
+| C2-POPUP | 12 | 0 | 0 |
+| C2-PREGAME-menu | 18 | 0 | 0 |
+| C2-SCALE | 38 | 0 | 0 |
+| C2-SCROLL | 15 | 0 | 0 |
+| C2-STACK | 14 | 0 | 0 |
+| C2-STYLE | 27 | 0 | 0 |
+| C2-TEXT | 84 | 0 | 0 |
+| C2-TEXTURE | 43 | 0 | 0 |
+| C2-TIME | 6 | 0 | 0 |
+| C2-TOOLTIP | 16 | 0 | 0 |
+
+## Source/context and remaining gates
+
+Step 1 re-executed all 45 eager routes: **38 complete, 37 diagnostic-free, seven incomplete; 96/96 includes and 40/40 invoked callbacks in 35 contexts**. No previously complete route regressed. Final counts are unchanged. ToolTips is a separate completed support context. Provider code paths and the two GAMECORE float32 color expectations/tolerance are unchanged; their disposition belongs to C2f.
+
+**Open / NOT VERIFIED:** actual A4b post-activation sources/Common-art rank (MEASURE-C2E-SOURCES), native GPU BC1 precision, shader/sampler/blend/sRGB/output state and exact rounding (MEASURE-C2E-PIPELINE/BC1), native geometry/hit rectangles and AA-rim qualification. Seven incomplete contexts retain the Options SMTP-cache setter, real non-Lua map preview, nonempty CanEnableMod status and GameTypes exposure boundaries in C2f scope. Uninvoked navigation/input callbacks and any game/engine execution are NOT RUN. Zero of the nine discrepancy groups meets the strict plain-pixel limit throughout all its fixed regions; label-bound displacement alone is corrected. See client/spec/c3f-open-questions.md. Combined implementer/Ponytail self-review, not independent acceptance.
+
+Frozen vector Debug DATA `d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd` differs from runtime snapshot `0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c`. Main's hash-named DB copies were copied read-only into own client/out/data; c3c_profile regenerated the own Expansion2 profile. Drift was retained and reported; no snapshots or vectors were edited.
+
+## Reproduction, memory and provenance
+
+Evidence: `stand/evidence/c3f-m1-pixels.json` (hashes/metadata only, <=1 MiB). Progress: `client/out/c3f-progress.md`. Full fixed-region table: `client/out/c3f-final-tables.md`. Labelled preview: `host/work/astra/20261010-c3f/preview.html`; all PNGs remain ignored. The authorized A4b ref-1 is copied into three comparison inputs; this is not a new native stability capture. Comparison uses original physical pixels with no masks, registration or resampling; AA rim is not applied. Diagnostic threshold label bounds do not establish native logical/hit rectangles.
+
+Memory gate: **238 checks, 209 admissions, 29 waits of 60 s** (1740 nominal seconds); minimum admission **6309.949219 MB**, threshold 6144 MB. Gate before every compiler/linker and runtime shader compile; no processes killed. Log SHA256 `12ef3a20e184675cd2ea64217abfa665d586519f7b6ec5e7a3efb0bd0e67712e`. Wait timestamps/free-commit values are preserved in evidence.
+
+| Build cycle | client.exe SHA256 |
+|---|---|
+| baseline | `7969169a01d6f38843ee543883de504edcef79a697a7397fc51a6aa466cdd585` |
+| step1 | `62df750733109b981ad87643b06be5df837eb1310df9325a15b7c152613395c7` |
+| step1b | `4b9c75f3896e20a1b668fcdb7ad3481a271ee78cee38c6917770cbbcb2eff434` |
+| step2 | `9ec57bc1d56bd15862d7dc200931a82287a9a3f59802e5dc9229903d89f3f1b7` |
+| step3 | `2c2615d3d6ea9062b0ec0861ac643ff904470368d60dcfa8caac74137336ee83` |
+| step3b | `33f608b59e093f89760451753d815eea18b56971e7b22300fe0ac560c35bd9c7` |
+| step4 | `b2222f765bd37f4098dc593dc6452e6bd333b1a62e31744c43b645e87411c19e` |
+| step5 | `dd877e9e3c83a2ea59040d707be5b159230f958cace24d928c887c6da9d0da64` |
+| step6 | `dd877e9e3c83a2ea59040d707be5b159230f958cace24d928c887c6da9d0da64` |
+
+14a COMPLIED: no analysis artifacts, Firaxis EXE/DLL inspection, .env, game/engine runs, Computer Use, downloads, installed-game/mod/save/launcher changes, fixture/pin/reference/vp-src edits, push or merge. DATA only through own loaders. Only outside-worktree write: authorized C3f impl-status.md.
+
+Execution notes: The first baseline wrapper rejected the expected vector exit 1; checks resumed against the unchanged executable. The first step-1 source-facts adapter missed a directory-qualified detail texture name; basename normalization was corrected without changing the source or expectations. The first selected-source measurement hit obsolete Grid9Detail162 tree discovery before applying fixed regions. The tool now bypasses discovery when fixed definitions are supplied; all 45 rectangles and metric calculations are unchanged. Step 3 was rebuilt as step3b to restrict the contracted TextOffset flooring to GridButton, preserving other button behavior.
+
+Local implementation commits (the final evidence/doc commit follows this list):
+
+```text
+07b1bb7cd32d884bc059029a6b863036d9aa8e72 C3f step 1: select BaseGame and one UI set before source ranking (C2-LOAD-25-27)
+3e22663dad3a4644b7a3d4991c072d7e959e1dd4 C3f step 1: retain fixed A4c regions across source changes
+95e8fa446d0e2c0d876b6d5039730d2dedf75d07 C3f step 2: apply caller-owned clips and GridButton draw order (LAYOUT-10-14, STYLE-12)
+14d16212abb0db838e4b5b88f8068b5969116138 C3f step 3: derive menu geometry and GridButton captions from selected source (TEXT-27-29, LAYOUT-15)
+48885e263802c2b44a02a8e0d8fcd2fa1c478507 C3f step 4: verify selected style borders and Image extent (STYLE-13, TEXTURE-09-12)
+bebb94658dc14a1c947948d394fbe351280c5182 C3f step 5: isolate BC1 and smooth reference arithmetic (TEXTURE-13-14, SCALE-12-13)
+```
+
 # C3e
 
 **STATUS: PARTIAL. Declared-profile checkpoint: PARTIAL. Owner M1 acceptance:

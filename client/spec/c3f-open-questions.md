@@ -23,6 +23,15 @@ They do not determine native BC1 decode precision, shader selection, blend,
 sampler, target/sRGB conversion or final rounding. MEASURE-C2E-PIPELINE and
 MEASURE-C2E-BC1 remain open. Do not change those stages toward the reference PNG.
 
+After all 169 C2e vectors pass, the own stable P2 frame still measures max103,
+RGB RMSE3.312340521442434 and 261563 pixels >2/255. The six separator regions
+retain max7; the background-left region retains max3 at two pixels; logo
+retains max103. All seven menu-label diagnostic offsets are zero. Which
+actually bound native source/pipeline stages explain the residuals remains
+unanswered; these measurements do not authorize choosing a decoder, blend or
+gamma variant by its error. The independent BC1 reference helper is not used
+by runtime decodeDds, and step 4/5/6 frames have the same SHA256.
+
 ## C3f-03 — provider frontier belongs to C2f
 
 The two GAMECORE-exposure float32 color failures and the seven C3e incomplete

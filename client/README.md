@@ -1,5 +1,24 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C3f rendering pass
+
+**STATUS: PARTIAL. P2: FAIL.** 648 PASS / 2 FAIL / 0 NOT RUN of 650; max 103, RGB RMSE 3.312341, 261563 pixels >2/255. All seven menu-label diagnostic offsets are zero; VersionNumber remains zero.
+
+Declared profile: **Expansion2 / PC**, BaseGame MainMenu XML `24182a32…`, Grid9Detail140. Source eligibility, clipping/draw order and GridButton caption arithmetic follow the C2e handoff; 169/169 new C2e vectors pass. The two remaining GAMECORE color failures and 38/45 context closure remain C2f scope. Runtime alpha/gamma/blend/BC1 output was not tuned to the reference.
+
+After the required hash-named DB copies are present in own `client/out/data`, reproduce with:
+
+```powershell
+python client/tools/c3c_profile.py
+python client/tools/c3f_check.py new-check
+# Existing triplets: unchanged 45 A4c regions, no registration/masks/resampling
+python client/tools/c3d_measure.py --dir host/work/astra/20261010-c3f/step6
+```
+
+`c3f_check` builds through the memory gates, runs all 650 vectors and self-test, then captures three `--physical 3834x2120 --m1 --screenshot` frames. Each cycle must use a new directory name. `--no-build` repeats checks against the existing executable. `a4_compare` retains its normal source-tree mode; `c3d_measure` supplies the unchanged frozen regions directly. The reference inputs repeat the authorized A4b frame, not a fresh native stability observation. The named `step6` evidence can be re-audited with `python client/tools/c3f_report.py` while its executable/source hashes remain current.
+
+See [questions](spec/c3f-open-questions.md), [evidence](../stand/evidence/c3f-m1-pixels.json), [full report](../host/REPORT.md) and the ignored `host/work/astra/20261010-c3f/preview.html`. Actual native source and GPU pipeline UNKNOWNs prevent P2 PASS.
+
 ## C3e provider pass
 
 **PARTIAL: 38/45 eager contexts complete; 479 PASS / 2 FAIL of 481.** All 481
