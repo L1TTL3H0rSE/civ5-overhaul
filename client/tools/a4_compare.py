@@ -165,6 +165,9 @@ def regions(tree):
 def text_bbox(frame, rect, reject_border_components=False):
     width, height, rgb = frame
     x, y, w, h = rect_checked(rect, width, height)
+    # Diagnostic label search only: keep side trims out; comparison metrics still use the entire control.
+    if reject_border_components:
+        x, w = x + w // 4, w - 2 * (w // 4)
     points = set()
     for yy in range(y, y+h):
         for xx in range(x, x+w):
@@ -191,12 +194,14 @@ def text_bbox(frame, rect, reject_border_components=False):
     if points:
         xs, ys = zip(*points)
         bbox = [min(xs), min(ys), max(xs)-min(xs)+1, max(ys)-min(ys)+1]
-    return dict(bbox=bbox, pixels=len(points), border_components_rejected=reject_border_components,
+    return dict(bbox=bbox, pixels=len(points), search_rect=[x, y, w, h],
+                search_basis='central half of button control' if reject_border_components else 'full label control',
+                border_components_rejected=reject_border_components,
                 threshold='min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components',
                 qualification='diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED')
 
 
-def compare(directory):
+def compare(directory, physical=(3840, 2160), own_prefix='own'):
     report = dict(utc=datetime.now(timezone.utc).isoformat(), verdict='NOT VERIFIED',
                   units='RGB byte values 0..255; RMSE over all three channels',
                   alignment='none; exact same client rectangle; no resampling, registration or masks',
@@ -204,19 +209,21 @@ def compare(directory):
                   thresholds=dict(ordinary_channel_max=2, font_rim_channel_max=16, font_rim_rgb_rmse_max=4),
                   geometry_assertions='NOT VERIFIED: screenshot threshold bounds are not original logical/hit rectangles',
                   source_provider_reload_assertions='NOT VERIFIED: original-client trace must be supplied separately',
+                  declared_physical=list(physical), own_prefix=own_prefix,
                   hashes={}, regions=[], label_offsets=[])
     groups = {}
     for group in ('ref', 'own'):
         frames = []
         for i in range(1, 4):
-            path = directory/f'{group}-{i}.png'
+            prefix = own_prefix if group == 'own' else group
+            path = directory/f'{prefix}-{i}.png'
             if path.exists():
                 blob = path.read_bytes()
                 report['hashes'][path.name] = hashlib.sha256(blob).hexdigest()
                 frames.append((path.name, decode_png(blob)))
         groups[group] = frames
         report[group+'_stability'] = stability(frames)
-    tree_path = directory/'own-tree.json'
+    tree_path = directory/f'{own_prefix}-tree.json'
     if tree_path.exists():
         report['hashes'][tree_path.name] = hashlib.sha256(tree_path.read_bytes()).hexdigest()
         report['regions'] = regions(json.loads(tree_path.read_text(encoding='utf-8-sig')))
@@ -235,7 +242,7 @@ def compare(directory):
         return report
     ref, own = groups['ref'][0][1], groups['own'][0][1]
     report['dimensions'] = dict(ref=list(ref[:2]), own=list(own[:2]))
-    if ref[:2] != (3840, 2160) or own[:2] != ref[:2]:
+    if ref[:2] != tuple(physical) or own[:2] != ref[:2]:
         for row in report['regions']:
             row['status'] = 'NOT VERIFIED: client viewport gate failed'
         for row in report['label_offsets']:
@@ -309,6 +316,12 @@ def self_test():
     for x, y in [(0, 0), (0, 1), (0, 2), (3, 2), (4, 2), (3, 3), (4, 3)]:
         test_rgb[(y*7+x)*3:(y*7+x)*3+3] = bytes([200]*3)
     assert text_bbox((7, 5, test_rgb), [0, 0, 7, 5], True)['bbox'] == [3, 2, 2, 2]
+    # Bright trim detached from the control edge must not become a text offset.
+    trim = bytearray(20*8*3)
+    for xx in [2, 8, 9]:
+        for yy in [2, 3, 4]:
+            trim[(yy*20+xx)*3:(yy*20+xx)*3+3] = bytes([200]*3)
+    assert text_bbox((20, 8, trim), [0, 0, 20, 8], True)['bbox'] == [8, 2, 2, 3]
     # A4b supplied a real reference at a different viewport; it was not missing.
     import tempfile
     from unittest.mock import patch
@@ -326,19 +339,33 @@ def self_test():
         assert gated['verdict'] == 'NOT VERIFIED' and not (directory / 'diff.png').exists()
         assert gated['label_offsets'][0]['status'] == 'NOT VERIFIED: client viewport gate failed'
         assert gated['label_offsets'][0]['own_minus_reference_xywh'] is None
+        with patch(__name__ + '.regions', return_value=[dict(name='test.label', rect=[0, 0, 2, 1], kind='label')]):
+            declared = compare(directory, (2, 1))
+        assert declared['verdict'] == 'NOT VERIFIED' and (directory / 'diff.png').exists()
+        assert declared['regions'][0]['metrics']['max_channel_diff'] == 0
+        for i in range(1, 4):
+            (directory / f'own-{i}.png').rename(directory / f'own-p2-{i}.png')
+            (directory / f'own-p2-{i}.png').write_bytes(png_bytes(2, 1, bytes([17, 0, 0, 0, 0, 0])))
+        (directory / 'own-tree.json').rename(directory / 'own-p2-tree.json')
+        with patch(__name__ + '.regions', return_value=[dict(name='test', rect=[0, 0, 2, 1], kind='image')]):
+            failed = compare(directory, (2, 1), 'own-p2')
+        assert failed['verdict'] == 'FAIL' and failed['regions'][0]['metrics']['pixels_over_2'] == 1
     print('PASS compare PNG/CRC/RGB metrics/strict threshold/bounds/stability checks')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dir', type=Path)
+    parser.add_argument('--physical', choices=['3840x2160', '3834x2120'], default='3840x2160',
+                        help='explicit default or owner decision 41 P2 viewport; never resizes inputs')
+    parser.add_argument('--own-prefix', choices=['own', 'own-p2'], default='own')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
     if args.self_test:
         return self_test()
     if args.dir is None:
         parser.error('--dir is required')
-    report = compare(args.dir)
+    report = compare(args.dir, tuple(map(int, args.physical.split('x'))), args.own_prefix)
     (args.dir/'comparison.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(report['verdict'] + ': ' + report['reason'])
     print('reference:', report['ref_stability']['status'], '/ own:', report['own_stability']['status'])

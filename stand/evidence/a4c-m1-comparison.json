@@ -2,7 +2,7 @@
   "schema": "a4c-m1-comparison-v1",
   "task": "A4c",
   "status": "PARTIAL",
-  "verdict": "NOT VERIFIED",
+  "verdict": "FAIL",
   "started_utc": "2026-10-10T16:01:51+00:00",
   "recorded_utc": "2026-10-10T16:10:11.787465+00:00",
   "branch": "codex/A4c",
@@ -1805,7 +1805,8 @@
         "stderr": "FAIL: --physical requires WxH integers in 1..16384 (for example 3834x2120)\r\n"
       }
     ],
-    "run_vectors_python_tests": "2 PASS"
+    "run_vectors_python_tests": "2 PASS",
+    "a4_compare_self_test": "PASS, including explicit viewport selection, unchanged default viewport gate, own-p2 prefix, measured FAIL, and detached trim exclusion"
   },
   "physical_size": {
     "default": [
@@ -3026,5 +3027,1006 @@
     "host\\work\\astra\\20261010-a4c\\ref-2.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
     "host\\work\\astra\\20261010-a4c\\ref-3.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
   },
-  "capture_tree_stability": true
+  "capture_tree_stability": true,
+  "comparison": {
+    "utc": "2026-10-10T16:08:11.358093+00:00",
+    "verdict": "FAIL",
+    "units": "RGB byte values 0..255; RMSE over all three channels",
+    "alignment": "none; exact same client rectangle; no resampling, registration or masks",
+    "font_aa_rim": "NOT APPLIED: own-tree has control rectangles but no glyph/layer coverage; plain numbers only",
+    "thresholds": {
+      "ordinary_channel_max": 2,
+      "font_rim_channel_max": 16,
+      "font_rim_rgb_rmse_max": 4
+    },
+    "geometry_assertions": "NOT VERIFIED: screenshot threshold bounds are not original logical/hit rectangles",
+    "source_provider_reload_assertions": "NOT VERIFIED: original-client trace must be supplied separately",
+    "declared_physical": [
+      3834,
+      2120
+    ],
+    "own_prefix": "own-p2",
+    "hashes": {
+      "ref-1.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "ref-2.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "ref-3.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "own-p2-1.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-2.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-3.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "own-p2-tree.json": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93"
+    },
+    "regions": [
+      {
+        "name": "background",
+        "rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 255,
+          "rgb_rmse": 24.27444132191567,
+          "pixels_over_2": 577881,
+          "changed_pixels": 6183424,
+          "pixels": 8128080,
+          "changed_bbox": [
+            0,
+            0,
+            3834,
+            2120
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "logo",
+        "rect": [
+          2574,
+          0,
+          1260,
+          400
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 103,
+          "rgb_rmse": 7.495230670515271,
+          "pixels_over_2": 78863,
+          "changed_pixels": 464202,
+          "pixels": 504000,
+          "changed_bbox": [
+            2574,
+            0,
+            1260,
+            400
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "frame",
+        "rect": [
+          1434,
+          620,
+          968,
+          1008
+        ],
+        "kind": "image",
+        "metrics": {
+          "max_channel_diff": 255,
+          "rgb_rmse": 65.45503014841785,
+          "pixels_over_2": 439313,
+          "changed_pixels": 650244,
+          "pixels": 975744,
+          "changed_bbox": [
+            1434,
+            620,
+            968,
+            1008
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "SinglePlayerButton",
+        "rect": [
+          1598,
+          728,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 253,
+          "rgb_rmse": 78.85971534859297,
+          "pixels_over_2": 15186,
+          "changed_pixels": 27340,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            728,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "SinglePlayerButton.label",
+        "rect": [
+          1598,
+          728,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "SINGLE PLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 253,
+          "rgb_rmse": 78.85971534859297,
+          "pixels_over_2": 15186,
+          "changed_pixels": 27340,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            728,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "MultiplayerButton",
+        "rect": [
+          1598,
+          818,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 252,
+          "rgb_rmse": 65.25450987501,
+          "pixels_over_2": 9490,
+          "changed_pixels": 22209,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            818,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "MultiplayerButton.label",
+        "rect": [
+          1598,
+          818,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "MULTIPLAYER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 252,
+          "rgb_rmse": 65.25450987501,
+          "pixels_over_2": 9490,
+          "changed_pixels": 22209,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            818,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ModsButton",
+        "rect": [
+          1598,
+          908,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 49.716204846162135,
+          "pixels_over_2": 6135,
+          "changed_pixels": 19293,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            908,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ModsButton.label",
+        "rect": [
+          1598,
+          908,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "MODS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 49.716204846162135,
+          "pixels_over_2": 6135,
+          "changed_pixels": 19293,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            908,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OptionsButton",
+        "rect": [
+          1598,
+          998,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 55.094607131312806,
+          "pixels_over_2": 7696,
+          "changed_pixels": 20749,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            998,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OptionsButton.label",
+        "rect": [
+          1598,
+          998,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "OPTIONS",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 55.094607131312806,
+          "pixels_over_2": 7696,
+          "changed_pixels": 20749,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            998,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OtherButton",
+        "rect": [
+          1598,
+          1088,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 245,
+          "rgb_rmse": 48.31599192018602,
+          "pixels_over_2": 6605,
+          "changed_pixels": 21106,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1088,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "OtherButton.label",
+        "rect": [
+          1598,
+          1088,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "OTHER",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 245,
+          "rgb_rmse": 48.31599192018602,
+          "pixels_over_2": 6605,
+          "changed_pixels": 21106,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1088,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExpansionRulesSwitch",
+        "rect": [
+          1598,
+          1178,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 40.007582397660016,
+          "pixels_over_2": 4699,
+          "changed_pixels": 18097,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1178,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExpansionRulesSwitch.label",
+        "rect": [
+          1598,
+          1178,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "DLC",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 251,
+          "rgb_rmse": 40.007582397660016,
+          "pixels_over_2": 4699,
+          "changed_pixels": 18097,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1178,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExitButton",
+        "rect": [
+          1598,
+          1418,
+          640,
+          90
+        ],
+        "kind": "button",
+        "metrics": {
+          "max_channel_diff": 248,
+          "rgb_rmse": 61.07828963942735,
+          "pixels_over_2": 11856,
+          "changed_pixels": 30689,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1418,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "ExitButton.label",
+        "rect": [
+          1598,
+          1418,
+          640,
+          90
+        ],
+        "kind": "label",
+        "text": "EXIT",
+        "font": "TwCenMT22",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 248,
+          "rgb_rmse": 61.07828963942735,
+          "pixels_over_2": 11856,
+          "changed_pixels": 30689,
+          "pixels": 57600,
+          "changed_bbox": [
+            1598,
+            1418,
+            640,
+            90
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      },
+      {
+        "name": "VersionNumber.label",
+        "rect": [
+          1854,
+          2072,
+          128,
+          24
+        ],
+        "kind": "label",
+        "text": "1.0.3.279",
+        "font": "TwCenMT16",
+        "font_style": "Shadow",
+        "label_rect_basis": "own-tree physical control rect; not glyph coverage",
+        "metrics": {
+          "max_channel_diff": 2,
+          "rgb_rmse": 0.6336210969060645,
+          "pixels_over_2": 0,
+          "changed_pixels": 2026,
+          "pixels": 3072,
+          "changed_bbox": [
+            1854,
+            2072,
+            128,
+            24
+          ]
+        },
+        "status": "PLAIN METRICS; AA rim NOT APPLIED"
+      }
+    ],
+    "label_offsets": [
+      {
+        "name": "SinglePlayerButton.label",
+        "reference": {
+          "bbox": [
+            1786,
+            784,
+            266,
+            29
+          ],
+          "pixels": 2213,
+          "search_rect": [
+            1758,
+            728,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1786,
+            760,
+            266,
+            29
+          ],
+          "pixels": 2213,
+          "search_rect": [
+            1758,
+            728,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "MultiplayerButton.label",
+        "reference": {
+          "bbox": [
+            1803,
+            875,
+            231,
+            28
+          ],
+          "pixels": 1884,
+          "search_rect": [
+            1758,
+            818,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1803,
+            851,
+            231,
+            28
+          ],
+          "pixels": 1884,
+          "search_rect": [
+            1758,
+            818,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ModsButton.label",
+        "reference": {
+          "bbox": [
+            1863,
+            964,
+            111,
+            29
+          ],
+          "pixels": 1022,
+          "search_rect": [
+            1758,
+            908,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1863,
+            940,
+            111,
+            29
+          ],
+          "pixels": 1022,
+          "search_rect": [
+            1758,
+            908,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "OptionsButton.label",
+        "reference": {
+          "bbox": [
+            1836,
+            1054,
+            164,
+            29
+          ],
+          "pixels": 1416,
+          "search_rect": [
+            1758,
+            998,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1836,
+            1030,
+            164,
+            29
+          ],
+          "pixels": 1416,
+          "search_rect": [
+            1758,
+            998,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "OtherButton.label",
+        "reference": {
+          "bbox": [
+            1860,
+            1144,
+            116,
+            29
+          ],
+          "pixels": 1074,
+          "search_rect": [
+            1758,
+            1088,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1860,
+            1120,
+            116,
+            29
+          ],
+          "pixels": 1075,
+          "search_rect": [
+            1758,
+            1088,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ExpansionRulesSwitch.label",
+        "reference": {
+          "bbox": [
+            1886,
+            1234,
+            64,
+            29
+          ],
+          "pixels": 561,
+          "search_rect": [
+            1758,
+            1178,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1886,
+            1210,
+            64,
+            29
+          ],
+          "pixels": 562,
+          "search_rect": [
+            1758,
+            1178,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -24,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "ExitButton.label",
+        "reference": {
+          "bbox": [
+            1887,
+            1459,
+            64,
+            27
+          ],
+          "pixels": 614,
+          "search_rect": [
+            1758,
+            1418,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1887,
+            1451,
+            64,
+            27
+          ],
+          "pixels": 614,
+          "search_rect": [
+            1758,
+            1418,
+            320,
+            90
+          ],
+          "search_basis": "central half of button control",
+          "border_components_rejected": true,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          -8,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      },
+      {
+        "name": "VersionNumber.label",
+        "reference": {
+          "bbox": [
+            1859,
+            2074,
+            121,
+            22
+          ],
+          "pixels": 580,
+          "search_rect": [
+            1854,
+            2072,
+            128,
+            24
+          ],
+          "search_basis": "full label control",
+          "border_components_rejected": false,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own": {
+          "bbox": [
+            1859,
+            2074,
+            121,
+            22
+          ],
+          "pixels": 580,
+          "search_rect": [
+            1854,
+            2072,
+            128,
+            24
+          ],
+          "search_basis": "full label control",
+          "border_components_rejected": false,
+          "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+          "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+        },
+        "own_minus_reference_xywh": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "units": "physical pixels"
+      }
+    ],
+    "ref_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-2.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "own_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-2.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "dimensions": {
+      "ref": [
+        3834,
+        2120
+      ],
+      "own": [
+        3834,
+        2120
+      ]
+    },
+    "pixels_over_2_outside_all_text_control_rects": 516214,
+    "reason": "measured difference violates channel limit outside text, or exceeds even the font-rim limit"
+  },
+  "comparison_command": "python client/tools/a4_compare.py --dir host/work/astra/20261010-a4c --physical 3834x2120 --own-prefix own-p2",
+  "font_aa_rim": {
+    "status": "NOT APPLIED",
+    "reason": "Own tree exports control rectangles/font names/styles, not actual per-glyph/layer coverage edges. No reliable predeclared one-pixel rim is derivable from that dump. Exporting additional renderer glyph/page coverage is outside this measurement pass; screenshot threshold bounds are not coverage. All values are plain unmasked RGB metrics."
+  },
+  "label_threshold": {
+    "predicate": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80",
+    "components": "8-connected; button label components >=3 pixels; reject components touching search boundary",
+    "search": "central half of own button control rectangle, full height; version full own label rectangle",
+    "qualification": "Diagnostic threshold ink bounds, not baselines, glyph identity, shadow coverage, original logical or hit rectangles. No image shift/resampling or metric mask.",
+    "revision": "Initial full-button search included detached gold trim components in SinglePlayer/Multiplayer/Exit. Restricting only diagnostic label search to central half removes those; all full-control pixel metrics are exactly unchanged.",
+    "initial_report_sha256": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489"
+  },
+  "comparison_hashes": {
+    "host\\work\\astra\\20261010-a4c\\diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
+    "host\\work\\astra\\20261010-a4c\\comparison.json": "75bc2b72813fd4f3099b4802a57d5ddf2ecb81e16f947cde29e4eda951513d23",
+    "host\\work\\astra\\20261010-a4c\\comparison-initial-threshold.json": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489"
+  }
 }
