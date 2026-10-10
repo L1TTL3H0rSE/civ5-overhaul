@@ -143,6 +143,10 @@ int main(int argc, char **argv) {
                         return 1;
             return 0;
         }
+        if (args.count("--c4-vectors")) {
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
+            puts(runC4Vectors(v, jsonFile(args["--c4-vectors"])).dump().c_str()); return 0;
+        }
         if (args.count("--m2")) return runM2(args, profile, physical);
         if (args.count("--m1")) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
