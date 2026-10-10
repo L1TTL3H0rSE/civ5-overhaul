@@ -857,6 +857,12 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     }
     return inside && (msg == 512 ? n->consumeOver : n->consumeButton);
 }
+// C2-TEXT-27–29: TextRun is the measured built-in label; its anchor basis is its button.
+Rect captionRect(const Node &n) {
+    return Rect(n.rect.x + anchor(n.size.x, n.run.size.x, floor(n.textOffset.x), 'C', false),
+                n.rect.y + anchor(n.size.y, n.run.size.y, floor(n.textOffset.y), 'C', false),
+                n.run.size.x, n.run.size.y);
+}
 void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opacity) {
     std::string style = n->fontStyle.empty() ? "Base" : n->fontStyle;
     size_t layerCount = 0;
@@ -940,7 +946,11 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
         try {
             if (items[item].caption) {
                 Vec at(n->rect.x, n->rect.y);
-                if (n->button()) {
+                if (n->type == "GridButton") {
+                    Rect caption = captionRect(*n); at = Vec(caption.x, caption.y);
+                    n->renderObservation["caption_parent"] = n->id;
+                    n->renderObservation["caption_anchor"] = "C,C";
+                } else if (n->button()) {
                     at.x += anchor(n->size.x, n->run.size.x, 0, 'C', false) + n->textOffset.x;
                     at.y += anchor(n->size.y, n->run.size.y, 0, 'C', false) + n->textOffset.y;
                 }

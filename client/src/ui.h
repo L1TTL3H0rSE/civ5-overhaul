@@ -94,6 +94,7 @@ struct DrawItem {
     DrawItem(Node *n, const Rect &c, bool text, double a) : node(n), clip(c), caption(text), opacity(a) {}
 };
 bool scrollsWithParent(const Node *node);
+Rect captionRect(const Node &button);
 class UI {
     void apply(Node *node, const Xml &xml);
     void append(Node *node, const std::vector<Xml> &children, bool hoverOnly);

@@ -49,10 +49,53 @@ static void sourceFacts(const Xml &x, J &out) {
     if (x.tag == "Image" && basename(x.get("Texture")) == "topframe_mainmenu_detail.dds") out["detail_image_declared"] = true;
     for (size_t i = 0; i < x.children.size(); ++i) sourceFacts(x.children[i], out);
 }
+static void separatorRects(Node *n, J &out) {
+    if (n->type == "Image" && basename(n->texture) == "bar300x2.dds" && n->visible()) out.add(n->rect.json());
+    for (size_t i = 0; i < n->children.size(); ++i) separatorRects(n->children[i], out);
+}
+static J geometryVector(Vfs &v, const J &in) {
+    // C2-LAYOUT-15: isolate the unchanged declared Grid from its provider contexts.
+    Bytes data = v.read(in["xml_source"].str());
+    require(hash(data) == in["xml_sha256"].str(), "menu geometry DATA hash mismatch");
+    Xml source = parseXml(std::string(data.begin(), data.end())), context;
+    context.tag = source.tag; context.attr = source.attr;
+    for (size_t i = 0; i < source.children.size(); ++i)
+        if (source.children[i].tag == "Grid" && source.children[i].get("Style").find("Grid9Detail") == 0)
+            context.children.push_back(source.children[i]);
+    require(context.children.size() == 1, "source must declare one main Grid");
+    UI ui(v, in["viewport"][0].num(), in["viewport"][1].num(), in["scale"].num());
+    ui.create(context); Node *grid = ui.root->children[0], *stack = ui.lookup(ui.root, "MainStack"), *exit = ui.lookup(ui.root, "ExitButton");
+    require(stack && exit && exit->parent == grid, "menu stack/Exit ownership");
+    ui.calculate(stack); ui.layout(ui.root);
+    J out = J::object(); out["logical_screen"] = ui.screen.json(); out["grid_rect"] = grid->rect.json(); out["stack_rect"] = stack->rect.json();
+    out["button_rects"] = J::object(); out["separator_rects"] = J::array();
+    for (size_t i = 0; i < stack->children.size(); ++i) {
+        Node *button = stack->children[i]; out["button_rects"][button->id] = button->rect.json();
+        separatorRects(button, out["separator_rects"]);
+    }
+    out["button_rects"][exit->id] = exit->rect.json(); separatorRects(exit, out["separator_rects"]);
+    if (in.has("query")) {
+        Node *n = ui.lookup(ui.root, in["query"].str()); require(n != NULL, "menu geometry query absent"); out["rect"] = n->rect.json();
+    }
+    require(ui.missing.a.empty(), "menu geometry fixture emitted a diagnostic"); return out;
+}
+static J captionVector(Vfs &v, const J &in) {
+    Node button("GridButton"); button.id = in["button_id"].str(); button.rect = rectangle(in["button_rect"]);
+    button.size = Vec(button.rect.w, button.rect.h); button.textOffset = Vec(in["TextOffset"][0].num(), in["TextOffset"][1].num());
+    if (in.has("resolved_text")) button.run = measure(v.font(in["font"].str()), in["resolved_text"].str());
+    else { button.run.size = Vec(in["measured_label_size"][0].num(), in["measured_label_size"][1].num()); button.run.baseline = (int)in["baseline"].num(); }
+    Rect caption = captionRect(button); J out = J::object();
+    out["caption_parent"] = button.id; out["caption_anchor"] = "C,C";
+    out["text_origin"] = numbers(caption.x, caption.y); out["text_size"] = button.run.size.json();
+    out["baseline_from_origin"] = button.run.baseline; out["absolute_baseline_y"] = caption.y + button.run.baseline;
+    return out;
+}
 J c2eVector(Vfs &v, const std::string &family, const J &in) {
     J out = J::object(); std::string kind = in["case"].str();
     if (kind == "clip_support" || kind == "scroll_clip_support") return clipVector(v, in);
     if (kind == "draw_order") return orderVector(v, in);
+    if (kind == "menu_geometry" || kind == "menu_geometry_all") return geometryVector(v, in);
+    if (kind == "gridbutton_caption") return captionVector(v, in);
     if (kind == "skin_set_filter") {
         out["retained_skin_ids"] = J::array();
         for (size_t i = 0; i < in["registered_skins"].a.size(); ++i) {
