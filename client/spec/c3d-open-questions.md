@@ -79,3 +79,11 @@ Own draw order submits each Image after its button. Their physical y positions a
 C2-LAYOUT-03/04 defines outside anchoring, C2-STYLE-07 defines creation order and explicitly leaves the clipping pipeline unproved, and C2-SCALE-09 defines the predicate given a clip. None defines how ordinary Grid/GridButton/Stack parents produce that clip, or whether outside anchoring changes it. NoClip defaults to false here.
 
 **Analyst request:** specify clip inheritance for an outside-anchored Image under GridButton, for its ancestor Stack, and the receiver-versus-descendant meaning of NoClip. Supply pixel/clip vectors for inside/outside children with all relevant flag combinations. Separately reconcile the reference y values 840,930,1020,1110,1200,1424 with A4c-06/07; disabling our clip would not resolve those position differences. No clip was guessed or disabled. Repeat evidence: `a4c-05/`.
+
+## A4c-01: top ornament outside the grid
+
+**Disposition: OPEN; own parent clipping is proven, native policy remains unspecified.**
+
+The outside-top Image has offset `(0,-29)`, size 512x128, rect `[703,211,512,128]`. C2-LAYOUT-04 yields `310 - (-29) - 128 = 211`. It uses a complete `[0,0,512,128]` source from the 512x128 reconstructed Expansion2 texture and its matching index. Its incoming clip is the parent grid `[717,310,484,504]`. Our draw therefore loses 198 physical rows above y=620 and 28 physical columns on each side; only a 484x29 logical intersection remains. The resource is present and the draw is submitted.
+
+**Analyst request:** resolve the same clip-inheritance boundary as A4c-05 for an outside-top child of Grid. Does AnchorSide outside bypass a parent's bounds, does the parent clip only its own primitive, or is another clip owner involved? Define NoClip on both parent and child; neither has it set in our source-selected tree. C2-LIFETIME-04 concerns visibility, not geometric clipping; C2-STYLE-07 and C2-SCALE-08 retain this UNKNOWN. Removing the intersection solely because it improves the screenshot is not a contract implementation. Repeat regions `topframe.dds` and `topframe.above_grid`: `a4c-01/`.
