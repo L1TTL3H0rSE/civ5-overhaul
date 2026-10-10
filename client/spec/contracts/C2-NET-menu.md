@@ -1,0 +1,23 @@
+# C2-NET-menu — no Steam session / no lobby
+
+The own-client M1 provider state is explicit: no Steam user/utilities
+interfaces, no lobby, no launch in progress, no reconnect cache, ordinary
+non-dedicated client, no pending invitation. This describes absence of a
+session; it does not claim successful Steam initialization or online access.
+The native guards below justify the observable values for that state.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-NET-menu-01 | BINARY | UI-NET-STEAM-STATE | Network.IsConnectedToSteam() returns zero values when the Steam user interface is absent (ordinary assignment yields nil, type `nil`). With that interface present but connectivity/logon false it returns one boolean false; with both true it returns one boolean true. All three are read-only queries without an emitted Lua event. Preserve absence versus offline boolean in provider traces. |
+| C2-NET-menu-02 | BINARY | UI-NET-LAUNCH-STATE | Matchmaking.IsLaunchingGame() returns one boolean false when its manager is absent; with a manager it returns the launch-state flag as a boolean. The M1 no-lobby/no-launch state is false. Querying it does not create a lobby or trigger a launch. |
+| C2-NET-menu-03 | BINARY | UI-NET-DEDICATED-STATE | Network.IsDedicatedServer() returns the initialized network mode as one boolean. The own ordinary-client state supplies false. The original path requires an initialized network manager; do not infer that dereferencing a missing native manager is safe. No screen is queued by this query itself. |
+| C2-NET-menu-04 | BINARY | UI-NET-RECONNECT-HOST | Network.HasReconnectCache() returns one boolean false in the inspected build. Matchmaking.IsHost() returns one boolean false without a matchmaking manager/lobby. These calls create no session and emit no event. IsHost's event/input callers are dormant at ordinary M1 load. |
+| C2-NET-menu-05 | BINARY | UI-NET-OVERLAY-POSITION | Steam.SetOverlayNotificationPosition(position) accepts `top_left`, `top_right`, `bottom_left`, `bottom_right`; its omitted argument defaults to `bottom_right`. It returns zero values. Without Steam utilities it performs no overlay/backend call and emits no event. Invalid option strings take the Lua argument-error path even when utilities are absent. MainMenu's top-level call supplies `bottom_left`. |
+| C2-NET-menu-06 | BINARY | UI-NET-OVERLAY-STATE | Steam.IsOverlayEnabled() returns one boolean false when Steam utilities are absent, otherwise the backend overlay-enabled boolean. It is read-only. Opening a store/browser overlay is not a successful no-op implied by this query; those user-action methods are outside this load subset. |
+| C2-NET-menu-07 | CORPUS | `game-ui:FrontEnd/Multiplayer/MultiplayerSelect.lua:152-185`; `game-ui:FrontEnd/Modding/ModsMultiplayer.lua:85-110`; `game-ui:FrontEnd/Multiplayer/DedicatedServer.lua:3-15`; `game-ui:FrontEnd/MainMenu.lua:269-279` | Both multiplayer selection contexts query connectivity even in their hidden initialization callback. A falsy result disables InternetButton and sets the Steam-not-connected tooltip; a truthy result enables it. ReconnectButton is disabled/hidden when the shown-only branch queries an absent reconnect cache. Launching=false alone does not open the hidden DedicatedServer context. The ordinary RestoreUI path does not queue DedicatedServer when IsDedicatedServer=false. |
+| C2-NET-menu-08 | CORPUS | `game-ui:FrontEnd/MainMenu.lua:55-59,114`; `game-ui:FrontEnd/Multiplayer/MultiplayerSelect.lua:23-68,152-185`; `game-ui:FrontEnd/Modding/ModsBrowser.lua:36-48` | No-Steam state leaves MainMenu's MultiplayerButton available to open its selection screen. The cited connectivity handler disables Internet, not LAN or hotseat. Overlay access in ModsBrowser is checked on the browser button action; no browser, purchase, connection or lobby action is performed during M1 load. |
+| C2-NET-menu-09 | UNKNOWN | MEASURE-C2B-NET | Positive-session lobby/host transitions, reconnect recovery, external overlay actions, online failure ordering and asynchronous event timing are not defined here. Later capture absent-interface, initialized-offline and online states separately, preserving return arity/type and visible Internet/Reconnect controls. Ordinary M1 validation must use the declared absent-session state and record that it differs from an owner's Steam-connected reference if applicable. |
+
+MainMenu registration of multiplayer callbacks is not permission to invoke
+them while constructing the menu. Existing C2-EVENT ordering remains in force.
+No synthetic connection-success event is part of this provider state.
