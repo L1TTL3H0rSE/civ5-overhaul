@@ -1,0 +1,1308 @@
+{
+  "schema": 1,
+  "family": "S1-MESH",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-MESH.warrior-streams",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-02",
+        "S1-MESH-03",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "mesh": "Warrior"
+      },
+      "expected": {
+        "vertices": 863,
+        "stride": 68,
+        "triangles": 674,
+        "index_bits": 16,
+        "vertex_sha256": "56104434706e2921b8fe142de65b07e2aad67aa64008b95be80d532892eac9c0",
+        "index_sha256": "96007ab145913f21639dd52aa180d6bf73acdaeb40a906ef020bb0ef2e9ec408",
+        "groups": [
+          {
+            "MaterialIndex": 0,
+            "TriFirst": 0,
+            "TriCount": 674
+          }
+        ],
+        "group_sha256": "4a3d592959a09fe848ee1c703fdc446895bc98ce84cfe95d3859ea3ddbcf7f4d",
+        "weight_sum_min": 255,
+        "weight_sum_max": 255,
+        "max_index": 862
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-0",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 0
+      },
+      "expected": {
+        "position": [
+          13.566447257995605,
+          6.660655498504639,
+          9.311653137207031
+        ],
+        "normal": [
+          -0.9688788652420044,
+          -0.0504792295396328,
+          -0.24233362078666687
+        ],
+        "uv3": [
+          0.9639689922332764,
+          0.5302194952964783,
+          0.573998212814331
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-1",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 1
+      },
+      "expected": {
+        "position": [
+          17.51027488708496,
+          11.751750946044922,
+          10.849761009216309
+        ],
+        "normal": [
+          -0.19440796971321106,
+          0.93755704164505,
+          0.2884308099746704
+        ],
+        "uv3": [
+          0.9083417654037476,
+          0.5249155759811401,
+          0.7143054008483887
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-17",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 17
+      },
+      "expected": {
+        "position": [
+          22.35001564025879,
+          8.522031784057617,
+          11.452492713928223
+        ],
+        "normal": [
+          0.8894933462142944,
+          0.15768030285835266,
+          0.42888036370277405
+        ],
+        "uv3": [
+          0.8641946911811829,
+          0.5236912965774536,
+          0.5746318101882935
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-86",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 86
+      },
+      "expected": {
+        "position": [
+          16.19589614868164,
+          2.3605074882507324,
+          38.7203369140625
+        ],
+        "normal": [
+          0.9467909932136536,
+          0.25667208433151245,
+          0.1941809207201004
+        ],
+        "uv3": [
+          0.8525431156158447,
+          0.25458359718322754,
+          0.33017340302467346
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-172",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 172
+      },
+      "expected": {
+        "position": [
+          7.327194690704346,
+          -7.961681365966797,
+          77.07087707519531
+        ],
+        "normal": [
+          0.5854694843292236,
+          -0.763196587562561,
+          -0.27341634035110474
+        ],
+        "uv3": [
+          0.24683266878128052,
+          0.6970722675323486,
+          0.5328975915908813
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-258",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 258
+      },
+      "expected": {
+        "position": [
+          -12.600793838500977,
+          6.855932712554932,
+          32.7652702331543
+        ],
+        "normal": [
+          0.17754028737545013,
+          0.983816921710968,
+          -0.02416243590414524
+        ],
+        "uv3": [
+          0.9103832244873047,
+          0.3059133291244507,
+          0.6780185103416443
+        ],
+        "weights_u8": [
+          128,
+          127,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          4,
+          5,
+          4,
+          4
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-431",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 431
+      },
+      "expected": {
+        "position": [
+          0.02236071042716503,
+          -3.1203384399414062,
+          98.70416259765625
+        ],
+        "normal": [
+          0.0001865585072664544,
+          -0.8813945651054382,
+          0.47238075733184814
+        ],
+        "uv3": [
+          0.19204413890838623,
+          0.5386968851089478,
+          0.5008983016014099
+        ],
+        "weights_u8": [
+          128,
+          127,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          8,
+          17,
+          8,
+          8
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-603",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 603
+      },
+      "expected": {
+        "position": [
+          -18.067506790161133,
+          2.142878293991089,
+          94.8709716796875
+        ],
+        "normal": [
+          -0.42699623107910156,
+          -0.08791941404342651,
+          -0.8999691009521484
+        ],
+        "uv3": [
+          0.032125942409038544,
+          0.5040003657341003,
+          0.5000001192092896
+        ],
+        "weights_u8": [
+          122,
+          77,
+          56,
+          0
+        ],
+        "binding_indices_u8": [
+          14,
+          13,
+          8,
+          14
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-690",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 690
+      },
+      "expected": {
+        "position": [
+          43.67919921875,
+          -5.04374885559082,
+          73.40831756591797
+        ],
+        "normal": [
+          -0.6974950432777405,
+          -0.44841012358665466,
+          -0.5589535236358643
+        ],
+        "uv3": [
+          0.730903685092926,
+          0.07955682277679443,
+          0.43486133217811584
+        ],
+        "weights_u8": [
+          128,
+          127,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          11,
+          12,
+          11,
+          11
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-861",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 861
+      },
+      "expected": {
+        "position": [
+          -70.74836730957031,
+          8.462518692016602,
+          95.37772369384766
+        ],
+        "normal": [
+          0.32989951968193054,
+          0.7761825919151306,
+          -0.5373145341873169
+        ],
+        "uv3": [
+          0.39941084384918213,
+          0.6728743314743042,
+          0.5380204319953918
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-vertex-862",
+      "rules": [
+        "S1-MESH-02",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "vertex",
+        "mesh": "Warrior",
+        "vertex": 862
+      },
+      "expected": {
+        "position": [
+          -68.46524810791016,
+          2.1316890716552734,
+          105.74212646484375
+        ],
+        "normal": [
+          0.37647977471351624,
+          0.045479271560907364,
+          0.9253078699111938
+        ],
+        "uv3": [
+          0.385835200548172,
+          0.7591873407363892,
+          0.49987152218818665
+        ],
+        "weights_u8": [
+          255,
+          0,
+          0,
+          0
+        ],
+        "binding_indices_u8": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-0",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 0
+      },
+      "expected": {
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-1",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 1
+      },
+      "expected": {
+        "indices": [
+          3,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-73",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 73
+      },
+      "expected": {
+        "indices": [
+          120,
+          119,
+          118
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-171",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 171
+      },
+      "expected": {
+        "indices": [
+          211,
+          216,
+          214
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-333",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 333
+      },
+      "expected": {
+        "indices": [
+          411,
+          401,
+          426
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-500",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 500
+      },
+      "expected": {
+        "indices": [
+          366,
+          367,
+          592
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.warrior-triangle-673",
+      "rules": [
+        "S1-MESH-01",
+        "S1-MESH-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "triangle",
+        "mesh": "Warrior",
+        "triangle": 673
+      },
+      "expected": {
+        "indices": [
+          862,
+          820,
+          841
+        ]
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-0",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 0
+      },
+      "expected": {
+        "name": "Object11",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "a43dc5969256052e2f1604390a32e466bbc80f4c96486e2796764f988fa95db8",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-1",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 1
+      },
+      "expected": {
+        "name": "Object10",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "dd8bbc517036899c0bd8e744b8aba28368f4a143bc04e5b587a205b2d0a4021b",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-2",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 2
+      },
+      "expected": {
+        "name": "Object09",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "e6754e8641fe78c2a6a522f5b687d8f62840501c9a063b2f05d4cae31e548fe9",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-3",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 3
+      },
+      "expected": {
+        "name": "Object08",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "49434c7b4b4bc614126410240b87394b1fbef7c2d9143d4e53593705aaee31e6",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-4",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 4
+      },
+      "expected": {
+        "name": "Object07",
+        "vertices": 10,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "2bf8b833f840d3c9fe4f97c23b0b82fa93de765fa9f4310e5a47b5b8f513dad6",
+        "index_sha256": "3cb36d886c25798936b8fa5bb4547c4a006a81195311b0abc4e6bdd81b961993"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-5",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 5
+      },
+      "expected": {
+        "name": "Object06",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "5b79a44e6b1b1b1d5a86bea54cf2212ebed96199e02610a8003ba5bcf5a84e9d",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-6",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 6
+      },
+      "expected": {
+        "name": "Object05",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "8b027135e9b279edba98b9f3cd633a3ed78dcc06dd1b0c5869e4ff5f54b1377c",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-7",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 7
+      },
+      "expected": {
+        "name": "Object04",
+        "vertices": 10,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "011493255f674a8a17fae44797bb98b046ee83533a6051658fd9e4dc0d651a46",
+        "index_sha256": "3cb36d886c25798936b8fa5bb4547c4a006a81195311b0abc4e6bdd81b961993"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-8",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 8
+      },
+      "expected": {
+        "name": "Object03",
+        "vertices": 11,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "afba948fd6f49479d640c8036c5c451d1dced01ebf021daa2e1614b906a45414",
+        "index_sha256": "f87c77cef1fd4a3feb6146a839162b77194518a975248031bd4afe890694d12c"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-9",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 9
+      },
+      "expected": {
+        "name": "Object02",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "d91aea0a079b5271eeeb0e5ae82f5ca6177369d461a1922681191b512c6e4d85",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-10",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 10
+      },
+      "expected": {
+        "name": "Object01",
+        "vertices": 9,
+        "stride": 60,
+        "triangles": 8,
+        "vertex_sha256": "de44db6765cee60cbe39bbb831cedc2cb34625a11ea967398bc7c1f1b9b205c5",
+        "index_sha256": "09f506f21c0e9bf3d379f6d11405772287e706dbb8a52d97d65ed8b665bfd427"
+      }
+    },
+    {
+      "id": "S1-MESH.forest-mesh-11",
+      "rules": [
+        "S1-MESH-04",
+        "S1-MESH-05",
+        "S1-MESH-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "mesh_digest",
+        "model_index": 11
+      },
+      "expected": {
+        "name": "Tree_Forrest_07",
+        "vertices": 18,
+        "stride": 60,
+        "triangles": 16,
+        "vertex_sha256": "1e2bb809f7c77f579c77308107467df547708637e1d6f81779281464690e8df9",
+        "index_sha256": "c6173d82226ad965a35cb85c88ec55a50515ae99715f11c5d70f8fc090ae873b"
+      }
+    }
+  ]
+}

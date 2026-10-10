@@ -1,0 +1,1738 @@
+{
+  "schema": 1,
+  "family": "S1-TERRAIN",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-TERRAIN.grass.descriptor",
+      "rules": [
+        "S1-TERRAIN-01",
+        "S1-TERRAIN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass/Europe/Grass 01_T1.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass/Europe/Grass 01_H_BLEND.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass/Europe/Grass 01_T_BLEND.dds"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T1.dds",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "piece_descriptor",
+        "kind": "grass"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          4,
+          4
+        ],
+        "masks": [
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            1,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ]
+        ],
+        "trailer": [
+          0,
+          1
+        ],
+        "dependencies": [
+          "Grass 01_H.dds",
+          "Grass 01_T1.dds",
+          "Grass 01_H_BLEND.dds",
+          "Grass 01_T_BLEND.dds"
+        ],
+        "height_red_min": 15300,
+        "height_red_max": 15300
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass.height-0",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass",
+        "local_xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass.height-1",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass",
+        "local_xz": [
+          0.2,
+          0.3
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass.height-2",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass",
+        "local_xz": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass.height-3",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass",
+        "local_xz": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass.height-4",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass",
+        "local_xz": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.descriptor",
+      "rules": [
+        "S1-TERRAIN-01",
+        "S1-TERRAIN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T1.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H_BLEND.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T_BLEND.dds"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T1.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "piece_descriptor",
+        "kind": "grass_hill"
+      },
+      "expected": {
+        "version": 4,
+        "dimensions": [
+          4,
+          4
+        ],
+        "masks": [
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            32,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ]
+        ],
+        "trailer": [
+          0,
+          1
+        ],
+        "dependencies": [
+          "Grass_Hill_01_H.dds",
+          "Grass_Hill_01_T1.dds",
+          "Grass_Hill_01_H_BLEND.dds",
+          "Grass_Hill_01_T_BLEND.dds"
+        ],
+        "height_red_min": 15163,
+        "height_red_max": 32639
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.height-0",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass_hill",
+        "local_xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.16985294117647057,
+        "normal": [
+          -0.6024494121602801,
+          0.7981570683692107,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.height-1",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass_hill",
+        "local_xz": [
+          0.2,
+          0.3
+        ]
+      },
+      "expected": {
+        "height": 0.18000525285992544,
+        "normal": [
+          0.6623800235265717,
+          0.7139188612881499,
+          0.227095935520585
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.height-2",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass_hill",
+        "local_xz": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "expected": {
+        "height": 0.09625895670579723,
+        "normal": [
+          -0.6338992271398195,
+          0.7638748982466814,
+          0.12110701738611901
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.height-3",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass_hill",
+        "local_xz": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.04501163748053032,
+        "normal": [
+          0.32365011632223273,
+          0.8506413288641493,
+          -0.41431863563305876
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.grass_hill.height-4",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "grass_hill",
+        "local_xz": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          0.9999867929076891,
+          0.00513945621583115
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.descriptor",
+      "rules": [
+        "S1-TERRAIN-01",
+        "S1-TERRAIN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains/Europe/Plains 01_T1.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains/Europe/Plains 01_H_BLEND.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains/Europe/Plains 01_T_BLEND.dds"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T1.dds",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "piece_descriptor",
+        "kind": "plains"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          4,
+          4
+        ],
+        "masks": [
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            2,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ],
+          [
+            2148532223,
+            2148532223,
+            2148532223,
+            2148532223
+          ]
+        ],
+        "trailer": [
+          1,
+          1
+        ],
+        "dependencies": [
+          "Plains 01_H.dds",
+          "Plains 01_T1.dds",
+          "Plains 01_H_BLEND.dds",
+          "Plains 01_T_BLEND.dds"
+        ],
+        "height_red_min": 15300,
+        "height_red_max": 15300
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.height-0",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains",
+        "local_xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.height-1",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains",
+        "local_xz": [
+          0.2,
+          0.3
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.height-2",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains",
+        "local_xz": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.height-3",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains",
+        "local_xz": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains.height-4",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains",
+        "local_xz": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.descriptor",
+      "rules": [
+        "S1-TERRAIN-01",
+        "S1-TERRAIN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T1.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H_BLEND.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T_BLEND.dds"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T1.dds",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "piece_descriptor",
+        "kind": "plains_hill"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          4,
+          4
+        ],
+        "masks": [
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            64,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ]
+        ],
+        "trailer": [
+          0,
+          1
+        ],
+        "dependencies": [
+          "Plains Hill 01_H.dds",
+          "Plains Hill 01_T1.dds",
+          "Plains Hill 01_H_BLEND.dds",
+          "Plains Hill 01_T_BLEND.dds"
+        ],
+        "height_red_min": 15163,
+        "height_red_max": 32639
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.height-0",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains_hill",
+        "local_xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.16985294117647057,
+        "normal": [
+          -0.6024494121602801,
+          0.7981570683692107,
+          -0.0
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.height-1",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains_hill",
+        "local_xz": [
+          0.2,
+          0.3
+        ]
+      },
+      "expected": {
+        "height": 0.18000525285992544,
+        "normal": [
+          0.6623800235265717,
+          0.7139188612881499,
+          0.227095935520585
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.height-2",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains_hill",
+        "local_xz": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "expected": {
+        "height": 0.09625895670579723,
+        "normal": [
+          -0.6338992271398195,
+          0.7638748982466814,
+          0.12110701738611901
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.height-3",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains_hill",
+        "local_xz": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.04501163748053032,
+        "normal": [
+          0.32365011632223273,
+          0.8506413288641493,
+          -0.41431863563305876
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.plains_hill.height-4",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "plains_hill",
+        "local_xz": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          0.9999867929076891,
+          0.00513945621583115
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.descriptor",
+      "rules": [
+        "S1-TERRAIN-01",
+        "S1-TERRAIN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T1.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H_BLEND.dds",
+        "Manifest-qualified installed DATA; game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T_BLEND.dds"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T1.dds",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "piece_descriptor",
+        "kind": "mountain"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          4,
+          4
+        ],
+        "masks": [
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            1024,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ],
+          [
+            2164260863,
+            2164260863,
+            2164260863,
+            2164260863
+          ]
+        ],
+        "trailer": [
+          0,
+          1
+        ],
+        "dependencies": [
+          "Euro_Moun_1_1_H.dds",
+          "Euro_Moun_1_1_T1.dds",
+          "Euro_Moun_1_1_H_BLEND.dds",
+          "Euro_Moun_1_1_T_BLEND.dds"
+        ],
+        "height_red_min": 15163,
+        "height_red_max": 62965
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.height-0",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "mountain",
+        "local_xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.8223118279569892,
+        "normal": [
+          -0.4125488034873182,
+          0.36719801302158006,
+          0.8336480696158215
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.height-1",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "mountain",
+        "local_xz": [
+          0.2,
+          0.3
+        ]
+      },
+      "expected": {
+        "height": 0.3538321564269818,
+        "normal": [
+          0.9163881241379166,
+          0.3870487817931848,
+          0.10210801364928179
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.height-2",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "mountain",
+        "local_xz": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "expected": {
+        "height": 0.19055237633797223,
+        "normal": [
+          -0.8401820026658262,
+          0.42932767557011153,
+          0.33131850142424407
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.height-3",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "mountain",
+        "local_xz": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected": {
+        "height": 0.04019297512326545,
+        "normal": [
+          0.7503784685848949,
+          0.5470224392466775,
+          0.371077626440618
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.mountain.height-4",
+      "rules": [
+        "S1-TERRAIN-06",
+        "S1-TERRAIN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: normalized H relief and finite differences; measured real H input"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "height_normal",
+        "kind": "mountain",
+        "local_xz": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "height": 0.0,
+        "normal": [
+          -0.0,
+          0.9999342816292853,
+          0.011464398044612025
+        ],
+        "absolute_tolerance": 2e-05
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_GRASS0",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_GRASS",
+        "elevation": 0
+      },
+      "expected": {
+        "kind": "grass"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_PLAINS0",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_PLAINS",
+        "elevation": 0
+      },
+      "expected": {
+        "kind": "plains"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_GRASS1",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_GRASS",
+        "elevation": 1
+      },
+      "expected": {
+        "kind": "grass_hill"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_PLAINS1",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_PLAINS",
+        "elevation": 1
+      },
+      "expected": {
+        "kind": "plains_hill"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_GRASS2",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_GRASS",
+        "elevation": 2
+      },
+      "expected": {
+        "kind": "mountain"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.select-TERRAIN_PLAINS2",
+      "rules": [
+        "S1-TERRAIN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: explicit Europe piece selection"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "select_piece",
+        "terrain": "TERRAIN_PLAINS",
+        "elevation": 2
+      },
+      "expected": {
+        "kind": "mountain"
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-00",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "grass",
+        "relief": 0.8
+      },
+      "expected": {
+        "secondary_weight": 0.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-01",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "plains",
+        "relief": 0.8
+      },
+      "expected": {
+        "secondary_weight": 0.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-02",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "grass_hill",
+        "relief": 0.0
+      },
+      "expected": {
+        "secondary_weight": 0.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-03",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "grass_hill",
+        "relief": 0.2
+      },
+      "expected": {
+        "secondary_weight": 0.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-04",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "grass_hill",
+        "relief": 0.5
+      },
+      "expected": {
+        "secondary_weight": 0.1749999999999999,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-05",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "grass_hill",
+        "relief": 0.8
+      },
+      "expected": {
+        "secondary_weight": 0.35,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-06",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "plains_hill",
+        "relief": 0.5
+      },
+      "expected": {
+        "secondary_weight": 0.1749999999999999,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-07",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "mountain",
+        "relief": 0.35
+      },
+      "expected": {
+        "secondary_weight": 0.0,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-08",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "mountain",
+        "relief": 0.5
+      },
+      "expected": {
+        "secondary_weight": 0.25925925925925924,
+        "absolute_tolerance": 2e-06
+      }
+    },
+    {
+      "id": "S1-TERRAIN.blend-09",
+      "rules": [
+        "S1-TERRAIN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common terrain layer blend"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "layer_weight",
+        "kind": "mountain",
+        "relief": 0.8
+      },
+      "expected": {
+        "secondary_weight": 1.0,
+        "absolute_tolerance": 2e-06
+      }
+    }
+  ]
+}

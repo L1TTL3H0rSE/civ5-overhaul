@@ -192,21 +192,33 @@ def self_test():
 
 
 def main():
+    global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--suite", choices=("c2", "3d"), default="c2")
     args = parser.parse_args()
+    if args.suite == "3d":
+        FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[24]-", "(?:C[24]|S1)-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
+    if args.suite == "3d":
+        spec /= "3d"
+    prefix = "S1" if args.suite == "3d" else "C[24]"
     rules = {}
-    for path in (spec / "contracts").glob("C[24]-*.md"):
+    for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest = json.loads((spec / "m1-main-menu-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    manifest_name = "assets.json" if args.suite == "3d" else "m1-main-menu-assets.json"
+    manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
-    m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    m2_assets = {row["path"] for row in m2_manifest["files"]}
-    paths = sorted((spec / "contract-vectors").glob("C[24]-*.json"))
+    m2_assets = set()
+    if args.suite == "c2":
+        m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        m2_assets = {row["path"] for row in m2_manifest["files"]}
+    paths = sorted((spec / "contract-vectors").glob(f"{prefix}-*.json"))
     require({p.stem for p in paths} == FAMILIES, "missing/unexpected family file")
     total = 0
     for path in paths:

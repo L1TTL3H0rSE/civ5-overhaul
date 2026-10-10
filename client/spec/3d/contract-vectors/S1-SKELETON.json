@@ -1,0 +1,1582 @@
+{
+  "schema": 1,
+  "family": "S1-SKELETON",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-SKELETON.binding-map",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "binding_map"
+      },
+      "expected": {
+        "skeleton_bones": 23,
+        "binding_bones": 20,
+        "skeleton_indices": [
+          3,
+          11,
+          14,
+          22,
+          12,
+          13,
+          21,
+          4,
+          5,
+          15,
+          16,
+          17,
+          18,
+          7,
+          8,
+          9,
+          10,
+          19,
+          20,
+          1
+        ]
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-0",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 0
+      },
+      "expected": {
+        "name": "Point_WORLD",
+        "parent": -1,
+        "world_translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-1",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 1
+      },
+      "expected": {
+        "name": "bone_CLUB",
+        "parent": 0,
+        "world_translation": [
+          -77.57791137695312,
+          0.4861518144607544,
+          83.61383819580078
+        ],
+        "world_basis": [
+          [
+            0.9244719432386784,
+            0.03920700802589269,
+            0.37922873926715966
+          ],
+          [
+            -0.07153459942943412,
+            0.994870043417993,
+            0.07152899967112009
+          ],
+          [
+            -0.37447887423588017,
+            -0.09325452927948474,
+            0.9225340999225392
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-2",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 2
+      },
+      "expected": {
+        "name": "CHARACTER_REORIENT",
+        "parent": 0,
+        "world_translation": [
+          4.738640200230293e-07,
+          4.812624454498291,
+          61.618499755859375
+        ],
+        "world_basis": [
+          [
+            8.428436937268913e-08,
+            5.415385230522762e-09,
+            0.9999999999999964
+          ],
+          [
+            0.003488696718699787,
+            -0.9999939144790857,
+            5.121309672347085e-09
+          ],
+          [
+            0.9999939144790821,
+            0.003488696718699343,
+            -8.43027490038395e-08
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-3",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 3
+      },
+      "expected": {
+        "name": "Base HumanPelvis",
+        "parent": 2,
+        "world_translation": [
+          4.0016382774583206e-07,
+          2.8793261700375727,
+          61.74059782088621
+        ],
+        "world_basis": [
+          [
+            0.0006054849748797222,
+            1.5757719292054386e-07,
+            0.9999998166939434
+          ],
+          [
+            0.003488555499688404,
+            -0.9999939149698387,
+            -1.9546920633435386e-06
+          ],
+          [
+            0.9999937316645894,
+            0.0034885560437517265,
+            -0.0006054818402020794
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-4",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 4
+      },
+      "expected": {
+        "name": "Base HumanSpine1",
+        "parent": 3,
+        "world_translation": [
+          0.0018489046974532611,
+          3.123638159149069,
+          64.79372243654264
+        ],
+        "world_basis": [
+          [
+            0.0006053397640661452,
+            1.2251387980803886e-06,
+            0.9999998167811178
+          ],
+          [
+            0.005231371491920479,
+            -0.9999863162806497,
+            -1.9416355067807437e-06
+          ],
+          [
+            0.9999861330618959,
+            0.00523137170878362,
+            -0.0006053378899227927
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-5",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 5
+      },
+      "expected": {
+        "name": "Base HumanSpine2",
+        "parent": 4,
+        "world_translation": [
+          0.012095178016544913,
+          3.21218688058093,
+          81.7199708723453
+        ],
+        "world_basis": [
+          [
+            0.0006049864075974712,
+            -1.9868934875392788e-05,
+            0.9999998167983193
+          ],
+          [
+            -0.029618538470282927,
+            -0.999561274847678,
+            -1.9414050421576663e-06
+          ],
+          [
+            0.9995610917649461,
+            -0.02961853186959324,
+            -0.0006053094736555246
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-6",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 6
+      },
+      "expected": {
+        "name": "Base HumanRibcage",
+        "parent": 5,
+        "world_translation": [
+          0.021245125732233108,
+          2.764229284656025,
+          96.83754688843415
+        ],
+        "world_basis": [
+          [
+            0.000603651267849376,
+            -4.336379932468806e-05,
+            0.9999998168623472
+          ],
+          [
+            -0.06844991897952625,
+            -0.9976545537348708,
+            -1.9422118430340474e-06
+          ],
+          [
+            0.9976543711109791,
+            -0.06844990527135011,
+            -0.0006052036847880864
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-7",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 7
+      },
+      "expected": {
+        "name": "Base HumanRCollarbone",
+        "parent": 6,
+        "world_translation": [
+          -2.0676063379340266,
+          -1.5068113996721586,
+          95.21264983032667
+        ],
+        "world_basis": [
+          [
+            -0.9690900358777131,
+            -0.11476601516885213,
+            -0.2183878754070278
+          ],
+          [
+            0.084837409361225,
+            -0.9862496119621206,
+            0.1418249515333703
+          ],
+          [
+            -0.23166164191641372,
+            0.11891368578439449,
+            0.9655011232503883
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-8",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 8
+      },
+      "expected": {
+        "name": "Base HumanRUpperarm",
+        "parent": 7,
+        "world_translation": [
+          -15.547888199555096,
+          2.579108469509116,
+          92.18952360857513
+        ],
+        "world_basis": [
+          [
+            -0.8630315620422692,
+            -0.022039217279057256,
+            -0.5046689962942122
+          ],
+          [
+            -0.04410757923810103,
+            -0.9919443936254735,
+            0.11874696378748643
+          ],
+          [
+            -0.5032206716467795,
+            0.12474210538835102,
+            0.8551072229671818
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-9",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 9
+      },
+      "expected": {
+        "name": "Base HumanRForearm",
+        "parent": 8,
+        "world_translation": [
+          -29.60550934118921,
+          1.8606554422101418,
+          83.99273699753968
+        ],
+        "world_basis": [
+          [
+            -0.8467771273315798,
+            0.2001460757595537,
+            -0.4928590518455847
+          ],
+          [
+            -0.21715264428391995,
+            -0.975861887112654,
+            -0.02320143015918253
+          ],
+          [
+            -0.48560603961295545,
+            0.08737920598735749,
+            0.869799775035864
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-10",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 10
+      },
+      "expected": {
+        "name": "Base HumanRPalm",
+        "parent": 9,
+        "world_translation": [
+          -44.43784539271771,
+          -1.9430389483077481,
+          75.48675384474474
+        ],
+        "world_basis": [
+          [
+            -0.8467385466084503,
+            -0.5050424296955759,
+            -0.1672303139224434
+          ],
+          [
+            -0.19746724751142786,
+            0.006473201366151697,
+            0.9802881126609327
+          ],
+          [
+            -0.49400457472342335,
+            0.8630702415627954,
+            -0.1052104475851483
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-11",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 11
+      },
+      "expected": {
+        "name": "Base HumanLThigh",
+        "parent": 3,
+        "world_translation": [
+          6.030842766749122,
+          0.09056612869317776,
+          61.11312612554887
+        ],
+        "world_basis": [
+          [
+            0.25140111052820674,
+            0.20686913198498189,
+            -0.9455171303878976
+          ],
+          [
+            0.0409158877838572,
+            -0.9782901906296949,
+            -0.20316051054418527
+          ],
+          [
+            -0.9670177722007198,
+            0.012388105161619757,
+            -0.2544074745333979
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-12",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 12
+      },
+      "expected": {
+        "name": "Base HumanRThigh",
+        "parent": 3,
+        "world_translation": [
+          -6.057295823097745,
+          0.09065972193403303,
+          61.124645039227936
+        ],
+        "world_basis": [
+          [
+            -0.2505538005934186,
+            -0.23829158569231418,
+            -0.938317597190012
+          ],
+          [
+            0.06925523191433697,
+            -0.9711621568430895,
+            0.22813982109305242
+          ],
+          [
+            -0.9656223412187013,
+            -0.007822103561130833,
+            0.2598313084198939
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-13",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 13
+      },
+      "expected": {
+        "name": "Base HumanRCalf",
+        "parent": 12,
+        "world_translation": [
+          -13.459415589513634,
+          2.136665586447217,
+          32.597233580240356
+        ],
+        "world_basis": [
+          [
+            -0.19584233272512758,
+            -0.2673555926854281,
+            -0.9434864958082896
+          ],
+          [
+            0.1879336263129153,
+            -0.9545166373890064,
+            0.231471253179443
+          ],
+          [
+            -0.9624586914842937,
+            -0.1319809683530462,
+            0.2371798709396188
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-14",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 14
+      },
+      "expected": {
+        "name": "Base HumanLCalf",
+        "parent": 11,
+        "world_translation": [
+          13.458057823439512,
+          1.299352563731623,
+          32.54427562147961
+        ],
+        "world_basis": [
+          [
+            0.18929511244500652,
+            0.21812688259331803,
+            -0.9573860368182489
+          ],
+          [
+            0.2183008284158104,
+            -0.9599617468346526,
+            -0.17555111200768067
+          ],
+          [
+            -0.9573463890971771,
+            -0.1757671974638134,
+            -0.22933334597985003
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-15",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 15
+      },
+      "expected": {
+        "name": "Base HumanLCollarbone",
+        "parent": 6,
+        "world_translation": [
+          2.108186540667643,
+          -1.5068147062477375,
+          95.21011530688045
+        ],
+        "world_basis": [
+          [
+            0.974191220814896,
+            0.05532382154525027,
+            -0.21883953037970988
+          ],
+          [
+            0.019821615012775354,
+            -0.9867210434184697,
+            -0.16121006808959518
+          ],
+          [
+            -0.22485232679576156,
+            0.15271168011909203,
+            -0.9623515853832921
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-16",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 16
+      },
+      "expected": {
+        "name": "Base HumanLUpperarm",
+        "parent": 15,
+        "world_translation": [
+          15.709747245101083,
+          1.6757296241326844,
+          92.27016030156089
+        ],
+        "world_basis": [
+          [
+            0.8616328827371088,
+            0.026296530919954368,
+            -0.5068503406802799
+          ],
+          [
+            -0.037650552443103336,
+            -0.9925933215356949,
+            -0.11550296075627586
+          ],
+          [
+            -0.5061335903562111,
+            0.11860434437368875,
+            -0.854260966103929
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-17",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 17
+      },
+      "expected": {
+        "name": "Base HumanLForearm",
+        "parent": 16,
+        "world_translation": [
+          29.744572058119306,
+          1.0624524116230591,
+          84.02592544488499
+        ],
+        "world_basis": [
+          [
+            0.8461084119889297,
+            -0.19606457010245978,
+            -0.4956402319345246
+          ],
+          [
+            -0.21086242069737848,
+            -0.9771543764060298,
+            0.026577513205435343
+          ],
+          [
+            -0.4895279304587363,
+            0.08202444160785827,
+            -0.8681211875537339
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-18",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 18
+      },
+      "expected": {
+        "name": "Base HumanLPalm",
+        "parent": 17,
+        "world_translation": [
+          44.56518308162553,
+          -2.631057881140758,
+          75.45124354586025
+        ],
+        "world_basis": [
+          [
+            0.8654256230995716,
+            0.4780039598712464,
+            -0.15016892231792328
+          ],
+          [
+            -0.174407042604486,
+            0.006426920370864237,
+            -0.9846526688048454
+          ],
+          [
+            -0.46970275108059073,
+            0.8783341670696607,
+            0.0889292785609439
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-19",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 19
+      },
+      "expected": {
+        "name": "Base HumanNeck1",
+        "parent": 6,
+        "world_translation": [
+          0.022508850872058957,
+          1.2118456487580247,
+          98.93162446125112
+        ],
+        "world_basis": [
+          [
+            0.0006033919296677352,
+            -4.5106892845103174e-05,
+            0.999999816941757
+          ],
+          [
+            -0.07135514093738347,
+            -0.9974509731601122,
+            -1.9367983372028056e-06
+          ],
+          [
+            0.9974507906558525,
+            -0.07135512670658828,
+            -0.0006050724761401591
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-20",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 20
+      },
+      "expected": {
+        "name": "Base HumanNeck2",
+        "parent": 19,
+        "world_translation": [
+          0.024688362030072714,
+          0.9541028861354114,
+          102.53451509130689
+        ],
+        "world_basis": [
+          [
+            -0.0049746158122774605,
+            -0.010869885614537422,
+            0.9999285468393465
+          ],
+          [
+            0.029043331704441355,
+            -0.9995206580458845,
+            -0.010720961851797361
+          ],
+          [
+            0.9995657747647356,
+            0.028987923800244356,
+            0.005287928963705466
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-21",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 21
+      },
+      "expected": {
+        "name": "Base HumanRFoot",
+        "parent": 13,
+        "world_translation": [
+          -18.90433140251192,
+          7.361698922796581,
+          5.838430105464142
+        ],
+        "world_basis": [
+          [
+            -0.16930134032626637,
+            -0.03860872249853624,
+            -0.9848078100374522
+          ],
+          [
+            -0.750005510894772,
+            -0.6432174526505319,
+            0.1541526588587855
+          ],
+          [
+            -0.6393972081509289,
+            0.7647095364599505,
+            0.07994082221247258
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-bone-22",
+      "rules": [
+        "S1-SKELETON-01",
+        "S1-SKELETON-02",
+        "S1-SKELETON-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_bone",
+        "bone": 22
+      },
+      "expected": {
+        "name": "Base HumanLFoot",
+        "parent": 14,
+        "world_translation": [
+          18.71569437335614,
+          7.362618058999729,
+          5.954157234669175
+        ],
+        "world_basis": [
+          [
+            0.1693017940284634,
+            0.03860892249811319,
+            -0.9848077241991344
+          ],
+          [
+            -0.7500052804092701,
+            -0.6432176120646095,
+            -0.1541531150775549
+          ],
+          [
+            -0.6393973583750219,
+            0.7647093922748932,
+            -0.07994099992874543
+          ]
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-0",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 0
+      },
+      "expected": {
+        "position": [
+          13.566448484897283,
+          6.660653571835512,
+          9.311666133256207
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-86",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 86
+      },
+      "expected": {
+        "position": [
+          16.195895752415606,
+          2.3605070571476343,
+          38.720338501824436
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-172",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 172
+      },
+      "expected": {
+        "position": [
+          7.327200937799369,
+          -7.961678143255223,
+          77.070869373474
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-258",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 258
+      },
+      "expected": {
+        "position": [
+          -12.600786484029193,
+          6.855930012196103,
+          32.76527703424752
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-431",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 431
+      },
+      "expected": {
+        "position": [
+          0.022368849900747924,
+          -3.120338508900138,
+          98.704158188723
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-603",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 603
+      },
+      "expected": {
+        "position": [
+          -18.067496362825096,
+          2.142876705327004,
+          94.87096931548672
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-690",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 690
+      },
+      "expected": {
+        "position": [
+          43.679208282923994,
+          -5.043749692867914,
+          73.40832549455388
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-861",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 861
+      },
+      "expected": {
+        "position": [
+          -70.74836908146524,
+          8.462517844772472,
+          95.37771905535087
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    },
+    {
+      "id": "S1-SKELETON.bind-skin-862",
+      "rules": [
+        "S1-SKELETON-03",
+        "S1-SKELETON-04",
+        "S1-SKELETON-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "bind_skin_position",
+        "vertex": 862
+      },
+      "expected": {
+        "position": [
+          -68.46524957185116,
+          2.131688213144745,
+          105.74212181671268
+        ],
+        "absolute_tolerance": 0.0002
+      }
+    }
+  ]
+}

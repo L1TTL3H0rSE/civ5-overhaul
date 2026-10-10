@@ -1,0 +1,1100 @@
+{
+  "schema": 1,
+  "family": "S1-MATERIAL",
+  "profile": "S1-3D-v1; measured DATA or explicitly identified common convention",
+  "vectors": [
+    {
+      "id": "S1-MATERIAL.binding-BaseTextureMap",
+      "rules": [
+        "S1-MATERIAL-01",
+        "S1-MATERIAL-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_texture_binding",
+        "sampler": "BaseTextureMap"
+      },
+      "expected": {
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.binding-SREFMap",
+      "rules": [
+        "S1-MATERIAL-01",
+        "S1-MATERIAL-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_texture_binding",
+        "sampler": "SREFMap"
+      },
+      "expected": {
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.binding-IrradianceCubeMap",
+      "rules": [
+        "S1-MATERIAL-01",
+        "S1-MATERIAL-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_texture_binding",
+        "sampler": "IrradianceCubeMap"
+      },
+      "expected": {
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.binding-DullEnvironmentCubeMap",
+      "rules": [
+        "S1-MATERIAL-01",
+        "S1-MATERIAL-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_texture_binding",
+        "sampler": "DullEnvironmentCubeMap"
+      },
+      "expected": {
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.binding-EnvironmentCubeMap",
+      "rules": [
+        "S1-MATERIAL-01",
+        "S1-MATERIAL-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_texture_binding",
+        "sampler": "EnvironmentCubeMap"
+      },
+      "expected": {
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.unit-state-metadata",
+      "rules": [
+        "S1-MATERIAL-03",
+        "S1-MATERIAL-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "Manifest-qualified installed DATA; game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "unit_material_metadata"
+      },
+      "expected": {
+        "shader": "UnitShader_Skinned",
+        "alpha_mode": 8,
+        "z_mode": 4,
+        "alpha_ref": 128,
+        "skin_bone_count": 32,
+        "parameter_names": [
+          "BoneMatrices",
+          "TeamColorS",
+          "AlphaValuesS"
+        ],
+        "parameter_sizes": [
+          1536,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-warrior_diff.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds"
+      },
+      "expected": {
+        "height": 128,
+        "width": 128,
+        "mip_count": 8,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-forest_europe.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      },
+      "expected": {
+        "height": 256,
+        "width": 256,
+        "mip_count": 9,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-euro_grassland_d.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds"
+      },
+      "expected": {
+        "height": 1024,
+        "width": 1024,
+        "mip_count": 11,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-euro_plain_d.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds"
+      },
+      "expected": {
+        "height": 1024,
+        "width": 1024,
+        "mip_count": 11,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-euro_mountain_base_d.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds"
+      },
+      "expected": {
+        "height": 512,
+        "width": 512,
+        "mip_count": 10,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.dds-euro_mountain_top_d.dds",
+      "rules": [
+        "S1-MATERIAL-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Manifest-qualified installed DATA; game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "dds_header",
+        "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds"
+      },
+      "expected": {
+        "height": 512,
+        "width": 512,
+        "mip_count": 10,
+        "caps2": 0,
+        "format": "DXT5"
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-00",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.18094157958139043,
+          0.36188315916278085,
+          0.7237663183255617
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-01",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.06,
+          0.12,
+          0.24
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-02",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.06,
+          0.12,
+          0.24
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-03",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.1204707897906952,
+          0.2409415795813904,
+          0.4818831591627808
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-04",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.09628247387441713,
+          0.19256494774883426,
+          0.3851298954976685
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-05",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.06,
+          0.12,
+          0.24
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-06",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          1,
+          1,
+          1
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.11586052282202744,
+          0.23172104564405488,
+          0.46344209128810976
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-07",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          -0.5,
+          1,
+          0.3
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.19999999999999996,
+          0.3999999999999999,
+          0.7999999999999998
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-08",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0.2,
+          0.8,
+          -0.5
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.12897581675066358,
+          0.25795163350132716,
+          0.5159032670026543
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-09",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          1,
+          2,
+          3
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.13757519221865452,
+          0.27515038443730905,
+          0.5503007688746181
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-10",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          -3,
+          1,
+          -2
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.12141369383976815,
+          0.2428273876795363,
+          0.4856547753590726
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.lighting-11",
+      "rules": [
+        "S1-MATERIAL-06",
+        "S1-MATERIAL-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common shader, no native claim"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          2,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": true
+      },
+      "expected": {
+        "rgb": [
+          0.18094157958139043,
+          0.36188315916278085,
+          0.7237663183255617
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.forest-alpha-0",
+      "rules": [
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common alpha threshold"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "forest_alpha_test",
+        "sampled_alpha": 0.0
+      },
+      "expected": {
+        "discard": true
+      }
+    },
+    {
+      "id": "S1-MATERIAL.forest-alpha-127",
+      "rules": [
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common alpha threshold"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "forest_alpha_test",
+        "sampled_alpha": 0.4980392156862745
+      },
+      "expected": {
+        "discard": true
+      }
+    },
+    {
+      "id": "S1-MATERIAL.forest-alpha-128",
+      "rules": [
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common alpha threshold"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "forest_alpha_test",
+        "sampled_alpha": 0.5019607843137255
+      },
+      "expected": {
+        "discard": false
+      }
+    },
+    {
+      "id": "S1-MATERIAL.forest-alpha-255",
+      "rules": [
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: common alpha threshold"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "forest_alpha_test",
+        "sampled_alpha": 1.0
+      },
+      "expected": {
+        "discard": false
+      }
+    },
+    {
+      "id": "S1-MATERIAL.backface-0",
+      "rules": [
+        "S1-MATERIAL-07",
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: double-sided normal flip"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": false
+      },
+      "expected": {
+        "rgb": [
+          0.06,
+          0.12,
+          0.24
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "id": "S1-MATERIAL.backface-1",
+      "rules": [
+        "S1-MATERIAL-07",
+        "S1-MATERIAL-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "S1-CONVENTION: double-sided normal flip"
+      ],
+      "assets": [
+        "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "game/Resource/Common/UnitModels.fpk::warrior.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "lambert",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "albedo": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "front_face": false
+      },
+      "expected": {
+        "rgb": [
+          0.18094157958139043,
+          0.36188315916278085,
+          0.7237663183255617
+        ],
+        "alpha": 1.0,
+        "absolute_tolerance": 1e-05
+      }
+    }
+  ]
+}
