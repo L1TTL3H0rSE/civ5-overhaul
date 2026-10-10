@@ -682,3 +682,147 @@ Apply fixes in this order so later pixel tests have meaningful inputs:
 
 The expected effects above are qualitative consequences of rules. Reference
 pixel coordinates or error minima are not implementation targets.
+
+
+## Ordered C3g provider handoff — C2f
+
+C2f is the **ANALYST under 14a**. C3g receives `client/spec` contracts,
+vectors and provenance only. The concurrently developed C3f renderer is a
+separate implementation stream. This addendum answers all five questions in
+[c3e-open-questions.md](c3e-open-questions.md); it does not claim an executed
+45/45 result or native M1 acceptance.
+
+| Question | Disposition | Rules | New vectors |
+|---|---|---|---:|
+| C3e-01 | RULE; expected colors and comparator unchanged. Remove float32 narrowing from shared DB delivery. | C2-DB-15–17; C2-GAMECORE-exposure-15–16 | 3 DB; existing 3 EUI color cases retained |
+| C3e-02 | RULE; one eager cached setter plus named text palette. | C2-OPTIONS-menu-15–20 | 5 |
+| C3e-03 | RULE for read-only versions 7/11/12 and declared initialized data; active owner profile/cache remains UNKNOWN. | C2-GAME-menu-15–24 | 24: 14 real files, 8 further computations, 2 arity/failure cases |
+| C3e-04 | RULE; actual v22 batch returns 2 because v25 is enabled; complete bounded status decision. | C2-MOD-menu-22–29 | 18 |
+| C3e-05 | RULE; five-member EXE GameTypes, adjacent enum inventory and following parent-ID read. | C2-ENV-19–24 | 7 |
+
+1. **Preserve the declared source/data profile and start fresh contexts.** Use
+   the C3e context/include ledger and actual mounted files; retain all 45
+   original eager contexts, not a smaller closure. Keep the 29 map-file rows
+   on each S/M/X route and the 10 InstalledPanel rows. Use the recorded
+   immutable database identities, initialized info slots and explicit display
+   and content eligibility inputs. Missing inputs remain diagnostics. Re-run
+   complete Lua chunks/includes; never resume a partially published EUI table.
+2. **Correct the DB numeric path once.** C2-DB-15 supersedes the earlier
+   float-conversion clause. SQLite real values reach Lua as doubles in the
+   examined bridge; this includes Query, GameInfo index/iterator and the Lua
+   EUI cache. Keep all old color expectations and both `math.isclose`
+   tolerances at 1e-9. Do not move numeric correction into EUI, individual
+   colors or the renderer. No tolerance field/schema change is needed.
+3. **Complete OptionsMenu_FrontEnd.** Implement the isolated cached SMTP
+   setter, masked getter and initialized-label SetColorByName using rules
+   15–18. Execute the unchanged validation call from UpdateOptionsDisplay.
+   Empty strings enter its matching branch. No persistence, credential-store
+   query, synchronization or commit belongs to this completion. Redact any
+   diagnostic argument for the password setter; tests use only absent/present
+   state, empty strings and the public mask. Preserve silent SetText/SetCheck/
+   SetValue behavior. Follow the remaining committed getters below.
+4. **Complete all three SelectMapType contexts.** Implement a bounded DATA
+   reader for the installed versions, deriving all nine preview fields from
+   parsed metadata plus supplied initialized database/localization state.
+   Check map identity before a real-file vector; do not hard-code one preview
+   per filename. A .lua short circuit is zero results; unreadable map is one
+   nil; missing implementation/data is an explicit error. Preserve the Lua's
+   own filtering, invalid-entry presentation, localization, sorting and icon/
+   tooltip construction. The EXE entry point's DLL-origin data service does
+   not authorize loading a DLL or exposing Game/Map/Players/Teams in M1.
+5. **Complete InstalledPanel.** Compute CanEnableMod against Enabled=1 rows
+   and declared relationships/content inputs in the specified precedence.
+   Evaluate each batch pair independently. On the retained and current DATA
+   snapshots, v22 returns 2 because v25 of that ID is already enabled; the
+   third button handle is ignored. Preserve the disabled button and localized
+   version-already-enabled tooltip. This query must not mutate enabled state,
+   activate a mod or begin a workshop operation.
+6. **Complete L1/L2 LoadGameScreen.** Install all five GameTypes members before
+   executing LoadMenu:21, with numeric single-player value 0. Supply the other
+   EXE enum tables under C2-ENV-21. Preserve parent lookup/ID so line 691 reads
+   SinglePlayerScreen for L1 and ModdingSinglePlayer for L2. Finish the two
+   sort pulldown entries and initial caption. Hidden show handlers skip cloud
+   enumeration and saved-game setup; do not synthesize a show event to cross
+   an unrelated provider frontier.
+7. **Extend the own runner's stimuli, not its comparison semantics.** There
+   are **707 vectors in 27 families**, all 650 earlier input/expected objects
+   unchanged. Execute each existing and new vector with an actual outcome.
+   New stimuli include real map identity/read plus `decoded_header`, synthetic
+   decoded headers, initialized map info slots, isolated relationship tables,
+   the SMTP cache-presence model/validation branch and enum/parent-ID reads.
+   `map_file` vectors must read the named original file read-only, verify its
+   SHA256/length, compare parsed fields and then compute the preview; they
+   must not use `expected` as a provider. Synthetic `map_header` vectors test
+   the same mapping without pretending to be real files. Era strings prefixed
+   `fixture:` are declared initialized text, not native localized captures.
+   Mod `relationship_tables` are complete for the proposed IDs/versions;
+   supplied projections/synthetic rows never change installed databases.
+   `call_results` preserves per-call result arity; an empty inner array means
+   zero returns, `[null]` means one nil. Keep exact bool/string/table shape
+   checks and numeric tolerance 1e-9. No skipped/unsupported vector is PASS.
+8. **Report closure and acceptance separately.** Run the own client's fresh
+   eager closure, include traces, shown MainMenu and contracted RestoreUI.
+   Report every vector PASS/FAIL/NOT RUN, context top-level completion,
+   callback completion and diagnostic-free count separately. Baseline C3e was
+   38/45 complete, 37/45 diagnostic-free, 96/96 includes and 40/40 invoked
+   callbacks complete; its 481 executed vectors were 479 PASS / 2 FAIL.
+   C2e's 169 additional rendering vectors are part of the inherited 650 and
+   remain required. This pass supplies 57 more. Success target is 45/45 eager
+   completion with no concealed provider failure; retain the separate tooltip
+   support-context ledger. EULA Unicode/layout and source/GPU/reference gates
+   remain distinct, so even completed providers do not establish M1 PASS.
+
+### The following eager frontier, in source order
+
+These are CORPUS continuations from the recorded stopping lines, not a claimed
+new execution trace. Source hashes and full route identities are retained in
+[c2f-provenance.md](c2f-provenance.md). Existing coverage names identify which
+contracts C3g must reuse; any actual new failure still needs a diagnostic.
+
+| Context(s) | Ordered continuation after its C3e stop | Coverage / boundary |
+|---|---|---|
+| OptionsMenu_FrontEnd | OptionsMenu:1395 SetText → 1396 SetToolTipString → 1397 SetColorByName(Green_Chat); return through :855/:864/:1664; :1677 register slider → :1678/1679 GetDragSpeed, SetValue, Locale.ConvertTextKey, SetText; :1693 register slider → :1694/1695 same sequence with GetPinchSpeed; end. Mismatch validation instead reaches :1400–1402 and Magenta_Chat. | Named color is newly bounded by OPTIONS-17/18. TEXT/TOOLTIP/EDIT/LOCALE and OPTIONS getter contracts cover the rest. Setter/CommitGameOptions inside :1668–1676 and :1684–1692 stay deferred. |
+| S SelectMapType | :217/219 Locale.IsNilOrWhitespace → :220 Locale.Lookup or :222 Path.GetFileNameWithoutExtension → :225 check description → :228 Locale.Lookup; continue :198–262 for all supplied rows. Then :274 GameInfo.MapScripts filter → :278 Path.GetFileName → :289 Locale.Lookup/:290 ConvertTextKey → :309/310,318–328 Locale.Compare sorts → :334 View(rootFolder). View: :339 ResetInstances → :355 GetInstance → :359/361 SetText → :366 IconHookup → :367–371 SetHide/SetOffsetVal → :374 SetToolTipString → :377 RegisterCallback → :391 ReprocessAnchoring → :392 CalculateSize → :394 CalculateInternalSize → :395 SetScrollValue(0). | Existing DB/ENV/LOCALE/INSTANCE/TEXT/TEXTURE/TOOLTIP/STACK/SCROLL/INPUT. Failed reads use :233 basename/:235 and :242 ConvertTextKey and no selection callback. Preserve .lua zero-results/invalid-entry behavior of this corpus; do not remove rows to avoid it. |
+| M SelectMapType | Same source order as S, in the ModdingGameSetupScreen route. | Separate context and input profile; do not count S execution for M. |
+| X SelectMapType | Same source order as S, in the ModdingScenarioSetupScreen route. | Separate context and input profile; do not count S execution for X. |
+| InstalledPanel | InstalledPanel:320 iterate statuses → :323 SetDisabled(v>0) → :327 Locale.ConvertTextKey → :330 SetToolTipString → :335 CalculateSize → :336 ReprocessAnchoring → :338 CalculateInternalSize; return from RefreshMods called at :910; end. | Existing EDIT/LOCALE/TOOLTIP/STACK/SCROLL after MOD-22–28. Initialize and update registration already preceded the stopping call. No mod state change follows at top level. |
+| L1 LoadGameScreen | LoadMenu:21 GameTypes.GAME_SINGLE_PLAYER → callback registrations :87–205 → :665 SetInputHandler → :689 SetShowHideHandler → :691 LookUpControl(".."):GetID() → :695 same GameTypes value → :710 ClearEntries → :713 BuildEntry("InstanceOne") → :714 LocalizeAndSetText, twice → :716 RegisterCallback → :724 CalculateInternals → :726 GetButton():LocalizeAndSetText → :727 Lua sort selection → :729 g_IsModVersion=false; end. | ENV-19–24 plus LOAD-05/INPUT/INSTANCE/LOCALE/TEXT/LIFETIME. Parent SinglePlayerScreen. The hidden handler does not execute :683–686. |
+| L2 LoadGameScreen | Same top-level order as L1; parent ModdingSinglePlayer; :729 g_IsModVersion=true. | Same coverage; separate context. Alternative-parent :697 PreGame.IsHotSeatGame is not reached by L1/L2. |
+
+For the recorded 29-row map input, six Earth-size basenames are filtered by
+GameInfo.Map_Sizes before :211. The remaining preview calls consist of five
+non-Lua files (Americas, Asia, M_AncientLake, Mediterranean, Mesopotamia) and
+18 .lua names on each route. This is derived from the declared C3e DATA and
+source filter, not a replacement native mount enumeration. Vectors also cover
+the six filtered Earth maps and three installed scenarios as independent
+header-computation tests; no scenario is activated.
+
+### What follows eager completion
+
+The first **deferred** boundaries are also known from source:
+
+- Options interaction can reach synchronization/commit/defaults, language and
+  audio mutations. Its one eager cache setter does not authorize these.
+- SelectMapType show calls Refresh again (:118–126); selection callbacks
+  (:72–115) call PreGame.SetMapScript, SetRandomWorldSize, SetWorldSize and
+  SetNumMinorCivs. No selection was made in this pass.
+- InstalledPanel's registered OnUpdate (:452–490) begins with
+  Modding.UpdateModdingSystem (:454), then listing-state/workshop/install
+  queries and potentially InstallMods. Enable/Disable/Delete/Unsubscribe
+  callbacks are separate. Do not tick these merely to declare eager completion;
+  the authorized callback/event-loop scope must contract their behavior first.
+- Showing either load screen reaches Steam.GetCloudSaves (:683),
+  UpdateControlStates (:685, UI.GetCurrentGameState at :578) and
+  SetupFileButtonList (:686, UI.SaveFileList at :545 and modification time at
+  :557). Sort callbacks can reach UI.CompareFileTime (:645); selecting a save
+  reaches header/read/delete/load providers. These are the next load/navigation
+  contract slice, not additional eager work. No save file was inspected here.
+
+**Astra-only:** original-client observation of active database/mount/DLL and
+eligible DLC state, initialized option/display/audio inputs, map cache and
+localized preview outputs, enum exposure confirmation, owner mod status
+confirmation, plus inherited EULA/source/GPU/reference acceptance. Precise
+proposals and remaining malformed-input limits are in
+[c2f-unresolved.md](c2f-unresolved.md). They require a later authorized runtime
+session. C3g must retain those limits and must not execute an original engine
+or infer success from a rendered MainMenu.
