@@ -3576,7 +3576,49 @@
       ]
     },
     "4": {
-      "status": "NOT RUN"
+      "status": "MEASURED_WITH_NAMED_GAPS",
+      "inventory": "stand/evidence/r11-blockers.json",
+      "coverage": {
+        "events": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "diplomacy": {
+          "status": "OBSERVED",
+          "boundaries": 14,
+          "intro_greeting_closes": 1
+        },
+        "congress": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "promotions": {
+          "status": "NOT REACHED",
+          "boundaries": 0
+        },
+        "policies": {
+          "status": "OBSERVED",
+          "boundaries": 1
+        },
+        "production": {
+          "status": "OBSERVED",
+          "boundaries": 8
+        },
+        "research": {
+          "status": "OBSERVED",
+          "boundaries": 2
+        },
+        "unit_orders": {
+          "status": "OBSERVED",
+          "boundaries": 93
+        }
+      },
+      "refusals": "stand/evidence/r11-refusals.json",
+      "refusal_runs": 16,
+      "unsupported_findings": [
+        "R11-04",
+        "R11-09"
+      ]
     },
     "5": {
       "status": "NOT RUN"
@@ -3627,9 +3669,16 @@
       "after": "stand/runs/r11-t139-b",
       "cause": "Unimplemented native notification exited 78 during the first AI turn.",
       "measurement": "T139 player 2 entered a 15-turn golden age; callback now persists every alive player native golden-age counter and turn-active bit.",
-      "limits": [
-        "GameplayGoldenAgeEnded implemented symmetrically but not yet executed."
-      ]
+      "limits": [],
+      "end_native": {
+        "run": "stand/runs/r11-t128-f",
+        "turns": [
+          130,
+          132,
+          134,
+          134
+        ]
+      }
     },
     {
       "id": "R11-02",
@@ -4266,7 +4315,8 @@
         "Pre-versioning WorldInfo reader NOT RUN",
         "Belief/player identity was not captured; named cause is the measured zero rule and exact crash source line."
       ],
-      "native_rule_regression": "host/work/r11/world-restore-check.json"
+      "native_rule_regression": "host/work/r11/world-restore-check.json",
+      "pre_defect_nine_paths": "PASS T128..T136: host/work/r11/world-prefix-comparison.json"
     }
   ]
 }

@@ -1,0 +1,1044 @@
+{
+  "task": "R11",
+  "status": "MEASURED",
+  "runs": [
+    {
+      "run": "r11-native-eof",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-native-eof\\checks.json",
+        "sha256": "9e7efe68c58fdde5f9e8a75770f8c8a8d501a5465a58765c6fa8ee6429f049f1",
+        "size": 1732,
+        "mtime_utc": "2026-10-10T09:03:47.452702+00:00"
+      },
+      "status": "PASS",
+      "session": {
+        "error": "observed own unit is missing",
+        "host_exit_code": 2,
+        "host_pid": 16476,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": null,
+      "native_refusals": [],
+      "unsupported": [],
+      "native_result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-native-eof\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "d039457b684f166027e424fb9ebbf3df44edf908a604f1fc4f602ee1440f5b4d",
+        "size": 1284,
+        "mtime_utc": "2026-10-10T09:03:47.416834+00:00"
+      },
+      "native_error": {
+        "stage": "command",
+        "message": "EOF before close"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "fail",
+        "turn": "skipped",
+        "snapshot": "skipped",
+        "teardown": "pass"
+      },
+      "protocol": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-native-eof\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "98741474ad23cd1389ef56c77cbc7b053c7e8c7515da698b706b3baba43e2d37",
+        "size": 199,
+        "mtime_utc": "2026-10-10T09:03:46.534925+00:00"
+      },
+      "calls": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-native-eof\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "bd10ab10a91d5c1bd8fc63134daaa24ac094f3188ec72bb0831804c87ae703e7",
+        "size": 11926096,
+        "mtime_utc": "2026-10-10T09:03:47.410835+00:00"
+      }
+    },
+    {
+      "run": "r11-t128-a",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-a\\measurement.json",
+        "sha256": "100bf32ba1118e2b7e21e2fbbe7a440f1f89e30babc418b692e88fa2a4d757e8",
+        "size": 18637,
+        "mtime_utc": "2026-10-10T09:08:37.079039+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "research/production lost completion, changed identity or failed to advance",
+        "host_exit_code": 2,
+        "host_pid": 18640,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-a\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "90d59908a5ff5b4a4b9a11725846909667cedc27e337e0b3db9ad614c1a2fecc",
+        "size": 2487,
+        "mtime_utc": "2026-10-10T09:08:37.026876+00:00"
+      },
+      "native_error": {
+        "stage": "command",
+        "message": "EOF before close"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "fail",
+        "turn": "pass",
+        "snapshot": "skipped",
+        "teardown": "pass"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-a\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "dc7e5866729765564e496a117d50cb37cec75dab103811d5a7642fe3969fd89b",
+        "size": 1038,
+        "mtime_utc": "2026-10-10T09:08:36.664653+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-a\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "45ad2fb1e90d61b506beaee362d272ecae5b2176cd5abf4f1fe3c8c565e95161",
+        "size": 18821084,
+        "mtime_utc": "2026-10-10T09:08:37.017877+00:00"
+      }
+    },
+    {
+      "run": "r11-t128-b",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-b\\measurement.json",
+        "sha256": "ec23159b3789cd872b471f7233f6401b028f4831071b11701d68099dddec017b",
+        "size": 18618,
+        "mtime_utc": "2026-10-10T09:24:14.430700+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "host error: native wonder refund before-state unavailable",
+        "host_exit_code": 2,
+        "host_pid": 1088,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [
+        {
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+          "response": {
+            "version": 1,
+            "id": 3,
+            "status": "error",
+            "pid": 1088,
+            "turn": 129,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": null,
+            "error": "native wonder refund before-state unavailable"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-b\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "73a4572c9a50480f7dd290b53845de563e062871d7395045f899017b1b26c461",
+        "size": 2438,
+        "mtime_utc": "2026-10-10T09:24:14.370263+00:00"
+      },
+      "native_error": {
+        "stage": "turn",
+        "message": "native wonder refund before-state unavailable"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "fail",
+        "snapshot": "skipped",
+        "teardown": "pass"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-b\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "54e1964f5bd3612592cd3c99843bf98f3256df7d975ab2315e0865b1af285f7e",
+        "size": 1061,
+        "mtime_utc": "2026-10-10T09:24:14.376263+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-b\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "ea865da2ddf64d70991d19bee01a10b4e842e3c3b5869de567a46a3909352473",
+        "size": 18398455,
+        "mtime_utc": "2026-10-10T09:24:14.358259+00:00"
+      }
+    },
+    {
+      "run": "r11-t128-c",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-c\\measurement.json",
+        "sha256": "2155516f0add865e8c6faa495dc79a822e223be7d3e0b1688e0973186c6d4c27",
+        "size": 233796,
+        "mtime_utc": "2026-10-10T09:31:12.888835+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 60: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 19868,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "engine.GameplayDiplomacyAILeaderMessage",
+          "args": []
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-c\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "f9bb956436c3b5cfe3f9c3ba09c25fe2b14a300d49c6f6a3f1377f95e6d89b39",
+        "size": 3713,
+        "mtime_utc": "2026-10-10T09:31:10.274311+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "running",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-c\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "163a27b2b59794b7962105b3396409b88fb28a16cf307a93ebf093b3dd50450a",
+        "size": 16663,
+        "mtime_utc": "2026-10-10T09:31:10.274311+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-c\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "2d3ce27de8016b1a96fb67b43c82f1481f0cdf5e7764887ac09ec01db1fb9d96",
+        "size": 65900607,
+        "mtime_utc": "2026-10-10T09:31:12.732154+00:00"
+      }
+    },
+    {
+      "run": "r11-t128-d",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-d\\measurement.json",
+        "sha256": "bb9721f0effdc155626e5fedc3a2c54e90a75e2c8cc6dc6d5772cd8a43d594e2",
+        "size": 233922,
+        "mtime_utc": "2026-10-10T09:39:50.267033+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "client EOF during mandatory diplomacy",
+        "host_exit_code": 2,
+        "host_pid": 3192,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "invalid pending diplomacy identity",
+      "native_refusals": [
+        {
+          "request": "1 61 close",
+          "response": {
+            "version": 1,
+            "id": 61,
+            "status": "rejected",
+            "pid": 3192,
+            "turn": 133,
+            "active_player": 0,
+            "phase": "diplomacy",
+            "snapshot": "snap_step_61.json",
+            "error": "diplomacy choice not applicable: requires the pending speaker and an observed button"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-d\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "4b363bfe4bbea3d58814c9fc02b916e5581c7cae71e009f3184d736243dcfa89",
+        "size": 3843,
+        "mtime_utc": "2026-10-10T09:39:50.172379+00:00"
+      },
+      "native_error": {
+        "stage": "command",
+        "message": "EOF before close"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "fail",
+        "turn": "pass",
+        "snapshot": "skipped",
+        "teardown": "pass"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-d\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "b384783e10116f6a0361f5264058adc87bd9e0bc506160b4669f4aa5ffe7cd82",
+        "size": 17138,
+        "mtime_utc": "2026-10-10T09:39:47.117115+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-d\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "c8975b6f5b8e4e7bee97edf233fa305bc02e04d54c0b773e8a62b2e14e1483b1",
+        "size": 67218841,
+        "mtime_utc": "2026-10-10T09:39:50.154676+00:00"
+      }
+    },
+    {
+      "run": "r11-t128-e",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t128-e\\measurement.json",
+        "sha256": "e391980efab2e43be362faa5d823a1178d1490c179dd87340d64505194819adc",
+        "size": 395134,
+        "mtime_utc": "2026-10-10T09:51:44.584617+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 100: EOF before expected response",
+        "host_exit_code": -1073741676,
+        "host_pid": 28556,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-e\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "84259b8a9865bef78ef62ea6d1273c63818efc5d27c8f4b1ff1eaea0a2923722",
+        "size": 6199,
+        "mtime_utc": "2026-10-10T09:51:44.448096+00:00"
+      },
+      "native_error": {
+        "stage": "turn",
+        "message": "crash: Exception: 0xc0000094 (Integer Divide by Zero); Location (in file): CvGameCore_Expansion2.dll+0x008a4441; Location (live memory): 0x8d885041+0x008a5041; Time: 12:51:44 10/10/2026; Minidump: CvMiniDump_20261010_125144_5.4.6-0-gdcb33a65_Release.dmp; OS Info: Windows; Memory markers; minAddress / maxAddress / maxMemory(k); 0x0000000000010000 / 0x00007FFFFFFEFFFF / 4294967168; committed(k) / reserved(k) / free(k); Sub2G: 1504 / 0 / 2095584; Total: 480944 / 4340148 / 4290146076; Largest free block: base / size(k); Sub2G: 0x0000000000010000 / 1579136; Total: 0x000001D37D886000 / 2287631720; DLL-Version: Release-5.4.6-0-gdcb33a65 Clean; Configuration: RELEASE; Installation directory and .exe: C:\\Dev\\_Personal\\_Mods\\civ5-r11\\host\\out\\x64-43\\civ5host64.exe"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "fail",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-e\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "e15da531feaf164c8596960d788db7a48a592fe479e5aeff79e6566bd4cf9ace",
+        "size": 27828,
+        "mtime_utc": "2026-10-10T09:51:42.711344+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t128-e\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "199ca6d968d1d91d4a2e71bdaee5946981e58b01cebc5b9addff69800dbf0016",
+        "size": 100482054,
+        "mtime_utc": "2026-10-10T09:51:44.271387+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-a",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-a\\measurement.json",
+        "sha256": "608e8bd55a3bb6af37219334fdd8de279f3f1bd2cf1e3d8e963fd7f36cb67735",
+        "size": 7219,
+        "mtime_utc": "2026-10-10T08:24:21.469229+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 1: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 23724,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "engine.GameplayGoldenAgeStarted unsupported; native exit 78",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "engine.GameplayGoldenAgeStarted",
+          "args": []
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-a\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "03a40b0a92ce8c69cb14886cddbff7ef7cadc07d9e46e2942bf8e8fa53057b23",
+        "size": 1119,
+        "mtime_utc": "2026-10-10T08:21:48.132520+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "running",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-a\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "7ec9f55612391e79dfda9ff846514b446650a62de071517fddd18c8d73ca4203",
+        "size": 275,
+        "mtime_utc": "2026-10-10T08:21:48.132520+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-a\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "403c7128866289900e74ea878852a818bfac9c68d73f788e94781b69f6e47a2c",
+        "size": 12396164,
+        "mtime_utc": "2026-10-10T08:21:48.683074+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-b",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-b\\measurement.json",
+        "sha256": "eac48308e1fa96c6d183f9d7df06eacecb2338a487af1677e8905cf72facbfaa",
+        "size": 9547,
+        "mtime_utc": "2026-10-10T08:26:56.534413+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 1: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 25528,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "engine.GameplayDiplomacyAILeaderMessage",
+          "args": []
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-b\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "b112d5d5d69bdb32c53ff926f74c174f3dd3f783689ec4ea3ec63c6a78e6acaa",
+        "size": 1119,
+        "mtime_utc": "2026-10-10T08:26:54.829522+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "running",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-b\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "b8cfe86d845aae17979ea0a35eac5084378aa5a623a524edd96945a2760578cd",
+        "size": 275,
+        "mtime_utc": "2026-10-10T08:26:54.829522+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-b\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "7c465abea4e28c60cb8d3c23035feccd608966d14e9c5c9d6790daa4d1100c3a",
+        "size": 13598232,
+        "mtime_utc": "2026-10-10T08:26:56.428023+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-before",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-before\\measurement.json",
+        "sha256": "d491482b67837eeebce816dcd8d532e19461e3f437b2ae0a3361279909b11a8a",
+        "size": 3269,
+        "mtime_utc": "2026-10-10T08:16:47.687497+00:00"
+      },
+      "status": "NATIVE_CONTROL",
+      "session": null,
+      "controller_reason": null,
+      "native_refusals": [
+        {
+          "request": "1 139 human_active 0 1002 move 68 31 -",
+          "response": {
+            "version": 1,
+            "id": 1,
+            "status": "rejected",
+            "pid": 20456,
+            "turn": 139,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": "snap_step_1.json",
+            "error": "unit missing or command not applicable"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-before\\native-load-1\\result.json",
+        "sha256": "0eccdb25af6b39ba2535bcad814e33aea68701df68dd2ad9acad53c0822690e4",
+        "size": 1139,
+        "mtime_utc": "2026-10-10T08:16:47.657666+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "skipped",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "protocol": null,
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-before\\native-load-1\\calls.jsonl",
+        "sha256": "d1f87c284a4d95d9b7d8a8db61b546b851a58de226e79f0ae545420d50dc1ea7",
+        "size": 13616831,
+        "mtime_utc": "2026-10-10T08:16:47.650670+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-c",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-c\\measurement.json",
+        "sha256": "759052da7be8266d49299080219c53a684a62efed1d222d66dc91d42b1cdc850",
+        "size": 30349,
+        "mtime_utc": "2026-10-10T08:37:40.655669+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 5: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 27560,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "ui.SetScratchDeal",
+          "args": []
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-c\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "fee764061accc0f467b83b2824c8c721d0ca597ec082d3904dbafd2ad37a16f1",
+        "size": 2400,
+        "mtime_utc": "2026-10-10T08:37:38.822820+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "skipped",
+        "turn": "running",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-c\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "39098f2dcdef8a1850d1e1170aa2dbb7ebea798c6889ad68a00c901578e4be7f",
+        "size": 1384,
+        "mtime_utc": "2026-10-10T08:37:38.821821+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-c\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "77324af35afaa4f86c234617dfd4691588ca3dde16125562ad9c97883bf9e3b9",
+        "size": 38966946,
+        "mtime_utc": "2026-10-10T08:37:40.505004+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-d",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-d\\measurement.json",
+        "sha256": "472b92a05d6a3fa25107afe1f9fdb9f3d2454088762bfabfc376a7ddf503aac5",
+        "size": 112543,
+        "mtime_utc": "2026-10-10T08:47:59.021501+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 20: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 39628,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "engine.IsModActivated",
+          "args": [
+            "2968ab37-29a3-4de7-8b84-ece688231e40"
+          ]
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-d\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "ae60f4006d0de0f93882285c9a33db2a5aa7efd3812d8149066dfe959c4e0bb6",
+        "size": 2966,
+        "mtime_utc": "2026-10-10T08:47:58.857179+00:00"
+      },
+      "native_error": {
+        "stage": "turn",
+        "message": "unsupported active-mod registry query: [\"2968ab37-29a3-4de7-8b84-ece688231e40\"]"
+      },
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "fail",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-d\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "cabf01c170544b823243bbb576ab9f16be6f6a8755543b7ae0e14221f179f949",
+        "size": 5684,
+        "mtime_utc": "2026-10-10T08:47:54.096859+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-d\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "c515707e2105075e9bb7c039bcd38b20022a5a3242d92028ce2ef472ac92e8c6",
+        "size": 75469547,
+        "mtime_utc": "2026-10-10T08:47:58.857179+00:00"
+      }
+    },
+    {
+      "run": "r11-t139-e",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t139-e\\measurement.json",
+        "sha256": "618dfaf64e30095a80525fa8891d143fcd61b66920fa19671356314d1cc4aba6",
+        "size": 146048,
+        "mtime_utc": "2026-10-10T08:53:39.395441+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "end_turn 25: EOF before expected response",
+        "host_exit_code": 78,
+        "host_pid": 36580,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "missing/truncated/oversized runtime reply; see session_result.json",
+      "native_refusals": [],
+      "unsupported": [
+        {
+          "event": "unsupported",
+          "symbol": "Localization::String::toUTF8.argument",
+          "args": "4_Num"
+        }
+      ],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-e\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "17df396fc976293ee553950f1d4d26baf2f1a81078cc0f5284f1a86da3c2530d",
+        "size": 3095,
+        "mtime_utc": "2026-10-10T08:53:35.617438+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "running",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-e\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "500009920d0926276e684060ec7a3aac49645a2c0552b055864d97987ed63a85",
+        "size": 7091,
+        "mtime_utc": "2026-10-10T08:53:35.617438+00:00"
+      },
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t139-e\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "2a472e4dbf61b4b17801530bfb04eb823601c3de3e54f728bd7696d9d8b28143",
+        "size": 98480203,
+        "mtime_utc": "2026-10-10T08:53:39.232872+00:00"
+      }
+    },
+    {
+      "run": "r11-t42-before",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-before\\measurement.json",
+        "sha256": "5647e049e5c19c37833cb513d0191a713a17d9392c3d963b2c86ae36631c76aa",
+        "size": 4389,
+        "mtime_utc": "2026-10-10T08:15:36.145978+00:00"
+      },
+      "status": "NATIVE_CONTROL",
+      "session": null,
+      "controller_reason": null,
+      "native_refusals": [
+        {
+          "request": "1 42 human_active 0 1541 skip -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 1,
+            "status": "rejected",
+            "pid": 23284,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": "snap_step_1.json",
+            "error": "unit missing or command not applicable"
+          }
+        },
+        {
+          "request": "3 42 human_active 0 -1 end_turn -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 3,
+            "status": "rejected",
+            "pid": 23284,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "human_active",
+            "snapshot": "snap_step_3.json",
+            "error": "explicit end_turn was cancelled by the engine"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t42-before\\native-load-1\\result.json",
+        "sha256": "851c42f93afc73aedf79caeae601b952c3ee3824cdf4ad0552a7768916db3347",
+        "size": 1401,
+        "mtime_utc": "2026-10-10T08:15:36.118587+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "pass",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "protocol": null,
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t42-before\\native-load-1\\calls.jsonl",
+        "sha256": "be9c4d95259292da76610b7bd8f67eae9b8f8d40c8042e127bc1258f5b09a71d",
+        "size": 11643582,
+        "mtime_utc": "2026-10-10T08:15:36.110587+00:00"
+      }
+    },
+    {
+      "run": "r11-t42-guarded",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded\\checks.json",
+        "sha256": "e43f1f5f9b7ba2934cb7569181def8fce79eccec996372887af22bdbdad31d1c",
+        "size": 1840,
+        "mtime_utc": "2026-10-10T08:27:25.332839+00:00"
+      },
+      "status": "FAIL",
+      "session": {
+        "error": "saved mission neither reached its target, spent its movement on the same route, nor cancelled unchanged",
+        "host_exit_code": 1,
+        "host_pid": 15372,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "fail",
+        "version": 1
+      },
+      "controller_reason": "R11 new guard expected null; existing private diagnostics represent an empty mission as []",
+      "native_refusals": [
+        {
+          "request": "1 1 42 human_active 0 1541 skip -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 1,
+            "status": "rejected",
+            "pid": 15372,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": "snap_step_1.json",
+            "error": "unit missing or command not applicable"
+          }
+        },
+        {
+          "request": "1 3 42 human_active 0 -1 end_turn -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 3,
+            "status": "rejected",
+            "pid": 15372,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "human_active",
+            "snapshot": "snap_step_3.json",
+            "error": "end_turn requires continue_mission for unit 1541: saved MOVE_TO can execute and return control"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "762198fabeea598577ce57d468d581ce0edba9c55da02b060b72c7911d20ce1b",
+        "size": 1419,
+        "mtime_utc": "2026-10-10T08:23:08.028718+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "skipped",
+        "snapshot": "skipped",
+        "teardown": "skipped"
+      },
+      "protocol": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "9069b831a5d456465bba232cb3d4b123074121d5607d08b48975e82da4a1891b",
+        "size": 1439,
+        "mtime_utc": "2026-10-10T08:23:09.684348+00:00"
+      },
+      "calls": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "2fe3512825abeba47504f79086955f54d434528bd54640f0123aa884d8e8bb70",
+        "size": 11176851,
+        "mtime_utc": "2026-10-10T08:23:09.668508+00:00"
+      }
+    },
+    {
+      "run": "r11-t42-guarded-2",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded-2\\checks.json",
+        "sha256": "102c0e650f7b91b97033634a0687b0c17b4ade887b84e90cf2bac679930e9756",
+        "size": 2867,
+        "mtime_utc": "2026-10-10T08:28:28.943868+00:00"
+      },
+      "status": "PASS",
+      "session": {
+        "error": null,
+        "host_exit_code": 0,
+        "host_pid": 36220,
+        "observation_mode": "player_v1",
+        "observe_players": [
+          0,
+          1
+        ],
+        "status": "pass",
+        "version": 1
+      },
+      "controller_reason": null,
+      "native_refusals": [
+        {
+          "request": "1 1 42 human_active 0 1541 skip -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 1,
+            "status": "rejected",
+            "pid": 36220,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": "snap_step_1.json",
+            "error": "unit missing or command not applicable"
+          }
+        },
+        {
+          "request": "1 3 42 human_active 0 -1 end_turn -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 3,
+            "status": "rejected",
+            "pid": 36220,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "human_active",
+            "snapshot": "snap_step_3.json",
+            "error": "end_turn requires continue_mission for unit 1541: saved MOVE_TO can execute and return control"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded-2\\sessions\\episode-interactive-1\\result.json",
+        "sha256": "44041a971b29c7ac9840d96fed88201e9da8bdafdb42523373046c822d1ffb07",
+        "size": 2035,
+        "mtime_utc": "2026-10-10T08:28:28.326162+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "pass",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "protocol": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded-2\\sessions\\episode-interactive-1\\protocol.jsonl",
+        "sha256": "2f02586e7013ca5df68232193600fe658e07329b6f20582a6b30887ac11d2ebe",
+        "size": 2230,
+        "mtime_utc": "2026-10-10T08:28:28.331522+00:00"
+      },
+      "calls": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-guarded-2\\sessions\\episode-interactive-1\\calls.jsonl",
+        "sha256": "1b58856acdabf01ee4085c9307c1634a1983c696e83c6dcae016889050984fcd",
+        "size": 12719678,
+        "mtime_utc": "2026-10-10T08:28:28.315671+00:00"
+      }
+    },
+    {
+      "run": "r11-t42-mission",
+      "measurement": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r11\\stand\\runs\\r11-t42-mission\\measurement.json",
+        "sha256": "7d96ddf2cdcc8af49825604db66bc3025824a31806109b22b2345e6226793c4e",
+        "size": 6351,
+        "mtime_utc": "2026-10-10T08:19:37.319574+00:00"
+      },
+      "status": "NATIVE_CONTROL",
+      "session": null,
+      "controller_reason": null,
+      "native_refusals": [
+        {
+          "request": "1 42 human_active 0 1541 skip -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 1,
+            "status": "rejected",
+            "pid": 2760,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "initial",
+            "snapshot": "snap_step_1.json",
+            "error": "unit missing or command not applicable"
+          }
+        },
+        {
+          "request": "3 42 human_active 0 -1 end_turn -1 -1 -",
+          "response": {
+            "version": 1,
+            "id": 3,
+            "status": "rejected",
+            "pid": 2760,
+            "turn": 42,
+            "active_player": 0,
+            "phase": "human_active",
+            "snapshot": "snap_step_3.json",
+            "error": "end_turn requires continue_mission for unit 1541: saved MOVE_TO can execute and return control"
+          }
+        }
+      ],
+      "unsupported": [],
+      "native_result": {
+        "path": "D:\\civ5-r11\\runs\\r11-t42-mission\\native-load-1\\result.json",
+        "sha256": "e83c57235c8c37ae5c2937aba27b1e65be0af22a8601e6e59d6d84a228fb356c",
+        "size": 1976,
+        "mtime_utc": "2026-10-10T08:19:37.289784+00:00"
+      },
+      "native_error": null,
+      "native_stages": {
+        "init": "pass",
+        "create": "skipped",
+        "load": "pass",
+        "validate": "pass",
+        "command": "pass",
+        "turn": "pass",
+        "snapshot": "pass",
+        "teardown": "pass"
+      },
+      "protocol": null,
+      "calls": {
+        "path": "D:\\civ5-r11\\runs\\r11-t42-mission\\native-load-1\\calls.jsonl",
+        "sha256": "3a9c170c77c5d1103ae2c8df6f41c1292fb04c2c48c781a6ba7a4a07b676a8c2",
+        "size": 13068415,
+        "mtime_utc": "2026-10-10T08:19:37.280880+00:00"
+      }
+    }
+  ],
+  "limits": [
+    "Preserved failed experiments and expected negative controls are included; successful final B1 paths have zero command refusals.",
+    "Unsupported Accept/counteroffer and hostile warning response are boundary gaps, not invented engine errors.",
+    "Build/compiler/patch-application and test-invocation errors are separate development artifacts, not gameplay refusals."
+  ]
+}
