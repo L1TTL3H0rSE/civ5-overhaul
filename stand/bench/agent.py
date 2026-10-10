@@ -147,7 +147,7 @@ def validate_observation(obs):
     shape = (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE
     if obs.get('version') == 2 and any('river_edges' in (p.get('current') or {}) for p in obs.get('plots', [])):
         shape = dict(shape, plots=[dict(shape['plots'][0], current=(dict(shape['plots'][0]['current'][0], river_edges=RIVER_EDGES), type(None)))])
-    if 'details' in obs.get('own', {}):
+    if obs.get('version') == 2 and 'details' in obs.get('own', {}):
         shape = dict(shape, own=dict(shape['own'], details=details_shape(obs['own']['details'])))
     check_shape(obs, shape)
     if 'details' in obs.get('own', {}):

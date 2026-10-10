@@ -6,6 +6,7 @@ import unittest
 
 from stand.bench import agent
 from stand.play.view import Names, render, select_default
+from stand.test_observation import fake_observations
 
 
 class RiverEdges(unittest.TestCase):
@@ -54,6 +55,13 @@ class CitizenNeeds(unittest.TestCase):
         text = render(self.obs, select_default(self.obs), Names())
         self.assertIn('citizen needs happiness=', text)
         self.assertIn('distress=4', text)
+
+    def test_v1_cannot_accept_v2_display_details(self):
+        obs = fake_observations()[2][0]
+        agent.validate_observation(obs)
+        obs['own']['details'] = self.obs['own']['details']
+        with self.assertRaises(ValueError):
+            agent.validate_observation(obs)
 
     def test_rejects_forged_totals_foreign_city_and_missing_components(self):
         for mutation in ('total', 'foreign', 'component', 'ratio'):
