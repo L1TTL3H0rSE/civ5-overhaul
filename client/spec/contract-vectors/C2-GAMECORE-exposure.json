@@ -761,5 +761,8 @@
       },
       "confidence": "high"
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10, C3e-01: reviewed fallback/Rome/minor color expectations again; all remain unchanged under C2-GAMECORE-exposure-15/16 and C2-DB-15/16. Native DB row conversion does not narrow to float32. Fix shared provider conversion, not these expected values or comparator tolerance."
   ]
 }

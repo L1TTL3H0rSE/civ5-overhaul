@@ -25,3 +25,20 @@ SQL execution must remain read-only in the own client's M1 profile.
 An iterator that raises UNKNOWN is not an empty iterator. Missing required
 tables, columns or constants must remain a profile/schema error. The real
 table names above and in the vectors are data identifiers, not bundled assets.
+
+## C2f addendum — C3e-01, 10 October 2026
+
+The following rule supersedes **only the real-number conversion clause** of
+C2-DB-05. Its earlier wording confused a C++ method name/type with the examined
+machine-level value path. All other clauses and existing vectors remain.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-DB-15 | BINARY | UI-C2F-DB-REAL; UI-C2F-GAMEINFO-ROW | For a SQLite real column, the examined DB row bridge obtains SQLite's double value and passes it to Lua's double-number push without a single-precision rounding step. The native method called GetFloat does not introduce that step on this examined x86 path. DB.Query, GameInfo ID/Type indexing and GameInfo iteration share the row conversion. Preserve the binary64 SQLite value; do not round through binary32. This is the EXE-installed database-library bridge, not gameplay DLL color logic. |
+| C2-DB-16 | DATA | `user:cache/Civ5DebugDatabase.db`, pinned C2c snapshot, Colors.Red/Green/Blue/Alpha, PlayerColors.PrimaryColor/SecondaryColor | The Rome and minor color rows contain real components 0.941, 0.78, 0.275, 0.463 and 0.9 as SQLite doubles. Their binary32-widened alternatives are different values. JSON decimal expectations denote the corresponding binary64 values; they do not assert exact rational decimal arithmetic. |
+| C2-DB-17 | CORPUS | `game-dlc:UI_bc1/Core/EUI_core_library.lua:333-345,540-556`; `repo:client/spec/contract-vectors/C2-GAMECORE-exposure.json`, rome-default-colors/minor-colors-swap | C3e's two color failures require the shared DB conversion correction in the implementer. Keep both expected objects unchanged and keep the existing numeric comparator tolerance 1e-9. No per-vector tolerance field or schema extension is needed. The same correction must cover direct DB rows, native GameInfo and the Lua-built EUI cache. |
+
+Vector changelog, C2f: **A outcome = unchanged expectations**. C2-DB-15 is the
+recorded binary provenance correcting the old contract, not permission to
+relax comparison until a float32 implementation passes. New real-number
+vectors distinguish the two representations on each access route.

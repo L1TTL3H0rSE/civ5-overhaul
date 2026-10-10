@@ -480,6 +480,4184 @@
         "events": []
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-americas",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Americas.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Americas.Civ5Map",
+          "sha256": "d32437cb690599114da1b389b62ec095ed3827ce061bb5fa9903b98bf1ac9a03",
+          "bytes": 61822
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Americas.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 63,
+          "height": 54,
+          "leading_player_marker": 0,
+          "flags": 2,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_AMER_TITLE",
+          "description": "TXT_KEY_MAP_AMER_HELP",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 2,
+              "Name": "TXT_KEY_MAP_AMER_TITLE",
+              "Description": "TXT_KEY_MAP_AMER_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-asia",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Asia.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Asia.Civ5Map",
+          "sha256": "74eb892ead0796ac56c990ea5b3b5220680e9f3f026208cff7b173a6896c161e",
+          "bytes": 112067
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Asia.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 104,
+          "height": 64,
+          "leading_player_marker": 0,
+          "flags": 2,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_ASIA_TITLE",
+          "description": "TXT_KEY_MAP_ASIA_HELP",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 4,
+              "Name": "TXT_KEY_MAP_ASIA_TITLE",
+              "Description": "TXT_KEY_MAP_ASIA_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-duel",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Duel.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Duel.Civ5Map",
+          "sha256": "6626252e8a8646a6cea818108bd55ecf4f18d0f7e6b2a9a5f330ddaf5a7ead34",
+          "bytes": 24084
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Duel.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 12,
+          "scenario_present": true,
+          "width": 40,
+          "height": 24,
+          "leading_player_marker": 0,
+          "flags": 27,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 0,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-huge",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Huge.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Huge.Civ5Map",
+          "sha256": "7966d1b0d6650feb16d4abd33f394041f4715dee2f53f07261db8c6fa5d6f6cb",
+          "bytes": 169413
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Huge.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 128,
+          "height": 80,
+          "leading_player_marker": 0,
+          "flags": 3,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 5,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-large",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Large.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Large.Civ5Map",
+          "sha256": "135a5c82444292ef5e13b3d15ac1263898c95c2a96a4952df5e4e7b7af77f855",
+          "bytes": 112069
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Large.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 104,
+          "height": 64,
+          "leading_player_marker": 0,
+          "flags": 3,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 4,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-small",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Small.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Small.Civ5Map",
+          "sha256": "e60e6ab4e86d1ffea5a8b9ff3ecb19ac63b8f36a65caf44fcf051fb7dd31c9ab",
+          "bytes": 49925
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Small.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 66,
+          "height": 42,
+          "leading_player_marker": 0,
+          "flags": 3,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 2,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-standard",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Standard.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Standard.Civ5Map",
+          "sha256": "27fa716aa8c7c0c6e3e3067757554aaaae9d961ab61cb9b88680ed66b4044327",
+          "bytes": 72133
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Standard.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 80,
+          "height": 52,
+          "leading_player_marker": 0,
+          "flags": 3,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 3,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-earth-tiny",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Earth_Tiny.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Earth_Tiny.Civ5Map",
+          "sha256": "3042437a0353ffd553295a352b33d0804b38e38196c805dbb5b5f6bcb3d5a11f",
+          "bytes": 37829
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Earth_Tiny.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 56,
+          "height": 36,
+          "leading_player_marker": 0,
+          "flags": 3,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_EARTH_TITLE",
+          "description": "TXT_KEY_MAP_EARTH_HELP",
+          "default_speed": "",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 1,
+              "Name": "TXT_KEY_MAP_EARTH_TITLE",
+              "Description": "TXT_KEY_MAP_EARTH_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-m-ancientlake",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/M_AncientLake.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/M_AncientLake.Civ5Map",
+          "sha256": "c6c13322a4301b1534adf1902d99e4485475780fc6d9e31586e0a2c02ba272e4",
+          "bytes": 56042
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/M_AncientLake.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 11,
+          "scenario_present": true,
+          "width": 56,
+          "height": 56,
+          "leading_player_marker": 0,
+          "flags": 0,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_ANCIENT_LAKES",
+          "description": "TXT_KEY_MAP_ANCIENT_LAKES_HELP",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 2,
+              "Name": "TXT_KEY_MAP_ANCIENT_LAKES",
+              "Description": "TXT_KEY_MAP_ANCIENT_LAKES_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-mediterranean",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Mediterranean.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Mediterranean.Civ5Map",
+          "sha256": "8a807834ab913e3cb500338c0b15cdceb6846c69ec63eb7fc0b97dd99bedbd1f",
+          "bytes": 113884
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Mediterranean.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 104,
+          "height": 64,
+          "leading_player_marker": 0,
+          "flags": 2,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_MED_TITLE",
+          "description": "TXT_KEY_MAP_MED_HELP",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 4,
+              "Name": "TXT_KEY_MAP_MED_TITLE",
+              "Description": "TXT_KEY_MAP_MED_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-mesopotamia",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/Maps/Mesopotamia.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/Maps/Mesopotamia.Civ5Map",
+          "sha256": "eb59f79add335b9e90dad085a852527478fefec8565e821c6a11361755de646a",
+          "bytes": 71390
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/Maps/Mesopotamia.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 7,
+          "scenario_present": true,
+          "width": 80,
+          "height": 50,
+          "leading_player_marker": 0,
+          "flags": 2,
+          "world_type": "",
+          "name": "TXT_KEY_MAP_MESO_TITLE",
+          "description": "TXT_KEY_MAP_MESO_HELP",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 0,
+          "target_score": 0,
+          "start_year": -4000,
+          "player_count": 0,
+          "city_state_count": 0,
+          "team_count": 0,
+          "players": []
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 3,
+              "Name": "TXT_KEY_MAP_MESO_TITLE",
+              "Description": "TXT_KEY_MAP_MESO_HELP",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-civilwareasterntheater",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/DLC/Expansion2/Scenarios/CivilWarScenario/CivilWarEasternTheater.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/DLC/Expansion2/Scenarios/CivilWarScenario/CivilWarEasternTheater.Civ5Map",
+          "sha256": "9c21781f3bfe9170adc3e8e5d7b1f282160ede66cf22083e60cc027b3818a0d5",
+          "bytes": 88187
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/DLC/Expansion2/Scenarios/CivilWarScenario/CivilWarEasternTheater.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 12,
+          "scenario_present": true,
+          "width": 52,
+          "height": 75,
+          "leading_player_marker": 2,
+          "flags": 0,
+          "world_type": "",
+          "name": "TXT_KEY_CIVIL_WAR_SCENARIO_TITLE",
+          "description": "",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 50,
+          "target_score": 0,
+          "start_year": 1861,
+          "player_count": 2,
+          "city_state_count": 0,
+          "team_count": 2,
+          "players": [
+            {
+              "civilization": "CIVILIZATION_AMERICA",
+              "era": "ERA_ANCIENT",
+              "team": 0,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_ENGLAND",
+              "era": "ERA_ANCIENT",
+              "team": 1,
+              "playable": true
+            }
+          ]
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 3,
+              "Name": "TXT_KEY_CIVIL_WAR_SCENARIO_TITLE",
+              "Description": "",
+              "PlayerCount": 2,
+              "CityStateCount": 0,
+              "MaxTurns": 50,
+              "StartEra": "fixture:ERA_ANCIENT",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-forscenario",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/DLC/Expansion/Scenarios/FallOfRomeScenario/FoRScenario.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/DLC/Expansion/Scenarios/FallOfRomeScenario/FoRScenario.Civ5Map",
+          "sha256": "ddebab29d3be410b57f54637537f03a04e7802eea14954bd46953c4a45a3f4d4",
+          "bytes": 138886
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/DLC/Expansion/Scenarios/FallOfRomeScenario/FoRScenario.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 11,
+          "scenario_present": true,
+          "width": 90,
+          "height": 62,
+          "leading_player_marker": 8,
+          "flags": 24,
+          "world_type": "WORLDSIZE_LARGE",
+          "name": "TXT_KEY_FOR_SCENARIO_TITLE",
+          "description": "TXT_KEY_MAP_MED_LARGE_HELP",
+          "default_speed": "GAMESPEED_QUICK",
+          "starting_turn": 0,
+          "max_turns": 70,
+          "target_score": 0,
+          "start_year": 376,
+          "player_count": 8,
+          "city_state_count": 0,
+          "team_count": 8,
+          "players": [
+            {
+              "civilization": "CIVILIZATION_ROME",
+              "era": "ERA_ANCIENT",
+              "team": 0,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_BYZANTIUM",
+              "era": "ERA_ANCIENT",
+              "team": 0,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_PERSIA",
+              "era": "ERA_ANCIENT",
+              "team": 1,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_HUNS",
+              "era": "ERA_ANCIENT",
+              "team": 2,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_GERMANY",
+              "era": "ERA_ANCIENT",
+              "team": 3,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_FRANCE",
+              "era": "ERA_ANCIENT",
+              "team": 4,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_CELTS",
+              "era": "ERA_ANCIENT",
+              "team": 5,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_SONGHAI",
+              "era": "ERA_ANCIENT",
+              "team": 6,
+              "playable": true
+            }
+          ]
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 4,
+              "Name": "TXT_KEY_FOR_SCENARIO_TITLE",
+              "Description": "TXT_KEY_MAP_MED_LARGE_HELP",
+              "PlayerCount": 8,
+              "CityStateCount": 0,
+              "MaxTurns": 70,
+              "StartEra": "fixture:ERA_ANCIENT",
+              "DefaultSpeed": 3,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-mongolscenario",
+      "rules": [
+        "C2-GAME-menu-16",
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19",
+        "C2-GAME-menu-20",
+        "C2-GAME-menu-21",
+        "C2-GAME-menu-22",
+        "C2-GAME-menu-23"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE",
+        "UI-C2F-MAP-READ",
+        "DATA: game/Assets/DLC/DLC_01/Scenarios/Mongol Scenario/MongolScenario.Civ5Map sequential header",
+        "CORPUS: CvWorldBuilderMapLoader.cpp:1959-2069"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_file": {
+          "file": "game/Assets/DLC/DLC_01/Scenarios/Mongol Scenario/MongolScenario.Civ5Map",
+          "sha256": "4fb71c6274577dabbbf5f0497d5f934981ae1ebe8f420296b0f6460dca1d8cf5",
+          "bytes": 119368
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "game/Assets/DLC/DLC_01/Scenarios/Mongol Scenario/MongolScenario.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "decoded_header": {
+          "version": 12,
+          "scenario_present": true,
+          "width": 85,
+          "height": 40,
+          "leading_player_marker": 1,
+          "flags": 0,
+          "world_type": "",
+          "name": "TXT_KEY_MONGOL_SCENARIO_TITLE",
+          "description": "TXT_KEY_MONGOL_SCENARIO_DESC",
+          "default_speed": "GAMESPEED_STANDARD",
+          "starting_turn": 0,
+          "max_turns": 100,
+          "target_score": 0,
+          "start_year": 1206,
+          "player_count": 9,
+          "city_state_count": 11,
+          "team_count": 20,
+          "players": [
+            {
+              "civilization": "CIVILIZATION_MONGOL",
+              "era": "ERA_ANCIENT",
+              "team": 0,
+              "playable": true
+            },
+            {
+              "civilization": "CIVILIZATION_ARABIA",
+              "era": "ERA_MEDIEVAL",
+              "team": 1,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_GREECE",
+              "era": "ERA_MEDIEVAL",
+              "team": 2,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_CHINA",
+              "era": "ERA_MEDIEVAL",
+              "team": 3,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_INDIA",
+              "era": "ERA_MEDIEVAL",
+              "team": 4,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_JAPAN",
+              "era": "ERA_MEDIEVAL",
+              "team": 5,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_PERSIA",
+              "era": "ERA_MEDIEVAL",
+              "team": 6,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_RUSSIA",
+              "era": "ERA_MEDIEVAL",
+              "team": 7,
+              "playable": false
+            },
+            {
+              "civilization": "CIVILIZATION_SIAM",
+              "era": "ERA_MEDIEVAL",
+              "team": 8,
+              "playable": false
+            }
+          ]
+        },
+        "call_results": [
+          [
+            {
+              "MapSize": 2,
+              "Name": "TXT_KEY_MONGOL_SCENARIO_TITLE",
+              "Description": "TXT_KEY_MONGOL_SCENARIO_DESC",
+              "PlayerCount": 9,
+              "CityStateCount": 11,
+              "MaxTurns": 100,
+              "StartEra": "fixture:ERA_ANCIENT",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-world-type-priority",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "WORLDSIZE_HUGE",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 5,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-unknown-world-area",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "UNRECOGNIZED",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 0,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-tie-first-row",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 9,
+              "Type": "A",
+              "GridWidth": 30,
+              "GridHeight": 30
+            },
+            {
+              "ID": 4,
+              "Type": "B",
+              "GridWidth": 34,
+              "GridHeight": 30
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 9,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-strict-64000-limit",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 9,
+              "Type": "A",
+              "GridWidth": 64960,
+              "GridHeight": 1
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": -1,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-empty-worlds",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": -1,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-speed-and-playable-era",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 3,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "GAMESPEED_QUICK",
+          "players": [
+            {
+              "playable": false,
+              "era": "ERA_ANCIENT"
+            },
+            {
+              "playable": true,
+              "era": "UNRECOGNIZED"
+            },
+            {
+              "playable": true,
+              "era": "ERA_MEDIEVAL"
+            }
+          ]
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 0,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 3,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "fixture:ERA_MEDIEVAL",
+              "DefaultSpeed": 3,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-speed-fallback-and-no-era",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 1,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "UNKNOWN",
+          "players": [
+            {
+              "playable": true,
+              "era": "UNKNOWN"
+            }
+          ]
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 0,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 1,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "VICTORY_SPACE_RACE",
+                "VICTORY_DOMINATION",
+                "VICTORY_CULTURAL",
+                "VICTORY_DIPLOMATIC"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-compute-victory-slot-hole-unfiltered",
+      "rules": [
+        "C2-GAME-menu-17",
+        "C2-GAME-menu-18",
+        "C2-GAME-menu-19"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C2F-MAP-PREVIEW",
+        "UI-C2F-MAP-WORLD-SIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture_kind": "synthetic decoded-header computation; no claim of installed file",
+        "map_header": {
+          "width": 40,
+          "height": 24,
+          "world_type": "",
+          "name": "TXT_KEY_FIXTURE_MAP",
+          "description": "",
+          "player_count": 0,
+          "city_state_count": 0,
+          "max_turns": 0,
+          "default_speed": "",
+          "players": [],
+          "enabled_victory_flags": []
+        },
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            null,
+            "VICTORY_DOMINATION"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "MapSize": 0,
+              "Name": "TXT_KEY_FIXTURE_MAP",
+              "Description": "",
+              "PlayerCount": 0,
+              "CityStateCount": 0,
+              "MaxTurns": 0,
+              "StartEra": "",
+              "DefaultSpeed": 2,
+              "VictoryTypes": [
+                "VICTORY_TIME",
+                "",
+                "VICTORY_DOMINATION"
+              ]
+            }
+          ]
+        ],
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-missing-file",
+      "rules": [
+        "C2-GAME-menu-10",
+        "C2-GAME-menu-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-GAME-MAP-PREVIEW",
+        "UI-C2F-MAP-PREVIEW"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "read_outcome": "not_found",
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture-missing.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ]
+        ],
+        "map_reader_invoked": true,
+        "events": [],
+        "game_started": false
+      }
+    },
+    {
+      "id": "C2-GAME-menu.c2f-map-lua-extension",
+      "rules": [
+        "C2-GAME-menu-10",
+        "C2-GAME-menu-16"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-GAME-MAP-PREVIEW",
+        "UI-C2F-MAP-PREVIEW"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "read_outcome": "not_found",
+        "provider_state": {
+          "role": "explicit DATA-derived initialization fixture, not owner runtime capture",
+          "sqlite_snapshot": {
+            "file": "user:cache/Civ5DebugDatabase.db",
+            "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+          },
+          "world_rows": [
+            {
+              "ID": 0,
+              "Type": "WORLDSIZE_DUEL",
+              "GridWidth": 40,
+              "GridHeight": 24
+            },
+            {
+              "ID": 1,
+              "Type": "WORLDSIZE_TINY",
+              "GridWidth": 56,
+              "GridHeight": 36
+            },
+            {
+              "ID": 2,
+              "Type": "WORLDSIZE_SMALL",
+              "GridWidth": 66,
+              "GridHeight": 42
+            },
+            {
+              "ID": 3,
+              "Type": "WORLDSIZE_STANDARD",
+              "GridWidth": 80,
+              "GridHeight": 52
+            },
+            {
+              "ID": 4,
+              "Type": "WORLDSIZE_LARGE",
+              "GridWidth": 104,
+              "GridHeight": 64
+            },
+            {
+              "ID": 5,
+              "Type": "WORLDSIZE_HUGE",
+              "GridWidth": 128,
+              "GridHeight": 80
+            }
+          ],
+          "game_speed_slots": [
+            "GAMESPEED_MARATHON",
+            "GAMESPEED_EPIC",
+            "GAMESPEED_STANDARD",
+            "GAMESPEED_QUICK"
+          ],
+          "standard_gamespeed": 2,
+          "era_slots": [
+            {
+              "Type": "ERA_ANCIENT",
+              "Text": "fixture:ERA_ANCIENT"
+            },
+            {
+              "Type": "ERA_CLASSICAL",
+              "Text": "fixture:ERA_CLASSICAL"
+            },
+            {
+              "Type": "ERA_MEDIEVAL",
+              "Text": "fixture:ERA_MEDIEVAL"
+            },
+            {
+              "Type": "ERA_RENAISSANCE",
+              "Text": "fixture:ERA_RENAISSANCE"
+            },
+            {
+              "Type": "ERA_INDUSTRIAL",
+              "Text": "fixture:ERA_INDUSTRIAL"
+            },
+            {
+              "Type": "ERA_MODERN",
+              "Text": "fixture:ERA_MODERN"
+            },
+            {
+              "Type": "ERA_POSTMODERN",
+              "Text": "fixture:ERA_POSTMODERN"
+            },
+            {
+              "Type": "ERA_FUTURE",
+              "Text": "fixture:ERA_FUTURE"
+            }
+          ],
+          "victory_slots": [
+            "VICTORY_TIME",
+            "VICTORY_SPACE_RACE",
+            "VICTORY_DOMINATION",
+            "VICTORY_CULTURAL",
+            "VICTORY_DIPLOMATIC"
+          ]
+        },
+        "operations": [
+          {
+            "call": "UI.GetMapPreview",
+            "args": [
+              "fixture.LuA"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "map_reader_invoked": false,
+        "events": [],
+        "game_started": false
+      }
     }
+  ],
+  "changelog": [
+    "C2f 2026-10-10: append 24 independently specified frontier vectors; preserve every pre-existing input/expected object. See family addendum and c2f-provenance.md. These are contract fixtures, not native runtime captures."
   ]
 }

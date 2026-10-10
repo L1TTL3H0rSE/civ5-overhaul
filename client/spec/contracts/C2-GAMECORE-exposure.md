@@ -50,3 +50,10 @@ Earlier rules and all expected values are preserved.
 | Rule | Class | Evidence | Required observable behavior |
 |---|---|---|---|
 | C2-GAMECORE-exposure-14 | CORPUS | `game-dlc:UI_bc1/Core/EUI_core_library.lua:2,333-345,540-556`; native-global exposure in C2-ENV-11 | Reviewed missing-civilization-color-fallback, rome-default-colors and minor-colors-swap against unchanged EUI and the native InStrategicView exposure. The component expectations are correct for the Civ5 cold menu. Keep white/black fallback, Rome's data colors and the minor primary/secondary swap. EUI selects its component-table Color branch because the global function exists; a packed numeric result exposes the missing environment provider. No expected-value correction is warranted. This is exe environment plus Lua/data behavior, not newly exposed M3 gamecore. |
+
+## C2f addendum — C3e-01 precision, 10 October 2026
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-GAMECORE-exposure-15 | CORPUS | `game-dlc:UI_bc1/Core/EUI_core_library.lua:333-345,540-556`; C2-DB-15/16 | C2-GAMECORE-exposure-14 remains valid: Rome primary components are 0.941,0.78,0,1 and secondary 0.275,0,0.463,1; the minor-color swap retains 0.9 components. Execute unchanged EUI over the double-valued database rows. Color construction does not justify narrowing components to float32. Existing fallback/Rome/minor input and expected objects remain unchanged. |
+| C2-GAMECORE-exposure-16 | BINARY | UI-C2F-GAMEINFO-ROW; UI-C2F-DB-REAL | The numerical supplier for these colors is the EXE-installed DB/GameInfo bridge, including its native database library. Fixing it does not expose Game, Map, Players or Teams in cold FrontEnd and does not require executing gamecore. The later renderer may have its own pixel representation; that cannot change the Lua provider's numeric result. |
