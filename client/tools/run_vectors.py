@@ -56,7 +56,7 @@ def arguments(argv=None):
     parser.add_argument('--install', default=r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V")
     parser.add_argument('--mods', default=r"C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS")
     parser.add_argument('--profile', type=Path, default=here / 'out/c3c-profile.json')
-    parser.add_argument('--family', help='diagnostic subset; omitted runs all 481')
+    parser.add_argument('--family', help='diagnostic subset; omitted runs all 650')
     return parser.parse_args(argv)
 
 
@@ -65,7 +65,7 @@ def main():
     args = arguments()
     out = here / 'out/vectors'
     out.mkdir(parents=True, exist_ok=True)
-    summary = {'families': {}, 'vectors': [], 'expected_total': 481 if not args.family else None}
+    summary = {'families': {}, 'vectors': [], 'expected_total': 650 if not args.family else None}
     from c3c_profile import Corpus, destination, snapshot
     mods = Path(args.mods).resolve()
     corpus = Corpus({'game': Path(args.install).resolve(), 'mods': mods, 'user': mods.parent})
@@ -125,7 +125,7 @@ def main():
     (out / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in summary.items() if k != 'vectors'}, indent=2))
     corpus.check_unchanged()
-    return int(summary['FAIL'] != 0 or (not args.family and (len(summary['vectors']) != 481 or len(summary['families']) != 27)))
+    return int(summary['FAIL'] != 0 or (not args.family and (len(summary['vectors']) != 650 or len(summary['families']) != 27)))
 
 
 if __name__ == '__main__':
