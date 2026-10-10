@@ -590,7 +590,13 @@ int LuaHost::call(lua_State *L) {
     record["api"] = name; record["context"] = n ? n->instance : "";
     record["enter_sequence"] = h->sequence++;
     record["args"] = J::array(); record["results"] = J::array(); record["diagnostic"] = J();
-    for (int i = 1; i <= lua_gettop(L); ++i) record["args"].add(h->typed(L, i));
+    for (int i = 1; i <= lua_gettop(L); ++i) {
+        if (strcmp(name, "OptionsManager.SetTurnNotifySmtpPassword_Cached") == 0) {
+            J arg = J::object(); arg["type"] = lua_typename(L, lua_type(L, i)); arg["redacted"] = true;
+            if (lua_type(L, i) == LUA_TSTRING) arg["present"] = lua_objlen(L, i) != 0;
+            record["args"].add(arg);
+        } else record["args"].add(h->typed(L, i));
+    }
     size_t traceIndex = h->calls.a.size();
     h->calls.add(record);
     try {
@@ -740,6 +746,14 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             }
             ui.setText(n, s);
             return 0;
+        }
+        if (method == "SetColorByName") {
+            std::string palette = luaL_checkstring(L, at);
+            require(n->type == "Label" && n->assigned && (palette == "Green_Chat" || palette == "Magenta_Chat"),
+                    "UNKNOWN named palette outside initialized C2f label contract");
+            require(ui.palettes.count(palette) && ui.palettes[palette].size() == 4, "named font palette missing");
+            for (int i = 0; i < 4; ++i) n->palette[i] = ui.palettes[palette][i];
+            ui.calculate(n); return 0;
         }
         if (method == "GetText") {
             lua_pushlstring(L, n->text.data(), n->text.size());

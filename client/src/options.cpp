@@ -20,7 +20,7 @@ bool LuaHost::optionsProvider(const std::string &name) {
     if (name.substr(0, 15) != "OptionsManager.") return false;
     std::string method = name.substr(15);
     if (contains("|GetMaxResolution|IsAALevelSupported|IsGPUTextureDecodeSupported|SyncResolutionOptionsCache|"
-                 "GetTooltip1Seconds|GetTooltip2Seconds|GetDragSpeed|GetPinchSpeed|", method)) return true;
+                 "GetTooltip1Seconds|GetTooltip2Seconds|GetDragSpeed|GetPinchSpeed|SetTurnNotifySmtpPassword_Cached|", method)) return true;
     return method.size() > 7 && method.substr(method.size() - 7) == "_Cached" && optionType(method.substr(0, method.size() - 7)) != J::Null;
 }
 int LuaHost::options(lua_State *L, const std::string &name) {
@@ -42,6 +42,12 @@ int LuaHost::options(lua_State *L, const std::string &name) {
     if (method == "IsGPUTextureDecodeSupported") {
         require(providerState["gpu_decode"].type == J::Bool, "profile error: GPU decode capability required");
         push(L, providerState["gpu_decode"]); return 1;
+    }
+    if (method == "SetTurnNotifySmtpPassword_Cached") {
+        require(lua_gettop(L) == 1 && lua_type(L, 1) == LUA_TSTRING, "SMTP cache setter requires one string");
+        // Only presence is observable by the contracted masked getter; retain no credential bytes.
+        providerState["smtp_credential_present"] = lua_objlen(L, 1) != 0;
+        return 0;
     }
     if (method == "GetTurnNotifySmtpPassword_Cached") {
         require(providerState["smtp_credential_present"].type == J::Bool, "UNKNOWN SMTP credential-presence state");

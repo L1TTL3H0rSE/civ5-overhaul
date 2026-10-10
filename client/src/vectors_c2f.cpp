@@ -1,0 +1,67 @@
+#include "vector_probe.h"
+namespace c3 {
+static J rawResults(const J &typed) {
+    J out = J::array();
+    for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]);
+    return out;
+}
+static std::string corpusText(Vfs &v, const std::string &file) {
+    Bytes bytes = v.read(file); std::string text(bytes.begin(), bytes.end());
+    text.erase(std::remove(text.begin(), text.end(), '\r'), text.end()); return text;
+}
+static J smtpVector(Vfs &v, const J &in) {
+    UI ui(v); MenuProbe p(ui);
+    p.context = ui.create(parseXml("<Context ID='OptionsProbe'><EditBox ID='TurnNotifySmtpPassEdit'/>"
+        "<EditBox ID='TurnNotifySmtpPassRetypeEdit'/><Label ID='StmpPasswordMatchLabel' Font='TwCenMT14' String=''/></Context>"),
+        NULL, NULL, "C2f-options");
+    p.lua.providerState["smtp_credential_present"] = in["provider_state"]["smtp_cache_present"].boolean();
+    p.lua.providerState["committed_options_marker"] = in["provider_state"]["committed_options_marker"];
+    p.start(); J out = J::object(), results = J::array();
+    if (in.has("execute_corpus_function")) {
+        require(in["execute_corpus_function"].str() == "ValidateSmtpPassword", "unsupported corpus function stimulus");
+        std::string source = corpusText(v, "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"), chunk;
+        const char *variables[] = {"passwordsMatchString", "passwordsMatchTooltipString", "passwordsNotMatchString", "passwordsNotMatchTooltipString"};
+        for (int i = 0; i < 4; ++i) {
+            size_t begin = source.find(std::string("local ") + variables[i]);
+            require(begin != std::string::npos, "corpus password label declaration missing");
+            chunk += source.substr(begin, source.find('\n', begin)-begin) + "\n";
+        }
+        size_t begin = source.find("function ValidateSmtpPassword()"), end = source.find("\nend", begin);
+        require(begin != std::string::npos && end != std::string::npos, "corpus validation function missing");
+        chunk += source.substr(begin, end + 4 - begin);
+        require(p.lua.execute(p.context, chunk, "C2f unchanged ValidateSmtpPassword"), "corpus validation declaration failed");
+        p.global("PublicValues", in["editbox_public_values"]);
+        p.lua.evaluate(p.context, "Controls.TurnNotifySmtpPassEdit:SetText(PublicValues[1]); Controls.TurnNotifySmtpPassRetypeEdit:SetText(PublicValues[2]); return nil");
+        p.run("ValidateSmtpPassword()");
+        Node *label = p.context->controls["StmpPasswordMatchLabel"];
+        out["palette_rgba_bytes"] = J::array();
+        for (int i = 0; i < 2; ++i) {
+            Color c = label->palette[i]; out["palette_rgba_bytes"].add(numbers(c.r*255, c.g*255, c.b*255, c.a*255));
+        }
+    } else for (size_t i = 0; i < in["operations"].a.size(); ++i)
+        results.add(rawResults(p.call(in["operations"][i]["call"].str(), in["operations"][i]["args"])));
+    out["cache_setter_calls"] = 0;
+    for (size_t i = 0; i < p.lua.calls.a.size(); ++i) {
+        const J &call = p.lua.calls[i];
+        if (call["api"].str() == "OptionsManager.SetTurnNotifySmtpPassword_Cached") {
+            out["cache_setter_calls"] = out["cache_setter_calls"].num()+1;
+            for (size_t k = 0; k < call["args"].a.size(); ++k)
+                require(call["args"][k]["redacted"].boolean() && !call["args"][k].has("value"), "SMTP argument trace exposed");
+        }
+        if (call["api"].str() == "Control.SetColorByName") {
+            out["label_color_name"] = call["args"][1]["value"]; out["set_color_return_arity"] = call["return_arity"];
+        }
+    }
+    out["call_results"] = results;
+    out["smtp_cache_present"] = p.lua.providerState["smtp_credential_present"];
+    out["committed_options_marker"] = p.lua.providerState["committed_options_marker"];
+    out["persistent_writes"] = (int)p.lua.effects["store_writes"].a.size();
+    out["credential_store_accesses"] = (int)p.lua.effects["backend_calls"].a.size();
+    out["events"] = p.lua.effects["events"];
+    require(ui.missing.a.empty(), "SMTP vector diagnostics"); return out;
+}
+J c2fVector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C2-OPTIONS-menu") return smtpVector(v, in);
+    throw std::runtime_error("C2f vector stimulus not implemented for " + family);
+}
+}
