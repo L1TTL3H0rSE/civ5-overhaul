@@ -201,7 +201,7 @@ def text_bbox(frame, rect, reject_border_components=False):
                 qualification='diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED')
 
 
-def compare(directory, physical=(3840, 2160), own_prefix='own'):
+def compare(directory, physical=(3840, 2160), own_prefix='own', region_definitions=None):
     report = dict(utc=datetime.now(timezone.utc).isoformat(), verdict='NOT VERIFIED',
                   units='RGB byte values 0..255; RMSE over all three channels',
                   alignment='none; exact same client rectangle; no resampling, registration or masks',
@@ -227,6 +227,8 @@ def compare(directory, physical=(3840, 2160), own_prefix='own'):
     if tree_path.exists():
         report['hashes'][tree_path.name] = hashlib.sha256(tree_path.read_bytes()).hexdigest()
         report['regions'] = regions(json.loads(tree_path.read_text(encoding='utf-8-sig')))
+    if region_definitions is not None:
+        report['regions'] = json.loads(json.dumps(region_definitions))
     for row in report['regions']:
         row['metrics'] = None
         row['status'] = 'NOT VERIFIED: reference unavailable'
@@ -350,6 +352,11 @@ def self_test():
         with patch(__name__ + '.regions', return_value=[dict(name='test', rect=[0, 0, 2, 1], kind='image')]):
             failed = compare(directory, (2, 1), 'own-p2')
         assert failed['verdict'] == 'FAIL' and failed['regions'][0]['metrics']['pixels_over_2'] == 1
+        fixed = [dict(name='frozen', rect=[1, 0, 1, 1], kind='image')]
+        with patch(__name__ + '.regions', return_value=[]):
+            frozen = compare(directory, (2, 1), 'own-p2', fixed)
+        assert frozen['regions'][0]['metrics']['pixels_over_2'] == 0
+        assert 'metrics' not in fixed[0] and frozen['regions'][0]['rect'] == [1, 0, 1, 1]
     print('PASS compare PNG/CRC/RGB metrics/strict threshold/bounds/stability checks')
 
 

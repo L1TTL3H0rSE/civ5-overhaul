@@ -875,6 +875,9 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
     opacity *= n->alpha;
+    n->renderObservation = J::object();
+    n->renderObservation["incoming_clip"] = clip.json();
+    n->renderObservation["branch_opacity"] = opacity;
     Color c = n->color;
     c.a *= opacity;
     try {
@@ -885,6 +888,8 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
             n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
         if (!texture.empty()) {
             Texture &t = vfs.texture(texture);
+            n->renderObservation["texture_extent"] = numbers(t.w, t.h);
+            n->renderObservation["texture_format"] = t.format;
             if (n->type == "Grid" || n->type == "GridButton" || n->type == "Slider") {
                 std::map<std::string, ImageRegions> pieces = nineRegions(n->grid, n->size, screen,
                                                                          n->noStateChange ? 0
@@ -897,12 +902,16 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
                     ImageRegions p = i->second;
                     p.dest.x += n->rect.x;
                     p.dest.y += n->rect.y;
+                    n->renderObservation["grid_regions"][i->first]["source"] = p.source.json();
+                    n->renderObservation["grid_regions"][i->first]["destination"] = p.dest.json();
                     r.sprite(t, p.dest, p.source, c, clip);
                 }
             } else {
                 ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
                 p.dest.x += n->rect.x;
                 p.dest.y += n->rect.y;
+                n->renderObservation["image_source"] = p.source.json();
+                n->renderObservation["image_destination"] = p.dest.json();
                 r.sprite(t, p.dest, p.source, c, clip);
             }
         }
@@ -912,12 +921,16 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
                 at.x += anchor(n->size.x, n->run.size.x, 0, 'C', false) + n->textOffset.x;
                 at.y += anchor(n->size.y, n->run.size.y, 0, 'C', false) + n->textOffset.y;
             }
+            n->renderObservation["text_origin"] = at.json();
+            n->renderObservation["text_size"] = n->run.size.json();
+            n->renderObservation["text_baseline"] = n->run.baseline;
             drawText(r, n, at, clip, opacity);
         }
     } catch (const std::exception &e) {
         issue("render", e.what(), n);
     }
     Rect next = n->noClip || n->isContext() ? clip : intersect(clip, n->rect);
+    n->renderObservation["children_clip"] = next.json();
     for (size_t i = 0; i < n->children.size(); ++i) {
         Node *cnode = n->children[i];
         bool queued = false;
@@ -937,6 +950,16 @@ J UI::dump(Node *n) const {
     r["type"] = n->type;
     r["instance"] = n->instance;
     r["rect"] = n->rect.json();
+    r["offset"] = n->offset.json();
+    r["anchor"] = std::string(1, n->anchorX) + "," + n->anchorY;
+    r["anchor_outside"] = numbers(n->outsideX, n->outsideY);
+    r["no_clip"] = n->noClip;
+    r["stack_growth"] = n->growth;
+    r["stack_padding"] = n->padding;
+    r["text_offset"] = n->textOffset.json();
+    r["texture_offset"] = n->textureOffset.json();
+    r["stretch"] = n->stretch;
+    if (n->visible()) r["render_observation"] = n->renderObservation;
     r["hidden"] = n->hidden;
     r["visible"] = n->visible();
     r["active_popup"] = n->popupActive;
@@ -1023,6 +1046,11 @@ void uiSelfTest() {
     UI ui(v, 100, 100, 1, false);
     ui.hooks = &hooks;
     ui.root = new Node("Context");
+    ui.root->anchorX = 'C'; ui.root->outsideY = true; ui.root->offset = Vec(3, 4);
+    J observation = ui.dump(ui.root);
+    require(observation["offset"].dump() == "[3,4]" && observation["anchor"].str() == "C,T" &&
+            observation["anchor_outside"].dump() == "[0,1]" && observation["render_observation"].type == J::Null,
+            "layout dump preserves actual inputs and does not invent a draw");
     ui.root->handlers["show"] = ui.root->handlers["shutdown"] = ui.root->handlers["update"] = 1;
     ui.initialize(ui.root);
     ui.initialize(ui.root);
