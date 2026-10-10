@@ -38,11 +38,14 @@ def check(step, build=True):
     if build:
         run('build', [sys.executable, 'client/build.py'])
     shutil.copy2(OUT / 'build.json', directory / 'build.json')
-    run('vectors', [sys.executable, 'client/tools/run_vectors.py'], (0, 1))
+    vector_start = run('vectors', [sys.executable, 'client/tools/run_vectors.py'], (0, 1))
+    for source in (REPO / 'client/spec/contract-vectors').glob('C2-*.json'):
+        assert (OUT / 'vectors' / (source.stem + '.result.json')).stat().st_mtime >= vector_start, 'stale vector family'
+    assert (OUT / 'vectors/summary.json').stat().st_mtime >= vector_start, 'stale vector summary'
     shutil.copytree(OUT / 'vectors', directory / 'vectors')
     vectors = vector_accounting(REPO / 'client/spec/contract-vectors', directory / 'vectors', 707)
     write(directory / 'vector-accounting.json', vectors)
-    run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json'])
+    run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json'], (0, 1))
     started = run('capture', [OUT / 'client.exe', '--install', GAME, '--mods', MODS,
         '--profile', OUT / 'c3c-profile.json', '--physical', '3834x2120', '--m1',
         '--screenshot', directory / 'menu.png'], (0, 2))
@@ -63,11 +66,13 @@ def check(step, build=True):
     frames = capture['capture_frames']
     assert frames and all(identity(REPO / f['file'])['sha256'] == f['sha256'] for f in frames)
     assert len({f['sha256'] for f in frames}) == 1, 'unstable own frames'
-    result = dict(step=step, executable=identity(OUT / 'client.exe'), profile=profile,
+    self_test_exit = next(c['exit'] for c in commands if c['name'] == 'self-test')
+    result = dict(step=step, executable=identity(OUT / 'client.exe'), profile=profile, self_test_exit=self_test_exit,
         vectors={k:vectors[k] for k in ('total', 'actual_outcomes', 'PASS', 'FAIL')},
         contexts=contexts['counts'], frames=frames, matches_c3f=frames[0]['sha256'] == BASELINE)
     write(directory / 'checkpoint.json', result)
     print(json.dumps(result), flush=True)
+    assert self_test_exit == 0, 'self-test failed; full checkpoint retained'
 
 
 if __name__ == '__main__':
