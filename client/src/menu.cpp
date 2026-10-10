@@ -113,17 +113,7 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
     if (name == "UI.GetMapPreview") {
         std::string file = stringArg(L, at), low = lower(file);
         if (low.size() >= 4 && low.substr(low.size() - 4) == ".lua") return 0;
-        const J &previews = providerState["map_previews"];
-        require(previews.has(file), "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for " + file);
-        const J &row = previews[file];
-        if (row.type != J::Null) {
-            const char *numbers[] = {"MapSize", "PlayerCount", "CityStateCount", "MaxTurns", "DefaultSpeed"};
-            const char *strings[] = {"Name", "Description", "StartEra"};
-            for (int i = 0; i < 5; ++i) require(row[numbers[i]].type == J::Number, "map preview numeric field");
-            for (int i = 0; i < 3; ++i) require(row[strings[i]].type == J::String, "map preview string field");
-            require(row["VictoryTypes"].type == J::Array, "map preview victories");
-        }
-        push(L, row); return 1;
+        push(L, mapPreview(file)); return 1;
     }
     if (name == "Network.IsConnectedToSteam") {
         if (!providerState["steam_user_interface"].boolean()) return 0;
@@ -284,16 +274,17 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
         push(L, providerState["current_install_task"]); return 1;
     }
     if (name == "Modding.CanEnableMod") {
-        require(lua_istable(L, 1), "Lua argument error: mod batch must be table");
+        if (lua_type(L, 1) == LUA_TSTRING) {
+            J pair = J::array(); pair.add(stringArg(L, 1)); pair.add(numberArg(L, 2, true));
+            lua_pushinteger(L, canEnableMod(pair)); return 1;
+        }
+        require(lua_istable(L, 1), "Lua argument error: mod pair or batch required");
         J batch = get(L, 1), results = J::array();
         for (size_t i = 0; i < batch.a.size(); ++i) {
-            const J &statuses = providerState["can_enable_mod_statuses"];
             require(batch[i].a.size() >= 2 && batch[i][0].type == J::String && batch[i][1].type == J::Number,
                     "UNKNOWN malformed CanEnableMod input pair");
             J pair = J::array(); pair.add(batch[i][0]); pair.add(batch[i][1]);
-            std::string key = pair.dump();
-            require(statuses[key].type == J::Number, "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod " + key);
-            results.add(statuses[key]);
+            results.add(canEnableMod(pair));
         }
         push(L, results); return 1;
     }

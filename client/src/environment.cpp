@@ -1,5 +1,16 @@
 #include "lua_host.h"
 namespace c3 {
+J menuConstants() {
+    J all = constants();
+    all["GameTypes"] = parseJson("{\"GAME_TYPE_NONE\":-1,\"GAME_SINGLE_PLAYER\":0,\"GAME_NETWORK_MULTIPLAYER\":1,\"GAME_HOTSEAT_MULTIPLAYER\":2,\"GAME_EMAIL_MULTIPLAYER\":3}");
+    all["KeyEvents"]["WM_KEYDOWN"] = all["KeyEvents"]["KeyDown"];
+    all["KeyEvents"]["WM_KEYUP"] = all["KeyEvents"]["KeyUp"];
+    all["GameStateTypes"]["CIV5_GS_UNKNOWN"] = -1;
+    const char *states[] = {"EXIT", "OPENING_MOVIE", "LOAD_GAME", "MAIN_MENU", "MULTIPLAYER_MENU", "LANLOBBY", "INETLOBBY",
+        "STAGING", "SCENARIOSETUP", "MAINGAMEVIEW", "UI_VIEWER", "LEADER_HEAD_BENCHMARK", "LEADER_HEAD_VIEW", "NEXUS", "WORLD_BUILDER_LOAD", "CREDITS"};
+    for (int i = 0; i < 16; ++i) all["GameStateTypes"][std::string("CIV5_GS_")+states[i]] = i;
+    return all;
+}
 bool LuaHost::environmentProvider(const std::string &name) {
     const char *methods[] = {"GetFileName", "GetFileNameWithoutExtension", "GetDirectoryName", "GetExtension",
         "UsesExtension", "NormalizePath", "GetAltDirectorySeparatorChar", "GetDirectorySeparatorChar",

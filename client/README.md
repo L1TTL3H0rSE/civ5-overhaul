@@ -1,5 +1,39 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C3g provider checkpoint
+
+**DONE for the declared profile: 45/45 contexts; 707 PASS / 0 FAIL / 0 NOT RUN,
+all actual outcomes.** SQLite REAL uses double; the two EUI color vectors pass
+with unchanged expectations/tolerance. SMTP cache presence and named label
+palettes, bounded DATA map previews, computed mod eligibility and cold load
+enums complete the seven former blockers. No rendering code was changed.
+
+96/96 includes and 47/47 invoked callbacks complete; ToolTips is separate.
+41/45 contexts are diagnostic-free: EULA plus 12 hidden-map text diagnostics
+remain explicit. No unknown provider remains. All three final P2 frames match
+C3f SHA256 `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+Owner M1/Astra source/GPU/pixel acceptance remains **NOT VERIFIED**.
+
+After copying the required retained DB snapshots into own `client/out/data`:
+
+```powershell
+python client/tools/c3c_profile.py
+python client/tools/c3g_check.py new-check
+python client/tools/c3g_report.py
+```
+
+Each checkpoint uses a new directory name. `--no-build` repeats all checks
+against the current executable. Compiler/linker and runtime shader gates wait
+in 60-second intervals below 6144 MB free commit. Frozen vector DATA remains
+distinct from the drifted runtime Debug snapshot; do not edit snapshots or
+vectors to conceal drift. Profile owner parity remains unverified. Credential
+values are neither read nor stored; deferred cloud/save/update/commit callbacks
+are NOT RUN. The historical C3f/C3e sections below retain their original counts.
+
+See [evidence](../stand/evidence/c3g-m1.json), [open questions](spec/c3g-open-questions.md)
+and [full report](../host/REPORT.md). The report records per-route completion,
+all step commits, intermediate failures, DATA identities and memory gates.
+
 ## C3f rendering pass
 
 **STATUS: PARTIAL. P2: FAIL.** 648 PASS / 2 FAIL / 0 NOT RUN of 650; max 103, RGB RMSE 3.312341, 261563 pixels >2/255. All seven menu-label diagnostic offsets are zero; VersionNumber remains zero.

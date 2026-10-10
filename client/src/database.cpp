@@ -144,7 +144,7 @@ bool Statement::next(J &row) {
             row[name] = std::string(text, length);
         } else if (type == 1 || type == 2) {
             double value = ((double(__cdecl *)(void *, int))GetProcAddress(database.library, "sqlite3_column_double"))(statement, i);
-            row[name] = type == 1 && decl && std::string(decl) == "boolean" ? J(value != 0) : J(type == 2 ? (double)(float)value : value);
+            row[name] = type == 1 && decl && std::string(decl) == "boolean" ? J(value != 0) : J(value);
         } else throw std::runtime_error("UNKNOWN SQLite column type (blob)");
     }
     return true;
