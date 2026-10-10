@@ -194,7 +194,7 @@ int main(int argc, char **argv) {
                 ui.tick(ui.root, double(now.QuadPart - previous.QuadPart) / frequency.QuadPart);
                 previous = now;
                 render.begin();
-                ui.draw(render, ui.root, Rect(0, 0, ui.screen.x, ui.screen.y));
+                ui.draw(render, ui.root); // C2-LAYOUT-10: ordinary root traversal, physical viewport still bounds rasterization.
                 // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
                 if (capture) {
                     std::string path = args["--screenshot"];

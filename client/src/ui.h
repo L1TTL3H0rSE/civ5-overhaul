@@ -86,6 +86,14 @@ struct Hooks {
     virtual void initialize(Node *) = 0;
     virtual void cleanup(Node *) = 0;
 };
+struct DrawItem {
+    Node *node;
+    Rect clip;
+    bool caption;
+    double opacity;
+    DrawItem(Node *n, const Rect &c, bool text, double a) : node(n), clip(c), caption(text), opacity(a) {}
+};
+bool scrollsWithParent(const Node *node);
 class UI {
     void apply(Node *node, const Xml &xml);
     void append(Node *node, const std::vector<Xml> &children, bool hoverOnly);
@@ -143,7 +151,8 @@ class UI {
     void tick(Node *node, double delta);
     bool input(Node *node, unsigned message, int wp, int lp);
     bool mouse(Node *node, unsigned message, Vec point, const Rect &clip);
-    void draw(Renderer &renderer, Node *node, const Rect &clip, double opacity = 1, bool popupPass = false);
+    void collectDraw(Node *node, std::vector<DrawItem> &items, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
+    void draw(Renderer &renderer, Node *node, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
     void drawText(Renderer &renderer, Node *node, Vec origin, const Rect &clip, double alpha);
     J dump(Node *node) const;
 };

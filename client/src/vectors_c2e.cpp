@@ -1,5 +1,49 @@
 #include "tests.h"
 namespace c3 {
+static Rect rectangle(const J &a) {
+    require(a.a.size() == 4, "expected rectangle"); return Rect(a[0].num(), a[1].num(), a[2].num(), a[3].num());
+}
+static Node *drawNode(const J &input, Node *parent) {
+    Node *n = new Node(input["type"].str("Container")); n->parent = parent;
+    if (parent) parent->children.push_back(n);
+    n->id = input["id"].str(); n->hidden = input["Hidden"].boolean(); n->noClip = input["NoClip"].boolean();
+    n->vertical = input["Vertical"].boolean(); n->xml.attr["FullClip"] = input["FullClip"].boolean() ? "1" : "0";
+    n->rect = input.has("rect") ? rectangle(input["rect"]) : Rect(0, 0, 10, 10); n->size = Vec(n->rect.w, n->rect.h);
+    std::vector<std::string> side = tokens(input["AnchorSide"].str("I,I"));
+    require(side.size() == 2, "expected AnchorSide pair"); n->outsideX = side[0] == "O"; n->outsideY = side[1] == "O";
+    return n;
+}
+static J clipVector(Vfs &v, const J &in) {
+    UI ui(v, in["viewport"][0].num(), in["viewport"][1].num(), in["scale"].num(), false);
+    Node *caller = NULL;
+    if (in["caller_dispatch"].str() == "generic") caller = new Node("Container");
+    Node *receiver = drawNode(in["receiver"], caller), *child = drawNode(in["child"], receiver);
+    ui.root = caller ? caller : receiver;
+    Rect clip; const Rect *incoming = NULL;
+    if (in["incoming_clip"].type != J::Null) { clip = rectangle(in["incoming_clip"]); incoming = &clip; }
+    std::vector<DrawItem> items; ui.collectDraw(ui.root, items, incoming);
+    J out = J::object(); out["child_path_clip"] = child->renderObservation["incoming_clip"];
+    Rect visible = intersect(child->rect, Rect(0, 0, ui.screen.x, ui.screen.y));
+    if (out["child_path_clip"].type != J::Null) visible = intersect(visible, rectangle(out["child_path_clip"]));
+    out["visible_rect"] = visible.w > 0 && visible.h > 0 ? visible.json() : J();
+    if (receiver->type == "ScrollPanel") out["child_uses_scrolling_origin"] = scrollsWithParent(child);
+    return out;
+}
+static J orderVector(Vfs &v, const J &in) {
+    UI ui(v, in["viewport"][0].num(), in["viewport"][1].num(), in["scale"].num(), false);
+    J source = J::object(); source["type"] = in["receiver_type"]; source["id"] = in["receiver_id"];
+    ui.root = drawNode(source, NULL); ui.root->assigned = in["built_in_caption"].type != J::Null;
+    for (size_t i = 0; i < in["children"].a.size(); ++i) drawNode(in["children"][i], ui.root);
+    std::vector<DrawItem> items; ui.collectDraw(ui.root, items);
+    J out = J::object(); out["primitive_order"] = J::array();
+    for (size_t i = 0; i < items.size(); ++i) {
+        Node *n = items[i].node;
+        if (items[i].caption) out["primitive_order"].add(in["built_in_caption"]);
+        else if (n->type == "GridButton") out["primitive_order"].add(n->id + ".grid");
+        else if (n->type == "Grid" || n->type == "Image") out["primitive_order"].add(n->id + ".primitive");
+    }
+    return out;
+}
 static void sourceFacts(const Xml &x, J &out) {
     if (x.tag == "Grid" && x.get("Style").find("Grid9Detail") == 0) out["main_grid_style"] = x.get("Style");
     if (x.tag == "Image" && basename(x.get("Texture")) == "topframe_mainmenu_detail.dds") out["detail_image_declared"] = true;
@@ -7,6 +51,8 @@ static void sourceFacts(const Xml &x, J &out) {
 }
 J c2eVector(Vfs &v, const std::string &family, const J &in) {
     J out = J::object(); std::string kind = in["case"].str();
+    if (kind == "clip_support" || kind == "scroll_clip_support") return clipVector(v, in);
+    if (kind == "draw_order") return orderVector(v, in);
     if (kind == "skin_set_filter") {
         out["retained_skin_ids"] = J::array();
         for (size_t i = 0; i < in["registered_skins"].a.size(); ++i) {

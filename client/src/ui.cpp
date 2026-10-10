@@ -587,11 +587,15 @@ void UI::calculate(Node *n) {
     }
     if (n->type == "CheckBox" && n->caption && n->assigned) setText(n->caption, n->text);
 }
+// C2-LAYOUT-13/14: outside children keep the panel's unscrolled origin.
+bool scrollsWithParent(const Node *n) {
+    return n->parent && n->parent->type == "ScrollPanel" && !n->outsideX && !n->outsideY &&
+        std::find(n->parent->children.begin(), n->parent->children.end(), n) != n->parent->children.end();
+}
 void UI::layout(Node *n) {
     Vec parentSize = n->parent ? n->parent->size : screen;
     Vec at(n->parent ? n->parent->rect.x : 0, n->parent ? n->parent->rect.y : 0);
-    if (n->parent && n->parent->type == "ScrollPanel" &&
-        std::find(n->parent->children.begin(), n->parent->children.end(), n) != n->parent->children.end()) {
+    if (scrollsWithParent(n)) {
         at.x += n->parent->translation.x; at.y += n->parent->translation.y;
     }
     n->rect = Rect(at.x + anchor(parentSize.x, n->size.x, n->offset.x, n->anchorX, n->outsideX),
@@ -884,78 +888,107 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
         }
     }
 }
-void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popupPass) {
+void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, double opacity, bool popupPass) {
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
     opacity *= n->alpha;
     n->renderObservation = J::object();
-    n->renderObservation["incoming_clip"] = clip.json();
+    n->renderObservation["incoming_clip"] = clip ? clip->json() : J();
     n->renderObservation["branch_opacity"] = opacity;
-    Color c = n->color;
-    c.a *= opacity;
-    try {
-        if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
-        if (n->type == "Box" && !flag(n->xml.get("HideBox")))
-            r.box(n->rect, c, clip);
-        std::string texture =
-            n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
-        if (!texture.empty()) {
-            Texture &t = vfs.texture(texture);
-            n->renderObservation["texture_extent"] = numbers(t.w, t.h);
-            n->renderObservation["texture_format"] = t.format;
-            if (n->type == "Grid" || n->type == "GridButton" || n->type == "Slider") {
-                std::map<std::string, ImageRegions> pieces = nineRegions(n->grid, n->size, screen,
-                                                                         n->noStateChange ? 0
-                                                                         : n->disabled    ? 3
-                                                                         : n->armed       ? 2
-                                                                         : n->hover       ? 1
-                                                                                          : 0);
-                for (std::map<std::string, ImageRegions>::iterator i = pieces.begin(); i != pieces.end();
-                     ++i) {
-                    ImageRegions p = i->second;
+    Rect viewport(0, 0, screen.x, screen.y), primitiveClip = clip ? *clip : viewport;
+    // C2-STYLE-12: grid/image first; GridButton caption follows ordinary children.
+    items.push_back(DrawItem(n, primitiveClip, false, opacity));
+    bool text = n->assigned && (n->type == "Label" || n->button());
+    if (text && n->type != "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
+    Rect panelClip;
+    if (n->type == "ScrollPanel") {
+        panelClip = clip ? intersect(*clip, n->rect) : n->rect;
+        if (!flag(n->xml.get("FullClip"))) {
+            if (n->vertical) { panelClip.x = 0; panelClip.w = screen.x; }
+            else { panelClip.y = 0; panelClip.h = screen.y; }
+        }
+    }
+    n->renderObservation["children_clip"] = n->type == "ScrollPanel" ? panelClip.json() : clip ? clip->json() : J();
+    for (size_t i = 0; i < n->children.size(); ++i) {
+        Node *child = n->children[i];
+        bool queued = false;
+        for (size_t j = 0; j < popups.size(); ++j) if (popups[j].first == child) queued = true;
+        if (queued) continue;
+        const Rect *next = clip;
+        // C2-LAYOUT-10–14: only specialized panels establish clips; NoClip is caller dispatch.
+        if (n->type == "ScrollPanel") {
+            if (!child->outsideX && !child->outsideY) next = &panelClip;
+        } else if (n->type != "Stack" && child->noClip) next = NULL;
+        collectDraw(child, items, next, opacity, popupPass);
+    }
+    for (size_t i = 0; i < n->chrome.size(); ++i) collectDraw(n->chrome[i], items, clip, opacity, popupPass);
+    if (text && n->type == "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
+    if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
+        collectDraw(popups[0].first, items, NULL, 1, true);
+}
+void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOpacity, bool popupPass) {
+    std::vector<DrawItem> items;
+    collectDraw(rootNode, items, incoming, branchOpacity, popupPass);
+    std::set<Node *> failed;
+    for (size_t item = 0; item < items.size(); ++item) {
+        Node *n = items[item].node;
+        if (items[item].caption && failed.count(n)) continue;
+        const Rect &clip = items[item].clip;
+        double opacity = items[item].opacity;
+        Color c = n->color;
+        c.a *= opacity;
+        try {
+            if (items[item].caption) {
+                Vec at(n->rect.x, n->rect.y);
+                if (n->button()) {
+                    at.x += anchor(n->size.x, n->run.size.x, 0, 'C', false) + n->textOffset.x;
+                    at.y += anchor(n->size.y, n->run.size.y, 0, 'C', false) + n->textOffset.y;
+                }
+                n->renderObservation["text_origin"] = at.json();
+                n->renderObservation["text_size"] = n->run.size.json();
+                n->renderObservation["text_baseline"] = n->run.baseline;
+                drawText(r, n, at, clip, opacity);
+                continue;
+            }
+            if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
+            if (n->type == "Box" && !flag(n->xml.get("HideBox")))
+                r.box(n->rect, c, clip);
+            std::string texture =
+                n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
+            if (!texture.empty()) {
+                Texture &t = vfs.texture(texture);
+                n->renderObservation["texture_extent"] = numbers(t.w, t.h);
+                n->renderObservation["texture_format"] = t.format;
+                if (n->type == "Grid" || n->type == "GridButton" || n->type == "Slider") {
+                    std::map<std::string, ImageRegions> pieces = nineRegions(n->grid, n->size, screen,
+                                                                             n->noStateChange ? 0
+                                                                             : n->disabled    ? 3
+                                                                             : n->armed       ? 2
+                                                                             : n->hover       ? 1
+                                                                                              : 0);
+                    for (std::map<std::string, ImageRegions>::iterator i = pieces.begin(); i != pieces.end();
+                         ++i) {
+                        ImageRegions p = i->second;
+                        p.dest.x += n->rect.x;
+                        p.dest.y += n->rect.y;
+                        n->renderObservation["grid_regions"][i->first]["source"] = p.source.json();
+                        n->renderObservation["grid_regions"][i->first]["destination"] = p.dest.json();
+                        r.sprite(t, p.dest, p.source, c, clip);
+                    }
+                } else {
+                    ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
                     p.dest.x += n->rect.x;
                     p.dest.y += n->rect.y;
-                    n->renderObservation["grid_regions"][i->first]["source"] = p.source.json();
-                    n->renderObservation["grid_regions"][i->first]["destination"] = p.dest.json();
+                    n->renderObservation["image_source"] = p.source.json();
+                    n->renderObservation["image_destination"] = p.dest.json();
                     r.sprite(t, p.dest, p.source, c, clip);
                 }
-            } else {
-                ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
-                p.dest.x += n->rect.x;
-                p.dest.y += n->rect.y;
-                n->renderObservation["image_source"] = p.source.json();
-                n->renderObservation["image_destination"] = p.dest.json();
-                r.sprite(t, p.dest, p.source, c, clip);
             }
+        } catch (const std::exception &e) {
+            failed.insert(n);
+            issue("render", e.what(), n);
         }
-        if (n->assigned && (n->type == "Label" || n->button())) {
-            Vec at(n->rect.x, n->rect.y);
-            if (n->button()) {
-                at.x += anchor(n->size.x, n->run.size.x, 0, 'C', false) + n->textOffset.x;
-                at.y += anchor(n->size.y, n->run.size.y, 0, 'C', false) + n->textOffset.y;
-            }
-            n->renderObservation["text_origin"] = at.json();
-            n->renderObservation["text_size"] = n->run.size.json();
-            n->renderObservation["text_baseline"] = n->run.baseline;
-            drawText(r, n, at, clip, opacity);
-        }
-    } catch (const std::exception &e) {
-        issue("render", e.what(), n);
     }
-    Rect next = n->noClip || n->isContext() ? clip : intersect(clip, n->rect);
-    n->renderObservation["children_clip"] = next.json();
-    for (size_t i = 0; i < n->children.size(); ++i) {
-        Node *cnode = n->children[i];
-        bool queued = false;
-        for (size_t j = 0; j < popups.size(); ++j)
-            if (popups[j].first == cnode)
-                queued = true;
-        if (!queued)
-            draw(r, cnode, next, opacity, popupPass);
-    }
-    for (size_t i = 0; i < n->chrome.size(); ++i) draw(r, n->chrome[i], clip, opacity, popupPass);
-    if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
-        draw(r, popups[0].first, Rect(0, 0, screen.x, screen.y), 1, true);
 }
 J UI::dump(Node *n) const {
     J r = J::object();
@@ -1056,6 +1089,32 @@ void uiSelfTest() {
         void cleanup(Node *) { ++cleanups; }
     } hooks;
     Vfs v("", "", "client/spec");
+    {
+        // C2-LAYOUT-11–14: a generic NoClip removes inheritance, not a panel's own clip.
+        UI clips(v, 100, 100, 1, false);
+        clips.root = new Node("Container"); clips.root->size = Vec(100, 100);
+        Node *panel = new Node("ScrollPanel"); panel->parent = clips.root; clips.root->children.push_back(panel);
+        panel->size = Vec(40, 40); panel->offset = Vec(20, 20); panel->vertical = true; panel->noClip = true;
+        panel->translation = Vec(0, -7);
+        Node *container = new Node("Container"); container->parent = panel; panel->children.push_back(container);
+        container->size = Vec(20, 20); container->noClip = true;
+        Node *image = new Node("Image"); image->parent = container; container->children.push_back(image);
+        image->size = Vec(10, 10); image->noClip = true;
+        Node *outside = new Node("Image"); outside->parent = panel; panel->children.push_back(outside);
+        outside->size = Vec(10, 10); outside->outsideY = true; outside->anchorY = 'B';
+        clips.layout(clips.root);
+        require(container->rect.y == 13 && outside->rect.y == 60, "scroll origin only applies to inside children");
+        Rect incoming(30, 30, 20, 20); std::vector<DrawItem> items;
+        clips.collectDraw(clips.root, items, &incoming);
+        require(panel->renderObservation["incoming_clip"].type == J::Null &&
+                container->renderObservation["incoming_clip"].dump() == "[0,20,100,40]" &&
+                image->renderObservation["incoming_clip"].type == J::Null &&
+                outside->renderObservation["incoming_clip"].type == J::Null, "nested caller-specific NoClip");
+        panel->noClip = false; panel->vertical = false; items.clear();
+        clips.collectDraw(clips.root, items, &incoming);
+        require(container->renderObservation["incoming_clip"].dump() == "[30,0,20,100]" &&
+                outside->renderObservation["incoming_clip"].dump() == incoming.json().dump(), "horizontal panel resets only unconstrained axis");
+    }
     UI ui(v, 100, 100, 1, false);
     ui.hooks = &hooks;
     ui.root = new Node("Context");
