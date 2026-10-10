@@ -71,9 +71,15 @@ class Core {
         report["gamecore_sha256"] = hash(readFile(bundle + "/CvGameCore_Expansion2.dll"));
         report["save_before"] = hash(readFile(save));
         report["pid"] = (double)GetCurrentProcessId(); report["thread"] = (double)GetCurrentThreadId();
+        std::string libraryPath = bundle + "\\civ5core64.dll";
+        // ALTERED_SEARCH_PATH requires Windows separators to locate sibling dependencies.
+        std::replace(libraryPath.begin(), libraryPath.end(), '/', '\\');
+        report["library_path"] = libraryPath;
         memoryGate("M2 core library load");
-        library = LoadLibraryExW(wide(bundle + "/civ5core64.dll").c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
-        require(library != NULL, "M2 core library load failed " + J((double)GetLastError()).dump());
+        library = LoadLibraryExW(wide(libraryPath).c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
+        report["library_load_error"] = library ? 0 : (double)GetLastError();
+        writeText("client/out/m2-core.json", report.dump() + "\n");
+        require(library != NULL, "M2 core library load failed " + report["library_load_error"].dump());
         auto open = (decltype(&civ5core_open))GetProcAddress(library, "civ5core_open");
         auto loadSave = (decltype(&civ5core_load_save))GetProcAddress(library, "civ5core_load_save");
         close = (decltype(close))GetProcAddress(library, "civ5core_close");
