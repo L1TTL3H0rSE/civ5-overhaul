@@ -36,3 +36,56 @@ C2-OPTIONS-menu-11 places setters at the later callback boundary, but this
 unchanged source reaches this setter eagerly. Please specify its in-memory
 cache behavior and whether subsequent `SetColorByName` is covered. No
 credential is read from the owner or persisted, and no setter stub was added.
+
+## C3e-03 — actual non-Lua map preview on all three routes
+
+S/M/X `SelectMapType` reaches
+`game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua:211`, after each real
+`Modding.GetMapFiles` result supplied 29 rows. The first unfiltered argument
+is `game/Assets/Maps/Americas.Civ5Map`. Its preview is not a `.lua`
+short-circuit and cannot be replaced with nil merely because the provider
+is unavailable (C2-GAME-menu-10/11/14). The declared profile has no preview
+result for this map, so all three contexts retain an explicit UNKNOWN.
+
+Please supply the bounded map-read/provider contract and the map/data
+identities needed to derive MapSize, players, city states, speed, era and
+victories, or an authorized captured result with provenance. The table shape
+alone does not establish these values. No map was reported invalid and no
+map rows were removed. This Lua source hash is
+`c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6`.
+
+## C3e-04 — nonempty CanEnableMod after real installed-mod sorting
+
+`FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel` completes 28
+Locale comparisons over its 10 supplied installed listings, builds rows,
+then reaches `game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua:319`.
+The actual pending batch contains mod
+`36e88483-48fe-4545-b85f-bafc50dde315`, version 22, plus its EnableButton
+handle as the Lua caller's third, unused native-query field (lines 317–318).
+C2-MOD-menu-17 fixes result shape/order; rule 21 leaves the dependency,
+version and conflict decision UNKNOWN. No status input is supplied for this
+batch; no success status was invented.
+
+Please contract the bounded status decision or supply the exact captured
+input/output pair and database/content identities. Source hash:
+`6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e`.
+PremiumContent separately completes its 106 Locale comparisons with 23
+package-ID entries, including duplicates; an empty DLC list was not used.
+
+## C3e-05 — LoadGameScreen reaches the next global after all includes
+
+Both L1/L2 now complete `UniqueBonuses → EUI_tooltips → EUI_tooltip_library`
+and all other includes. Their next top-level statement is
+`game/Assets/UI/FrontEnd/LoadMenu.lua:21`:
+`g_GameType = GameTypes.GAME_SINGLE_PLAYER`. `GameTypes` is absent from the
+contracted globals. The resulting nil-index error is retained; these two
+contexts do not count as complete. Please specify this global's exposure,
+members and values. A guessed enum table was not installed to cross the
+boundary. The load-screen callbacks after this statement are **NOT RUN**.
+Source hash: `dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413`.
+
+The next-frontier observations above come from a fresh own process with
+96/96 includes complete, 24 actual UI member captures and eight actual
+`UI.GetScratchDeal` calls returning one nil. No partial EUI table was resumed.
+The existing EULA Unicode diagnostic is retained separately; its text/pixel
+resolution remains outside C3e and is not a new pixel proposal here.

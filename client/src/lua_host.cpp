@@ -1,5 +1,13 @@
 #include "lua_host.h"
 namespace c3 {
+static void callsite(lua_State *L, J &record) {
+    lua_Debug where;
+    for (int level = 1; lua_getstack(L, level, &where); ++level)
+        if (lua_getinfo(L, "Sl", &where) && where.currentline > 0) {
+            record["source"] = where.source ? where.source : ""; record["line"] = where.currentline;
+            return;
+        }
+}
 Node *luaControl(lua_State *L, int i) {
     if (!lua_istable(L, i) || !lua_getmetatable(L, i)) return NULL;
     lua_getfield(L, -1, "__node");
@@ -213,6 +221,7 @@ int LuaHost::providerIndex(lua_State *L) {
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
+        callsite(L, record);
         h->calls.add(record);
         h->ui.issue(name,
                     table == "Game" || table == "Players" || table == "Map"
@@ -224,10 +233,7 @@ int LuaHost::providerIndex(lua_State *L) {
     if (name == "UI.GetHeadSelectedCity" || name == "UI.GetNumCurrentDeals" || name == "UI.LoadCurrentDeal") {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member capture"; record["value_type"] = "function"; record["sequence"] = h->sequence++;
-        lua_Debug where;
-        if (lua_getstack(L, 1, &where) && lua_getinfo(L, "Sl", &where)) {
-            record["source"] = where.source ? where.source : ""; record["line"] = where.currentline;
-        }
+        callsite(L, record);
         h->calls.add(record);
     }
     h->closure(L, n, name);
@@ -598,6 +604,7 @@ int LuaHost::call(lua_State *L) {
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
+        callsite(L, h->calls[traceIndex]);
         h->ui.issue(name, e.what(), n);
         lua_pushstring(L, e.what());
     }

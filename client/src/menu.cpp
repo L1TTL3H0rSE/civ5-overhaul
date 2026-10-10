@@ -288,7 +288,10 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
         J batch = get(L, 1), results = J::array();
         for (size_t i = 0; i < batch.a.size(); ++i) {
             const J &statuses = providerState["can_enable_mod_statuses"];
-            std::string key = batch[i].dump();
+            require(batch[i].a.size() >= 2 && batch[i][0].type == J::String && batch[i][1].type == J::Number,
+                    "UNKNOWN malformed CanEnableMod input pair");
+            J pair = J::array(); pair.add(batch[i][0]); pair.add(batch[i][1]);
+            std::string key = pair.dump();
             require(statuses[key].type == J::Number, "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod " + key);
             results.add(statuses[key]);
         }

@@ -99,6 +99,17 @@ int main(int argc, char **argv) {
                     "type(OptionsManager.GetFullscreen_Cached())=='boolean' and "
                     "OptionsManager.GetTurnNotifySmtpPassword_Cached()=='' and "
                     "not pcall(function() OptionsManager.CommitGameOptions() end)").boolean(), "Options getter arity and unsupported commit");
+                bool lookupLocation = false, callLocation = false;
+                for (size_t i = 0; i < lua.calls.a.size(); ++i) {
+                    const J &call = lua.calls[i];
+                    bool located = call.has("source") && call["line"].num() > 0 && call["diagnostic"].type == J::String;
+                    if (call["api"].str() == "OptionsManager.CommitGameOptions") lookupLocation = located;
+                    if (call["api"].str() == "Steam.SetOverlayNotificationPosition") callLocation = located;
+                }
+                require(lookupLocation && callLocation, "caught provider lookup/invocation keep Lua callsite");
+                lua.providerState["can_enable_mod_statuses"]["[\"fixture-mod\",1]"] = 3;
+                require(lua.evaluate(a, "return Modding.CanEnableMod({{'fixture-mod',1,Controls.Probe}})[1]==3").boolean(),
+                        "declared fixture status uses mod/version pair, not caller's extra button");
             }
             puts("PASS parser/hash/loader rejection self-checks");
             {
