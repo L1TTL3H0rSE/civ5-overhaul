@@ -125,3 +125,13 @@ The own logo uses Expansion2 `civilzationv_logo.dds`, SHA256 `a38558797abfef41d2
 Our loader reconstructs every tile including tile zero; C2-SCALE-07 is not implemented as unconditional transparency for tile zero. The shader forms `UV*extent-0.5`, clamps, fetches four neighbors, sums alpha-weighted RGB and alpha with the 1e-9 term, then divides RGB by alpha. The blend state is explicitly the inherited straight-alpha candidate (SRC_ALPHA / INV_SRC_ALPHA); the output is R8G8B8A8_UNORM. No extra image UV half-texel offset was inserted.
 
 **Analyst request:** establish native source/index identity, applicable smooth shader path, default sampler, raster center/precision and straight-versus-premultiplied/gamma/output behavior. C2-TEXTURE-02/08, C2-STYLE-09 and C2-SCALE-08 deliberately do not select those final conventions. The smoothing formula alone does not establish the entire pipeline. Point/linear, alpha, gamma or half-texel candidates must not be selected merely by lowest reference error. Repeat `logo`: `a4c-08/`.
+
+## A4c-09: two background pixels over tolerance
+
+**Disposition: OPEN; P2 crop is correct under the contract, precise rounding is unresolved.**
+
+The actual background is Expansion2 `civilzationvatlas.dds`, DXT1, 1920x1200, SHA256 `fb139d18f02169b40ac5b3270f703aec62e076da6cd51b22f444f71b09991dd7`. At P2, C2-TEXTURE-03 gives scale `1917/1920` and source `[0,0,1920,1060*1920/1917]`, height 1061.658841940532, destination `[0,0,1917,1060]`. The draw observation matches. The landmark's 1920x1080 source crop belongs to the default 1920x1080 logical viewport and must not be hardcoded into P2.
+
+Independent RGB decoding locates the two failing background-left pixels: `(1338,1470)` reference `[110,91,63]`, own `[110,88,62]`; `(1339,1470)` reference `[133,111,76]`, own `[133,108,75]`. Both have green-channel error 3, red 0, blue 1. The strict 2/255 threshold still fails; there is no small-count exemption.
+
+**Analyst request:** specify DXT1 endpoint/channel expansion and interpolation rounding, the explicit Linear path for a regular non-tiled texture, UV interpolation/sample precision, and final output rounding. C1 records conventional DXT storage, not exact GPU pixel equivalence; C2-TEXTURE-08/C2-SCALE-08 retain final rounding as UNKNOWN. Our CPU DXT decode uses integer channel/interpolation arithmetic before upload, another bounded candidate to resolve rather than adjust against two pixels. Keep independent boundary-color vectors. Repeat `background.left`: `a4c-09/`.

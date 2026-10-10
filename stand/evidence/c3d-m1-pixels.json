@@ -4,7 +4,7 @@
   "verdict": "FAIL",
   "branch": "codex/C3d",
   "base_commit": "af3df7cf72833a1036e0f8d2ee817efe03d4ca3f",
-  "recorded_utc": "2026-10-10T17:06:24.656442+00:00",
+  "recorded_utc": "2026-10-10T17:09:14.932307+00:00",
   "authority": "Task C3d; decisions 21, 22/14a, 27, 37, 41-43; plan 8v/8x/8y/8z/9a/9b",
   "role_boundary": "COMPLIED: no analyst artifacts, Firaxis EXE/DLL, .env, original game/engine, Computer Use, downloads, installed-input modifications, push or merge. Game DATA through own loaders. Only authorized external write is owner C3d impl-status.md.",
   "changes": "Observation fields and fixed A4c comparison regions only. No rendering/layout correction is inferred from reference pixels.",
@@ -10260,6 +10260,898 @@
           "units": "physical pixels"
         }
       ]
+    },
+    {
+      "id": "A4c-09",
+      "disposition": "OPEN / no speculative pixel change",
+      "contract_question": "client/spec/c3d-open-questions.md (A4c-09)",
+      "run": {
+        "step": "A4c-09",
+        "started_utc": "2026-10-10T17:06:25.206847+00:00",
+        "commands": [
+          {
+            "name": "build",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/build.py"
+            ],
+            "started_utc": "2026-10-10T17:06:25.206866+00:00",
+            "finished_utc": "2026-10-10T17:07:02.643838+00:00",
+            "exit": 0
+          },
+          {
+            "name": "vectors",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/run_vectors.py"
+            ],
+            "started_utc": "2026-10-10T17:07:02.645606+00:00",
+            "finished_utc": "2026-10-10T17:08:46.718427+00:00",
+            "exit": 1
+          },
+          {
+            "name": "capture",
+            "argv": [
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\client\\out\\client.exe",
+              "--install",
+              "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+              "--mods",
+              "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+              "--profile",
+              "client/out/c3c-profile.json",
+              "--physical",
+              "3834x2120",
+              "--m1",
+              "--screenshot",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-1.png",
+              "--dump-tree",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-tree.json",
+              "--dump-providers",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-providers.json"
+            ],
+            "started_utc": "2026-10-10T17:08:46.730906+00:00",
+            "finished_utc": "2026-10-10T17:08:57.085048+00:00",
+            "exit": 2
+          },
+          {
+            "name": "a4-compare",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/a4_compare.py",
+              "--dir",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09",
+              "--physical",
+              "3834x2120",
+              "--own-prefix",
+              "own-p2"
+            ],
+            "started_utc": "2026-10-10T17:08:57.119844+00:00",
+            "finished_utc": "2026-10-10T17:09:05.233156+00:00",
+            "exit": 0
+          },
+          {
+            "name": "fixed-regions",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/c3d_measure.py",
+              "--dir",
+              "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09"
+            ],
+            "started_utc": "2026-10-10T17:09:05.233726+00:00",
+            "finished_utc": "2026-10-10T17:09:14.661665+00:00",
+            "exit": 0
+          }
+        ],
+        "finished_utc": "2026-10-10T17:09:14.668535+00:00",
+        "artifacts": {
+          "a4-compare.log": {
+            "sha256": "97e999d2fed1df2e32a25b09104318110ed9093718acaba1d0d55e9205dda14f",
+            "bytes": 132
+          },
+          "build.json": {
+            "sha256": "23bb957bb3bb1929ee764cbbe51672a8d22cb476fbcf6a075b27c7613ec7e7a4",
+            "bytes": 19830
+          },
+          "build.log": {
+            "sha256": "127f63436082bf4ab427e9c8a51d3a612e6d53d82f30d224a270b2aaf01dab1f",
+            "bytes": 866
+          },
+          "capture.log": {
+            "sha256": "56ee2e2207196940bfed157a53e7bdd5c10a4e2d79d6579555ff0fc8531eeadd",
+            "bytes": 15712
+          },
+          "comparison.json": {
+            "sha256": "793cab9ebdcae4cd55b0515c2047e6019aa4e06e61e3576b6a97c62a8c0da501",
+            "bytes": 60069
+          },
+          "diff.png": {
+            "sha256": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
+            "bytes": 3676304
+          },
+          "fixed-regions.log": {
+            "sha256": "bb238f07d8f1f00bf7a128e4e9921e08ee79d4d030ece227609e9c404a68d41d",
+            "bytes": 170
+          },
+          "m1-assets.json": {
+            "sha256": "4c4472e34d3dfbc1306e254f2a9d7094253e207e9e6ff7b54c6a615f8e015a49",
+            "bytes": 24535
+          },
+          "m1-calls.json": {
+            "sha256": "fb0bb4ce9279e5a400568c7a595ded3cdb9cc4a63a2e195d4a4723dc7b68a523",
+            "bytes": 19490677
+          },
+          "m1-include-list.json": {
+            "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+            "bytes": 11077
+          },
+          "m1-lua.json": {
+            "sha256": "da7b57b0310bb3af5f9610f89e8b3001cdf37d5aa6bb8779b9ebc2c114837ba4",
+            "bytes": 56485
+          },
+          "m1-missing.json": {
+            "sha256": "c53956adf1a384fe7e4ef0d073a5d04a045b89df4138d7d6270d92bb86d616c1",
+            "bytes": 33674
+          },
+          "m1-mounts.json": {
+            "sha256": "8101103376758217ab91eb6e1c96591fdf3d06ffdf0eecd2272e5c4295680def",
+            "bytes": 725588
+          },
+          "m1-pregame.json": {
+            "sha256": "a05238ccb3880801d8f9c3844e2f3f047874114b730888dfce5c3e49298f7bef",
+            "bytes": 15816
+          },
+          "m1-profile.json": {
+            "sha256": "fea2bb2171996eb19b01a406fee849c1640680cd7d170de34b701d97e74701e1",
+            "bytes": 1195
+          },
+          "m1-provider-effects.json": {
+            "sha256": "6bf7e980a01c5ce9dc277d11f0f5a7f98e8ebcec301c32bbeb5583c7dcbc1a42",
+            "bytes": 132186
+          },
+          "m1-provider-state.json": {
+            "sha256": "3c30e2760f3ccab46569fdde479199e3d594958bd5e796f96651f7d92d6257b0",
+            "bytes": 16183
+          },
+          "m1-unresolved-includes.json": {
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3
+          },
+          "measurements.md": {
+            "sha256": "7b51808140ec90b5d895051a8c0a176ca39ef4c4c834e7b12529d649656314fa",
+            "bytes": 2941
+          },
+          "own-p2-1.png": {
+            "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+            "bytes": 32516988
+          },
+          "own-p2-2.png": {
+            "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+            "bytes": 32516988
+          },
+          "own-p2-3.png": {
+            "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+            "bytes": 32516988
+          },
+          "own-p2-providers.json": {
+            "sha256": "fb0bb4ce9279e5a400568c7a595ded3cdb9cc4a63a2e195d4a4723dc7b68a523",
+            "bytes": 19490677
+          },
+          "own-p2-tree.json": {
+            "sha256": "0d78b5ee52706f6797a676feaba3cf11e2034a4c72c447836ca2945d37e2d1ce",
+            "bytes": 1768683
+          },
+          "ref-1.png": {
+            "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+            "bytes": 6083661
+          },
+          "ref-2.png": {
+            "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+            "bytes": 6083661
+          },
+          "ref-3.png": {
+            "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+            "bytes": 6083661
+          },
+          "vectors.json": {
+            "sha256": "4bc6c8baa4e463a8e2237efe50b79659aa78bf48a8dba129a0a7a534aa3eb81a",
+            "bytes": 43482
+          },
+          "vectors.log": {
+            "sha256": "7404437a19970c925ee1cc8334a57e519a2195fe95e9d37734dc7fdbfda1fb8f",
+            "bytes": 16458
+          }
+        }
+      },
+      "build_artifact": {
+        "path": "host\\work\\astra\\20261010-c3d\\a4c-09\\build.json",
+        "sha256": "23bb957bb3bb1929ee764cbbe51672a8d22cb476fbcf6a075b27c7613ec7e7a4",
+        "bytes": 19830
+      },
+      "executable_sha256": "5828e6993c83a9b893cd0b70264fe1f7a49dfcd0a37adddd2d38d21adc8d4de9",
+      "vectors": {
+        "PASS": 387,
+        "FAIL": 3,
+        "attempted": 390,
+        "families": {
+          "C2-DB": {
+            "PASS": 16,
+            "FAIL": 0
+          },
+          "C2-DEFAULTS": {
+            "PASS": 14,
+            "FAIL": 0
+          },
+          "C2-EDIT": {
+            "PASS": 23,
+            "FAIL": 0
+          },
+          "C2-ENV": {
+            "PASS": 7,
+            "FAIL": 0
+          },
+          "C2-EVENT": {
+            "PASS": 14,
+            "FAIL": 0
+          },
+          "C2-GAME-menu": {
+            "PASS": 8,
+            "FAIL": 0
+          },
+          "C2-GAMECORE-exposure": {
+            "PASS": 9,
+            "FAIL": 3
+          },
+          "C2-INPUT": {
+            "PASS": 10,
+            "FAIL": 0
+          },
+          "C2-INSTANCE": {
+            "PASS": 12,
+            "FAIL": 0
+          },
+          "C2-LAYOUT": {
+            "PASS": 18,
+            "FAIL": 0
+          },
+          "C2-LIFETIME": {
+            "PASS": 6,
+            "FAIL": 0
+          },
+          "C2-LOAD": {
+            "PASS": 28,
+            "FAIL": 0
+          },
+          "C2-LOCALE": {
+            "PASS": 18,
+            "FAIL": 0
+          },
+          "C2-MOD-menu": {
+            "PASS": 10,
+            "FAIL": 0
+          },
+          "C2-NET-menu": {
+            "PASS": 7,
+            "FAIL": 0
+          },
+          "C2-OPTIONS-menu": {
+            "PASS": 12,
+            "FAIL": 0
+          },
+          "C2-POPUP": {
+            "PASS": 12,
+            "FAIL": 0
+          },
+          "C2-PREGAME-menu": {
+            "PASS": 18,
+            "FAIL": 0
+          },
+          "C2-SCALE": {
+            "PASS": 16,
+            "FAIL": 0
+          },
+          "C2-SCROLL": {
+            "PASS": 15,
+            "FAIL": 0
+          },
+          "C2-STACK": {
+            "PASS": 14,
+            "FAIL": 0
+          },
+          "C2-STYLE": {
+            "PASS": 17,
+            "FAIL": 0
+          },
+          "C2-TEXT": {
+            "PASS": 66,
+            "FAIL": 0
+          },
+          "C2-TEXTURE": {
+            "PASS": 11,
+            "FAIL": 0
+          },
+          "C2-TIME": {
+            "PASS": 6,
+            "FAIL": 0
+          }
+        },
+        "failures": [
+          {
+            "id": "C2-GAMECORE-exposure.missing-civilization-color-fallback",
+            "status": "FAIL",
+            "errors": [
+              "actual.slot_0.PrimaryColors_components: expected [1, 1, 1, 1], got None",
+              "actual.slot_0.BackgroundColors_components: expected [0, 0, 0, 1], got None"
+            ]
+          },
+          {
+            "id": "C2-GAMECORE-exposure.rome-default-colors",
+            "status": "FAIL",
+            "errors": [
+              "actual.slot_0.PrimaryColors_components: expected [0.941, 0.78, 0.0, 1.0], got None",
+              "actual.slot_0.BackgroundColors_components: expected [0.275, 0.0, 0.463, 1.0], got None"
+            ]
+          },
+          {
+            "id": "C2-GAMECORE-exposure.minor-colors-swap",
+            "status": "FAIL",
+            "errors": [
+              "actual.slot_0.PrimaryColors_components: expected [0.9, 0.9, 0.9, 1.0], got None",
+              "actual.slot_0.BackgroundColors_components: expected [0.0, 0.0, 0.0, 1.0], got None"
+            ]
+          }
+        ],
+        "artifact": {
+          "path": "host\\work\\astra\\20261010-c3d\\a4c-09\\vectors.json",
+          "sha256": "4bc6c8baa4e463a8e2237efe50b79659aa78bf48a8dba129a0a7a534aa3eb81a",
+          "bytes": 43482
+        }
+      },
+      "reference_stability": {
+        "frames": 3,
+        "status": "STABLE",
+        "pairs": [
+          {
+            "pair": [
+              "ref-1.png",
+              "ref-2.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          },
+          {
+            "pair": [
+              "ref-1.png",
+              "ref-3.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          },
+          {
+            "pair": [
+              "ref-2.png",
+              "ref-3.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          }
+        ]
+      },
+      "own_stability": {
+        "frames": 3,
+        "status": "STABLE",
+        "pairs": [
+          {
+            "pair": [
+              "own-p2-1.png",
+              "own-p2-2.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          },
+          {
+            "pair": [
+              "own-p2-1.png",
+              "own-p2-3.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          },
+          {
+            "pair": [
+              "own-p2-2.png",
+              "own-p2-3.png"
+            ],
+            "stable": true,
+            "max_channel_diff": 0,
+            "rgb_rmse": 0,
+            "pixels_over_2": 0,
+            "changed_pixels": 0,
+            "pixels": 8128080,
+            "changed_bbox": null
+          }
+        ]
+      },
+      "frames": [
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-1.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 4572160345771,
+          "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-1-2.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 4572173375406,
+          "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3d\\host\\work\\astra\\20261010-c3d\\a4c-09\\own-p2-1-3.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 4572183578188,
+          "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+        }
+      ],
+      "full_frame": {
+        "max_channel_diff": 255,
+        "rgb_rmse": 24.27444132191567,
+        "pixels_over_2": 577881,
+        "changed_pixels": 6183424,
+        "pixels": 8128080,
+        "changed_bbox": [
+          0,
+          0,
+          3834,
+          2120
+        ]
+      },
+      "measured_regions": [
+        {
+          "name": "background.left",
+          "rect": [
+            0,
+            0,
+            1400,
+            2120
+          ],
+          "before": {
+            "max_channel_diff": 3,
+            "rgb_rmse": 0.6108040081631261,
+            "pixels_over_2": 2,
+            "changed_pixels": 2119492,
+            "pixels": 2968000,
+            "changed_bbox": [
+              0,
+              0,
+              1400,
+              2120
+            ]
+          },
+          "after": {
+            "max_channel_diff": 3,
+            "rgb_rmse": 0.6108040081631261,
+            "pixels_over_2": 2,
+            "changed_pixels": 2119492,
+            "pixels": 2968000,
+            "changed_bbox": [
+              0,
+              0,
+              1400,
+              2120
+            ]
+          }
+        }
+      ],
+      "label_offsets": [
+        {
+          "name": "SinglePlayerButton.label",
+          "reference": {
+            "bbox": [
+              1786,
+              784,
+              266,
+              29
+            ],
+            "pixels": 2213,
+            "search_rect": [
+              1758,
+              728,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1786,
+              760,
+              266,
+              29
+            ],
+            "pixels": 2213,
+            "search_rect": [
+              1758,
+              728,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "MultiplayerButton.label",
+          "reference": {
+            "bbox": [
+              1803,
+              875,
+              231,
+              28
+            ],
+            "pixels": 1884,
+            "search_rect": [
+              1758,
+              818,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1803,
+              851,
+              231,
+              28
+            ],
+            "pixels": 1884,
+            "search_rect": [
+              1758,
+              818,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "ModsButton.label",
+          "reference": {
+            "bbox": [
+              1863,
+              964,
+              111,
+              29
+            ],
+            "pixels": 1022,
+            "search_rect": [
+              1758,
+              908,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1863,
+              940,
+              111,
+              29
+            ],
+            "pixels": 1022,
+            "search_rect": [
+              1758,
+              908,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "OptionsButton.label",
+          "reference": {
+            "bbox": [
+              1836,
+              1054,
+              164,
+              29
+            ],
+            "pixels": 1416,
+            "search_rect": [
+              1758,
+              998,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1836,
+              1030,
+              164,
+              29
+            ],
+            "pixels": 1416,
+            "search_rect": [
+              1758,
+              998,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "OtherButton.label",
+          "reference": {
+            "bbox": [
+              1860,
+              1144,
+              116,
+              29
+            ],
+            "pixels": 1074,
+            "search_rect": [
+              1758,
+              1088,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1860,
+              1120,
+              116,
+              29
+            ],
+            "pixels": 1075,
+            "search_rect": [
+              1758,
+              1088,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "ExpansionRulesSwitch.label",
+          "reference": {
+            "bbox": [
+              1886,
+              1234,
+              64,
+              29
+            ],
+            "pixels": 561,
+            "search_rect": [
+              1758,
+              1178,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1886,
+              1210,
+              64,
+              29
+            ],
+            "pixels": 562,
+            "search_rect": [
+              1758,
+              1178,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -24,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "ExitButton.label",
+          "reference": {
+            "bbox": [
+              1887,
+              1459,
+              64,
+              27
+            ],
+            "pixels": 614,
+            "search_rect": [
+              1758,
+              1418,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1887,
+              1451,
+              64,
+              27
+            ],
+            "pixels": 614,
+            "search_rect": [
+              1758,
+              1418,
+              320,
+              90
+            ],
+            "search_basis": "central half of button control",
+            "border_components_rejected": true,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            -8,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        },
+        {
+          "name": "VersionNumber.label",
+          "reference": {
+            "bbox": [
+              1859,
+              2074,
+              121,
+              22
+            ],
+            "pixels": 580,
+            "search_rect": [
+              1854,
+              2072,
+              128,
+              24
+            ],
+            "search_basis": "full label control",
+            "border_components_rejected": false,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own": {
+            "bbox": [
+              1859,
+              2074,
+              121,
+              22
+            ],
+            "pixels": 580,
+            "search_rect": [
+              1854,
+              2072,
+              128,
+              24
+            ],
+            "search_basis": "full label control",
+            "border_components_rejected": false,
+            "threshold": "min(R,G,B)>=145 and max(R,G,B)-min(R,G,B)<=80; 8-connected components",
+            "qualification": "diagnostic threshold bounds; glyph identity and shadows NOT VERIFIED"
+          },
+          "own_minus_reference_xywh": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "units": "physical pixels"
+        }
+      ]
     }
   ],
   "limits": [
@@ -10270,7 +11162,7 @@
     "Latest-draw observations describe our implementation and are not independent native evidence."
   ],
   "final_comparison": {
-    "utc": "2026-10-10T17:06:15.052761+00:00",
+    "utc": "2026-10-10T17:09:05.304135+00:00",
     "verdict": "FAIL",
     "units": "RGB byte values 0..255; RMSE over all three channels",
     "alignment": "none; exact same client rectangle; no resampling, registration or masks",
@@ -10294,7 +11186,7 @@
       "own-p2-1.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
       "own-p2-2.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
       "own-p2-3.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
-      "own-p2-tree.json": "0a054d58af5fac5aeb93f937fcb19eb5948b6d2c693d48a88164e5aca8fd942a",
+      "own-p2-tree.json": "0d78b5ee52706f6797a676feaba3cf11e2034a4c72c447836ca2945d37e2d1ce",
       "diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93"
     },
     "regions": [
@@ -16785,13 +17677,13 @@
   ],
   "memory_gate": {
     "threshold_mb": 6144,
-    "checks": 180,
+    "checks": 200,
     "waits": [],
     "minimum_admitted_mb": 8678.484375,
     "artifact": {
       "path": "client\\out\\memory-gates.jsonl",
-      "sha256": "4e35b757b2b863fef14ded7e0b0974eebccd45521f813c3529ad8cf31d5243c2",
-      "bytes": 18444
+      "sha256": "4c9e85afbb13211c47aac1a2e1f172e1b305bce42a15f211a5b84b301700bd01",
+      "bytes": 20499
     }
   },
   "commits_before_this_evidence_update": [
@@ -16801,7 +17693,8 @@
     "5699b487cd5127c0ec7087085e0b853b7661ea6b C3d A4c-01: measure ornament clipping and request outside-child clip inheritance",
     "1c40e8b619748a8f528feb8f1d85da78b1c8e2fc C3d A4c-02: verify detail crop and source selection without substituting art",
     "f6b9936134ebd225aa8d2f6175a7286758d3434c C3d A4c-03: account for bottom trim source and clipped extent",
-    "e24bb4ad5d07e0949d49c083aa3fcf266e916a68 C3d A4c-04: verify independent grid borders and identify trim extent question"
+    "e24bb4ad5d07e0949d49c083aa3fcf266e916a68 C3d A4c-04: verify independent grid borders and identify trim extent question",
+    "46b3f66f5900ea8b8131efcb9d8f455079cdc732 C3d A4c-08: bound logo sampling and blend unknowns with unchanged source geometry"
   ],
   "reference_profile": {
     "label": "A4b separately labelled actual windowed profile",
@@ -16990,8 +17883,8 @@
   },
   "open_questions_artifact": {
     "path": "client\\spec\\c3d-open-questions.md",
-    "sha256": "1b03a37ea97e0f7a392e98df1c4830d39c6f7f0f2802266becf76c432fb9458a",
-    "bytes": 12542
+    "sha256": "42ac5a09f56cffdb0dead29d44f852f0e9d350c0a7b7ffc7736e3179669adc08",
+    "bytes": 14033
   },
   "source_and_tool_hashes": [
     {
@@ -17065,6 +17958,11 @@
       "path": "host\\work\\astra\\20261010-c3d\\queue.py",
       "sha256": "8a10694c415af2efffcedd94d4131e2a2f7af342a6639d738fb9d21cfae29ec4",
       "bytes": 1377
+    },
+    {
+      "path": "host\\work\\astra\\20261010-c3d\\status.py",
+      "sha256": "abb1ae421af2f5e73643e265567a91104f4c31b24690889919d49962ed955d72",
+      "bytes": 2864
     },
     {
       "path": "host\\work\\astra\\20261010-c3d\\step.py",
