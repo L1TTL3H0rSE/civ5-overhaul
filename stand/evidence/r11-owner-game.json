@@ -4105,6 +4105,43 @@
         "Native guarded T139->T152 and clean v2 save PASS",
         "Original 15 x64 patches then R11 patch all apply; x86 source-only 10 apply PASS"
       ]
+    },
+    {
+      "id": "R11-07",
+      "category": 1,
+      "status": "FIXED_TRANSITION_T128_T129",
+      "consumer": "R10 progress guards on the owner T128 input",
+      "before": "stand/runs/r11-t128-a",
+      "failed_probe": "stand/runs/r11-t128-b",
+      "after": "stand/runs/r11-t128-c",
+      "reason": "research/production lost completion, changed identity or failed to advance",
+      "cause": "A different civilization completes Great Library; CvCity::doCheckProduction clears Rome building62 progress29633 and refunds97 culture. The generic advance guard had no proof for this legal engine-owned loss.",
+      "measurement": {
+        "turn": 129,
+        "player": 0,
+        "city": 1174,
+        "building": 62,
+        "class_id": 56,
+        "global_limit": 1,
+        "created": 1,
+        "production100": 29633,
+        "production_percent": 100,
+        "culture_percent": 33,
+        "culture_before100": 48160,
+        "culture_after100": 57860,
+        "refund": 97
+      },
+      "proof": "diagnostics.production_refunds + production_refunds.jsonl, bracketed native UI callbacks and public native getters",
+      "guard": "Requires new native coverage/event, exact identity, zero bank, global limit, integer formula and exact culture delta; ordinary progress and decay rejection unchanged.",
+      "failed_probe_reason": "Used nonexistent GetBuildingProductionTimes100 Lua name; native refused before-state unavailable. Correct public binding is GetOrderProductionTimes100(ORDER_CONSTRUCT,building).",
+      "tests": [
+        "six Rust unit tests PASS, including missing/bad proof refusals",
+        "T128->T129 transition passed native Rust and Python audits; ten-turn continuation in progress"
+      ],
+      "limits": [
+        "Only culture consolation is qualified. Other yield kinds retain the strict guard.",
+        "Refund events describe current-process commands, are outside nine PATHS and are not persisted in v2."
+      ]
     }
   ]
 }

@@ -539,6 +539,11 @@ static std::string diagnostics(ICvGameContext1* ctx, lua_State* L, Database::Con
     out += ", \"work\": " + diagnosticWork(ctx, L, coverage);
     out += ", \"combat\": " + diagnosticCombat(ctx, L, db, coverage);
     out += ", \"city_health\": " + diagnosticCityHealth(ctx, L, coverage);
+    if (!strcmp(g.arg("observation-version", "1"), "2")) {
+        std::string refunds="[";
+        for (size_t i=0;i<g.productionRefunds.size();++i) refunds += std::string(i?",":"")+g.productionRefunds[i];
+        out += ",\"production_refunds\":"+coverage.seen("diagnostics.production_refunds",refunds+"]");
+    }
     if (!strcmp(g.arg("observation-version", "1"), "2")) out += ", \"production_decay\": " + diagnosticProductionDecay(ctx, L, db, coverage);
     coverage.absent("diagnostics.team_observers", "ICvTeam1 and Lua Team expose no observer getter; player observer state is observed separately");
     coverage.absent("diagnostics.rng.stateless_extra_inputs", "CvGame::randCore derives from options.map_seed, turn and per-call CvSeeder; per-call inputs require a decision trace");

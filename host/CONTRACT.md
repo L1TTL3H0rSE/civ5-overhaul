@@ -1,5 +1,20 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+`diagnostics.production_refunds` records engine-owned lost-wonder culture refunds.
+`AddDeferredWonderCommand(WONDER_REMOVED)` captures the native production bank,
+maxed class/count, consolation rule and culture. `AddNotification(WONDER_BEATEN)`
+must then show the exact culture delta before the engine clears the bank.
+The end-turn guard accepts that reset only with a new matching event, native
+coverage, unchanged city/building identity, a zero resulting bank and exact
+integer rounding. All previous progress/decay checks remain. T128→T129 Rome
+loses Great Library production 29633/100 and receives 97 culture (100% then
+33%, each native integer division); ordinary turn culture arrives separately.
+Other consolation yields are not qualified and retain the strict refusal.
+These proofs are command audit history for the current process, outside the
+nine semantic PATHS; they are not persisted in v2. The engine's resulting bank,
+culture and wonder state are saved normally. Old notifications replayed on load
+cannot create new refund proofs without their matching before callback.
+
 The human client extracts activated mods/DLC from a copied CIV5 v8 header into a
 private registry file and passes it through the existing `--mods` loader input.
 An explicitly supplied registry must equal that header. The same registry stays

@@ -56,6 +56,7 @@ static struct Run {
     std::vector<std::string> combatEvents; // ponytail: bounded experiments; use a stream cursor if long games need less snapshot history
     std::vector<std::pair<int, int> > lethalCombatUnits;
     std::vector<std::string> cityDamageEvents;
+    std::vector<std::string> productionRefunds;
     std::vector<int> observePlayers;
     int diplomacyFrom, diplomacyTo, diplomacyState;
     bool diplomacyResponding;
@@ -398,9 +399,13 @@ struct ScriptSystem : ScriptSystemStubs {
     }
 };
 
+#include "production_refund.h"
+
 // The exe's UI state the DLL reads back. Flags are kept exactly as the DLL sets them; nothing is shown.
 struct UserInterface : UserInterfaceStubs {
     ICvGameContext1* ctx;
+    ScriptSystem* script;
+    Database::Connection* db;
     int selectedPlayer, selectedUnit;
     unsigned scratchDeal;
     unsigned unitMessageSequence;
@@ -409,7 +414,15 @@ struct UserInterface : UserInterfaceStubs {
     bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : ctx(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    void AddDeferredWonderCommand(WonderCommandType command, ICvCity1* city, BuildingTypes building, int state) override {
+        engineNoop("ui.AddDeferredWonderCommand");
+        if (command==WONDER_REMOVED && city && state==0) captureWonderRemoval(ctx,*script,db,city,(int)building);
+    }
+    void AddNotification(int id, NotificationTypes type, const char* text, const char* summary, int data, int extra, PlayerTypes player, int x, int y) override {
+        engineNoop("ui.AddNotification");
+        if (type==NOTIFICATION_WONDER_BEATEN) completeWonderRefund(ctx,*script,player,extra,data,x,y,text);
+    }
     ICvDeal1* GetScratchDeal() override { R1_ICV("ui.GetScratchDeal")
         if (scratchDeal==UINT_MAX) { fail("scratch deal not initialized"); return NULL; }
         ICvGameDeals1* deals=ctx->GetGame()->GetGameDeals(); ICvDeal1* result=deals->GetDeal(scratchDeal); deals->Destroy(); return result;
@@ -1553,6 +1566,8 @@ static int runHost(int argc, char** argv) {
     engine.db = &db;
     engine.ctx = ctx;
     engine.ui.ctx = ctx;
+    engine.ui.script = &engine.script;
+    engine.ui.db = &db;
     engine.cache = out + "\\";
     if (!ctx->SetDLLIFace(&engine)) { stageEnd(false, "SetDLLIFace failed"); return 2; }
     ctx->SetGameDatabase(&db);
