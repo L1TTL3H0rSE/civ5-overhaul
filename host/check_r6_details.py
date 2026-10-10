@@ -24,10 +24,13 @@ def main():
     (binary/'probe.cpp').write_text(source)
     for path in base.glob('*.dll'):shutil.copyfile(path,binary/path.name)
     recipe=json.loads((base/'build.json').read_text());compile=next(c['argv'] for c in recipe['commands'] if c['name']=='host')
+    linked_base=Path(next(a[3:] for a in compile if a.startswith('/Fo'))).parent
     compile=[str(binary/'probe.cpp') if a.endswith('host.cpp') else '/Fo'+str(binary/'host.obj') if a.startswith('/Fo') else a for a in compile]
     env=dict(os.environ,INCLUDE=build.SDK+'/Include;'+build.VC+'/include',CIV5_R1_JOURNAL_SUMMARY='2')
     with (binary/'compile.log').open('wb') as log:subprocess.run(compile,env=env,stdout=log,stderr=log,check=True)
-    rsp=(base/'civ5host64.rsp').read_text().replace(str(base/'host.obj'),str(binary/'host.obj')).replace(str(base/'civ5host64.exe'),str(binary/'civ5host64.exe'))
+    rsp=(base/'civ5host64.rsp').read_text()
+    assert rsp.count(str(linked_base/'host.obj'))==1 and rsp.count(str(linked_base/'civ5host64.exe'))==1
+    rsp=rsp.replace(str(linked_base/'host.obj'),str(binary/'host.obj')).replace(str(linked_base/'civ5host64.exe'),str(binary/'civ5host64.exe'))
     (binary/'probe.rsp').write_text(rsp)
     link=[next(c['argv'][0] for c in recipe['commands'] if c['name']=='civ5host64-link-final'),'@'+str(binary/'probe.rsp'),str(base/'civ5host64-abort.obj')]
     with (binary/'link.log').open('wb') as log:subprocess.run(link,stdout=log,stderr=log,check=True)
@@ -38,7 +41,7 @@ def main():
     cmd=[str(binary/'civ5host64.exe'),'--dll',str(binary/'CvGameCore_Expansion2.dll'),'--game',str(binary),'--out',str(directory),
          '--db',str(directory/'gameplay.db'),'--text',str(directory/'localization.db'),'--mode','new','--map',str(directory/'map.lua'),
          '--actions',str(directory/'actions.txt'),'--command','none','--observe-players','0,1','--observation-version','2','--intro-greeting','close']
-    with (directory/'host.log').open('wb') as log:child=subprocess.run(cmd,stdout=log,stderr=log,env=env)
+    with (directory/'host.log').open('wb') as log:child=subprocess.run(cmd,cwd=directory,stdout=log,stderr=log,env=env)
     assert child.returncode==0,directory
     result=compare(directory);samples=result['samples'];assert samples['economy/unhappiness']['value']>0
     rates=[r for k,r in samples.items() if k.startswith('cities/yields/')];assert len(rates)==17

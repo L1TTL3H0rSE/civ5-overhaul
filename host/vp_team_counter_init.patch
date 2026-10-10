@@ -1,0 +1,20 @@
+--- a/CvGameCoreDLL_Expansion2/CvTeam.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTeam.cpp
+@@ -215,7 +215,7 @@
+ 		m_aiExtraMoves[i] = 0;
+ 	}
+ 
+-	for(int i = 0; i < MAX_TEAMS; i++)
++	for(int i = 0; i < REALLY_MAX_TEAMS; i++)
+ 	{
+ 		m_aiTechShareCount[i] = 0;
+ 		m_paiTurnMadePeaceTreatyWithTeam[i] = -1;
+@@ -372,7 +372,7 @@
+ 			m_pabTradeTech[i] = false;
+ 		}
+ 
+-		for(int i = 0; i < MAX_TEAMS; i++)
++		for(int i = 0; i < REALLY_MAX_TEAMS; i++)
+ 		{
+ 			m_aiTurnTeamMet[i] = -1;
+ 			m_aiTurnWarStarted[i] = -1;

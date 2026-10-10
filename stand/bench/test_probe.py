@@ -114,6 +114,18 @@ class ProbeTests(unittest.TestCase):
             probe.frozen_observation(args, self.root)
         run.assert_not_called()
 
+    def test_v2_keeps_architecture_and_version_guards(self):
+        from types import SimpleNamespace
+        path = self.root / 'v2.c5rt'
+        args = SimpleNamespace(state=path, step=None, host='never-start.exe')
+        for version, message in ((2, 'x64'), (3, 'v1 or v2')):
+            path.write_bytes(b'C5RTSAVE' + version.to_bytes(4, 'little'))
+            with self.subTest(version=version), \
+                    patch.object(probe.bench, 'is_x64', return_value=False), \
+                    patch.object(probe.subprocess, 'run') as run, self.assertRaisesRegex(ValueError, message):
+                probe.frozen_observation(args, self.root)
+            run.assert_not_called()
+
 
 @unittest.skipUnless(os.environ.get('CIV5_B3_NATIVE_STATE') == '1', 'NOT RUN: opt-in x64 v1 load')
 class NativeFrozenState(unittest.TestCase):

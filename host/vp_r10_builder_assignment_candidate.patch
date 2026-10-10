@@ -1,0 +1,37 @@
+--- a/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
+@@ -6,6 +6,7 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++extern bool r8NativeSave;
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvBuilderTaskingAI.h"
+@@ -93,9 +94,26 @@
+ 	m_uniqueImprovements.clear();
+ }
+ 
++FDataStream& operator<<(FDataStream& s, const BuilderDirective& d) {
++    s << (int)d.m_eDirectiveType << d.m_eBuild << d.m_eResource << d.m_bIsGreatPerson << d.m_bCanBuild;
++    s << d.m_sX << d.m_sY;
++    s << d.m_plotBuildScore.m_iScore << d.m_plotBuildScore.m_iPotentialScore << d.m_plotBuildScore.m_iUnusedYieldScore << d.m_plotBuildScore.m_iScorePenalty;
++    return s;
++}
++FDataStream& operator>>(FDataStream& s, BuilderDirective& d) {
++    int type; s >> type;
++    if (type < 0 || type > BuilderDirective::NUM_DIRECTIVES) throw std::runtime_error("invalid saved builder directive");
++    d.m_eDirectiveType = (BuilderDirective::BuilderDirectiveType)type;
++    s >> d.m_eBuild >> d.m_eResource >> d.m_bIsGreatPerson >> d.m_bCanBuild;
++    s >> d.m_sX >> d.m_sY;
++    s >> d.m_plotBuildScore.m_iScore >> d.m_plotBuildScore.m_iPotentialScore >> d.m_plotBuildScore.m_iUnusedYieldScore >> d.m_plotBuildScore.m_iScorePenalty;
++    return s;
++}
++
+ template<typename BuilderTaskingAI, typename Visitor>
+ void CvBuilderTaskingAI::Serialize(BuilderTaskingAI& builderTaskingAI, Visitor& visitor)
+ {
++	if (r8NativeSave) visitor(builderTaskingAI.m_assignedDirectives);
+ 	visitor(builderTaskingAI.m_bestRouteTypeAndValue);
+ 	visitor(builderTaskingAI.m_plotRoutePurposes);
+ 	visitor(builderTaskingAI.m_anyRoutePlanned);

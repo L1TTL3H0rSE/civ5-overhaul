@@ -26,7 +26,7 @@ from contextlib import closing
 import snapdiff
 import decision_trace
 import pins
-from bench.agent import DETAILS, PLOT_SYMBOLS, check_shape
+from bench.agent import DETAILS, PLOT_SYMBOLS, RIVER_EDGES, check_shape, details_shape, validate_citizen_needs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -642,7 +642,8 @@ def validate_choices(choices, mandatory, city_ids, *, audit=False, unit_ids=None
 
 def validate_own_details(details, snapshot, viewer):
     try:
-        check_shape(details, DETAILS, 'own details')
+        check_shape(details, details_shape(details), 'own details')
+        validate_citizen_needs(details)
     except ValueError as error:
         raise Refused(str(error)) from error
     if details['version'] != 1 or details['player'] != viewer:
@@ -699,6 +700,7 @@ def validate_observation_audit(audit, snapshot, viewers):
     for viewer in audit['viewers']:
         extended = 'choices' in viewer
         detailed = 'own_details' in viewer
+        rivers = any('river_edges' in p for p in viewer['plots'])
         exact_keys(viewer, 'player team plots units' + (' choices mandatory terminal' if extended else '')
                    + (' own_details' if detailed else ''), 'audit viewer')
         if detailed:
@@ -710,7 +712,16 @@ def validate_observation_audit(audit, snapshot, viewers):
         if not isinstance(viewer['plots'], list) or not isinstance(viewer['units'], list):
             raise Refused('audit viewer requires plot/unit arrays')
         for plot in viewer['plots']:
-            exact_keys(plot, 'x y revealed visible owner improvement route resource' + (' symbols' if detailed else ''), 'audit viewer plot')
+            exact_keys(plot, 'x y revealed visible owner improvement route resource' + (' symbols' if detailed else '')
+                       + (' river_edges' if rivers else ''), 'audit viewer plot')
+            if rivers:
+                if not detailed or not plot['visible'] and plot['river_edges'] is not None:
+                    raise Refused('river edges require visible v2 plots')
+                if plot['visible']:
+                    try:
+                        check_shape(plot['river_edges'], RIVER_EDGES, 'river edges')
+                    except ValueError as error:
+                        raise Refused(str(error)) from error
             if (any(type(plot[k]) is not int or plot[k] < (-1 if k in ('owner', 'improvement', 'route', 'resource') else 0)
                     for k in ('x', 'y', 'owner', 'improvement', 'route', 'resource'))
                     or plot['owner'] >= 64 or any(type(plot[k]) is not bool for k in ('revealed', 'visible'))
@@ -882,7 +893,8 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
             raise Refused('invalid observed plot state')
         if plot['current'] is not None:
             exact_keys(plot['current'], 'plot_type terrain feature resource improvement_pillaged route_pillaged'
-                       + (' symbols' if detailed else ''), 'visible plot current state')
+                       + (' symbols' if detailed else '')
+                       + (' river_edges' if any('river_edges' in p for p in facts['plots']) else ''), 'visible plot current state')
             if detailed:
                 validate_plot_symbols(plot['current']['symbols'], plot['current']['feature'], plot['current']['resource'], plot['improvement'])
             if (any(type(plot['current'][k]) is not int for k in ('plot_type', 'terrain', 'feature', 'resource'))
@@ -896,6 +908,8 @@ def validate_observation(value, snapshot, audit, viewer, promotion_types):
         current['resource'] = cached['resource']
         if detailed:
             current['symbols'] = cached['symbols']
+        if 'river_edges' in cached:
+            current['river_edges'] = cached['river_edges']
         expected_plots.append(dict(x=raw['x'], y=raw['y'], visible=cached['visible'],
             owner=cached['owner'] if cached['owner'] in known else None, improvement=cached['improvement'], route=cached['route'],
             current=current if cached['visible'] else None))

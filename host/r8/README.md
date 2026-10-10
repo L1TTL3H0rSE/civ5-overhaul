@@ -92,3 +92,27 @@ any binary. Its work directory is retained; only `r8-culture-probe2` is an engin
 
 No retained fixture, pin, reference bundle or other worktree is modified. Nothing is
 deleted. `host/work/r8/cleanup.json` lists private disposable directories.
+
+## R10 continuation
+
+R10 isolated the remaining builder input to `m_assignedDirectives`, consumed by
+`CvUnit::DoFinishBuildIfSafe` before route planning. The research-only
+`vp_r10_builder_assignment_candidate.patch` extends the R8 candidate for this
+causal experiment. Its explicit unit/coordinate/build loss control is in ignored
+`host/work/r10`; it is not part of the supported patch chain.
+
+The supported x64 chain is now checked by `host/check_v3_patches.py`: original
+V3 nine patches, four common R10 patches (espionage reader, trait initialization,
+team counter initialization, city needs getters), then game name hashes and
+`vp_runtime_save_v2.patch`. The last patch contains the actual R8 state fields and
+builder assignments without diagnostic visitors, traces or loss switches.
+Use `--save-version 2` for the new profile; see `host/save_format.md` for the
+versioned envelope and all persisted fields. The retained R8 private save marker
+continues to be rejected by the supported decoder.
+
+R10 also compares the complete expanded v2 writer, including its added caches,
+against the straight run. That check caught `CvCity::read` recalculating the saved
+city-strategy yield modifiers and abundant/deficient indices (190 bytes at turn
+100, first offset 14739924). The supported patch now skips only this v2 load-time
+recalculation. Ordinary imports retain their existing behavior. Both the failed
+control and the final fresh-process results are retained in R10 evidence.

@@ -20,7 +20,11 @@ PLUMBING = ('FDataStream.h', 'CvSerialize.h', 'CvStreamLoadVisitor', 'CvEnumMap'
 
 def main(run, dll):
     pe = open(dll, 'rb').read(4096)
-    base = struct.unpack_from('<I', pe, struct.unpack_from('<I', pe, 0x3c)[0] + 0x34)[0]
+    header = struct.unpack_from('<I', pe, 0x3c)[0]
+    magic = struct.unpack_from('<H', pe, header + 0x18)[0]
+    if magic not in (0x10b, 0x20b):
+        raise ValueError('unsupported PE optional header')
+    base = struct.unpack_from('<Q' if magic == 0x20b else '<I', pe, header + (0x30 if magic == 0x20b else 0x34))[0]
     rows = [l.split() for l in open(os.path.join(run, 'save_trace.txt'))]
     rvas = sorted({int(a, 16) for r in rows if len(r) > 2 for a in r[2].split(',') if a})
     out = subprocess.run([SYM, '--obj=' + dll, '--functions=short', '--inlining', '--output-style=JSON'],

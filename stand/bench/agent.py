@@ -74,6 +74,27 @@ DETAILS = dict(version=int, player=int,
     economy=dict(treasury100=int, gross_income100=int, expenses=int, net_income100=int,
                  happiness=int, unhappiness=int, excess_happiness=int))
 PLOT_SYMBOLS = dict(terrain=str, feature=(str, type(None)), resource=(str, type(None)), improvement=(str, type(None)))
+RIVER_EDGES = dict(east=bool, southeast=bool, southwest=bool)
+CITY_NEEDS = dict.fromkeys(('city', 'total', 'local_happiness', 'occupation', 'empire', 'distress', 'poverty',
+    'illiteracy', 'boredom', 'isolation', 'religious_unrest', 'pillaged_tiles', 'famine', 'buildings', 'specialists'), int)
+CITIZEN_NEEDS = dict(happiness=int, unhappiness=int, raw_ratio_percent=int, cities=[CITY_NEEDS])
+
+
+def details_shape(details):
+    return (dict(DETAILS, economy=dict(DETAILS['economy'], citizen_needs=CITIZEN_NEEDS))
+            if 'citizen_needs' in details.get('economy', {}) else DETAILS)
+
+
+def validate_citizen_needs(details):
+    needs = details['economy'].get('citizen_needs')
+    if needs is None:
+        return
+    if ([c['city'] for c in needs['cities']] != [c['id'] for c in details['cities']]
+            or needs['happiness'] != sum(c['local_happiness'] for c in needs['cities'])
+            or needs['unhappiness'] != sum(c['total'] for c in needs['cities'])
+            or needs['raw_ratio_percent'] != needs['happiness'] * 100 // max(1, needs['unhappiness']) // 2
+            or any(c['total'] < 0 or c['local_happiness'] < 0 for c in needs['cities'])):
+        raise ValueError('citizen needs roster or native totals disagree')
 SHAPE_V2 = dict(SHAPE_V2_LEGACY, own=dict(SHAPE['own'], details=DETAILS),
     plots=[dict(SHAPE['plots'][0], current=(dict(SHAPE['plots'][0]['current'][0], symbols=PLOT_SYMBOLS), type(None)))])
 STORED_PROGRESS = dict(id=int, type=str, progress100=int)
@@ -123,7 +144,14 @@ def check_shape(value, shape, path='observation'):
 
 def validate_observation(obs):
     retained = any('research_bank' in p for p in obs.get('own', {}).get('economy', {}).get('players', []))
-    check_shape(obs, (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE)
+    shape = (SHAPE_V2_DIPLOMACY if 'diplomacy' in obs.get('choices', {}) else SHAPE_V2_CONGRESS if 'congress' in obs.get('choices', {}) else SHAPE_V2_EVENTS if 'events' in obs.get('choices', {}) else SHAPE_V2_ACTIONS if 'promotions' in obs.get('choices', {}) else SHAPE_V2_RETAINED if retained else SHAPE_V2 if 'details' in obs.get('own', {}) else SHAPE_V2_LEGACY) if obs.get('version') == 2 else SHAPE
+    if obs.get('version') == 2 and any('river_edges' in (p.get('current') or {}) for p in obs.get('plots', [])):
+        shape = dict(shape, plots=[dict(shape['plots'][0], current=(dict(shape['plots'][0]['current'][0], river_edges=RIVER_EDGES), type(None)))])
+    if obs.get('version') == 2 and 'details' in obs.get('own', {}):
+        shape = dict(shape, own=dict(shape['own'], details=details_shape(obs['own']['details'])))
+    check_shape(obs, shape)
+    if 'details' in obs.get('own', {}):
+        validate_citizen_needs(obs['own']['details'])
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:

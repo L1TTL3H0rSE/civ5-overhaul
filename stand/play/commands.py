@@ -16,8 +16,8 @@ event_choice EVENT_ID CHOICE_ID  select a listed legal player event option
 league_enact RESOLUTION_ID CHOICE_ID / league_repeal RESOLUTION_ID  propose to Congress
 diplomacy_choice PLAYER_ID BUTTON_ID  answer the pending diplomatic request
 end / end_turn             end turn after mandatory choices and unit orders
-save                       save v1 and close (x64)
-reload                     save v1, reload it and keep playing in this client
+save                       save and close (x64; preserves the loaded layout)
+reload                     save, reload it and keep playing in this client
 quit / q                   clean close; x64 also retains a recovery save
 help / ?                   controls; look refreshes the same observation'''
 

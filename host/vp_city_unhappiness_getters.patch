@@ -1,0 +1,43 @@
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp
+@@ -354,6 +354,8 @@
+ 	Method(GetEmpireSizeModifier);
+ 	Method(getHappinessDelta);
+ 	Method(GetUnhappinessAggregated);
++	Method(GetUnhappinessFromOccupation);
++	Method(GetUnhappinessFromEmpire);
+ 	Method(GetAllNeedsModifier);
+ 	Method(GetUnhappinessFromYield);
+ 	Method(GetUnhappinessFromIsolation);
+@@ -4127,6 +4129,20 @@
+ 	lua_pushinteger(L, pkCity->getHappinessDelta());
+ 	return 1;
+ }
++int CvLuaCity::lGetUnhappinessFromOccupation(lua_State* L)
++{
++	CvCity* pkCity = GetInstance(L);
++	lua_pushinteger(L, pkCity->GetUnhappinessFromOccupation());
++	return 1;
++}
++
++int CvLuaCity::lGetUnhappinessFromEmpire(lua_State* L)
++{
++	CvCity* pkCity = GetInstance(L);
++	lua_pushinteger(L, pkCity->GetUnhappinessFromEmpire());
++	return 1;
++}
++
+ int CvLuaCity::lGetUnhappinessAggregated(lua_State* L)
+ {
+ 	CvCity* pkCity = GetInstance(L);
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.h
+@@ -350,6 +350,8 @@
+ 	LUAAPIEXTN(GetTheoreticalNewReligiousUnrestPerMinorityFollower, int);
+ 	LUAAPIEXTN(getHappinessDelta, int);
+ 	LUAAPIEXTN(GetUnhappinessAggregated, int);
++	LUAAPIEXTN(GetUnhappinessFromOccupation, int);
++	LUAAPIEXTN(GetUnhappinessFromEmpire, int);
+ 	LUAAPIEXTN(GetCitySizeModifier, int);
+ 	LUAAPIEXTN(GetEmpireSizeModifier, int);
+ 	LUAAPIEXTN(GetCachedTechNeedModifier, int);

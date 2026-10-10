@@ -1,4 +1,111 @@
-# Runtime save v1 (AMD64)
+# Runtime save family (AMD64): layouts v1 and v2
+
+## R10 supported layout v2
+
+`--save-out <new-file>` writes layout 2 by default; `--save-version 1` explicitly
+selects the legacy layout. Loading either supported layout retains its version
+for subsequent saves. Version 2 is the R10 deterministic
+checkpoint profile. Exact host/DLL/library identities still bind both layouts;
+this is not a cross-build migration. `runtime_version` remains the family identity
+`civ5-x64-save-v1`; the envelope's integer version selects the wire layout.
+The v2 export is resolved on the module actually loaded through `--dll`; a
+renamed copy with identical bytes does not require a special DLL basename.
+
+Layout 2 has exactly 15 header fields: the v1 fields below, with
+`diagnostic_history=host-events-v2` and `native_state=vp-r10-v2`. Its host history
+adds signed int32 selected-player and selected-unit values after the two event
+lists and before their byte-length footer. Both are -1 for no selection, otherwise
+player is 0..63 and unit is nonnegative. History framing is 16 bytes plus event
+strings/lengths (the unchanged 16 MiB event bound). Unknown combinations, a v1
+payload relabelled version 2, malformed selection, and research history markers
+are refused before any engine read.
+
+Only the v2 native read/write scope enables `Civ5RuntimeSaveMode`. The tracked
+`vp_runtime_save_v2.patch` serializes the following actual VP state using field
+serialization, never raw object memory:
+
+| Owner | Preserved state and reason |
+|---|---|
+| CvDangerPlots | Full danger cache, dirty flag and build turn; a rebuild at load changes decisions |
+| CvGameTrade | `m_aiLongestPotentialTradeRoute` |
+| CvWonderProductionAI | Latest flavor values; host history also restores UI selection |
+| CvPlayerCulture | Boredom cache value and cache turn |
+| CvCity, CvCityCitizens, CvCityStrategyAI | Great-work yield cache, worked-plot order, strategy yield modifiers and most abundant/deficient yield |
+| CvEconomicAI | Exploration cache, bucket count and iteration order |
+| CvHomelandAI | Needs-update flag |
+| CvPlayer | Plot-found values and update turn; checkpoint loading preserves the serialized military statistics |
+| CvBuilderTaskingAI | `m_assignedDirectives`: unit ID, directive/build/resource, two booleans, plot coordinates and four score components |
+| CvGame checkpoint lifecycle | Preserve session/replay state and unit-cycler order; clear the checkpoint-load flag after normal initialization |
+
+R10 measured the builder dependency with native source traces and a loss control:
+at turn 100 player 22's unit 5234 has assignment `(27,70,build=0)` in a three-entry
+map, and player 38's unit 3221 has `(39,10,build=0)` in a four-entry map. These
+assignments make `DoFinishBuildIfSafe` finish plots 8987 and 1319 before route
+planning. Clearing only this saved map restores the turn-101 discrepancy: 16 bytes,
+first offset 24479951, including route scores 2171/2161 and 1535/1525. Preserving
+it passes all nine PATHS and complete DLL bytes at all 12 checkpoints in two fresh
+research reload processes. The separate supported-layout test also passes all 12
+complete-byte and nine-PATH comparisons. Its turn 100..105 streams contain
+40,464,019 / 40,667,037 / 40,848,693 / 41,029,306 / 41,118,542 / 41,334,178 bytes.
+Three additional ordinary-host save/load/control triplets pass the unchanged tiny
+map pins and resave ancestry. These measurements, the exact profiles and the
+separate official x86 control are in `stand/evidence/r10-engine.json`.
+
+The expanded v2 stream also includes the caches omitted by the ordinary DLL
+writer. Its first direct comparison found 190 changed bytes immediately after
+load at turn 100 (59,112,267 bytes, first difference 14,739,924). Writer/PDB
+tracing identified `CvCityStrategyAI::m_aiYieldModifier`,
+`m_eMostAbundantYield` and `m_eMostDeficientYield`: `CvCity::read` called
+`PrecalcYieldStats` after restoring them. The supported v2 reader skips that
+recalculation; original imports and layout 1 retain it, and normal production
+decisions still recompute the cache. This is a category-2 checkpoint lifecycle
+fix. Both ordinary and expanded streams are compared independently; the initial
+expanded-stream failure remains in the evidence.
+
+After that fix, two fresh save100→load105 processes pass all 12 comparisons
+of both complete writers and all 108 PATH fragments. Expanded v2 sizes at
+100..105 are 59,112,267 / 59,341,181 / 59,504,457 / 59,708,092 / 59,805,136 /
+60,022,712 bytes. The measurement host leaves all 106 source-turn PATH sets and
+the six ordinary checkpoint streams equal to the prior straight-run control.
+`r10_big_43_save_v2.profile.json` records the final DLL and measurement host;
+`r10_engine_final.profile.json` records the ordinary host using that same DLL.
+
+The official VP 5.4.6 x86 DLL (SHA256
+`65b26615d1138ce49d2e1deb79cdceffe67a37e0c70af8f22a3073b137f2570b`)
+shows these same two score changes in both fresh save100→load105 processes.
+At turn 101, the straight stream has `(8344,0,2171)` at byte 24479836 and
+`(1189,0,1535)` at 32241783; both reloads instead have `(8344,0,2161)` at
+24501910 and `(1189,0,1525)` at 32282789. Each 12-byte tuple occurs once;
+the opposite score is absent. This establishes category-4 behaviour of that
+official DLL in the x86 host, not original-game-client causality. Its straight
+run reached turn 105 then hit the existing R4-07 teardown heap failure
+`0xc0000374`; both reloads exited 0. Raw and nine-PATH straight/reload comparisons
+remain FAIL for that control. The supported x64 v2 gate has no accepted residue:
+it restores the causal category-2 checkpoint state and passes exact equality.
+
+Publication now decodes and validates the constructed envelope before creating its
+temporary file. The new-file, flush/close and no-replacement rules remain intact.
+`check_r2_save.py` covers both versions, v2 selection/native-state refusals and
+checks that invalid artifacts publish neither destination nor temporary file.
+The diagnostic, builder loss-control and writer-probe patches remain research-only;
+none is in the supported patch order.
+
+Apply order: the existing V3 nine x64 patches, then espionage reader, trait combat
+improvement initialization, team counters, city unhappiness getters, 32-bit game
+name hashes, and runtime-save v2. `check_v3_patches.py` checks each step on new private
+copies. The four common R10 patches also apply after the five x86 V3 patches;
+runtime-save v2 is currently supported only by the x64 host.
+
+## Original imports and layout v1
+
+R10 original-import correction: the three CvGame name-hash containers use the
+original 32-bit hash arithmetic and element width on AMD64 as well. The owner's
+turn-47 copy (`cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59`)
+now loads all 39,866,910 bytes. Its single great-person hash at raw offset 5473
+occupied four bytes; the old port read eight and displaced every later record.
+This is a category-2 original-format dependency, fixed by
+`vp_x64_game_name_hashes.patch`. Existing runtime saves remain bound to their
+recorded host/DLL hashes; no cross-DLL reinterpretation or normalization is added.
 
 R6 original-import limit: the copied Casimir turn-371 save (SHA256
 `9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4`)

@@ -94,7 +94,16 @@ struct Yield { #[serde(rename = "type")] kind: String, rate100: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct DisplayEconomy { treasury100: i64, gross_income100: i64, expenses: i64, net_income100: i64,
-    happiness: i64, unhappiness: i64, excess_happiness: i64 }
+    happiness: i64, unhappiness: i64, excess_happiness: i64,
+    #[serde(default)] citizen_needs: Option<CitizenNeeds> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CitizenNeeds { happiness: i64, unhappiness: i64, raw_ratio_percent: i64, cities: Vec<CityNeeds> }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct CityNeeds { city: i64, total: i64, local_happiness: i64, occupation: i64, empire: i64,
+    distress: i64, poverty: i64, illiteracy: i64, boredom: i64, isolation: i64,
+    religious_unrest: i64, pillaged_tiles: i64, famine: i64, buildings: i64, specialists: i64 }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct OwnUnit {
@@ -165,7 +174,11 @@ struct Plot {
 struct CurrentPlot {
     plot_type: i64, terrain: i64, feature: i64, resource: i64, improvement_pillaged: bool, route_pillaged: bool,
     #[serde(default)] symbols: Option<PlotSymbols>,
+    #[serde(default)] river_edges: Option<RiverEdges>,
 }
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct RiverEdges { east: bool, southeast: bool, southwest: bool }
 #[derive(Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 struct PlotSymbols {
@@ -339,6 +352,15 @@ impl Observation {
                 || d.cities.len() != city_ids.len() || d.cities.iter().map(|c| c.id).collect::<BTreeSet<_>>() != city_ids {
                 return Err("own display details version/identity/roster mismatch".into());
             }
+            if let Some(n) = &d.economy.citizen_needs {
+                if n.cities.iter().map(|c| c.city).collect::<Vec<_>>() != d.cities.iter().map(|c| c.id).collect::<Vec<_>>()
+                    || n.cities.iter().any(|c| c.total < 0 || c.local_happiness < 0)
+                    || n.cities.iter().map(|c| c.total as i128).sum::<i128>() != n.unhappiness as i128
+                    || n.cities.iter().map(|c| c.local_happiness as i128).sum::<i128>() != n.happiness as i128
+                    || n.raw_ratio_percent as i128 != n.happiness as i128 * 100 / n.unhappiness.max(1) as i128 / 2 {
+                    return Err("citizen needs roster or native totals disagree".into());
+                }
+            }
             for u in &d.units {
                 if u.activity < -1 || u.mission.as_ref().is_some_and(|m| m.kind < 0 || m.push_turn < 0 || m.push_turn > self.turn) {
                     return Err("invalid own unit orders".into());
@@ -417,12 +439,16 @@ impl Observation {
             }
         }
         let mut plots = BTreeSet::new();
+        let rivers = self.plots.iter().filter_map(|p| p.current.as_ref()).any(|c| c.river_edges.is_some());
         for p in &self.plots {
             if !self.xy(p.x, p.y) || !plots.insert((p.x, p.y)) || !self.known_owner(p.owner)
                 || p.improvement < -1 || p.route < -1 || p.visible != p.current.is_some() {
                 return Err("invalid observed plot/visibility/owner".into());
             }
             if let Some(c) = &p.current {
+                if c.river_edges.is_some() != rivers || rivers && self.version != 2 {
+                    return Err("river edges require all visible v2 plots".into());
+                }
                 if c.plot_type < 0 || c.terrain < 0 || c.feature < -1 || c.resource < -1
                     || (p.improvement == -1 && c.improvement_pillaged) || (p.route == -1 && c.route_pillaged) {
                     return Err("invalid currently visible plot".into());

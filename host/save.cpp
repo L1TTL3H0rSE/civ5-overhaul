@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <string>
 #include <vector>
+#include "stream_trace.h"
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
 #endif
@@ -138,6 +139,9 @@ public:
             // FireWorks' Read(int&) has no frame pointer, so walk the raw stack: the first values that point into the
             // DLL right after a call instruction are the return addresses (diagnostic heuristic, not used for loading)
             fprintf(trace, "%u %u ", pos, n);
+#ifdef CIV5_HOST_X64
+            traceX64Callers(trace, dllBase, dllSize);
+#else
             unsigned* sp = (unsigned*)_AddressOfReturnAddress();
             for (int i = 0, found = 0; i < 512 && found < 4; ++i) {
                 unsigned a = sp[i];
@@ -146,6 +150,7 @@ public:
                 if (c[-5] != 0xe8 && !(c[-6] == 0xff && (c[-5] & 0x38) == 0x10) && !(c[-2] == 0xff && (c[-1] & 0x38) == 0x10) && !(c[-3] == 0xff && (c[-2] & 0x38) == 0x10)) continue;
                 fprintf(trace, found++ ? ",%x" : "%x", a - (unsigned)dllBase);
             }
+#endif
             for (unsigned i = 0; i < n && i < 8 && pos + i < size; ++i) fprintf(trace, i ? "%02x" : " %02x",
 #ifdef CIV5_HOST_X64
                 data[pos + i]);
@@ -183,9 +188,6 @@ static FILE* g_trace;
 static LONG CALLBACK flushTrace(EXCEPTION_POINTERS*) { if (g_trace) fflush(g_trace); return EXCEPTION_CONTINUE_SEARCH; }
 static void startTrace(SaveStream& s) {
     const char* t = getenv("CIV5_SAVE_TRACE");
-#ifdef CIV5_HOST_X64
-    if (t) r1_unsupported("SaveStream.trace_x86_only"); // The legacy raw-stack diagnostic scans 32-bit return addresses.
-#endif
     if (!t || sscanf(t, "%u-%u", &s.traceFrom, &s.traceTo) != 2) return;
     s.dllBase = (size_t)GetModuleHandleA("CvGameCore_Expansion2.dll");
     if (!s.dllBase) return;

@@ -1,6 +1,12 @@
 // R5 own-side display data; no gameplay setters or foreign economy queries.
 #pragma once
 
+static std::string observationRiverEdges(lua_State* L, const std::string& plot, DiagnosticCoverage& coverage) {
+    return "{\"east\":" + diagnosticLua(L, plot + ":IsWOfRiver()", "plots.river_edges.east", coverage)
+        + ",\"southeast\":" + diagnosticLua(L, plot + ":IsNWOfRiver()", "plots.river_edges.southeast", coverage)
+        + ",\"southwest\":" + diagnosticLua(L, plot + ":IsNEOfRiver()", "plots.river_edges.southwest", coverage) + "}";
+}
+
 static std::string observationSymbols(ICvGameContext1* ctx, int terrain, int feature, int resource, int improvement) {
     return "{\"terrain\":" + diagnosticType(ctx->GetTerrainInfo((TerrainTypes)terrain))
         + ",\"feature\":" + (feature < 0 ? "null" : diagnosticType(ctx->GetFeatureInfo((FeatureTypes)feature)))
@@ -19,8 +25,30 @@ static std::string observationDetails(ICvGameContext1* ctx, lua_State* L, Databa
         "GetHappiness()", "GetUnhappiness()", "GetExcessHappiness()" };
     for (int k = 0; k < 7; ++k)
         out += std::string(k ? "," : "") + jstr(keys[k]) + ":" + diagnosticLua(L, lp + ":" + getters[k], "own.details." + std::string(keys[k]), coverage);
+    out += ",\"citizen_needs\":{\"happiness\":"
+        + diagnosticLua(L, lp + ":GetHappinessFromCitizenNeeds()", "own.details.citizen_needs.happiness", coverage)
+        + ",\"unhappiness\":" + diagnosticLua(L, lp + ":GetUnhappinessFromCitizenNeeds()", "own.details.citizen_needs.unhappiness", coverage)
+        + ",\"raw_ratio_percent\":" + diagnosticLua(L, lp + ":GetHappinessRatioRawPercent()", "own.details.citizen_needs.raw_ratio_percent", coverage)
+        + ",\"cities\":[";
+    std::map<int, ICvCity1*> cities; int it = 0;
+    for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
+    const char* needKeys[] = { "total", "local_happiness", "occupation", "empire", "distress", "poverty", "illiteracy", "boredom",
+        "isolation", "religious_unrest", "pillaged_tiles", "famine", "buildings", "specialists" };
+    const char* needGetters[] = { "GetUnhappinessAggregated()", "GetLocalHappiness()", "GetUnhappinessFromOccupation()", "GetUnhappinessFromEmpire()",
+        "GetUnhappinessFromYield(YieldTypes.YIELD_PRODUCTION)", "GetUnhappinessFromYield(YieldTypes.YIELD_GOLD)",
+        "GetUnhappinessFromYield(YieldTypes.YIELD_SCIENCE)", "GetUnhappinessFromYield(YieldTypes.YIELD_CULTURE)",
+        "GetUnhappinessFromIsolation()", "GetUnhappinessFromReligiousUnrest()", "GetUnhappinessFromPillagedTiles()",
+        "GetUnhappinessFromFamine()", "GetUnhappinessFromBuildings()", "getUnhappinessFromSpecialists()" };
+    for (std::map<int, ICvCity1*>::iterator i = cities.begin(); i != cities.end(); ++i) {
+        std::string lc = lp + ":GetCityByID(" + num(i->first) + ")";
+        out += std::string(i == cities.begin() ? "" : ",") + "{\"city\":" + num(i->first);
+        for (int k = 0; k < 14; ++k)
+            out += "," + jstr(needKeys[k]) + ":" + diagnosticLua(L, lc + ":" + needGetters[k], "own.details.citizen_needs." + std::string(needKeys[k]), coverage);
+        out += "}";
+    }
+    out += "]}";
     out += "},\"units\":[";
-    std::map<int, ICvUnit1*> units; int it = 0;
+    std::map<int, ICvUnit1*> units;
     for (ICvUnit1* u = player->FirstUnit(&it); u; u = player->NextUnit(&it)) units[u->GetID()] = u;
     for (std::map<int, ICvUnit1*>::iterator i = units.begin(); i != units.end(); ++i) {
         std::string lu = lp + ":GetUnitByID(" + num(i->first) + ")";
@@ -36,8 +64,6 @@ static std::string observationDetails(ICvGameContext1* ctx, lua_State* L, Databa
         out += "}"; i->second->Destroy();
     }
     out += "],\"cities\":[";
-    std::map<int, ICvCity1*> cities;
-    for (ICvCity1* c = player->FirstCity(&it); c; c = player->NextCity(&it)) cities[c->GetID()] = c;
     for (std::map<int, ICvCity1*>::iterator i = cities.begin(); i != cities.end(); ++i) {
         std::string lc = lp + ":GetCityByID(" + num(i->first) + ")";
         out += std::string(i == cities.begin() ? "" : ",") + "{\"id\":" + num(i->first)

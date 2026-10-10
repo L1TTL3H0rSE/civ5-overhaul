@@ -21,7 +21,7 @@ stand = bench.stand
 
 def prepare(args, out):
     if args.load and not Path(args.load).is_file():
-        raise ValueError('R-H1-01: missing load input; provide a copy of an existing Austria or v1 save')
+        raise ValueError('R-H1-01: missing load input; provide a copy of an existing Austria or runtime save')
     fixture = Path(args.fixture)
     if fixture.name == str(fixture):
         fixture = ROOT / 'host/fixtures' / fixture
@@ -125,7 +125,7 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                 try:
                     op, value = parse(line, obs, selection)
                     if op in ('save', 'reload') and not native:
-                        raise ValueError('own save v1 is available on x64 only')
+                        raise ValueError('own save v1/v2 is available on x64 only')
                     if op == 'action':
                         payload = agent.request_bytes(obs)
                         key = (hashlib.sha256(payload).hexdigest(), json.dumps(value['command'], sort_keys=True))
@@ -143,10 +143,15 @@ def play(args, input_stream=sys.stdin, output=sys.stdout):
                     result.update(status='PASS', end_reason=op)
                     if native:
                         save = directory / 'checkpoint.c5rt'
-                        if not save.is_file() or save.read_bytes()[:8] != b'C5RTSAVE':
-                            raise RuntimeError('clean close did not produce a v1 save')
+                        header = b''
+                        if save.is_file():
+                            with save.open('rb') as stream:
+                                header = stream.read(12)
+                        if header not in (b'C5RTSAVE\x01\0\0\0', b'C5RTSAVE\x02\0\0\0'):
+                            raise RuntimeError('clean close did not produce a v1/v2 save')
                         result['save'] = stand.file_info(save)
-                        show(f'Saved v1: {save}\nLoad with --load "{save}" using this binary profile.')
+                        version = header[8]
+                        show(f'Saved v{version}: {save}\nLoad with --load "{save}" using this binary profile.')
                     if verify is bench.audit_reply:
                         problems = stand.check_observation_run(directory, [0, 1])
                         if problems:
@@ -203,7 +208,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', required=True)
     parser.add_argument('--fixture', default='tiny_map.lua')
-    parser.add_argument('--load', help='load a copied .Civ5Save or matching-profile v1 save with audited player_v1 v2')
+    parser.add_argument('--load', help='load a copied .Civ5Save or matching-profile runtime save with audited player_v1 v2')
     parser.add_argument('--player', type=int, choices=[0], default=0)
     parser.add_argument('--dll', help='default: CvGameCore_Expansion2.dll beside host')
     parser.add_argument('--game', help='x86 dependency directory; x64 ignores it')

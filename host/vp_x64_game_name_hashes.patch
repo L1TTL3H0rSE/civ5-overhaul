@@ -1,0 +1,69 @@
+--- a/CvGameCoreDLL_Expansion2/CvGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGame.cpp
+@@ -86,13 +86,13 @@
+ struct stringHash
+ {
+ 	//taken from std::tr1::hash<string> but modified to look at all characters
+-	size_t operator()(const std::string& key) const
+-	{
+-		size_t _Val = 2166136261U;
++	uint32 operator()(const std::string& key) const
++	{
++		uint32 _Val = 2166136261U;
+ 		size_t _First = 0;
+ 		size_t _Last = key.size();
+ 		for(; _First < _Last; _First++)
+-			_Val = 16777619U * _Val ^ (size_t)key[_First];
++			_Val = 16777619U * _Val ^ (uint32)key[_First];
+ 		return (_Val);
+ 	}
+ };
+@@ -5079,7 +5079,7 @@
+ bool CvGame::HasAdvisorMessageBeenSeen(const char* szAdvisorMessageName)
+ {
+ 	stringHash hasher;
+-	std::tr1::unordered_set<size_t>::iterator it = m_AdvisorMessagesViewed.find( hasher(szAdvisorMessageName) );
++	std::tr1::unordered_set<uint32>::iterator it = m_AdvisorMessagesViewed.find( hasher(szAdvisorMessageName) );
+ 	return it != m_AdvisorMessagesViewed.end();
+ }
+ 
+@@ -8369,7 +8369,7 @@
+ bool CvGame::isDestroyedCityName(const CvString& szName) const
+ {
+ 	stringHash hasher;
+-	std::vector<size_t>::const_iterator it = std::find(m_aszDestroyedCities.begin(), m_aszDestroyedCities.end(), hasher(szName.c_str()));
++	std::vector<uint32>::const_iterator it = std::find(m_aszDestroyedCities.begin(), m_aszDestroyedCities.end(), hasher(szName.c_str()));
+ 	return it != m_aszDestroyedCities.end();
+ }
+ 
+@@ -8384,7 +8384,7 @@
+ bool CvGame::isGreatPersonBorn(CvString& szName) const
+ {
+ 	stringHash hasher;
+-	std::vector<size_t>::const_iterator it = std::find(m_aszGreatPeopleBorn.begin(), m_aszGreatPeopleBorn.end(), hasher(szName.c_str()));
++	std::vector<uint32>::const_iterator it = std::find(m_aszGreatPeopleBorn.begin(), m_aszGreatPeopleBorn.end(), hasher(szName.c_str()));
+ 	return it != m_aszGreatPeopleBorn.end();
+ }
+ 
+--- a/CvGameCoreDLL_Expansion2/CvGame.h
++++ b/CvGameCoreDLL_Expansion2/CvGame.h
+@@ -896,7 +896,7 @@
+ 	bool m_bTutorialEverAttacked;
+ 	bool m_bEverRightClickMoved;
+ 	bool m_bCombatWarned;
+-	std::tr1::unordered_set<size_t> m_AdvisorMessagesViewed;
++	std::tr1::unordered_set<uint32> m_AdvisorMessagesViewed;
+ 	// slewis - tutorial values
+ 
+ 	HandicapTypes m_eHandicap;
+@@ -959,8 +959,8 @@
+ 
+ 	Database::Results* m_pDiploResponseQuery;
+ 
+-	std::vector<size_t> m_aszDestroyedCities;
+-	std::vector<size_t> m_aszGreatPeopleBorn;
++	std::vector<uint32> m_aszDestroyedCities;
++	std::vector<uint32> m_aszGreatPeopleBorn;
+ 
+ 	CvRandom m_mapRand;
+ 	CvRandom m_jonRand;

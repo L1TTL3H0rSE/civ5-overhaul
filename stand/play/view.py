@@ -120,6 +120,13 @@ def render(obs, selection, names):
                                              for value, g in values.items()))
     if center in plots:
         lines.append('Selected plot (observed IDs): ' + plain(plots[center]))
+    rivers = [(p['x'], p['y'], p['current']['river_edges']) for p in plots.values()
+              if p['current'] and 'river_edges' in p['current'] and p['x'] in xs
+              and max(0, center[1] - 3) <= p['y'] < min(obs['map']['height'], center[1] + 4)]
+    if rivers:
+        lines.append('Visible river edges (E/SE/SW): ' + '; '.join(
+            f'({x},{y})=' + '/'.join(label for key, label in (('east', 'E'), ('southeast', 'SE'), ('southwest', 'SW')) if edges[key])
+            for x, y, edges in rivers if any(edges.values())) + ' (unlisted visible edges: none; fog: unknown)')
 
     def progress(row):
         return f"{names(row['type'])} [{row['type'] or '-'}] " + (
@@ -150,11 +157,20 @@ def render(obs, selection, names):
         display_economy = (f"gold={e['treasury100']/100:g} gross income={e['gross_income100']/100:g} expenses={e['expenses']} "
                            f"net={e['net_income100']/100:g} global happiness={e['happiness']} global unhappiness={e['unhappiness']} "
                            f"VP happiness ratio={e['excess_happiness']}% (unhappy below 50%)")
+        if 'citizen_needs' in e:
+            needs = e['citizen_needs']
+            display_economy += (f"; citizen needs happiness={needs['happiness']} unhappiness={needs['unhappiness']} "
+                                f"raw ratio={needs['raw_ratio_percent']}%")
     lines += [f"Economy: culture={policies['culture100']/100:g} next policy={policies['next_cost']} free={policies['free']}; " + display_economy,
               'Research: ' + progress(economy['research']),
               'Known techs: ' + ', '.join(names(t) for t in economy['known_techs']),
               'Owned policies: ' + ', '.join(names(t) for t in policies['owned']),
               'Mandatory: ' + ('; '.join(agent.mandatory(obs)) or 'none')]
+    if details and 'citizen_needs' in details['economy']:
+        for city in details['economy']['citizen_needs']['cities']:
+            lines.append(f"City {city['city']} native unhappiness: "
+                         + ', '.join(f'{key}={value}' for key, value in city.items() if key != 'city')
+                         + ' (components before population cap; total uses VP rules)')
 
     def choices(label, values):
         lines.append(label + ': ' + ('; '.join(f'{i}={names(s)} [{s}]' for i, s in enumerate(values, 1)) or '(none)'))

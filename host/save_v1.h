@@ -7,6 +7,24 @@
 static std::map<std::string, std::string> runtimeSaveIdentity;
 static bool loadedRuntimeSave = false;
 static std::string runtimeSaveParent;
+static unsigned runtimeSaveVersion = 2;
+static HMODULE runtimeSaveModule = NULL;
+
+void configureRuntimeSaveVersion(unsigned version) { runtimeSaveVersion = version; }
+
+struct RuntimeSaveMode {
+    typedef void (*SetMode)(bool);
+    SetMode mode;
+    explicit RuntimeSaveMode(unsigned version) : mode(NULL) {
+        if (version == 2) {
+            mode = (SetMode)GetProcAddress(runtimeSaveModule, "Civ5RuntimeSaveMode");
+            if (!mode) throw std::runtime_error("runtime save v2 native export unavailable");
+            mode(true);
+        }
+    }
+    ~RuntimeSaveMode() { if (mode) mode(false); }
+};
+static void validateRuntimeSavePublication(const std::vector<unsigned char>& bytes);
 
 class SaveSha256 {
     HCRYPTPROV provider;
@@ -58,6 +76,7 @@ static std::string saveFileHash(const char* path) {
 bool prepareRuntimeSave(const char* executable, const char* dll, const char* db,
                         const char* text, const char* fixture, const char* mods, std::string& error) {
     try {
+        runtimeSaveModule = GetModuleHandleA(dll);
         runtimeSaveIdentity["runtime_version"] = "civ5-x64-save-v1";
         runtimeSaveIdentity["host_sha256"] = saveFileHash(executable);
         runtimeSaveIdentity["dll_sha256"] = saveFileHash(dll);
@@ -163,6 +182,7 @@ static void writeNewRuntimeSave(const char* path, const std::vector<unsigned cha
 
 bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error, int completedAITurn) {
     try {
+        RuntimeSaveMode nativeMode(runtimeSaveVersion);
         if (runtimeSaveIdentity.size() != 9) throw std::runtime_error("runtime save identity unavailable");
         ICvGame1* game = ctx->GetGame();
         int turn = game->GetGameTurn(), player = game->GetActivePlayer();
@@ -202,13 +222,18 @@ bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error
             saveU32(historyBytes, (unsigned)events.size());
             for (size_t i = 0; i < events.size(); ++i) saveString(historyBytes, events[i]);
         }
+        if (runtimeSaveVersion == 2) {
+            saveU32(historyBytes, (unsigned)history.selectedPlayer);
+            saveU32(historyBytes, (unsigned)history.selectedUnit);
+        }
         if (historyBytes.size() + 4 > kMaxGameData - s.bytes.size())
             throw std::runtime_error("runtime save with history exceeds 256 MB");
         s.bytes.insert(s.bytes.end(), historyBytes.begin(), historyBytes.end());
         saveU32(s.bytes, (unsigned)historyBytes.size());
         std::vector<unsigned char> compressed = compressRuntimeSave(s.bytes);
         std::map<std::string, std::string> header = runtimeSaveIdentity;
-        header["diagnostic_history"] = "host-events-v1";
+        header["diagnostic_history"] = runtimeSaveVersion == 2 ? "host-events-v2" : "host-events-v1";
+        if (runtimeSaveVersion == 2) header["native_state"] = "vp-r10-v2";
         header["checkpoint"] = "final";
         char commands[MAX_PATH];
         DWORD n = GetFullPathNameA((g_logDir + "\\commands.jsonl").c_str(), MAX_PATH, commands, NULL);
@@ -224,7 +249,7 @@ bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error
         header["parent_save_sha256"] = loadedRuntimeSave ? runtimeSaveParent : std::string(64, '0');
         std::vector<unsigned char> bytes;
         bytes.insert(bytes.end(), "C5RTSAVE", "C5RTSAVE" + 8);
-        saveU32(bytes, 1); saveU32(bytes, (unsigned)header.size());
+        saveU32(bytes, runtimeSaveVersion); saveU32(bytes, (unsigned)header.size());
         for (std::map<std::string, std::string>::const_iterator it = header.begin(); it != header.end(); ++it) {
             saveString(bytes, it->first); saveString(bytes, it->second);
         }
@@ -232,15 +257,16 @@ bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error
         saveU32(bytes, (unsigned)s.bytes.size()); saveU32(bytes, (unsigned)compressed.size());
         bytes.insert(bytes.end(), compressed.begin(), compressed.end());
         std::string hash = saveBytesHash(&bytes[0], bytes.size()); bytes.insert(bytes.end(), hash.begin(), hash.end());
+        validateRuntimeSavePublication(bytes);
         writeNewRuntimeSave(path, bytes);
-        printf("runtime save v1: turn %d player %d, %u bytes -> %s\n", turn, player, (unsigned)bytes.size(), path);
+        printf("runtime save v%u: turn %d player %d, %u bytes -> %s\n", runtimeSaveVersion, turn, player, (unsigned)bytes.size(), path);
         return true;
     } catch (const std::exception& e) { error = e.what(); return false; }
 }
 
 struct RuntimeSaveHeader {
     std::map<std::string, std::string> fields;
-    unsigned turn, player, preSize, engineEnd;
+    unsigned version, turn, player, preSize, engineEnd;
     std::vector<unsigned char> raw;
     RuntimeSaveHistory history;
 };
@@ -251,10 +277,13 @@ static RuntimeSaveHeader decodeRuntimeSave(const std::vector<unsigned char>& byt
     std::string expected((const char*)&bytes[bytes.size() - 64], 64);
     if (saveBytesHash(&bytes[0], bytes.size() - 64) != expected) throw std::runtime_error("runtime save SHA256 mismatch");
     Reader r(bytes, 8);
-    if (r.u32() != 1) throw std::runtime_error("unsupported runtime save format version");
+    unsigned version = r.u32();
+    if (version != 1 && version != 2) throw std::runtime_error("unsupported runtime save format version");
     unsigned fieldCount = r.u32();
-    if (fieldCount != 13 && fieldCount != 14) throw std::runtime_error("invalid runtime save field count");
+    if (version == 2 && fieldCount != 15) throw std::runtime_error("unsupported runtime save format version layout");
+    if (version == 1 && fieldCount != 13 && fieldCount != 14) throw std::runtime_error("invalid runtime save field count");
     RuntimeSaveHeader header;
+    header.version = version;
     for (unsigned i = 0; i < fieldCount && r.ok; ++i) {
         std::string key = r.str(), value = r.str();
         if (key.empty() || value.empty() || value.find('\0') != std::string::npos || !header.fields.insert(std::make_pair(key, value)).second)
@@ -273,7 +302,10 @@ static RuntimeSaveHeader decodeRuntimeSave(const std::vector<unsigned char>& byt
     for (std::map<std::string, std::string>::const_iterator it = runtimeSaveIdentity.begin(); it != runtimeSaveIdentity.end(); ++it)
         if (it->first != "fixture_sha256" && header.fields[it->first] != it->second)
             throw std::runtime_error("incompatible runtime save " + it->first);
-    if (fieldCount == 14 && (!header.fields.count("diagnostic_history") || header.fields["diagnostic_history"] != "host-events-v1"))
+    if (version == 2 && (!header.fields.count("native_state") || header.fields["native_state"] != "vp-r10-v2"))
+        throw std::runtime_error("unsupported runtime save native state");
+    if (fieldCount >= 14 && (!header.fields.count("diagnostic_history") ||
+        header.fields["diagnostic_history"] != (version == 2 ? "host-events-v2" : "host-events-v1")))
         throw std::runtime_error("unsupported runtime save diagnostic history");
     if (header.fields["checkpoint"] != "final" || runtimeSaveIdentity.size() != 9)
         throw std::runtime_error("unsupported runtime save checkpoint or missing identity");
@@ -285,11 +317,12 @@ static RuntimeSaveHeader decodeRuntimeSave(const std::vector<unsigned char>& byt
         throw std::runtime_error("invalid runtime save lengths or checkpoint");
     inflateRuntimeSave(&bytes[r.o], compressedSize, rawSize, header.raw);
     header.engineEnd = rawSize;
-    if (fieldCount == 14) {
+    if (fieldCount >= 14) {
         if (rawSize < header.preSize + 12) throw std::runtime_error("invalid runtime save history lengths");
         Reader tail(header.raw, rawSize - 4);
         unsigned size = tail.u32();
-        if (size < 8 || size > (16u << 20) + 8 || size >= rawSize - header.preSize - 4)
+        unsigned framing = version == 2 ? 16 : 8;
+        if (size < framing || size > (16u << 20) + framing || size >= rawSize - header.preSize - 4)
             throw std::runtime_error("invalid runtime save history lengths");
         header.engineEnd = rawSize - size - 4;
         Reader events(header.raw, header.engineEnd);
@@ -299,15 +332,24 @@ static RuntimeSaveHeader decodeRuntimeSave(const std::vector<unsigned char>& byt
             std::vector<std::string>& destination = kind ? header.history.cityDamage : header.history.combat;
             for (unsigned i = 0; i < count && events.ok; ++i) destination.push_back(events.str());
         }
+        if (version == 2) {
+            header.history.selectedPlayer = (int)events.u32();
+            header.history.selectedUnit = (int)events.u32();
+        }
         if (!events.ok || events.o != rawSize - 4) throw std::runtime_error("invalid runtime save history framing");
         header.history.validate((int)header.turn);
     }
     return header;
 }
 
+static void validateRuntimeSavePublication(const std::vector<unsigned char>& bytes) {
+    decodeRuntimeSave(bytes);
+}
+
 static bool loadRuntimeSave(ICvGameContext1* ctx, const std::vector<unsigned char>& bytes, std::string& error) {
     try {
         RuntimeSaveHeader header = decodeRuntimeSave(bytes);
+        RuntimeSaveMode nativeMode(header.version);
         std::vector<unsigned char> pre(header.raw.begin(), header.raw.begin() + header.preSize);
         std::vector<unsigned char> game(header.raw.begin() + header.preSize, header.raw.begin() + header.engineEnd);
         if (!readSaveStreams(ctx, pre, game, error)) return false;
@@ -320,6 +362,7 @@ static bool loadRuntimeSave(ICvGameContext1* ctx, const std::vector<unsigned cha
         runtimeSaveIdentity["fixture_sha256"] = header.fields["fixture_sha256"];
         runtimeSaveParent = saveBytesHash(&bytes[0], bytes.size());
         loadedRuntimeSave = true;
+        runtimeSaveVersion = header.version;
         return true;
     } catch (const std::exception& e) { error = e.what(); return false; }
 }

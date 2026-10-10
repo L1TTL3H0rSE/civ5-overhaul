@@ -154,7 +154,8 @@ static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Conn
             + ",\"improvement_pillaged\":" + (plot->IsImprovementPillaged() ? "true" : "false")
             + ",\"route_pillaged\":" + (plot->IsRoutePillaged() ? "true" : "false")
             + (v2 ? ",\"symbols\":" + observationSymbols(ctx, plot->GetTerrainType(), plot->GetFeatureType(),
-                plot->GetResourceType(teamId), plot->GetRevealedImprovementType(teamId, false)) : "") + "}";
+                plot->GetResourceType(teamId), plot->GetRevealedImprovementType(teamId, false))
+                + ",\"river_edges\":" + observationRiverEdges(L, lp, coverage) : "") + "}";
         out += "}"; first = false; plot->Destroy();
     }
     std::string foreignUnits = "[", foreignCities = "["; bool firstUnit = true, firstCity = true;
@@ -240,6 +241,7 @@ static bool observationAudit(ICvGameContext1* ctx, lua_State* L, Database::Conne
                         coverage.absent("audit.symbols", "plot metadata unavailable");
                     out += observationSymbols(ctx, terrain, feature, resource, improvement);
                 }
+                out += ",\"river_edges\":" + (visible ? observationRiverEdges(L, lp, coverage) : "null");
             }
             out += "}";
         }

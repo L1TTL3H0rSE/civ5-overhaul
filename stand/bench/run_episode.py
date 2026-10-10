@@ -454,7 +454,7 @@ def main(argv=None):
     parser.add_argument('episode')
     parser.add_argument('--turns', type=int, default=30)
     parser.add_argument('--commands-per-turn', type=int, default=12)
-    parser.add_argument('--load', help='copied original or matching-profile v1 save; keeps B1 decision rules')
+    parser.add_argument('--load', help='copied original or matching-profile runtime save; keeps B1 decision rules')
     for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
         parser.add_argument('--' + option)
     parser.add_argument('--agent', choices=('deterministic', 'llm'), default='deterministic')
@@ -477,7 +477,7 @@ def main(argv=None):
         options = dict(model=args.model, effort=args.effort, max_usd=args.max_usd,
             env_file=args.env_file, base=args.api_base, replay=args.replay)
     if args.host:
-        host = args.host.resolve()
+        host = args.host.absolute()
         overrides = ['--host', str(host), '--dll', str(host.parent / 'CvGameCore_Expansion2.dll'), '--game', str(host.parent)]
     for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
         value = getattr(args, option.replace('-', '_'))

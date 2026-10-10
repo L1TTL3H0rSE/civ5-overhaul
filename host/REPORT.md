@@ -163,6 +163,134 @@ Raw snapshots, databases, save copies, binaries and x64 journals stay in ignored
 `host/work/cl1/`. Exact x64 commands/outcomes are in its receipts.
 Combined CL1/Ponytail self-review only; independent review and architecture selection
 remain with Fable/the owner. The absence of a measurement is not converted into PASS.
+# R10 — five engine changes measured; overall PARTIAL (10 October 2026)
+
+R10 adds supported deterministic runtime-save v2, fixes the three measured VP
+defects and the owner turn-47 import, and exposes visible river edges and native
+citizen needs. New saves default to v2; matching-profile v1 loads retain v1 on
+resave. Both final standard/43 x64 builds pass, including all 173 VP translation
+units. All 15 x64 / 9 x86 patches apply in the documented order. Existing fixtures,
+pins, policy reasons, fake_host and reference inputs remain unchanged.
+
+| Item | Measured result |
+|---|---|
+| Reload cause | Category 2: lost `CvBuilderTaskingAI::m_assignedDirectives`. Restored worker assignments complete road plots 8987/1319 before route planning. Clearing only this map recreates 16 differing bytes at turn 101, first 24479951, scores 2171→2161 and 1535→1525. |
+| Supported v2 | Final cf9a87b gate: **PASS**, two fresh save100→load105 processes, 12 checkpoints, 108 PATH fragments, all ordinary and expanded v2 writer bytes. Ordinary lengths 100..105: 40464019/40667037/40848693/41029306/41118542/41334178; expanded: 59112267/59341181/59504457/59708092/59805136/60022712. Earlier ordinary-writer gate: **PASS**. Ordinary explicit-v2 triplets: 9 engines PASS; default-v2 triplets: 9 PASS; legacy-v1 retention: 3 PASS; normal Rust new/reload: 2 PASS. |
+| Official x86 | Official VP 5.4.6 SHA256 `65b26615d1138ce49d2e1deb79cdceffe67a37e0c70af8f22a3073b137f2570b` reproduces both exact score shifts in two fresh reloads, both exit 0. Category 4 is established for this DLL in the x86 host. Straight run reaches 105 then hits existing R4-07 teardown CRASH; smoke also crashes during teardown. No original-client claim and no x64 residue waiver. |
+| Three VP defects | Seven espionage vectors clear before read: x64 and Austria x86 controls PASS (43→86 negative control, fixed43 in all64 players). Trait combat improvement initializes to `NO_IMPROVEMENT`. Team writer is `m_aiIgnoreWarningCount[64..79]`: source reset loops now cover allocated80; poison changes64 bytes before the fix, zero team-block bytes after it. S1/S6/M2 raw regeneration PASS; only R-B4-04 expectedFailure removed. |
+| Owner turn47 | Category 2: CvGame name hashes use uint32, including arithmetic and three containers. First great-person hash at5473 is four bytes, not eight; map RNG begins5477. Two repaired loads consume39866910 bytes exactly (CvGame end183942); combined player display/audit also PASS. Original SHA256 `cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59` unchanged. |
+| Rivers | Add `current.river_edges` E/SE/SW from native plot getters, visible only. Two fresh positive fixture runs agree; owner copy has549 fogged plots with current:null. Both clients audit shape/visibility, view renders edges, new profile preserves old pins. |
+| Happiness | Add `details.economy.citizen_needs` and city components from native getters. S6 old7/0/15 versus needs9/29/15; city famine29. Owner47 total5 with component sum8 demonstrates native capping. Existing counters retain their meanings; CONTRACT documents zero-city and ratio semantics. |
+
+A separate check of the complete **extended v2 writer** found 190 cache bytes
+changed immediately at turn 100 (59112267 bytes, first14739924), despite the
+ordinary-writer equality above. Writer/PDB trace identifies CityStrategyAI yield
+modifiers and abundant/deficient yield indices. CvCity::read recalculated them
+with PrecalcYieldStats after restoring them. The v2 path now retains those saved
+values; ordinary imports keep their existing recalculation. Fresh final gate for
+both complete writers and all nine PATHS: **PASS**. The initial expanded
+stream FAIL remains in evidence; it is not hidden behind the ordinary writer.
+
+The official turn-101 stream contains unique tuples `(8344,0,2171)` at24479836
+and `(1189,0,1535)` at32241783. Both reloads instead contain `(8344,0,2161)`
+at24501910 and `(1189,0,1525)` at32282789; opposite scores are absent. Their
+stream sizes are40667038/40739167/40739168. All raw and nine-PATH official
+straight/reload differences are retained. The causal field is explicitly saved
+in v2 even though the official DLL also loses it.
+
+Publication validates the constructed v2 envelope before creating a temporary
+file. Native decoder/publication controls pass: v2 31+6; v1 28+6. The R8 diagnostic,
+builder loss/poison and trace patches remain research-only. The production patch
+order, complete field list and lifecycle are in [save_format.md](save_format.md).
+Each VP defect has a separate tracked patch, private VP commit and PR text under
+`mods/upstream/`. The private VP base required reconciliation of 21 already-merged
+source/header files before the final builds; no other worktree was modified.
+
+Self-review also caught a new host lookup restricted to one DLL basename. One
+native renamed-DLL control reproduced the refusal before publication; binding
+the v2 export to the actual loaded module fixes it. The alias triplet, basename
+v1 triplet and basename B3 v2 load all pass (seven engines after one negative).
+Both hosts rebuilt and the34 host tests passed again. Final ordinary identities:
+`stand/scenarios/r10_engine_final.profile.json` / `host/out/r10-final-production3`.
+After the cache fix, five further engines pass: ordinary default-v2 triplet,
+original Austria R6 events/refusals and its frozen v2 B3 load.
+
+Final Python suites: stand134 (34 skips), host34 (3 skips), bench64 (2 skips and
+one expected failure), play31 (2 skips), all PASS. The closing run passes all
+11 Rust protocol files/96 methods, including four display tests; cargo4 unit
+tests also PASS. Final historical `stand.test_real`: **PASS**, 48 engines
+with explicit x64 identity with unchanged fixture/pin/assertion inputs.
+Its defect/name-hash/river profile is distinct from the later needs/v2 profile;
+the latter has final production save/load, B3 and Huge43 byte controls.
+The unchanged full/final method was additionally repeated for all six scenarios
+on the final production DLL and host: **PASS**, 12 native engines.
+The private runner waits without terminating a native process; it changes no
+assertion, fixture or pin. The 36-engine batch/Rust method was not repeated on
+this last profile. All 38 patched source files match the final apply-check tree.
+The final Python self-review also caught v2 details being accepted in observation
+v1. A new negative test reproduced it; the one-line version condition restores
+the legacy boundary. Stand/bench/play suites pass again and one further native
+B3 v2 load/audit passes. The Rust validator already enforced this boundary.
+Native B3 v1/v2 and final-production v2 frozen loads PASS. Final B4 uses34 engines:
+eight supported recipes repeat in 32 build/load processes, while M1 build/load
+again succeeds at turn44 but fails the20..40 design limit. S4 remains approved
+SKIP, R-B4-05 remains expectedFailure. Loading turn47 does not restore M1 coverage.
+
+Overall PARTIAL deliberately retains the historical enabled R1 NULL-Text oracle
+FAIL (R4's empty-String contract differs), official x86 teardown CRASH, and M1
+coverage. No failed result is relabelled PASS. Seven x86 engines were launched
+one at a time under the shared mutex and `stand.pipeline.engines_running` gate,
+after waiting for game/CL0 blockers. No game launch, installation, download,
+deletion, .env read, push or merge. Protected 36 hashes and the original dirty VP
+worktree diff/status agree; all new Git files are at most1MiB. Binary analysis:
+no disassembly; only source/PDB writer-reader tracing and explicit copied inputs.
+
+**Hard-constraint deviation:** R10 invoked the existing stand runner for an early
+full-journal x64 run; its 600-second timeout killed that process. The failed run
+`stand/runs/20261009-234133-new-1` is retained. The sibling engine was left alive
+after removing its task runner and later exited0, with 646985212 journal bytes.
+That later PASS does not erase the violation. No foreign/game process was killed.
+
+Exact hashes, original checkpoint bytes, argv/PIDs, per-experiment counts, failed
+attempts and limits: [r10-engine.json](../stand/evidence/r10-engine.json).
+Counts overlap for shared owner/river checks; no invented global total is given.
+The supplementary watcher has a sampling gap and possible PID reuse. Cleanup
+locations are listed in `host/work/r10/cleanup.json`; delete nothing.
+Owner status: `C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/R10/impl-status.md`.
+Local commits only. Ponytail self-review, not independent acceptance.
+
+# R10 commit 0 — PASS for the required merge controls (2026-10-10)
+
+Both complete 173-TU O1 x64 builds pass from merged `b0c275b`, including explicit
+`--major-civs 43`; all nine tracked patches apply. The six historical scenarios pass
+both unchanged `stand.test_real` methods on the explicit x64 identity profile: 36
+batch/Rust processes plus 12 full/final diagnostics. All 17 perf/big-game/pins checks,
+R6 event/refusal/save, exact Sonnet mission and native details controls, R7 journal
+and sparse-ten-turn controls pass. Congress and both diplomacy branches also pass. A fresh Huge43 save at 100 loads in two fresh
+processes with byte-identical original JSON for all nine PATHS immediately. The
+100-turn R9 control has 24 correct and zero truncated target-name Lookups; exact ownership passes.
+The immediate native stream remains unequal: 40,464,123 versus 40,541,219 bytes
+(+77,096), with differing game/player hashes. This is retained as raw FAIL, not
+reload-determinism acceptance or a category-4 classification.
+
+Two path repairs are required by this checkout's D: junctions: use the recorded
+linker object/output paths for the isolated R6 probe, and retain the CLI's absolute
+worktree host path. Direct R6 checks also set their private run directory as cwd.
+Existing tests and engine behavior are unchanged.
+
+Baseline stand/host/bench/play suites and Rust 4+94 pass (opt-in skips remain explicit).
+The additionally enabled historical R1 native test FAILS: it still expects exit78
+for SQL NULL Text, whereas the R4 contract returns an empty String; its old probe
+returns41. Neither that historical test nor the measured R4 behavior was weakened.
+The exact R4 empty-NULL oracle and all four subsequent refusal cases pass in a
+separate derived control; the original test is unchanged. This known contract
+mismatch is not counted as a passing historical host-native suite.
+
+R10 items 1–5 are NOT RUN at this commit. No category-4 reload acceptance, game/x86
+engine launch, installed-file change, download, binary analysis, push or merge.
+Exact commands, hashes, process counts and raw/immediate distinction:
+[R10 evidence](../stand/evidence/r10-engine.json), `host/work/r10/`.
+
 # V3 unit-name lifetime — DONE: verified x86 V1+V2+V3 candidate (2026-10-09)
 
 Candidate: `C:\Dev\_Personal\_Mods\civ5-v3\host\out\v3\CvGameCore_Expansion2.dll` (I386, LLVM19 Release, 43 civs, 16,983,552 bytes).

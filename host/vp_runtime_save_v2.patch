@@ -1,0 +1,427 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp b/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
+index 1cb8772..20fbcfe 100644
+--- a/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp
+@@ -6,6 +6,7 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvBuilderTaskingAI.h"
+@@ -93,9 +94,26 @@ void CvBuilderTaskingAI::Uninit(void)
+ 	m_uniqueImprovements.clear();
+ }
+ 
++FDataStream& operator<<(FDataStream& s, const BuilderDirective& d) {
++    s << (int)d.m_eDirectiveType << d.m_eBuild << d.m_eResource << d.m_bIsGreatPerson << d.m_bCanBuild;
++    s << d.m_sX << d.m_sY;
++    s << d.m_plotBuildScore.m_iScore << d.m_plotBuildScore.m_iPotentialScore << d.m_plotBuildScore.m_iUnusedYieldScore << d.m_plotBuildScore.m_iScorePenalty;
++    return s;
++}
++FDataStream& operator>>(FDataStream& s, BuilderDirective& d) {
++    int type; s >> type;
++    if (type < 0 || type > BuilderDirective::NUM_DIRECTIVES) throw std::runtime_error("invalid saved builder directive");
++    d.m_eDirectiveType = (BuilderDirective::BuilderDirectiveType)type;
++    s >> d.m_eBuild >> d.m_eResource >> d.m_bIsGreatPerson >> d.m_bCanBuild;
++    s >> d.m_sX >> d.m_sY;
++    s >> d.m_plotBuildScore.m_iScore >> d.m_plotBuildScore.m_iPotentialScore >> d.m_plotBuildScore.m_iUnusedYieldScore >> d.m_plotBuildScore.m_iScorePenalty;
++    return s;
++}
++
+ template<typename BuilderTaskingAI, typename Visitor>
+ void CvBuilderTaskingAI::Serialize(BuilderTaskingAI& builderTaskingAI, Visitor& visitor)
+ {
++	if (runtimeSaveV2) visitor(builderTaskingAI.m_assignedDirectives);
+ 	visitor(builderTaskingAI.m_bestRouteTypeAndValue);
+ 	visitor(builderTaskingAI.m_plotRoutePurposes);
+ 	visitor(builderTaskingAI.m_anyRoutePlanned);
+diff --git a/CvGameCoreDLL_Expansion2/CvCity.cpp b/CvGameCoreDLL_Expansion2/CvCity.cpp
+index febfb2a..0cfa7c4 100644
+--- a/CvGameCoreDLL_Expansion2/CvCity.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCity.cpp
+@@ -7,6 +7,7 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "CvGlobals.h"
+ #include "CvCity.h"
+ #include "CvArea.h"
+@@ -32197,6 +32198,7 @@ CvCityCulture* CvCity::GetCityCulture() const
+ template<typename City, typename Visitor>
+ void CvCity::Serialize(City& city, Visitor& visitor)
+ {
++	if (runtimeSaveV2) visitor(city.m_GwYieldCache);
+ 	const bool bLoading = visitor.isLoading();
+ 	const bool bSaving = visitor.isSaving();
+ 
+@@ -32664,7 +32666,7 @@ void CvCity::read(FDataStream& kStream)
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
+ 
+-	GetCityStrategyAI()->PrecalcYieldStats();
++	if (!runtimeSaveV2) GetCityStrategyAI()->PrecalcYieldStats();
+ 
+ 	CvCityManager::OnCityCreated(this);
+ }
+diff --git a/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp b/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp
+index 3a3826a..5834847 100644
+--- a/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCityCitizens.cpp
+@@ -7,6 +7,7 @@ All rights reserved.
+ ------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvCitySpecializationAI.h"
+@@ -140,6 +141,7 @@ void CvCityCitizens::Read(FDataStream& kStream)
+ {
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
++	if (runtimeSaveV2) { kStream >> m_vWorkedPlots; return; }
+ 
+ 	m_vWorkedPlots.clear();
+ 	for (int i = 0; i<MAX_CITY_PLOTS; i++)
+@@ -161,6 +163,7 @@ void CvCityCitizens::Write(FDataStream& kStream) const
+ {
+ 	CvStreamSaveVisitor serialVisitor(kStream);
+ 	Serialize(*this, serialVisitor);
++	if (runtimeSaveV2) kStream << m_vWorkedPlots;
+ }
+ 
+ FDataStream& operator>>(FDataStream& stream, CvCityCitizens& cityCitizens)
+diff --git a/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp b/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp
+index 698e912..3334d48 100644
+--- a/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCityStrategyAI.cpp
+@@ -6,6 +6,7 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvInternalGameCoreUtils.h"
+@@ -317,6 +318,10 @@ void CvCityStrategyAI::Reset()
+ template<typename CityStrategyAI, typename Visitor>
+ void CvCityStrategyAI::Serialize(CityStrategyAI& cityStrategyAI, Visitor& visitor)
+ {
++	if (runtimeSaveV2) {
++		for (int i = 0; i < NUM_YIELD_TYPES; ++i) visitor(cityStrategyAI.m_aiYieldModifier[i]);
++		visitor(cityStrategyAI.m_eMostAbundantYield); visitor(cityStrategyAI.m_eMostDeficientYield);
++	}
+ 	visitor(cityStrategyAI.m_piLatestFlavorValues);
+ 
+ 	visitor(cityStrategyAI.m_pabUsingCityStrategy);
+diff --git a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+index 9705893..4c6fdf7 100644
+--- a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+@@ -6,6 +6,8 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvEnumMapSerialization.h"
++extern bool runtimeSaveV2;
+ #include "CvGameCoreDLLUtil.h"
+ #include "CvInternalGameCoreUtils.h"
+ #include "ICvDLLUserInterface.h"
+@@ -5771,6 +5773,7 @@ CvString CvPlayerCulture::GetLogFileName(CvString& playerName) const
+ template<typename PlayerCulture, typename Visitor>
+ void CvPlayerCulture::Serialize(PlayerCulture& playerCulture, Visitor& visitor)
+ {
++	if (runtimeSaveV2) { visitor(playerCulture.m_iBoredomCache); visitor(playerCulture.m_iBoredomCacheTurn); }
+ 	visitor(playerCulture.m_aDigCompletePlots);
+ 	visitor(playerCulture.m_lLastTurnLifetimeCultureTimes100);
+ 	visitor(playerCulture.m_iLastTurnCPT);
+diff --git a/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp b/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp
+index 9fe897b..26e455d 100644
+--- a/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp
++++ b/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp
+@@ -6,6 +6,7 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "CvDangerPlots.h"
+ #include "CvGameCoreUtils.h"
+ #include "CvAStar.h"
+@@ -563,6 +564,22 @@ void CvDangerPlots::AssignCityDangerValue(const CvCity* pCity, CvPlot* pPlot)
+ 	m_DangerPlots[pPlot->GetPlotIndex()].m_apCities.push_back( std::make_pair(pCity->getOwner(),pCity->GetID()) );
+ }
+ 
++// R8 isolated hypothesis: preserve the real cache, including its update mode.
++FDataStream& operator<<(FDataStream& s, const CvDangerPlotContents& p) {
++    s << (p.m_pPlot ? p.m_pPlot->GetPlotIndex() : -1);
++    s << p.m_bFlatPlotDamage << p.m_iImprovementDamage << p.m_iFogCount;
++    s << p.m_apUnits << p.m_apCities << p.m_apCaptureUnits;
++    return s;
++}
++FDataStream& operator>>(FDataStream& s, CvDangerPlotContents& p) {
++    int plot = -1; s >> plot;
++    if (plot < -1 || plot >= GC.getMap().numPlots()) throw std::runtime_error("invalid saved danger plot");
++    p.m_pPlot = plot < 0 ? NULL : GC.getMap().plotByIndexUnchecked(plot);
++    s >> p.m_bFlatPlotDamage >> p.m_iImprovementDamage >> p.m_iFogCount;
++    s >> p.m_apUnits >> p.m_apCities >> p.m_apCaptureUnits;
++    return s;
++}
++
+ ///
+ template<typename DangerPlots, typename Visitor>
+ void CvDangerPlots::Serialize(DangerPlots& dangerPlots, Visitor& visitor)
+@@ -570,18 +587,21 @@ void CvDangerPlots::Serialize(DangerPlots& dangerPlots, Visitor& visitor)
+ 	visitor(dangerPlots.m_ePlayer);
+ 	visitor(dangerPlots.m_knownUnits);
+ 	visitor(dangerPlots.m_vanishedUnits);
++	if (runtimeSaveV2) {
++	visitor(dangerPlots.m_bDirty);
++	visitor(dangerPlots.m_iTurnBuilt);
++	visitor(dangerPlots.m_DangerPlots);
++	}
+ }
+ 
+ /// reads in danger plots info
+ void CvDangerPlots::Read(FDataStream& kStream)
+ {
++	if (!runtimeSaveV2) { m_bDirty = true; m_iTurnBuilt = -1; }
+ 	CvStreamLoadVisitor serialVisitor(kStream);
+ 	CvDangerPlots::Serialize(*this, serialVisitor);
+ 
+-	//need to update, after all only the known units were serialized
+-	m_bDirty = true;
+-	//use this as a marker for the update mode
+-	m_iTurnBuilt = -1;
++
+ }
+ 
+ /// writes out danger plots info
+diff --git a/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp b/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp
+index 060b924..af83138 100644
+--- a/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp
+@@ -7,6 +7,7 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
+ #include "CvEconomicAI.h"
+ #include "ICvDLLUserInterface.h"
+ #include "CvGameCoreUtils.h"
+@@ -4767,6 +4768,7 @@ void CvExplorationPlotSet::Serialize(T& explorationPlot, Visitor& visitor)
+ 
+ FDataStream& operator<<(FDataStream& saveTo, const CvExplorationPlotSet& readFrom)
+ {
++	if (runtimeSaveV2) saveTo << static_cast<unsigned>(readFrom.m_aValues.bucket_count());
+ 	CvStreamSaveVisitor serialVisitor(saveTo);
+ 	CvExplorationPlotSet::Serialize(readFrom, serialVisitor);
+ 	return saveTo;
+@@ -4774,8 +4776,21 @@ FDataStream& operator<<(FDataStream& saveTo, const CvExplorationPlotSet& readFro
+ 
+ FDataStream& operator>>(FDataStream& loadFrom, CvExplorationPlotSet& writeTo)
+ {
+-	CvStreamLoadVisitor serialVisitor(loadFrom);
+-	CvExplorationPlotSet::Serialize(writeTo, serialVisitor);
++	if (runtimeSaveV2) {
++        unsigned buckets = 0, count = 0; loadFrom >> buckets >> count;
++        if (!buckets || buckets > (1u << 22) || count > (unsigned)GC.getMap().numPlots())
++            throw std::runtime_error("invalid saved exploration size");
++        typedef std::pair<int, CvExplorationPlotSet::ExploreEntry> Entry;
++        std::vector<Entry> entries(count);
++        for (unsigned i = 0; i < count; ++i) loadFrom >> entries[i];
++        writeTo.m_aValues.clear(); writeTo.m_aValues.rehash(buckets);
++        // VC90 inserts new entries at the front of their bucket.
++        for (std::vector<Entry>::reverse_iterator i = entries.rbegin(); i != entries.rend(); ++i)
++            if (!writeTo.m_aValues.insert(*i).second) throw std::runtime_error("duplicate saved exploration plot");
++        return loadFrom;
++    }
++    CvStreamLoadVisitor serialVisitor(loadFrom);
++    CvExplorationPlotSet::Serialize(writeTo, serialVisitor);
+ 	return loadFrom;
+ }
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvEconomicAI.h b/CvGameCoreDLL_Expansion2/CvEconomicAI.h
+index 0b0c751..0757370 100644
+--- a/CvGameCoreDLL_Expansion2/CvEconomicAI.h
++++ b/CvGameCoreDLL_Expansion2/CvEconomicAI.h
+@@ -61,6 +61,8 @@ public:
+ 
+ struct CvExplorationPlotSet
+ {
++	friend FDataStream& operator<<(FDataStream&, const CvExplorationPlotSet&);
++	friend FDataStream& operator>>(FDataStream&, CvExplorationPlotSet&);
+ 	struct ExploreEntry
+ 	{
+ 		int value[3];
+diff --git a/CvGameCoreDLL_Expansion2/CvGame.cpp b/CvGameCoreDLL_Expansion2/CvGame.cpp
+index cc03245..0d02c92 100644
+--- a/CvGameCoreDLL_Expansion2/CvGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGame.cpp
+@@ -7,6 +7,8 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2;
++extern bool runtimeCheckpointLoad;
+ #include "CvGameCoreUtils.h"
+ #include "CvInternalGameCoreUtils.h"
+ #include "CvGame.h"
+@@ -1083,9 +1085,10 @@ void CvGame::DoGameStarted()
+ 			pBuilding->UpdateUnitTypesUnlocked();
+ 	}
+ 
+-	GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
++	if (!runtimeCheckpointLoad) GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
+ 
+ 	CvPlayerManager::Refresh(false);
++	runtimeCheckpointLoad = false;
+ }
+ 
+ 
+@@ -10973,6 +10976,7 @@ void CvGame::Serialize(Game& game, Visitor& visitor)
+ //	--------------------------------------------------------------------------------
+ void CvGame::Read(FDataStream& kStream)
+ {
++	runtimeCheckpointLoad = runtimeSaveV2;
+ 	int iI = 0;
+ 
+ 	reset(NO_HANDICAP);
+@@ -11017,7 +11021,7 @@ void CvGame::Read(FDataStream& kStream)
+ 	// Save game database comes last
+ 	readSaveGameDB(kStream);
+ 
+-	if(!isNetworkMultiPlayer())
++	if(!runtimeSaveV2 && !isNetworkMultiPlayer())
+ 	{
+ 		++m_iNumSessions;
+ 	}
+@@ -11033,9 +11037,11 @@ void CvGame::Read(FDataStream& kStream)
+ 				break;
+ 			}
+ 		}
++		if (!runtimeSaveV2) {
+ 		Localization::String localizedText = Localization::Lookup("TXT_KEY_MISC_RELOAD");
+ 		localizedText << m_iNumSessions;
+ 		addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getActivePlayer(), localizedText.toUTF8());
++		}
+ 	}
+ 
+ 	if(isOption(GAMEOPTION_NEW_RANDOM_SEED))
+diff --git a/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp b/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
+index 83ed2f5..39d599d 100644
+--- a/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGameCoreDLL.cpp
+@@ -57,3 +57,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
+ 
+ 	return TRUE;	// success
+ }
++
++bool runtimeSaveV2 = false;
++bool runtimeCheckpointLoad = false;
++extern "C" __declspec(dllexport) void Civ5RuntimeSaveMode(bool enabled) { runtimeSaveV2 = enabled; }
+diff --git a/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp b/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
+index f6f972d..844a125 100644
+--- a/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp
+@@ -6,6 +6,8 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvEnumMapSerialization.h"
++extern bool runtimeSaveV2;
+ #include "CvGameCoreUtils.h"
+ #include "CvHomelandAI.h"
+ #include "CvBuilderTaskingAI.h"
+@@ -66,8 +68,9 @@ void CvHomelandAI::Reset()
+ 
+ ///
+ template<typename HomelandAI, typename Visitor>
+-void CvHomelandAI::Serialize(HomelandAI& /*homelandAI*/, Visitor& /*visitor*/)
++void CvHomelandAI::Serialize(HomelandAI& homelandAI, Visitor& visitor)
+ {
++    if (runtimeSaveV2) visitor(homelandAI.m_bNeedsUpdate);
+ }
+ 
+ /// Serialization read
+diff --git a/CvGameCoreDLL_Expansion2/CvPlayer.cpp b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+index 6c315fc..dd77e09 100644
+--- a/CvGameCoreDLL_Expansion2/CvPlayer.cpp
++++ b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+@@ -7,6 +7,7 @@
+ 	------------------------------------------------------------------------------------------------------- */
+ 
+ #include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2, runtimeCheckpointLoad;
+ #include "CvGlobals.h"
+ #include "CvArea.h"
+ #include "CvMap.h"
+@@ -45953,6 +45954,7 @@ void CvPlayer::Serialize(Player& player, Visitor& visitor)
+ 	visitor(player.m_refuseDefensivePactTrade);
+ 	visitor(player.m_refuseBrokeredWarTrade);
+ 	visitor(player.m_refuseBrokeredPeaceTrade);
++	if (runtimeSaveV2) { visitor(player.m_viPlotFoundValues); visitor(player.m_iPlotFoundValuesUpdateTurn); }
+ 	visitor(player.m_refuseResearchAgreementTrade);
+ }
+ 
+@@ -47009,6 +47011,7 @@ int CvPlayer::GetFractionOriginalCapitalsUnderControl() const
+ 
+ void CvPlayer::UpdateMilitaryStats()
+ {
++	if (runtimeCheckpointLoad) return;
+ 	m_iFractionOriginalCapitalsUnderControl = 0;
+ 	m_iAvgUnitExp100 = 0;
+ 
+@@ -50969,6 +50972,7 @@ int CvPlayer::CountAllWorkedTerrain(TerrainTypes iTerrainType)
+ 
+ void CvPlayer::invalidatePlotFoundValues()
+ {
++	if (runtimeCheckpointLoad) return;
+ 	m_iPlotFoundValuesUpdateTurn = -1;
+ }
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp b/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
+index 6b06c37..c8414dd 100644
+--- a/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
+@@ -5,7 +5,8 @@
+ 	All other marks and trademarks are the property of their respective owners.  
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+-#include "CvGameCoreDLLPCH.h" 
++#include "CvGameCoreDLLPCH.h"
++extern bool runtimeSaveV2; 
+ #include "CvGameCoreDLLUtil.h" 
+ #include "ICvDLLUserInterface.h" 
+ #include "CvGameCoreUtils.h" 
+@@ -2403,6 +2404,7 @@ void CvGameTrade::Serialize(GameTrade& gameTrade, Visitor& visitor)
+ 	visitor(gameTrade.m_aaiTechDifference);
+ 	visitor(gameTrade.m_aaiPolicyDifference);
+ 	visitor(gameTrade.m_iNextID);
++	if (runtimeSaveV2) visitor(gameTrade.m_aiLongestPotentialTradeRoute);
+ }
+ 
+ //	--------------------------------------------------------------------------------
+diff --git a/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp b/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
+index 44b94d0..fada43c 100644
+--- a/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvWonderProductionAI.cpp
+@@ -6,6 +6,8 @@
+ 	All rights reserved. 
+ 	------------------------------------------------------------------------------------------------------- */
+ #include "CvGameCoreDLLPCH.h"
++#include "CvEnumMapSerialization.h"
++extern bool runtimeSaveV2;
+ #include "CvGameCoreDLLUtil.h"
+ #include "CvWonderProductionAI.h"
+ #include "CvGameCoreUtils.h"
+@@ -66,6 +68,7 @@ template<typename WonderProductionAI, typename Visitor>
+ void CvWonderProductionAI::Serialize(WonderProductionAI& wonderProductionAI, Visitor& visitor)
+ {
+ 	visitor(wonderProductionAI.m_WonderAIWeights);
++	if (runtimeSaveV2) visitor(wonderProductionAI.m_piLatestFlavorValues);
+ }
+ 
+ /// Serialization read

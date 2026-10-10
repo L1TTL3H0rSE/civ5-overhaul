@@ -411,10 +411,17 @@ The embedded save database is written through FIFileSystem only to `Civ5SavedGam
 beside the current run journal; write/close errors and every other filesystem operation refuse.
 AMD64 additionally accepts `--save-out <new-file>` at its final checkpoint. The versioned
 `C5RTSAVE` envelope contains runtime/rules/mods and input identities, turn/player, compressed
-DLL serialization, and a command-journal reference. `--mode load --save <file>` detects v1
-or original `.Civ5Save` by magic. V1 requires exact runtime/host/DLL/DB/text identity and verifies
+DLL serialization, and a command-journal reference. `--save-version 2` selects the R10
+checkpoint layout with the measured native caches, builder assignments and UI selection;
+new saves default to 2, with explicit `--save-version 1` for the legacy layout.
+The v2 reader preserves the saved city-strategy yield cache through load;
+original imports and v1 keep their existing `PrecalcYieldStats` recalculation.
+`--mode load --save <file>` detects v1/v2
+or original `.Civ5Save` by magic; subsequent saves retain the loaded layout. Both runtime
+layouts require exact runtime/host/DLL/DB/text identity and verify
 checksum, lengths, complete stream consumption and checkpoint metadata. Saves and temporary
-files must be new; writes flush and publish without replacing an existing file. See
+files must be new; the constructed envelope is decoded before publication, then writes
+flush and publish without replacing an existing file. See
 [save_format.md](save_format.md) for wire layout, replay ancestry, limits and qualification.
 
 The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
@@ -919,3 +926,61 @@ Byte/layout identity with the x86 process, every Firaxis-library symbol, legacy 
 content and the same world on turn 150 as the original exe are not required. Legacy-conformance corpora (P3.x,
 the Austria reference) remain as reproducible observations of legacy behaviour; a product test may pass with a
 documented difference recorded next to the contract/test (scope, old and new behaviour, reason, inputs, check).
+
+## R10 visible river edges
+
+The current player_v1 v2 projection adds `plots[].current.river_edges` with boolean
+`east`, `southeast`, and `southwest`, from VP `IsWOfRiver`, `IsNWOfRiver`, and
+`IsNEOfRiver` respectively. These are the three edges stored on that plot; an edge
+stored on a neighbour is not duplicated. No cached river geometry is exposed:
+unexplored plots are absent, and revealed plots under fog retain `current: null`.
+The separate viewer audit emits null river data under fog and validates the visible
+edge values. Rust and Python continue accepting legacy observations without this
+additive field; partial or malformed new edge records are refused.
+
+`stand/scenarios/r10_player_v2_rivers.profile.json` records the new observation
+profile without changing historical pins. Two fresh native fixture runs check
+all three edge directions and unexplored omission; the copied owner turn-47 save
+provides 549 fogged plots with no current river data. The ordinary Rust human
+client also loads the new observation and renders the visible edges.
+
+## R10 native citizen needs
+
+`details.economy.citizen_needs` adds `happiness`, `unhappiness`,
+`raw_ratio_percent`, and a `cities` array ordered exactly like `details.cities`.
+These use `GetHappinessFromCitizenNeeds`, `GetUnhappinessFromCitizenNeeds`, and
+`GetHappinessRatioRawPercent`. Each city supplies `total` from
+`GetUnhappinessAggregated`, `local_happiness` from `GetLocalHappiness`, and the
+native occupation, empire, distress, poverty, illiteracy, boredom, isolation,
+religious unrest, pillaged tiles, famine, buildings and specialists getters.
+Lua registrations for occupation and empire are the only new VP API surface.
+
+The existing `happiness`, `unhappiness` and `excess_happiness` retain their getters
+and meaning. In particular, `GetUnhappiness()` is the global cached counter; it
+does not include the separate citizen needs total. `GetExcessHappiness()` is VP's
+cached percentage: normally `min(200, happy*100/max(1,unhappy))/2`, with 100 for
+zero unhappiness and special no-city/minor/barbarian/no-happiness handling.
+The raw ratio is uncapped `happy*100/max(1,unhappy)/2` using integer division;
+it must not be substituted for excess happiness in those special cases.
+
+City total applies VP's population cap and specialist rules; razing/resistance
+and puppet rules can also affect it. Components describe native inputs and need
+not sum to the capped total. The observation validates city membership, ordered
+IDs and aggregate totals, rather than inventing an additive reconciliation.
+Legacy observations without this optional block remain accepted; malformed or
+partial blocks are rejected by both clients. The view labels these as needs and
+shows the native city components.
+
+Measured S6 (four x64 processes, two builds and two fresh loads): old fields are
+happiness 7, unhappiness 0, excess happiness 15; citizen needs are happiness 9,
+unhappiness 29, raw ratio 15. City 1007 has total 29, local happiness 9, famine 29,
+and all other components 0. Saves, observations and rendered bytes agree between
+regenerations. `r10_player_v2_citizen_needs.profile.json` records this new profile;
+the historical B4 observations and pins are unchanged by this addition.
+
+Two additional native observations delimit those semantics. With no city (S1),
+the old values are 7/0/50 while needs are 0/0 with raw ratio 0 and an empty city
+list. The copied owner turn-47 state reports old values 7/0/80, needs 8/5/80,
+and city 1147 total 5 / local happiness 8. Its distress 2, poverty 1, illiteracy 1
+and boredom 4 sum to 8 before the native cap; exposing total 5 preserves the
+getter result instead of summing those components in the host.

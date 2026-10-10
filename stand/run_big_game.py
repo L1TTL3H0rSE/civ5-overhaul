@@ -114,6 +114,8 @@ def run(args):
     cmd += ['--profile','big-43','--turn-ack','stdio']
     if args.save_out:
         cmd += ['--save-out',str(directory/('continued.c5rt' if args.save else 'checkpoint.c5rt'))]
+    if getattr(args, 'save_version', None) is not None:
+        cmd += ['--save-version', str(args.save_version)]
     manifest = json.loads((directory/'manifest.json').read_text())
     manifest.update(command_line=cmd, timeout_s=None, profile='r4-big-43-ai-v1',
                     summary_journal=2 if args.journal_mode == 'summary' else 0,
@@ -238,8 +240,9 @@ def main():
     p.add_argument('--db', type=Path, required=True); p.add_argument('--text', type=Path, required=True)
     p.add_argument('--fixture', type=Path, default=ROOT/'host/fixtures/big_43.lua')
     p.add_argument('--mods', type=Path)
-    p.add_argument('--save', type=Path, help='resume an x64 v1 big-43 save')
+    p.add_argument('--save', type=Path, help='resume a matching-profile big-43 runtime save')
     p.add_argument('--save-out', action='store_true', help='write checkpoint.c5rt at the final boundary')
+    p.add_argument('--save-version', type=int, choices=(1, 2), help='override the native host layout for new saves; loads retain their version')
     p.add_argument('--runs-dir', type=Path, default=ROOT/'stand/runs')
     p.add_argument('--turns', type=int, default=100); p.add_argument('--label', required=True)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--x86', action='store_true')

@@ -7,6 +7,8 @@
 #include <cstring>
 
 struct RuntimeSaveHistory {
+    int selectedPlayer, selectedUnit;
+    RuntimeSaveHistory() : selectedPlayer(-1), selectedUnit(-1) {}
     std::vector<std::string> combat, cityDamage;
     struct Event {
         const std::string& text; size_t at;
@@ -71,6 +73,9 @@ struct RuntimeSaveHistory {
         }
     };
     void validate(int saveTurn) const {
+        if (!((selectedPlayer == -1 && selectedUnit == -1) ||
+              (selectedPlayer >= 0 && selectedPlayer < 64 && selectedUnit >= 0)))
+            throw std::runtime_error("invalid runtime save UI selection");
         size_t bytes = 0;
         for (int k = 0; k < 2; ++k) {
             const std::vector<std::string>& events = k ? cityDamage : combat;
