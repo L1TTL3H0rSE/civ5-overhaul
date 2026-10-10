@@ -43,24 +43,29 @@ class Vfs {
     std::map<std::string, Texture *> images;
     std::map<std::string, Font *> fonts;
     std::map<std::string, std::vector<J>> candidates;
-    std::map<std::string, std::string> selected;
     std::set<std::string> recorded;
+    std::map<std::string, std::string> resolved;
 
   public:
     std::string install, mods, user;
-    J manifest, reads;
+    J manifest, reads, profile, mounts, rootEntries, selections;
     std::vector<std::string> includeList;
     J unresolvedIncludes;
-    Vfs(const std::string &game, const std::string &mod, const std::string &spec);
+    Vfs(const std::string &game, const std::string &mod, const std::string &spec, const J &profile = J());
     ~Vfs();
     std::string physical(const std::string &path) const;
     Bytes read(const std::string &path);
     std::string resolve(const std::string &request);
     void refreshIncludes();
+    void configureMounts(const J &state);
+    J mountReport() const;
     Texture &texture(const std::string &request);
     Font &font(const std::string &name);
     Xml xml(const std::string &path);
     const J *context(const std::string &instance) const;
 };
+J orderMounts(const J &registered);
+J resolveMounted(const J &mounts, const J &root, const std::string &request);
+J enumerateLua(const J &mounts, const J &root);
 void assetSelfTest();
 } // namespace c3

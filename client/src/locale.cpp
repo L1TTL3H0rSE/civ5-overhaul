@@ -1,4 +1,5 @@
 #include "ui.h"
+#include "database.h"
 namespace c3 {
 void Locale::load(Vfs &vfs) {
     if (loaded)
@@ -7,42 +8,13 @@ void Locale::load(Vfs &vfs) {
     Bytes identity = vfs.read(path);
     require(identity.size() > 16 && memcmp(&identity[0], "SQLite format 3", 15) == 0,
             "localization SQLite header");
-    wchar_t sys[MAX_PATH];
-    GetSystemDirectoryW(sys, MAX_PATH);
-    HMODULE dll = LoadLibraryW((std::wstring(sys) + L"\\winsqlite3.dll").c_str());
-    require(dll != NULL, "system SQLite unavailable");
-    typedef int(__cdecl * Open)(const char *, void **, int, const char *);
-    typedef int(__cdecl * Prepare)(void *, const char *, int, void **, const char **);
-    typedef int(__cdecl * Step)(void *);
-    typedef const unsigned char *(__cdecl * Text)(void *, int);
-    typedef int(__cdecl * Finish)(void *);
-    Open open = (Open)GetProcAddress(dll, "sqlite3_open_v2");
-    Prepare prepare = (Prepare)GetProcAddress(dll, "sqlite3_prepare_v2");
-    Step step = (Step)GetProcAddress(dll, "sqlite3_step");
-    Text text = (Text)GetProcAddress(dll, "sqlite3_column_text");
-    Finish finalize = (Finish)GetProcAddress(dll, "sqlite3_finalize"),
-           close = (Finish)GetProcAddress(dll, "sqlite3_close");
-    require(open && prepare && step && text && finalize && close, "system SQLite exports");
-    void *db = NULL, *query = NULL;
-    int rc = open(vfs.physical(path).c_str(), &db, 1, NULL);
-    require(rc == 0, "localization readonly open");
-    rc = prepare(db, "SELECT Tag, Text FROM Language_en_US", -1, &query, NULL);
-    if (rc != 0)
-        rc = prepare(db, "SELECT Tag, Text FROM LocalizedText", -1, &query, NULL);
-    if (rc != 0) {
-        close(db);
-        FreeLibrary(dll);
-        throw std::runtime_error("localization schema unavailable");
-    }
-    while ((rc = step(query)) == 100) {
-        const unsigned char *key = text(query, 0), *value = text(query, 1);
-        if (key && value)
-            rows[(const char *)key] = (const char *)value;
-    }
-    finalize(query);
-    close(db);
-    FreeLibrary(dll);
-    require(rc == 101, "localization query failed");
+    Database db(vfs.physical(path));
+    J values;
+    try { values = db.query("SELECT Tag, Text FROM Language_en_US"); }
+    catch (const std::exception &) { values = db.query("SELECT Tag, Text FROM LocalizedText"); }
+    for (size_t i = 0; i < values.a.size(); ++i)
+        if (values[i]["Tag"].type == J::String && values[i]["Text"].type == J::String)
+            rows[values[i]["Tag"].str()] = values[i]["Text"].str();
     loaded = true;
 }
 static std::string argString(const J &arg) {

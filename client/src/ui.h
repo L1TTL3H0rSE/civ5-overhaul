@@ -40,8 +40,11 @@ struct Node {
     Node *parent;
     Node *owner;
     std::vector<Node *> children;
+    std::vector<Node *> chrome;
     std::map<std::string, Node *> controls;
     std::map<std::string, Xml> styles;
+    std::map<std::string, Xml> templates;
+    Node *caption, *checkImage, *shuttle, *displayButton, *popup, *scroll, *entryStack, *up, *down, *bar, *selectionOwner;
     std::map<int, int> callbacks;
     std::map<std::string, int> handlers;
     Vec size, offset, textureOffset, textOffset;
@@ -54,6 +57,9 @@ struct Node {
     char anchorX, anchorY;
     double alpha, padding, wrap, truncate, leading;
     int void1, void2;
+    bool checked, vertical, autoScrollBar, hideScrollBar, autoSizePopup, spaceForScroll;
+    double value, gutter, wheelSteps, scrollThreshold;
+    Vec internal, translation, popupPadding;
     TextRun run;
     explicit Node(const std::string &tag);
     ~Node();
@@ -72,6 +78,9 @@ struct Hooks {
 class UI {
     void apply(Node *node, const Xml &xml);
     void append(Node *node, const std::vector<Xml> &children, bool hoverOnly);
+    bool instanceConstruction;
+    Node *embedded(Node *parent, Xml xml, const std::string &type);
+    void composite(Node *node);
 
   public:
     Vfs &vfs;
@@ -85,6 +94,7 @@ class UI {
     std::map<std::string, std::vector<Color>> palettes;
     std::map<std::string, Xml> styles;
     std::vector<std::pair<Node *, unsigned>> popups;
+    std::vector<Node *> retired, instanceRoots;
     UI(Vfs &v, double physicalW = 3840, double physicalH = 2160, double s = 2, bool resources = true);
     ~UI();
     void issue(const std::string &api, const std::string &reason, Node *node = NULL);
@@ -96,6 +106,12 @@ class UI {
     void initialize(Node *node);
     void destroy(Node *node);
     void calculate(Node *node);
+    void calculateScroll(Node *node);
+    void calculatePullDown(Node *node);
+    void setValue(Node *node, double value);
+    void setScroll(Node *node, double value);
+    void destroyChildren(Node *node);
+    Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL);
     void layout(Node *node);
     void setText(Node *node, const std::string &text, bool localized = false);
     void setHide(Node *node, bool hide);

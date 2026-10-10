@@ -1,0 +1,59 @@
+{
+  "profile_label": "C3b declared synthetic FrontEnd profile, not owner-session acceptance",
+  "skin_names": ["Expansion1Primary", "Expansion2Primary"],
+  "platforms": ["Common"],
+  "loose_and_packed_override": true,
+  "package_active_types": {"0": true, "1": true, "2": true},
+  "eligible_descriptors_in_order": [
+    "DLC_01/Mongol.Civ5Pkg", "DLC_02/SpainInca.Civ5Pkg", "DLC_03/Polynesia.Civ5Pkg",
+    "DLC_04/Denmark.Civ5Pkg", "DLC_05/Korea.Civ5Pkg", "DLC_06/AncientWonders.Civ5Pkg",
+    "DLC_07/CivComplete.Civ5Pkg", "DLC_Deluxe/Babylon.Civ5Pkg", "DLC_SP_Maps/DLC_SP_Maps.Civ5Pkg",
+    "DLC_SP_Maps_2/DLC_SP_Maps_2.Civ5Pkg", "DLC_SP_Maps_3/DLC_SP_Maps_3.Civ5Pkg",
+    "Expansion/Expansion1.Civ5Pkg", "Expansion2/Expansion2.Civ5Pkg", "Shared/Upgrade1.Civ5Pkg",
+    "VPUI/VPUI_0.Civ5Pkg", "VPUI/VPUI_1.Civ5Pkg", "VPUI/VPUI_2.Civ5Pkg",
+    "UI_bc1/EUI_0.Civ5Pkg", "UI_bc1/EUI_1.Civ5Pkg", "UI_bc1/EUI_2.Civ5Pkg",
+    "UI_4K/UI_4K_0.Civ5Pkg", "UI_4K/UI_4K_1.Civ5Pkg", "UI_4K/UI_4K_2.Civ5Pkg"
+  ],
+  "mods": [],
+  "map_roots": ["game/Assets/Maps", "game/Maps"],
+  "provider_state": {
+    "fixed_version": [1, 0, 3, 279],
+    "file_version": "1, 0, 3, 279, (403694) (11/19/2014)",
+    "pending_invitation_tokens": [],
+    "medium_leaders_allowed": false,
+    "mode_list": [[1920, 1080, 60, 0, 0, 0], [3840, 2160, 60, 0, 0, 0]],
+    "fixture_not_owner_capture": true,
+    "cursor": 0,
+    "scratch_deal": null,
+    "steam_user_interface": false,
+    "steam_utilities": false,
+    "matchmaking_manager": false,
+    "lobby": false,
+    "network_initialized": true,
+    "dedicated": false,
+    "download_records": [],
+    "current_install_task": null,
+    "workshop_metadata": {},
+    "map_previews": {}
+  },
+  "environment": {
+    "MapModData": "context-local mutable Lua table; cross-context native identity UNKNOWN",
+    "Game": "exposed absent-gamecore provider table; member access diagnoses",
+    "PreGame": "exposed unresolved provider table; member access diagnoses",
+    "Map": "exposed absent-gamecore provider table; member access diagnoses"
+  },
+  "assumptions": [
+    "MEASURE-C2B-LOAD: supplied eligibility/registration order, EUI after VPUI, Common desktop roots; not native capture",
+    "MEASURE-C2B-LOAD: retain Expansion1 and Expansion2 skin chain; highest eligible descriptor per GUID/platform",
+    "MEASURE-C2B-LOAD: within-mount index uses declared directory order and sorted filesystem enumeration, then FPK table order; native hash chains UNKNOWN",
+    "MEASURE-C2B-LOAD: loose and packed entries supplied as overriding; duplicate within-mount keys use first index entry; native flags UNKNOWN",
+    "MEASURE-C2B-MOD-ACTIVATION: fresh DLC-only state has no active mod imports; last-game cached Enabled/Activated is not current FrontEnd state",
+    "MEASURE-C2B-MOD-ACTIVATION: package flags supplied true for this profile; Tablet excluded; duplicate GUID lookup uses first registry record",
+    "MEASURE-C2B-GAME-CAPS: the two display modes and medium-leader capability are supplied synthetic inputs, not owner measurements or OptionsManager selections",
+    "MEASURE-C2B-GAME-STATE: explicit absent scratch object; map previews not supplied, non-Lua requests diagnose UNKNOWN",
+    "MEASURE-C2B-MOD-BROWSER: idle downloads/installation/workshop profile; local mods and scenarios are queried from a copy of the actual database",
+    "MEASURE-C2B-MOD-BROWSER: map file enumeration uses explicit map_roots and active mod Map entries; native ordering is UNKNOWN",
+    "MEASURE-C2B-LOAD: explicit base root_paks; expansion FPK entries belong only to their selected DLC mounts, not the Assets fallback"
+  ],
+  "root_paks": ["game/Resource/DX9/UITextures.fpk", "game/Resource/DX9/Upgrade1Textures.fpk"]
+}

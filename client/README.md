@@ -1,135 +1,157 @@
-# C3 independent x64 client spike
+# C3b independent C++ / Win32 / D3D11 client
 
-**Status: PARTIAL. M1 is not achieved.** The own process builds offline, renders
-the installed background and bitmap-font diagnostic overlay at 3840Г—2160,
-and executes the unchanged selected XML/Lua. MainMenu stays hidden because
-`UI.GetVersionInfo` and `UI.CheckForCommandLineInvitation` have no behavior or
-default in the supplied contracts. These accesses raise Lua errors; no successful
-provider response is invented. See [stack decision](DECISION-stack.md),
-[C3 evidence](../stand/evidence/c3-m1-spike.json), and [report](../host/REPORT.md).
+**First visible unchanged MainMenu frame achieved; overall M1 remains PARTIAL.**
+The own client displays the original industrial background, Brave New World
+logo, seven menu buttons and version `1.0.3.279` at 3840×2160 / scale 2.
+FrontEnd.lua and MainMenu.lua complete top-level execution. The shown MainMenu
+handler stops at the uncontracted `PreGame.LoadPreGameSettings`; 26 of 45 eager
+contexts still fail. All **202 diagnostics** remain in the capture, including
+hidden screens. This is an implementation result under declared synthetic
+provider inputs, not original-client reference acceptance.
 
-## Build
+C++/D3D11 remains the working spike under decision 35. `client-bevy/` was not
+extended. See [C3b evidence](../stand/evidence/c3b-m1.json),
+[report](../host/REPORT.md), [ordered contract handoff](spec/m1-main-menu-contract.md)
+and [remaining analyst scope](spec/c2b-unresolved.md).
 
-Run commands from the repository root in PowerShell:
+## Build and prepare inputs
+
+Run from the repository root in PowerShell:
 
 ```powershell
 python client/build.py
 client/out/client.exe --self-test
-client/out/client.exe --probe --screenshot client/out/probe.png
+python client/tools/m1_profile.py --inputs client/m1-inputs.json
 ```
 
-Requires the existing LLVM 19 / VC9 / SDK 7.0 toolchain, the installed AMD64
-VC90 CRT, and the system `d3dcompiler_47.dll`. No network/download path exists.
-The build defaults to the sibling `civ5/toolchain` and the existing **our-host**
-`civ5-r10/host/out/x64/r1_lua.{lib,dll}`; the VP Lua51 directory supplies headers.
-Only the Lua DLL is copied into `client/out`; no gamecore is linked or loaded.
-Paths can be changed without editing source:
+Builds offline with the existing LLVM 19 / VC9 / SDK 7.0 toolchain, installed
+AMD64 VC90 CRT, system D3D11 and `d3dcompiler_47.dll`. Defaults use sibling
+`civ5/toolchain`, our own `civ5-r10/host/out/x64/r1_lua.{lib,dll}` and VP Lua51
+headers. No Firaxis binary is opened, linked or loaded. Override existing local
+paths with `--toolchain`, `--lua-dir`, `--lua-include`; no download is needed.
+
+Before **each compiler/linker invocation**, the builder queries free system
+commit using the task's PowerShell CIM expression. Below 6144 MB it records a
+60-second wait and retries without killing processes. The renderer applies the
+same gate before each runtime shader compile. Logs are in
+`client/out/memory-gates.jsonl`; this run recorded 180 checks, minimum
+13084.14 MB, **zero waits**. `build.json` records commands, exits and hashes.
+
+[Input declarations](m1-inputs.json) identify eligible descriptors/order,
+Expansion1/2 skin chain, base FPKs, override flags, active mod records, map
+roots, graphics modes/capability and absent-session network state. They are
+explicit implementation assumptions, not owner-session measurements. The
+profile builder derives DATA identities through our loaders and writes
+`client/out/c3b-profile.json`. Use `--install` / `--mods` on the profile builder
+for different input roots, and pass those same roots to the client.
+
+The current profile registers 23 eligible descriptors and six UI/import mounts;
+Assets contains 2156 indexed entries. Expansion FPKs belong to their DLC mounts.
+UI lookup uses normalized basenames, including packed entry names, and reverse
+priority traversal. Includes preserve reverse mount traversal and each supplied
+index order without cross-mount deduplication. Mod imports require matching
+Activated and ImportIntoVFS state; cached last-game Enabled flags do not mount
+mods. Source winners and within-mount order remain MEASURE-C2B-LOAD.
+
+The builder copies the mod database and three named user stores beneath
+`client/out/data` / `client/out/userdata`. Existing copies are retained and their
+hashes recorded. `Modding.OpenUserData` writes only to a guarded path under
+`client/out`; it never opens My Games for writing. This M1 run created/wrote no
+store values; original and copied database hashes remained unchanged.
+
+## Capture M1
 
 ```powershell
-python client/build.py --toolchain C:/path/to/toolchain --lua-dir C:/path/to/our-host/x64 --lua-include C:/path/to/Lua51/include
+client/out/client.exe --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3b-profile.json --m1 --screenshot client/out/m1.png --dump-tree client/out/m1-tree.json --dump-providers client/out/m1-providers.json
+python client/tools/m1_report.py
 ```
 
-`client/out/build.json` records commands, exits, elapsed time, source hashes and
-executable/Lua hashes. Build products, logs, screenshots and game-derived output
-remain ignored under `client/out`. The toolchain/Lua artifacts must remain
-available locally; this task did not vendor or download them.
+Screenshot mode provides no hover/click stimulus, saves the exact backbuffer and
+exits. Exit **2** means output with explicit unresolved behavior; exit 1 is fatal.
+Exit 0 would still mean rendered, not reference-verified. Without `--screenshot`,
+the own window runs until closed. This command never launches the game/engine.
 
-## Run M1
-
-```powershell
-client/out/client.exe --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --m1 --screenshot client/out/m1.png --dump-tree client/out/m1-tree.json
-```
-
-The captured physical client is 3840Г—2160, logical 1920Г—1080, scale 2. Screenshot
-mode supplies no hover/click stimulus and exits after capturing the backbuffer.
-**Current exit code: 2**, meaning an output was produced with explicit missing
-behavior. Exit 1 is a fatal failure. Exit 0 would still mean вЂњrendered, not
-reference-verified.вЂќ Without `--screenshot`, the own window runs until closed.
-Only this window receives our input routing. The game is never started.
-
-Output:
-
-- `m1.png`: actual backbuffer, currently the industrial background plus a red
-  diagnostic band. There are **no menu buttons or Civ5 logo visible**.
-- `m1-tree.json`: XML control IDs, logical/physical rects, visibility, active
-  popup state, initialization/Lua-failure flags, requested textures, text, fonts and selected context sources.
-- `m1-missing.json`: every observed unsupported behavior with context and reason.
-- `m1-calls.json`, `m1-lua.json`: API calls and attempted/completed paired/include
-  chunks. All 45 eager context instances are attempted; failures are retained.
+- `m1.png`: actual first frame with background, logo, central frame, seven
+  buttons and version. No debug band replaces or obscures the menu.
+- `m1-tree.json`: logical/physical rects, visibility, ownership, chrome,
+  initialization, top-level Lua failure flags and selected context sources.
+- `m1-providers.json` / `m1-calls.json`: every observed call with arguments,
+  result/arity or diagnostic; member-lookup failures and show/hide callbacks.
+- `m1-provider-state.json` / `m1-provider-effects.json`: declared/current state,
+  activation request, cursor state and event/store/backend effects.
+- `m1-missing.json`: all 202 diagnostics; failed eager contexts remain included.
+- `m1-lua.json`: all 115 paired/include attempts with source hashes and completion.
+- `m1-mounts.json`: ordered eligible mounts, root index, assumptions, complete
+  IncludeFileList, selected companions/hashes and all source reads, including
+  same-source font/texture index DDS companions.
 - `m1-assets.json`, `m1-include-list.json`, `m1-unresolved-includes.json`:
-  selected paths/hashes and the explicit candidate include snapshot.
-- `m1-profile.json`: measured client pixels, device, shader compiler and clock.
+  read identities, actual enumeration and unresolved include candidates.
+- `m1-profile.json`: measured client pixels/device, shader compiler and clock.
+- `m1-comparison.json`: reproducible individual comparison of all 27 C3 labels,
+  new labels, failed eager contexts, visible controls and artifact hashes.
 
-The VFS uses C2's **conditional** M1 sources and visible texture identities,
-with basename normalization. Identical-content aliases are interchangeable for
-this snapshot; unresolved differing candidates fail. It does not use C1 rank
-as native precedence. Source bytes matching the M1 manifest are hash-checked.
-Native mounts/skin order and include enumeration remain MEASURE-LOAD. MODS is
-an input root, not an automatically activated FrontEnd overlay. The read-only
-English localization DB is found at `MODS/../cache/Localization-Merged.db` and
-read through our SQLite loader using the system `winsqlite3.dll`.
-
-## Test
+## Verification
 
 ```powershell
 python client/tools/run_vectors.py
-client/out/client.exe --loader-tests --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" > client/out/loader-results.json
+client/out/client.exe --loader-tests --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3b-profile.json > client/out/loader-results.json
 python -m unittest discover -s client/tools -p 'test_*.py'
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
 ```
 
-The runner evaluates **all 190 vectors**, prints PASS/FAIL for each and exits
-nonzero on any failure/missing result. Expected values stay in Python: the
-executable receives only IDs, family and stimuli. Native UI/Lua methods execute
-the fixtures; include-order fixtures use in-memory instrumentation chunks,
-not patched game scripts. Results are in `client/out/vectors/summary.json`.
-`--family C2-TEXT` selects a diagnostic subset; it is not a full-suite result.
+**291 PASS / 0 FAIL in all 21 families**, including
+`C2-TIME.promotions-expired` after unchanged MainMenu.lua completes. Expected
+values remain exclusively in Python; the executable receives only family,
+IDs and input stimuli. Missing results and failures are never skipped.
+`--family` is a diagnostic subset and overwrites the summary; use a full run for
+acceptance of this bounded corpus. Results are in `client/out/vectors/summary.json`.
 
-Current behavior result: **189 PASS / 1 FAIL**. The failure is
-`C2-TIME.promotions-expired`: the unchanged MainMenu's promotion function is
-not reached after its provider failure. It is not silently skipped. The C2
-schema validator is a separate check and does not test UI behavior.
+The ENV fallback vector explicitly asks for supplied core providers. Its small,
+nonempty isolated fixture is declared in the Python stimulus and runs the real
+EUI include files; it is never installed into M1. Instance vectors run the real
+InstanceManager pooling code with original template DATA. Initialization and
+programmatic check/slider/text changes do not invoke input/persistence handlers.
 
-Native C1 checks: **147 FPK packages, 441 entry digests, 117 DDS headers,
-12 ggxml records and 11 reconstructed tile-page digests PASS**. DDS pixel
-decoding runs for 104/117 samples; 13 report UNSUPPORTED (numeric float/FIC or
-unresolved masks). Header PASS does not make these displayable. Supported
-base-level formats are A8, BGRA8, L8/L16, DXT1/3/5 and the derived D3DFMT_36
-interpretation. Synthetic tests also check DXT blocks, truncated data, JSON/XML
-rejection, duplicate XML attributes, font fallback, hashes and geometry.
-The C1 tile digest explicitly uses C1's zero-transparent measurement convention;
-runtime rendering uses C2's ordinary tile-zero sampling.
+Native loader checks: **728 PASS** (147 packages, 441 entry digests, 117 DDS
+headers, 12 ggxml, 11 reconstructed tile digests). Pixel decode is independently
+**104 PASS / 13 UNSUPPORTED**; header PASS does not imply display support.
+C1 tile digests retain C1's zero-transparent convention; rendering uses C2's
+ordinary tile-zero sampling. **38 Python tests PASS**; schema checks cover
+21 families/291 vectors and 26 rejection cases but are not behavior tests.
 
-## Implemented boundary and limits
+Additional own-provider probes returned 10 actual installed listings and 29
+map records, idle download table and zero install results. Nonempty CanEnableMod
+and an unsupplied valid-map preview report UNKNOWN. A malformed disposable
+store returns zero results plus its SQL diagnostic. These probes do not claim
+that blocked eager M1 callers ran or establish original failure semantics.
 
-The core implements the bounded contracts for Context/Grid/Box/Image/Label/
-Button/GridButton/TextButton/Stack/Container, basic ScrollPanel anchoring,
-static final AlphaAnim/SlideAnim, context loading, palettes/styles, text metrics,
-nine-slice drawing, lifecycle, mouse clicks, popup queue and update forwarding.
-Lua contexts share one Lua 5.1 runtime with separate threads/environments and
-Controls; library proxies reject writes. SystemUpdateUI has queued/immediate
-dispatch and retained subscriptions. Unknown external APIs raise errors.
-Game/Players/Map expose an explicitly absent-gamecore marker and reject access;
-none was reached before the current earlier blockers, so M3 call coverage is
-**NOT RUN**, not вЂњno gamecore APIs needed.вЂќ
+## Remaining boundary
 
-The task's requested Instance factory cannot be completed from these contracts:
-`ui-unknowns.md` still lists C2-INSTANCE's lookup, output-table and ownership
-semantics as unresolved. CheckBox, Slider, PullDown/EditBox, scrolling internals,
-EUI MapModData identity, content/Steam/mod/pre-game providers and inline text
-markup likewise remain unsupported. Their hidden initialization is attempted
-and errors are logged; hiding a screen does not count as implementing it.
-Word-boundary wrapping beyond the specified unbroken-word cases fails explicitly.
-LuaEvents/GameEvents producer semantics are not silently equated to system events.
+All 45 eager contexts are attempted: 19 paired completions / 26 failures;
+70 include attempts: 13 complete / 57 failed. Totals are 32 completed / 83 failed
+chunks, versus C3's 30 / 65. Includes now reach the real EUI core 20 times and
+stop at `Map.GetPlot`; the deeper errors explain the increased cascade counts.
+Diagnostics fell from 575 to 202. The full 27-label table is in the evidence.
 
-Straight-alpha blending, glyph-layer composition, raster edges and sampling
-are rendering candidates pending the C2 pixel gates. Our QPC seconds are the
-client driver's explicit delta; original cadence/units are unverified. Animated
-hover phases, IME, keyboard focus/capture, reentrant teardown and general VFS
-mount changes are outside this spike. No reference screenshot/comparison,
-game launch, engine run, installation, download, push or merge was performed.
+Next analyst contracts concern OptionsManager cached values, PreGame settings
+and civilization slots, Game/Map exposure with DB/GameInfo/GameDefines data,
+LuaEvents mod-browser producer semantics, and the missing VPUI description key.
+DB/GameInfo data calls are not yet reached in M1. The MainMenu shown callback
+fails before posting RestoreUI; later navigation is NOT RUN. No empty database
+or removed Game table bypasses these branches.
 
-Self-review only, using Ponytail; no independent acceptance. Further M1 work
-needs analyst/owner-supplied public provider and Instance/bridge contracts,
-followed by the separately authorized Astra reference capture.
+Plain-space wrapping is implemented. Twenty-two missing localization arguments,
+one non-ASCII wrap and one XML inline-markup case remain, along with
+ContentSwitch's inline SetText markup and eight obscure EditBox cases.
+Interactive typing/IME, check/slider/dropdown payloads, ScrollAnim pixels,
+degenerate scroll geometry, cold DLC reload order, live online state and
+cross-context MapModData identity remain the documented UNKNOWN measurements.
+
+Straight-alpha blending, glyph composition, raster edges/sampling and QPC
+seconds are own-client candidates pending the reference gates. No Astra session,
+reference screenshot/pixel comparison, interactive acceptance, game/engine run,
+installation, download, push or merge was performed. IMPLEMENTER role boundary
+14a was respected: no private analyst artifacts, `.env`, Firaxis EXE/DLL or
+protected input changes. Final review was a combined implementer/Ponytail
+self-review, not independent acceptance.

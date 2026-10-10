@@ -8,14 +8,47 @@ int main(int argc, char **argv) {
             require(k.substr(0, 2) == "--", "expected option");
             args[k] = (i + 1 < argc && std::string(argv[i + 1]).substr(0, 2) != "--") ? argv[++i] : "1";
         }
+        J profile = args.count("--profile") ? jsonFile(args["--profile"]) : J();
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            Vfs v("", "", "client/spec");
+            UI ui(v, 3840, 2160, 2, false);
+            Node *a = ui.create(parseXml("<Context ID='A'/>"));
+            Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
+                "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
+            Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
+            LuaHost lua(ui);
+            require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
+                    "MapModData missing field is nil");
+            require(lua.evaluate(b, "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
+                    "context isolation and exposure boundary");
+            require(lua.evaluate(a, "MapModData.UI_bc1={}; return MapModData.UI_bc1~=nil").boolean(),
+                    "MapModData mutable Lua state");
+            require(lua.evaluate(a, "Controls.Probe:SetHide(true); return Controls.Probe:IsHidden() and not ContextPtr:IsHidden()").boolean()
+                    && label->hidden && !a->hidden, "bound control dispatch preserves receiving control");
+            require(lua.evaluate(b, "local calls=0; Controls.Check:RegisterCheckHandler(function() calls=calls+1 end); "
+                "Controls.Slider:RegisterSliderCallback(function() calls=calls+1 end); Controls.Check:SetCheck(0); Controls.Slider:SetValue(2); "
+                "return calls==0 and Controls.Check:IsChecked() and Controls.Slider:GetValue()==1").boolean(), "silent programmatic composite setters");
+            require(lua.evaluate(b, "local out={sentinel=17}; local root=ContextPtr:BuildInstanceForControl('Row',out,Controls.Rows); "
+                "local ok=type(root)=='table' and out.sentinel==17 and Controls.RowRoot==nil and out.RowRoot:GetSizeY()==20; "
+                "Controls.Rows:DestroyAllChildren(); return ok and not pcall(function() out.RowRoot:SetHide(false) end)").boolean(),
+                "instance output ownership and stale handle rejection");
+            require(lua.evaluate(a, "return UI.GetVersionInfo()=='1.0.3.279 (403694)' and select('#',Network.IsConnectedToSteam())==0").boolean(),
+                    "version and absent-interface arity");
+            require(lua.evaluate(a, "return UIManager:SetUICursor(1)==0 and UIManager:SetUICursor(0)==1 and UI:CheckForCommandLineInvitation()==false").boolean(),
+                    "cursor round trip and invitation guard");
+            require(lua.evaluate(a, "return not pcall(Steam.SetOverlayNotificationPosition,'invalid')").boolean(),
+                    "absent Steam still validates options");
+            requireOutputPath("client/out/userdata/test.db");
+            bool rejected = false;
+            try { requireOutputPath("../unsafe.db"); } catch (...) { rejected = true; }
+            require(rejected, "user-data write boundary");
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
         }
         if (args.count("--vectors") || args.count("--loader-tests")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             J output = args.count("--vectors") ? runVectors(v, jsonFile(args["--vectors"]))
                                                : loaderTests(v, "client/spec");
             puts(output.dump().c_str());
@@ -27,7 +60,8 @@ int main(int argc, char **argv) {
         }
         if (args.count("--m1")) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
+            require(profile.type == J::Object, "M1 requires explicit --profile (client/tools/m1_profile.py)");
             UI ui(v);
             ui.loadContext("FrontEnd", NULL);
             LuaHost lua(ui);
@@ -71,26 +105,7 @@ int main(int argc, char **argv) {
                 previous = now;
                 render.begin();
                 ui.draw(render, ui.root, Rect(0, 0, 1920, 1080));
-                if (!ui.missing.a.empty()) {
-                    Rect clip(0, 0, 1920, 1080);
-                    render.box(Rect(0, 0, 1920, 96), Color(.16, 0, 0, .94), clip);
-                    Node warning("Label");
-                    warning.font = "TwCenMT22";
-                    warning.fontStyle = "Shadow";
-                    warning.assigned = true;
-                    warning.palette[0] = Color(1, 1, 1, 1);
-                    warning.palette[1] = Color(0, 0, 0, 1);
-                    warning.text =
-                        "C3 M1 PARTIAL - unchanged Lua stopped at unsupported "
-                        "contracts[NEWLINE]UI.GetVersionInfo / UI.CheckForCommandLineInvitation: no contract "
-                        "default[NEWLINE]See m1-missing.json. This is not a 1:1 acceptance screenshot.";
-                    try {
-                        ui.calculate(&warning);
-                        ui.drawText(render, &warning, Vec(20, 12), clip, 1);
-                    } catch (const std::exception &e) {
-                        ui.issue("debug-overlay", e.what());
-                    }
-                }
+                // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
                 if (capture)
                     render.screenshot(args["--screenshot"]);
                 render.present();
@@ -104,8 +119,12 @@ int main(int argc, char **argv) {
             ui.destroy(ui.root);
             writeText("client/out/m1-missing.json", ui.missing.dump() + "\n");
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
+            writeText(args.count("--dump-providers") ? args["--dump-providers"] : "client/out/m1-providers.json", lua.calls.dump() + "\n");
+            writeText("client/out/m1-provider-state.json", lua.providerState.dump() + "\n");
+            writeText("client/out/m1-provider-effects.json", lua.effects.dump() + "\n");
             writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
             writeText("client/out/m1-assets.json", v.reads.dump() + "\n");
+            writeText("client/out/m1-mounts.json", v.mountReport().dump() + "\n");
             writeText("client/out/m1-profile.json", render.probe.dump() + "\n");
             J includes = J::array();
             for (size_t i = 0; i < v.includeList.size(); ++i)
@@ -118,7 +137,7 @@ int main(int argc, char **argv) {
             return ui.missing.a.empty() ? 0 : 2;
         }
         if (args.count("--inspect-data")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             Xml x = v.xml(args["--inspect-data"]);
             J result = J::object();
             result["tag"] = x.tag;
@@ -136,7 +155,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (args.count("--xml-tree") || args.count("--lua-init")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             UI ui(v);
             ui.loadContext("FrontEnd", NULL);
             ui.layout(ui.root);
@@ -150,6 +169,7 @@ int main(int argc, char **argv) {
             writeText("client/out/xml-tree.json", ui.dump(ui.root).dump() + "\n");
             writeText("client/out/xml-missing.json", ui.missing.dump() + "\n");
             writeText("client/out/xml-assets.json", v.reads.dump() + "\n");
+            writeText("client/out/m1-mounts.json", v.mountReport().dump() + "\n");
             printf("XML tree built; %u issues\n", (unsigned)ui.missing.a.size());
             return 0;
         }

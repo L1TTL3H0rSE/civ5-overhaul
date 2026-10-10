@@ -48,8 +48,6 @@ Vec mousePoint(Vec p, double s) {
     return Vec(floor((short)p.x * reciprocal / 65536), floor((short)p.y * reciprocal / 65536));
 }
 TextRun measure(const Font &f, const std::string &text, double wrap, double truncate, double leading) {
-    require(!(wrap > 0 && truncate <= 0 && text.find(' ') != std::string::npos),
-            "UNKNOWN word-boundary wrapping beyond C2's unbroken-word contract");
     TextRun run;
     run.baseline = f.baseline();
     std::vector<unsigned> chars;
@@ -89,18 +87,34 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
         }
     }
     double x = 0, y = 0, max = 0;
+    bool suppressSpaces = false;
     for (size_t i = 0; i < chars.size(); ++i) {
         if (chars[i] == '\n') {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
+            suppressSpaces = false;
             continue;
+        }
+        if (wrap > 0) require(chars[i] < 128, "UNKNOWN non-ASCII word wrapping");
+        if (suppressSpaces && chars[i] == ' ') continue;
+        if (chars[i] != ' ') suppressSpaces = false;
+        if (wrap > 0 && chars[i] != ' ' && (i == 0 || chars[i - 1] == ' ')) {
+            double word = 0;
+            for (size_t j = i; j < chars.size() && chars[j] != ' ' && chars[j] != '\n'; ++j)
+                word += f.glyph(chars[j]).advance();
+            if (word < wrap && x + word >= wrap) {
+                max = std::max(max, x); x = 0; y += f.lineStep() + leading;
+            }
         }
         const Glyph &g = f.glyph(chars[i]);
         if (wrap > 0 && x > 0 && x + g.advance() > wrap) {
             max = std::max(max, x);
             x = 0;
             y += f.lineStep() + leading;
+            suppressSpaces = true;
+            if (chars[i] == ' ') continue;
+            suppressSpaces = false;
         }
         TextGlyph placed;
         placed.glyph = &g;
@@ -167,12 +181,15 @@ std::map<std::string, ImageRegions> nineRegions(const Xml &data, Vec size, Vec s
     return result;
 }
 Node::Node(const std::string &tag)
-    : type(tag), parent(NULL), owner(NULL), hidden(false), disabled(false), hoverOnly(false), hover(false),
+    : type(tag), parent(NULL), owner(NULL), caption(NULL), checkImage(NULL), shuttle(NULL), displayButton(NULL),
+      popup(NULL), scroll(NULL), entryStack(NULL), up(NULL), down(NULL), bar(NULL), selectionOwner(NULL),
+      hidden(false), disabled(false), hoverOnly(false), hover(false),
       armed(false), defer(false), initialized(false), luaFailed(false), alive(true), popupActive(false),
       noClip(false), needsMouse(false), consume(false), consumeButton(false), consumeOver(false),
       consumeWheel(false), noStateChange(false), assigned(false), outsideX(false), outsideY(false),
       anchorX('L'), anchorY('T'), alpha(1), padding(0), wrap(-1), truncate(-1), leading(0), void1(0),
-      void2(0) {
+      void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
+      spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -181,6 +198,7 @@ Node::Node(const std::string &tag)
 Node::~Node() {
     for (size_t i = 0; i < children.size(); ++i)
         delete children[i];
+    for (size_t i = 0; i < chrome.size(); ++i) delete chrome[i];
 }
 bool Node::visible() const {
     return alive && !hidden && (!hoverOnly || (parent && parent->hover)) &&
@@ -190,27 +208,30 @@ double Node::opacity() const {
     return alpha * (parent ? parent->opacity() : 1);
 }
 bool Node::flow() const {
-    return !hidden && size.x != 0 && size.y != 0 && !outsideX && !outsideY;
+    return alive && !hidden && size.x != 0 && size.y != 0 && !outsideX && !outsideY;
 }
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
-    : vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
+    : instanceConstruction(false), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
     if (resources) {
-        const char *cs[] = {"game/Assets/UI/ColorAtlas.xml",
-                            "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml"};
-        for (int i = 0; i < 2; ++i)
-            colorAtlas(vfs.xml(cs[i]));
-        const char *ss[] = {"game/Assets/UI/Styles.xml", "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml",
-                            "game/Assets/DLC/Expansion2/UI/Styles_Expansion2.xml"};
-        for (int i = 0; i < 3; ++i) {
-            Xml x = vfs.xml(ss[i]);
-            for (size_t n = 0; n < x.children.size(); ++n)
-                styles[x.children[n].tag] = x.children[n];
+        const J &resourceProfile = vfs.profile;
+        if (resourceProfile.type != J::Null) {
+            const J &cs = resourceProfile["colors"], &ss = resourceProfile["styles"];
+            for (size_t i = 0; i < cs.a.size(); ++i) colorAtlas(vfs.xml(cs[i].str()));
+            for (size_t i = 0; i < ss.a.size(); ++i) {
+                Xml x = vfs.xml(ss[i].str());
+                for (size_t n = 0; n < x.children.size(); ++n) styles[x.children[n].tag] = x.children[n];
+            }
+        } else {
+            colorAtlas(vfs.xml("game/Assets/UI/ColorAtlas.xml"));
+            Xml x = vfs.xml("game/Assets/UI/Styles.xml");
+            for (size_t n = 0; n < x.children.size(); ++n) styles[x.children[n].tag] = x.children[n];
         }
         locale.load(vfs);
     }
 }
 UI::~UI() {
     delete root;
+    for (size_t i = 0; i < retired.size(); ++i) delete retired[i];
 }
 void UI::issue(const std::string &api, const std::string &reason, Node *n) {
     J e = J::object();
@@ -378,7 +399,16 @@ void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
             append(n, x.children, true);
             continue;
         }
-        if (x.tag == "GridData" || x.tag == "StyleSheet" || x.tag == "Instance")
+        if (x.tag == "Instance" || x.tag == "InstanceData") {
+            Node *registry = x.tag == "InstanceData" ? n : n->isContext() ? n : n->owner;
+            if (registry && !x.get("Name").empty() && x.children.size() == 1)
+                registry->templates[x.get("Name")] = x.children[0];
+            else issue("Instance.template", "UNKNOWN missing name or multiple template roots", n);
+            continue;
+        }
+        if (x.tag == "GridData" || x.tag == "StyleSheet" || x.tag == "ButtonData" ||
+            x.tag == "StackData" || x.tag == "ScrollPanelData" || x.tag == "Shuttle" ||
+            x.tag == "ScrollBar" || x.tag == "UpButton" || x.tag == "DownButton")
             continue;
         Node *c = NULL;
         if (x.tag == "LuaContext") {
@@ -417,19 +447,22 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     } catch (const std::exception &e) {
         issue("XML.attributes", e.what(), n);
     }
-    if (owner && !n->id.empty())
+    if (owner && !n->id.empty() && !instanceConstruction)
         owner->controls[n->id] = n;
     static const char *known[] = {"Context",   "LuaContext",  "Grid",       "Box",        "Image",
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
-                                  "Container", "ScrollPanel", "AlphaAnim",  "SlideAnim"};
+                                  "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
+                                  "CheckBox", "EditBox", "Slider", "PullDown"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
             supported = true;
     if (!supported)
         issue(n->type, "P1 control semantics absent; structural handle only", n);
-    if (!n->defer)
+    if (!n->defer) {
+        composite(n);
         append(n, n->xml.children, false);
+    }
     try {
         calculate(n);
     } catch (const std::exception &e) {
@@ -455,7 +488,7 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
         return n;
     }
     require(record != NULL, "context not in conditional manifest " + instance);
-    std::string source = (*record)["xml"].str();
+    std::string source = vfs.resolve((*record)["xml"].str());
     require(!source.empty(), "context has ambiguous/missing XML " + instance);
     Xml x = vfs.xml(source);
     if (declaration) {
@@ -467,7 +500,7 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
     n->type = "Context";
     const J &lua = (*record)["paired_lua_candidates"];
     if (lua.a.size() == 1)
-        n->luaSource = lua[0].str();
+        n->luaSource = vfs.resolve(lua[0].str());
     else if (!lua.a.empty()) {
         try {
             n->luaSource = vfs.resolve(basename(lua[0].str()));
@@ -496,10 +529,21 @@ void UI::calculate(Node *n) {
         }
         n->size = vertical ? Vec(cross, along) : Vec(along, cross);
     }
+    if (n->type == "Slider" && n->shuttle) setValue(n, n->value);
+    if (n->type == "ScrollPanel") calculateScroll(n);
+    if (n->type == "EditBox" && n->caption) {
+        setText(n->caption, n->text);
+        if (n->text.empty()) { n->xml.attr["CursorPosition"] = "0"; n->xml.attr["SelectionPosition"] = "0"; }
+    }
+    if (n->type == "CheckBox" && n->caption && n->assigned) setText(n->caption, n->text);
 }
 void UI::layout(Node *n) {
     Vec parentSize = n->parent ? n->parent->size : screen;
     Vec at(n->parent ? n->parent->rect.x : 0, n->parent ? n->parent->rect.y : 0);
+    if (n->parent && n->parent->type == "ScrollPanel" &&
+        std::find(n->parent->children.begin(), n->parent->children.end(), n) != n->parent->children.end()) {
+        at.x += n->parent->translation.x; at.y += n->parent->translation.y;
+    }
     n->rect = Rect(at.x + anchor(parentSize.x, n->size.x, n->offset.x, n->anchorX, n->outsideX),
                    at.y + anchor(parentSize.y, n->size.y, n->offset.y, n->anchorY, n->outsideY), n->size.x,
                    n->size.y);
@@ -521,6 +565,7 @@ void UI::layout(Node *n) {
             cursor += reverse ? -n->padding : extent + n->padding;
         }
     }
+    for (size_t i = 0; i < n->chrome.size(); ++i) layout(n->chrome[i]);
 }
 void UI::setText(Node *n, const std::string &text, bool localized) {
     n->text = localized ? locale.lookup(text, J::array()) : text;
@@ -533,6 +578,7 @@ void UI::initialize(Node *n) {
         return;
     for (size_t i = 0; i < n->children.size(); ++i)
         initialize(n->children[i]);
+    for (size_t i = 0; i < n->chrome.size(); ++i) initialize(n->chrome[i]);
     n->initialized = true;
     if (n->isContext() && hooks) {
         hooks->initialize(n);
@@ -556,6 +602,7 @@ void UI::destroy(Node *n) {
         hooks->invoke(n, n->handlers["shutdown"], J::array());
     for (size_t i = 0; i < n->children.size(); ++i)
         destroy(n->children[i]);
+    for (size_t i = 0; i < n->chrome.size(); ++i) destroy(n->chrome[i]);
     if (hooks)
         hooks->cleanup(n);
     n->alive = false;
@@ -572,7 +619,7 @@ void UI::setHide(Node *n, bool hide) {
         append(n, x.children, false);
         const J &lua = (*record)["paired_lua_candidates"];
         if (lua.a.size() == 1)
-            n->luaSource = lua[0].str();
+            n->luaSource = vfs.resolve(lua[0].str());
         initialize(n);
     } else if (n->initialized && hooks && n->handlers.count("show")) {
         J a = J::array();
@@ -756,13 +803,14 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
     Color c = n->color;
     c.a *= opacity;
     try {
+        if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
         if (n->type == "Box" && !flag(n->xml.get("HideBox")))
             r.box(n->rect, c, clip);
         std::string texture =
             n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
         if (!texture.empty()) {
             Texture &t = vfs.texture(texture);
-            if (n->type == "Grid" || n->type == "GridButton") {
+            if (n->type == "Grid" || n->type == "GridButton" || n->type == "Slider") {
                 std::map<std::string, ImageRegions> pieces = nineRegions(n->grid, n->size, screen,
                                                                          n->noStateChange ? 0
                                                                          : n->disabled    ? 3
@@ -804,6 +852,7 @@ void UI::draw(Renderer &r, Node *n, const Rect &clip, double opacity, bool popup
         if (!queued)
             draw(r, cnode, next, opacity, popupPass);
     }
+    for (size_t i = 0; i < n->chrome.size(); ++i) draw(r, n->chrome[i], clip, opacity, popupPass);
     if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
         draw(r, popups[0].first, Rect(0, 0, screen.x, screen.y), 1, true);
 }
@@ -831,10 +880,18 @@ J UI::dump(Node *n) const {
     r["children"] = J::array();
     for (size_t i = 0; i < n->children.size(); ++i)
         r["children"].add(dump(n->children[i]));
+    r["chrome"] = J::array();
+    for (size_t i = 0; i < n->chrome.size(); ++i) r["chrome"].add(dump(n->chrome[i]));
+    r["disabled"] = n->disabled;
+    r["checked"] = n->checked;
+    r["value"] = n->value;
+    r["internal_size"] = n->internal.json();
+    r["content_translation"] = n->translation.json();
     return r;
 }
 J constants() {
     J c = J::object();
+    c["ContentType"] = parseJson("{\"COMMON\":0,\"GAMEPLAY\":1,\"UISKIN\":2}");
     const char *mouse[] = {"eLClick", "eLDblClick",  "eRClick",   "eMClick",
                            "eWheel",  "eMouseEnter", "eMouseExit"};
     for (int i = 0; i < 7; ++i)
