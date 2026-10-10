@@ -1,5 +1,13 @@
 #include "lua_host.h"
 namespace c3 {
+static void callsite(lua_State *L, J &record) {
+    lua_Debug where;
+    for (int level = 1; lua_getstack(L, level, &where); ++level)
+        if (lua_getinfo(L, "Sl", &where) && where.currentline > 0) {
+            record["source"] = where.source ? where.source : ""; record["line"] = where.currentline;
+            return;
+        }
+}
 Node *luaControl(lua_State *L, int i) {
     if (!lua_istable(L, i) || !lua_getmetatable(L, i)) return NULL;
     lua_getfield(L, -1, "__node");
@@ -207,11 +215,13 @@ int LuaHost::providerIndex(lua_State *L) {
         return luaL_error(L, "absent provider indexed by non-string");
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
+                 name == "TTManager.RegisterBasicControls" || name == "TTManager.GetTypeControlTable" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name);
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
+        callsite(L, record);
         h->calls.add(record);
         h->ui.issue(name,
                     table == "Game" || table == "Players" || table == "Map"
@@ -219,6 +229,12 @@ int LuaHost::providerIndex(lua_State *L) {
                         : "UNKNOWN provider member: contract has no default",
                     n);
         return luaL_error(L, "UNKNOWN provider member %s", name.c_str());
+    }
+    if (name == "UI.GetHeadSelectedCity" || name == "UI.GetNumCurrentDeals" || name == "UI.LoadCurrentDeal") {
+        J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
+        record["stage"] = "member capture"; record["value_type"] = "function"; record["sequence"] = h->sequence++;
+        callsite(L, record);
+        h->calls.add(record);
     }
     h->closure(L, n, name);
     return 1;
@@ -242,20 +258,6 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_pushvalue(L, -1);
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
-}
-int LuaHost::globalIndex(lua_State *L) {
-    LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
-    Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
-    const char *key = lua_tostring(L, 2);
-    if (key && (std::string(key) == "InStrategicView" || std::string(key) == "Path")) {
-        h->ui.issue(key, std::string(key) == "InStrategicView"
-            ? "UNKNOWN cold-menu global exposure; absent in declared fixture, EUI selects non-Civ5 Color representation"
-            : "UNKNOWN Path namespace/helper contract; absent in declared fixture", n);
-        J record = J::object(); record["context"] = n->instance; record["global"] = key;
-        record["value_type"] = "nil"; record["sequence"] = h->sequence++;
-        h->effects["unknown_global_reads"].add(record);
-    }
-    lua_pushnil(L); return 1;
 }
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
@@ -292,7 +294,7 @@ void LuaHost::environment(Node *n) {
         lua_setfield(L, -2, i->first.c_str());
     }
     const char *providers[] = {"UIManager",     "UI",
-                               "Locale",        "PreGame",
+                               "Locale",        "PreGame", "Path", "TTManager",
                                "Modding",       "ContentManager",
                                "Network",       "Matchmaking",
                                "Steam",         "OptionsManager",
@@ -343,10 +345,10 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "RefreshIncludeFileList");
     closure(L, n, "print");
     lua_setfield(L, -2, "print");
-    if (providerState["cold_frontend"].boolean()) {
-        lua_newtable(L); closure(L, n, "global.lookup", globalIndex);
-        lua_setfield(L, -2, "__index"); lua_setmetatable(L, -2);
-    }
+    closure(L, n, "InStrategicView");
+    lua_setfield(L, -2, "InStrategicView");
+    const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
+    for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -396,6 +398,8 @@ void LuaHost::initialize(Node *n) {
         r["path"] = n->luaSource;
         r["sha256"] = hash(bytes);
         r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
+        r["support_context"] = n == ui.tooltipContext;
+        r["environment_ref"] = contexts[n].environment;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
         n->luaFailed = !completed;
         r["completed"] = completed;
@@ -514,6 +518,7 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
             row["failure"] = ok ? J() : lastFailure;
             row["failure_stage"] = ok ? J() : lastFailure["stage"];
             row["generation"] = 0;
+            row["environment_ref"] = contexts[n].environment;
             executed.add(row);
             require(ok, "include execution failed " + path);
         }
@@ -599,6 +604,7 @@ int LuaHost::call(lua_State *L) {
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
+        callsite(L, h->calls[traceIndex]);
         h->ui.issue(name, e.what(), n);
         lua_pushstring(L, e.what());
     }
@@ -610,6 +616,14 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int environmental = environmentCall(L, name);
+    if (environmental >= 0) return environmental;
+    int localized = localeCall(L, name);
+    if (localized >= 0) return localized;
+    int audio = audioCall(L, name);
+    if (audio >= 0) return audio;
+    int tooltip = tooltipCall(L, n, name);
+    if (tooltip >= 0) return tooltip;
     int dbResult = database(L, n, name);
     if (dbResult >= 0) return dbResult;
     int pregameResult = preGame(L, n, name);
@@ -632,11 +646,17 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
         int at = luaControl(L, 1) ? 2 : 1;
-        if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildEntry") {
+        if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex" || method == "BuildEntry") {
             require(lua_istable(L, at + 1), "UNKNOWN malformed instance output table");
             Node *parent = NULL;
-            if (method == "BuildInstanceForControl" && !lua_isnil(L, at + 2)) parent = argumentControl(L, at + 2);
-            Node *root = ui.buildInstance(n, luaL_checkstring(L, at), parent);
+            if ((method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex") && !lua_isnil(L, at + 2)) parent = argumentControl(L, at + 2);
+            int index = -1;
+            if (method == "BuildInstanceForControlAtIndex") {
+                double value = luaL_checknumber(L, at + 3);
+                require(parent && value >= 0 && value == floor(value) && value <= parent->children.size(),
+                        "UNKNOWN invalid indexed-instance arguments; no clamp applied"); index = (int)value;
+            }
+            Node *root = ui.buildInstance(n, luaL_checkstring(L, at), parent, index);
             fillInstance(L, at + 1, root);
             lua_rawgeti(L, LUA_REGISTRYINDEX, instanceTableRoots);
             lua_pushvalue(L, at + 1); control(L, root); lua_rawset(L, -3); lua_pop(L, 1);
@@ -831,17 +851,6 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 lua_pushvalue(L, at);
                 n->handlers[slot] = luaL_ref(L, LUA_REGISTRYINDEX);
             }
-            return 0;
-        }
-        if (method == "SetToolTipString" || method == "SetToolTipType" || method == "LocalizeAndSetToolTip") {
-            require(!providerState["cold_frontend"].boolean() || method == "LocalizeAndSetToolTip",
-                    "UNKNOWN C2-TOOLTIP setter contract; passive string storage alone is not provider completion");
-            std::string text = luaL_checkstring(L, at);
-            if (method == "LocalizeAndSetToolTip") {
-                J args = J::array(); for (int i = at + 1; i <= lua_gettop(L); ++i) args.add(get(L, i));
-                text = ui.localize(text, args, n);
-            }
-            n->xml.attr[method == "SetToolTipType" ? "ToolTipType" : "ToolTip"] = text;
             return 0;
         }
         if (method == "SetFont") {

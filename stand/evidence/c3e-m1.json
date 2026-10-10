@@ -1,0 +1,5011 @@
+{
+  "schema": "C3e-m1-1",
+  "task": "C3e",
+  "status": "PARTIAL",
+  "recorded_utc": "2026-10-10T18:48:43.484109+00:00",
+  "branch": "codex/C3e",
+  "base": "ede2caaa5f10fb189d5ce2c4cdbd8fccd9643886",
+  "owner_M1_acceptance": "NOT VERIFIED; Astra/source/profile/pixel gates remain open",
+  "declared_profile_checkpoint": "PARTIAL",
+  "profile": {
+    "schema": "C3c-cold-menu-profile-1",
+    "name": "C3c-debug-snapshot-runtime-fixture-v1",
+    "owner_parity": "NOT VERIFIED",
+    "identities": {
+      "database": {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\data\\Civ5DebugDatabase-0feb99dc6dd9.db",
+        "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c",
+        "source": "user/cache/Civ5DebugDatabase.db",
+        "role": "DATA snapshot; live FrontEnd NOT VERIFIED"
+      },
+      "localization": {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\data\\Localization-Merged-1d9a25c639a5.db",
+        "sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549",
+        "source": "user/cache/Localization-Merged.db",
+        "role": "DATA snapshot; live FrontEnd NOT VERIFIED",
+        "language": "en_US"
+      },
+      "history": {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\data\\Civ5UserHistoryDatabase-d9391c435f12.db",
+        "sha256": "d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f",
+        "source": "user/cache/Civ5UserHistoryDatabase.db",
+        "role": "DATA snapshot; live FrontEnd NOT VERIFIED"
+      }
+    },
+    "provenance": {
+      "database": "owner last-game Debug DATA; live FrontEnd not captured",
+      "pregame": "open VP computational fixture; installed DLL defaults/bounds NOT VERIFIED",
+      "display": "primary desktop measured by GetSystemMetrics in system-DPI-aware context; ordered modes are named fixture",
+      "persisted_FSResID": 146.0,
+      "mode_index": "fixture index 2, not owner FSResID",
+      "options": "whitelisted INI DATA; committed/cache equality is a fixture choice",
+      "credential": "fixture absent; owner presence UNKNOWN, no credential provider read or value exported",
+      "capabilities": "fixture AA 0/1/2/4/8, medium leader and GPU decode true; owner UNKNOWN",
+      "audio": "initialized own read-only knob model fixture; four persisted percentages; native readiness UNKNOWN",
+      "locale": "language rows from this hashed localization snapshot; explicit en_US Windows ICU backend, full ICU 4.4 parity NOT VERIFIED"
+    }
+  },
+  "data_drift": {
+    "vector_debug_snapshot": {
+      "file": "user:cache/Civ5DebugDatabase.db",
+      "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+      "role": "explicit last-game DATA fixture, not captured FrontEnd"
+    },
+    "runtime_debug_snapshot": {
+      "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\data\\Civ5DebugDatabase-0feb99dc6dd9.db",
+      "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c",
+      "source": "user/cache/Civ5DebugDatabase.db",
+      "role": "DATA snapshot; live FrontEnd NOT VERIFIED"
+    },
+    "differs": true,
+    "handling": "hash-identified frozen copies retained under own client/out/data; expectations and snapshots unchanged"
+  },
+  "vectors": {
+    "total": 481,
+    "families": {
+      "C2-AUDIO-menu": {
+        "PASS": 9,
+        "FAIL": 0
+      },
+      "C2-DB": {
+        "PASS": 16,
+        "FAIL": 0
+      },
+      "C2-DEFAULTS": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-EDIT": {
+        "PASS": 23,
+        "FAIL": 0
+      },
+      "C2-ENV": {
+        "PASS": 27,
+        "FAIL": 0
+      },
+      "C2-EVENT": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-GAME-menu": {
+        "PASS": 8,
+        "FAIL": 0
+      },
+      "C2-GAMECORE-exposure": {
+        "PASS": 10,
+        "FAIL": 2
+      },
+      "C2-INPUT": {
+        "PASS": 10,
+        "FAIL": 0
+      },
+      "C2-INSTANCE": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "C2-LAYOUT": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-LIFETIME": {
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "C2-LOAD": {
+        "PASS": 30,
+        "FAIL": 0
+      },
+      "C2-LOCALE": {
+        "PASS": 50,
+        "FAIL": 0
+      },
+      "C2-MOD-menu": {
+        "PASS": 10,
+        "FAIL": 0
+      },
+      "C2-NET-menu": {
+        "PASS": 7,
+        "FAIL": 0
+      },
+      "C2-OPTIONS-menu": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-POPUP": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-PREGAME-menu": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-SCALE": {
+        "PASS": 16,
+        "FAIL": 0
+      },
+      "C2-SCROLL": {
+        "PASS": 15,
+        "FAIL": 0
+      },
+      "C2-STACK": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-STYLE": {
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "C2-TEXT": {
+        "PASS": 66,
+        "FAIL": 0
+      },
+      "C2-TEXTURE": {
+        "PASS": 11,
+        "FAIL": 0
+      },
+      "C2-TIME": {
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "C2-TOOLTIP": {
+        "PASS": 16,
+        "FAIL": 0
+      }
+    },
+    "PASS": 479,
+    "FAIL": 2,
+    "actual_outcomes": 481,
+    "execution_errors": [],
+    "failed": [
+      {
+        "id": "C2-GAMECORE-exposure.rome-default-colors",
+        "status": "FAIL",
+        "errors": [
+          "actual.slot_0.PrimaryColors_components[0]: 0.9409999847412109 != 0.941",
+          "actual.slot_0.PrimaryColors_components[1]: 0.7799999713897705 != 0.78",
+          "actual.slot_0.BackgroundColors_components[0]: 0.2750000059604645 != 0.275"
+        ]
+      },
+      {
+        "id": "C2-GAMECORE-exposure.minor-colors-swap",
+        "status": "FAIL",
+        "errors": [
+          "actual.slot_0.PrimaryColors_components[0]: 0.8999999761581421 != 0.9",
+          "actual.slot_0.PrimaryColors_components[1]: 0.8999999761581421 != 0.9",
+          "actual.slot_0.PrimaryColors_components[2]: 0.8999999761581421 != 0.9"
+        ]
+      }
+    ],
+    "expected_values": "unchanged; native executable receives IDs and stimuli only"
+  },
+  "contexts": {
+    "contexts": [
+      {
+        "completed": true,
+        "context": "FrontEnd/LegalScreen",
+        "environment_ref": 30,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/LegalScreen.lua",
+        "sha256": "3e7a73b338efba1eb7ee3a81bf1421fc3c8211560516317035dc61a9d7c19b36",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml",
+        "xml_sha256": "f1f6731695736ec6f2eae45d61d41c6d8c47f59089e7abbeed3358aec2e5b79c",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+        "environment_ref": 160,
+        "failure": {
+          "error": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua:1394: UNKNOWN provider member OptionsManager.SetTurnNotifySmtpPassword_Cached",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "xml_sha256": "6b8ad454df80453f6400df40a9e71a8965389498519c0ef49e05ebbc9aa0b8e8",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "OptionsManager.SetTurnNotifySmtpPassword_Cached": 1,
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": {
+          "error": "game/Assets/UI/FrontEnd/LoadMenu.lua:21: attempt to index global 'GameTypes' (a nil value)",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/LoadMenu.xml",
+        "xml_sha256": "53da17679b16d34cdcbf161bbfce60e05d90019b8f6a7d2ad0a1a3794bd8c738",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial",
+        "environment_ref": 403,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+        "sha256": "f168557edaf2df2ca9f609670be196a336e8edd462e36b1db4ebb7de20bc062d",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+        "xml_sha256": "4274d1ed6d7752e941030c7456822bf5ee28e7e7cd55ce6a7cd0dc27d8fe5352",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+        "xml_sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "environment_ref": 453,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+        "xml_sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "environment_ref": 488,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+        "xml_sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "environment_ref": 548,
+        "failure": {
+          "error": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+        "xml_sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "UI.GetMapPreview": 1,
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "environment_ref": 563,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+        "xml_sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames",
+        "environment_ref": 646,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "xml_sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+        "xml_sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen",
+        "environment_ref": 730,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+        "sha256": "0560e4ab738c2f6b47b5a5c26f1fd1168ce110a74b20479fed4be25dcac9500f",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/ScenariosMenu.xml",
+        "xml_sha256": "0bc0b14d7aadc7ae5559042f5e279c62722f48e07f6b90fb4d74389ab326a94b",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 2,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen",
+        "environment_ref": 746,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+        "sha256": "dec1ef86cfb0b4e414a3f28538ed96a224ef09b2632575c3062f04ec7232eacc",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml",
+        "xml_sha256": "d51aebc589bc6fb82e041633fe300e2bf4405ee60f55ae7af3014c2a5c98e026",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/MultiplayerSelectScreen",
+        "environment_ref": 769,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "sha256": "f05d14c8a8b2cdc8ab8b44edaa351b31dec19a55f27833472626e713233afbb1",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml",
+        "xml_sha256": "18ae250b02de95e644f70bd9c16add2231619a6562a8ea8fdd9e90086952f0d2",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 2,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "environment_ref": 815,
+        "failure": {
+          "error": "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod [\"36e88483-48fe-4545-b85f-bafc50dde315\",22]",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+        "sha256": "6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.xml",
+        "xml_sha256": "2f94789ec66b2ca99792c1f8a44c6db1cc5fb515189e0684ab7ffc995e2c669e",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": false,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "Modding.CanEnableMod": 1,
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+        "xml_sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "environment_ref": 1004,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+        "xml_sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "environment_ref": 1039,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+        "xml_sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "environment_ref": 1098,
+        "failure": {
+          "error": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+        "xml_sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "UI.GetMapPreview": 1,
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "environment_ref": 1109,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+        "xml_sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames",
+        "environment_ref": 1191,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "xml_sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+        "xml_sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+        "xml_sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "environment_ref": 1277,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+        "xml_sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "environment_ref": 1312,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+        "xml_sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "environment_ref": 1371,
+        "failure": {
+          "error": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+        "xml_sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "UI.GetMapPreview": 1,
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "environment_ref": 1382,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+        "xml_sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames",
+        "environment_ref": 1464,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "xml_sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125",
+        "support_context": false,
+        "xml": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+        "xml_sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+        "environment_ref": 1542,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+        "sha256": "5f3790a2c9552ac926efc0f1db8ef5f74764c25c5036f92ed01c3b85c8d4ffa6",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/Modding/CustomMod.xml",
+        "xml_sha256": "782aea137ae65ae548eeb0cdc1f5f86e69340920c6ca92aeda37435cee98e7d4",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": {
+          "error": "game/Assets/UI/FrontEnd/LoadMenu.lua:21: attempt to index global 'GameTypes' (a nil value)",
+          "stage": "Lua top-level execution"
+        },
+        "failure_stage": "Lua top-level execution",
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/LoadMenu.xml",
+        "xml_sha256": "53da17679b16d34cdcbf161bbfce60e05d90019b8f6a7d2ad0a1a3794bd8c738",
+        "top_level_completed": false,
+        "diagnostic_free": false,
+        "initialized": false,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "Lua.execute": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+        "environment_ref": 1598,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+        "sha256": "34f526d2ea3922cbb6ce9484e8fc7edd173a12ab2131e0c75cf7e27663d4dc47",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsSinglePlayer.xml",
+        "xml_sha256": "449a4c1bd3fa427523cef6a692daa4d7717732f73d59a36cd4f135a2b3aec858",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+        "environment_ref": 1619,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+        "sha256": "3b0de3ff79ff82f13b69acd291fbac9132baa24b8187f656c18fa8a01bbb0e91",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMultiplayer.xml",
+        "xml_sha256": "816559ffa367299089a85bc9f39d901b3776e32d20ce0c2b1540bd4e77b58633",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+        "environment_ref": 1638,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+        "sha256": "ab0670053aff5aad8931f0fe390c5fb4a69b0074e43f1f8becf384d63f657195",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMenu.xml",
+        "xml_sha256": "6cd146e32493f24ce9d071a4ef122fdf94e2ac2bddc93ac108242e1b6c402f75",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser",
+        "environment_ref": 1653,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+        "sha256": "c7c8f6c3766785b36071d85256fd0d53455819f25c03b5f674b743c55c3eae97",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.xml",
+        "xml_sha256": "b41cd6b797bd35572a8836cacded979be586ed8a7dcd7260c4d4d4d7b2eeadab",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen",
+        "environment_ref": 1667,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+        "sha256": "6f1fe08efd250dcd86581fe167114fbea1add348a016b8f5952fce1d52110d9a",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/EULA.xml",
+        "xml_sha256": "7293521e2f948de434ab7c0bd72032158171b4130379236a5203d0862ec4eff6",
+        "top_level_completed": true,
+        "diagnostic_free": false,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {
+          "Locale/XML.String": 1
+        }
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/Other",
+        "environment_ref": 1690,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/OtherMenu.lua",
+        "sha256": "85fa949346966b5ef29e7b7c5972f2ae612e19802463f4fda6d5b7b95f1b53f6",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/OtherMenu.xml",
+        "xml_sha256": "601b370801420a128b26b4f4d5a8745e0b9541c03a5cd205093f90e57ae924dd",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/JoinScreen",
+        "environment_ref": 1705,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+        "sha256": "c58fa3d011040aedb7d794895cd01ddc1faeac2cb1db39e5d8cf8c958d4108cd",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.xml",
+        "xml_sha256": "0a93cb47bf674bcbe835e9b088ef1d9711f6a44f00356af639baa8fd16e88548",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 2,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/PremiumContentScreen",
+        "environment_ref": 1725,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+        "sha256": "0c576f9b7f9af57cdeac898afe9d996eef40890bc15c218c8feb7b9a291498bb",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/PremiumContentMenu.xml",
+        "xml_sha256": "1ae3366fdf7075a9f5ac19e0480a914de35c485183abd2a2cd08c89d40ab809d",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/DedicatedServerScreen",
+        "environment_ref": 1863,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+        "sha256": "20a83188b1f607256ae7e431e10ce5447d8b0db1b92420e5c03542914c96fdfc",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.xml",
+        "xml_sha256": "bca3dd564fed2a534cba728fbc719589a776472a095a07e773f39f44b0d9bed5",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu",
+        "environment_ref": 1883,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "sha256": "ba20efc79f50b7ceeecc4a1fc6c2531ecfd64eaa06bd1dce7c0eec96b0251bc5",
+        "support_context": false,
+        "xml": "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "xml_sha256": "6bbedbae42552bb76ac1a5f583b3e70016f3262726be5ffd767d3fde1f606138",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": false,
+        "callback_count": 3,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/FrontEndPopup",
+        "environment_ref": 1901,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+        "sha256": "b1c918b053dede609dc698b2de63ae954f2b1905b29c43b5bd5f77c617dd5231",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/FrontEndPopup.xml",
+        "xml_sha256": "d54871c50144eeb648bdd50e481572c0ebf22349076f46ee5714924b517be6fb",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 0,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/ExitConfirm",
+        "environment_ref": 1912,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+        "sha256": "7682db382ff5e1dc104165ba1d8a787d8e64e75fb1e550f223f2bb40ef08a5ae",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/ExitConfirm.xml",
+        "xml_sha256": "6d9794963c43a2df9de43974c219fb35d9423071ec1b98c8c2a24b696d09fe32",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/ContentSwitch",
+        "environment_ref": 1925,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "sha256": "554dc9efcdce6aa2cb1214d50e8bc4af5087e448ead4f660923056819127a769",
+        "support_context": false,
+        "xml": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.xml",
+        "xml_sha256": "70b2ae1b63b959e5bc8910d792ac77168cbd66085a438e0a5a2a914f15f7c448",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": true,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd",
+        "environment_ref": 1930,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "sha256": "55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f",
+        "support_context": false,
+        "xml": "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "xml_sha256": "2d00c329b4a0a8f4fd8aeb11beb760a21d24b2d172cc74d8d269e5002d5f49d6",
+        "top_level_completed": true,
+        "diagnostic_free": true,
+        "initialized": true,
+        "hidden": false,
+        "callback_count": 1,
+        "failed_callbacks": [],
+        "diagnostic_labels": {}
+      }
+    ],
+    "includes": [
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/SupportFunctions.lua",
+        "sha256": "8103cf5f09e44aa85b7d2314c7885c152acffe9598111553cb7de81c50e53cfb"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "environment_ref": 376,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/ToolTips/UniqueBonuses.lua",
+        "sha256": "b6293dad86fb9ff0311256d86ecaf9169bf722b03eee3fad6eafc8e2200ffbd9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial",
+        "environment_ref": 403,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "environment_ref": 439,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "environment_ref": 453,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "environment_ref": 453,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "environment_ref": 453,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "environment_ref": 488,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "environment_ref": 488,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "environment_ref": 488,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "environment_ref": 548,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "environment_ref": 548,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "environment_ref": 548,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "environment_ref": 548,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "environment_ref": 563,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "environment_ref": 563,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "environment_ref": 563,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "environment_ref": 697,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen",
+        "environment_ref": 730,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/MultiplayerSelectScreen",
+        "environment_ref": 769,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "environment_ref": 815,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "environment_ref": 990,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "environment_ref": 1004,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "environment_ref": 1004,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "environment_ref": 1004,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "environment_ref": 1039,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "environment_ref": 1039,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "environment_ref": 1039,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "environment_ref": 1098,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "environment_ref": 1098,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "environment_ref": 1098,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "environment_ref": 1098,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "environment_ref": 1109,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "environment_ref": 1109,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "environment_ref": 1109,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "environment_ref": 1240,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "environment_ref": 1263,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "environment_ref": 1277,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "environment_ref": 1277,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "environment_ref": 1277,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "environment_ref": 1312,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "environment_ref": 1312,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "environment_ref": 1312,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "environment_ref": 1371,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "environment_ref": 1371,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "environment_ref": 1371,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "environment_ref": 1371,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "environment_ref": 1382,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "environment_ref": 1382,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "environment_ref": 1382,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "environment_ref": 1513,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+        "environment_ref": 1542,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+        "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/SupportFunctions.lua",
+        "sha256": "8103cf5f09e44aa85b7d2314c7885c152acffe9598111553cb7de81c50e53cfb"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+        "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+        "sha256": "1f01ef58f7db8be9d7c8c29d71cd2c880dcbc8746e225c3b0283b32f200140c9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "environment_ref": 1585,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/ToolTips/UniqueBonuses.lua",
+        "sha256": "b6293dad86fb9ff0311256d86ecaf9169bf722b03eee3fad6eafc8e2200ffbd9"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+        "environment_ref": 1598,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+        "environment_ref": 1619,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+        "environment_ref": 1638,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser",
+        "environment_ref": 1653,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/PremiumContentScreen",
+        "environment_ref": 1725,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu",
+        "environment_ref": 1883,
+        "failure": null,
+        "failure_stage": null,
+        "generation": 0,
+        "include": true,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+      }
+    ],
+    "counts": {
+      "attempted": 45,
+      "completed": 38,
+      "failed": 7,
+      "include_attempts": 96,
+      "diagnostic_free": 37,
+      "include_completed": 96,
+      "include_failed": 0,
+      "top_level_completed": 38,
+      "callback_attempts": 40,
+      "callback_completed": 40,
+      "contexts_with_callbacks": 35,
+      "contexts_with_failed_callbacks": 0
+    },
+    "tooltip_support": {
+      "completed": true,
+      "context": "ToolTips",
+      "environment_ref": 24,
+      "failure": null,
+      "failure_stage": null,
+      "generation": 0,
+      "path": "game/Assets/UI/FrontEnd/ToolTips.lua",
+      "sha256": "e379a0b937591a73247ee90991d0cc8b6ec780073f69fa2a3707dec077f78130",
+      "support_context": true,
+      "xml": "game/Assets/UI/FrontEnd/ToolTips.xml",
+      "xml_sha256": "e24bf2148732436f42a0bb1b9227c4c842205fc7e556181a944643c7f03e0451",
+      "initialized": true,
+      "diagnostic_free": true,
+      "callbacks": [],
+      "includes": [],
+      "denominator": "separate support context; eager denominator remains 45"
+    },
+    "include_environment_verified": true
+  },
+  "events": {
+    "shown_handlers": [
+      {
+        "api": "Lua.callback",
+        "args": [
+          false
+        ],
+        "completed": true,
+        "context": "FrontEnd/MainMenu",
+        "diagnostic": null,
+        "enter_sequence": 43444,
+        "exit_sequence": 43460,
+        "phase": "show",
+        "result": null,
+        "results": [],
+        "return_arity": 0
+      }
+    ],
+    "restore_posts": [
+      {
+        "args": [
+          6,
+          "MainMenu"
+        ],
+        "event": "Events.SystemUpdateUI",
+        "sequence": 43458,
+        "stage": "post"
+      }
+    ],
+    "restore_handlers": [
+      {
+        "api": "Lua.callback",
+        "args": [
+          6,
+          "MainMenu"
+        ],
+        "completed": true,
+        "context": "FrontEnd/MainMenu",
+        "diagnostic": null,
+        "enter_sequence": 43470,
+        "event": "Events.SystemUpdateUI",
+        "exit_sequence": 43475,
+        "phase": "callback",
+        "result": null,
+        "results": [],
+        "return_arity": 0
+      }
+    ],
+    "shown_and_restore_completed": true,
+    "post_within_show_dispatch_after_return": true,
+    "event_records": [
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetDeleteButtonState",
+        "sequence": 15892,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetDownloadButtonState",
+        "sequence": 15895,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetLikeButtonState",
+        "sequence": 15898,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetReportButtonState",
+        "sequence": 15901,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetDeleteButtonState",
+        "sequence": 15978,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetDownloadButtonState",
+        "sequence": 15981,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetLikeButtonState",
+        "sequence": 15984,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          false,
+          false
+        ],
+        "event": "LuaEvents.ModBrowserSetReportButtonState",
+        "sequence": 15987,
+        "stage": "synchronous LuaEvents"
+      },
+      {
+        "args": [
+          6,
+          "MainMenu"
+        ],
+        "event": "Events.SystemUpdateUI",
+        "sequence": 43458,
+        "stage": "post"
+      },
+      {
+        "args": [
+          6,
+          "MainMenu"
+        ],
+        "call_sequence": 21740,
+        "event": "Events.SystemUpdateUI",
+        "sequence": 43463,
+        "stage": "explicit fixture dispatch"
+      }
+    ],
+    "native_frame_schedule": "NOT RUN; explicit fixture pump"
+  },
+  "diagnostics": {
+    "total": 13,
+    "labels": {
+      "Locale/XML.String": 1,
+      "OptionsManager.SetTurnNotifySmtpPassword_Cached": 1,
+      "Lua.execute": 7,
+      "UI.GetMapPreview": 3,
+      "Modding.CanEnableMod": 1
+    },
+    "records": [
+      {
+        "api": "Locale/XML.String",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen",
+        "reason": "UNKNOWN Unicode word wrapping beyond LegalScreen repertoire",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "OptionsManager.SetTurnNotifySmtpPassword_Cached",
+        "context": "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+        "reason": "UNKNOWN provider member: contract has no default",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+        "reason": "@game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua: game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua:1394: UNKNOWN provider member OptionsManager.SetTurnNotifySmtpPassword_Cached",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "reason": "@game/Assets/UI/FrontEnd/LoadMenu.lua: game/Assets/UI/FrontEnd/LoadMenu.lua:21: attempt to index global 'GameTypes' (a nil value)",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "UI.GetMapPreview",
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "reason": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "reason": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua: UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Modding.CanEnableMod",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "reason": "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod [\"36e88483-48fe-4545-b85f-bafc50dde315\",22]",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "reason": "@game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua: UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod [\"36e88483-48fe-4545-b85f-bafc50dde315\",22]",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "UI.GetMapPreview",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "reason": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "reason": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua: UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "UI.GetMapPreview",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "reason": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "reason": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua: UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      },
+      {
+        "api": "Lua.execute",
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "reason": "@game/Assets/UI/FrontEnd/LoadMenu.lua: game/Assets/UI/FrontEnd/LoadMenu.lua:21: attempt to index global 'GameTypes' (a nil value)",
+        "status": "UNIMPLEMENTED/UNKNOWN"
+      }
+    ]
+  },
+  "provider_records": 21746,
+  "member_captures": [
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+      "line": 58,
+      "sequence": 2573,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+      "line": 59,
+      "sequence": 2574,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+      "line": 60,
+      "sequence": 2575,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+      "line": 58,
+      "sequence": 5080,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+      "line": 59,
+      "sequence": 5081,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+      "line": 60,
+      "sequence": 5082,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+      "line": 58,
+      "sequence": 15653,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+      "line": 59,
+      "sequence": 15654,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+      "line": 60,
+      "sequence": 15655,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+      "line": 58,
+      "sequence": 17482,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+      "line": 59,
+      "sequence": 17483,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+      "line": 60,
+      "sequence": 17484,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+      "line": 58,
+      "sequence": 28039,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+      "line": 59,
+      "sequence": 28040,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+      "line": 60,
+      "sequence": 28041,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+      "line": 58,
+      "sequence": 29370,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+      "line": 59,
+      "sequence": 29371,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+      "line": 60,
+      "sequence": 29372,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+      "line": 58,
+      "sequence": 39927,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+      "line": 59,
+      "sequence": 39928,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+      "line": 60,
+      "sequence": 39929,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetHeadSelectedCity",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+      "line": 58,
+      "sequence": 41276,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.GetNumCurrentDeals",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+      "line": 59,
+      "sequence": 41277,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    },
+    {
+      "api": "UI.LoadCurrentDeal",
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+      "line": 60,
+      "sequence": 41278,
+      "source": "@game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "stage": "member capture",
+      "value_type": "function"
+    }
+  ],
+  "gameplay_invocations": [],
+  "unresolved_includes": [],
+  "frontier": {
+    "Modding.GetMapFiles": {
+      "status": "OBSERVED",
+      "attempts": 3,
+      "per_context": {
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType": 1
+      },
+      "diagnostics": [],
+      "table_results": [
+        {
+          "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "rows": 29
+        },
+        {
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "rows": 29
+        },
+        {
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "rows": 29
+        }
+      ]
+    },
+    "UI.GetMapPreview": {
+      "status": "OBSERVED",
+      "attempts": 3,
+      "per_context": {
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType": 1
+      },
+      "diagnostics": [
+        {
+          "api": "UI.GetMapPreview",
+          "args": [
+            {
+              "type": "string",
+              "value": "game/Assets/Maps/Americas.Civ5Map"
+            }
+          ],
+          "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "diagnostic": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "enter_sequence": 11938,
+          "exit_sequence": 11939,
+          "line": 211,
+          "results": [],
+          "source": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+        },
+        {
+          "api": "UI.GetMapPreview",
+          "args": [
+            {
+              "type": "string",
+              "value": "game/Assets/Maps/Americas.Civ5Map"
+            }
+          ],
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "diagnostic": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "enter_sequence": 24330,
+          "exit_sequence": 24331,
+          "line": 211,
+          "results": [],
+          "source": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+        },
+        {
+          "api": "UI.GetMapPreview",
+          "args": [
+            {
+              "type": "string",
+              "value": "game/Assets/Maps/Americas.Civ5Map"
+            }
+          ],
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "diagnostic": "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for game/Assets/Maps/Americas.Civ5Map",
+          "enter_sequence": 36218,
+          "exit_sequence": 36219,
+          "line": 211,
+          "results": [],
+          "source": "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+        }
+      ],
+      "table_results": []
+    },
+    "Modding.GetModBrowserInstalledListings": {
+      "status": "OBSERVED",
+      "attempts": 1,
+      "per_context": {
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel": 1
+      },
+      "diagnostics": [],
+      "table_results": [
+        {
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "rows": 10
+        }
+      ]
+    },
+    "Modding.CanEnableMod": {
+      "status": "OBSERVED",
+      "attempts": 1,
+      "per_context": {
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel": 1
+      },
+      "diagnostics": [
+        {
+          "api": "Modding.CanEnableMod",
+          "args": [
+            {
+              "type": "table",
+              "value": [
+                [
+                  "36e88483-48fe-4545-b85f-bafc50dde315",
+                  22,
+                  {
+                    "control": "EnableButton"
+                  }
+                ]
+              ]
+            }
+          ],
+          "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "diagnostic": "UNKNOWN MEASURE-C2B-MOD-BROWSER: nonempty CanEnableMod [\"36e88483-48fe-4545-b85f-bafc50dde315\",22]",
+          "enter_sequence": 16273,
+          "exit_sequence": 16274,
+          "line": 319,
+          "results": [],
+          "source": "@game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+        }
+      ],
+      "table_results": []
+    },
+    "ContentManager.GetAllPackageIDs": {
+      "status": "OBSERVED",
+      "attempts": 1,
+      "per_context": {
+        "FrontEnd/MainMenu/PremiumContentScreen": 1
+      },
+      "diagnostics": [],
+      "table_results": [
+        {
+          "context": "FrontEnd/MainMenu/PremiumContentScreen",
+          "rows": 23
+        }
+      ]
+    },
+    "Locale.Compare": {
+      "status": "OBSERVED",
+      "attempts": 134,
+      "per_context": {
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel": 28,
+        "FrontEnd/MainMenu/PremiumContentScreen": 106
+      },
+      "diagnostics": [],
+      "table_results": []
+    },
+    "Control.BuildInstanceForControlAtIndex": {
+      "status": "OBSERVED",
+      "attempts": 12,
+      "per_context": {
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed": 4,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed": 4,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed": 4
+      },
+      "diagnostics": [],
+      "table_results": []
+    },
+    "Control.SetToolTipString": {
+      "status": "OBSERVED",
+      "attempts": 57,
+      "per_context": {
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed": 4,
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty": 8,
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize": 7,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed": 4,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty": 8,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize": 7,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed": 4,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty": 8,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize": 7
+      },
+      "diagnostics": [],
+      "table_results": []
+    },
+    "UI.GetScratchDeal": {
+      "status": "OBSERVED",
+      "attempts": 8,
+      "per_context": {
+        "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen": 1,
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization": 1,
+        "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen": 1,
+        "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen": 1
+      },
+      "diagnostics": [],
+      "table_results": []
+    },
+    "OptionsManager.SetTurnNotifySmtpPassword_Cached": {
+      "status": "OBSERVED",
+      "attempts": 1,
+      "per_context": {
+        "FrontEnd/MainMenu/OptionsMenu_FrontEnd": 1
+      },
+      "diagnostics": [
+        {
+          "api": "OptionsManager.SetTurnNotifySmtpPassword_Cached",
+          "context": "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "diagnostic": "UNKNOWN provider member: contract has no default",
+          "line": 1394,
+          "source": "@game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+          "stage": "member lookup"
+        }
+      ],
+      "table_results": []
+    }
+  },
+  "scratch_deal_calls": [
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+      "diagnostic": null,
+      "enter_sequence": 2576,
+      "exit_sequence": 2577,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+      "diagnostic": null,
+      "enter_sequence": 5083,
+      "exit_sequence": 5084,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+      "diagnostic": null,
+      "enter_sequence": 15656,
+      "exit_sequence": 15657,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+      "diagnostic": null,
+      "enter_sequence": 17485,
+      "exit_sequence": 17486,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+      "diagnostic": null,
+      "enter_sequence": 28042,
+      "exit_sequence": 28043,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+      "diagnostic": null,
+      "enter_sequence": 29373,
+      "exit_sequence": 29374,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+      "diagnostic": null,
+      "enter_sequence": 39930,
+      "exit_sequence": 39931,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "args": [],
+      "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+      "diagnostic": null,
+      "enter_sequence": 41279,
+      "exit_sequence": 41280,
+      "results": [
+        {
+          "type": "nil",
+          "value": null
+        }
+      ],
+      "return_arity": 1
+    }
+  ],
+  "locale_backend": {
+    "name": "Windows ICU / en_US",
+    "version": [
+      72,
+      1,
+      0,
+      4
+    ]
+  },
+  "side_effects": {
+    "store_writes": [],
+    "backend_calls": [],
+    "downloads_started": [],
+    "resolution_changes": []
+  },
+  "capture": {
+    "run": {
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step8\\menu.png"
+      ],
+      "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef",
+      "profile_sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3",
+      "started": 1791658095.4715261,
+      "exit": 2,
+      "seconds": 10.19961142539978
+    },
+    "physical": [
+      3834,
+      2120
+    ],
+    "logical": [
+      1917,
+      1060
+    ],
+    "frames": [
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step8\\menu.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 4631843667319,
+        "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step8\\menu-2.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 4631856057495,
+        "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step8\\menu-3.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 4631866213548,
+        "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7"
+      }
+    ],
+    "c3d_baseline_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "changed_vs_c3d": false,
+    "pixel_acceptance": "NOT VERIFIED; no pixel comparison/tuning in C3e"
+  },
+  "build": {
+    "started": 1791657634.4730513,
+    "completed": true,
+    "commands": [
+      {
+        "name": "assets",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\assets.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\assets.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "audio_menu",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\audio_menu.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\audio_menu.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "common",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\common.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\common.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "composite",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\composite.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\composite.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "database",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\database.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\database.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "environment",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\environment.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\environment.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "loader_tests",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\loader_tests.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\loader_tests.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "locale",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\locale.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\locale.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "locale_menu",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\locale_menu.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\locale_menu.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "lua_database",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\lua_database.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\lua_database.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "lua_host",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\lua_host.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\lua_host.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "main",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\main.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\main.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "menu",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\menu.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\menu.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "options",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\options.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\options.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "pregame",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\pregame.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\pregame.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "render",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\render.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\render.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "tooltip",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\tooltip.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\tooltip.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "ui",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\ui.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\ui.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\vectors.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors_c2b",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\vectors_c2b.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2b.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors_c2c",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\vectors_c2c.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2c.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors_c2d",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\src\\vectors_c2d.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2d.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "link",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OPT:REF",
+          "/OPT:ICF",
+          "/INCREMENTAL:NO",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.manifest",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "user32.lib",
+          "gdi32.lib",
+          "advapi32.lib",
+          "ole32.lib",
+          "d3d11.lib",
+          "dxgi.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\assets.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\audio_menu.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\common.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\composite.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\database.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\environment.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\loader_tests.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\locale.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\locale_menu.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\lua_database.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\lua_host.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\main.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\menu.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\options.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\pregame.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\render.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\tooltip.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\ui.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2b.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2c.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\vectors_c2d.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib"
+        ],
+        "exit": 0
+      }
+    ],
+    "inputs": {
+      "src\\assets.cpp": "f170d8315eb42e4e8356121974a0658c6a681dc5de798bade9467f8dab802e89",
+      "src\\audio_menu.cpp": "24af242987af5efd992f484057d4d0dad312e9321803375dc2bbc0421998ea9c",
+      "src\\common.cpp": "85e0320a88d189324f0f9fdc5393d030b7ce5aa4cca0ca80fdfd0a5d535d312b",
+      "src\\composite.cpp": "3385a265b2745f86f22a5cf4acebec96b5cc7c8da5e88281eee23f96d677b3f8",
+      "src\\database.cpp": "2227b2604dc9efe8556b3b23ea0d3859b1e92f57103ed5111e6cc2dd816f0b0f",
+      "src\\environment.cpp": "c75e74158563bb497a85177a67ec47f930ce7eb01907ff174deafd8cac04d808",
+      "src\\loader_tests.cpp": "b69ce166de8772f20879322d96372c4bbb4124a4571a5ad40c94722adb826e05",
+      "src\\locale.cpp": "0fca3bc748ffbabc8ae817aff2711868e523d2d25fdb88e8e8b5e03332c8f460",
+      "src\\locale_menu.cpp": "2084176bec7ae10fab8bad59e432ac1aa3ca411205b5c71fa5163395f4fe1ef3",
+      "src\\lua_database.cpp": "56ed4fa4c85c909ee962a579cf9ca836df55fd7f052a0c3dfdf591f901a612fd",
+      "src\\lua_host.cpp": "af9e698b47cc2ea60a36b506d79813ac915b920c714e7b8730ecaeaf2724f1a9",
+      "src\\main.cpp": "637656a3ca766940e6004dbb4f93e5c20ccab981a36e54d249b3f4f1b6aa284b",
+      "src\\menu.cpp": "cd504161d9b93fd74784b25b50627a6aecaafba76b4793ef8c5d1710a4a7294c",
+      "src\\options.cpp": "6c073d3c03c50ce4bb1467dfd38b0b0896ad84ec41eabc1946511ef023ce16d1",
+      "src\\pregame.cpp": "e0c21baa3872375c920cd028efd9df16b5518ea5050c023505bebca770870b5b",
+      "src\\render.cpp": "46e5daffaf9a97799dad9d96988c1e62ba5a87f5b4c3f00b8d46b153d3b65411",
+      "src\\tooltip.cpp": "be1d14883f5fd9b7d3215b840d396579ca9b39113191936b7a8a58554a60a207",
+      "src\\ui.cpp": "d89d446c585361acdda5a1e0b59b0ec34b053a6b4b20238a2a3226c0793a0bc1",
+      "src\\vectors.cpp": "40f2cd3d3506324e83cb5c95ca2a657a15b2af1cd2ce6c4d40b091a4066a97fd",
+      "src\\vectors_c2b.cpp": "c52bef983848905b0050d1437a7c14b13baa541b7d3a39dc89bbab4fe5d4243d",
+      "src\\vectors_c2c.cpp": "88f453527f0cd9c328ee32013b3ecf6cf4e7ae03a3b77a47c5811049554a1776",
+      "src\\vectors_c2d.cpp": "6a2de974f5f6d505c5b3f95d2ae9a165d80ff3e7efe12955533baf50fa80ebb3",
+      "r1_lua.dll": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+      "src\\assets.h": "c1e55208963a39d6d3880d3d56c8df95245a3f0e48dc07f1ba649cdb87414f9c",
+      "src\\common.h": "fc7649084b5ae4141163d06850ba61c6c2023a7b482fbe120eed33881e9063f5",
+      "src\\database.h": "4fa60e743619c222b3b4d575e733f88f0e7dd518fd33be6e7a9c965f5a929a05",
+      "src\\lua_host.h": "88d73ff735d2d2ebbe1aed0097e8b57f1e4beb6ca47ed62f059fb7a63e0d95e2",
+      "src\\render.h": "ff793800770186a245da8d70876fb090556015b9c3a6f58bb557cf67ce51204c",
+      "src\\tests.h": "de2e17a7a028ae9ba7addfa89e957328f686d8b29ddc20f05dbda193222a9616",
+      "src\\ui.h": "b656585898096af236cf9dfbc8cacc544ccb5372df97c1ad48def602fe187b15",
+      "src\\vector_probe.h": "ec5bba35e155a62342510dd90d2a04effaf7acea1243d2bbf7a1351be3e6a0d1"
+    },
+    "memory_gates": [
+      {
+        "command": "assets",
+        "time": 1791657636.3919053,
+        "free_commit_mb": 6896.0078125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "audio_menu",
+        "time": 1791657639.164757,
+        "free_commit_mb": 7669.1875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "common",
+        "time": 1791657640.93262,
+        "free_commit_mb": 7417.90234375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "composite",
+        "time": 1791657642.9196055,
+        "free_commit_mb": 7391.94140625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "database",
+        "time": 1791657644.6309836,
+        "free_commit_mb": 7383.6015625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "environment",
+        "time": 1791657646.1856415,
+        "free_commit_mb": 7581.30078125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "loader_tests",
+        "time": 1791657647.6929128,
+        "free_commit_mb": 7854.3046875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "locale",
+        "time": 1791657649.8121092,
+        "free_commit_mb": 7872.3984375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "locale_menu",
+        "time": 1791657651.4345827,
+        "free_commit_mb": 8135.78125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "lua_database",
+        "time": 1791657653.139114,
+        "free_commit_mb": 8171.63671875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "lua_host",
+        "time": 1791657654.7823477,
+        "free_commit_mb": 8183.4765625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "main",
+        "time": 1791657657.6487017,
+        "free_commit_mb": 8254.1875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "menu",
+        "time": 1791657659.5834057,
+        "free_commit_mb": 8410.29296875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "options",
+        "time": 1791657661.302786,
+        "free_commit_mb": 8388.2734375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "pregame",
+        "time": 1791657662.811145,
+        "free_commit_mb": 8379.875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "render",
+        "time": 1791657664.82924,
+        "free_commit_mb": 8397.17578125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "tooltip",
+        "time": 1791657666.5057187,
+        "free_commit_mb": 8352.59765625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "ui",
+        "time": 1791657668.100351,
+        "free_commit_mb": 8361.03125,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors",
+        "time": 1791657671.1511605,
+        "free_commit_mb": 8458.27734375,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors_c2b",
+        "time": 1791657673.6837819,
+        "free_commit_mb": 8488.66796875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors_c2c",
+        "time": 1791657676.565668,
+        "free_commit_mb": 8487.41796875,
+        "wait_seconds": 0
+      },
+      {
+        "command": "vectors_c2d",
+        "time": 1791657679.3703825,
+        "free_commit_mb": 8362.5390625,
+        "wait_seconds": 0
+      },
+      {
+        "command": "link",
+        "time": 1791657681.9191883,
+        "free_commit_mb": 8397.96484375,
+        "wait_seconds": 0
+      }
+    ],
+    "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef",
+    "elapsed_seconds": 47.742098569869995
+  },
+  "steps": [
+    {
+      "step": "step1",
+      "commands": [
+        {
+          "name": "build",
+          "exit": 0,
+          "seconds": 38.01843047142029
+        },
+        {
+          "name": "self-test",
+          "exit": 0,
+          "seconds": 0.18691778182983398
+        },
+        {
+          "name": "vectors",
+          "exit": 1,
+          "seconds": 136.01336979866028
+        }
+      ],
+      "vectors": {
+        "PASS": 387,
+        "FAIL": 94
+      },
+      "executable_sha256": "5f91a487101aec79f00777393bbb19b5b1914a66a75372ae99dc078af811e3b2"
+    },
+    {
+      "step": "step2",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 44.33823013305664
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.1408863067626953
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 131.1350953578949
+        }
+      ],
+      "vectors": {
+        "PASS": 408,
+        "FAIL": 73
+      },
+      "executable_sha256": "4bba4d6c0a9d8594d30e7292bf2a1a558d39e732075cdb8d0c5db5115a464e93"
+    },
+    {
+      "step": "step3",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 42.674296379089355
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.19542574882507324
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 126.52410459518433
+        }
+      ],
+      "vectors": {
+        "PASS": 449,
+        "FAIL": 32
+      },
+      "executable_sha256": "6ff513ef3434b32e676d31e1994ac7d603f0d92350f3ffd8eee7324c16f85080"
+    },
+    {
+      "step": "step4",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 47.37402868270874
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.18598365783691406
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 138.22596406936646
+        }
+      ],
+      "closure_command": {
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step4\\menu.png"
+        ],
+        "exit": 2,
+        "seconds": 2798.524692773819
+      },
+      "vectors": {
+        "PASS": 477,
+        "FAIL": 4
+      },
+      "executable_sha256": "9d2aa7b483fa9f8782c8ad9851072b65e7aad8c38189b09e5ac0d8b2f04937b5"
+    },
+    {
+      "step": "step5",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 47.13780736923218
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.14797186851501465
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 129.2052764892578
+        }
+      ],
+      "closure_command": {
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step5\\menu.png"
+        ],
+        "exit": 2,
+        "started": 1791657359.3499796,
+        "seconds": 10.979018211364746,
+        "executable_sha256": "45d0d3d1200a47a8fb09d28c638818be6e63d7f34397f89e1a11d2e8d1330872",
+        "profile_sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3"
+      },
+      "vectors": {
+        "PASS": 479,
+        "FAIL": 2
+      },
+      "executable_sha256": "45d0d3d1200a47a8fb09d28c638818be6e63d7f34397f89e1a11d2e8d1330872"
+    },
+    {
+      "step": "step6",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 49.007150411605835
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 0.15479803085327148
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 122.98150205612183
+        }
+      ],
+      "vectors": {
+        "PASS": 479,
+        "FAIL": 2
+      },
+      "executable_sha256": "7ea23175cdf69c5e36825c92c332b1429b9269afeeadbe816f55d23f4fe28621"
+    },
+    {
+      "step": "step6b",
+      "commands": [
+        {
+          "name": "build",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/build.py"
+          ],
+          "exit": 0,
+          "seconds": 47.82421398162842
+        },
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.13846659660339355
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 125.81336855888367
+        }
+      ],
+      "closure_command": {
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step6b\\menu.png"
+        ],
+        "exit": 2,
+        "started": 1791657823.004056,
+        "seconds": 11.071008443832397,
+        "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef",
+        "profile_sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3"
+      },
+      "vectors": {
+        "PASS": 479,
+        "FAIL": 2
+      },
+      "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef"
+    },
+    {
+      "step": "step7",
+      "commands": [
+        {
+          "name": "self-test",
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+            "--self-test",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 0,
+          "seconds": 0.13965678215026855
+        },
+        {
+          "name": "vectors",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_vectors.py",
+            "--profile",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json"
+          ],
+          "exit": 1,
+          "seconds": 125.8710126876831
+        },
+        {
+          "name": "python-tests",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "client/tools",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "exit": 0,
+          "seconds": 1.0855743885040283
+        },
+        {
+          "name": "schema",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.09358382225036621
+        },
+        {
+          "name": "schema-self-test",
+          "command": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.06788110733032227
+        }
+      ],
+      "closure_command": {
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step7\\menu.png"
+        ],
+        "exit": 2,
+        "started": 1791658023.005287,
+        "seconds": 11.232744455337524,
+        "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef",
+        "profile_sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3"
+      },
+      "vectors": {
+        "PASS": 479,
+        "FAIL": 2
+      }
+    },
+    {
+      "step": "step8",
+      "closure_command": {
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\client.exe",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--profile",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3c-profile.json",
+          "--physical",
+          "3834x2120",
+          "--m1",
+          "--screenshot",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3e\\client\\out\\c3e\\step8\\menu.png"
+        ],
+        "executable_sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef",
+        "profile_sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3",
+        "started": 1791658095.4715261,
+        "exit": 2,
+        "seconds": 10.19961142539978
+      }
+    }
+  ],
+  "memory_gate": {
+    "threshold_mb": 6144,
+    "checks": 210,
+    "admissions": 164,
+    "waits": [
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 5798.265625,
+        "time": 1791654276,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 5880.0234375,
+        "time": 1791654336,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 5604.57421875,
+        "time": 1791654397,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4526.99609375,
+        "time": 1791654458,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4607.8203125,
+        "time": 1791654518,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4622.109375,
+        "time": 1791654579,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4543.90625,
+        "time": 1791654639,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4577.8203125,
+        "time": 1791654700,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4704.3515625,
+        "time": 1791654760,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4654.62890625,
+        "time": 1791654821,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4592.578125,
+        "time": 1791654882,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4443.99609375,
+        "time": 1791654942,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4510.0703125,
+        "time": 1791655003,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4459.3515625,
+        "time": 1791655063,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3924.90234375,
+        "time": 1791655124,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3879.67578125,
+        "time": 1791655184,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3991.13671875,
+        "time": 1791655245,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3911.4375,
+        "time": 1791655305,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3940.4375,
+        "time": 1791655366,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3958.7421875,
+        "time": 1791655426,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3853.8046875,
+        "time": 1791655487,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3824.8125,
+        "time": 1791655548,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3820.71875,
+        "time": 1791655608,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3796.49609375,
+        "time": 1791655669,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3795.03515625,
+        "time": 1791655729,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3759.50390625,
+        "time": 1791655790,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3736.19921875,
+        "time": 1791655850,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3798.9765625,
+        "time": 1791655911,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3742.546875,
+        "time": 1791655971,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4011.5859375,
+        "time": 1791656032,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 3930.5859375,
+        "time": 1791656093,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4466.28125,
+        "time": 1791656153,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4553.9609375,
+        "time": 1791656214,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4543,
+        "time": 1791656274,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4417.51953125,
+        "time": 1791656335,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4660.15234375,
+        "time": 1791656395,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4919.76953125,
+        "time": 1791656456,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4768.3671875,
+        "time": 1791656517,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4444.91015625,
+        "time": 1791656578,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4574.10546875,
+        "time": 1791656638,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4594.546875,
+        "time": 1791656699,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4656.0625,
+        "time": 1791656760,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4684.40625,
+        "time": 1791656820,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4387.3828125,
+        "time": 1791656881,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4474.39453125,
+        "time": 1791656942,
+        "wait_seconds": 60
+      },
+      {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 4430.55078125,
+        "time": 1791657002,
+        "wait_seconds": 60
+      }
+    ],
+    "nominal_wait_seconds": 2760,
+    "minimum_admitted_mb": 6284.375,
+    "log": {
+      "bytes": 21370,
+      "sha256": "f1f5d3e03758db4140ce27e531b7ea188f7499474ebec246be043eba620834d6"
+    },
+    "processes_killed": 0
+  },
+  "role_boundary": "14a COMPLIED: no analysis artifacts, Firaxis EXE/DLL inspection, .env, Computer Use, game/engine runs, downloads, protected-input changes, push or merge; game DATA only through own loaders; only authorized external write is C3e impl-status.md",
+  "review": "implementer and Ponytail self-review, not independent acceptance",
+  "artifacts": {
+    "client/out/client.exe": {
+      "bytes": 2658304,
+      "sha256": "50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef"
+    },
+    "client/out/build.json": {
+      "bytes": 25035,
+      "sha256": "c8c597262966bdc6075725d792894777499891b39cbf9c06a3c416c46c4b9898"
+    },
+    "client/out/c3c-profile.json": {
+      "bytes": 429269,
+      "sha256": "3be40b6e8f1d7170b469a5e9a4f08a9f795f4528b494fe1744544bff6ac68bf3"
+    },
+    "client/out/memory-gates.jsonl": {
+      "bytes": 21370,
+      "sha256": "f1f5d3e03758db4140ce27e531b7ea188f7499474ebec246be043eba620834d6"
+    },
+    "client/out/m1-assets.json": {
+      "bytes": 25192,
+      "sha256": "5aec46473c8e8dc7873f7b7a2b5a6541086ff7fd0d359c70e8fab2a4487097b7"
+    },
+    "client/out/m1-calls.json": {
+      "bytes": 22158582,
+      "sha256": "4dcc66368633d14897500051abb2a0990121474934c8158b3135f58f68f40151"
+    },
+    "client/out/m1-contexts.json": {
+      "bytes": 80212,
+      "sha256": "14cc37576ff5a31afec003c37e08b367cc20363fe8516215306bd6ea027601de"
+    },
+    "client/out/m1-events.json": {
+      "bytes": 3140,
+      "sha256": "169bc284cfbaac2f420070b91d77bcc8d24b450d4897ee29f8736bb14f6612b7"
+    },
+    "client/out/m1-include-list.json": {
+      "bytes": 11077,
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca"
+    },
+    "client/out/m1-lua.json": {
+      "bytes": 55396,
+      "sha256": "4783f736d5ed763b4bd7d24b0d8336815cca5101c8219ac44e394ac3d53f7faa"
+    },
+    "client/out/m1-missing.json": {
+      "bytes": 3562,
+      "sha256": "7cfb59eff1024eb2f96ce93a1f3b42c31c1d3b9a9a78cc72fa1c87edea6637a9"
+    },
+    "client/out/m1-mounts.json": {
+      "bytes": 727756,
+      "sha256": "dc1a75e2776bfe232deb539f0f069f52a9b6871acc187249f6628346a5ca9ab8"
+    },
+    "client/out/m1-pregame.json": {
+      "bytes": 15816,
+      "sha256": "a05238ccb3880801d8f9c3844e2f3f047874114b730888dfce5c3e49298f7bef"
+    },
+    "client/out/m1-profile.json": {
+      "bytes": 1135,
+      "sha256": "f9ced5412182d8d4e94809bccca8c9c1db5ea870d0d9be467d8a3ab610214ffd"
+    },
+    "client/out/m1-provider-effects.json": {
+      "bytes": 127427,
+      "sha256": "43ba91c5bf78728202b86b0d7497483ce4ec9349cdb9644d1eaa2ac57077d501"
+    },
+    "client/out/m1-provider-state.json": {
+      "bytes": 17170,
+      "sha256": "0a141a75df5a11ed401616927fd35f253699e2046f6c87e134b7761a445e66cd"
+    },
+    "client/out/m1-providers.json": {
+      "bytes": 22158582,
+      "sha256": "4dcc66368633d14897500051abb2a0990121474934c8158b3135f58f68f40151"
+    },
+    "client/out/m1-tooltip-tree.json": {
+      "bytes": 3116,
+      "sha256": "e4b90d800c4fc4fc574ba19a337caaf13308d695a1b307a85e526392cbe09bba"
+    },
+    "client/out/m1-tree.json": {
+      "bytes": 2351411,
+      "sha256": "f89a3ba6eed5fcc4d4daa64f27cd507fed51e3f5fad02ed0e365a228a12d456b"
+    },
+    "client/out/m1-unresolved-includes.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "client/out/vectors/C2-AUDIO-menu.json": {
+      "bytes": 4313,
+      "sha256": "a6bffd567a0eca9dea1fca9997e94d5b78fd3916277b31c21b8b8de4aa00e53e"
+    },
+    "client/out/vectors/C2-AUDIO-menu.result.json": {
+      "bytes": 1880,
+      "sha256": "fc23837c9a431d4fe5a4d6b133df06df46346b2b0fed9290703ffc751d9b9c7b"
+    },
+    "client/out/vectors/C2-DB.json": {
+      "bytes": 13637,
+      "sha256": "9bd1998ad8ebf2425ffb2826abcb440e6b4fb3961111275d5a15b3a0405d2037"
+    },
+    "client/out/vectors/C2-DB.result.json": {
+      "bytes": 269241,
+      "sha256": "bf7f2c236e2e9609bb17ee4df11a4d5e527ffc6cb70d55aa83ad1eaefb1482c6"
+    },
+    "client/out/vectors/C2-DEFAULTS.json": {
+      "bytes": 2421,
+      "sha256": "2a3692b12ef9c6fc4a1bea9623b8b102a21b0ad4e506acc1041c4315fe739679"
+    },
+    "client/out/vectors/C2-DEFAULTS.result.json": {
+      "bytes": 10868,
+      "sha256": "d318e35af822995f95d03a83a7bcff4b4327bce07452e26c06470c550b44680b"
+    },
+    "client/out/vectors/C2-EDIT.json": {
+      "bytes": 10075,
+      "sha256": "8d6f2613a3ccec991511df38ae79a2aa34622001c30b6c6f13e38d47792e9f2e"
+    },
+    "client/out/vectors/C2-EDIT.result.json": {
+      "bytes": 114065,
+      "sha256": "25b713a7efe59c730b3c0b2cd745d3f31e638395a3ec32a35728079bf5716650"
+    },
+    "client/out/vectors/C2-ENV.json": {
+      "bytes": 8178,
+      "sha256": "7016f5948a803a9f34372fe49052f5219d520bd160aacc56c3c2b87f82aaab1d"
+    },
+    "client/out/vectors/C2-ENV.result.json": {
+      "bytes": 7945,
+      "sha256": "e5b61b983253132628b65146457c261851906ed40d3e5efe933a7bae5a119c11"
+    },
+    "client/out/vectors/C2-EVENT.json": {
+      "bytes": 5403,
+      "sha256": "6a0cc9770c2cd4e51bb04b2ab8649ceecd3f63367ab08883769f0da47aa8dfaf"
+    },
+    "client/out/vectors/C2-EVENT.result.json": {
+      "bytes": 102930,
+      "sha256": "eaa239df2db450a00bb881cb2cf3e911c9126187ec0866c4d7ab1707fd377c2f"
+    },
+    "client/out/vectors/C2-GAME-menu.json": {
+      "bytes": 2538,
+      "sha256": "6d5ebe9961c310db53296281aa8811bf9577808bfec79f875de2d257ea837d1c"
+    },
+    "client/out/vectors/C2-GAME-menu.result.json": {
+      "bytes": 8444,
+      "sha256": "9ffae714fe1820a553b2fcbb0b86c6940b11f34f0bcfa2921d2081ba17890746"
+    },
+    "client/out/vectors/C2-GAMECORE-exposure.json": {
+      "bytes": 8134,
+      "sha256": "29467cff1c5d66eecc4da74cfcf16da0fb88d98ce2a5a64534f99ea31737d64a"
+    },
+    "client/out/vectors/C2-GAMECORE-exposure.result.json": {
+      "bytes": 103475,
+      "sha256": "1caba62468b82532fedacea33431ec89f405ab9a0a87ebbc368734af2b3df680"
+    },
+    "client/out/vectors/C2-INPUT.json": {
+      "bytes": 3073,
+      "sha256": "1240895a393eeb64d5e13e0ec4dd5222c20de9b63237fbfe0dce91d239bdb2bf"
+    },
+    "client/out/vectors/C2-INPUT.result.json": {
+      "bytes": 9099,
+      "sha256": "6f0beeecd9e06ee858725f47e6a7813083d1fa47bba85b450f29c6f5524c05f3"
+    },
+    "client/out/vectors/C2-INSTANCE.json": {
+      "bytes": 11139,
+      "sha256": "de661b80da3f25fd5158ec751fde3b0f4a4037586d472ed7d067d9106bef2199"
+    },
+    "client/out/vectors/C2-INSTANCE.result.json": {
+      "bytes": 23427,
+      "sha256": "cb15d53e1ae58018c44483782313c6e16df8ec38bae40c0b118dbfdd7e6301a7"
+    },
+    "client/out/vectors/C2-LAYOUT.json": {
+      "bytes": 4016,
+      "sha256": "f033563c66a6c631f8568b405e0cb3fbd0c5c3511ab8532bad16912c06819a70"
+    },
+    "client/out/vectors/C2-LAYOUT.result.json": {
+      "bytes": 14096,
+      "sha256": "614857afca82466514268f59ad217ef109880d21b6b28237229166a35abc8389"
+    },
+    "client/out/vectors/C2-LIFETIME.json": {
+      "bytes": 2083,
+      "sha256": "8feffd15b86abcc9149b1fc53543b4e33df2bf9db8669539fa6b2e9df8fc4b6d"
+    },
+    "client/out/vectors/C2-LIFETIME.result.json": {
+      "bytes": 5284,
+      "sha256": "a212f09205cc43c31e00a07d7ec32f2716eeef30c201318ed5ba0c4a86449a95"
+    },
+    "client/out/vectors/C2-LOAD.json": {
+      "bytes": 11436,
+      "sha256": "799bd6aae61176d3918943eef262d969bcff7c857fd33302e000ae1e1163502a"
+    },
+    "client/out/vectors/C2-LOAD.result.json": {
+      "bytes": 18052,
+      "sha256": "139082fb51522fcbf0aa283bbda450313cd8e684be370064130c5d770c4233fd"
+    },
+    "client/out/vectors/C2-LOCALE.json": {
+      "bytes": 17014,
+      "sha256": "ed703559c40779267a12288c18a12c12a696d4b1d5d9c2b1ddeec4ab5fea6dde"
+    },
+    "client/out/vectors/C2-LOCALE.result.json": {
+      "bytes": 22011,
+      "sha256": "5a71a53f8bc7dc702387d306187111a52f8d9db98ddd276da1b188c7a57742f3"
+    },
+    "client/out/vectors/C2-MOD-menu.json": {
+      "bytes": 4691,
+      "sha256": "715bcaef7a16d53fecdbb4ca40e71e5c940d055316a5f1925e9e0087d4cd2ccd"
+    },
+    "client/out/vectors/C2-MOD-menu.result.json": {
+      "bytes": 13597,
+      "sha256": "b633e259e86254545a68509bad477e417c7d1f8acb8b7a17048e8fd22989350b"
+    },
+    "client/out/vectors/C2-NET-menu.json": {
+      "bytes": 2102,
+      "sha256": "207c3000b1c7e5d8d309bb5090f5b84f529ec65a5ed5441dfefc6985e4aa7781"
+    },
+    "client/out/vectors/C2-NET-menu.result.json": {
+      "bytes": 6149,
+      "sha256": "4e7b887772ecf9164fae660daf6e74f2be137a76622c7c8f8fc9c116b0220af4"
+    },
+    "client/out/vectors/C2-OPTIONS-menu.json": {
+      "bytes": 10111,
+      "sha256": "40ee7f333f63f492574c230faf17011fb35efe6394f3c1074ac7c1ae2e4a96a2"
+    },
+    "client/out/vectors/C2-OPTIONS-menu.result.json": {
+      "bytes": 191914,
+      "sha256": "d408536c18234e19084d6dd18d6ea5c3d610fb9412f4b2f4a68608d22e79efb1"
+    },
+    "client/out/vectors/C2-POPUP.json": {
+      "bytes": 4616,
+      "sha256": "327f9495eda7911c1f4bb67502449f955b33cc4c97b728ed3484dc9774aa589a"
+    },
+    "client/out/vectors/C2-POPUP.result.json": {
+      "bytes": 11075,
+      "sha256": "156187f970c7ebd641a6f9c9791826ea7f98e5b83590881b52f8ac8caeafd414"
+    },
+    "client/out/vectors/C2-PREGAME-menu.json": {
+      "bytes": 16328,
+      "sha256": "a6367ea2023a1389b0bd4c3b07ace7e4810a7e9de4235c5fa8d77a0aa6a63dfa"
+    },
+    "client/out/vectors/C2-PREGAME-menu.result.json": {
+      "bytes": 287689,
+      "sha256": "27473b677dbc62ca5d07398dc2b127fc130eeb134cd7f11dd00fab1307ef49c3"
+    },
+    "client/out/vectors/C2-SCALE.json": {
+      "bytes": 3072,
+      "sha256": "c9be62451870c9cc985ea21008f8505d780522f663df24ae5b78a0c035f33286"
+    },
+    "client/out/vectors/C2-SCALE.result.json": {
+      "bytes": 13928,
+      "sha256": "7e5b412e9af87fa2e0cbcca7e80bf41fa9eb9ef7fe255efdf222041fc45e135b"
+    },
+    "client/out/vectors/C2-SCROLL.json": {
+      "bytes": 7753,
+      "sha256": "ed35e1ed713ac4a604f92da6db9018d116da38928afddacc265661306f3a3368"
+    },
+    "client/out/vectors/C2-SCROLL.result.json": {
+      "bytes": 14705,
+      "sha256": "d7d44dcb52a5527bfd189154406b2b64578899a97a06d675c4cadd10809651e0"
+    },
+    "client/out/vectors/C2-STACK.json": {
+      "bytes": 5943,
+      "sha256": "a4770b76cf3c4e8e30ffb09469baee1a3503e4c32edfed30436a5cbf1bca3aad"
+    },
+    "client/out/vectors/C2-STACK.result.json": {
+      "bytes": 11493,
+      "sha256": "bf6024587109c7ecbccb32a99815d2e902917838733603d42669da2c0109452b"
+    },
+    "client/out/vectors/C2-STYLE.json": {
+      "bytes": 3796,
+      "sha256": "e9cd94df65bac60e51772d1ba25a05704c9a41cf3931f89bce0e597a7c7a5c1a"
+    },
+    "client/out/vectors/C2-STYLE.result.json": {
+      "bytes": 14485,
+      "sha256": "3588a85120013f58c33f4bc613ebebc120ab5f528da85b5f575c2cb070acca47"
+    },
+    "client/out/vectors/C2-TEXT.json": {
+      "bytes": 20527,
+      "sha256": "c665ba6a50904178b4ed470959576147cca7715a032944b60f08882c083fcefb"
+    },
+    "client/out/vectors/C2-TEXT.result.json": {
+      "bytes": 481999,
+      "sha256": "c82b60988ccd1716f94079d1e7e95c499997cf53a3a68177a1b0b0e5efbca935"
+    },
+    "client/out/vectors/C2-TEXTURE.json": {
+      "bytes": 3790,
+      "sha256": "895c858456f4d8e09643ec18d821009a2c88cc1dae7871d1301466b5798e704d"
+    },
+    "client/out/vectors/C2-TEXTURE.result.json": {
+      "bytes": 9991,
+      "sha256": "323c3a09db30468fec10b921e7660979f4fbd81f8cc7617d3e6886e538b4867d"
+    },
+    "client/out/vectors/C2-TIME.json": {
+      "bytes": 1900,
+      "sha256": "0e8bdb2677d2d7ef2a5a3da63c9bb1b60941a8b5daac64dd1707b1552faee896"
+    },
+    "client/out/vectors/C2-TIME.result.json": {
+      "bytes": 63012,
+      "sha256": "482143b660d9dd61ff19a46c0dc6f7e8b47a2a2730fffb4cad004e074b63139c"
+    },
+    "client/out/vectors/C2-TOOLTIP.json": {
+      "bytes": 10955,
+      "sha256": "8549891f94d170280a8e96fb107c4885581d2e7ee0cc34d2291ac20121043986"
+    },
+    "client/out/vectors/C2-TOOLTIP.result.json": {
+      "bytes": 8638,
+      "sha256": "696d40cec6d80129974ef21aa4b20a4b406155f0a2d01fa607a1b475c1f45645"
+    },
+    "client/out/vectors/summary.json": {
+      "bytes": 53408,
+      "sha256": "1d34bfeef2a2f55a3a010f9e761426ce3129425e924f423e1483dbc3ea76c0e8"
+    },
+    "client/spec/contract-vectors/C2-AUDIO-menu.json": {
+      "bytes": 11805,
+      "sha256": "ac2ff8f2cbeec5d7a5c664e080deb511c638d6eab2cefa19c7144dfe76be12a3"
+    },
+    "client/spec/contract-vectors/C2-DB.json": {
+      "bytes": 22787,
+      "sha256": "0923dcd092a353e818f1377ee969cec23509ecb5bb567f346a09fcc356c7e32d"
+    },
+    "client/spec/contract-vectors/C2-DEFAULTS.json": {
+      "bytes": 10353,
+      "sha256": "dd333212b24e69caedb408e8dd792192468adc02f3bb96ca1587383dcd3be466"
+    },
+    "client/spec/contract-vectors/C2-EDIT.json": {
+      "bytes": 32959,
+      "sha256": "b3961a009dc626da1505d1dce43fa2aee355b8d73ed1a5beb04c0561b08b9e9b"
+    },
+    "client/spec/contract-vectors/C2-ENV.json": {
+      "bytes": 23388,
+      "sha256": "baec90ee5ffa5be3a697bd3dbfd353fe1f61f36d4836fdc42c8e9ee51bf2db84"
+    },
+    "client/spec/contract-vectors/C2-EVENT.json": {
+      "bytes": 17703,
+      "sha256": "e857706a13e516517bc17ff4a5fa02a31303d322a5c4e7aee46734c194bd74b6"
+    },
+    "client/spec/contract-vectors/C2-GAME-menu.json": {
+      "bytes": 10410,
+      "sha256": "3ace80dd2066b30d932bb6d3b842ec790cdecb51fe9691d5300d5a0d18a114e9"
+    },
+    "client/spec/contract-vectors/C2-GAMECORE-exposure.json": {
+      "bytes": 18402,
+      "sha256": "4c14c529c8655641002c089f0abe0d210e13dc0045fe23f88929c8de07833052"
+    },
+    "client/spec/contract-vectors/C2-INPUT.json": {
+      "bytes": 10667,
+      "sha256": "80011755befcceac5761dc19b149b123535d072b5134bd36a1ebf63f8d749892"
+    },
+    "client/spec/contract-vectors/C2-INSTANCE.json": {
+      "bytes": 31333,
+      "sha256": "506c5a9561b3d3d9599717691a34df625aae37f83a7ffc82a6d6d159f09b9199"
+    },
+    "client/spec/contract-vectors/C2-LAYOUT.json": {
+      "bytes": 13564,
+      "sha256": "6618a90b094fd54014919e1e49ecb15613062783d0b39bf2c34f4d156e04b804"
+    },
+    "client/spec/contract-vectors/C2-LIFETIME.json": {
+      "bytes": 6983,
+      "sha256": "e86aeacdf717f9f8361a3a3b0a3c2e41b94d25d459855e74228f132613621553"
+    },
+    "client/spec/contract-vectors/C2-LOAD.json": {
+      "bytes": 31374,
+      "sha256": "2a1ce2ed40f8630619f99e6c7dc68e25f446211152995ac80d0d9a91fc16e50e"
+    },
+    "client/spec/contract-vectors/C2-LOCALE.json": {
+      "bytes": 49595,
+      "sha256": "7f08457abaa3f63763b01b8d612d28dde64b73eedafba9fcdbed3f6549846461"
+    },
+    "client/spec/contract-vectors/C2-MOD-menu.json": {
+      "bytes": 16724,
+      "sha256": "a80b947a4f40258d36ccad82e6b82a3d5a95740c0bff5ff57ee2781bf362b57c"
+    },
+    "client/spec/contract-vectors/C2-NET-menu.json": {
+      "bytes": 8006,
+      "sha256": "7b933360bd80ec02c9bd1f0b090f21c82ade71fb15c5bafb7de99b3b638354ea"
+    },
+    "client/spec/contract-vectors/C2-OPTIONS-menu.json": {
+      "bytes": 24555,
+      "sha256": "92a444818e551662931648d7eeef38e97313689359be8eb446fed9ce26b82c50"
+    },
+    "client/spec/contract-vectors/C2-POPUP.json": {
+      "bytes": 17427,
+      "sha256": "deda0102da56cb9fa0a9fef37bb168f1494f1d6ec099c45ebb20c798e208104d"
+    },
+    "client/spec/contract-vectors/C2-PREGAME-menu.json": {
+      "bytes": 29602,
+      "sha256": "8f00b6baf6fb93842eb8b8f0f3a31cbe7b9affd8cfb32f879406710ad06fb6ac"
+    },
+    "client/spec/contract-vectors/C2-SCALE.json": {
+      "bytes": 11712,
+      "sha256": "6b882c361cb10b0ab0fef28a209df1870ad43db3884c9a0a3a21cd0b9db064a5"
+    },
+    "client/spec/contract-vectors/C2-SCROLL.json": {
+      "bytes": 29164,
+      "sha256": "7f8e558ef6fa3a5b0aca0dc5fbfa1bcd74df38954848a9576d1098145509e874"
+    },
+    "client/spec/contract-vectors/C2-STACK.json": {
+      "bytes": 17012,
+      "sha256": "19a82bbba8b6cf92f1dce39eb80091a2e1b43f06743a21524be9b8a8b9e1eca5"
+    },
+    "client/spec/contract-vectors/C2-STYLE.json": {
+      "bytes": 13678,
+      "sha256": "f0ac75b6a92c2a6ffc14c7b74c92ee29324fb7aa12260e363d40b4f8ce0db7de"
+    },
+    "client/spec/contract-vectors/C2-TEXT.json": {
+      "bytes": 68151,
+      "sha256": "6edfca3335716c2736d06ab604b75196e545e95c55b43c9f65b874d7df174422"
+    },
+    "client/spec/contract-vectors/C2-TEXTURE.json": {
+      "bytes": 12545,
+      "sha256": "823571d81a4bed16cf7e604f690faa0190c469265b424589f37c0cad46b03830"
+    },
+    "client/spec/contract-vectors/C2-TIME.json": {
+      "bytes": 6178,
+      "sha256": "bb8fd593cb9feb0b66d21cd4b97be3f56a73d1d3ca37f745d5ee6e5b94d597ea"
+    },
+    "client/spec/contract-vectors/C2-TOOLTIP.json": {
+      "bytes": 27675,
+      "sha256": "902b27f48405c8589ca6eae95df7a4823bd9ce411e89ac71d7d0366531e147c8"
+    }
+  }
+}

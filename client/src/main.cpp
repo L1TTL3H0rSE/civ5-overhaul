@@ -99,8 +99,32 @@ int main(int argc, char **argv) {
                     "type(OptionsManager.GetFullscreen_Cached())=='boolean' and "
                     "OptionsManager.GetTurnNotifySmtpPassword_Cached()=='' and "
                     "not pcall(function() OptionsManager.CommitGameOptions() end)").boolean(), "Options getter arity and unsupported commit");
+                bool lookupLocation = false, callLocation = false;
+                for (size_t i = 0; i < lua.calls.a.size(); ++i) {
+                    const J &call = lua.calls[i];
+                    bool located = call.has("source") && call["line"].num() > 0 && call["diagnostic"].type == J::String;
+                    if (call["api"].str() == "OptionsManager.CommitGameOptions") lookupLocation = located;
+                    if (call["api"].str() == "Steam.SetOverlayNotificationPosition") callLocation = located;
+                }
+                require(lookupLocation && callLocation, "caught provider lookup/invocation keep Lua callsite");
+                lua.providerState["can_enable_mod_statuses"]["[\"fixture-mod\",1]"] = 3;
+                require(lua.evaluate(a, "return Modding.CanEnableMod({{'fixture-mod',1,Controls.Probe}})[1]==3").boolean(),
+                        "declared fixture status uses mod/version pair, not caller's extra button");
             }
             puts("PASS parser/hash/loader rejection self-checks");
+            {
+                UI tips(v, 3840, 2160, 2, false); LuaHost host(tips);
+                Node *basic = tips.create(parseXml("<Context ID='Basic'><Container ID='Root'/><Container ID='Store'/>"
+                    "<Label ID='Text'/><Grid ID='Grid'/><Button ID='Target'/></Context>"));
+                host.evaluate(basic, "TTManager:RegisterBasicControls(Controls.Root,Controls.Store,Controls.Text,Controls.Grid); return nil");
+                Node *owner = tips.create(parseXml("<Context ID='Owner'><ToolTipType Name='Tip'><Grid ID='TipGrid'>"
+                    "<Label ID='TipLabel'/></Grid></ToolTipType></Context>"), basic, basic, "TipOwner");
+                require(tips.tooltipTypes.size() == 1 && tips.tooltipTypes["Tip"]->parent == tips.tipContainer &&
+                    tips.tooltipTypes["Tip"]->owner == owner && tips.tooltipTypes["Tip"]->hidden && owner->children.empty(), "tooltip declaration ownership and hidden attachment");
+                tips.tipTarget = basic->controls["Target"];
+                require(host.evaluate(basic, "return not pcall(function() Controls.Target:SetToolTipString('changed') end)").boolean() &&
+                    tips.tooltipRefresh.a.size() == 1, "active tooltip refresh remains diagnosed with notification");
+            }
             return 0;
         }
         if (args.count("--vectors") || args.count("--loader-tests")) {
@@ -121,6 +145,7 @@ int main(int argc, char **argv) {
             UI ui(v, physical.x, physical.y);
             LuaHost lua(ui);
             lua.bootstrap();
+            ui.bootstrapTooltips();
             ui.loadContext("FrontEnd", NULL);
             ui.initialize(ui.root);
             lua.pump();
@@ -187,7 +212,9 @@ int main(int argc, char **argv) {
             }
             std::string tree = args.count("--dump-tree") ? args["--dump-tree"] : "client/out/m1-tree.json";
             writeText(tree, ui.dump(ui.root).dump() + "\n");
+            writeText("client/out/m1-tooltip-tree.json", ui.dump(ui.tooltipContext).dump() + "\n");
             ui.destroy(ui.root);
+            ui.destroy(ui.tooltipContext);
             writeText("client/out/m1-missing.json", ui.missing.dump() + "\n");
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
             writeText(args.count("--dump-providers") ? args["--dump-providers"] : "client/out/m1-providers.json", lua.calls.dump() + "\n");

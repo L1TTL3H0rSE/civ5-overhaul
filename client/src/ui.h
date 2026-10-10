@@ -54,6 +54,9 @@ struct Node {
     Node *caption, *checkImage, *shuttle, *displayButton, *popup, *scroll, *entryStack, *up, *down, *bar, *selectionOwner;
     std::map<int, int> callbacks;
     std::map<std::string, int> handlers;
+    std::string toolTipString;
+    J toolTipType;
+    bool toolTipEligible;
     Vec size, offset, textureOffset, textOffset;
     Rect rect;
     Color color;
@@ -97,6 +100,9 @@ class UI {
     Vec screen;
     double scale;
     Node *root;
+    Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
+    std::map<std::string, Node *> tooltipTypes;
+    J tooltipRefresh;
     Hooks *hooks;
     J missing;
     std::map<std::string, Color> colors;
@@ -112,6 +118,9 @@ class UI {
     Xml styled(const Xml &x, Node *owner) const;
     Node *create(const Xml &x, Node *parent = NULL, Node *owner = NULL, const std::string &instance = "");
     Node *loadContext(const std::string &instance, Node *parent, const Xml *declaration = NULL);
+    void bootstrapTooltips();
+    void declareTooltip(Node *owner, const Xml &xml);
+    void tooltipChanged(Node *node);
     void initialize(Node *node);
     void destroy(Node *node);
     void calculate(Node *node);
@@ -120,7 +129,7 @@ class UI {
     void setValue(Node *node, double value);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
-    Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL);
+    Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
     void layout(Node *node);
     void setText(Node *node, const std::string &text, bool localized = false);
     std::string localize(const std::string &text, const J &args, Node *node = NULL);

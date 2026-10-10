@@ -460,6 +460,7 @@ struct VectorFixture {
 };
 static J evaluateVector(Vfs &v, const std::string &family, const J &in) {
     J extended;
+    if (in["c2d_protocol"].boolean()) return c2dVector(v, family, in);
     if (in["c3c_protocol"].boolean()) return c2cVector(v, family, in);
     if (c2bVector(v, family, in, extended)) return extended;
     Vec viewport = vec(in["viewport"]);

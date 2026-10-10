@@ -1,5 +1,43 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C3e provider pass
+
+**PARTIAL: 38/45 eager contexts complete; 479 PASS / 2 FAIL of 481.** All 481
+vectors have actual outcomes in 27 families, including all 91 C2d additions.
+All 96 includes complete; 24 UI member captures are distinguished from zero
+gameplay invocations, and eight scratch-deal calls return one nil. All 40
+invoked callbacks complete. There are 37 diagnostic-free eager contexts;
+ToolTips completes separately and does not change the denominator of 45.
+
+Implemented cold-menu InStrategicView and Path, bounded en_US Locale,
+read-only audio knobs, tooltip support/state and indexed instances. The seven
+unfinished contexts reach four explicit boundaries: eager Options SMTP-cache
+setter, real non-Lua map preview, nonempty CanEnableMod status and GameTypes
+exposure in the two load screens. The remaining two color vectors return
+float32-derived components that exceed unchanged decimal expectations at the
+unchanged 1e-9 tolerance. See [provider questions](spec/c3e-open-questions.md),
+[evidence](../stand/evidence/c3e-m1.json) and [REPORT](../host/REPORT.md).
+
+Runs explicitly select the existing `C3c-cold-menu-profile-1` named fixture.
+Frozen, hash-named vector DATA copies remain separate from the drifted live
+Debug snapshot. No owner profile or expectation was fabricated. Windows ICU
+72.1.0.4 is the declared en_US backend; full native ICU parity is NOT VERIFIED.
+Final own P2 (3834x2120) PNG is `fda8f35d...`, unchanged versus C3d. Renderer,
+layout, clipping, sampling and text placement were not changed. Owner M1
+acceptance and pixels remain **NOT VERIFIED**.
+
+After the build, self-test and full vector run below, regenerate the final
+own capture and checked evidence with:
+
+```powershell
+python client/tools/c3e_capture.py
+python client/tools/c3e_report.py
+```
+
+The capture tool explicitly supplies `client/out/c3c-profile.json`; it records
+executable/profile identities and timestamps. The report rejects stale capture
+outputs, missing/duplicate vector outcomes and disagreement with expectations.
+
 ## C3d P2 measurements
 
 **PARTIAL / FAIL; 0 of 9 pixel discrepancies closed.** All nine gated rebuilds

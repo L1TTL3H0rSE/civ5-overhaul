@@ -36,7 +36,6 @@ class LuaHost : public Hooks {
     static int call(lua_State *L);
     static int controlIndex(lua_State *L);
     static int providerIndex(lua_State *L);
-    static int globalIndex(lua_State *L);
     static int eventIndex(lua_State *L);
     static int readOnly(lua_State *L);
     static int rowIndex(lua_State *L);
@@ -76,6 +75,12 @@ class LuaHost : public Hooks {
     static bool menuProvider(const std::string &name);
     static bool pregameProvider(const std::string &name);
     static bool optionsProvider(const std::string &name);
+    static bool environmentProvider(const std::string &name);
+    int environmentCall(lua_State *L, const std::string &name);
+    static bool localeProvider(const std::string &name);
+    int localeCall(lua_State *L, const std::string &name);
+    int audioCall(lua_State *L, const std::string &name);
+    int tooltipCall(lua_State *L, Node *node, const std::string &name);
     int options(lua_State *L, const std::string &name);
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
