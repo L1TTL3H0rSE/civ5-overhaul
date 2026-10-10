@@ -2,6 +2,7 @@
 #include "../host.cpp"
 #define CIV5_CORE_EXPORTS
 #include "civ5core64.h"
+#include "commands.h"
 #include <psapi.h>
 extern void r1_close_logs();
 
@@ -11,27 +12,129 @@ struct Core {
     ICvGameContext1* context;
     Database::Connection db, text;
     Engine engine;
-    bool initialized, localized, loaded, attachmentReady;
+    bool initialized, localized, loaded, attachmentReady, busy, failed, humanPhase, pendingDiplomacy;
     lua_State* attached;
     DWORD thread;
     civ5core_handle id;
     std::string directory;
     std::string previousJournal;
     bool hadJournal;
+    int sequence, player;
+    std::vector<Action> history;
+    std::string boundary;
     Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
-        attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false) {}
+        busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
 std::string coreError;
+std::string coreJson;
 char attachedKey;
 
 void requireCore(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
-void checkHandle(civ5core_handle id) {
+void checkHandle(civ5core_handle id, bool allowPending = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+    requireCore(!core->busy || (allowPending && core->pendingDiplomacy), "core calls cannot reenter an engine operation");
+}
+void checkLoaded(civ5core_handle id, bool allowPending = false) {
+    checkHandle(id, allowPending);
+    requireCore(core->loaded && !core->failed && g.status != "fail", "operation requires a healthy loaded core; close after an error");
+}
+void ensureBoundary() {
+    if (!core->boundary.empty()) return;
+    requireCore(snapshot(core->context, "initial"), "initial command observation/audit failed");
+    requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    core->boundary = "initial";
+}
+struct CoreOperation {
+    bool busy, pending;
+    CoreOperation() : busy(core->busy), pending(core->pendingDiplomacy) { core->busy = true; core->pendingDiplomacy = false; }
+    ~CoreOperation() { core->busy = busy; core->pendingDiplomacy = pending; }
+};
+std::string readArtifact(const std::string& name) {
+    std::ifstream file((std::string(g.arg("out")) + "\\" + name).c_str(), std::ios::binary);
+    requireCore(file.good(), "cannot read core audit artifact");
+    std::ostringstream bytes; bytes << file.rdbuf();
+    requireCore(!file.bad(), "core audit artifact read failed");
+    return bytes.str();
+}
+// Generated snapshots have fixed formatting; match Rust's unchanged_snapshot field set.
+std::string gameValues(const std::string& snapshot) {
+    size_t hashes = snapshot.find(",\n \"state_hash\""), values = snapshot.find(",\n \"players\"");
+    requireCore(hashes != std::string::npos && values != std::string::npos && hashes < values, "unrecognized snapshot audit format");
+    return snapshot.substr(0, hashes) + snapshot.substr(values);
+}
+std::string commandReply(const char* status, const std::string& name, const std::string& error) {
+    CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+    return "{\"version\":1,\"id\":" + num(core->sequence) + ",\"status\":" + jstr(status)
+        + ",\"pid\":" + num(GetCurrentProcessId())
+        + ",\"turn\":" + num(game->GetGameTurn()) + ",\"active_player\":" + num(game->GetActivePlayer())
+        + ",\"phase\":" + jstr(g.diplomacyFrom >= 0 ? "diplomacy" : core->humanPhase ? "human_active" : "initial")
+        + ",\"snapshot\":" + jstr("snap_" + name + ".json") + ",\"error\":" + (error.empty() ? "null" : jstr(error)) + "}";
+}
+void requestAudit(const std::string& request, const std::string& reply) {
+    FILE* file = fopen((std::string(g.arg("out")) + "\\core_requests.jsonl").c_str(), "ab");
+    requireCore(file != NULL, "cannot open core request audit");
+    std::string row = "{\"request\":" + jstr(request) + ",\"reply\":" + reply + "}\n";
+    bool wrote = fwrite(row.data(), 1, row.size(), file) == row.size();
+    int closed = fclose(file);
+    requireCore(wrote && !closed, "cannot write core request audit");
+}
+
+const char* submitRequest(const char* request, bool diplomacy = false) {
+    ensureBoundary();
+    requireCore(request != NULL, "null command request");
+    std::string line(request);
+    requireCore(line.size() <= 1024 && line.find_first_of("\n\r") == std::string::npos, "request must be one line of at most 1024 bytes");
+    for (size_t i = 0; i < line.size(); ++i)
+        requireCore((line[i] >= 32 && line[i] <= 126) || line[i] == '\t', "request must be ASCII text");
+    std::istringstream input(line); std::string version, idToken, actionLine, error; int id = 0;
+    requireCore((input >> version >> idToken) && requestId(idToken, id) && core->sequence < INT_MAX && id == core->sequence + 1,
+                "invalid request id: expected next positive integer");
+    std::getline(input, actionLine);
+    core->sequence = id;
+    Action action;
+    DiplomacyChoice answer;
+    CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+    bool valid = version == "1";
+    if (diplomacy) valid = parseDiplomacyChoice(version, actionLine, game->GetGameTurn(), answer, error);
+    else if (!valid) error = "unsupported protocol version";
+    else valid = parseAction(num(id) + actionLine, id, core->humanPhase, core->history, action, error)
+        && checkAction(core->context, core->engine, action, error, true);
+    requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    std::string before = readArtifact("snap_" + core->boundary + ".json");
+    std::string beforeObservation = readArtifact("obs_" + core->boundary + "_p" + num(core->player) + ".json");
+    if (valid) {
+        if (diplomacy) {
+            valid = applyDiplomacyChoice(core->context, core->engine, answer, game->GetGameTurn(), error);
+            if (!valid) core->failed = true;
+        } else {
+            stageBegin(action.type == "end_turn" ? "turn" : "command");
+            valid = executeAction(core->context, core->engine, action, error);
+            // An executed turn may have advanced engine state even when its visible projection did not.
+            if (!valid && action.type == "end_turn") core->failed = true;
+            requireCore(g.errMsg.empty(), g.errMsg.c_str());
+            requireCore(stageEnd(true), "command stage failed");
+            if (valid) { core->history.push_back(action); core->humanPhase = core->humanPhase || action.phase == "human_active"; }
+        }
+        requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    }
+    // A diplomacy reply consumes another request ID while the outer turn stack stays alive.
+    std::string name = "step_" + num(core->sequence);
+    requireCore(snapshot(core->context, name.c_str()), "command snapshot/audit failed");
+    requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    if (!valid && !core->failed && (gameValues(before) != gameValues(readArtifact("snap_" + name + ".json"))
+        || beforeObservation != readArtifact("obs_" + name + "_p" + num(core->player) + ".json"))) {
+        core->failed = true;
+        error = "rejection changed state or player observation: " + error;
+    }
+    core->boundary = name;
+    coreJson = commandReply(core->failed ? "error" : valid ? "ok" : "rejected", name, error);
+    requestAudit(line, coreJson);
+    return coreJson.c_str();
 }
 void commitGate() {
     PERFORMANCE_INFORMATION info = {}; info.cb = sizeof info;
@@ -142,7 +245,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         core->hadJournal = journalSize != 0; if (journalSize) core->previousJournal = journal;
         requireCore(SetEnvironmentVariableA("CIV5_R1_JOURNAL", (out + "\\calls.jsonl").c_str()) != FALSE, "cannot set journal destination");
         g = Run(); g.args["out"] = out; g.args["db"] = dbPath; g.args["text"] = textPath;
-        g.args["dll"] = dll; g.args["mode"] = "load"; g_logDir = out;
+        g.args["dll"] = dll; g.args["mode"] = "load"; g.args["session"] = "core"; g_logDir = out;
         if (options->mods_registry && *options->mods_registry) {
             g.args["mods"] = absolutePath(options->mods_registry); activatedMods.load(g.arg("mods"));
         }
@@ -191,6 +294,8 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         r1_call("core.loaded.lock_depth", num(core->engine.depth).c_str());
         requireCore(g.status != "fail", g.errMsg.c_str());
         core->loaded = true;
+        core->player = CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetActivePlayer();
+        g.observePlayers.push_back(core->player); g.args["observation-version"] = "2";
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
@@ -219,6 +324,35 @@ extern "C" int civ5core_lua_attach(civ5core_handle id, lua_State* L) {
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
 extern "C" const char* civ5core_last_error(void) { return coreError.c_str(); }
+extern "C" const char* civ5core_observe(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id, true); CoreOperation operation; ensureBoundary();
+        if (!playerObservation(core->context, core->engine.script.state(), &core->db, core->player, coreJson, coreError)) throw std::runtime_error(coreError);
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}
+extern "C" const char* civ5core_legal_commands(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id, true); CoreOperation operation; ensureBoundary();
+        requireCore(core->sequence < INT_MAX, "command sequence exhausted");
+        coreJson = coreLegalCommands(core->context, core->engine, core->sequence + 1);
+        requireCore(g.errMsg.empty(), g.errMsg.c_str());
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}
+extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) {
+    coreError.clear();
+    bool entered = false;
+    try {
+        checkLoaded(id, true); entered = true;
+        bool diplomacy = core->pendingDiplomacy;
+        CoreOperation operation;
+        return submitRequest(request, diplomacy);
+    }
+    catch (const std::exception& error) { if (entered) core->failed = true; coreError = error.what(); return NULL; }
+}
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();
     try { checkHandle(id); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core"); destroyCore(); return coreError.empty() ? 1 : 0; }

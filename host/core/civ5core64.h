@@ -28,6 +28,15 @@ CIV5CORE_API int civ5core_load_save(civ5core_handle handle, const char* save_cop
 CIV5CORE_API int civ5core_lua_attach(civ5core_handle handle, lua_State* caller_state);
 CIV5CORE_API const char* civ5core_last_error(void);
 CIV5CORE_API int civ5core_close(civ5core_handle handle);
+/* CL3 additive API. JSON pointers are borrowed until the next JSON-returning call.
+ * NULL means an ABI failure (last_error); a command refusal is status:"rejected".
+ * Requests use the existing host wire: 1 ID TURN human_active PLAYER UNIT TYPE X Y SYMBOL.
+ * IDs start at 1 and advance after each accepted envelope, including a refusal.
+ * Snapshot/audit files remain private diagnostics, never player-visible input.
+ */
+CIV5CORE_API const char* civ5core_observe(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_legal_commands(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_submit(civ5core_handle handle, const char* request);
 #ifdef __cplusplus
 }
 #endif

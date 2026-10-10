@@ -833,7 +833,7 @@ struct Engine : EngineStubs {
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override { R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
 #ifdef CIV5_HOST_X64
-        if (!strcmp(g.arg("session"), "stdio") && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
+        if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyMessage = message;
             if (state==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN)
                 g.diplomacyMessage += "\nThis boundary supports Sorry. The hostile response is not implemented (R11-09).";

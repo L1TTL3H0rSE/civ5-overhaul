@@ -145,11 +145,11 @@ static bool readActions(const char* path, std::vector<Action>& actions, std::str
 
 // Preflight reads readiness at the last accepted action boundary; a rejection must not refresh caches.
 static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& err, bool singleStep = false) {
-    ICvGame1* game = ctx->GetGame();
+    CvInterfacePtr<ICvGame1> game(ctx->GetGame());
     if (game->GetGameTurn() != a.turn || game->GetActivePlayer() != a.player) {
         err = "action " + num(a.seq) + ": wrong turn or active player"; return false;
     }
-    ICvPlayer1* pl = game->GetPlayer((PlayerTypes)a.player);
+    CvInterfacePtr<ICvPlayer1> pl(game->GetPlayer((PlayerTypes)a.player));
     if (a.phase == "human_active" && (!pl->IsHuman() || !pl->IsTurnActive())) {
         err = "action phase is not human_active"; return false;
     }
@@ -168,11 +168,10 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         else if (a.type == "policy") predicate = lp + ":CanAdoptPolicy(" + num(id) + ",false)";
         else if (a.type == "policy_branch") predicate = "not " + lp + ":IsPolicyBranchUnlocked(" + num(id) + ") and " + lp + ":CanUnlockPolicyBranch(" + num(id) + ")";
         else {
-            ICvCity1* city = a.unit < 0 ? NULL : pl->GetCity(a.unit);
+            CvInterfacePtr<ICvCity1> city(a.unit < 0 ? NULL : pl->GetCity(a.unit));
             if (!city || city->GetOwner() != a.player || city->GetX() != a.x || city->GetY() != a.y) { err = "production city missing, foreign, or coordinates mismatch"; return false; }
             std::string lc = lp + ":GetCityByID(" + num(a.unit) + ")";
             predicate = lc + (a.type == "train" ? ":CanTrain(" : a.type == "project" ? ":CanCreate(" : a.type == "process" ? ":CanMaintain(" : ":CanConstruct(") + num(id) + (a.type == "project" ? ",0,0)" : a.type == "process" ? ",0)" : ",0,0,0,0)");
-            city->Destroy();
         }
         if (!readOnlyScalar(engine.script.state(), predicate, allowed)) { err = "cannot observe command applicability"; return false; }
         if (!allowed) { err = "research/production/policy branch command not applicable"; return false; }
@@ -201,27 +200,28 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         }
     }
     if (promotionAction(a.type)) {
-        ICvUnit1* u = pl->GetUnit(a.unit); int id = actionInfo(ctx, a, engine.db), allowed = 0;
+        CvInterfacePtr<ICvUnit1> u(pl->GetUnit(a.unit)); int id = actionInfo(ctx, a, engine.db), allowed = 0;
         if (!u || u->IsBusy() || id < 0 || !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanPromote(" + num(id) + ",-1)", allowed) || !allowed) {
             err = "promotion not applicable to the owned unit"; return false;
         }
     }
     if (a.type == "move" || a.type == "skip" || a.type == "found" || a.type == "build" || attackAction(a.type)) {
-        ICvUnit1* u = pl->GetUnit(a.unit);
+        CvInterfacePtr<ICvUnit1> u(pl->GetUnit(a.unit));
         if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
         if (attackAction(a.type)) {
-            ICvPlayer1* enemy = game->GetPlayer((PlayerTypes)a.targetPlayer);
-            ICvUnit1* target = enemy ? enemy->GetUnit(a.targetUnit) : NULL;
-            ICvTeam1* team = ctx->GetTeam(pl->GetTeam());
-            bool hostile = target && team->IsAtWar(target->GetTeam()); team->Destroy();
+            CvInterfacePtr<ICvPlayer1> enemy(game->GetPlayer((PlayerTypes)a.targetPlayer));
+            CvInterfacePtr<ICvUnit1> target(enemy ? enemy->GetUnit(a.targetUnit) : NULL);
+            CvInterfacePtr<ICvTeam1> team(ctx->GetTeam(pl->GetTeam()));
+            bool hostile = target && team->IsAtWar(target->GetTeam());
             if (!target || !target->IsCombatUnit() || !hostile || target->GetX() != a.x || target->GetY() != a.y) {
                 err = "attack target missing, noncombat, not at war, or coordinates mismatch"; return false;
             }
-            ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
-            ICvPlot1* to = ctx->GetMap()->GetPlot(a.x, a.y);
+            CvInterfacePtr<ICvMap1> map(ctx->GetMap());
+            CvInterfacePtr<ICvPlot1> from(map->GetPlot(u->GetX(), u->GetY()));
+            CvInterfacePtr<ICvPlot1> to(map->GetPlot(a.x, a.y));
             int allowed = 0;
             std::string lu = lp + ":GetUnitByID(" + num(a.unit) + ")";
-            if (!to || to->IsCity() || !to->IsVisible(pl->GetTeam(), false) || target->IsInvisible(pl->GetTeam(), false) || (a.type == "attack" && !from->IsAdjacent(to)) ||
+            if (!to || to->IsCity() || !to->IsVisible(pl->GetTeam(), false) || target->IsInvisible(pl->GetTeam(), false) || (a.type == "attack" && !from->IsAdjacent(to.get())) ||
                 !readOnlyScalar(engine.script.state(), a.type == "ranged_attack" ? lu + ":CanRangeStrikeAt(" + num(a.x) + "," + num(a.y) + ",true,false)" : lu + ":IsCanAttackWithMoveNow() and not " + lu + ":IsCanAttackRanged() and " + lu + ":CanMoveOrAttackInto(Map.GetPlot(" + num(a.x) + "," + num(a.y) + "),0,1)", allowed) || !allowed) {
                 err = "attack requires a visible legal destination (adjacent for melee)"; return false;
             }
@@ -233,7 +233,6 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
                 if (other) other->Destroy();
             }
             if (defenders != 1) { err = "attack requires exactly one combat unit on target"; return false; }
-            from->Destroy(); to->Destroy(); target->Destroy(); enemy->Destroy();
         }
         if (a.type == "build") {
             int id = actionInfo(ctx, a, engine.db), allowed = 0;
@@ -249,38 +248,37 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
             }
         }
         if (a.type == "move") {
-            if (a.x < 0 || a.y < 0 || a.x >= ctx->GetMap()->GetGridWidth() || a.y >= ctx->GetMap()->GetGridHeight()) {
+            CvInterfacePtr<ICvMap1> map(ctx->GetMap());
+            if (a.x < 0 || a.y < 0 || a.x >= map->GetGridWidth() || a.y >= map->GetGridHeight()) {
                 err = "move destination not applicable: outside map"; return false;
             }
-            ICvPlot1* to = ctx->GetMap()->GetPlot(a.x, a.y);
+            CvInterfacePtr<ICvPlot1> to(map->GetPlot(a.x, a.y));
             // The mission pathfinder treats the requested tile as a destination, including stacking/territory rules.
-            if (!to || (u->GetX() == a.x && u->GetY() == a.y) || !u->CanMoveInto(to, CvUnit::MOVEFLAG_DESTINATION)) {
-                if (to) to->Destroy();
+            if (!to || (u->GetX() == a.x && u->GetY() == a.y) || !u->CanMoveInto(to.get(), CvUnit::MOVEFLAG_DESTINATION)) {
                 err = "move destination not applicable: cannot end movement on target"; return false;
             }
             int canStart = -1;
             std::string lu = lp + ":GetUnitByID(" + num(a.unit) + ")";
             if (!readOnlyScalar(engine.script.state(), lu + ":CanStartMission(" + num(infoType(ctx, "MISSION_MOVE_TO"))
                 + "," + num(a.x) + "," + num(a.y) + ",nil,0)", canStart) || canStart != 1) {
-                to->Destroy(); err = "move mission not applicable to the owned unit"; return false;
+                err = "move mission not applicable to the owned unit"; return false;
             }
             // P2 accepts one adjacent step, not a partially executed multi-turn route.
             if (singleStep) {
-                ICvPlot1* from = ctx->GetMap()->GetPlot(u->GetX(), u->GetY());
-                bool adjacent = from->IsAdjacent(to); from->Destroy();
-                if (!adjacent) { to->Destroy(); err = "session move requires an adjacent destination"; return false; }
+                CvInterfacePtr<ICvPlot1> from(map->GetPlot(u->GetX(), u->GetY()));
+                bool adjacent = from->IsAdjacent(to.get());
+                if (!adjacent) { err = "session move requires an adjacent destination"; return false; }
 #ifdef CIV5_HOST_X64
                 int firstPlot = -2;
                 if (!readOnlyScalar(engine.script.state(), lu + ":GetMoveMissionFirstPlot(Map.GetPlot(" + num(a.x) + "," + num(a.y) + "))", firstPlot)) {
-                    to->Destroy(); err = "native move path preview unavailable"; return false;
+                    err = "native move path preview unavailable"; return false;
                 }
-                if (firstPlot != a.y * ctx->GetMap()->GetGridWidth() + a.x) {
-                    to->Destroy(); err = "move mission refused: native path first plot=" + num(firstPlot)
-                        + " differs from adjacent destination=" + num(a.y * ctx->GetMap()->GetGridWidth() + a.x); return false;
+                if (firstPlot != a.y * map->GetGridWidth() + a.x) {
+                    err = "move mission refused: native path first plot=" + num(firstPlot)
+                        + " differs from adjacent destination=" + num(a.y * map->GetGridWidth() + a.x); return false;
                 }
 #endif
             }
-            to->Destroy();
         }
     }
     if (a.type == "end_turn") {
