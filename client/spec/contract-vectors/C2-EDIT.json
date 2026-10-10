@@ -1,0 +1,1036 @@
+{
+  "schema": 1,
+  "family": "C2-EDIT",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-EDIT.checkbox-default",
+      "rules": [
+        "C2-EDIT-02",
+        "C2-EDIT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-CHECKBOX-XML; UI-EDIT-CHECKBOX-LAYOUT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<CheckBox ID=\"SkipIntroVideoCheck\"/>",
+        "operations": [
+          {
+            "call": "IsChecked",
+            "args": [],
+            "target": "SkipIntroVideoCheck"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          32,
+          32
+        ],
+        "check_size": [
+          32,
+          32
+        ],
+        "check_offset": [
+          0,
+          0
+        ],
+        "caption_anchor": "L,C",
+        "caption_side": "O,I",
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.check-lua-truth-false",
+      "rules": [
+        "C2-EDIT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-CHECKBOX-VALUE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<CheckBox ID=\"SkipIntroVideoCheck\" IsChecked=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCheckHandler",
+            "args": [
+              "counting handler"
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "SetCheck",
+            "args": [
+              false
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "IsChecked",
+            "args": [],
+            "target": "SkipIntroVideoCheck"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "handler_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.check-lua-truth-nil",
+      "rules": [
+        "C2-EDIT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-CHECKBOX-VALUE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<CheckBox ID=\"SkipIntroVideoCheck\" IsChecked=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCheckHandler",
+            "args": [
+              "counting handler"
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "SetCheck",
+            "args": [
+              null
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "IsChecked",
+            "args": [],
+            "target": "SkipIntroVideoCheck"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "handler_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.check-lua-truth-zero",
+      "rules": [
+        "C2-EDIT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-CHECKBOX-VALUE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<CheckBox ID=\"SkipIntroVideoCheck\" IsChecked=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCheckHandler",
+            "args": [
+              "counting handler"
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "SetCheck",
+            "args": [
+              0
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "IsChecked",
+            "args": [],
+            "target": "SkipIntroVideoCheck"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        ],
+        "handler_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.check-lua-truth-true",
+      "rules": [
+        "C2-EDIT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-CHECKBOX-VALUE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<CheckBox ID=\"SkipIntroVideoCheck\" IsChecked=\"1\"/>",
+        "operations": [
+          {
+            "call": "RegisterCheckHandler",
+            "args": [
+              "counting handler"
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "SetCheck",
+            "args": [
+              true
+            ],
+            "target": "SkipIntroVideoCheck"
+          },
+          {
+            "call": "IsChecked",
+            "args": [],
+            "target": "SkipIntroVideoCheck"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        ],
+        "handler_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.edit-number-text",
+      "rules": [
+        "C2-EDIT-05",
+        "C2-EDIT-06",
+        "C2-EDIT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-EDITBOX-TEXT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"AutosaveTurnsEdit\" EditMode=\"1\" Size=\"50,24\" Font=\"TwCenMT24\" NumberInput=\"1\" MaxLength=\"3\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "12"
+            ],
+            "target": "AutosaveTurnsEdit"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "AutosaveTurnsEdit"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          24
+        ],
+        "call_results": [
+          [],
+          [
+            {
+              "type": "string",
+              "value": "12"
+            }
+          ]
+        ],
+        "edit_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.edit-empty",
+      "rules": [
+        "C2-EDIT-05",
+        "C2-EDIT-06",
+        "C2-EDIT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-EDITBOX-TEXT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"AutosaveTurnsEdit\" EditMode=\"1\" Size=\"50,24\" Font=\"TwCenMT24\" NumberInput=\"1\" MaxLength=\"3\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              ""
+            ],
+            "target": "AutosaveTurnsEdit"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "AutosaveTurnsEdit"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          24
+        ],
+        "call_results": [
+          [],
+          [
+            {
+              "type": "string",
+              "value": ""
+            }
+          ]
+        ],
+        "edit_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.edit-programmatic-nonnumeric",
+      "rules": [
+        "C2-EDIT-05",
+        "C2-EDIT-06",
+        "C2-EDIT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-EDITBOX-TEXT"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<EditBox ID=\"AutosaveTurnsEdit\" EditMode=\"1\" Size=\"50,24\" Font=\"TwCenMT24\" NumberInput=\"1\" MaxLength=\"3\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "AB"
+            ],
+            "target": "AutosaveTurnsEdit"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "AutosaveTurnsEdit"
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          24
+        ],
+        "call_results": [
+          [],
+          [
+            {
+              "type": "string",
+              "value": "AB"
+            }
+          ]
+        ],
+        "edit_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.edit-callback-overload",
+      "rules": [
+        "C2-EDIT-06",
+        "C2-EDIT-16",
+        "C2-EDIT-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-EDITBOX-CALLBACK; UI-EDIT-EDITBOX-TEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "control_source": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+          "control_id": "EditCivName"
+        },
+        "operations": [
+          {
+            "call": "RegisterCallback",
+            "args": [
+              "Validate function"
+            ],
+            "target": "EditCivName"
+          },
+          {
+            "call": "SetText",
+            "args": [
+              "Rome"
+            ],
+            "target": "EditCivName"
+          },
+          {
+            "call": "GetText",
+            "args": [],
+            "target": "EditCivName"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "string",
+              "value": "Rome"
+            }
+          ]
+        ],
+        "edit_callback_calls": 0,
+        "numeric_event_argument_required": false,
+        "argument_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.ui-scale-slider-start",
+      "rules": [
+        "C2-EDIT-08",
+        "C2-EDIT-09",
+        "C2-EDIT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-SLIDER-XML; UI-EDIT-SLIDER-VALUE"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Slider ID=\"UIScaleSlider\" Style=\"Slider\" Length=\"230\" WheelSteps=\"8\"/>",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "counting handler"
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              0
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "GetValue",
+            "args": [],
+            "target": "UIScaleSlider"
+          }
+        ]
+      },
+      "expected": {
+        "track_size": [
+          230,
+          32
+        ],
+        "shuttle_size": [
+          32,
+          32
+        ],
+        "travel": 208,
+        "shuttle_axis_offset": -5,
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "number",
+              "value": 0
+            }
+          ]
+        ],
+        "slider_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.ui-scale-slider-middle",
+      "rules": [
+        "C2-EDIT-08",
+        "C2-EDIT-09",
+        "C2-EDIT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-SLIDER-XML; UI-EDIT-SLIDER-VALUE"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Slider ID=\"UIScaleSlider\" Style=\"Slider\" Length=\"230\" WheelSteps=\"8\"/>",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "counting handler"
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              0.5
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "GetValue",
+            "args": [],
+            "target": "UIScaleSlider"
+          }
+        ]
+      },
+      "expected": {
+        "track_size": [
+          230,
+          32
+        ],
+        "shuttle_size": [
+          32,
+          32
+        ],
+        "travel": 208,
+        "shuttle_axis_offset": 99,
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "number",
+              "value": 0.5
+            }
+          ]
+        ],
+        "slider_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.ui-scale-slider-end",
+      "rules": [
+        "C2-EDIT-08",
+        "C2-EDIT-09",
+        "C2-EDIT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-SLIDER-XML; UI-EDIT-SLIDER-VALUE"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Slider ID=\"UIScaleSlider\" Style=\"Slider\" Length=\"230\" WheelSteps=\"8\"/>",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "counting handler"
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              1
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "GetValue",
+            "args": [],
+            "target": "UIScaleSlider"
+          }
+        ]
+      },
+      "expected": {
+        "track_size": [
+          230,
+          32
+        ],
+        "shuttle_size": [
+          32,
+          32
+        ],
+        "travel": 208,
+        "shuttle_axis_offset": 203,
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "number",
+              "value": 1
+            }
+          ]
+        ],
+        "slider_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.ui-scale-slider-below",
+      "rules": [
+        "C2-EDIT-08",
+        "C2-EDIT-09",
+        "C2-EDIT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-SLIDER-XML; UI-EDIT-SLIDER-VALUE"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Slider ID=\"UIScaleSlider\" Style=\"Slider\" Length=\"230\" WheelSteps=\"8\"/>",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "counting handler"
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              -0.25
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "GetValue",
+            "args": [],
+            "target": "UIScaleSlider"
+          }
+        ]
+      },
+      "expected": {
+        "track_size": [
+          230,
+          32
+        ],
+        "shuttle_size": [
+          32,
+          32
+        ],
+        "travel": 208,
+        "shuttle_axis_offset": -5,
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "number",
+              "value": 0
+            }
+          ]
+        ],
+        "slider_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.ui-scale-slider-above",
+      "rules": [
+        "C2-EDIT-08",
+        "C2-EDIT-09",
+        "C2-EDIT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-SLIDER-XML; UI-EDIT-SLIDER-VALUE"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Slider ID=\"UIScaleSlider\" Style=\"Slider\" Length=\"230\" WheelSteps=\"8\"/>",
+        "operations": [
+          {
+            "call": "RegisterSliderCallback",
+            "args": [
+              "counting handler"
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "SetValue",
+            "args": [
+              1.25
+            ],
+            "target": "UIScaleSlider"
+          },
+          {
+            "call": "GetValue",
+            "args": [],
+            "target": "UIScaleSlider"
+          }
+        ]
+      },
+      "expected": {
+        "track_size": [
+          230,
+          32
+        ],
+        "shuttle_size": [
+          32,
+          32
+        ],
+        "travel": 208,
+        "shuttle_axis_offset": 203,
+        "call_results": [
+          [],
+          [],
+          [
+            {
+              "type": "number",
+              "value": 1
+            }
+          ]
+        ],
+        "slider_callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.pulldown-2-rows",
+      "rules": [
+        "C2-EDIT-11",
+        "C2-EDIT-12",
+        "C2-EDIT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-PULLDOWN-GEOMETRY"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "entries": {
+          "template": "InstanceOne",
+          "count": 2,
+          "each_output_table_fresh": true
+        },
+        "operations": [
+          {
+            "call": "CalculateInternals",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "button_size": [
+          300,
+          32
+        ],
+        "entry_button_size": [
+          290,
+          24
+        ],
+        "stack_size": [
+          290,
+          48
+        ],
+        "scroll_viewport": [
+          290,
+          48
+        ],
+        "popup_size": [
+          300,
+          58
+        ],
+        "return_arity": 0,
+        "selection_callbacks": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.pulldown-4-rows",
+      "rules": [
+        "C2-EDIT-11",
+        "C2-EDIT-12",
+        "C2-EDIT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-PULLDOWN-GEOMETRY"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "entries": {
+          "template": "InstanceOne",
+          "count": 4,
+          "each_output_table_fresh": true
+        },
+        "operations": [
+          {
+            "call": "CalculateInternals",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "button_size": [
+          300,
+          32
+        ],
+        "entry_button_size": [
+          290,
+          24
+        ],
+        "stack_size": [
+          290,
+          96
+        ],
+        "scroll_viewport": [
+          290,
+          96
+        ],
+        "popup_size": [
+          300,
+          106
+        ],
+        "return_arity": 0,
+        "selection_callbacks": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EDIT.pulldown-5-rows",
+      "rules": [
+        "C2-EDIT-11",
+        "C2-EDIT-12",
+        "C2-EDIT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EDIT-PULLDOWN-GEOMETRY"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "entries": {
+          "template": "InstanceOne",
+          "count": 5,
+          "each_output_table_fresh": true
+        },
+        "operations": [
+          {
+            "call": "CalculateInternals",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "button_size": [
+          300,
+          32
+        ],
+        "entry_button_size": [
+          290,
+          24
+        ],
+        "stack_size": [
+          290,
+          120
+        ],
+        "scroll_viewport": [
+          290,
+          100
+        ],
+        "popup_size": [
+          300,
+          110
+        ],
+        "return_arity": 0,
+        "selection_callbacks": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

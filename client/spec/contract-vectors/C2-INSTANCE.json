@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "family": "C2-INSTANCE",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-INSTANCE.template-is-deferred",
+      "rules": [
+        "C2-INSTANCE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-TEMPLATE-REGISTRY"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton"
+        },
+        "operations": [
+          {
+            "call": "initialize fixture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "instance_roots_created": 0,
+        "output_tables_created": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.tutorial-output-table",
+      "rules": [
+        "C2-INSTANCE-03",
+        "C2-INSTANCE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-CREATE",
+        "UI-INSTANCE-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstance",
+            "args": [
+              "LoadButton",
+              {}
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "return_type": "table",
+        "output_keys": [
+          "Button",
+          "NotCompletedIcon",
+          "CompletedIcon",
+          "SelectHighlight"
+        ],
+        "root_parent": "ContextPtr",
+        "root_size": [
+          400,
+          48
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.tutorial-parent",
+      "rules": [
+        "C2-INSTANCE-04",
+        "C2-INSTANCE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-PARENT",
+        "UI-INSTANCE-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "parent": "LoadFileButtonStack"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControl",
+            "args": [
+              "LoadButton",
+              {},
+              "LoadFileButtonStack"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "LoadFileButtonStack",
+        "owning_context": "receiving context",
+        "output_keys": [
+          "Button",
+          "NotCompletedIcon",
+          "CompletedIcon",
+          "SelectHighlight"
+        ],
+        "root_size": [
+          400,
+          48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.fresh-controls",
+      "rules": [
+        "C2-INSTANCE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-CREATE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "output_tables": {
+            "out1": {},
+            "out2": {}
+          }
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstance",
+            "args": [
+              "LoadButton",
+              "out1"
+            ]
+          },
+          {
+            "call": "ContextPtr.BuildInstance",
+            "args": [
+              "LoadButton",
+              "out2"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "instance_roots_created": 2,
+        "same_underlying_button": false,
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.preserve-caller-field",
+      "rules": [
+        "C2-INSTANCE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "output_tables": {
+            "out": {
+              "sentinel": 17
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstance",
+            "args": [
+              "LoadButton",
+              "out"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "output_keys": [
+          "Button",
+          "NotCompletedIcon",
+          "CompletedIcon",
+          "SelectHighlight",
+          "sentinel"
+        ],
+        "sentinel": 17,
+        "output_table_replaced": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.anonymous-descendants",
+      "rules": [
+        "C2-INSTANCE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-OUTPUT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/PremiumContentMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/PremiumContentMenu.xml",
+          "template_name": "ListingButtonInstance"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstance",
+            "args": [
+              "ListingButtonInstance",
+              {}
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "output_keys": [
+          "Base",
+          "PackageName",
+          "EnableDLC",
+          "DisableDLC"
+        ],
+        "anonymous_keys_added": [],
+        "root_size": [
+          405,
+          52
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.destroy-owned-rows",
+      "rules": [
+        "C2-INSTANCE-04",
+        "C2-INSTANCE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-PARENT",
+        "UI-INSTANCE-DESTROY"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "parent": "LoadFileButtonStack",
+          "parent_initial_children": []
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControl",
+            "args": [
+              "LoadButton",
+              {},
+              "LoadFileButtonStack"
+            ]
+          },
+          {
+            "call": "DestroyAllChildren",
+            "args": [],
+            "target": "LoadFileButtonStack"
+          }
+        ]
+      },
+      "expected": {
+        "parent_alive": true,
+        "parent_child_count": 0,
+        "created_controls_alive": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.destroy-empty-twice",
+      "rules": [
+        "C2-INSTANCE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-DESTROY"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "parent": "LoadFileButtonStack",
+          "parent_initial_children": []
+        },
+        "operations": [
+          {
+            "call": "DestroyAllChildren",
+            "args": [],
+            "target": "LoadFileButtonStack"
+          },
+          {
+            "call": "DestroyAllChildren",
+            "args": [],
+            "target": "LoadFileButtonStack"
+          }
+        ]
+      },
+      "expected": {
+        "parent_alive": true,
+        "parent_child_count": 0,
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.instance-pool-reset",
+      "rules": [
+        "C2-INSTANCE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-ui:InstanceManager.lua:36-49,83-143"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+        "game/Assets/UI/InstanceManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+          "template_name": "LoadButton",
+          "pool": "real InstanceManager.lua initialized with LoadButton/Button/LoadFileButtonStack"
+        },
+        "operations": [
+          {
+            "call": "InstanceManager.GetInstance",
+            "args": []
+          },
+          {
+            "call": "InstanceManager.ResetInstances",
+            "args": []
+          },
+          {
+            "call": "InstanceManager.GetInstance",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "native_instance_roots_created": 1,
+        "reused_lua_table": true,
+        "reused_underlying_button": true,
+        "final_hidden": false
+      }
+    },
+    {
+      "id": "C2-INSTANCE.pulldown-entry",
+      "rules": [
+        "C2-INSTANCE-06",
+        "C2-INSTANCE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-ENTRY; UI-INSTANCE-PULLDOWN-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "operations": [
+          {
+            "call": "BuildEntry",
+            "args": [
+              "InstanceOne",
+              {}
+            ]
+          }
+        ],
+        "output_tables": {
+          "out1": {},
+          "out2": {}
+        }
+      },
+      "expected": {
+        "return_arity": 1,
+        "output_keys": [
+          "Button"
+        ],
+        "root_parent": "embedded stack",
+        "entry_button_size": [
+          290,
+          24
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.pulldown-get-button",
+      "rules": [
+        "C2-INSTANCE-06",
+        "C2-INSTANCE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-ENTRY; UI-INSTANCE-PULLDOWN-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "operations": [
+          {
+            "call": "GetButton",
+            "args": []
+          },
+          {
+            "call": "GetButton",
+            "args": []
+          }
+        ],
+        "output_tables": {
+          "out1": {},
+          "out2": {}
+        }
+      },
+      "expected": {
+        "return_arities": [
+          1,
+          1
+        ],
+        "same_underlying_control": true,
+        "created_controls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.pulldown-clear-rebuild",
+      "rules": [
+        "C2-INSTANCE-06",
+        "C2-INSTANCE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-INSTANCE-ENTRY; UI-INSTANCE-PULLDOWN-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<PullDown Style=\"GenericPullDown\" Size=\"300,32\"/>",
+        "operations": [
+          {
+            "call": "BuildEntry",
+            "args": [
+              "InstanceOne",
+              "out1"
+            ]
+          },
+          {
+            "call": "ClearEntries",
+            "args": []
+          },
+          {
+            "call": "BuildEntry",
+            "args": [
+              "InstanceOne",
+              "out2"
+            ]
+          }
+        ],
+        "output_tables": {
+          "out1": {},
+          "out2": {}
+        }
+      },
+      "expected": {
+        "row_count": 1,
+        "first_row_alive": false,
+        "second_row_alive": true,
+        "chrome_preserved": true,
+        "template_preserved": true,
+        "first_output_table_cleared": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

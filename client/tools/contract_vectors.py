@@ -12,8 +12,11 @@ import re
 
 FAMILIES = {"C2-" + x for x in (
     "LOAD", "ENV", "LIFETIME", "LAYOUT", "DEFAULTS", "STACK", "TEXT", "LOCALE",
-    "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME")}
-COMPUTATION = {"C2-" + x for x in ("LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE")}
+    "STYLE", "TEXTURE", "SCALE", "INPUT", "POPUP", "EVENT", "TIME",
+    "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL")}
+COMPUTATION = {"C2-" + x for x in (
+    "LAYOUT", "STACK", "TEXT", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL")}
+RULE_ROW = r"^\| (C2-[A-Z]+(?:-menu)?-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -131,6 +134,7 @@ def self_test():
         lambda d: d["vectors"][0]["input"].update(xml=""),
         lambda d: d["vectors"][0]["input"].update(operations=[{"call":"SetHide", "target":17, "args":[True]}]),
         lambda d: d["vectors"][1].update(id=d["vectors"][0]["id"]),
+        lambda d: d.update(vectors=d["vectors"][:2]),
     ]
     for mutate in mutations:
         bad = copy.deepcopy(documents[0])
@@ -146,7 +150,28 @@ def self_test():
         pass
     else:
         raise AssertionError("duplicate key accepted")
-    print(f"PASS: 15 synthetic family sets; {len(mutations) + 1} rejection cases. Schema only.")
+    extra_rejections = 0
+    for doc in documents:
+        if doc["family"] in COMPUTATION:
+            bad = copy.deepcopy(doc)
+            bad["vectors"] = bad["vectors"][:9]
+            try:
+                validate_document(bad, rules, {asset})
+            except ValueError:
+                extra_rejections += 1
+            else:
+                raise AssertionError("computational family accepted fewer than ten vectors")
+    unresolved_rules = dict(rules, **{documents[0]["family"] + "-01": "UNKNOWN"})
+    try:
+        validate_document(documents[0], unresolved_rules, {asset})
+    except ValueError:
+        extra_rejections += 1
+    else:
+        raise AssertionError("passing vector references UNKNOWN rule")
+    rows = "\n".join(f"| {f}-01 | BINARY | UI-AREA | behavior |" for f in sorted(FAMILIES))
+    assert dict(re.findall(RULE_ROW, rows, re.M)) == rules
+    assert not re.findall(RULE_ROW, "| C2-GAME-menu-extra-01 | BINARY |", re.M)
+    print(f"PASS: {len(documents)} synthetic family sets; {len(mutations) + 1 + extra_rejections} rejection cases; rule-name parsing. Schema only.")
 
 
 def main():
@@ -159,7 +184,7 @@ def main():
     spec = Path(__file__).resolve().parents[1] / "spec"
     rules = {}
     for path in (spec / "contracts").glob("C2-*.md"):
-        rules.update(re.findall(r"^\| (C2-[A-Z]+-\d+) \| (CORPUS|DATA|BINARY|UNKNOWN) \|", path.read_text(encoding="utf-8"), re.M))
+        rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
     manifest = json.loads((spec / "m1-main-menu-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
     paths = sorted((spec / "contract-vectors").glob("C2-*.json"))

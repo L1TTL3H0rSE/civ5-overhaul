@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "family": "C2-GAME-menu",
+  "profile": "C2b M1 isolated contract fixtures; supplied provider/mount state, not a native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-GAME-menu.resource-derived-version",
+      "rules": [
+        "C2-GAME-menu-02",
+        "C2-GAME-menu-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-VERSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "fixed_version": [
+            1,
+            0,
+            3,
+            279
+          ],
+          "file_version": "1, 0, 3, 279, (403694) (11/19/2014)"
+        },
+        "operations": [
+          {
+            "call": "UI.GetVersionInfo",
+            "args": []
+          },
+          {
+            "call": "UI.GetVersionInfo",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "string",
+              "value": "1.0.3.279 (403694)"
+            }
+          ],
+          [
+            {
+              "type": "string",
+              "value": "1.0.3.279 (403694)"
+            }
+          ]
+        ],
+        "version_label": "1.0.3.279",
+        "events": [],
+        "state_changes": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.no-invitation",
+      "rules": [
+        "C2-GAME-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-INVITATION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "pending_invitation_tokens": []
+        },
+        "operations": [
+          {
+            "call": "UI.CheckForCommandLineInvitation",
+            "args": []
+          },
+          {
+            "call": "UI.CheckForCommandLineInvitation",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "invitation_popups": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.dx11-desktop",
+      "rules": [
+        "C2-GAME-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-DESKTOP-CAPS"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "build": "examined DX11 desktop"
+        },
+        "operations": [
+          {
+            "call": "UI.IsDX9",
+            "args": []
+          },
+          {
+            "call": "UI.IsTouchScreenEnabled",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.cursor-round-trip",
+      "rules": [
+        "C2-GAME-menu-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-CURSOR"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cursor": 0
+        },
+        "operations": [
+          {
+            "call": "UIManager.SetUICursor",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "UIManager.SetUICursor",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "UIManager.SetUICursor",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "number",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 0
+            }
+          ]
+        ],
+        "cursor": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.leader-cap-false",
+      "rules": [
+        "C2-GAME-menu-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-LEADER-CAPS"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "medium_leaders_allowed": false
+        },
+        "operations": [
+          {
+            "call": "UI.AreMediumLeadersAllowed",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        ],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.leader-cap-true",
+      "rules": [
+        "C2-GAME-menu-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-LEADER-CAPS"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "medium_leaders_allowed": true
+        },
+        "operations": [
+          {
+            "call": "UI.AreMediumLeadersAllowed",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        ],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.supplied-display-modes",
+      "rules": [
+        "C2-GAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-DISPLAY-MODES"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "mode_list": [
+            [
+              1920,
+              1080,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              3840,
+              2160,
+              60,
+              0,
+              0,
+              0
+            ]
+          ],
+          "fixture_not_owner_capture": true
+        },
+        "operations": [
+          {
+            "call": "UIManager.GetResCount",
+            "args": []
+          },
+          {
+            "call": "UIManager.GetResInfo",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "UIManager.GetResInfo",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            {
+              "type": "number",
+              "value": 2
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 1920
+            },
+            {
+              "type": "number",
+              "value": 1080
+            },
+            {
+              "type": "number",
+              "value": 60
+            },
+            {
+              "type": "number",
+              "value": 0
+            },
+            {
+              "type": "number",
+              "value": 0
+            },
+            {
+              "type": "number",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "type": "number",
+              "value": 3840
+            },
+            {
+              "type": "number",
+              "value": 2160
+            },
+            {
+              "type": "number",
+              "value": 60
+            },
+            {
+              "type": "number",
+              "value": 0
+            },
+            {
+              "type": "number",
+              "value": 0
+            },
+            {
+              "type": "number",
+              "value": 0
+            }
+          ]
+        ],
+        "resolution_changes": [],
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAME-menu.missing-visible-context",
+      "rules": [
+        "C2-GAME-menu-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-GAME-VISIBLE-CONTEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "visible_named_contexts": {}
+        },
+        "operations": [
+          {
+            "call": "UIManager.GetVisibleNamedContext",
+            "args": [
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "assignment_type": "nil",
+        "events": []
+      },
+      "confidence": "high"
+    }
+  ]
+}

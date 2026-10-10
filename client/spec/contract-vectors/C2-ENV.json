@@ -201,6 +201,123 @@
         ]
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.c2b-missing-eui-field",
+      "rules": [
+        "C2-ENV-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-ENV-MAPMODDATA"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "MapModData": {}
+        },
+        "operations": [
+          {
+            "call": "Lua table lookup",
+            "args": [
+              "MapModData",
+              "UI_bc1"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "value": {
+          "type": "nil",
+          "value": null
+        },
+        "provider_exception": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.c2b-existing-eui-field",
+      "rules": [
+        "C2-ENV-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_utilities.lua:7-15"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "lua_fixture": {
+          "EUI": null,
+          "MapModData": {
+            "UI_bc1": "existing EUI table"
+          }
+        },
+        "parent_context_id": "FrontEnd",
+        "operations": [
+          {
+            "call": "execute EUI_utilities initialization",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "EUI_same_lua_table": "existing EUI table",
+        "core_library_include_calls": 0,
+        "eui_context_load_calls": 0
+      }
+    },
+    {
+      "id": "C2-ENV.c2b-frontend-fallback",
+      "rules": [
+        "C2-ENV-08",
+        "C2-ENV-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_utilities.lua:7-15; game-dlc:UI_bc1/Core/EUI_core_library.lua:1"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "lua_fixture": {
+          "EUI": null,
+          "MapModData": {}
+        },
+        "parent_context_id": "FrontEnd",
+        "operations": [
+          {
+            "call": "execute EUI_utilities branch with core providers supplied",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "core_library_include_calls": 1,
+        "eui_context_load_calls": 0,
+        "UI_bc1_written": false,
+        "EUI_type": "table"
+      }
     }
   ]
 }

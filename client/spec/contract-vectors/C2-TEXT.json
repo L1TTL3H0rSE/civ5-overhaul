@@ -1040,6 +1040,629 @@
         "text": "AAA"
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-fits-above-equality",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"33\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          32
+        ],
+        "size": [
+          32,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-word-equality",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"32\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          19,
+          13
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-word-below",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"26\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          19,
+          13
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-space-exact",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"19\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          19,
+          13
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-space-overflow",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"18\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          13,
+          13
+        ],
+        "size": [
+          13,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-glyph-equality",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"13\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A",
+        "line_advances": [
+          13,
+          13
+        ],
+        "size": [
+          13,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-two-glyph-word-equality",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"45\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A AA"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A AA",
+        "line_advances": [
+          19,
+          26
+        ],
+        "size": [
+          26,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-two-glyph-word-fits",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"46\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A AA"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A AA",
+        "line_advances": [
+          45
+        ],
+        "size": [
+          45,
+          15
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-repeated-spaces",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"26\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A  A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A  A",
+        "line_advances": [
+          25,
+          13
+        ],
+        "size": [
+          25,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-trailing-space",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"32\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A "
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A ",
+        "line_advances": [
+          19,
+          19
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-punctuation-in-word",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"37\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A."
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A.",
+        "line_advances": [
+          19,
+          18
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-explicit-newline-space",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"33\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A[NEWLINE] A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A[NEWLINE] A",
+        "line_advances": [
+          13,
+          19
+        ],
+        "size": [
+          19,
+          45
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TEXT.c2b-three-lines",
+      "rules": [
+        "C2-TEXT-01",
+        "C2-TEXT-02",
+        "C2-TEXT-10",
+        "C2-TEXT-12",
+        "C2-TEXT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-TEXT-WORD-BOUNDARY; UI-TEXT-WORD-SPACES"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "game/Assets/UI/FrontEnd/LoadTutorial.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "xml": "<Label Font=\"TwCenMT22\" WrapWidth=\"32\"/>",
+        "operations": [
+          {
+            "call": "SetText",
+            "args": [
+              "A A A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "text": "A A A",
+        "line_advances": [
+          19,
+          19,
+          13
+        ],
+        "size": [
+          19,
+          75
+        ],
+        "baseline": 15
+      },
+      "confidence": "high"
     }
   ]
 }
