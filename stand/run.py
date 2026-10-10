@@ -158,7 +158,7 @@ def read_experiment(path):
         exact_keys(c, 'seq turn phase player unit type params', f'action {seq}')
         if any(type(c[k]) is not int for k in ('seq', 'turn', 'player', 'unit')) or c['seq'] != seq or c['turn'] < 0 or not 0 <= c['player'] < 64:
             raise Refused(f'action {seq}: invalid seq/turn/player/unit')
-        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'end_turn', 'found', 'research', 'production', 'policy_branch', 'train', 'build', 'attack', 'promote', 'policy', 'project', 'process', 'promotion', 'ranged_attack'):
+        if c['phase'] not in ('initial', 'human_active') or c['type'] not in ('checkpoint', 'move', 'skip', 'continue_mission', 'end_turn', 'found', 'research', 'production', 'policy_branch', 'train', 'build', 'attack', 'promote', 'policy', 'project', 'process', 'promotion', 'ranged_attack'):
             raise Refused(f'action {seq}: unknown phase/type')
         if c['phase'] == 'initial' and (human_phase or c['type'] != 'checkpoint'):
             raise Refused(f'action {seq}: initial phase is only valid for initial checkpoints')
@@ -167,7 +167,7 @@ def read_experiment(path):
             raise Refused(f'action {seq}: turn must be {turn}; only end_turn advances it')
         turn = c['turn'] + (c['type'] == 'end_turn')
         exact_keys(c['params'], {'move': 'x y', 'checkpoint': 'name', 'research': 'tech', 'production': 'x y building', 'policy_branch': 'branch', 'train': 'x y unit_type', 'build': 'x y build', 'attack': 'x y target_player target_unit', 'promote': 'promotion', 'promotion': 'promotion', 'policy': 'policy', 'project': 'x y project', 'process': 'x y process', 'ranged_attack': 'x y target_player target_unit'}.get(c['type'], ''), f'action {seq} params')
-        if c['type'] in ('move', 'skip', 'found', 'build', 'attack', 'promote', 'promotion', 'ranged_attack'):
+        if c['type'] in ('move', 'skip', 'continue_mission', 'found', 'build', 'attack', 'promote', 'promotion', 'ranged_attack'):
             if c['unit'] < 0:
                 raise Refused(f'action {seq}: a concrete unit ID is required')
         elif c['unit'] != -1:
@@ -662,6 +662,8 @@ def validate_own_details(details, snapshot, viewer):
         mission = unit['mission']
         if unit['activity'] < -1 or mission and (mission['type'] < 0 or not 0 <= mission['push_turn'] <= snapshot['turn']):
             raise Refused('invalid own unit orders')
+        if unit.get('can_continue_mission') and mission is None:
+            raise Refused('native mission readiness requires a saved mission')
 
 
 def validate_plot_symbols(symbols, feature, resource, improvement):

@@ -1,3 +1,35 @@
+# R11 saved human movement missions
+
+`player_v1` v2 own unit details add `needs_order` (native ReadyToSelect, not busy,
+positive movement) and `can_continue_mission` (not busy, positive movement, queued
+MOVE_TO). Both fields are present together; old observation shapes remain valid.
+The human client and deterministic B1 agent preserve sleeping and queued orders.
+`continue_mission UNIT` calls the native `ResponseAutoMission` for that exact owned
+unit; it does not replace the saved destination, flags or push turn.
+
+An executable queued MOVE_TO makes `end_turn` refuse **before any update or
+CONTROL_ENDTURN**. Refusal still requires identical snapshots and observations.
+On the copied owner T42, the old end-turn path moved Worker1541 from (65,33)/120
+to (64,33)/60 and then cancelled the turn. The new explicit action performs that
+movement, exposes the remaining order, and permits skip followed by T43. Both
+the illegal initial skip and premature end-turn pass the unchanged Rust rejection
+guard; legal continuation passes its effect checks and the ordinary turn guards.
+
+The new action checks the saved target and movement budget. It accepts arrival
+with an empty queue, exhaustion while retaining exactly the same mission, or
+native cancellation with unchanged coordinates/movement. The private diagnostic
+empty queue is `[]`; unavailable/null data is not accepted. Other own units,
+combat, economy and existing completion proofs retain their checks. T42 arrival
+is measured natively; exhaustion/cancellation guards have synthetic checks and
+are not claimed as separately qualified native cases. Other saved mission types
+retain their existing engine-owned turn behavior; no general mission API is claimed.
+
+The explicit `owner-game` host profile requires a loaded stdio session with v2
+player observations. It permits R7 sparse raw serialization while retaining every
+semantic snapshot, player audit and Rust guard. The measurement driver uses interval10,
+summary journal2, persistent IO and perf0; initial/final snapshots always serialize.
+The original profiles and their sparse/session refusal are unchanged.
+
 # R8 native save qualification boundary
 
 Native v1 carries exact validated host combat/city-damage history with explicit

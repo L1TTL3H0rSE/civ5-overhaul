@@ -6,6 +6,7 @@ HELP = '''next / n                   select next own unit (all units, ID order)
 select UNIT_ID / city ID    center on an own unit or city
 move X Y / move e|w|ne|nw|se|sw   one adjacent hex; east/west and diagonals
 skip / found               act with selected unit
+continue_mission           execute the selected unit's saved movement order
 research NUMBER|TECH_*      choose or replace research; progress is retained
 production CITY_ID NUMBER|SYMBOL  choose building/unit/project/process
 policy NUMBER|POLICY_*      adopt a listed policy or unlock a listed branch
@@ -108,11 +109,16 @@ def parse(line, obs, selection):
         if reasons:
             raise ValueError('mandatory: ' + '; '.join(reasons))
         return command('end_turn')
-    if op not in ('move', 'skip', 'found', 'attack', 'ranged_attack', 'promote'):
+    if op not in ('move', 'skip', 'found', 'continue_mission', 'attack', 'ranged_attack', 'promote'):
         raise ValueError('unknown command/arguments; type help')
     unit = selected_entity(obs, selection) if selection[0] == 'units' else None
     if unit is None:
         raise ValueError('select an own unit first')
+    if op == 'continue_mission' and not args:
+        order = next(r for r in obs['own']['details']['units'] if r['id']==unit['id'])
+        if not order.get('can_continue_mission'):
+            raise ValueError('selected unit has no executable saved movement order')
+        return command(op, unit['id'])
     if op in ('move', 'found', 'attack', 'ranged_attack') and unit['moves'] <= 0:
         raise ValueError('selected unit has no movement')
     if op in ('skip', 'found') and not args:

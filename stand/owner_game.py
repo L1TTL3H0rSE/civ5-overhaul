@@ -116,6 +116,11 @@ def play(args):
         fixture='tiny_map.lua', load=str(args.save.resolve()), timeout=86400)
     directory, command, native = prepare(setup, out)
     assert native, 'R11 requires x64'
+    command += ['--profile', 'owner-game', '--state-hash-every', str(args.state_hash_every)]
+    manifest = json.loads((directory/'manifest.json').read_text())
+    manifest.update(command_line=command, profile='r11-owner-game', state_hash_every=args.state_hash_every,
+                    journal_summary=2, journal_persistent=1, perf=0)
+    write(directory/'manifest.json', manifest)
     report = dict(status='RUNNING', run_dir=str(directory), input=stand.file_info(args.save),
                   requested_turns=args.turns, turns=[], boundaries=[], memory=[], refusals=[])
     write(out/'measurement.json', report)
@@ -180,9 +185,18 @@ def play(args):
             report['save'] = stand.file_info(directory/'checkpoint.c5rt')
         except Exception as error:
             report.update(status='FAIL', reason=str(error))
-            # EOF lets a live protocol owner report failure; no kill or elapsed-time termination here.
+            if child.poll() is None:
+                try:
+                    transport.send(dict(op='close', version=1, id=sequence+1, player=0))
+                    report['error_close'] = transport.receive()['step']
+                except Exception as close_error:
+                    report['close_error'] = str(close_error)
+            # No kill or elapsed-time termination in the measurement controller.
             if not child.stdin.closed:
-                child.stdin.close()
+                try:
+                    child.stdin.close()
+                except OSError as pipe_error:
+                    report['stdin_close_error'] = str(pipe_error)
             report['runtime_exit_code'] = child.wait()
         report['wall_seconds'] = time.perf_counter()-started
     report['journals'] = {p.name: stand.file_info(p) for p in directory.glob('*.jsonl')}
@@ -202,6 +216,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--save', type=Path, help='run B1 continuation instead of the load sweep')
     parser.add_argument('--turns', type=int, default=10)
+    parser.add_argument('--state-hash-every', type=stand.positive_interval, default=10)
     args = parser.parse_args()
     return play(args) if args.save else sweep(args)
 

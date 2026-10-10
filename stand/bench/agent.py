@@ -20,6 +20,7 @@ COMMANDS = [
     {"type": "found", "unit": "own_unit_id", "params": {}},
     {"type": "move", "unit": "own_unit_id", "params": {"x": "integer", "y": "integer"}},
     {"type": "skip", "unit": "own_unit_id", "params": {}},
+    {"type": "continue_mission", "unit": "own_unit_id", "params": {}},
     {"type": "research", "unit": -1, "params": {"tech": "TECH_*"}},
     {"type": "production", "unit": -1,
      "params": {"x": "integer", "y": "integer", "building": "BUILDING_*"}},
@@ -81,8 +82,11 @@ CITIZEN_NEEDS = dict(happiness=int, unhappiness=int, raw_ratio_percent=int, citi
 
 
 def details_shape(details):
-    return (dict(DETAILS, economy=dict(DETAILS['economy'], citizen_needs=CITIZEN_NEEDS))
-            if 'citizen_needs' in details.get('economy', {}) else DETAILS)
+    shape = (dict(DETAILS, economy=dict(DETAILS['economy'], citizen_needs=CITIZEN_NEEDS))
+             if 'citizen_needs' in details.get('economy', {}) else DETAILS)
+    if any('needs_order' in unit for unit in details['units']):
+        shape = dict(shape, units=[dict(DETAILS['units'][0], needs_order=bool, can_continue_mission=bool)])
+    return shape
 
 
 def validate_citizen_needs(details):
@@ -152,6 +156,9 @@ def validate_observation(obs):
     check_shape(obs, shape)
     if 'details' in obs.get('own', {}):
         validate_citizen_needs(obs['own']['details'])
+        for order in obs['own']['details']['units']:
+            if order.get('can_continue_mission') and order['mission'] is None:
+                raise ValueError('native mission readiness requires a saved mission')
     player = obs['viewer']['player']
     economy = obs['own']['economy']
     if obs['version'] not in (1, 2) or obs['turn'] < 0 or player != 0 or economy['version'] != 1:
@@ -293,7 +300,13 @@ def decide(obs):
     occupied = {(u['x'], u['y']) for u in units + obs['visible_units']} | {
         (c['x'], c['y']) for c in obs['visible_cities']}
     revealed = {(p['x'], p['y']) for p in obs['plots']}
+    orders = {u['id']: u for u in obs['own'].get('details', {}).get('units', [])}
     for unit in units:
+        order = orders.get(unit['id'], {})
+        if order.get('can_continue_mission'):
+            return command('continue_mission', unit['id'])
+        if order.get('needs_order') is False:
+            continue
         if unit['moves'] <= 0:
             continue
         candidates = [p for p in plots if adjacent(unit, p) and (p['x'], p['y']) not in occupied]

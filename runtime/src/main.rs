@@ -154,6 +154,7 @@ fn parse_action(line: &str, expected_id: u64, human_phase: bool, names: &mut BTr
         "league_repeal" if action.unit == -1 && action.x >= 0 && action.y == -1 && fields[8] == "-" => (),
         "move" if action.unit >= 0 && action.x >= 0 && action.y >= 0 && fields[8] == "-" => (),
         "skip" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
+        "continue_mission" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "found" if action.unit >= 0 && action.x == -1 && action.y == -1 && fields[8] == "-" => (),
         "research" if action.unit == -1 && action.x == -1 && action.y == -1
             && valid_symbol(fields[8], "TECH_") => (),
@@ -563,6 +564,22 @@ fn check_suspended_production(before: &State, after: &State, player: i64, city: 
 #[cfg(test)]
 mod replacement_tests {
     use super::*;
+
+    #[test]
+    fn saved_move_requires_its_real_target_or_exhaustion_on_the_same_mission() {
+        let before = json!({"x":65,"y":33,"moves":120});
+        let mission = json!({"type":0,"data1":64,"data2":33,"flags":16777216,"push_turn":41});
+        assert!(check_saved_move(&before, &mission, &json!({"x":64,"y":33,"moves":60}), &json!([])).is_ok());
+        assert!(check_saved_move(&before, &mission, &json!({"x":65,"y":34,"moves":0}), &mission).is_ok());
+        assert!(check_saved_move(&before, &mission, &before, &json!([])).is_ok());
+        for (after, remaining) in [
+            (json!({"x":64,"y":33,"moves":120}), json!([])),
+            (json!({"x":64,"y":34,"moves":60}), json!([])),
+            (json!({"x":64,"y":33,"moves":60}), Value::Null),
+            (json!({"x":65,"y":34,"moves":60}), mission.clone()),
+            (before.clone(), mission.clone()),
+        ] { assert!(check_saved_move(&before, &mission, &after, &remaining).is_err()); }
+    }
 
     #[test]
     fn retained_progress_keeps_exact_hundredths_and_identity() {
@@ -1221,6 +1238,35 @@ fn build_mission(state: &State, player_id: i64, unit_id: i64, build_id: i64) -> 
     Ok(mission.clone())
 }
 
+fn queued_mission(state: &State, player_id: i64, unit_id: i64) -> Result<&Value> {
+    let rows = state.data["diagnostics"]["ai"]["players"].as_array().ok_or("missing mission players")?;
+    let mut owners = rows.iter().filter(|p| p["id"].as_i64() == Some(player_id));
+    let owner = owners.next().ok_or("missing mission owner")?;
+    if owners.next().is_some() { return Err("duplicate mission owner".into()); }
+    let mut units = owner["units"].as_array().ok_or("missing mission units")?.iter()
+        .filter(|u| u["id"].as_i64() == Some(unit_id));
+    let unit = units.next().ok_or("missing mission unit")?;
+    if units.next().is_some() { return Err("duplicate mission unit".into()); }
+    unit.get("mission").ok_or("missing saved mission field".into())
+}
+
+fn check_saved_move(before: &Value, mission: &Value, after: &Value, remaining: &Value) -> Result<()> {
+    let prior_moves = integer(before, "moves")?;
+    let moves = integer(after, "moves")?;
+    let target = (integer(mission, "data1")?, integer(mission, "data2")?);
+    let previous = (integer(before, "x")?, integer(before, "y")?);
+    let position = (integer(after, "x")?, integer(after, "y")?);
+    if prior_moves <= 0 || moves < 0 || moves > prior_moves { return Err("saved mission movement budget is invalid".into()); }
+    let empty = remaining.as_array().is_some_and(|queue| queue.is_empty());
+    let reached = position == target && empty && (moves < prior_moves || previous == target);
+    let progressed = remaining == mission && moves == 0 && moves < prior_moves && position != previous;
+    let cancelled = empty && position == previous && moves == prior_moves;
+    if !reached && !progressed && !cancelled {
+        return Err("saved mission neither reached its target, spent its movement on the same route, nor cancelled unchanged".into());
+    }
+    Ok(())
+}
+
 struct Building {
     unit: i64, xy: (i64, i64), build_id: i64, improvement_id: i64,
     plot: WorkPlot, completed: bool, moves: i64, mission: Option<Value>, first_boundary: bool,
@@ -1519,7 +1565,7 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
                 }
             }
         }
-        let before = if ["move", "skip", "found", "build"].contains(&action.kind.as_str()) {
+        let before = if ["move", "skip", "found", "build", "continue_mission"].contains(&action.kind.as_str()) {
             Some(unit(&state, action.player, action.unit)?.clone())
         } else { None };
         let before_cities = if action.kind == "found" {
@@ -1712,6 +1758,16 @@ fn drive(child: &mut Child, actions: &[Action], out: &Path, deadline: Instant,
             moved.remove(&(action.player, action.unit));
         } else if let Some(before) = before {
             let after = unit(&next, action.player, action.unit)?;
+            if action.kind == "continue_mission" {
+                check_saved_move(&before, queued_mission(&state, action.player, action.unit)?,
+                                 after, queued_mission(&next, action.player, action.unit)?)?;
+                for other in player(&state, action.player)?["units"].as_array().ok_or("missing own units")? {
+                    let id = integer(other, "id")?;
+                    if id != action.unit && unit(&next, action.player, id)? != other {
+                        return Err("saved mission changed a different own unit".into());
+                    }
+                }
+            }
             if action.kind == "move" && (integer(after, "x")? != action.x || integer(after, "y")? != action.y
                 || integer(after, "moves")? >= integer(&before, "moves")?) {
                 return Err(format!("action {} move lacks target coordinates or movement spend", action.id));

@@ -1379,16 +1379,20 @@ static int runHost(int argc, char** argv) {
     int turns = 0;
     std::istringstream turnInput(g.arg("turns", "0"));
     if (!*g.arg("turns", "0") || strspn(g.arg("turns", "0"), "0123456789") != strlen(g.arg("turns", "0")) || !(turnInput >> turns) || turns < 0) return usage("invalid turns");
+    bool ownerGame = !strcmp(g.arg("profile"), "owner-game");
     const char* hashEvery = g.arg("state-hash-every", "1");
     std::istringstream hashInput(hashEvery);
     if (!*hashEvery || strspn(hashEvery, "0123456789") != strlen(hashEvery) || !(hashInput >> stateHashEvery) || stateHashEvery < 1)
         return usage("state-hash-every must be a positive integer");
-    if (stateHashEvery != 1 && (*g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+    if (stateHashEvery != 1 && !ownerGame && (*g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
         return usage("sparse state hashes require batch without actions or player observations");
     std::string command = g.arg("command", turns > 0 ? "move" : "none"), inject = g.arg("inject");
     bool big = !strcmp(g.arg("profile"), "big-43");
-    if (g.args.count("profile") && (!big || (mode != "new" && mode != "load") || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
+    if (g.args.count("profile") && !ownerGame && (!big || (mode != "new" && mode != "load") || command != "none" || *g.arg("session") || *g.arg("actions") || !g.observePlayers.empty()))
         return usage("profile big-43 requires batch new/load, command none, no actions/session/player observations");
+    if (ownerGame && (mode != "load" || command != "none" || strcmp(g.arg("session"), "stdio") ||
+        *g.arg("actions") || g.observePlayers.empty() || strcmp(g.arg("observation-version"), "2")))
+        return usage("profile owner-game requires load, stdio session, player observations v2 and command none");
     if (g.args.count("turn-ack") && (!big || strcmp(g.arg("turn-ack"), "stdio"))) return usage("turn-ack stdio requires big-43");
     if (command != "move" && command != "none") return usage("--command must be move or none");
     std::vector<Action> actions; std::string actionError;

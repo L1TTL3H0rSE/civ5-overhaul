@@ -3525,7 +3525,50 @@
       "status": "NOT RUN"
     },
     "3": {
-      "status": "NOT RUN"
+      "status": "PASS",
+      "category": 1,
+      "legacy_dependency_category": 2,
+      "request": "R-CL1-02",
+      "before": {
+        "run": "stand/runs/r11-t42-before",
+        "worker": 1541,
+        "before": [
+          65,
+          33,
+          120
+        ],
+        "after": [
+          64,
+          33,
+          60
+        ],
+        "refusal": "explicit end_turn was cancelled by the engine",
+        "native_sendTurnUnready": 1
+      },
+      "after": {
+        "native": "stand/runs/r11-t42-mission",
+        "guarded": "stand/runs/r11-t42-guarded-2",
+        "turn": 43,
+        "unchanged_refusals": [
+          "unit missing or command not applicable",
+          "end_turn requires continue_mission for unit 1541: saved MOVE_TO can execute and return control"
+        ]
+      },
+      "failed_control": {
+        "path": "stand/runs/r11-t42-guarded",
+        "reason": "New R11 checker confused private diagnostic [] with player-side null; corrected to require the existing [] schema. Runtime contained its own host after the guard failure; retained as FAIL."
+      },
+      "checks": [
+        "Native before/after controls, clean exits",
+        "Guarded 6-command sequence and clean close PASS",
+        "Rust 5 unit tests, including strict [] versus null",
+        "Python mission shape/decision/client controls PASS",
+        "11 historical Rust protocol suites PASS before the empty-queue schema correction"
+      ],
+      "limits": [
+        "Native arrival measured on T42; exhaustion/cancellation only synthetic",
+        "No general implementation of arbitrary mission types"
+      ]
     },
     "4": {
       "status": "NOT RUN"

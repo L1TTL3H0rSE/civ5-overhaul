@@ -61,9 +61,10 @@ ACTIVITY = ('awake', 'hold(skip)', 'sleep/fortify', 'heal', 'sentry', 'intercept
 def order_text(order, unit):
     """Human/model-readable unit orders; says whether the unit still needs an order this turn (probe round 2 lesson)."""
     activity = ACTIVITY[order['activity']] if 0 <= order['activity'] < len(ACTIVITY) else f"activity={order['activity']}"
-    needs = order['activity'] == 0 and not order['automated'] and order['mission'] is None and unit['moves'] > 0
+    needs = order.get('needs_order', order['activity'] == 0 and not order['automated'] and order['mission'] is None and unit['moves'] > 0)
     mission = '' if order['mission'] is None else f" mission={order['mission']['type']}"
-    return f"{activity}{' automated' if order['automated'] else ''}{mission} needs_order={'yes' if needs else 'no'}"
+    resume = ' continue_mission=available' if order.get('can_continue_mission') else ''
+    return f"{activity}{' automated' if order['automated'] else ''}{mission}{resume} needs_order={'yes' if needs else 'no'}"
 
 
 def render(obs, selection, names):

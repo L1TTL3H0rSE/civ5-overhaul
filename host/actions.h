@@ -25,7 +25,7 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     }
     if (a.seq != next || a.turn < 0 || a.player < 0 || a.player >= MAX_PLAYERS ||
         (a.phase != "initial" && a.phase != "human_active") ||
-        (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "end_turn" &&
+        (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "continue_mission" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
          a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal")) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
@@ -154,6 +154,12 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         err = "action phase is not human_active"; return false;
     }
     std::string lp = "Players[" + num(a.player) + "]";
+    if (a.type == "continue_mission") {
+        ICvUnit1* unit = pl->GetUnit(a.unit);
+        bool ready = canContinueMission(ctx, unit);
+        if (unit) unit->Destroy();
+        if (!ready) { err = "continue_mission requires an owned non-busy unit with movement and a saved MOVE_TO"; return false; }
+    }
     if (a.type == "research" || productionAction(a.type) || a.type == "policy_branch" || a.type == "policy") {
         int id = actionInfo(ctx, a, engine.db), allowed = 0;
         if (id < 0) { err = "unknown technology/building/policy branch/unit type"; return false; }
@@ -278,6 +284,11 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         }
     }
     if (a.type == "end_turn") {
+        int it = 0;
+        for (ICvUnit1* unit = pl->FirstUnit(&it); unit; unit = pl->NextUnit(&it)) {
+            int id = unit->GetID(); bool pending = canContinueMission(ctx, unit); unit->Destroy();
+            if (pending) { err = "end_turn requires continue_mission for unit " + num(id) + ": saved MOVE_TO can execute and return control"; return false; }
+        }
         int blocking = -1;
         if (!readOnlyScalar(engine.script.state(), lp + ":GetEndTurnBlockingType()", blocking)) { err = "cannot observe end-turn readiness"; return false; }
         if (!engine.ui.endTurn || blocking != -1) {
@@ -295,6 +306,16 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (!snapshot(ctx, a.checkpoint.c_str())) { err = "checkpoint write failed"; return false; }
     } else if (a.type == "end_turn") {
         if (!playTurn(ctx, engine, err, false)) return false;
+    } else if (a.type == "continue_mission") {
+        if (!journal(ctx, a.phase.c_str(), a.player, a.unit, "continue_mission", "{}")) return false;
+        ctx->GetNetMessageHandler()->ResponseAutoMission((PlayerTypes)a.player, a.unit);
+        for (int frame = 0; frame < 200; ++frame) {
+            ICvUnit1* unit = pl->GetUnit(a.unit);
+            bool busy = unit && unit->IsBusy();
+            if (unit) unit->Destroy();
+            if (!busy) break;
+            engine.update(game);
+        }
     } else if (a.type == "policy") {
         int id = actionInfo(ctx, a, engine.db), applied = 0;
         if (!journal(ctx, a.phase.c_str(), a.player, -1, "policy", "{\"policy\":" + jstr(a.checkpoint) + "}")) return false;
