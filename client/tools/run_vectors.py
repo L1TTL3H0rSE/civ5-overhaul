@@ -23,14 +23,19 @@ def differences(actual, expected, path='actual'):
     return [] if type(actual) is type(expected) and actual == expected else [f'{path}: {actual!r} != {expected!r}']
 
 
-def main():
+def arguments(argv=None):
     here = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--client', type=Path, default=here / 'out/client.exe')
+    parser.add_argument('--client', '--exe', dest='client', type=Path, default=here / 'out/client.exe')
     parser.add_argument('--install', default=r"Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V")
     parser.add_argument('--mods', default=r"C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS")
     parser.add_argument('--family', help='diagnostic subset; omitted runs all 190')
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main():
+    here = Path(__file__).resolve().parents[1]
+    args = arguments()
     out = here / 'out/vectors'
     out.mkdir(parents=True, exist_ok=True)
     summary = {'families': {}, 'vectors': [], 'expected_total': 190 if not args.family else None}
