@@ -87,3 +87,13 @@ C2-LAYOUT-03/04 defines outside anchoring, C2-STYLE-07 defines creation order an
 The outside-top Image has offset `(0,-29)`, size 512x128, rect `[703,211,512,128]`. C2-LAYOUT-04 yields `310 - (-29) - 128 = 211`. It uses a complete `[0,0,512,128]` source from the 512x128 reconstructed Expansion2 texture and its matching index. Its incoming clip is the parent grid `[717,310,484,504]`. Our draw therefore loses 198 physical rows above y=620 and 28 physical columns on each side; only a 484x29 logical intersection remains. The resource is present and the draw is submitted.
 
 **Analyst request:** resolve the same clip-inheritance boundary as A4c-05 for an outside-top child of Grid. Does AnchorSide outside bypass a parent's bounds, does the parent clip only its own primitive, or is another clip owner involved? Define NoClip on both parent and child; neither has it set in our source-selected tree. C2-LIFETIME-04 concerns visibility, not geometric clipping; C2-STYLE-07 and C2-SCALE-08 retain this UNKNOWN. Removing the intersection solely because it improves the screenshot is not a contract implementation. Repeat regions `topframe.dds` and `topframe.above_grid`: `a4c-01/`.
+
+## A4c-02: pale upper detail strip
+
+**Disposition: OPEN; actual UV construction matches the resolved crop rule.**
+
+The selected texture is Expansion1 `topframe_mainmenu_detail.dds`, SHA256 `6f43f9139cb1ba2c5b8460a2ffd900724e4396efe2b3a57ebd04bf3fb0258f72`, with its same-source index (`6d44ea7aead2cd7eb0455a5b00f880de93eeaf6174b838ff2cdb2fce652cc881`). The reconstructed extent is 512x32. The actual Image source is `[0,0,464,32]`, destination `[704,320,464,32]`, omitted StretchMode and zero TextureOffset. C2-TEXTURE-02/03 requires UV extent `(464/512,1)`, not stretching all 512 source pixels into 464. The parent clip also removes the leftmost 26 physical destination columns.
+
+The mount trace chooses Expansion1 for this basename under the declared six-mount profile, while top/bottom frames come from Expansion2. C2-LOAD-10/13-15 defines lookup given eligible mounts; the actual reference-session winner/order/override flags remain C2-LOAD-19. A higher package priority or a green-looking asset is not evidence of the native winner.
+
+**Analyst request:** identify the reference's post-activation texture/index and stylesheet winners by hash, including loose/packed override flags and active skin. If the source identity matches, specify any Image extent replacement, sampler/blend behavior and clipping that make this crop differ. Do not replace the explicit omitted-stretch rule with Fill without a revised contract/vector. Repeat region `topframe_MainMenu_Detail.dds`: `a4c-02/`.
