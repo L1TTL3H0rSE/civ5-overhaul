@@ -29,7 +29,7 @@ def deploy():
     core = OUT / 'core'
     core.mkdir(exist_ok=True)
     records = []
-    names = ('civ5core64.dll', 'CvGameCore_Expansion2.dll', 'r1_lua.dll', 'r1_lua.lib',
+    names = ('civ5core64.dll', 'civ5core64.lib', 'CvGameCore_Expansion2.dll', 'r1_lua.dll', 'r1_lua.lib',
              'r1_sqlite.dll', 'zlib1.dll', 'host-amd64.manifest')
     inputs = [(source / name, next((r['sha256'] for r in evidence['binaries']
                                    if Path(r['path']).name == name), None)) for name in names]
