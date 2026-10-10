@@ -1,3 +1,19 @@
+# R11 owner-game callbacks and mandatory diplomacy
+
+Golden-age start/end callbacks journal the turn and native golden-age duration of
+every alive player, including turn-active flags. The callback has no player
+argument, so the host does not invent one. The original unsupported call is
+retained in the failed T139 control; measured start is player2, 15 turns.
+
+Diplomacy state12 (`BLANK_DISCUSSION`) exposes only button0, the localized Back
+button from `DiscussionDialog.lua/xml`. `diplomacy_choice FROM 0` completes the
+active native request using `ActiveDiplomacyRequestComplete`, after the callback
+frame has returned. It sends no friendship event and verifies both friendship
+bits unchanged. State28 retains its real Yes/No event and effect checks. Other
+states/buttons still refuse. B1 selects the lowest observed button ID before its
+inactive-player check. The enclosing end-turn and all completion guards remain
+pending until the human answer finishes; a dialog is not a completed turn.
+
 # R11 saved human movement missions
 
 `player_v1` v2 own unit details add `needs_order` (native ReadyToSelect, not busy,

@@ -3610,6 +3610,32 @@
       "limits": [
         "GameplayGoldenAgeEnded implemented symmetrically but not yet executed."
       ]
+    },
+    {
+      "id": "R11-02",
+      "category": 1,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-b",
+      "after": "stand/runs/r11-t139-c",
+      "call": "engine.GameplayDiplomacyAILeaderMessage",
+      "state": 12,
+      "speaker": 7,
+      "animation": 30,
+      "data": -1,
+      "cause": "BLANK_DISCUSSION about shared friendship had no boundary response and exited 78.",
+      "legal_options": [
+        {
+          "id": 0,
+          "text_key": "TXT_KEY_BACK_BUTTON"
+        }
+      ],
+      "measurement": "Native T139 dialog received explicit Back, both friendship bits stayed 0, enclosing turn completed to T140 with every Rust guard active.",
+      "source": "(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua:783 OnBack -> UI.RequestLeaveLeader; XML BackButton TXT_KEY_BACK_BUTTON",
+      "tests": [
+        "6 Python boundary/client tests PASS",
+        "3 Rust observation/pending controls PASS",
+        "Native guarded T139->T140 PASS"
+      ]
     }
   ]
 }

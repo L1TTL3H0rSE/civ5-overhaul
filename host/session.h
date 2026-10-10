@@ -41,7 +41,7 @@ static bool requestId(const std::string& token, int& id) {
 
 // Keep the enclosing end_turn stack and its AI/movement guards until the player's real answer arrives.
 static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err) {
-    if (sessionOutput == INVALID_HANDLE_VALUE) { err = "unsupported: diplomacy state 28 requires an interactive player response"; return false; }
+    if (sessionOutput == INVALID_HANDLE_VALUE) { err = "unsupported: diplomacy requires an interactive player response"; return false; }
     std::string disposition = "pending", reason;
     for (;;) {
         std::string name = "step_" + num(sessionId), file = "snap_" + name + ".json";
@@ -55,15 +55,18 @@ static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& 
         sessionId=id;
         bool valid = version=="1" && (in >> turn >> phase >> player >> unit >> type >> from >> choice >> symbol) && !(in >> extra)
             && turn==sessionTurn && phase=="diplomacy" && player==g.diplomacyTo && unit==-1 && type=="diplomacy_choice"
-            && from==g.diplomacyFrom && (choice==1 || choice==2) && symbol=="-";
-        if (!valid) { disposition="rejected"; reason="diplomacy choice not applicable: state 28 requires the pending speaker and button 1 or 2"; continue; }
+            && from==g.diplomacyFrom && (g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION ? choice==0 : choice==1 || choice==2) && symbol=="-";
+        if (!valid) { disposition="rejected"; reason="diplomacy choice not applicable: requires the pending speaker and an observed button"; continue; }
         int beforeHuman=-1, beforeAI=-1, afterHuman=-1, afterAI=-1;
         std::string humanFriend="Players["+num(player)+"]:IsDoF("+num(from)+")", aiFriend="Players["+num(from)+"]:IsDoF("+num(player)+")";
         if (!readOnlyScalar(engine.script.state(),humanFriend,beforeHuman) || !readOnlyScalar(engine.script.state(),aiFriend,beforeAI)) { err="native friendship state unavailable"; return false; }
         if (!journal(ctx,"diplomacy",player,-1,"diplomacy_choice","{\"player\":" + num(from) + ",\"choice\":" + num(choice) + "}")) return false;
-        g.diplomacyResponding=true; g.diplomacyReply.clear();
-        ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);
-        g.diplomacyResponding=false;
+        g.diplomacyReply=g.diplomacyMessage;
+        if (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) {
+            g.diplomacyResponding=true; g.diplomacyReply.clear();
+            ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);
+            g.diplomacyResponding=false;
+        }
         if (!g.errMsg.empty()) { err=g.errMsg; return false; }
         if (g.diplomacyReply.empty()) { err="native diplomacy response did not produce its acknowledgment"; return false; }
         if (!readOnlyScalar(engine.script.state(),humanFriend,afterHuman) || !readOnlyScalar(engine.script.state(),aiFriend,afterAI)
@@ -71,11 +74,11 @@ static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& 
         // BLANK_DISCUSSION offers only Back: close this acknowledgment, selecting no further game decision.
         FILE* log=fopen((std::string(g.arg("out"))+"\\diplomacy.jsonl").c_str(),"a");
         if (!log) { err="cannot write diplomacy acknowledgment"; return false; }
-        std::string row="{\"turn\":"+num(sessionTurn)+",\"from\":"+num(from)+",\"choice\":"+num(choice)+",\"friendship_before\":["+num(beforeHuman)+","+num(beforeAI)+"],\"friendship_after\":["+num(afterHuman)+","+num(afterAI)+"],\"message\":"+jstr(g.diplomacyReply)+"}\n";
+        std::string row="{\"turn\":"+num(sessionTurn)+",\"from\":"+num(from)+",\"state\":"+num(g.diplomacyState)+",\"choice\":"+num(choice)+",\"friendship_before\":["+num(beforeHuman)+","+num(beforeAI)+"],\"friendship_after\":["+num(afterHuman)+","+num(afterAI)+"],\"message\":"+jstr(g.diplomacyReply)+"}\n";
         bool wrote=fwrite(row.data(),1,row.size(),log)==row.size(); int closed=fclose(log);
         if (!wrote || closed) { err="diplomacy acknowledgment write failed"; return false; }
         ICvPlayer1* human=ctx->GetGame()->GetPlayer((PlayerTypes)player); human->ActiveDiplomacyRequestComplete(); human->Destroy();
-        g.diplomacyFrom=-1; g.diplomacyTo=-1; g.diplomacyMessage.clear(); engine.ui.diploActive=false;
+        g.diplomacyFrom=-1; g.diplomacyTo=-1; g.diplomacyState=-1; g.diplomacyMessage.clear(); engine.ui.diploActive=false;
         return true;
     }
 }

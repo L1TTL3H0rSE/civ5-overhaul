@@ -202,7 +202,7 @@ def validate_observation(obs):
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     dialogs = obs.get('choices',{}).get('diplomacy',[])
-    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state']!=28 or not d['message'] or [o['id'] for o in d['options']]!=[1,2] or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (12,28) or not d['message'] or [o['id'] for o in d['options']]!=([0] if d['state']==12 else [1,2]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
         raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:
@@ -255,6 +255,9 @@ def decide(obs):
 
     if obs['version'] == 2 and obs['terminal']['state'] != 'alive':
         return dict(command=None, reason='terminal: ' + obs['terminal']['state'])
+    dialogs = obs.get('choices', {}).get('diplomacy', [])
+    if dialogs:
+        return command('diplomacy_choice', from_player=dialogs[0]['from'], choice=min(o['id'] for o in dialogs[0]['options']))
     if not obs['viewer']['can_issue_commands']:
         return dict(command=None, reason='R-B1-03: inactive or defeated; player_v1 has no terminal status')
     units = sorted(obs['own']['units'], key=lambda u: u['id'])
