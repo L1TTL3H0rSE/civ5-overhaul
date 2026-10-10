@@ -4,7 +4,7 @@
   "status": "PARTIAL",
   "verdict": "FAIL",
   "started_utc": "2026-10-10T16:01:51+00:00",
-  "recorded_utc": "2026-10-10T16:10:11.787465+00:00",
+  "recorded_utc": "2026-10-10T16:15:04.963968+00:00",
   "branch": "codex/A4c",
   "base_commit": "5ac85c795db79286c02799d9f91fc14abafc72c2",
   "authority": "Owner decision 41; implementer 14a; P2 measurement comparison only",
@@ -1806,7 +1806,12 @@
       }
     ],
     "run_vectors_python_tests": "2 PASS",
-    "a4_compare_self_test": "PASS, including explicit viewport selection, unchanged default viewport gate, own-p2 prefix, measured FAIL, and detached trim exclusion"
+    "a4_compare_self_test": "PASS, including explicit viewport selection, unchanged default viewport gate, own-p2 prefix, measured FAIL, and detached trim exclusion",
+    "diff_png_independent_Pillow_bytes": "PASS",
+    "independent_histogram_region_metrics": "PASS 45 rectangles: max channel, RGB RMSE, pixels>2, changed pixels",
+    "reference_donor_profile_and_four_stores_final_hashes": "PASS unchanged",
+    "preview_visual_inspection": "PASS two 1280x720 labelled previews; text readable, left reference/right own, top-detail crop shown equally",
+    "combined_self_review": "A4c requirements + Ponytail; not independent acceptance"
   },
   "physical_size": {
     "default": [
@@ -1826,8 +1831,14 @@
   },
   "role_boundary": "COMPLIED: IMPLEMENTER 14a. No host/work/analysis, Firaxis EXE/DLL, .env, game launch, Computer Use or engine. Game DATA consumed through own loaders only. C3c processes/outputs untouched; no protected input changes, downloads, push or merge. Only authorized owner impl-status.md outside this worktree.",
   "limits": [
-    "Native source/provider/reload/hit rectangles and glyph coverage NOT VERIFIED.",
-    "All 390 PASS requirement is unmet: 99 unchanged baseline FAIL; no skipped failures."
+    "All 390 PASS requirement remains unmet: 291 PASS / 99 FAIL, exactly identical result/error rows on launch main and after A4c. All 25 families and all vectors executed; no skip. C3c implementation work is concurrent and was neither read nor changed.",
+    "M1 client still returns PARTIAL exit 2 with 202 diagnostics and unresolved eager contexts. No engine/game/Computer Use run in A4c. Interaction/hover/click behavior NOT RUN.",
+    "P2 viewport/scale match is established. Native source/package/reload and provider state, logical/hit rectangles, baseline/shadow geometry and actual glyph/layer coverage remain NOT VERIFIED; A4b measurement metadata was reused read-only.",
+    "AA rim NOT APPLIED. Plain numbers only; label threshold bounds are diagnostics, not native geometry or glyph identity assertions. Source/root-cause hypotheses are not findings of native causality.",
+    "Background region from tree is the entire composed viewport, overlapping foreground regions. Additional left-background rectangle avoids menu/logo but is a bounded sample, not a masked whole-layer measurement.",
+    "No raster, layout, texture or text mismatch was fixed here. Nine measured discrepancy entries and six individually measured separators are handed to C3d.",
+    "Only local codex/A4c commits, no push/merge. No installed game/mod/save/launcher, fixture, pin, reference bundle, vp-src, main or other worktree changes; sole authorized outside-tree output is owner A4c impl-status.md. No downloads or process kills.",
+    "Self-review plus an independent calculation using Pillow, not an independent human/agent acceptance."
   ],
   "implementation_commit": "3fc0cef",
   "profile_relocation": {
@@ -5630,5 +5641,415 @@
       "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
     }
   ],
-  "non_discrepancy_version": "Displayed 1.0.3.279; threshold bbox [1859,2074,121,22] in both; plain control metrics max=2, RMSE=0.6336210969060645, pixels>2=0. This regional result does not establish M1 PASS."
+  "non_discrepancy_version": "Displayed 1.0.3.279; threshold bbox [1859,2074,121,22] in both; plain control metrics max=2, RMSE=0.6336210969060645, pixels>2=0. This regional result does not establish M1 PASS.",
+  "memory_gate": {
+    "threshold_mb": 6144,
+    "probe": "(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })",
+    "checks": 49,
+    "minimum_free_commit_mb": 7776.9140625,
+    "waits": [],
+    "wait_seconds": 0,
+    "all_compiler_linker_checks_passed": true,
+    "log_sha256": "619e4e3b389bdfb3b76ed34a79c782c1edb3f03169f0328e2a3095fc808c53b7",
+    "qualification": "Build gate before each compiler/link invocation, plus existing runtime D3DCompile gates. No separate screenshot gate. Failed overlap attempt stopped copying own Lua DLL, before link; successful retry followed baseline completion."
+  },
+  "previews": {
+    "side_by_side": {
+      "path": "host\\work\\astra\\20261010-a4c\\preview.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "e3d7836757809a9fc9e918328992a4bf81751fd4d359a1ce6c4cc8c3e8ad1afa",
+      "detail_crop": [
+        1406,
+        422,
+        1024,
+        300
+      ]
+    },
+    "difference": {
+      "path": "host\\work\\astra\\20261010-a4c\\diff-preview.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "9e9f724974a3cdfae86cce04dbda1918294a2355d7928bf43e00d5d3735e1bee",
+      "display_amplification": 4
+    },
+    "qualification": "Only previews are downscaled with Pillow LANCZOS. Raw inputs and diff.png never resampled, aligned or masked."
+  },
+  "artifact_hashes": {
+    "host\\work\\astra\\20261010-a4c\\baseline-build.json": {
+      "sha256": "e9b7b5152dbb2040ba5ffdc4e5ec6fa2b762522485fa0b41270ecab87fee7a0f",
+      "bytes": 15566
+    },
+    "host\\work\\astra\\20261010-a4c\\baseline-vectors.json": {
+      "sha256": "d05c4ed3cd559f99633678131f56b84bf7918239a31d26ee7ae2793e5ec125c4",
+      "bytes": 49456
+    },
+    "host\\work\\astra\\20261010-a4c\\baseline-vectors.log": {
+      "sha256": "fa0777287bdf73ff364db76e2979e625b785bca1f608db5cbb2ce1c4baadc93b",
+      "bytes": 20508
+    },
+    "host\\work\\astra\\20261010-a4c\\build-overlap-failed.json": {
+      "sha256": "23f7dd915fe281c15f4ea332a35cab908828f6d9f451f22fa6d6bcf34041fa25",
+      "bytes": 13182
+    },
+    "host\\work\\astra\\20261010-a4c\\capture-own.py": {
+      "sha256": "6ffbf9f79e326f255658536b18d681ba47cfcd096a27839ffc6bb1af24a81e00",
+      "bytes": 2876
+    },
+    "host\\work\\astra\\20261010-a4c\\captures.json": {
+      "sha256": "63af72aff3604614acb9f399bcbcd8f807b86e12f48c25b0ab09d3ffd78afe7a",
+      "bytes": 7359
+    },
+    "host\\work\\astra\\20261010-a4c\\comparison-initial-threshold.json": {
+      "sha256": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489",
+      "bytes": 21903
+    },
+    "host\\work\\astra\\20261010-a4c\\comparison.json": {
+      "sha256": "75bc2b72813fd4f3099b4802a57d5ddf2ecb81e16f947cde29e4eda951513d23",
+      "bytes": 24429
+    },
+    "host\\work\\astra\\20261010-a4c\\detail-regions.json": {
+      "sha256": "b560f643d9120922944ef1ab1d8e80aa9996fa6a7098f5629bc52c3e69cca3b0",
+      "bytes": 5546
+    },
+    "host\\work\\astra\\20261010-a4c\\diff-preview.png": {
+      "sha256": "9e9f724974a3cdfae86cce04dbda1918294a2355d7928bf43e00d5d3735e1bee",
+      "bytes": 843762
+    },
+    "host\\work\\astra\\20261010-a4c\\diff.png": {
+      "sha256": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
+      "bytes": 3676304
+    },
+    "host\\work\\astra\\20261010-a4c\\discrepancies.py": {
+      "sha256": "906c9e25957df0be425a3d0b2f0486d9a0704b909a67b9ce5a16268f313906ad",
+      "bytes": 10531
+    },
+    "host\\work\\astra\\20261010-a4c\\final-checks.py": {
+      "sha256": "4a26d5f4cac30cea108b1bb0ccf6f7b4ec16a89040583fde9e083d1b7387d6b1",
+      "bytes": 5805
+    },
+    "host\\work\\astra\\20261010-a4c\\measure-details.py": {
+      "sha256": "4fbb202363a8b2db4d5b28dec37450d04c0e45dfb5315a2ff7e1bfc95bc392ea",
+      "bytes": 1048
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-calls.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-profile.json": {
+      "sha256": "f759d98f13a3cee77964255d4d19346d211e0974e4470b9308ea4866c7fe4f53",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\own-default-providers.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default\\own-default-tree.json": {
+      "sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "bytes": 1292510
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default-providers.json": {
+      "sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default-tree.json": {
+      "sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "bytes": 1292510
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.png": {
+      "sha256": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+      "bytes": 33182358
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-default.stdout.log": {
+      "sha256": "3daf21aa88f918cd7f3a3c422d166ac7187d41264d4d5d5321b9830a268ceeaf",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-calls.json": {
+      "sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\own-p2-providers.json": {
+      "sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.stdout.log": {
+      "sha256": "88d1322aeffe838f157e07df58513e5039fcb16b2b0c01bdbfcbe7eeadcb8e4a",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-calls.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.stdout.log": {
+      "sha256": "6e8941d75cfcfe920bf702e82e6b62c24d05829e5ee1c69df8f427956923aca8",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-assets.json": {
+      "sha256": "d8e28cb941396b650d3e4100c0dedd6b00926bf5570f5f3fce7a001d335d71fa",
+      "bytes": 23843
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-calls.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-include-list.json": {
+      "sha256": "99f12f04a4975e68aa11b2753963534d450ffd0863d0d18e6da03e61b323f6ca",
+      "bytes": 11077
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-lua.json": {
+      "sha256": "a2a1923fef7268be82b26e25e9f78aa691252558cbfd6c679d5ccebeccb64d03",
+      "bytes": 29336
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-missing.json": {
+      "sha256": "ba86129d046e9c29e58fc2767eb846acbc72595c199924c3eb1bf88d26297aeb",
+      "bytes": 50894
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-mounts.json": {
+      "sha256": "88f6528c1e4391ddd3bc3d3783446a34adcc266ab9f3458c999e6c96442ce790",
+      "bytes": 697915
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-profile.json": {
+      "sha256": "ba0a6bf087e852059ae9c1550a6993a1e954e419ed2ac565290f99c8f2d81c4a",
+      "bytes": 370
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-provider-effects.json": {
+      "sha256": "9d9b9ad544960cc939080bf3c31f333ec7ce65effe70e430aeee3e13010777dd",
+      "bytes": 341
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-provider-state.json": {
+      "sha256": "c92d4ca1def69fb1866335cb54bda169dffef4ef0026165f661b10ad60614174",
+      "bytes": 12442
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\m1-unresolved-includes.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.png": {
+      "sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "bytes": 32516988
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.stderr.log": {
+      "sha256": "82391170850290ffbec980dde081dd4bb0e362d57f4a9c42ccced22afc03368b",
+      "bytes": 21530
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.stdout.log": {
+      "sha256": "dd9c44155dac988dd5cbc5d43d3bb5ccda2023a9b22c986c0b6722d035f4fa04",
+      "bytes": 150
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-providers.json": {
+      "sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "bytes": 122158
+    },
+    "host\\work\\astra\\20261010-a4c\\own-p2-tree.json": {
+      "sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "bytes": 1292372
+    },
+    "host\\work\\astra\\20261010-a4c\\physical-checks.json": {
+      "sha256": "2af5e8c9a31e28c34d4ed297c16f7a03277f08ea554ef0b96ba9bc2e86763bba",
+      "bytes": 758
+    },
+    "host\\work\\astra\\20261010-a4c\\prepare.py": {
+      "sha256": "adbfa518a03af17f832f2141c4d08f3f73661fb5e5a199c09223d62190f574df",
+      "bytes": 1986
+    },
+    "host\\work\\astra\\20261010-a4c\\preview.png": {
+      "sha256": "e3d7836757809a9fc9e918328992a4bf81751fd4d359a1ce6c4cc8c3e8ad1afa",
+      "bytes": 733162
+    },
+    "host\\work\\astra\\20261010-a4c\\preview.py": {
+      "sha256": "0bc3164f64e6e722621a8526928cc68ace479a73632dc6fa8da24dc8da66c128",
+      "bytes": 1996
+    },
+    "host\\work\\astra\\20261010-a4c\\profile-relocation.json": {
+      "sha256": "09d556bebe6012e525301cb35bcd64f4af5caed50011b90ee8286c2a0dc0bd66",
+      "bytes": 3313
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-1.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-2.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\ref-3.png": {
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+      "bytes": 6083661
+    },
+    "host\\work\\astra\\20261010-a4c\\vectors.json": {
+      "sha256": "fd7a3171f6029abaf60e246b747edebf7712207651a8e454f8b35b07d4f77cd6",
+      "bytes": 49456
+    },
+    "host\\work\\astra\\20261010-a4c\\vectors.log": {
+      "sha256": "5d78dbe3c6d791bc991c1fba1b66b9e495676aefcaf538ab64f51627e23a8665",
+      "bytes": 20508
+    }
+  },
+  "output_hashes": {
+    "client\\out\\client.exe": "7108b03f8cf7038acb2e2112aae01f9fe9978500d87674bd8366a77f268277cb",
+    "client\\out\\build.json": "dc5d911ef8d8a49a12d6f9299330363c42a9aa10f3337af375cf8dfd5de62c2d",
+    "client\\out\\memory-gates.jsonl": "619e4e3b389bdfb3b76ed34a79c782c1edb3f03169f0328e2a3095fc808c53b7",
+    "client\\out\\c3b-profile.json": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6"
+  },
+  "source_and_tool_hashes": {
+    "client\\src\\main.cpp": "8756443ad5ed14e151aede20d9d9e42f330a57de4e343feec53bf525d30e880a",
+    "client\\tools\\run_vectors.py": "8533513a1934d52692117f432ba068f431bf652fb74953036bbdc694c8dfa425",
+    "client\\tools\\a4_compare.py": "758b182ab603b3e6197d6d996a8514fa41d7bcaf1d65c49b6a4992941d725f85",
+    "client\\spec\\m1-main-menu-contract.md": "4cdb718723604bb5e2a69fa798fa4f40aa0102c157b27f65ac907bcf4fbf1dce",
+    "client\\spec\\a4c-c3d-discrepancies.md": "2ae90eacc4a73d226526be385272aa7bce30de3fcb08da23946e2c99e93ccf52"
+  },
+  "commits_before_documentation": [
+    "3fc0cef5ae015a364ee3bf3737a03417d10b7320 A4c: accept physical client dimensions with unchanged default vectors",
+    "8cf54ba92d9120b6d582047ce18e7f217aab71cf A4c: record three stable captures in measured P2 profile",
+    "c585c3b2c3c59718d4b43fc50292a37bfc91a31e A4c: measure P2 reference differences and label offsets without alignment",
+    "e27af3926137c019e9e814f13267de0c61d1e06b A4c: quantify frame, separator and text discrepancies for C3d"
+  ]
 }

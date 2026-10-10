@@ -59,6 +59,27 @@ hashes recorded. `Modding.OpenUserData` writes only to a guarded path under
 `client/out`; it never opens My Games for writing. This M1 run created/wrote no
 store values; original and copied database hashes remained unchanged.
 
+## A4c measured physical viewport
+
+Use `--physical 3834x2120` for owner profile P2. It declares the physical
+client/backbuffer size, not the outer window; omission keeps **3840x2160**.
+The accepted form is lowercase `WxH`, positive integers up to 16384 per axis.
+At scale 2, logical dimensions are `ceil(W/2), ceil(H/2)`, while projection
+remains exactly 2: P2 is **1917x1060**, and odd 3839x2159 is 1920x1080.
+M1, XML inspection and the rendering probe use this size; corpus vectors keep
+their declared input dimensions.
+
+```powershell
+client/out/client.exe --install "Z:\SteamLibrary\steamapps\common\Sid Meier's Civilization V" --mods "C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS" --profile client/out/c3b-profile.json --physical 3834x2120 --m1 --screenshot host/work/astra/20261010-a4c/own-p2-1.png --dump-tree host/work/astra/20261010-a4c/own-p2-tree.json --dump-providers host/work/astra/20261010-a4c/own-p2-providers.json
+python client/tools/a4_compare.py --dir host/work/astra/20261010-a4c --physical 3834x2120 --own-prefix own-p2
+```
+
+A4c's current 390-vector run is **291 PASS / 99 FAIL**, exactly as on launch
+main; the 99 new C2c cases are not yet implemented by this C3b baseline.
+They were executed and retained, not skipped. P2 pixel comparison is **FAIL**;
+see [evidence](../stand/evidence/a4c-m1-comparison.json) and the
+[measured C3d discrepancies](spec/a4c-c3d-discrepancies.md).
+
 ## Capture M1
 
 ```powershell
