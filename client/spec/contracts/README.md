@@ -113,3 +113,22 @@ An implementation must satisfy every known vector and report unsupported
 rules individually. It must not treat the absence of vectors for an UNKNOWN
 as successful compatibility. The optional validator checks document schema
 and cross-references only; it does not run a renderer or emulate the client.
+
+## C2c provider-frontier extension
+
+C3c receives `client/spec` only. In addition to the 21 existing families,
+read [C2-PREGAME-menu](C2-PREGAME-menu.md),
+[C2-OPTIONS-menu](C2-OPTIONS-menu.md),
+[C2-GAMECORE-exposure](C2-GAMECORE-exposure.md) and [C2-DB](C2-DB.md), plus
+the appended C2c rules in EVENT, TEXT and EDIT. Earlier rules remain intact;
+the appendices identify the subsets of previous UNKNOWNs they resolve.
+
+The new provider fixtures distinguish declared inputs from native-observed
+state. A nil Game namespace in the ordinary FrontEnd is a meaningful exposure
+result; it is not a collection of stub gameplay functions. SQLite data,
+pre-game settings, committed/cached options, desktop metrics and native mode
+enumeration are separate profile inputs. `returns: []` means zero Lua results;
+`returns: [null]` means one nil. Driver state snapshots and traces assert only
+the named fields. Fixture operations describe observations or public calls,
+not native implementation logic. C2c provenance and remaining measurements
+are recorded in `../c2c-provenance.md` and `../c2c-unresolved.md`.
