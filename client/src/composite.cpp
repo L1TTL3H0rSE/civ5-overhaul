@@ -144,17 +144,21 @@ void UI::calculatePullDown(Node *n) {
                         n->scroll->size.y + 2 * n->popupPadding.y);
     layout(n);
 }
-Node *UI::buildInstance(Node *receiver, const std::string &name, Node *parent) {
+Node *UI::buildInstance(Node *receiver, const std::string &name, Node *parent, int index) {
     require(receiver->templates.count(name) != 0, "UNKNOWN missing local instance template " + name);
     bool pullDown = receiver->type == "PullDown";
     if (!parent) parent = pullDown ? receiver->entryStack : receiver;
     require(parent && parent->alive, "instance parent unavailable");
+    require(index >= -1 && (index == -1 || (size_t)index <= parent->children.size()), "UNKNOWN invalid instance index");
     bool saved = instanceConstruction;
     instanceConstruction = true;
     Node *root;
     try { root = create(receiver->templates[name], parent, pullDown ? receiver->owner : receiver, receiver->instance); }
     catch (...) { instanceConstruction = saved; throw; }
     instanceConstruction = saved;
+    if (index >= 0) {
+        parent->children.pop_back(); parent->children.insert(parent->children.begin() + index, root);
+    }
     if (pullDown) {
         Node *button = lookup(root, "Button");
         require(button && button->button(), "UNKNOWN PullDown entry without Button");

@@ -11,9 +11,9 @@ import hashlib
 
 def stimulus_input(vector):
     value = copy.deepcopy(vector['input'])
-    value['c2d_protocol'] = vector['id'].startswith('C2-AUDIO-menu.') or any(
+    value['c2d_protocol'] = vector['id'].startswith(('C2-AUDIO-menu.', 'C2-TOOLTIP.')) or any(
         rule.startswith(prefix) and int(rule.rsplit('-', 1)[1]) >= minimum
-        for rule in vector.get('rules', []) for prefix, minimum in [('C2-ENV-', 11), ('C2-LOCALE-', 8)])
+        for rule in vector.get('rules', []) for prefix, minimum in [('C2-ENV-', 11), ('C2-LOCALE-', 8), ('C2-INSTANCE-', 12)])
     new_families = ('C2-DB.', 'C2-PREGAME-menu.', 'C2-OPTIONS-menu.', 'C2-GAMECORE-exposure.')
     value['c3c_protocol'] = vector['id'].startswith(new_families) or any(
         rule.startswith(prefix) and int(rule.rsplit('-', 1)[1]) >= minimum

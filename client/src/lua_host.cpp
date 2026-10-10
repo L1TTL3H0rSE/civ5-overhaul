@@ -207,6 +207,7 @@ int LuaHost::providerIndex(lua_State *L) {
         return luaL_error(L, "absent provider indexed by non-string");
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
+                 name == "TTManager.RegisterBasicControls" || name == "TTManager.GetTypeControlTable" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name);
     if (!known) {
@@ -278,7 +279,7 @@ void LuaHost::environment(Node *n) {
         lua_setfield(L, -2, i->first.c_str());
     }
     const char *providers[] = {"UIManager",     "UI",
-                               "Locale",        "PreGame", "Path",
+                               "Locale",        "PreGame", "Path", "TTManager",
                                "Modding",       "ContentManager",
                                "Network",       "Matchmaking",
                                "Steam",         "OptionsManager",
@@ -382,6 +383,7 @@ void LuaHost::initialize(Node *n) {
         r["path"] = n->luaSource;
         r["sha256"] = hash(bytes);
         r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
+        r["support_context"] = n == ui.tooltipContext;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
         n->luaFailed = !completed;
         r["completed"] = completed;
@@ -602,6 +604,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (localized >= 0) return localized;
     int audio = audioCall(L, name);
     if (audio >= 0) return audio;
+    int tooltip = tooltipCall(L, n, name);
+    if (tooltip >= 0) return tooltip;
     int dbResult = database(L, n, name);
     if (dbResult >= 0) return dbResult;
     int pregameResult = preGame(L, n, name);
@@ -624,11 +628,17 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
         int at = luaControl(L, 1) ? 2 : 1;
-        if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildEntry") {
+        if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex" || method == "BuildEntry") {
             require(lua_istable(L, at + 1), "UNKNOWN malformed instance output table");
             Node *parent = NULL;
-            if (method == "BuildInstanceForControl" && !lua_isnil(L, at + 2)) parent = argumentControl(L, at + 2);
-            Node *root = ui.buildInstance(n, luaL_checkstring(L, at), parent);
+            if ((method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex") && !lua_isnil(L, at + 2)) parent = argumentControl(L, at + 2);
+            int index = -1;
+            if (method == "BuildInstanceForControlAtIndex") {
+                double value = luaL_checknumber(L, at + 3);
+                require(parent && value >= 0 && value == floor(value) && value <= parent->children.size(),
+                        "UNKNOWN invalid indexed-instance arguments; no clamp applied"); index = (int)value;
+            }
+            Node *root = ui.buildInstance(n, luaL_checkstring(L, at), parent, index);
             fillInstance(L, at + 1, root);
             lua_rawgeti(L, LUA_REGISTRYINDEX, instanceTableRoots);
             lua_pushvalue(L, at + 1); control(L, root); lua_rawset(L, -3); lua_pop(L, 1);
@@ -823,17 +833,6 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 lua_pushvalue(L, at);
                 n->handlers[slot] = luaL_ref(L, LUA_REGISTRYINDEX);
             }
-            return 0;
-        }
-        if (method == "SetToolTipString" || method == "SetToolTipType" || method == "LocalizeAndSetToolTip") {
-            require(!providerState["cold_frontend"].boolean() || method == "LocalizeAndSetToolTip",
-                    "UNKNOWN C2-TOOLTIP setter contract; passive string storage alone is not provider completion");
-            std::string text = luaL_checkstring(L, at);
-            if (method == "LocalizeAndSetToolTip") {
-                J args = J::array(); for (int i = at + 1; i <= lua_gettop(L); ++i) args.add(get(L, i));
-                text = ui.localize(text, args, n);
-            }
-            n->xml.attr[method == "SetToolTipType" ? "ToolTipType" : "ToolTip"] = text;
             return 0;
         }
         if (method == "SetFont") {

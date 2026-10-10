@@ -215,7 +215,7 @@ std::map<std::string, ImageRegions> nineRegions(const Xml &data, Vec size, Vec s
 Node::Node(const std::string &tag)
     : type(tag), parent(NULL), owner(NULL), caption(NULL), checkImage(NULL), shuttle(NULL), displayButton(NULL),
       popup(NULL), scroll(NULL), entryStack(NULL), up(NULL), down(NULL), bar(NULL), selectionOwner(NULL),
-      hidden(false), disabled(false), hoverOnly(false), hover(false),
+      toolTipEligible(false), hidden(false), disabled(false), hoverOnly(false), hover(false),
       armed(false), defer(false), initialized(false), luaFailed(false), alive(true), popupActive(false),
       noClip(false), needsMouse(false), consume(false), consumeButton(false), consumeOver(false),
       consumeWheel(false), noStateChange(false), assigned(false), outsideX(false), outsideY(false),
@@ -243,7 +243,9 @@ bool Node::flow() const {
     return alive && !hidden && size.x != 0 && size.y != 0 && !outsideX && !outsideY;
 }
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
-    : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
+    : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
+      tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
+      tooltipRefresh(J::array()), hooks(NULL), missing(J::array()) {
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -264,6 +266,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
 UI::~UI() {
     delete textDatabase;
     delete root;
+    delete tooltipContext;
     for (size_t i = 0; i < retired.size(); ++i) delete retired[i];
 }
 void UI::issue(const std::string &api, const std::string &reason, Node *n) {
@@ -427,6 +430,11 @@ void UI::apply(Node *n, const Xml &source) {
 void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
     for (size_t i = 0; i < children.size(); ++i) {
         const Xml &x = children[i];
+        if (x.tag == "ToolTipType") {
+            try { declareTooltip(n->isContext() ? n : n->owner, x); }
+            catch (const std::exception &e) { issue("ToolTipType", e.what(), n); }
+            continue;
+        }
         if (x.tag == "ShowOnMouseOver") {
             n->needsMouse = true;
             append(n, x.children, true);
@@ -520,8 +528,9 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
         n->owner->controls[n->id] = n;
         return n;
     }
-    require(record != NULL, "context not in conditional manifest " + instance);
-    std::string source = vfs.resolve((*record)["xml"].str());
+    bool support = instance == "ToolTips" && !parent && !declaration;
+    require(record != NULL || support, "context not in conditional manifest " + instance);
+    std::string source = vfs.resolve(support ? "FrontEnd/ToolTips.xml" : (*record)["xml"].str());
     require(!source.empty(), "context has ambiguous/missing XML " + instance);
     Xml x = vfs.xml(source);
     if (declaration) {
@@ -531,6 +540,10 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
     Node *n = create(x, parent, parent ? (parent->isContext() ? parent : parent->owner) : NULL, instance);
     n->source = source;
     n->type = "Context";
+    if (support) {
+        n->luaSource = vfs.resolve("FrontEnd/ToolTips.lua");
+        require(!n->luaSource.empty(), "tooltip support Lua missing"); return n;
+    }
     const J &lua = (*record)["paired_lua_candidates"];
     if (lua.a.size() == 1)
         n->luaSource = vfs.resolve(lua[0].str());
