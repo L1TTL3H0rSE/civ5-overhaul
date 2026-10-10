@@ -111,7 +111,7 @@ impl<'a> Context<'a> {
                 Ok(if let Some(a) = node.as_array() {
                     json!({"count":a.len()})
                 } else if let Some(o) = node.as_object() {
-                    json!({"fields":o.keys().collect::<Vec<_>>()})
+                    json!({"keys":o.keys().collect::<Vec<_>>()})
                 } else {
                     json!({"value":node})
                 })
@@ -282,9 +282,12 @@ impl<'a> Context<'a> {
             "unit_material_metadata" => {
                 let m = self.mesh(&json!({}))?;
                 let data = &m.material["ExtendedData"];
-                let parameters = array(&data["Parameters"])?;
+                let parameters = &data["ParameterSet0"];
+                let names = array(&parameters["ParamNames"])?;
+                let sizes = array(&parameters["ParamSize"])?;
+                require(names.len() == integer(&parameters["ParamCount"])? && names.len() == sizes.len(), "material parameter count")?;
                 Ok(
-                    json!({"shader":data["ShaderSet"],"alpha_mode":data["AlphaMode"],"z_mode":data["ZMode"],"alpha_ref":data["AlphaRef"],"skin_bone_count":data["SkinBoneCount"],"parameter_names":parameters.iter().map(|p|p["Name"].clone()).collect::<Vec<_>>(),"parameter_sizes":parameters.iter().map(|p|p["Size"].clone()).collect::<Vec<_>>()}),
+                    json!({"shader":data["ShaderSet"],"alpha_mode":data["AlphaMode"],"z_mode":data["ZMode"],"alpha_ref":data["AlphaRef"],"skin_bone_count":data["SkinBoneCount"],"parameter_names":names.iter().map(granny::scalar).collect::<Vec<_>>(),"parameter_sizes":sizes.iter().map(granny::scalar).collect::<Vec<_>>()}),
                 )
             }
             _ => Err(format!("unsupported S1 operation {operation}").into()),

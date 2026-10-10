@@ -36,7 +36,8 @@ def env(target):
     wrapper.parent.mkdir(parents=True, exist_ok=True)
     wrapper.write_text(f'@"{sys.executable}" "{Path(__file__).resolve()}" link %*\n', encoding='ascii')
     value.update(CARGO_BUILD_JOBS='2', CARGO_TARGET_DIR=str(target),
-                 CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=str(wrapper))
+                 CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=str(wrapper),
+                 RUSTFLAGS=value['RUSTFLAGS']+' -C linker-flavor=ld.lld -C link-self-contained=yes')
     return value
 
 
@@ -71,10 +72,14 @@ def main():
         command += ['--target', 'x86_64-pc-windows-gnu']
     else:
         command += ['--release', '--bin', args.bin, '-j', '2', *extra]
+        if args.bin=='civ5-s1':
+            command += ['--features', 's1']
         gate('cargo '+args.label, 8192)
     sources = {str(path.relative_to(ROOT)):sha(path) for path in
                [HERE/'Cargo.toml', HERE/'Cargo.lock', HERE/'build.rs',
-                *sorted((HERE/'s1').glob('*.rs')), *sorted((HERE/'s1').glob('*.wgsl'))]}
+                *sorted((HERE/'s1').glob('*.rs')), *sorted((HERE/'s1').glob('*.wgsl')),
+                *sorted((HERE/'src').glob('*.rs')), *sorted((HERE/'src').glob('*.wgsl')),
+                HERE/'src/client.manifest']}
     started = time.perf_counter()
     with (OUT/f'{args.label}.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(command, cwd=ROOT, env=env(args.target), stdout=log, stderr=subprocess.STDOUT)

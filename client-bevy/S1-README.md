@@ -11,6 +11,12 @@ use two jobs. `s1_build.py` checks free system commit before Cargo and every
 link (8192 MiB), and before scene launches (6144 MiB). A closed gate records a
 60-second wait; it never terminates another process.
 
+The local `s1` feature selects the new binary. Ordinary Cargo builds/runs keep
+the menu target; the S1 wrapper supplies `--features s1 --bin civ5-s1` explicitly.
+The link wrapper keeps rust-lld's stable `ld.lld` flavor explicit because its own
+filename must not make rustc infer a different linker's argument convention.
+`link-self-contained=yes` retains the GNU target's bundled CRT/library search.
+
 The implementation is independent under role 14a: only the public handoff and
 permitted BV1 code are inputs. No S1b code/branch/worktree, private analysis,
 Firaxis executable/library, third-party Granny reader, `.env`, game or engine
@@ -36,10 +42,12 @@ enters the executable. Exact integers/hashes and finite numeric tolerances are
 compared independently. A failed/missing result is never a success.
 
 The 303 S1 schema checks and the unchanged current 791-case schema are separate
-from computational conformance. Build/vector/audit acceptance remains NOT RUN
-until the corresponding recorded command succeeds. GPU scene work follows the
-complete computational gate. Existing BV1 tool self-tests currently pass; menu
-executable and rendering checks are still pending the build gate.
+from computational conformance. After the owner's reboot, the CPU release build
+and all **303 actual vectors PASS**, with zero FAIL/ERROR/SKIP. The native boundary
+self-check and eight Python checks pass. Raw `resume-vectors1` (223/1/79) and
+`resume-vectors2` (273/0/30) failures remain alongside `resume-vectors3` (303/0/0).
+The fixes consume actual descriptor fields and hexadecimal CSV masks; no
+expectation was changed. Scene audit and menu binary checks are still pending.
 
 All original eight UNKNOWN areas remain in
 [S1-OPEN-QUESTIONS.md](S1-OPEN-QUESTIONS.md). The paired timed campaign is **not

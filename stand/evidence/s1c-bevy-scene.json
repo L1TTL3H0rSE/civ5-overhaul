@@ -2,8 +2,8 @@
   "schema": 1,
   "task": "S1c",
   "status": "PARTIAL",
-  "updated_utc": "2026-10-10T22:02:38Z",
-  "revision": "533786aaafbc3ec01f87ed4ccc0027c0ff4fa198",
+  "updated_utc": "2026-10-10T23:45:26.117532+00:00",
+  "revision": "f4b60cc plus reviewed step-2 completion diff",
   "launch_commit": "ce74fdd3809e373035731e5686d719703670c3b2",
   "profile_commit": "c6afea28ee8a86a26c857d3f87449d87f7fbbf91",
   "profile": "S1-3D-v1",
@@ -13,1225 +13,1832 @@
     "self_tests": "PASS"
   },
   "vectors": {
-    "PASS": 0,
+    "PASS": 303,
     "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0,
-    "NOT RUN": 303,
+    "NOT_RUN": 0,
     "outcomes": [
       {
         "id": "S1-ANIMATION.idle-metadata",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanLCalf-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanLFoot-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanNeck2-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanPelvis-PositionCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanPelvis-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanRCalf-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanRFoot-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanRForearm-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanRThigh-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanSpine1-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-Base_HumanSpine2-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-bone_CLUB-PositionCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.controls-bone_CLUB-OrientationCurve",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.idle-sample-00",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-01",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-02",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-03",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.3092638912203256e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-04",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.3092638912203256e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-05",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-06",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-07",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 3.2862601528904634e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-08",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.263256414560601e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-09",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.7533531010703882e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-10",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 5.684341886080802e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-12",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.263256414560601e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-13",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.4868995751603507e-14
       },
       {
         "id": "S1-ANIMATION.idle-sample-14",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.842170943040401e-14
       },
       {
         "id": "S1-ANIMATION.heavy-clock-0-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-90-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-180-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-360-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-0-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-0-49",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-90-17",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-1800-49",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-3600-25",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-ANIMATION.heavy-clock-1-38",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.header",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.section-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.fixups-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.section-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.section-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.section-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.fixups-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.header",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.section-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.fixups-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.section-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.fixups-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.header",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.section-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.fixups-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.section-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.section-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.section-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.fixups-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.header",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.header",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.dictionary",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.dictionary",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.FromArtToolName",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.UnitsPerMeter",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMajorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMinorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Models",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Meshes",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Skeletons",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Animations",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.MaterialBindings.0.Material.ExtendedData.ShaderSet",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.BoneBindings.0.BoneName",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Models.0.Skeleton.Name",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryVertexData.Vertices",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryTopology.Indices16",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.FromArtToolName",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.UnitsPerMeter",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMajorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMinorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Models",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Meshes",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Skeletons",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks.0.OrientationCurve.CurveData",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.FromArtToolName",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.UnitsPerMeter",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMajorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMinorRevision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-Models",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-Meshes",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-Skeletons",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.forest_europe.gr2.path-Animations",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.reject-magic-byte",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.reject-declared-file-size",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.reject-compressed-crc",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-GRANNY.reject-version",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-HEX.center-7-0-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-7-1-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-7-0-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-7-1-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-7-3-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-7-6-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.population-7",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-HEX.center-40-0-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-40-1-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-40-0-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-40-1-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-40-20-20",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.center-40-39-39",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.population-40",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-HEX.corner-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.corner-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-HEX.corner-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-HEX.corner-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.corner-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-HEX.corner-5",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-HEX.subdivision",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-HEX.projection-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.85722573273506e-17
       },
       {
         "id": "S1-HEX.projection-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.2737367544323206e-13
       },
       {
         "id": "S1-HEX.projection-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1368683772161603e-13
       },
       {
         "id": "S1-HEX.projection-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.projection-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.7755575615628914e-17
       },
       {
         "id": "S1-HEX.projection-5",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-HEX.projection-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.binding-BaseTextureMap",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.binding-SREFMap",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.binding-IrradianceCubeMap",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.binding-DullEnvironmentCubeMap",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.binding-EnvironmentCubeMap",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.unit-state-metadata",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-warrior_diff.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-forest_europe.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-euro_grassland_d.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-euro_plain_d.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-euro_mountain_base_d.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.dds-euro_mountain_top_d.dds",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.lighting-00",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-01",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-02",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-03",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-04",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-05",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-06",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-07",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-08",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-09",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-10",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.lighting-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.forest-alpha-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.forest-alpha-127",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.forest-alpha-128",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.forest-alpha-255",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MATERIAL.backface-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MATERIAL.backface-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-streams",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-vertex-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-17",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-86",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-172",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-258",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-431",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-603",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-690",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-861",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-vertex-862",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-MESH.warrior-triangle-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-73",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-171",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-333",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-500",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.warrior-triangle-673",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-5",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-7",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-8",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-9",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-10",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-MESH.forest-mesh-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-83-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-83-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-81-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-83-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-84-12",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-100-29",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-103-29",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-5-33",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-7-35",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-68-50",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-44-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-45-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-46-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-47-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-48-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-49-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-50-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-44-56",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-47-58",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-48-59",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.mediterranean-50-61",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.crop",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.M_AncientLake.Civ5Map.base",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.M_AncientLake.Civ5Map.0-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.M_AncientLake.Civ5Map.28-28",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.M_AncientLake.Civ5Map.55-55",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.Earth_Duel.Civ5Map.base",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.Earth_Duel.Civ5Map.0-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.Earth_Duel.Civ5Map.20-12",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-PLOT.Earth_Duel.Civ5Map.39-23",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-SKELETON.binding-map",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-SKELETON.bind-bone-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-SKELETON.bind-bone-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-SKELETON.bind-bone-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-SKELETON.bind-bone-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-5",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-6",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-7",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-8",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.3322676295501878e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-9",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.3322676295501878e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-10",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.4210854715202004e-14
       },
       {
         "id": "S1-SKELETON.bind-bone-11",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.996003610813204e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-12",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 8.881784197001252e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-13",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.7763568394002505e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-14",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-15",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-16",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.7763568394002505e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-17",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 3.552713678800501e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-18",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 7.105427357601002e-15
       },
       {
         "id": "S1-SKELETON.bind-bone-19",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-20",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 5.551115123125783e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-21",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 8.881784197001252e-16
       },
       {
         "id": "S1-SKELETON.bind-bone-22",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-SKELETON.bind-skin-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 3.552713678800501e-15
       },
       {
         "id": "S1-SKELETON.bind-skin-86",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-skin-172",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.4210854715202004e-14
       },
       {
         "id": "S1-SKELETON.bind-skin-258",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 3.552713678800501e-15
       },
       {
         "id": "S1-SKELETON.bind-skin-431",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-SKELETON.bind-skin-603",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.4210854715202004e-14
       },
       {
         "id": "S1-SKELETON.bind-skin-690",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 7.105427357601002e-15
       },
       {
         "id": "S1-SKELETON.bind-skin-861",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.4210854715202004e-14
       },
       {
         "id": "S1-SKELETON.bind-skin-862",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.440892098500626e-16
       },
       {
         "id": "S1-TERRAIN.grass.descriptor",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.grass.height-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass.height-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass.height-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass.height-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass.height-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass_hill.descriptor",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.grass_hill.height-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.7755575615628914e-17
       },
       {
         "id": "S1-TERRAIN.grass_hill.height-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass_hill.height-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-TERRAIN.grass_hill.height-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.grass_hill.height-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 8.673617379884035e-19
       },
       {
         "id": "S1-TERRAIN.plains.descriptor",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.plains.height-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains.height-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains.height-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains.height-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains.height-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains_hill.descriptor",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.plains_hill.height-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 2.7755575615628914e-17
       },
       {
         "id": "S1-TERRAIN.plains_hill.height-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains_hill.height-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-TERRAIN.plains_hill.height-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.plains_hill.height-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 8.673617379884035e-19
       },
       {
         "id": "S1-TERRAIN.mountain.descriptor",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.mountain.height-0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 4.1799896877137144e-14
       },
       {
         "id": "S1-TERRAIN.mountain.height-1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 3.885780586188048e-15
       },
       {
         "id": "S1-TERRAIN.mountain.height-2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.1102230246251565e-16
       },
       {
         "id": "S1-TERRAIN.mountain.height-3",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.7208456881689926e-15
       },
       {
         "id": "S1-TERRAIN.mountain.height-4",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 1.734723475976807e-18
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_GRASS0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_PLAINS0",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_GRASS1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_PLAINS1",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_GRASS2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.select-TERRAIN_PLAINS2",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0
       },
       {
         "id": "S1-TERRAIN.blend-00",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-01",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-02",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-03",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-04",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-05",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-06",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-07",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-08",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       },
       {
         "id": "S1-TERRAIN.blend-09",
-        "status": "NOT RUN"
+        "status": "PASS",
+        "errors": [],
+        "largest_numeric_error": 0.0
       }
-    ]
+    ],
+    "binary_sha256": "663c35df267e50f5ea42ae5d11900d73dc2b3b7c61fa8d85cc4f5647466bcbfa"
   },
   "scene_audit": "NOT RUN",
   "screenshots": "NOT RUN",
@@ -1240,13 +1847,26 @@
     "tool_tests": "PASS 4",
     "binary_checks": "NOT RUN"
   },
-  "s1_tool_tests": "PASS 3",
+  "s1_tool_tests": "PASS 4",
   "build": {
-    "status": "WAITING FOR MEMORY",
+    "status": "PASS CPU target",
     "jobs": 2,
     "lock_delta": [],
-    "feature_delta": [],
-    "timings": "NOT RUN"
+    "feature_delta": [
+      "local s1 target selector; no external feature delta"
+    ],
+    "binary": {
+      "bytes": 2258944,
+      "sha256": "663c35df267e50f5ea42ae5d11900d73dc2b3b7c61fa8d85cc4f5647466bcbfa"
+    },
+    "attempts": [
+      {
+        "label": "resume-step2-r6",
+        "bytes": 2258944,
+        "sha256": "663c35df267e50f5ea42ae5d11900d73dc2b3b7c61fa8d85cc4f5647466bcbfa"
+      }
+    ],
+    "measurements": "formal cold/warm/incremental series pending"
   },
   "timing_campaign": "NOT RUN: separate paired S1d task; smoke timing would be NOT VALID - interference",
   "memory_gates": [
@@ -1347,12 +1967,715 @@
       "required_mb": 8192,
       "free_commit_mb": 3584.1953125,
       "wait_seconds": 60
+    },
+    {
+      "time": 1791669809.1673665,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3575.9921875,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669869.7683382,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3952.07421875,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669930.387985,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3907.96484375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791669990.972401,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3884.93359375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791670051.524074,
+      "label": "cargo cpu-first",
+      "required_mb": 8192,
+      "free_commit_mb": 3609.9609375,
+      "wait_seconds": 60
+    },
+    {
+      "time": 1791674743.212525,
+      "label": "cargo resume-step2",
+      "required_mb": 8192,
+      "free_commit_mb": 24296.12109375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674762.822368,
+      "label": "cargo resume-step2-r2",
+      "required_mb": 8192,
+      "free_commit_mb": 24266.171875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674773.197327,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23862.6484375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674773.2730367,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23926.51171875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674796.8898463,
+      "label": "cargo resume-step2-r3",
+      "required_mb": 8192,
+      "free_commit_mb": 24436.3125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674799.100655,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24185.46484375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674799.1373556,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24239.2578125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674801.2188818,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23958.16015625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674810.7594595,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24160.234375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674811.5479648,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24176.6953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674815.2853177,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24188.10546875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674817.0987637,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24305.86328125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674819.312738,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23936.9453125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674822.3342373,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23956.24609375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674822.8235164,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23901.01953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674828.7797136,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23946.8515625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674837.4004207,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23980.2421875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674844.9545538,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23666.80078125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674848.7347462,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24079.12109375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674850.5341868,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24054.28125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674853.0004501,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23864.8671875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674853.0010786,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23864.8671875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674857.4403818,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23526.10546875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674862.6405392,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23464.8984375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674865.4557574,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23073.3125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674869.0474715,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23513.234375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674871.1079378,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23413.671875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674877.0579927,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23234.3984375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674888.305469,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23442.5546875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674921.280459,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22858.23046875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674942.7695374,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23720.69921875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674958.2734952,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23918.65625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674962.819471,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23854.32421875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674962.8905547,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23904.8828125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674985.0249598,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23952.05078125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674987.7065861,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23894.79296875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791674996.8373647,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23881.21484375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675088.8186436,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22567.875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675091.4249513,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22481.37109375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675160.2549982,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24087.625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675162.0307076,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 24067.38671875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675198.3796034,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23159.82421875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675274.5551293,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23040.23046875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675278.9568708,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23134.51953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675308.988836,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23929.97265625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675336.2601466,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23101.30078125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675338.1529918,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23204.49609375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675342.6449215,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22552.19921875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675363.0669742,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22884.34765625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675366.2761014,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22870.49609375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675425.059694,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23231.25,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675425.275729,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23289.37109375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675427.2509325,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23222.11328125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675445.1544294,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22899.3203125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675525.548627,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 21978.96484375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675548.3986459,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22794.98828125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675626.4220579,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22904.6015625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675653.0690024,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22612.33203125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675658.4814024,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22628.60546875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675733.8655834,
+      "label": "cargo resume-step2-r4",
+      "required_mb": 8192,
+      "free_commit_mb": 23114.66796875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675744.2261128,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23446.01171875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675754.8963091,
+      "label": "scene resume-cpu-selftest",
+      "required_mb": 6144,
+      "free_commit_mb": 24056.76171875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675755.765326,
+      "label": "vectors S1-ANIMATION",
+      "required_mb": 6144,
+      "free_commit_mb": 23921.9375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675756.8150518,
+      "label": "vectors S1-GRANNY",
+      "required_mb": 6144,
+      "free_commit_mb": 24026.86328125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675757.714441,
+      "label": "vectors S1-HEX",
+      "required_mb": 6144,
+      "free_commit_mb": 24071.76953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675758.5420294,
+      "label": "vectors S1-MATERIAL",
+      "required_mb": 6144,
+      "free_commit_mb": 23963.1953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675759.4169624,
+      "label": "vectors S1-MESH",
+      "required_mb": 6144,
+      "free_commit_mb": 23366.31640625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675760.3251648,
+      "label": "vectors S1-PLOT",
+      "required_mb": 6144,
+      "free_commit_mb": 23337.91796875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675761.5833898,
+      "label": "vectors S1-SKELETON",
+      "required_mb": 6144,
+      "free_commit_mb": 23670.12890625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675762.5498774,
+      "label": "vectors S1-TERRAIN",
+      "required_mb": 6144,
+      "free_commit_mb": 23460.0703125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675795.6470299,
+      "label": "scene inspect-warrior",
+      "required_mb": 6144,
+      "free_commit_mb": 23394.859375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675822.9169426,
+      "label": "cargo resume-step2-r5",
+      "required_mb": 8192,
+      "free_commit_mb": 23434.1640625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675833.4016073,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 22867.52734375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675835.280471,
+      "label": "vectors S1-ANIMATION",
+      "required_mb": 6144,
+      "free_commit_mb": 23121.7578125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675836.359221,
+      "label": "vectors S1-GRANNY",
+      "required_mb": 6144,
+      "free_commit_mb": 23254.46484375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675837.289242,
+      "label": "vectors S1-HEX",
+      "required_mb": 6144,
+      "free_commit_mb": 23316.23046875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675838.1554737,
+      "label": "vectors S1-MATERIAL",
+      "required_mb": 6144,
+      "free_commit_mb": 23261.16015625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675839.0105755,
+      "label": "vectors S1-MESH",
+      "required_mb": 6144,
+      "free_commit_mb": 23135.38671875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675839.9028444,
+      "label": "vectors S1-PLOT",
+      "required_mb": 6144,
+      "free_commit_mb": 23102.29296875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675841.1164932,
+      "label": "vectors S1-SKELETON",
+      "required_mb": 6144,
+      "free_commit_mb": 23461.58984375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675842.0755658,
+      "label": "vectors S1-TERRAIN",
+      "required_mb": 6144,
+      "free_commit_mb": 23264.00390625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675858.901835,
+      "label": "cargo resume-step2-r6",
+      "required_mb": 8192,
+      "free_commit_mb": 23458.1171875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675868.1178184,
+      "label": "link",
+      "required_mb": 8192,
+      "free_commit_mb": 23754.44921875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675869.9295926,
+      "label": "vectors S1-ANIMATION",
+      "required_mb": 6144,
+      "free_commit_mb": 23831.0390625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675870.8721747,
+      "label": "vectors S1-GRANNY",
+      "required_mb": 6144,
+      "free_commit_mb": 23829.76953125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675871.734089,
+      "label": "vectors S1-HEX",
+      "required_mb": 6144,
+      "free_commit_mb": 23956.4921875,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675872.5484247,
+      "label": "vectors S1-MATERIAL",
+      "required_mb": 6144,
+      "free_commit_mb": 23842.15625,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675873.3805654,
+      "label": "vectors S1-MESH",
+      "required_mb": 6144,
+      "free_commit_mb": 23846.8203125,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675874.2391613,
+      "label": "vectors S1-PLOT",
+      "required_mb": 6144,
+      "free_commit_mb": 23883.4609375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675875.4161298,
+      "label": "vectors S1-SKELETON",
+      "required_mb": 6144,
+      "free_commit_mb": 23919.55859375,
+      "wait_seconds": 0
+    },
+    {
+      "time": 1791675876.3225167,
+      "label": "vectors S1-TERRAIN",
+      "required_mb": 6144,
+      "free_commit_mb": 23684.37109375,
+      "wait_seconds": 0
     }
   ],
   "role_boundary": "COMPLIED: no S1b worktree/branch, host/work/analysis, Firaxis EXE/DLL, third-party Granny readers, .env, game/engine runs or Computer Use.",
   "limits": [
-    "CPU sources written but not compiled; no conformance claimed",
-    "GPU work deferred until all 303 computational vectors pass",
+    "Scene audit/screenshots and BV1 native checks pending",
     "All eight native UNKNOWN areas retained"
+  ],
+  "vector_attempts": [
+    {
+      "label": "resume-vectors1",
+      "totals": {
+        "PASS": 223,
+        "FAIL": 1,
+        "ERROR": 79,
+        "SKIP": 0
+      },
+      "summary_sha256": "651360c65a5409e387063dfdcdfe161d8a920abbc9980cba3eecc20d8f07c16a"
+    },
+    {
+      "label": "resume-vectors2",
+      "totals": {
+        "PASS": 273,
+        "FAIL": 0,
+        "ERROR": 30,
+        "SKIP": 0
+      },
+      "summary_sha256": "c4cc1148bff3f07d8b007f0beb4d2c5c4c1e7155ca28bdf83f14ca5c2b43f636"
+    },
+    {
+      "label": "resume-vectors3",
+      "totals": {
+        "PASS": 303,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "c04eb933faf56f0568d033d9501c3ec7ab196199d05e14c688d659f11b8a68cd"
+    }
   ]
 }

@@ -3,10 +3,15 @@ name = "civ5-client-bevy"
 version = "0.1.0"
 edition = "2024"
 publish = false
+default-run = "civ5-client-bevy"
+
+[features]
+s1 = []
 
 [[bin]]
 name = "civ5-s1"
 path = "s1/main.rs"
+required-features = ["s1"]
 
 [dependencies]
 bevy = { version = "=0.20.0", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_asset", "bevy_log", "bevy_winit", "bevy_window", "bevy_render", "bevy_core_pipeline", "bevy_sprite", "bevy_sprite_render", "png", "mouse", "keyboard"] }

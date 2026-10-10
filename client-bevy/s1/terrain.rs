@@ -102,7 +102,7 @@ impl Map {
             rivers.insert((*name).into(), json!({"present":present,"flow":flow}));
         }
         Ok(
-            json!({"raw":r,"terrain":self.name(0,r[0],false)?,"resource":self.name(3,r[1],true)?,"feature":self.name(1,r[2],true)?,"elevation":["flat","hills","mountains"][r[4] as usize],"continent":r[5],"natural_wonder":self.name(2,r[6],true)?,"resource_amount":r[7],"rivers":rivers,"major_start":flag&64!=0,"minor_start":flag&128!=0}),
+            json!({"raw":r,"terrain":self.name(0,r[0],false)?,"resource":self.name(3,r[1],true)?,"feature":self.name(1,r[2],true)?,"elevation":(["flat","hills","mountains"][r[4] as usize]),"continent":r[5],"natural_wonder":self.name(2,r[6],true)?,"resource_amount":r[7],"rivers":rivers,"major_start":flag&64!=0,"minor_start":flag&128!=0}),
         )
     }
     pub fn crop(&self, origin: [usize; 2], size: [usize; 2]) -> Result<J> {
@@ -308,16 +308,16 @@ impl Piece {
         let rows: Vec<Vec<&str>> = text
             .lines()
             .map(|line| {
-                line.split(',')
-                    .map(str::trim)
-                    .filter(|s| !s.is_empty())
-                    .collect::<Vec<_>>()
+                let mut fields = line.split(',').map(str::trim).collect::<Vec<_>>();
+                while fields.last() == Some(&"") { fields.pop(); }
+                fields
             })
             .filter(|r| !r.is_empty())
             .collect();
         require(rows.len() == 11, "piece CSV rows")?;
+        require(rows.iter().map(Vec::len).eq([1,1,1,1,1,2,4,4,4,4,2]), "piece CSV columns")?;
         let nums =
-            |r: &Vec<&str>| -> Result<Vec<u64>> { r.iter().map(|s| Ok(s.parse()?)).collect() };
+            |r: &Vec<&str>| -> Result<Vec<u64>> { r.iter().map(|s| Ok(if let Some(hex) = s.strip_prefix("0x") { u64::from_str_radix(hex,16)? } else { s.parse()? })).collect() };
         let dependencies: Vec<_> = rows[1..5].iter().map(|r| r[0]).collect();
         let masks: Vec<_> = rows[6..10].iter().map(nums).collect::<Result<_>>()?;
         let d = inputs.get(&(prefix + "_H.dds"))?;

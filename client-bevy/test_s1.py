@@ -10,6 +10,14 @@ from s1_vectors import compare
 
 
 class S1Tests(unittest.TestCase):
+    def test_link_wrapper_preserves_gnu_crt_and_stable_lld_arguments(self):
+        with tempfile.TemporaryDirectory(dir=s1_build.OUT) as directory:
+            with patch.object(s1_build, 'OUT', Path(directory)):
+                env = s1_build.env(Path(directory)/'target')
+                self.assertEqual(env['CARGO_BUILD_JOBS'], '2')
+                self.assertIn('-C linker-flavor=ld.lld -C link-self-contained=yes', env['RUSTFLAGS'])
+                self.assertIn('link %*', Path(env['CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER']).read_text())
+
     def test_gate_rechecks_and_uses_distinct_build_and_scene_limits(self):
         with tempfile.TemporaryDirectory(dir=s1_build.OUT) as directory:
             with patch.object(s1_build, 'OUT', Path(directory)), patch.object(s1_build.subprocess, 'check_output', side_effect=['8191', '8192', '6143', '6144']), patch.object(s1_build.time, 'sleep') as sleep:

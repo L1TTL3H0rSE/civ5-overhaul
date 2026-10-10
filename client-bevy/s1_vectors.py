@@ -74,6 +74,7 @@ def main():
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--exe', type=Path, default=HERE/'target/release/civ5-s1.exe')
     parser.add_argument('--install', default="Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V")
+    parser.add_argument('--label', default='vectors')
     args = parser.parse_args()
     if args.pin:
         pin()
@@ -86,13 +87,20 @@ def main():
         assert compare({}, {'x': None})[0]
         print('PASS S1 comparator self-checks')
         return 0
+    profile = json.loads((HERE/'s1-profile.json').read_text(encoding='utf-8'))
+    for name, digest in profile['specifications'].items():
+        canonical = (ROOT/name).read_text(encoding='utf-8').replace('\r\n', '\n').encode()
+        if hashlib.sha256(canonical).hexdigest() != digest:
+            raise ValueError('frozen S1 specification changed: '+name)
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     summary = dict(revision=revision, binary_sha256=sha(args.exe), families={}, vectors=[])
     for path in sorted((SPEC/'contract-vectors').glob('S1-*.json')):
         doc = json.loads(path.read_text(encoding='utf-8'))
         stimulus = dict(family=doc['family'], vectors=[dict(id=v['id'], input=v['input']) for v in doc['vectors']])
-        request = OUT/'vectors'/path.name
+        request = OUT/args.label/path.name
         save(request, stimulus)
+        from s1_build import gate
+        gate('vectors '+path.stem, 6144)
         proc = subprocess.run([str(args.exe), '--install', args.install, '--vectors', str(request)],
                               capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=ROOT)
         (request.parent/(path.stem+'.stderr.log')).write_text(proc.stderr, encoding='utf-8')
@@ -116,7 +124,7 @@ def main():
         save(request.parent/(path.stem+'.actual.json'), dict(input_hashes=received.get('input_hashes'), vectors=details))
         summary['families'][path.stem] = {s:sum(r['status']==s for r in details) for s in ('PASS','FAIL','ERROR','SKIP')}
     summary['totals'] = {s:sum(r['status']==s for r in summary['vectors']) for s in ('PASS','FAIL','ERROR','SKIP')}
-    save(OUT/'vectors-summary.json', summary)
+    save(OUT/(args.label+'-summary.json'), summary)
     print(summary['totals'])
     return int(summary['totals']['PASS'] != 303)
 

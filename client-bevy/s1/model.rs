@@ -263,7 +263,7 @@ impl Skeleton {
                 parent >= -1 && parent < i as i64,
                 "cyclic/invalid bone parent",
             )?;
-            let local = local(&b["LocalTransform"])?;
+            let local = local(&b["Transform"])?;
             let values = granny::values(&b["InverseWorldTransform"])?;
             require(values.len() == 16, "inverse bind matrix size")?;
             let mut inverse = identity();
