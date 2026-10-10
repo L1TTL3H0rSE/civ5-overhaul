@@ -1,0 +1,26 @@
+# C2-LOAD — context and include resolution
+
+The installed trees prove candidate files. Native static reading resolves
+loader operations, but does not identify the complete active mount order.
+Never silently turn C1's `priority_derived` ranking into native evidence.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-LOAD-01 | CORPUS | `game-ui:FrontEnd/FrontEnd.xml:9-14`; `game-dlc:Expansion/UI/FrontEnd/MainMenu.xml:193-206`; `game-ui:FrontEnd/MainMenu.lua:4` | Load the declared FrontEnd children and the MainMenu child declarations; MainMenu's Lua synchronously includes MPGameDefaults. Preserve slash-bearing names such as Modding/EULA. MainMenu XML and Lua may come from different physical roots. |
+| C2-LOAD-02 | BINARY | UI-LOAD-CONTEXT | A context stem resolves its `.xml` and `.lua` companions independently through the UI/VFS path. Build Controls from XML, initialize child controls/contexts, then execute the context's paired Lua, then deliver its initialization show/hide notification. Child context initialization is depth first in declaration order unless DeferLoad suppresses it. A context's own top-level Lua sees its already constructed Controls. |
+| C2-LOAD-03 | BINARY | UI-LOAD-INCLUDE | `include(pattern, all)` searches the captured IncludeFileList in list order with Lua `string.find(path, pattern)`. This is a case-sensitive Lua pattern, not an exact basename lookup. No implicit `.lua` is appended to the pattern. Default/false all executes the first match; true all executes every matching entry in order. Return an array of matched file paths. No match returns an empty array. |
+| C2-LOAD-04 | BINARY | UI-LOAD-INCLUDE | A repeated include executes the matched file again in the caller's context environment. There is no require-style once-only cache or recursion guard in this wrapper. RefreshIncludeFileList rebuilds the file list from mounted Lua files; it is not a module-result cache. Enumeration order across mounts remains rule 09. |
+| C2-LOAD-05 | BINARY | UI-LOAD-LOOKUP | LookUpControl returns nil for an unresolved path. Relative paths use slash-separated context/control names; a leading slash delegates to the UI root lookup. A context also registers `..` for its parent (itself if root). Names use exact byte case. The menu's named Controls bindings are available before its Lua runs. |
+| C2-LOAD-06 | BINARY | UI-LOAD-NEWCONTEXT | LoadNewContext constructs and initializes the new context synchronously, then attaches it as a child of the caller and returns it. Do not schedule its Lua for an arbitrary later frame. Failure and parent-relative lookup during this construction are not generalized beyond the known success path. |
+| C2-LOAD-07 | DATA | `game:Assets/DLC/Expansion/Expansion1.Civ5Pkg`, Priority=100 and UISkin Expansion1/Common; `game:Assets/DLC/Expansion2/Expansion2.Civ5Pkg`, Priority=200 and UISkin Expansion2/Common | The packages declare UI paths/styles/textures and numeric priorities. These are data inputs to activation, not proof of a loose/FPK/skin precedence rule. Expansion1 supplies the Grid9Detail162 style needed by the candidate MainMenu XML. |
+| C2-LOAD-08 | CORPUS | `game-dlc:UI_bc1/FrontEnd/FrontEnd.lua:6-26`; `game-dlc:VPUI/FrontEnd/FrontEnd.lua:6-26` | The EUI and VPUI FrontEnd Lua candidates have identical bytes and suppress the base LegalScreen queue request. If either wins, their observable menu behavior is the same. This equality does not prove that either wins over the base file. |
+| C2-LOAD-09 | UNKNOWN | MEASURE-LOAD | Exact active package/skin/loose precedence, duplicate basename choice, include enumeration order, non-ASCII filesystem case normalization, XML Include behavior and missing/invalid file recovery remain unresolved. Later log resolved full paths and hashes for FrontEnd/MainMenu/MPGameDefaults, all startup children and Grid9Detail162; log include list order and load/show callbacks. Obtain the active skin/package list at the same time. Do not alter assets to force a winner. |
+| C2-LOAD-10 | BINARY | UI-LOAD-VFS-NAME | On the examined mounted-file lookup path, normalize slash to backslash, retain the basename after the final separator, and lowercase it before indexed lookup. For ASCII menu names, directory-qualified and case-varied spellings therefore share the same lookup key. A directory in an XML Texture/FileName reference does not by itself pin a physical package. This differs from include's case-sensitive Lua pattern matching and from control-ID matching. |
+| C2-LOAD-11 | CORPUS | `game-dlc:UI_bc1/Core/EUI_utilities.lua:7-15`; `game-dlc:UI_bc1/Core/EUI_core_library.lua:1` | EUI_utilities loads EUI_context only when EUI is absent and its parent context ID is InGame. The declared M1 menu parents are not InGame: when EUI is absent there, include EUI_core_library instead. Do not eagerly load EUI_context merely because C1's conservative literal scanner found its name. |
+
+Static VFS reading establishes reverse traversal of the registered overlay
+list, followed by a root fallback on the examined path (**BINARY
+UI-LOAD-VFS**, supporting rule 09's boundary). It does not establish what was
+registered, in what order, during this owner's session. Consequently the M1
+document provides an exact conditional sequence and a source-selection gate,
+not an invented unconditional startup trace.

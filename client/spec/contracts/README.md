@@ -1,0 +1,115 @@
+# C2 UI contracts — analyst handoff
+
+Owner mandate 14a, 10 October 2026. **ANALYST** output. C3 receives
+`client/spec` only. These documents describe observable behavior; they do not
+contain native implementation material. No game, engine or launcher was run.
+
+The target is the unchanged FrontEnd/main menu on this owner's installation,
+3840 × 2160 physical client pixels, launcher scale 2, English, mouse input.
+An options/mods/setup context matters here if its construction or callback
+affects that menu. Its interior is not an additional M1 rendering target.
+
+Read [the M1 acceptance contract](../m1-main-menu-contract.md), then the fifteen
+`C2-*.md` contracts and matching JSON files in `../contract-vectors/`.
+[Unresolved questions](../c2-unresolved.md) are requirements for measurements,
+not permission to invent original-client behavior. A vector PASS is distinct
+from visual M1 PASS, and a schema check is neither of those.
+
+## Evidence and rule interpretation
+
+Each numbered table row is one **rule group**. Counts in C2 status count these
+groups, not all API entries or all possible input values. A resolved group is
+bounded by its stated preconditions. Unmentioned invalid inputs remain outside
+the resolved contract. No claim of full UI-framework conformance is made.
+
+| Class | Meaning |
+|---|---|
+| CORPUS | Observable constraint in an identified XML/Lua/source file, with a line; not proof that the original client selected that variant. |
+| DATA | Measured file field, database row, DDS header or font metric; not a captured rendered result. |
+| BINARY | Behavior derived by static reading of the named client UI area. This is not a runtime observation. Confidence is recorded on every binary vector. |
+| UNKNOWN | An unresolved behavior and a proposed later measurement. It cannot be a passing expected result. |
+
+Sources use C0's `root-id:relative/path:line` convention. Root locations and
+original-byte hashes are in `corpus-manifest.json`. CRCRLF and CRLF count as
+one newline, as in C0. Additional aliases: `game:` is the installation root,
+`user:` is the owner's Civ5 user-data root, and `repo:` is this checkout.
+`user:cache/Localization-Merged.db` means the read-only cached localization
+snapshot, not a newly initialized database. Source selection is separately
+qualified in C2-LOAD and the M1 manifest.
+
+Binary area IDs are descriptive identifiers listed in `c2-provenance.md`.
+Contracts reference no analysis artifacts. All numeric results can be
+implemented from these rules and the owner's named assets alone.
+
+## Vector convention
+
+JSON schema version 1 uses `family`, `profile`, and `vectors`. Each vector has
+`id`, `rules`, `provenance`, `evidence`, `assets`, `input`, and `expected`.
+`confidence` is required for BINARY and is `high` or `medium`. `input.viewport`
+is physical client size; `input.scale` is the launcher's scale. An explicit
+`parent_size` is a logical rectangle size. All rectangles are `[x,y,w,h]` in
+logical units unless their key ends in `_physical`. Origins are upper-left.
+
+`input.operations` is an ordered description of API calls or test-driver
+stimuli; it is not implementation code. Each vector starts a fresh isolated
+fixture: empty event/popup queues, no callbacks, and visible initialized
+contexts unless the input supplies initial visibility or an explicit
+`initialize` operation. XML fragments are constructed and initialized before
+operations; `parent_size` supplies their containing rectangle. Named contexts
+are fixture instances, not an instruction to run every original menu Lua
+body or call game services. `assets` identifies real M1 source/resource names;
+the synthetic dimensions, text and payloads in `input` control this unit test.
+Load the listed font/color/stylesheet resources needed by the fragment before
+constructing it; `empty_registry=true` instead starts the registry empty and
+registers only the fragment's definitions. An unqualified Lua call uses the
+fixture's named context environment. Control references in a trace use
+`{"control":"ID"}` to identify the same fixture handle without native addresses.
+The separate M1 acceptance test does load the unchanged original XML/Lua.
+
+`initialized_tree` lists children in declaration order; unspecified roots
+start at logical (0,0). Callback names identify functions: repeated `H` means
+the same function, including for Add/Remove identity. A callback appends its
+name and supplied arguments to `trace`, performs any supplied `handler_actions`,
+then returns nil unless a return value is specified. `handlers`,
+`input_handlers`, `update_handlers` and `shutdown_handlers` install their
+corresponding callbacks before the operations. `paired_lua_actions` run during
+initialization, before the initial show/hide callback. `trace_show_hide`
+installs a callback on each fixture context that traces its context name and
+arguments. Setup itself is not traced unless initialization is the stimulus.
+
+Test-driver operations have these meanings; their scheduling is an input,
+not a claim about the real application's frame loop:
+
+| Stimulus or fixture field | Meaning |
+|---|---|
+| `initialize`, `destroy` | Initialize the supplied context, or perform normal context shutdown/cleanup. |
+| `tick(root, delta)` | Invoke one root update traversal with exactly the supplied delta. |
+| `dispatch_pending_event` | Dispatch one queued SystemUpdateUI payload; do not synthesize a frame/update tick. |
+| `mark` | Append the supplied marker to the trace. |
+| `message` | Route the supplied message/wParam/lParam tuple through the context input path. |
+| `mouse_move`, `left_down`, `left_up` | Supply the indicated logical pointer coordinates to the ordinary button path. Physical-to-logical conversion is tested separately in SCALE. |
+| `include_file_list` | Supply the mounted include candidates in exactly this order. These vectors observe file execution requests; each selected file is represented by a trace-only chunk, not its original provider-calling Lua body. |
+| `assign_global`, `read_global` | Set/read a named global in the target context's Lua environment. |
+| `type`, `getmetatable` | Resolve the supplied global/member name, such as `os.date` or `math`, then apply the Lua operation to that value, not to the name string. |
+| `read_constants` | Resolve the supplied namespace and member names and return their values. |
+| `release_local_reference`, `collectgarbage` | Drop the driver's strong reference, then request normal Lua collection; a registered callback must remain retained. |
+| `mounted_lookup_key` | Observe the normalized lookup key from C2-LOAD; this does not choose a winning mounted source. |
+| `read_named_color`, `read_palette` | Query the fixture's initially empty color registry after registering its supplied definitions. |
+| `DisplayDLCButtons` with `utc_date` | Invoke that original MainMenu Lua function with its date query supplied by the fixture. |
+
+`child_positions` are computed positions relative to the stack's content
+origin; they are not the child's declared `GetOffset` values. Rectangles are
+relative to an explicit containing parent, except the M1 screen rectangles,
+whose origin is the logical client screen. Expected traces and named result
+fields define the observation to record; no implicit screenshot is required.
+
+Only fields present in `expected` are asserted. Numbers in units or normalized
+colors use absolute tolerance 0.000001, integers/order/strings exact. Raster
+comparison uses the separate M1 rules. Empty arrays mean no observation;
+`null` denotes Lua nil only where explicitly stated. Unknown measurements
+are outside executable vector files so a runner cannot mistake them for PASS.
+
+An implementation must satisfy every known vector and report unsupported
+rules individually. It must not treat the absence of vectors for an UNKNOWN
+as successful compatibility. The optional validator checks document schema
+and cross-references only; it does not run a renderer or emulate the client.
