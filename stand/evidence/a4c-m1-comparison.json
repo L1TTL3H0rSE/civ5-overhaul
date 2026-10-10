@@ -4028,5 +4028,1607 @@
     "host\\work\\astra\\20261010-a4c\\diff.png": "a7bffb0ef2ba562b7ce8c43c56a13279bad04aa11ea3151924306b936758fb93",
     "host\\work\\astra\\20261010-a4c\\comparison.json": "75bc2b72813fd4f3099b4802a57d5ddf2ecb81e16f947cde29e4eda951513d23",
     "host\\work\\astra\\20261010-a4c\\comparison-initial-threshold.json": "207b9db1bd4084617a1aae4ed63140951d3560efee520d6f05a051c6ca4b7489"
-  }
+  },
+  "detail_regions": [
+    {
+      "name": "topframe.dds",
+      "rect": [
+        1406,
+        422,
+        1024,
+        256
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe.dds",
+      "metrics": {
+        "max_channel_diff": 235,
+        "rgb_rmse": 68.34508168092218,
+        "pixels_over_2": 114806,
+        "changed_pixels": 241725,
+        "pixels": 262144,
+        "changed_bbox": [
+          1406,
+          422,
+          1024,
+          256
+        ]
+      }
+    },
+    {
+      "name": "bottomframe.dds",
+      "rect": [
+        1406,
+        1402,
+        1024,
+        256
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/bottomframe.dds",
+      "metrics": {
+        "max_channel_diff": 255,
+        "rgb_rmse": 67.07068370078737,
+        "pixels_over_2": 139273,
+        "changed_pixels": 221128,
+        "pixels": 262144,
+        "changed_bbox": [
+          1406,
+          1402,
+          1024,
+          256
+        ]
+      }
+    },
+    {
+      "name": "topframe_MainMenu_Detail.dds",
+      "rect": [
+        1408,
+        640,
+        928,
+        64
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe_MainMenu_Detail.dds",
+      "metrics": {
+        "max_channel_diff": 235,
+        "rgb_rmse": 96.26474690286858,
+        "pixels_over_2": 57136,
+        "changed_pixels": 59273,
+        "pixels": 59392,
+        "changed_bbox": [
+          1408,
+          640,
+          928,
+          64
+        ]
+      }
+    },
+    {
+      "name": "WindowTrimLeft.dds",
+      "rect": [
+        1470,
+        710,
+        164,
+        792
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimLeft.dds",
+      "metrics": {
+        "max_channel_diff": 255,
+        "rgb_rmse": 66.21448172514025,
+        "pixels_over_2": 99543,
+        "changed_pixels": 119400,
+        "pixels": 129888,
+        "changed_bbox": [
+          1470,
+          710,
+          164,
+          792
+        ]
+      }
+    },
+    {
+      "name": "WindowTrimRight.dds",
+      "rect": [
+        2204,
+        710,
+        164,
+        792
+      ],
+      "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimRight.dds",
+      "metrics": {
+        "max_channel_diff": 254,
+        "rgb_rmse": 66.3780830520569,
+        "pixels_over_2": 97439,
+        "changed_pixels": 112299,
+        "pixels": 129888,
+        "changed_bbox": [
+          2204,
+          710,
+          164,
+          792
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        816,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 92,
+        "rgb_rmse": 3.2415274177461466,
+        "pixels_over_2": 8,
+        "changed_pixels": 343,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          816,
+          599,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        906,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.3073181485764296,
+        "pixels_over_2": 0,
+        "changed_pixels": 321,
+        "pixels": 1200,
+        "changed_bbox": [
+          1619,
+          906,
+          599,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        996,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.2505549396395485,
+        "pixels_over_2": 0,
+        "changed_pixels": 216,
+        "pixels": 1200,
+        "changed_bbox": [
+          1619,
+          996,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1086,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.32829526005987014,
+        "pixels_over_2": 0,
+        "changed_pixels": 345,
+        "pixels": 1200,
+        "changed_bbox": [
+          1621,
+          1086,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1176,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 1,
+        "rgb_rmse": 0.33374973990834644,
+        "pixels_over_2": 0,
+        "changed_pixels": 380,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1176,
+          588,
+          2
+        ]
+      }
+    },
+    {
+      "name": "bar300x2.dds",
+      "rect": [
+        1618,
+        1416,
+        600,
+        2
+      ],
+      "texture": "bar300x2.dds",
+      "metrics": {
+        "max_channel_diff": 195,
+        "rgb_rmse": 19.004056584494442,
+        "pixels_over_2": 32,
+        "changed_pixels": 376,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1416,
+          596,
+          2
+        ]
+      }
+    },
+    {
+      "name": "background.left",
+      "rect": [
+        0,
+        0,
+        1400,
+        2120
+      ],
+      "metrics": {
+        "max_channel_diff": 3,
+        "rgb_rmse": 0.6108040081631261,
+        "pixels_over_2": 2,
+        "changed_pixels": 2119492,
+        "pixels": 2968000,
+        "changed_bbox": [
+          0,
+          0,
+          1400,
+          2120
+        ]
+      }
+    },
+    {
+      "name": "topframe.above_grid",
+      "rect": [
+        1406,
+        422,
+        1024,
+        198
+      ],
+      "metrics": {
+        "max_channel_diff": 229,
+        "rgb_rmse": 53.393586834779356,
+        "pixels_over_2": 59146,
+        "changed_pixels": 182664,
+        "pixels": 202752,
+        "changed_bbox": [
+          1406,
+          422,
+          1024,
+          198
+        ]
+      }
+    },
+    {
+      "name": "separator-1.reference-position",
+      "rect": [
+        1618,
+        840,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 170.86203661303924,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1147,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          840,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-2.reference-position",
+      "rect": [
+        1618,
+        930,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 239,
+        "rgb_rmse": 168.78852646630537,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1112,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          930,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-3.reference-position",
+      "rect": [
+        1618,
+        1020,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 168.25483978510428,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1135,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1020,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-4.reference-position",
+      "rect": [
+        1618,
+        1110,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 164.69569076194907,
+        "pixels_over_2": 1097,
+        "changed_pixels": 1118,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1110,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-5.reference-position",
+      "rect": [
+        1618,
+        1200,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 241,
+        "rgb_rmse": 166.28909147759646,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1133,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1200,
+          600,
+          2
+        ]
+      }
+    },
+    {
+      "name": "separator-6.reference-position",
+      "rect": [
+        1618,
+        1424,
+        600,
+        2
+      ],
+      "kind": "diagnostic image region",
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 160.80395500249503,
+        "pixels_over_2": 1128,
+        "changed_pixels": 1162,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1424,
+          600,
+          2
+        ]
+      }
+    }
+  ],
+  "separator_measurements": [
+    {
+      "index": 1,
+      "own_rect": [
+        1618,
+        816,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        840,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "MultiplayerButton",
+      "parent_own_rect": [
+        1598,
+        818,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        784,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 840,
+          "mean_rgb_vertical_edge": 179.339
+        },
+        {
+          "y": 841,
+          "mean_rgb_vertical_edge": 179.30633333333333
+        }
+      ],
+      "reference_edge_mean": 179.339,
+      "own_edge_mean_at_reference": 0.176,
+      "own_edge_mean_at_tree": 0.16566666666666666,
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 170.86203661303924,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1147,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          840,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 2,
+      "own_rect": [
+        1618,
+        906,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        930,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "ModsButton",
+      "parent_own_rect": [
+        1598,
+        908,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        874,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 930,
+          "mean_rgb_vertical_edge": 177.169
+        },
+        {
+          "y": 931,
+          "mean_rgb_vertical_edge": 177.07333333333332
+        }
+      ],
+      "reference_edge_mean": 177.169,
+      "own_edge_mean_at_reference": 0.188,
+      "own_edge_mean_at_tree": 0.14833333333333334,
+      "metrics": {
+        "max_channel_diff": 239,
+        "rgb_rmse": 168.78852646630537,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1112,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          930,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 3,
+      "own_rect": [
+        1618,
+        996,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1020,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "OptionsButton",
+      "parent_own_rect": [
+        1598,
+        998,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        964,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1020,
+          "mean_rgb_vertical_edge": 176.66933333333333
+        },
+        {
+          "y": 1021,
+          "mean_rgb_vertical_edge": 176.60566666666668
+        }
+      ],
+      "reference_edge_mean": 176.66933333333333,
+      "own_edge_mean_at_reference": 0.19033333333333333,
+      "own_edge_mean_at_tree": 0.20266666666666666,
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 168.25483978510428,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1135,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1020,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 4,
+      "own_rect": [
+        1618,
+        1086,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1110,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "OtherButton",
+      "parent_own_rect": [
+        1598,
+        1088,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1054,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1110,
+          "mean_rgb_vertical_edge": 172.86
+        },
+        {
+          "y": 1111,
+          "mean_rgb_vertical_edge": 172.80066666666667
+        }
+      ],
+      "reference_edge_mean": 172.86,
+      "own_edge_mean_at_reference": 0.245,
+      "own_edge_mean_at_tree": 0.2956666666666667,
+      "metrics": {
+        "max_channel_diff": 240,
+        "rgb_rmse": 164.69569076194907,
+        "pixels_over_2": 1097,
+        "changed_pixels": 1118,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1110,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 5,
+      "own_rect": [
+        1618,
+        1176,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1200,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 24,
+      "parent_id": "ExpansionRulesSwitch",
+      "parent_own_rect": [
+        1598,
+        1178,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1144,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1201,
+          "mean_rgb_vertical_edge": 174.42366666666666
+        },
+        {
+          "y": 1200,
+          "mean_rgb_vertical_edge": 174.341
+        }
+      ],
+      "reference_edge_mean": 174.341,
+      "own_edge_mean_at_reference": 0.31366666666666665,
+      "own_edge_mean_at_tree": 0.23366666666666666,
+      "metrics": {
+        "max_channel_diff": 241,
+        "rgb_rmse": 166.28909147759646,
+        "pixels_over_2": 1100,
+        "changed_pixels": 1133,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1200,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    },
+    {
+      "index": 6,
+      "own_rect": [
+        1618,
+        1416,
+        600,
+        2
+      ],
+      "reference_rect": [
+        1618,
+        1424,
+        600,
+        2
+      ],
+      "reference_minus_own_y": 8,
+      "parent_id": "ExitButton",
+      "parent_own_rect": [
+        1598,
+        1418,
+        640,
+        90
+      ],
+      "scan_rect": [
+        1668,
+        1384,
+        500,
+        73
+      ],
+      "reference_two_peak_rows": [
+        {
+          "y": 1424,
+          "mean_rgb_vertical_edge": 167.38366666666667
+        },
+        {
+          "y": 1425,
+          "mean_rgb_vertical_edge": 167.29066666666668
+        }
+      ],
+      "reference_edge_mean": 167.38366666666667,
+      "own_edge_mean_at_reference": 0.183,
+      "own_edge_mean_at_tree": 0.225,
+      "metrics": {
+        "max_channel_diff": 238,
+        "rgb_rmse": 160.80395500249503,
+        "pixels_over_2": 1128,
+        "changed_pixels": 1162,
+        "pixels": 1200,
+        "changed_bbox": [
+          1618,
+          1424,
+          600,
+          2
+        ]
+      },
+      "method": "Mean absolute RGB difference from average of rows +/-2, central 500 columns; strongest two reference rows in own y-32..y+40. Pixel metrics compare unchanged images at reference region."
+    }
+  ],
+  "diagnostic_label_regions": [
+    {
+      "name": "SinglePlayerButton.label.ink-union",
+      "rect": [
+        1786,
+        760,
+        266,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 253,
+        "rgb_rmse": 124.89792919677717,
+        "pixels_over_2": 6472,
+        "changed_pixels": 9781,
+        "pixels": 14098,
+        "changed_bbox": [
+          1786,
+          760,
+          266,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "MultiplayerButton.label.ink-union",
+      "rect": [
+        1803,
+        851,
+        231,
+        52
+      ],
+      "metrics": {
+        "max_channel_diff": 252,
+        "rgb_rmse": 126.94478871434377,
+        "pixels_over_2": 6235,
+        "changed_pixels": 8874,
+        "pixels": 12012,
+        "changed_bbox": [
+          1803,
+          851,
+          231,
+          52
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ModsButton.label.ink-union",
+      "rect": [
+        1863,
+        940,
+        111,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 126.62671744483418,
+        "pixels_over_2": 3260,
+        "changed_pixels": 4393,
+        "pixels": 5883,
+        "changed_bbox": [
+          1863,
+          940,
+          111,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "OptionsButton.label.ink-union",
+      "rect": [
+        1836,
+        1030,
+        164,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 121.06118659137154,
+        "pixels_over_2": 4757,
+        "changed_pixels": 6514,
+        "pixels": 8692,
+        "changed_bbox": [
+          1836,
+          1030,
+          164,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "OtherButton.label.ink-union",
+      "rect": [
+        1860,
+        1120,
+        116,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 245,
+        "rgb_rmse": 121.59031956610792,
+        "pixels_over_2": 3638,
+        "changed_pixels": 4715,
+        "pixels": 6148,
+        "changed_bbox": [
+          1860,
+          1120,
+          116,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ExpansionRulesSwitch.label.ink-union",
+      "rect": [
+        1886,
+        1210,
+        64,
+        53
+      ],
+      "metrics": {
+        "max_channel_diff": 251,
+        "rgb_rmse": 120.25505275149212,
+        "pixels_over_2": 1757,
+        "changed_pixels": 2418,
+        "pixels": 3392,
+        "changed_bbox": [
+          1886,
+          1210,
+          64,
+          53
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "ExitButton.label.ink-union",
+      "rect": [
+        1887,
+        1451,
+        64,
+        35
+      ],
+      "metrics": {
+        "max_channel_diff": 245,
+        "rgb_rmse": 123.62971607355803,
+        "pixels_over_2": 1419,
+        "changed_pixels": 1876,
+        "pixels": 2240,
+        "changed_bbox": [
+          1887,
+          1451,
+          64,
+          35
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    },
+    {
+      "name": "VersionNumber.label.ink-union",
+      "rect": [
+        1859,
+        2074,
+        121,
+        22
+      ],
+      "metrics": {
+        "max_channel_diff": 2,
+        "rgb_rmse": 0.6389165635327698,
+        "pixels_over_2": 0,
+        "changed_pixels": 1732,
+        "pixels": 2662,
+        "changed_bbox": [
+          1859,
+          2074,
+          121,
+          22
+        ]
+      },
+      "basis": "Diagnostic bounding rectangle of both threshold ink bboxes; no pixel mask and no registration; shadows not isolated"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "A4c-01",
+      "title": "Top ornament clipped/absent above grid",
+      "hypothesis_classes": [
+        "layout offset",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "topframe.dds",
+          "rect": [
+            1406,
+            422,
+            1024,
+            256
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe.dds",
+          "metrics": {
+            "max_channel_diff": 235,
+            "rgb_rmse": 68.34508168092218,
+            "pixels_over_2": 114806,
+            "changed_pixels": 241725,
+            "pixels": 262144,
+            "changed_bbox": [
+              1406,
+              422,
+              1024,
+              256
+            ]
+          }
+        },
+        {
+          "name": "topframe.above_grid",
+          "rect": [
+            1406,
+            422,
+            1024,
+            198
+          ],
+          "metrics": {
+            "max_channel_diff": 229,
+            "rgb_rmse": 53.393586834779356,
+            "pixels_over_2": 59146,
+            "changed_pixels": 182664,
+            "pixels": 202752,
+            "changed_bbox": [
+              1406,
+              422,
+              1024,
+              198
+            ]
+          }
+        }
+      ],
+      "facts": "Top image tree rect [1406,422,1024,256] extends 198 physical rows above parent grid y=620. Its resource and index were read from Expansion2UITextures.fpk.",
+      "hypothesis": "Investigate parent/child clipping and NoClip traversal for the outside-anchored ornament; resource absence alone is not supported by own read log.",
+      "basis": "C2-STYLE-07; C2-SCALE-09; C2-LAYOUT-03/04; own tree and m1-assets.json",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-02",
+      "title": "Flat pale upper detail strip differs from reference green/gold trim",
+      "hypothesis_classes": [
+        "missing texture/atlas slice",
+        "style/color"
+      ],
+      "regions": [
+        {
+          "name": "topframe_MainMenu_Detail.dds",
+          "rect": [
+            1408,
+            640,
+            928,
+            64
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/topframe_MainMenu_Detail.dds",
+          "metrics": {
+            "max_channel_diff": 235,
+            "rgb_rmse": 96.26474690286858,
+            "pixels_over_2": 57136,
+            "changed_pixels": 59273,
+            "pixels": 59392,
+            "changed_bbox": [
+              1408,
+              640,
+              928,
+              64
+            ]
+          }
+        }
+      ],
+      "facts": "Own tree uses detail rect [1408,640,928,64]; own source dump selects its Expansion1 texture/index while top/bottom frame textures come from Expansion2.",
+      "hypothesis": "Check effective skin/source choice and detail source extent/UV against the contract; native winning sources remain unverified.",
+      "basis": "C2-LOAD; C2-TEXTURE-02/08; C2-STYLE-04/05; m1 asset set",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-03",
+      "title": "Bottom trim and lower flourishes differ",
+      "hypothesis_classes": [
+        "missing texture/atlas slice",
+        "nine-slice border"
+      ],
+      "regions": [
+        {
+          "name": "bottomframe.dds",
+          "rect": [
+            1406,
+            1402,
+            1024,
+            256
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/bottomframe.dds",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 67.07068370078737,
+            "pixels_over_2": 139273,
+            "changed_pixels": 221128,
+            "pixels": 262144,
+            "changed_bbox": [
+              1406,
+              1402,
+              1024,
+              256
+            ]
+          }
+        }
+      ],
+      "facts": "Bottom image [1406,1402,1024,256] extends 30 rows below parent grid bottom=1628; own source dump reads Expansion2 bottomframe and index.",
+      "hypothesis": "Check bottom child clipping and trim/grid composition before changing art or offsets; original sources are unknown.",
+      "basis": "C2-STYLE-07; C2-TEXTURE-04/05/08; own tree",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-04",
+      "title": "Left and right frame borders/flourishes differ",
+      "hypothesis_classes": [
+        "nine-slice border",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "WindowTrimLeft.dds",
+          "rect": [
+            1470,
+            710,
+            164,
+            792
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimLeft.dds",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 66.21448172514025,
+            "pixels_over_2": 99543,
+            "changed_pixels": 119400,
+            "pixels": 129888,
+            "changed_bbox": [
+              1470,
+              710,
+              164,
+              792
+            ]
+          }
+        },
+        {
+          "name": "WindowTrimRight.dds",
+          "rect": [
+            2204,
+            710,
+            164,
+            792
+          ],
+          "texture": "Assets/DLC/Expansion/UI/Art/Controls/WindowTrimRight.dds",
+          "metrics": {
+            "max_channel_diff": 254,
+            "rgb_rmse": 66.3780830520569,
+            "pixels_over_2": 97439,
+            "changed_pixels": 112299,
+            "pixels": 129888,
+            "changed_bbox": [
+              2204,
+              710,
+              164,
+              792
+            ]
+          }
+        },
+        {
+          "name": "frame",
+          "rect": [
+            1434,
+            620,
+            968,
+            1008
+          ],
+          "kind": "image",
+          "metrics": {
+            "max_channel_diff": 255,
+            "rgb_rmse": 65.45503014841785,
+            "pixels_over_2": 439313,
+            "changed_pixels": 650244,
+            "pixels": 975744,
+            "changed_bbox": [
+              1434,
+              620,
+              968,
+              1008
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Own side rectangles are [1470,710,164,792] and [2204,710,164,792], inside grid [1434,620,968,1008]. Own sources read Expansion1 Grid9Detail162 but Expansion2 side trims.",
+      "hypothesis": "Check independent nine-slice border extents and skin selection; do not infer native geometry or package choice from a whole-frame score.",
+      "basis": "C2-TEXTURE-04/05; C2-STYLE-05; own tree and source dump",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-05",
+      "title": "Six thin separators missing from own pixels",
+      "hypothesis_classes": [
+        "missing control",
+        "layout offset"
+      ],
+      "regions": [
+        {
+          "name": "separator-1.reference-position",
+          "rect": [
+            1618,
+            840,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 240,
+            "rgb_rmse": 170.86203661303924,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1147,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              840,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-2.reference-position",
+          "rect": [
+            1618,
+            930,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 239,
+            "rgb_rmse": 168.78852646630537,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1112,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              930,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-3.reference-position",
+          "rect": [
+            1618,
+            1020,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 238,
+            "rgb_rmse": 168.25483978510428,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1135,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1020,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-4.reference-position",
+          "rect": [
+            1618,
+            1110,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 240,
+            "rgb_rmse": 164.69569076194907,
+            "pixels_over_2": 1097,
+            "changed_pixels": 1118,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1110,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-5.reference-position",
+          "rect": [
+            1618,
+            1200,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 241,
+            "rgb_rmse": 166.28909147759646,
+            "pixels_over_2": 1100,
+            "changed_pixels": 1133,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1200,
+              600,
+              2
+            ]
+          }
+        },
+        {
+          "name": "separator-6.reference-position",
+          "rect": [
+            1618,
+            1424,
+            600,
+            2
+          ],
+          "kind": "diagnostic image region",
+          "metrics": {
+            "max_channel_diff": 238,
+            "rgb_rmse": 160.80395500249503,
+            "pixels_over_2": 1128,
+            "changed_pixels": 1162,
+            "pixels": 1200,
+            "changed_bbox": [
+              1618,
+              1424,
+              600,
+              2
+            ]
+          }
+        }
+      ],
+      "facts": "All six bar300x2 controls exist and are marked visible. Each [600,2] rect lies exactly two pixels above its parent button top. Reference lines occur 24 px below own tree positions for the first five, 8 px for Exit.",
+      "hypothesis": "Investigate child clipping outside parent and button/stack anchors; existence and texture read rule out assuming the controls were never constructed.",
+      "basis": "C2-LAYOUT-03/04/06; C2-STYLE-07; C2-SCALE-09; own tree parent-child relationships",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-06",
+      "title": "First six labels are 24 physical pixels too high",
+      "hypothesis_classes": [
+        "layout offset",
+        "text metric"
+      ],
+      "regions": [
+        {
+          "name": "SinglePlayerButton",
+          "rect": [
+            1598,
+            728,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 253,
+            "rgb_rmse": 78.85971534859297,
+            "pixels_over_2": 15186,
+            "changed_pixels": 27340,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              728,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "MultiplayerButton",
+          "rect": [
+            1598,
+            818,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 252,
+            "rgb_rmse": 65.25450987501,
+            "pixels_over_2": 9490,
+            "changed_pixels": 22209,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              818,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "ModsButton",
+          "rect": [
+            1598,
+            908,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 49.716204846162135,
+            "pixels_over_2": 6135,
+            "changed_pixels": 19293,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              908,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "OptionsButton",
+          "rect": [
+            1598,
+            998,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 55.094607131312806,
+            "pixels_over_2": 7696,
+            "changed_pixels": 20749,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              998,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "OtherButton",
+          "rect": [
+            1598,
+            1088,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 245,
+            "rgb_rmse": 48.31599192018602,
+            "pixels_over_2": 6605,
+            "changed_pixels": 21106,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1088,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        },
+        {
+          "name": "ExpansionRulesSwitch",
+          "rect": [
+            1598,
+            1178,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 251,
+            "rgb_rmse": 40.007582397660016,
+            "pixels_over_2": 4699,
+            "changed_pixels": 18097,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1178,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "All six threshold bboxes have own-reference [0,-24,0,0]. Their measured x/width/height agree; native baseline and hit boxes are unverified.",
+      "hypothesis": "Check MainStack/ancestor vertical anchoring and text baseline placement; a common stack offset is a candidate, not a proven renderer defect.",
+      "basis": "C2-LAYOUT-04/07; C2-STACK; C2-TEXT; own tree and label offsets",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-07",
+      "title": "Exit label is 8 physical pixels too high",
+      "hypothesis_classes": [
+        "layout offset",
+        "text metric"
+      ],
+      "regions": [
+        {
+          "name": "ExitButton",
+          "rect": [
+            1598,
+            1418,
+            640,
+            90
+          ],
+          "kind": "button",
+          "metrics": {
+            "max_channel_diff": 248,
+            "rgb_rmse": 61.07828963942735,
+            "pixels_over_2": 11856,
+            "changed_pixels": 30689,
+            "pixels": 57600,
+            "changed_bbox": [
+              1598,
+              1418,
+              640,
+              90
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Exit threshold bbox has own-reference [0,-8,0,0], unlike the six-button stack.",
+      "hypothesis": "Check Exit bottom anchoring independently of MainStack. Do not apply one global menu translation.",
+      "basis": "C2-LAYOUT-04/07; own Exit rect and label offsets",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-08",
+      "title": "Logo pixel mismatch despite same comparison rectangle",
+      "hypothesis_classes": [
+        "style/color",
+        "missing texture/atlas slice"
+      ],
+      "regions": [
+        {
+          "name": "logo",
+          "rect": [
+            2574,
+            0,
+            1260,
+            400
+          ],
+          "kind": "image",
+          "metrics": {
+            "max_channel_diff": 103,
+            "rgb_rmse": 7.495230670515271,
+            "pixels_over_2": 78863,
+            "changed_pixels": 464202,
+            "pixels": 504000,
+            "changed_bbox": [
+              2574,
+              0,
+              1260,
+              400
+            ]
+          },
+          "status": "PLAIN METRICS; AA rim NOT APPLIED"
+        }
+      ],
+      "facts": "Logo rect is [2574,0,1260,400]; own dump reads Expansion2 logo and index. Placement equality is not independently established by rect equality.",
+      "hypothesis": "Check smoothing, alpha/color and atlas sampling; native texture/source selection remains unverified.",
+      "basis": "C2-SCALE-07/08; C2-TEXTURE-02/08; C2-STYLE-09; own source dump",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    },
+    {
+      "id": "A4c-09",
+      "title": "Small non-text background error exceeds strict channel tolerance",
+      "hypothesis_classes": [
+        "style/color"
+      ],
+      "regions": [
+        {
+          "name": "background.left",
+          "rect": [
+            0,
+            0,
+            1400,
+            2120
+          ],
+          "metrics": {
+            "max_channel_diff": 3,
+            "rgb_rmse": 0.6108040081631261,
+            "pixels_over_2": 2,
+            "changed_pixels": 2119492,
+            "pixels": 2968000,
+            "changed_bbox": [
+              0,
+              0,
+              1400,
+              2120
+            ]
+          }
+        }
+      ],
+      "facts": "Left background rectangle avoids all menu/logo controls: 2 of 2968000 pixels exceed 2; maximum=3. Full background tree rect also includes overlaid UI and is not an isolated background layer.",
+      "hypothesis": "Candidate rounding/sampling/color difference; the contract has no small-pixel-count exemption.",
+      "basis": "C2-SCALE-07/08; C2-STYLE-09; own background tree rect",
+      "causality": "NOT VERIFIED; hypothesis only from client/spec and own tree/provider/source dumps"
+    }
+  ],
+  "non_discrepancy_version": "Displayed 1.0.3.279; threshold bbox [1859,2074,121,22] in both; plain control metrics max=2, RMSE=0.6336210969060645, pixels>2=0. This regional result does not establish M1 PASS."
 }
