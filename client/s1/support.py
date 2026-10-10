@@ -52,3 +52,10 @@ def profile():
              for p in sorted(SPEC.rglob('*')) if p.is_file()}
     return dict(profile='S1-3D-v1', profile_commit=PROFILE_COMMIT, launch_commit=LAUNCH_COMMIT,
                 canonical_utf8_lf_sha256=files, assets=json.loads((SPEC / 'assets.json').read_text()))
+
+
+def check_profile():
+    frozen = json.loads((HERE / 'profile.json').read_text(encoding='utf-8'))
+    if profile() != frozen:
+        raise ValueError('S1a profile changed; analyst must version corrections for both implementations')
+    return frozen

@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
-from support import ROOT, OUT, SPEC, GAME, owned, profile, sha, write
+from support import ROOT, OUT, SPEC, GAME, owned, check_profile, sha, write
 
 
 def compare(actual, expected):
@@ -54,7 +54,7 @@ def main():
     out = owned(args.out)
     out.mkdir(parents=True, exist_ok=True)
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    summary = dict(profile=profile(), implementation_revision=revision, executable_sha256=sha(args.exe),
+    summary = dict(profile=check_profile(), implementation_revision=revision, executable_sha256=sha(args.exe),
                    PASS=0, FAIL=0, ERROR=0, SKIP=0, families={}, vectors=[])
     for p in sorted((SPEC / 'contract-vectors').glob('*.json')):
         if args.family and args.family != p.stem:
