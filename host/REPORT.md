@@ -1,3 +1,170 @@
+# C3b — first visible unchanged MainMenu frame; M1 PARTIAL (10 October 2026)
+
+The ordered implementer handoff is delivered in C++/Win32/D3D11 on `codex/C3b`.
+FrontEnd.lua and MainMenu.lua complete top-level execution. The first saved
+3840×2160 / scale-2 frame shows the original industrial background, Brave New
+World logo, ornate central frame, seven buttons and version **1.0.3.279**.
+There are no render diagnostics. The screenshot has no debug overlay and is
+an implementation result with declared synthetic inputs, **not reference acceptance**.
+
+All **291 vectors / 21 families PASS**, no skips or modified expectations;
+`C2-TIME.promotions-expired` runs against the unchanged completed MainMenu.
+Native loaders: **728 PASS**, independently **104 DDS pixel PASS / 13
+UNSUPPORTED**. Python: **38 PASS**. Schema/self-check: 21 families, 291 vectors,
+26 rejection cases. The ENV core-provider fixture and activation recording
+backend are isolated vector stimuli, never M1 success stubs. Real
+InstanceManager pooling and silent programmatic setters are exercised.
+
+Every eager context remains accounted for: **45 attempted, 19 paired chunks
+complete / 26 failed**; **70 include attempts, 13 complete / 57 failed**.
+Total **115 chunks, 32 complete / 83 failed**. The genuine EUI fallback now
+reaches Map.GetPlot in 20 contexts; increased include/Lua cascade counts reflect
+that deeper frontier. Diagnostics fall **575→202**, with seven newly exposed
+labels. MainMenu's hidden initialization callback succeeds, but its shown
+callback stops at PreGame.LoadPreGameSettings before RestoreUI is posted.
+
+## Ordered delivery
+
+1. **IMPLEMENTED / owner activation NOT VERIFIED** — Explicit Assets/base FPK, eligible DLC/UI_4K/UI_bc1/skin mounts, activated imported mods only, reverse traversal/include order. All assumptions and selected source/read hashes in m1-mounts.json. Packed-entry basename integration regression fixed during M1 capture.
+2. **IMPLEMENTED / gamecore frontier explicit** — Context environments, shared services, ordinary mutable MapModData with missing UI_bc1=nil. Real EUI fallback executes; M1 reaches Map.GetPlot UNKNOWN. Isolated C2-ENV fixture supplies explicitly named nonempty test core records only for its declared vector.
+3. **IMPLEMENTED / dependency and external inputs conditional** — Typed menu providers and early version/invitation exposure; declared profile. Three named user stores plus mod DB copied under client/out. Actual M1 writes/creates=0; local probe returns 10 installed rows and 29 maps. Unknown dependency/preview states diagnose rather than default.
+4. **IMPLEMENTED / interactive UNKNOWN retained** — Deferred local instances and instance data, owned table handles, real InstanceManager pooling, checkbox/edit/slider/pulldown/scroll chrome. Silent programmatic setters and EditBox:RegisterCallback(fn) verified. Input/IME/obscure/ScrollAnim pixels remain unmeasured.
+5. **PASS** — 291 PASS / 0 FAIL in all 21 families, including unchanged MainMenu promotions-expired. Plain-space wrapping; no skipped failures or changed expected vectors. Unresolved text cases remain explicit.
+6. **FIRST VISIBLE FRAME / overall PARTIAL** — Captured 3840x2160 scale-2 frame. 45 eager contexts attempted, 19 paired completions/26 failures; 70 include attempts, 13 complete/57 failed. 115 chunks: 32 completed/83 failed. 202 diagnostics, all retained; 27-label comparison and newly reached frontiers preserved.
+7. **DELIVERED** — README, H1-following HANDOFF paragraph, REPORT top C3b section, stand/evidence/c3b-m1.json and authorized external impl-status. This is user deliverable 7; analyst handoff step 7 (Astra reference) is NOT RUN/outside scope.
+
+## Vectors by family
+
+| Family | PASS | FAIL |
+|---|---:|---:|
+| C2-DEFAULTS | 14 | 0 |
+| C2-EDIT | 17 | 0 |
+| C2-ENV | 7 | 0 |
+| C2-EVENT | 7 | 0 |
+| C2-GAME-menu | 8 | 0 |
+| C2-INPUT | 10 | 0 |
+| C2-INSTANCE | 12 | 0 |
+| C2-LAYOUT | 18 | 0 |
+| C2-LIFETIME | 6 | 0 |
+| C2-LOAD | 28 | 0 |
+| C2-LOCALE | 18 | 0 |
+| C2-MOD-menu | 10 | 0 |
+| C2-NET-menu | 7 | 0 |
+| C2-POPUP | 12 | 0 |
+| C2-SCALE | 16 | 0 |
+| C2-SCROLL | 15 | 0 |
+| C2-STACK | 14 | 0 |
+| C2-STYLE | 17 | 0 |
+| C2-TEXT | 38 | 0 |
+| C2-TEXTURE | 11 | 0 |
+| C2-TIME | 6 | 0 |
+
+## All 27 original C3 labels
+
+These are diagnostic occurrence counts, not an API-coverage or compatibility score.
+
+| Original C3 label | Before | After |
+|---|---:|---:|
+| ButtonData | 18 | 0 |
+| CheckBox | 56 | 0 |
+| ContentManager.GetAllPackageIDs | 1 | 0 |
+| Control.RegisterCheckHandler | 1 | 0 |
+| Control.SetText | 2 | 1 |
+| DownButton | 44 | 0 |
+| EditBox | 31 | 0 |
+| InstanceData | 18 | 0 |
+| Locale/XML.String | 52 | 24 |
+| Lua.callback | 6 | 2 |
+| Lua.execute | 65 | 83 |
+| MapModData.UI_bc1 | 20 | 0 |
+| Matchmaking.IsLaunchingGame | 1 | 0 |
+| Modding.GetInstalledFiraxisScenarios | 1 | 0 |
+| Modding.OpenUserData | 2 | 0 |
+| Network.IsConnectedToSteam | 2 | 0 |
+| PullDown | 18 | 0 |
+| ScrollAnim | 4 | 0 |
+| ScrollBar | 48 | 0 |
+| ScrollPanelData | 18 | 0 |
+| Shuttle | 57 | 0 |
+| Slider | 9 | 0 |
+| StackData | 18 | 0 |
+| UI.CheckForCommandLineInvitation | 1 | 0 |
+| UI.GetVersionInfo | 1 | 0 |
+| UpButton | 44 | 0 |
+| include | 37 | 57 |
+
+## Newly reached errors and next analyst scope
+
+| New diagnostic label | Count |
+|---|---:|
+| EditBox.Obscure | 8 |
+| Locale.Lookup | 1 |
+| LuaEvents.ModBrowserSetDeleteButtonState.__call | 1 |
+| Map.GetPlot | 20 |
+| OptionsManager.GetMaxResolution | 1 |
+| PreGame.GetCivilization | 3 |
+| PreGame.LoadPreGameSettings | 1 |
+
+- OptionsManager.GetMaxResolution: reached while initializing UI_4K Options; remaining cached options and selected mode indices need contracts.
+- PreGame.GetCivilization: reached in all three SetCivNames contexts after the EditBox callback overload succeeds.
+- PreGame.LoadPreGameSettings: reached in the shown MainMenu handler; RestoreUI posting/navigation after it is NOT RUN.
+- Map.GetPlot: member lookup reached in 20 genuine EUI_core_library attempts. Preserve Game/PreGame tables; specify coherent Game/Map exposure, DB.Query, GameInfo/GameDefines and scratch-deal data next. DB.Query/GameInfo data calls are not yet reached in M1.
+- LuaEvents.ModBrowserSetDeleteButtonState producer semantics: reached after check-handler registration. C2-EVENT does not authorize generalizing SystemUpdateUI queue behavior.
+- Locale/XML.String: 22 missing arguments, one non-ASCII wrapping case, one inline-markup case remain. ContentSwitch SetText also retains its inline-markup error; eight obscure EditBox glyph cases remain.
+- PremiumContent description for VPUI GUID 570F793E-FC33-417F-AE18-7CECCCDD5F85 has no localization row; no invented description.
+- Installed listings/maps direct probes return real nonempty data, but those eager M1 callers remain behind earlier LuaEvents/EUI errors. Nonempty CanEnableMod and valid map preview without supplied coherent state remain explicit UNKNOWN.
+
+The current 480 call/lookup/callback records retain arguments and results/arity
+or explicit diagnostics. Newly successful paths include the three named user
+stores (Scale is number 2; tutorial flags are nil), tutorial version 1, a real
+scenario iterator row, package queries, version/invitation, cursor 0→1→0,
+overlay-position validation and an ActivateDLC request. Its no-change effect is
+justified by the profile's initialized matching DLC registry and empty active
+mod imports. No original reload or engine call occurs. The full newly reached
+provider list and evidence basis are recorded in JSON; it is not a complete
+call-set difference against C3's absent embedded call list.
+
+Direct own-provider probes, separate from blocked eager M1 callers, return
+**10 installed listings / 29 maps**. Nonempty dependency and unsupplied map
+preview inputs produce explicit UNKNOWN. A malformed disposable store yields
+zero results with a SQL diagnostic. M1 writes/creates no user values; all four
+original/copied database hashes and 31 original profile DATA hashes rechecked
+unchanged. Copies stay beneath `client/out`; owner My Games is never writable.
+
+## Reproduction, hashes and limits
+
+[client README](../client/README.md) gives build/profile/capture/vector commands.
+[Machine-readable evidence](../stand/evidence/c3b-m1.json) includes build source
+hashes, all family results, the 27-label table, new providers/errors, mount
+assumptions and selected source/companion hashes. Ignored `client/out/m1.png`,
+`m1-tree.json`, `m1-mounts.json`, `m1-providers.json`, `m1-missing.json` and
+`m1-lua.json` retain the actual frame and execution. `m1_report.py` regenerates
+the diagnostic comparison from committed C3 evidence and current outputs.
+
+- client.exe SHA256: `48b9d8080830f39d3e74ec2cce943a9e648221176858c7c16597f6e5404bb7ee`.
+- our r1_lua.dll SHA256: `7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`.
+- m1.png SHA256: `7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d`.
+- PNG signature/chunk CRCs, RGBA8 dimensions and all 2160 scanlines: PASS;
+  visual inspection performed on the saved frame.
+- Memory gate ≥6144 MB before every compiler/linker and runtime shader compile:
+  **180 checks**, minimum **13084.14 MB**, **0 waits / 0 seconds**; no process killed.
+
+Role boundary **COMPLIED**: IMPLEMENTER 14a; no `host/work/analysis/**`, `.env`,
+Firaxis EXE/DLL inspection or game/engine launch. No protected install/mod/save,
+launcher, fixture, pin, reference, vp-src, Bevy, main or other worktree changes.
+Only authorized outside-worktree write is owner C3b impl-status. No downloads,
+push or merge. Six ordered implementation commits precede this documentation
+commit; exact IDs are in evidence/status. Final combined implementer/Ponytail
+self-review is not independent acceptance.
+
+The remaining UNKNOWN measurements and provider contracts are a bounded next
+analyst task. No cold activation, positive online session, interactive
+hover/click/typing/persistence acceptance or Astra reference comparison was run.
+All such work remains **NOT RUN / NOT VERIFIED**. Existing historical reports
+below retain their original scope and results.
+
+---
+
 # BV1 — PARTIAL: Bevy comparison delivered; M1 retains C3's provider blockers (10 October 2026)
 
 **Proposal study, not a stack decision. C++/D3D11 remains the working spike.**
