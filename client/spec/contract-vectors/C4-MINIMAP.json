@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "family": "C4-MINIMAP",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-MINIMAP.overlay-list",
+      "rules": [
+        "C4-MINIMAP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-STRATEGIC-LISTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "GetStrategicViewOverlays",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "array_base": 1,
+        "array": [
+          "TXT_KEY_SV_OVERLAY_NONE",
+          "TXT_KEY_SV_OVERLAY_CULTURE",
+          "TXT_KEY_SV_OVERLAY_PASSABLE_TERRAIN",
+          "TXT_KEY_SV_OVERLAY_UNIT_CULTURE",
+          "TXT_KEY_SV_OVERLAY_UNIT_TYPE",
+          "TXT_KEY_SV_OVERLAY_UNIT_DOMAIN",
+          "TXT_KEY_SV_OVERLAY_UNIT_COMBAT_TYPE",
+          "TXT_KEY_SV_OVERLAY_TRADE_ROUTES",
+          "TXT_KEY_SV_OVERLAY_RESOURCES"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MINIMAP.icon-list",
+      "rules": [
+        "C4-MINIMAP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-STRATEGIC-LISTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "GetStrategicViewIconSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "array_base": 1,
+        "array": [
+          "TXT_KEY_SV_ICONS_ALL",
+          "TXT_KEY_SV_ICONS_NONE",
+          "TXT_KEY_SV_ICONS_UNITS",
+          "TXT_KEY_SV_ICONS_RESOURCES",
+          "TXT_KEY_SV_ICONS_IMPROVEMENTS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MINIMAP.request-return",
+      "rules": [
+        "C4-MINIMAP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-MINIMAP-REQUEST"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "UI.RequestMinimapBroadcast",
+            "args": []
+          }
+        ],
+        "native_minimap_metadata_available": true
+      },
+      "expected": {
+        "result_count": 0,
+        "native_request_calls": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MINIMAP.consumer-size",
+      "rules": [
+        "C4-MINIMAP-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:86-92"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "deliver_consumer_arguments": [
+          17,
+          400,
+          224,
+          7
+        ]
+      },
+      "expected": {
+        "Minimap": {
+          "texture_handle": 17,
+          "size": [
+            400,
+            224
+          ]
+        },
+        "paddingX_consumed": false
+      }
+    },
+    {
+      "id": "C4-MINIMAP.content-frame-split",
+      "rules": [
+        "C4-MINIMAP-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.xml; m2-hud-controls.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "controls": [
+          "MiniMapGrid",
+          "Minimap",
+          "ImageBottom",
+          "MapOptionsButton"
+        ]
+      },
+      "expected": {
+        "scope": {
+          "MiniMapGrid": "screen-hud",
+          "Minimap": "map-content",
+          "ImageBottom": "screen-hud",
+          "MapOptionsButton": "screen-hud"
+        }
+      }
+    },
+    {
+      "id": "C4-MINIMAP.payload-normal",
+      "rules": [
+        "C4-MINIMAP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_payload": {
+          "handle": 17,
+          "width": 400,
+          "height": 224,
+          "paddingX": 7
+        }
+      },
+      "expected": {
+        "delivered_argument_count": 4,
+        "lua_types": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          17,
+          400,
+          224,
+          7
+        ],
+        "native_push_routes": [
+          "number",
+          "number",
+          "number",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MINIMAP.payload-unsigned",
+      "rules": [
+        "C4-MINIMAP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_payload": {
+          "handle": 4294967295,
+          "width": 2147483648,
+          "height": 4294967295,
+          "paddingX": 0
+        }
+      },
+      "expected": {
+        "delivered_argument_count": 4,
+        "lua_types": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          4294967295,
+          2147483648,
+          4294967295,
+          0
+        ],
+        "native_push_routes": [
+          "number",
+          "number",
+          "number",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MINIMAP.payload-padding",
+      "rules": [
+        "C4-MINIMAP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_payload": {
+          "handle": 0,
+          "width": 0,
+          "height": 0,
+          "paddingX": -1
+        }
+      },
+      "expected": {
+        "delivered_argument_count": 4,
+        "lua_types": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "native_push_routes": [
+          "number",
+          "number",
+          "number",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

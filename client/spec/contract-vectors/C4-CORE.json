@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "family": "C4-CORE",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-CORE.null-city",
+      "rules": [
+        "C4-CORE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllScriptSystemUtility.cpp null object push branches"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "lua_state_valid": true,
+        "operation": "PushCvCityInstance",
+        "object": null
+      },
+      "expected": {
+        "pushed_value_count": 1,
+        "pushed_values": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "C4-CORE.null-unit",
+      "rules": [
+        "C4-CORE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllScriptSystemUtility.cpp null object push branches"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "lua_state_valid": true,
+        "operation": "PushCvUnitInstance",
+        "object": null
+      },
+      "expected": {
+        "pushed_value_count": 1,
+        "pushed_values": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "C4-CORE.null-plot",
+      "rules": [
+        "C4-CORE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllScriptSystemUtility.cpp null object push branches"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "lua_state_valid": true,
+        "operation": "PushCvPlotInstance",
+        "object": null
+      },
+      "expected": {
+        "pushed_value_count": 1,
+        "pushed_values": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "C4-CORE.null-deal",
+      "rules": [
+        "C4-CORE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllScriptSystemUtility.cpp null object push branches"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "lua_state_valid": true,
+        "operation": "PushCvDealInstance",
+        "object": null
+      },
+      "expected": {
+        "pushed_value_count": 1,
+        "pushed_values": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "C4-CORE.registered-owners",
+      "rules": [
+        "C4-CORE-01",
+        "C4-CORE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvLuaSupport.cpp:50-83; m2-gamecore-calls.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context_state": "GameView",
+        "loaded_core": true,
+        "names": [
+          "Game",
+          "Map",
+          "Players",
+          "Teams",
+          "DB",
+          "GameInfo",
+          "GameDefines",
+          "UI"
+        ]
+      },
+      "expected": {
+        "owners": {
+          "Game": "core",
+          "Map": "core",
+          "Players": "core",
+          "Teams": "core",
+          "DB": "EXE database bridge",
+          "GameInfo": "EXE database bridge",
+          "GameDefines": "EXE database bridge",
+          "UI": "EXE UI bridge"
+        }
+      }
+    },
+    {
+      "id": "C4-CORE.cl1-not-hud-proof",
+      "rules": [
+        "C4-CORE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "stand/evidence/cl1-surface.json; m2-engine-dll-calls.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "dataset": "CL1 client-only C++ difference"
+      },
+      "expected": {
+        "entries": 340,
+        "hud_only_required_count": null,
+        "initial_interval_includes_automatic_AI_remainder": true
+      }
+    }
+  ]
+}

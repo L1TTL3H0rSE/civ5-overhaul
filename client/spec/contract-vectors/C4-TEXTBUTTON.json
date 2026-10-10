@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "family": "C4-TEXTBUTTON",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-TEXTBUTTON.inherited-all",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {},
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "parent",
+          "hover": "parent",
+          "down": "parent",
+          "disabled": "parent"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.explicit-normal",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "NormalState": "normal"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "normal",
+          "hover": "normal",
+          "down": "normal",
+          "disabled": "normal"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.only-hover",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "MouseOver": "hover"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "parent",
+          "hover": "hover",
+          "down": "parent",
+          "disabled": "parent"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.only-down",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "ButtonDown": "down"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "parent",
+          "hover": "parent",
+          "down": "down",
+          "disabled": "parent"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.only-disabled",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "Disabled": "disabled"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "parent",
+          "hover": "parent",
+          "down": "parent",
+          "disabled": "disabled"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.normal-hover",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "NormalState": "normal",
+          "MouseOver": "hover"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "normal",
+          "hover": "hover",
+          "down": "normal",
+          "disabled": "normal"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.all-distinct",
+      "rules": [
+        "C4-TEXTBUTTON-02",
+        "C4-TEXTBUTTON-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "inherited_color_set": "parent",
+        "xml_attributes": {
+          "NormalState": "normal",
+          "MouseOver": "hover",
+          "ButtonDown": "down",
+          "Disabled": "disabled"
+        },
+        "color_set_fixture": "Each supplied name resolves successfully to a distinct color set."
+      },
+      "expected": {
+        "states": {
+          "normal": "normal",
+          "hover": "hover",
+          "down": "down",
+          "disabled": "disabled"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.font-inherited",
+      "rules": [
+        "C4-TEXTBUTTON-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "xml_attributes": {},
+        "inherited_font": "parent-font",
+        "font_resolution_fixture": {}
+      },
+      "expected": {
+        "resolved_font": "parent-font"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.font-explicit",
+      "rules": [
+        "C4-TEXTBUTTON-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "xml_attributes": {
+          "Font": "explicit-font"
+        },
+        "inherited_font": "parent-font",
+        "font_resolution_fixture": {
+          "explicit-font": "explicit-font"
+        }
+      },
+      "expected": {
+        "resolved_font": "explicit-font"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-TEXTBUTTON.font-fallback",
+      "rules": [
+        "C4-TEXTBUTTON-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-TEXTBUTTON-XML"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "TextButton",
+        "xml_attributes": {
+          "Font": "missing-font"
+        },
+        "inherited_font": "parent-font",
+        "font_resolution_fixture": {
+          "missing-font": null,
+          "TwCenMT14": "TwCenMT14"
+        }
+      },
+      "expected": {
+        "resolved_font": "TwCenMT14"
+      },
+      "confidence": "high"
+    }
+  ]
+}

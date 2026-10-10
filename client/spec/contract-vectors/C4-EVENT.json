@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "family": "C4-EVENT",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-EVENT.init-body-waits",
+      "rules": [
+        "C4-EVENT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:12; NotificationPanel.lua:11; UnitPanel.lua:10"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stage": "paired chunks completed; SequenceGameInitComplete not delivered"
+      },
+      "expected": {
+        "init_body_executions": {
+          "TopPanel": 0,
+          "NotificationPanel": 0,
+          "UnitPanel": 0
+        }
+      }
+    },
+    {
+      "id": "C4-EVENT.init-payload-empty",
+      "rules": [
+        "C4-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-INIT-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "subscribe",
+            "args": [
+              "capture-varargs"
+            ],
+            "target": "Events.SequenceGameInitComplete"
+          },
+          {
+            "call": "CallImmediate",
+            "args": [],
+            "target": "Events.SequenceGameInitComplete"
+          }
+        ]
+      },
+      "expected": {
+        "delivered_argument_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.ordinary-call-queued",
+      "rules": [
+        "C4-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-INIT-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "subscribe",
+            "args": [
+              "listener"
+            ],
+            "target": "Events.SequenceGameInitComplete"
+          },
+          {
+            "call": "Call",
+            "args": [],
+            "target": "Events.SequenceGameInitComplete"
+          }
+        ],
+        "observe": "before queue drain"
+      },
+      "expected": {
+        "listener_invocations_before_drain": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.immediate-call",
+      "rules": [
+        "C4-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-INIT-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "subscribe",
+            "args": [
+              "listener"
+            ],
+            "target": "Events.SequenceGameInitComplete"
+          },
+          {
+            "call": "CallImmediate",
+            "args": [],
+            "target": "Events.SequenceGameInitComplete"
+          }
+        ],
+        "observe": "after call returns"
+      },
+      "expected": {
+        "listener_invocations": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.rebroadcast-marks",
+      "rules": [
+        "C4-EVENT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvNotifications.cpp:454-471"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "notifications": [
+          {
+            "id": 4,
+            "dismissed": false,
+            "needs_broadcast": false
+          },
+          {
+            "id": 7,
+            "dismissed": true,
+            "needs_broadcast": false
+          }
+        ],
+        "operation": "core Rebroadcast, no Update yet"
+      },
+      "expected": {
+        "needs_broadcast": {
+          "4": true,
+          "7": false
+        },
+        "AddNotification_calls_during_rebroadcast": 0
+      }
+    },
+    {
+      "id": "C4-EVENT.consumer-before-request",
+      "rules": [
+        "C4-EVENT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "NotificationPanel.lua:613,712,1666-1678,1846"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operation": "execute unchanged init callback through OnSetActivePlayer",
+        "old_ui_ids": [
+          4,
+          7
+        ]
+      },
+      "expected": {
+        "partial_order": [
+          "NotificationAdded subscription",
+          "NotificationRemoved subscription",
+          "remove old UI notification instances",
+          "request rebroadcast",
+          "request civ-list update"
+        ]
+      }
+    },
+    {
+      "id": "C4-EVENT.loadscreen-immediate-empty",
+      "rules": [
+        "C4-EVENT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-LOADSCREEN-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "subscribe",
+            "args": [
+              "capture-varargs"
+            ],
+            "target": "Events.LoadScreenClose"
+          },
+          {
+            "call": "CallImmediate",
+            "args": [],
+            "target": "Events.LoadScreenClose"
+          }
+        ]
+      },
+      "expected": {
+        "listener_invocations": 1,
+        "delivered_argument_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.loadscreen-call-queued",
+      "rules": [
+        "C4-EVENT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-LOADSCREEN-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "subscribe",
+            "args": [
+              "listener"
+            ],
+            "target": "Events.LoadScreenClose"
+          },
+          {
+            "call": "Call",
+            "args": [],
+            "target": "Events.LoadScreenClose"
+          }
+        ],
+        "observe": "before queue drain"
+      },
+      "expected": {
+        "listener_invocations_before_drain": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.notification-lua-call",
+      "rules": [
+        "C4-EVENT-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Call",
+            "args": [
+              4,
+              7,
+              "fixture-tooltip",
+              "fixture-summary",
+              9,
+              -1,
+              0
+            ],
+            "target": "Events.NotificationAdded"
+          }
+        ]
+      },
+      "expected": {
+        "lua_error": true,
+        "diagnostic_directs_to": "UI.AddNotification",
+        "native_emission_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.notification-lua-callimmediate",
+      "rules": [
+        "C4-EVENT-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "CallImmediate",
+            "args": [
+              4,
+              7,
+              "fixture-tooltip",
+              "fixture-summary",
+              9,
+              -1,
+              0
+            ],
+            "target": "Events.NotificationAdded"
+          }
+        ]
+      },
+      "expected": {
+        "lua_error": true,
+        "diagnostic_directs_to": "UI.AddNotification",
+        "native_emission_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.notification-seven",
+      "rules": [
+        "C4-EVENT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_event_fields_in_delivery_order": [
+          4,
+          7,
+          "fixture-tooltip",
+          "fixture-summary",
+          9,
+          -1,
+          0
+        ],
+        "producer_population": "already completed; not part of this fixture"
+      },
+      "expected": {
+        "delivered_argument_count": 7,
+        "lua_types": [
+          "number",
+          "number",
+          "string",
+          "string",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          4,
+          7,
+          "fixture-tooltip",
+          "fixture-summary",
+          9,
+          -1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.notification-signed",
+      "rules": [
+        "C4-EVENT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_event_fields_in_delivery_order": [
+          -1,
+          -2147483648,
+          "",
+          "",
+          -2147483648,
+          0,
+          0
+        ],
+        "producer_population": "already completed; not part of this fixture"
+      },
+      "expected": {
+        "delivered_argument_count": 7,
+        "lua_types": [
+          "number",
+          "number",
+          "string",
+          "string",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          -1,
+          -2147483648,
+          "",
+          "",
+          -2147483648,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EVENT.notification-text",
+      "rules": [
+        "C4-EVENT-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "native_event_fields_in_delivery_order": [
+          0,
+          1,
+          "Rome",
+          "summary",
+          0,
+          0,
+          19
+        ],
+        "producer_population": "already completed; not part of this fixture"
+      },
+      "expected": {
+        "delivered_argument_count": 7,
+        "lua_types": [
+          "number",
+          "number",
+          "string",
+          "string",
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          0,
+          1,
+          "Rome",
+          "summary",
+          0,
+          0,
+          19
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

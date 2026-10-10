@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "family": "C4-LOAD",
+  "profile": "M2-P2 synthetic provider/control inputs unless explicitly DATA; no native game executed",
+  "vectors": [
+    {
+      "id": "C4-LOAD.activated-filter",
+      "rules": [
+        "C4-LOAD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-ENTRYPOINTS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mods": [
+          {
+            "id": "A",
+            "version": 1,
+            "Enabled": 1,
+            "Activated": 0
+          },
+          {
+            "id": "B",
+            "version": 2,
+            "Enabled": 0,
+            "Activated": 1
+          }
+        ],
+        "entrypoints": [
+          {
+            "id": "A",
+            "version": 1,
+            "type": "InGameUIAddin"
+          },
+          {
+            "id": "B",
+            "version": 2,
+            "type": "InGameUIAddin"
+          }
+        ],
+        "operations": [
+          {
+            "call": "Modding.GetActivatedModEntryPoints",
+            "args": [
+              "InGameUIAddin"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "projected_ids": [
+          "B"
+        ],
+        "row_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOAD.type-and-version-filter",
+      "rules": [
+        "C4-LOAD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-ENTRYPOINTS"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mods": [
+          {
+            "id": "A",
+            "version": 2,
+            "Activated": 1
+          }
+        ],
+        "entrypoints": [
+          {
+            "id": "A",
+            "version": 1,
+            "type": "InGameUIAddin"
+          },
+          {
+            "id": "A",
+            "version": 2,
+            "type": "MapScript"
+          }
+        ],
+        "operations": [
+          {
+            "call": "Modding.GetActivatedModEntryPoints",
+            "args": [
+              "InGameUIAddin"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "row_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOAD.empty-activated-snapshot",
+      "rules": [
+        "C4-LOAD-03",
+        "C4-LOAD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m2-source-profile.json Mods snapshot Activated fields"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "enabled_rows": 9,
+        "activated_rows": 0,
+        "entry_type": "InGameUIAddin"
+      },
+      "expected": {
+        "row_count": 0,
+        "historical_profile_proven_by_snapshot": false
+      }
+    },
+    {
+      "id": "C4-LOAD.evaluated-found",
+      "rules": [
+        "C4-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-EVALUATED-PATH"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "modfiles": [
+          {
+            "ModID": "A",
+            "Version": 1,
+            "Path": "UI/Test.lua",
+            "md5": "fixture-digest",
+            "EvaluatedPath": "fixture/UI/Test.lua"
+          }
+        ],
+        "operations": [
+          {
+            "call": "Modding.GetEvaluatedFilePath",
+            "args": [
+              "A",
+              1,
+              "UI/Test.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "result_fields": {
+          "ModID": "A",
+          "Version": 1,
+          "Path": "UI/Test.lua",
+          "md5": "fixture-digest",
+          "EvaluatedPath": "fixture/UI/Test.lua"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOAD.evaluated-missing",
+      "rules": [
+        "C4-LOAD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4A-EVALUATED-PATH"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "modfiles": [],
+        "operations": [
+          {
+            "call": "Modding.GetEvaluatedFilePath",
+            "args": [
+              "A",
+              1,
+              "UI/Missing.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOAD.companions-separate",
+      "rules": [
+        "C4-LOAD-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m2-contexts.json InGame; C2-LOAD-25/16"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_set": "Expansion2",
+        "cp_import_active": true,
+        "ingame_xml_override": false
+      },
+      "expected": {
+        "xml": "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml",
+        "lua": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      }
+    },
+    {
+      "id": "C4-LOAD.hidden-infoaddict",
+      "rules": [
+        "C4-LOAD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "InfoAddictInit.lua:16-28"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "execute-unchanged-source",
+            "args": [
+              "InfoAddictInit.lua"
+            ]
+          }
+        ],
+        "successful_context_loads": true
+      },
+      "expected": {
+        "relative_load_order": [
+          "InfoAddictDataManager",
+          "InfoAddictScreen",
+          "InfoAddictHooks"
+        ],
+        "screen_hidden_after_construction": true
+      }
+    },
+    {
+      "id": "C4-LOAD.owner-entry-types",
+      "rules": [
+        "C4-LOAD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m2-source-profile.json installed entrypoints"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/InGame.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "profile": "nine historical active mods; activation supplied"
+      },
+      "expected": {
+        "InGameUIAddin": 22,
+        "MiniMapOverlayAddin": 0
+      }
+    }
+  ]
+}
