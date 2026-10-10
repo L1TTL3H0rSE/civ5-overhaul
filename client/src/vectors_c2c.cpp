@@ -182,6 +182,8 @@ J c2cVector(Vfs &v, const std::string &family, const J &in) {
                 std::string expression = args[0].str();
                 observed = p.run(method == "type" ? "type(" + expression + ")" : method == "length" ? "#" + expression : expression);
             } else if (method == "index") observed = p.run(args[0].str() + "[ProbeArgs[2]]");
+            else if (method.find("GameInfo.") == 0 && method.size() > 6 && method.substr(method.size()-6) == ".index")
+                observed = p.run(method.substr(0, method.size()-6) + "[ProbeArgs[1]]");
             else if (method == "bind_query") observed = p.call("ProbeBinder", args);
             else if (method == "iterator_next") observed = p.run("__iterator()");
             else if (method == "consume_iterator") {
@@ -227,6 +229,7 @@ J c2cVector(Vfs &v, const std::string &family, const J &in) {
                     out["row_lua_types"][k->first] = k->second.type == J::Bool ? "boolean" : k->second.type == J::Number ? "number" : "string";
                 }
                 p.lua.evaluate(p.context, "ProbeRow=__last; return nil");
+                if (values[0].has("Red")) out["component_lua_type"] = p.lua.evaluate(p.context, "return type(ProbeRow.Red)");
             }
             if (method == "iterator_next" && !values.a.empty() && values[0].type == J::Null) out["exhausted_returns"] = values;
             if (method.find("LuaEvents.") == 0 && method.substr(method.size()-6) == ".Count") out["count_returns"] = values;
