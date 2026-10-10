@@ -60,8 +60,35 @@ static J smtpVector(Vfs &v, const J &in) {
     out["events"] = p.lua.effects["events"];
     require(ui.missing.a.empty(), "SMTP vector diagnostics"); return out;
 }
+static J mapVector(Vfs &v, const J &in) {
+    UI ui(v); MenuProbe p(ui);
+    p.context = ui.create(parseXml("<Context ID='MapProbe'/>"), NULL, NULL, "C2f-map"); p.start();
+    p.lua.providerState["map_info"] = in["provider_state"];
+    J out = J::object(), results = J::array();
+    if (in.has("map_file")) {
+        const J &file = in["map_file"]; Bytes bytes = v.read(file["file"].str());
+        require(hash(bytes) == file["sha256"].str() && bytes.size() == file["bytes"].num(), "map vector DATA identity drift");
+        out["decoded_header"] = decodeMapHeader(bytes);
+        size_t cuts[] = {0, 1, 10, 41, bytes.size()/2, bytes.size()-1};
+        for (int i = 0; i < 6; ++i) {
+            bool rejected = false;
+            try { decodeMapHeader(Bytes(bytes.begin(), bytes.begin()+cuts[i])); } catch (const std::exception &) { rejected = true; }
+            require(rejected, "truncated map accepted");
+        }
+    }
+    for (size_t i = 0; i < in["operations"].a.size(); ++i) {
+        const J &op = in["operations"][i]; J args = op["args"];
+        if (in.has("map_header")) p.lua.providerState["map_header_fixtures"][args[0].str()] = in["map_header"];
+        if (in["read_outcome"].str() == "not_found") args[0] = "game/" + args[0].str();
+        results.add(rawResults(p.call(op["call"].str(), args)));
+    }
+    out["call_results"] = results; out["map_reader_invoked"] = !p.lua.effects["map_reads"].a.empty();
+    out["events"] = p.lua.effects["events"]; out["game_started"] = p.lua.pregame["game_started"];
+    require(ui.missing.a.empty(), "map vector diagnostics"); return out;
+}
 J c2fVector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C2-OPTIONS-menu") return smtpVector(v, in);
+    if (family == "C2-GAME-menu") return mapVector(v, in);
     throw std::runtime_error("C2f vector stimulus not implemented for " + family);
 }
 }

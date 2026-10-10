@@ -8,6 +8,8 @@ extern "C" {
 }
 namespace c3 {
 Node *luaControl(lua_State *L, int index);
+J decodeMapHeader(const Bytes &bytes);
+J mapPreviewFromHeader(const J &header, const J &info);
 struct LuaContext {
     lua_State *thread;
     int threadRef, environment;
@@ -98,6 +100,7 @@ class LuaHost : public Hooks {
     Database &dataView();
     void row(lua_State *L, Node *node, const J &value, const J &columns, int table = -1);
     J modRows(const std::string &sql, const J &args = J::array());
+    J mapPreview(const std::string &file);
     void control(lua_State *L, Node *node);
     void fillInstance(lua_State *L, int table, Node *node);
     void environment(Node *node);

@@ -113,17 +113,7 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
     if (name == "UI.GetMapPreview") {
         std::string file = stringArg(L, at), low = lower(file);
         if (low.size() >= 4 && low.substr(low.size() - 4) == ".lua") return 0;
-        const J &previews = providerState["map_previews"];
-        require(previews.has(file), "UNKNOWN MEASURE-C2B-GAME-STATE: map preview provider for " + file);
-        const J &row = previews[file];
-        if (row.type != J::Null) {
-            const char *numbers[] = {"MapSize", "PlayerCount", "CityStateCount", "MaxTurns", "DefaultSpeed"};
-            const char *strings[] = {"Name", "Description", "StartEra"};
-            for (int i = 0; i < 5; ++i) require(row[numbers[i]].type == J::Number, "map preview numeric field");
-            for (int i = 0; i < 3; ++i) require(row[strings[i]].type == J::String, "map preview string field");
-            require(row["VictoryTypes"].type == J::Array, "map preview victories");
-        }
-        push(L, row); return 1;
+        push(L, mapPreview(file)); return 1;
     }
     if (name == "Network.IsConnectedToSteam") {
         if (!providerState["steam_user_interface"].boolean()) return 0;
