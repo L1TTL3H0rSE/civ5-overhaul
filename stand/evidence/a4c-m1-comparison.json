@@ -1827,5 +1827,1204 @@
   "limits": [
     "Native source/provider/reload/hit rectangles and glyph coverage NOT VERIFIED.",
     "All 390 PASS requirement is unmet: 99 unchanged baseline FAIL; no skipped failures."
-  ]
+  ],
+  "implementation_commit": "3fc0cef",
+  "profile_relocation": {
+    "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\c3b-profile.json",
+    "source_sha256": "1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9",
+    "used": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+    "used_sha256": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6",
+    "changes": [
+      {
+        "key": "provider_state.mods_database",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db"
+      },
+      {
+        "key": "provider_state.userdata_root",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata"
+      },
+      {
+        "key": "copy_inputs[0].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db"
+      },
+      {
+        "key": "copy_inputs[1].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\civ5_uiscale-1.db"
+      },
+      {
+        "key": "copy_inputs[2].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\Enhanced User Interface Options-1.db"
+      },
+      {
+        "key": "copy_inputs[3].copy",
+        "before": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "after": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db"
+      }
+    ],
+    "copied_stores": [
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\data\\Civ5ModsDatabase.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\data\\Civ5ModsDatabase.db",
+        "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb",
+        "bytes": 1286144,
+        "source_after_sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb",
+        "copy_after_sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\civ5_uiscale-1.db",
+        "sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae",
+        "bytes": 12288,
+        "source_after_sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae",
+        "copy_after_sha256": "268cfcda5bf66e564b2cefb83ee978646ee6cb015014701d6c85e5ebe9b653ae"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+        "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb",
+        "bytes": 3072,
+        "source_after_sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb",
+        "copy_after_sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+      },
+      {
+        "source": "C:\\Dev\\_Personal\\_Mods\\civ5-c3b\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "copy": "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+        "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912",
+        "bytes": 3072,
+        "source_after_sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912",
+        "copy_after_sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+      }
+    ],
+    "only_six_output_paths_changed": true
+  },
+  "captures": [
+    {
+      "name": "own-default",
+      "started_utc": "2026-10-10T16:06:42.573134+00:00",
+      "finished_utc": "2026-10-10T16:06:45.652295+00:00",
+      "elapsed_seconds": 3.079153199971188,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-default-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+      "tree_sha256": "e9447336ce850804f63d944247e3b1aeab55427011121a8e6bb3986264865979",
+      "providers_sha256": "d97ad72d2a3128ca4e11f6772596df3efa99308541bb7a9acc7164807182e1b4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "physical_client": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-1",
+      "started_utc": "2026-10-10T16:06:46.283645+00:00",
+      "finished_utc": "2026-10-10T16:06:49.309928+00:00",
+      "elapsed_seconds": 3.0262803999939933,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-1.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d98d478d763b0ab43a21df8ab0f97c8b320b2ce7a085a371589a8535d426336f",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-2",
+      "started_utc": "2026-10-10T16:06:49.937595+00:00",
+      "finished_utc": "2026-10-10T16:06:52.955207+00:00",
+      "elapsed_seconds": 3.0176088999724016,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-2.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    },
+    {
+      "name": "own-p2-3",
+      "started_utc": "2026-10-10T16:06:53.585530+00:00",
+      "finished_utc": "2026-10-10T16:06:56.654333+00:00",
+      "elapsed_seconds": 3.0688053999911062,
+      "command": [
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\client.exe",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--profile",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\client\\out\\c3b-profile.json",
+        "--physical",
+        "3834x2120",
+        "--m1",
+        "--screenshot",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-3.png",
+        "--dump-tree",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-tree.json",
+        "--dump-providers",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-a4c\\host\\work\\astra\\20261010-a4c\\own-p2-providers.json"
+      ],
+      "exit": 2,
+      "png_sha256": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+      "tree_sha256": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+      "providers_sha256": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+      "measured_profile": {
+        "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+        "capture_input": "no hover/click stimulus in screenshot mode",
+        "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+        "driver": "hardware",
+        "feature_level": 45056,
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_client": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+      },
+      "diagnostics": 202
+    }
+  ],
+  "stability": {
+    "ref_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-1.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "ref-2.png",
+            "ref-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    },
+    "own_stability": {
+      "frames": 3,
+      "status": "STABLE",
+      "pairs": [
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-2.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-1.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        },
+        {
+          "pair": [
+            "own-p2-2.png",
+            "own-p2-3.png"
+          ],
+          "stable": true,
+          "max_channel_diff": 0,
+          "rgb_rmse": 0,
+          "pixels_over_2": 0,
+          "changed_pixels": 0,
+          "pixels": 8128080,
+          "changed_bbox": null
+        }
+      ]
+    }
+  },
+  "default_png_matches_A4b": true,
+  "reference_profile": {
+    "label": "A4b separately labelled actual windowed profile",
+    "client_rect": [
+      0,
+      0,
+      3834,
+      2120
+    ],
+    "screen_origin": [
+      3,
+      37
+    ],
+    "dpi": 144,
+    "windows_scale_percent": 150,
+    "desktop": [
+      3840,
+      2160
+    ],
+    "launcher_scale": 2,
+    "smoothing": 1,
+    "launcher_logical_screen": [
+      1917,
+      1060
+    ],
+    "gpu": [
+      {
+        "Name": "NVIDIA GeForce RTX 3060 Ti",
+        "DriverVersion": "32.0.16.1692",
+        "DriverDate": "2026-09-04T03:00:00+03:00",
+        "CurrentHorizontalResolution": 3840,
+        "CurrentVerticalResolution": 2160,
+        "CurrentRefreshRate": 159
+      }
+    ],
+    "language": "en_US / English",
+    "displayed_version": "1.0.3.279",
+    "full_version_provider_return": "NOT VERIFIED",
+    "captures": [
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:35.843348+00:00",
+        "finished_utc": "2026-10-10T15:49:36.691111+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-1.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      },
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:37.305149+00:00",
+        "finished_utc": "2026-10-10T15:49:38.120186+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-2.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      },
+      {
+        "window": {
+          "hwnd": 13832550,
+          "pid": 4036,
+          "process": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+          "title": "Sid Meier's Civilization V (DX11)",
+          "client_rect": [
+            0,
+            0,
+            3834,
+            2120
+          ],
+          "screen_origin": [
+            3,
+            37
+          ],
+          "dpi": 144
+        },
+        "client_rect": [
+          0,
+          0,
+          3834,
+          2120
+        ],
+        "screen_origin": [
+          3,
+          37
+        ],
+        "dpi": 144,
+        "utc": "2026-10-10T15:49:38.734419+00:00",
+        "finished_utc": "2026-10-10T15:49:39.611533+00:00",
+        "method": "printwindow",
+        "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+        "cursor_included": false,
+        "cursor_screen": [
+          123,
+          2077
+        ],
+        "cursor_client": [
+          120,
+          2040
+        ],
+        "path": "host\\work\\astra\\20261010-a4b\\ref-3.png",
+        "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+        "all_black": false,
+        "exact_profile_size": false
+      }
+    ],
+    "start_intervals_seconds": [
+      1.461801,
+      1.42927
+    ]
+  },
+  "reference_inputs": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-1.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-2.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a4b\\host\\work\\astra\\20261010-a4b\\ref-3.png",
+      "sha256": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+    }
+  ],
+  "input_state": {
+    "reference": "A4b pointer at client [120,2040], outside controls; PNG capture excludes cursor",
+    "own": "Screenshot mode ignores mouse/keyboard stimulus; exact backbuffer excludes OS cursor; no hover or pressed controls. No OS pointer manipulation."
+  },
+  "own_provider_effects": {
+    "activation_effect": "no change: initialized DLC registry and empty active-mod import state already match target",
+    "activation_requests": [
+      {
+        "active_mods": [],
+        "kind": "DLC"
+      }
+    ],
+    "backend_calls": [],
+    "create_attempts": 0,
+    "downloads_started": [],
+    "events": [],
+    "resolution_changes": [],
+    "state_changes": [],
+    "store_writes": [],
+    "validated_position": "bottom_left"
+  },
+  "own_source_inputs": [
+    {
+      "bytes": 2133,
+      "path": "game/Assets/UI/ColorAtlas.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f5796603d1d904a711765c48750ea5e10380b36bd17f36cb5cb3658017ae8561"
+    },
+    {
+      "bytes": 182,
+      "path": "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b7da4c046a1c5f246e57863e7fd75d27cc27506e638143b8de9bcff573f8ea7b"
+    },
+    {
+      "bytes": 54465,
+      "path": "game/Assets/UI/Styles.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "99294277279db2462fbf15dee401905351b80dc4dd5ecb151c0b4db1770d4374"
+    },
+    {
+      "bytes": 10478,
+      "path": "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0b415c193b759217b302b6544f186fee82b9868830b036ec30d4b6499e561038"
+    },
+    {
+      "bytes": 610,
+      "path": "game/Assets/DLC/Expansion2/UI/Styles_Expansion2.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "e3f22aed79e910d5d11d3fe1eedde4897e8fdb52c09d72b07e56a26f3115050e"
+    },
+    {
+      "bytes": 50404352,
+      "path": "user/cache/Localization-Merged.db",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+    },
+    {
+      "bytes": 806,
+      "path": "game/Assets/UI/FrontEnd/FrontEnd.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2d00c329b4a0a8f4fd8aeb11beb760a21d24b2d172cc74d8d269e5002d5f49d6"
+    },
+    {
+      "bytes": 3015,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f1f6731695736ec6f2eae45d61d41c6d8c47f59089e7abbeed3358aec2e5b79c"
+    },
+    {
+      "bytes": 23234,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+    },
+    {
+      "bytes": 23558,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+    },
+    {
+      "bytes": 215,
+      "path": "game/Assets/UI/FrontEnd/LegalScreen.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3e7a73b338efba1eb7ee3a81bf1421fc3c8211560516317035dc61a9d7c19b36"
+    },
+    {
+      "bytes": 12928,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6bbedbae42552bb76ac1a5f583b3e70016f3262726be5ffd767d3fde1f606138"
+    },
+    {
+      "bytes": 23601,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36"
+    },
+    {
+      "bytes": 23438,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+    },
+    {
+      "bytes": 32235,
+      "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6b8ad454df80453f6400df40a9e71a8965389498519c0ef49e05ebbc9aa0b8e8"
+    },
+    {
+      "bytes": 23468,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT18.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "8bcd4627341b7a06c49097cf7711fcc56c83f980861f10be18034a3515425429"
+    },
+    {
+      "bytes": 23673,
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT24.ggxml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "637041b2ed571fe70fc45681fc148385b5eaebe76166a69cfd4287197d5f0a59"
+    },
+    {
+      "bytes": 72731,
+      "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23"
+    },
+    {
+      "bytes": 9016,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d51aebc589bc6fb82e041633fe300e2bf4405ee60f55ae7af3014c2a5c98e026"
+    },
+    {
+      "bytes": 10950,
+      "path": "game/Assets/UI/FrontEnd/LoadMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "53da17679b16d34cdcbf161bbfce60e05d90019b8f6a7d2ad0a1a3794bd8c738"
+    },
+    {
+      "bytes": 25300,
+      "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+    },
+    {
+      "bytes": 5642,
+      "path": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "4274d1ed6d7752e941030c7456822bf5ee28e7e7cd55ce6a7cd0dc27d8fe5352"
+    },
+    {
+      "bytes": 8040,
+      "path": "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f168557edaf2df2ca9f609670be196a336e8edd462e36b1db4ebb7de20bc062d"
+    },
+    {
+      "bytes": 10288,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0"
+    },
+    {
+      "bytes": 3025,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893"
+    },
+    {
+      "bytes": 5065,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+    },
+    {
+      "bytes": 3267,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b"
+    },
+    {
+      "bytes": 2873,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+    },
+    {
+      "bytes": 3322,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746"
+    },
+    {
+      "bytes": 2455,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+    },
+    {
+      "bytes": 2745,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e"
+    },
+    {
+      "bytes": 11069,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+    },
+    {
+      "bytes": 3280,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979"
+    },
+    {
+      "bytes": 5729,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+    },
+    {
+      "bytes": 7282,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820"
+    },
+    {
+      "bytes": 10100,
+      "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+    },
+    {
+      "bytes": 16011,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+    },
+    {
+      "bytes": 4245,
+      "path": "game/Assets/UI/FrontEnd/ScenariosMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0bc0b14d7aadc7ae5559042f5e279c62722f48e07f6b90fb4d74389ab326a94b"
+    },
+    {
+      "bytes": 8021,
+      "path": "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0560e4ab738c2f6b47b5a5c26f1fd1168ce110a74b20479fed4be25dcac9500f"
+    },
+    {
+      "bytes": 6331,
+      "path": "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "dec1ef86cfb0b4e414a3f28538ed96a224ef09b2632575c3062f04ec7232eacc"
+    },
+    {
+      "bytes": 8665,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "18ae250b02de95e644f70bd9c16add2231619a6562a8ea8fdd9e90086952f0d2"
+    },
+    {
+      "bytes": 6668,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f05d14c8a8b2cdc8ab8b44edaa351b31dec19a55f27833472626e713233afbb1"
+    },
+    {
+      "bytes": 2996,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/EULA.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7293521e2f948de434ab7c0bd72032158171b4130379236a5203d0862ec4eff6"
+    },
+    {
+      "bytes": 2362,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b41cd6b797bd35572a8836cacded979be586ed8a7dcd7260c4d4d4d7b2eeadab"
+    },
+    {
+      "bytes": 12257,
+      "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2f94789ec66b2ca99792c1f8a44c6db1cc5fb515189e0684ab7ffc995e2c669e"
+    },
+    {
+      "bytes": 28907,
+      "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e"
+    },
+    {
+      "bytes": 5583,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6cd146e32493f24ce9d071a4ef122fdf94e2ac2bddc93ac108242e1b6c402f75"
+    },
+    {
+      "bytes": 6994,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsSinglePlayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "449a4c1bd3fa427523cef6a692daa4d7717732f73d59a36cd4f135a2b3aec858"
+    },
+    {
+      "bytes": 4512,
+      "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "782aea137ae65ae548eeb0cdc1f5f86e69340920c6ca92aeda37435cee98e7d4"
+    },
+    {
+      "bytes": 4960,
+      "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5f3790a2c9552ac926efc0f1db8ef5f74764c25c5036f92ed01c3b85c8d4ffa6"
+    },
+    {
+      "bytes": 2802,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "34f526d2ea3922cbb6ce9484e8fc7edd173a12ab2131e0c75cf7e27663d4dc47"
+    },
+    {
+      "bytes": 8025,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMultiplayer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "816559ffa367299089a85bc9f39d901b3776e32d20ce0c2b1540bd4e77b58633"
+    },
+    {
+      "bytes": 4384,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3b0de3ff79ff82f13b69acd291fbac9132baa24b8187f656c18fa8a01bbb0e91"
+    },
+    {
+      "bytes": 3125,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ab0670053aff5aad8931f0fe390c5fb4a69b0074e43f1f8becf384d63f657195"
+    },
+    {
+      "bytes": 2598,
+      "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c7c8f6c3766785b36071d85256fd0d53455819f25c03b5f674b743c55c3eae97"
+    },
+    {
+      "bytes": 1637,
+      "path": "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6f1fe08efd250dcd86581fe167114fbea1add348a016b8f5952fce1d52110d9a"
+    },
+    {
+      "bytes": 8403,
+      "path": "game/Assets/DLC/Expansion/UI/FrontEnd/OtherMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "601b370801420a128b26b4f4d5a8745e0b9541c03a5cd205093f90e57ae924dd"
+    },
+    {
+      "bytes": 3265,
+      "path": "game/Assets/UI/FrontEnd/OtherMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "85fa949346966b5ef29e7b7c5972f2ae612e19802463f4fda6d5b7b95f1b53f6"
+    },
+    {
+      "bytes": 1087,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0a93cb47bf674bcbe835e9b088ef1d9711f6a44f00356af639baa8fd16e88548"
+    },
+    {
+      "bytes": 8321,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "c58fa3d011040aedb7d794895cd01ddc1faeac2cb1db39e5d8cf8c958d4108cd"
+    },
+    {
+      "bytes": 4242,
+      "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "1ae3366fdf7075a9f5ac19e0480a914de35c485183abd2a2cd08c89d40ab809d"
+    },
+    {
+      "bytes": 4238,
+      "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "0c576f9b7f9af57cdeac898afe9d996eef40890bc15c218c8feb7b9a291498bb"
+    },
+    {
+      "bytes": 261,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bca3dd564fed2a534cba728fbc719589a776472a095a07e773f39f44b0d9bed5"
+    },
+    {
+      "bytes": 565,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "20a83188b1f607256ae7e431e10ce5447d8b0db1b92420e5c03542914c96fdfc"
+    },
+    {
+      "bytes": 9170,
+      "path": "game/Assets/UI/FrontEnd/MainMenu.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ba20efc79f50b7ceeecc4a1fc6c2531ecfd64eaa06bd1dce7c0eec96b0251bc5"
+    },
+    {
+      "bytes": 670,
+      "path": "game/Assets/UI/FrontEnd/FrontEndPopup.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d54871c50144eeb648bdd50e481572c0ebf22349076f46ee5714924b517be6fb"
+    },
+    {
+      "bytes": 991,
+      "path": "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b1c918b053dede609dc698b2de63ae954f2b1905b29c43b5bd5f77c617dd5231"
+    },
+    {
+      "bytes": 1510,
+      "path": "game/Assets/UI/FrontEnd/ExitConfirm.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d9794963c43a2df9de43974c219fb35d9423071ec1b98c8c2a24b696d09fe32"
+    },
+    {
+      "bytes": 1929,
+      "path": "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "7682db382ff5e1dc104165ba1d8a787d8e64e75fb1e550f223f2bb40ef08a5ae"
+    },
+    {
+      "bytes": 988,
+      "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.xml",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "70b2ae1b63b959e5bc8910d792ac77168cbd66085a438e0a5a2a914f15f7c448"
+    },
+    {
+      "bytes": 2153,
+      "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "554dc9efcdce6aa2cb1214d50e8bc4af5087e448ead4f660923056819127a769"
+    },
+    {
+      "bytes": 917,
+      "path": "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f"
+    },
+    {
+      "bytes": 8183,
+      "path": "game/Assets/UI/InstanceManager.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+    },
+    {
+      "bytes": 817,
+      "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+    },
+    {
+      "bytes": 2914,
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+    },
+    {
+      "bytes": 25032,
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+    },
+    {
+      "bytes": 7707,
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+    },
+    {
+      "bytes": 1808,
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+    },
+    {
+      "bytes": 1152128,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "fb139d18f02169b40ac5b3270f703aec62e076da6cd51b22f444f71b09991dd7"
+    },
+    {
+      "bytes": 115232,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationv_logo.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "a38558797abfef41d2ec5f5ee2eed9a1adb7020cbb51be81a2ddf3d2addfa2ae"
+    },
+    {
+      "bytes": 63128,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationv_logo-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "2ba1261124bc5175c4d2437a47ec5872277a4eb99da79d2383a13427df36c65f"
+    },
+    {
+      "bytes": 349652,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::grid9detail162.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "694d323892b2e970c6cd79d81eba03de7290431492e5dd4fc03642fb5b842773"
+    },
+    {
+      "bytes": 160064,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::topframe.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "e94cbc4df662df588be99cdb9869d7c804d0edd098dfac962719839728e20827"
+    },
+    {
+      "bytes": 8320,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::topframe-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "aa68c4e04b38bb5a6c42c7fb8860c539b4e861ab0b71605366192aa4c569de78"
+    },
+    {
+      "bytes": 62528,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bottomframe.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ee795ee7ddfb518b2613476135ca33d3e37c2aa2de029c328e9da9bc73c17414"
+    },
+    {
+      "bytes": 8320,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bottomframe-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "699e35848432f228486614146ed4c696fb6a19babd0b49e20649c1574a734833"
+    },
+    {
+      "bytes": 3600,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::topframe_mainmenu_detail.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6f43f9139cb1ba2c5b8460a2ffd900724e4396efe2b3a57ebd04bf3fb0258f72"
+    },
+    {
+      "bytes": 4224,
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::topframe_mainmenu_detail-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "6d44ea7aead2cd7eb0455a5b00f880de93eeaf6174b838ff2cdb2fce652cc881"
+    },
+    {
+      "bytes": 92576,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "f35b701eba02004bfdd0a362fa20b5e01a695448bf69cd04f2506406d2cb51a6"
+    },
+    {
+      "bytes": 19434,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "3c9093520806a60b0f8b41ec8f800fa671d6995c54263ae1cee21eef2b7cf63b"
+    },
+    {
+      "bytes": 89184,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimright.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9f11995d76301281082df06a99f678716f72978917a775f9a5c0f4de2a8d1d72"
+    },
+    {
+      "bytes": 19434,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimright-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "809a4a8281ce2286721ffb7ae4c4966183087f40b2b5c3606727c11135e89795"
+    },
+    {
+      "bytes": 21968,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::grid9frameturnsbutton.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "197f24f4e95750d63654ec6281c4f9615cf4c239c94e9384bdfe597553c022a5"
+    },
+    {
+      "bytes": 173184,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "ee9cfa03ab9ff46b3cab538de39090e1e800519c8a1bc54000c20f7fddf0ee42"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "9a5ebb99b7a1f6ffc14267f6e601f7298411e503dc7744620d2f07365abee305"
+    },
+    {
+      "bytes": 118464,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "71c9d715a38ae81cb6a5313c43fca39299063b4bdcf3b72dc21c408cb52229dc"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "bc8037b495e99ee52111d74ca0111d8db7b7f4bc1fac4e12f25c77ce58be18ec"
+    },
+    {
+      "bytes": 5248,
+      "path": "game/Resource/DX9/Expansion2UITextures.fpk::bar300x2.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "5b5ab8588153d0c6bfbac31025dcad5a58cbf5a32559c434e2e0f4c60741bd07"
+    },
+    {
+      "bytes": 118464,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Shadow.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "d27782b02c0546e74345e2159c801bee0aa43e0c2e8c44b8d54459e4125a05e6"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Shadow-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "46751b38b535ed7093f5e097ec82cc2932c531633dace13ff3445f895a4ae14e"
+    },
+    {
+      "bytes": 90112,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Base.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "8222953cd52287465155fd4a7f88a5e937c847dff9deccc978d33b0c403625ba"
+    },
+    {
+      "bytes": 32896,
+      "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT16Base-index.dds",
+      "selection": "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED",
+      "sha256": "79ed2d1d410f059a6da52a8c3424d81a2867184775a69b5c8d185a8981851af0"
+    }
+  ],
+  "capture_hashes": {
+    "host\\work\\astra\\20261010-a4c\\own-p2-tree.json": "d56684ad16fdf3b572925075fbc56139208a5ee4d5455481f01134de572a449e",
+    "host\\work\\astra\\20261010-a4c\\own-p2-providers.json": "d1f92a830678ab956e3e7bff636a7863c93bc01c58dd70a8be43bc0e7d690fa4",
+    "client\\out\\c3b-profile.json": "f50e84b0fca66bbfe6d7b26174fe9b1cbfc5be8dbced2102a568ce30555027f6",
+    "client\\out\\c3b-profile-original.json": "1851782688db3539b047c51c2bf0f6161ec174b71c5b15ef39bec5256aaef0a9",
+    "host\\work\\astra\\20261010-a4c\\own-default.png": "7f1a77cfc2902902158c85f977d95d7c2a5f28c285fb481071e8f0d04643979d",
+    "host\\work\\astra\\20261010-a4c\\own-p2-1.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\own-p2-2.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\own-p2-3.png": "fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7",
+    "host\\work\\astra\\20261010-a4c\\ref-1.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+    "host\\work\\astra\\20261010-a4c\\ref-2.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a",
+    "host\\work\\astra\\20261010-a4c\\ref-3.png": "a331d009d2b4586247a4aa9f1ed415bd4df64326cbaf5e630e067e86010fdc2a"
+  },
+  "capture_tree_stability": true
 }
