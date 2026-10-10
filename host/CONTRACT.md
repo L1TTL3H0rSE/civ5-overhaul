@@ -411,10 +411,17 @@ The embedded save database is written through FIFileSystem only to `Civ5SavedGam
 beside the current run journal; write/close errors and every other filesystem operation refuse.
 AMD64 additionally accepts `--save-out <new-file>` at its final checkpoint. The versioned
 `C5RTSAVE` envelope contains runtime/rules/mods and input identities, turn/player, compressed
-DLL serialization, and a command-journal reference. `--mode load --save <file>` detects v1
-or original `.Civ5Save` by magic. V1 requires exact runtime/host/DLL/DB/text identity and verifies
+DLL serialization, and a command-journal reference. `--save-version 2` selects the R10
+checkpoint layout with the measured native caches, builder assignments and UI selection;
+new saves default to 2, with explicit `--save-version 1` for the legacy layout.
+The v2 reader preserves the saved city-strategy yield cache through load;
+original imports and v1 keep their existing `PrecalcYieldStats` recalculation.
+`--mode load --save <file>` detects v1/v2
+or original `.Civ5Save` by magic; subsequent saves retain the loaded layout. Both runtime
+layouts require exact runtime/host/DLL/DB/text identity and verify
 checksum, lengths, complete stream consumption and checkpoint metadata. Saves and temporary
-files must be new; writes flush and publish without replacing an existing file. See
+files must be new; the constructed envelope is decoded before publication, then writes
+flush and publish without replacing an existing file. See
 [save_format.md](save_format.md) for wire layout, replay ancestry, limits and qualification.
 
 The AMD64 legacy `--turns` loop refreshes readiness before its final snapshot, as the explicit
@@ -970,3 +977,10 @@ unhappiness 29, raw ratio 15. City 1007 has total 29, local happiness 9, famine 
 and all other components 0. Saves, observations and rendered bytes agree between
 regenerations. `r10_player_v2_citizen_needs.profile.json` records this new profile;
 the historical B4 observations and pins are unchanged by this addition.
+
+Two additional native observations delimit those semantics. With no city (S1),
+the old values are 7/0/50 while needs are 0/0 with raw ratio 0 and an empty city
+list. The copied owner turn-47 state reports old values 7/0/80, needs 8/5/80,
+and city 1147 total 5 / local happiness 8. Its distress 2, poverty 1, illiteracy 1
+and boredom 4 sum to 8 before the native cap; exposing total 5 preserves the
+getter result instead of summing those components in the host.

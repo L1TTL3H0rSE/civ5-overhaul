@@ -32,6 +32,7 @@ std::string g_logDir;                                   // where fireworks.cpp p
 bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);         // save.cpp
 #ifdef CIV5_HOST_X64
 bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, const char*, std::string&);
+void configureRuntimeSaveVersion(unsigned);
 bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&, int completedAITurn);
 #endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
@@ -68,14 +69,18 @@ static struct Run {
 } g;
 
 #ifdef CIV5_HOST_X64
+static void captureSelection(RuntimeSaveHistory&);
+static void restoreSelection(const RuntimeSaveHistory&);
 RuntimeSaveHistory captureRuntimeSaveHistory() {
     RuntimeSaveHistory history;
     history.combat = g.combatEvents; history.cityDamage = g.cityDamageEvents;
+    captureSelection(history);
     return history;
 }
 
 void restoreRuntimeSaveHistory(const RuntimeSaveHistory& history) {
     g.combatEvents = history.combat; g.cityDamageEvents = history.cityDamage;
+    restoreSelection(history);
     g.combatSequence = (int)g.combatEvents.size();
     g.lastCombat = g.combatEvents.empty() ? "null" : g.combatEvents.back();
 }
@@ -531,6 +536,17 @@ struct UserInterface : UserInterfaceStubs {
 
 };
 
+#ifdef CIV5_HOST_X64
+static UserInterface* saveUI = NULL;
+static void captureSelection(RuntimeSaveHistory& history) {
+    if (!saveUI) throw std::runtime_error("runtime save UI not bound");
+    history.selectedPlayer = saveUI->selectedPlayer; history.selectedUnit = saveUI->selectedUnit;
+}
+static void restoreSelection(const RuntimeSaveHistory& history) {
+    if (!saveUI) throw std::runtime_error("runtime save UI not bound");
+    saveUI->selectedPlayer = history.selectedPlayer; saveUI->selectedUnit = history.selectedUnit;
+}
+#endif
 struct Engine : EngineStubs {
     ScriptSystem script;
     UserInterface ui;
@@ -1292,7 +1308,7 @@ static int runHost(int argc, char** argv) {
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
         bool known = key == "profile" || key == "turn-ack" || key == "mods" || key == "state-hash-every";
 #ifdef CIV5_HOST_X64
-        known |= key == "fixture" || key == "save-out";
+        known |= key == "fixture" || key == "save-out" || key == "save-version";
 #endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -1331,6 +1347,9 @@ static int runHost(int argc, char** argv) {
 #ifdef CIV5_HOST_X64
     if (g.args.count("save-out") && (!*g.arg("save-out") || GetFileAttributesA(g.arg("save-out")) != INVALID_FILE_ATTRIBUTES))
         return usage("--save-out requires a new file path (existing files are never overwritten)");
+    if (strcmp(g.arg("save-version", "2"), "1") && strcmp(g.arg("save-version", "2"), "2"))
+        return usage("--save-version must be 1 or 2");
+    configureRuntimeSaveVersion((unsigned)atoi(g.arg("save-version", "2")));
 #endif
     if (g.args.count("observe-players")) {
         std::string raw = g.arg("observe-players"), part;
@@ -1457,6 +1476,9 @@ static int runHost(int argc, char** argv) {
         }
     }
     Engine engine;
+#ifdef CIV5_HOST_X64
+    saveUI = &engine.ui;
+#endif
     engine.db = &db;
     engine.ctx = ctx;
     engine.ui.ctx = ctx;

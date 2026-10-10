@@ -454,7 +454,7 @@ def main(argv=None):
     parser.add_argument('episode')
     parser.add_argument('--turns', type=int, default=30)
     parser.add_argument('--commands-per-turn', type=int, default=12)
-    parser.add_argument('--load', help='copied original or matching-profile v1 save; keeps B1 decision rules')
+    parser.add_argument('--load', help='copied original or matching-profile runtime save; keeps B1 decision rules')
     for option in ('dll', 'game', 'db-source', 'text-source', 'session-client'):
         parser.add_argument('--' + option)
     parser.add_argument('--agent', choices=('deterministic', 'llm'), default='deterministic')

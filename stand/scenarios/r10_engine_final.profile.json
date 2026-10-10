@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "r10_engine_final",
+  "architecture": "AMD64",
+  "observation": "player_v1",
+  "observation_version": 2,
+  "default_runtime_save_version": 2,
+  "binaries": {
+    "civ5host64.exe": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\civ5host64.exe",
+      "bytes": 979456,
+      "sha256": "96530239033703a14165e45eaa1a88e5004ec60ff9f4eb3c3282bdd5153049e0"
+    },
+    "CvGameCore_Expansion2.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\CvGameCore_Expansion2.dll",
+      "bytes": 17268224,
+      "sha256": "988305929af2d79383f5896b746f155119c2434405d46f7b18cfa5d36036a6d4"
+    },
+    "r1_lua.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "82e28cfc6405b33b903a834b93fde940122787e27a6757f2e1e1e96189e5b66e"
+    },
+    "r1_sqlite.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\r1_sqlite.dll",
+      "bytes": 477184,
+      "sha256": "657456280b453bf74d70569467d59fbf79aa4df10f876966875dfec36263991b"
+    },
+    "zlib1.dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production3\\zlib1.dll",
+      "bytes": 120814,
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+    }
+  },
+  "runtime": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\rust-r10-display\\debug\\civ5-runtime.exe",
+    "bytes": 27764447,
+    "sha256": "c5393ab083569a69f1d0f28e912ae4e62ba4505b8244930ba1287a19dcd3f398"
+  },
+  "inputs": {
+    "modded.db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    "localization.db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    }
+  },
+  "controls": [
+    "host/work/r10/cache-final-roundtrip/roundtrip.json",
+    "host/work/r10/cache-final-events/checks.json",
+    "host/work/r10/b3-v2-cache-final-native.json",
+    "host/work/r10/save2-cache-final-classic-raw.json",
+    "host/work/r10/save2-cache-final-v2-raw.json"
+  ],
+  "scope": "Ordinary final host and cf9a87b DLL. Huge43 compares all ordinary and expanded v2 writer bytes at 12 checkpoints with this exact DLL and the retained measurement host; no byte normalization.",
+  "legacy_profiles": "unchanged",
+  "evidence": "stand/evidence/r10-engine.json"
+}

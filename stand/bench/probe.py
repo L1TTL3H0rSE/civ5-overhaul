@@ -38,13 +38,15 @@ def frozen_observation(args, out):
         if args.step is not None:
             raise ValueError('--step is only valid with an episode directory')
         with source.open('rb') as stream:
-            if stream.read(12) != b'C5RTSAVE\x01\x00\x00\x00':
-                raise ValueError('probe requires a v1 C5RTSAVE file')
+            prefix = stream.read(12)
+            if prefix not in (b'C5RTSAVE\x01\x00\x00\x00', b'C5RTSAVE\x02\x00\x00\x00'):
+                raise ValueError('probe requires a v1 or v2 C5RTSAVE file')
+        version = prefix[8]
         if not bench.is_x64(args.host):
             raise ValueError('probe requires an x64 host')
         copied = out / 'input.c5rt'
         shutil.copyfile(source, copied)
-        origin = dict(kind='save_v1', path=str(source), sha256=bench.stand.sha256(copied))
+        origin = dict(kind=f'save_v{version}', path=str(source), sha256=bench.stand.sha256(copied))
         # Reuse the human client's guarded load/audit/close path; stdin contains no game command.
         loaded = out / 'state-load'
         command = [sys.executable, str(ROOT / 'stand/play/play.py'), '--host', str(args.host),

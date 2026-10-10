@@ -72,7 +72,7 @@ Type a command and Enter; `help` prints controls. Unit/city IDs and choice numbe
 | `attack 63:1012` | Melee attack that currently visible adjacent enemy at war |
 | `promote shock` / `promote drill` | Request supported first-level promotion with selected ready unit |
 | `end` / `end_turn` | End turn once mandatory choices and orders are resolved |
-| `save` | Cleanly close and write **own save v1** to `sessions/episode-interactive-1/checkpoint.c5rt` |
+| `save` | Cleanly close and write an **own runtime save** to `sessions/episode-interactive-1/checkpoint.c5rt`; R10 new saves default to v2, loaded v1 saves retain v1 |
 | `quit` / `q` / EOF / Ctrl+C at prompt | Clean close; x64 also writes that recovery save |
 | `look` / `help` | Redisplay the current observation / controls |
 
@@ -163,4 +163,5 @@ VC90 x64 CRT is supplied by Windows WinSxS. Rebuilding changes save identity.
 An x86 fallback accepts `--host`, `--dll` and `--game` for the existing host profile, with the same
 Rust transport. It waits for `CivilizationV*.exe`, all named civ5host executables and civ5-runtime to
 exit, serializes on the existing x86 mutex, and never stops other processes. H1 qualification used
-x64 only; x86 save v1 is unavailable. No original game is launched by any H1 command.
+x64 only; x86 runtime saving is unavailable. The client reports the actual v1/v2
+layout from the written header. No original game is launched by any H1 command.

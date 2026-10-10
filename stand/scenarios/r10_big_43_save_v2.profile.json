@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "r10_big_43_save_v2",
+  "save_format_version": 2,
+  "host": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-save2\\civ5host64.exe",
+    "bytes": 983552,
+    "sha256": "9c02057edf77bdf6ac78f17250bcba953b3e6d9d1aa2027729285595fc9b70a0"
+  },
+  "dll": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-save2\\CvGameCore_Expansion2.dll",
+    "bytes": 17268224,
+    "sha256": "241b0131edaaef93fea3b923ab1f9b2502617e531af9946a7279b19e911d62ba"
+  },
+  "fixture": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\fixtures\\big_43.lua",
+    "bytes": 55416,
+    "sha256": "6ee7183d4acd3b9bf77b250dc312bf1cde04d3cb2122c1f9c069612a34608e6b"
+  },
+  "performance_policy": "stand/scenarios/r7_big_43_ai.profile.json",
+  "flags": [
+    "--save-version",
+    "2"
+  ],
+  "legacy_profiles": "unchanged",
+  "evidence": "stand/evidence/r10-engine.json",
+  "final_rebuilt_dll_gate": {
+    "status": "PASS",
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-save2-final\\civ5host64.exe",
+      "bytes": 983552,
+      "sha256": "9c02057edf77bdf6ac78f17250bcba953b3e6d9d1aa2027729285595fc9b70a0"
+    },
+    "dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-final-production2\\CvGameCore_Expansion2.dll",
+      "bytes": 17268224,
+      "sha256": "b9d51ff0edd165171aeecaf673f891a13e1603d09e51be25b6c7a2eeba281e5e"
+    },
+    "checkpoints": 12,
+    "nine_path_comparisons": 108,
+    "complete_bytes": "host/work/r10/save2-final-raw.json"
+  },
+  "ordinary_final_profile": "stand/scenarios/r10_engine_final.profile.json",
+  "final_expanded_writer_gate": {
+    "status": "PASS",
+    "host": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-save2-cache-final\\civ5host64.exe",
+      "bytes": 985088,
+      "sha256": "292911740d28c44f08fbc2c09588b83154186f0e61cb3a8fb0acb22471d24e88"
+    },
+    "dll": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-save2-cache-final\\CvGameCore_Expansion2.dll",
+      "bytes": 17268224,
+      "sha256": "988305929af2d79383f5896b746f155119c2434405d46f7b18cfa5d36036a6d4"
+    },
+    "checkpoints": 12,
+    "nine_path_comparisons": 108,
+    "ordinary_bytes": "host/work/r10/save2-cache-final-classic-raw.json",
+    "complete_v2_bytes": "host/work/r10/save2-cache-final-v2-raw.json",
+    "observer_effect": "host/work/r10/save2-cache-final-observer-effect.json"
+  }
+}

@@ -11,7 +11,7 @@ STATE = ['vp_plot_init.patch', 'vp_state_init.patch', 'vp_team_flags.patch', 'vp
 X64 = ['vp_x64.patch', 'vp_x64_save_counts.patch', 'vp_x64_localization.patch', 'vp_trace.patch']
 NAME = ['vp_unit_name_lifetime.patch']
 R10 = ['vp_espionage_reader.patch', 'vp_trait_combat_improvement_init.patch', 'vp_team_counter_init.patch', 'vp_city_unhappiness_getters.patch']
-R10_X64 = ['vp_x64_game_name_hashes.patch']
+R10_X64 = ['vp_x64_game_name_hashes.patch', 'vp_runtime_save_v2.patch']
 
 
 def main():
